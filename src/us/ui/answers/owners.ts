@@ -81,7 +81,9 @@ export function groupOf(
   const row = keys.findIndex(key => /^row-\d+$/.test(key));
   if (row > 0 && holdsRows(keys.slice(0, row))) return `row/${at(...keys.slice(0, row + 1))}`;
   const person = personOf(field);
-  if (person !== undefined) return keys.at(-1) === "id" || keys.at(-1) === "personId" ? undefined : `person/${person}`;
+  // Which spouses are on a list is one question about both of them.
+  if (person !== undefined && !entryOf(field)?.ends.includes("joined"))
+    return keys.at(-1) === "id" || keys.at(-1) === "personId" ? undefined : `person/${person}`;
   const state = billOf(field, household.home);
   if (state) return `bill/US-${state}/${bills[state] ?? 0}`;
   if (["country", "year", "home", "tenure", "filingUnit/filingStatus"].includes(field)) return undefined;
@@ -179,6 +181,9 @@ export const pensionClasses = (id: string) =>
 /** Whether an answer can't stand beside `later`, which was typed after it: a cleared pension, or a whole section. */
 export function isRuledOut(tree: Tree, field: Field, later: Field) {
   if (within(field, later)) return field !== later;
+  const list = later.slice(0, later.lastIndexOf("/"));
+  // Without an answer about everybody there is no list.
+  if (listsPeople(keysOf(list)) && within(field, list) && get(tree, later) === undefined) return true;
   return !!entryOf(field)?.ends.some(end =>
     causesOf(end, field, tree).some(
       ({ on, rulesOut }) => (within(later, on) || within(on, later)) && rulesOut(get(tree, on)),

@@ -1,30 +1,31 @@
+import { accepts, samples } from "./contract.ts";
+import { type Card, cards } from "./facts.ts";
+
 /**
  * A second, simpler reading of the rules in docs/us-ui-plan.md, appendix E, for the random test. It shares no code with
- * the store: it names people and rows itself, keeps the answers in one flat list, and restates the few limits it needs.
+ * the store: it names people and rows itself, keeps the answers in one flat list, and takes from facts.ts, which is
+ * written by hand, what each answer is about.
  */
-export type Place = "US-CA" | "US-NV" | "US-MA" | "US-NM";
-export type Status = "single" | "head-of-household" | "married-filing-jointly";
-type Value = string | number | boolean;
-/** One question, such as `c2.age`, `r5.days` or `US-MA.share`. */
+export type Value = string | number | boolean | object;
+/** One question, such as `filingUnit/adults/a1/age`. People are `a1`, `c2` and `o3`, and a row is `r4`. */
 export type Box = string;
+export type Status = "single" | "head-of-household" | "married-filing-jointly";
 interface Open {
+  /** The last one typed is the last one here. */
   text: Map<Box, string>;
   typed: Set<Box>;
   /** Left with something wrong, so it's tried again whenever the household changes. */
   left: boolean;
 }
 export interface Saved {
-  home: Place;
+  home: string;
   tenure: "owner" | "renter";
   status: Status;
   adults: string[];
   children: string[];
   care: string[];
-  rows: Map<string, string[]>;
-  noDays: boolean;
-  /** Children on a filed certificate. An empty list says nobody is, and a missing one that nobody has answered. */
-  certified?: string[];
-  split?: { regular: number; star5: number };
+  /** The rows of each list, in order. */
+  rows: Map<Box, string[]>;
   answers: Map<Box, Value>;
   assumed: Set<string>;
 }
@@ -36,202 +37,414 @@ export interface Model {
   limits?: { version: number; total: number; quality: number };
   /** Counts the bills each state has had. */
   bills: Record<string, number>;
+  /** Counts everything else that has happened to the household, so an old box shows. */
+  since: Record<string, number>;
+  /** Whether the contract takes a household as it is. The harness answers this. */
+  holds: (saved: Saved) => boolean;
+  /** Every reason for which an answer has gone, as `place reason`. */
+  seen: Set<string>;
 }
-/** Which bill a box is about, or undefined for a box about something else. */
-export function billOf({ saved, bills }: Model, box: Box) {
-  const state = box.startsWith("home.") ? saved.home : box.startsWith("US-") ? ownerOf(box) : undefined;
-  return state && `${state} ${bills[state] ?? 0}`;
+
+const people = "filingUnit/dependentCare/persons";
+export const start = {
+  care: (person: string) => `${people}/${person}`,
+  days: (person: string) => `filingUnit/nmPitRc/qualifyingCare/${person}`,
+  adult: (person: string) => `filingUnit/adults/${person}`,
+  child: (person: string) => `filingUnit/dependents/${person}`,
+};
+const { care, adult, child } = start;
+export const homeBill = "homeOverrides/annualPropertyBill";
+const relief = "homeOverrides/propertyReliefAlreadyIncluded";
+const split = "filingUnit/meCareProviderExpenses";
+export const star5 = `${split}/star5`;
+const isName = (part: string) => /^[aco]\d+$/.test(part);
+const isRow = (part: string) => /^r\d+$/.test(part);
+export const ownerOf = (box: Box) => box.split("/").find(isName);
+const rowOf = (box: Box) => /^.*?\/r\d+(?=\/|$)/.exec(box)?.[0];
+const isIn = (box: Box, section: Box) => box === section || box.startsWith(`${section}/`);
+const above = (box: Box) => box.slice(0, box.lastIndexOf("/"));
+const nameOf = (box: Box) => box.slice(box.lastIndexOf("/") + 1);
+
+// ---- What each answer is about, from facts.ts ----------------------------------------------------------------------
+
+/** A name in facts.ts or the model, as contract.ts writes it. */
+export const placeOf = (box: Box) =>
+  box
+    .split("/")
+    .map(part => (isName(part) || /^<[acpx]>$/.test(part) ? "@" : isRow(part) || part === "<r>" ? "#" : part))
+    .join("/");
+const about = new Map<string, { why: Set<string>; staysOnForm: boolean }>();
+for (const { at = "", asks } of cards)
+  for (const [name, why] of Object.entries(asks)) {
+    const place = placeOf(at + name);
+    const fact = about.get(place) ?? { why: new Set(), staysOnForm: name.includes("<x>") };
+    for (const reason of why.split(/\s+/)) if (reason) fact.why.add(reason);
+    about.set(place, fact);
+  }
+const nothing = { why: new Set<string>(), staysOnForm: false };
+/** An answer for a whole section is about the same thing as what's inside it. */
+const factOf = (box: Box) => {
+  const place = placeOf(box);
+  const inside = about.get(place) ?? [...about].find(([other]) => other.startsWith(`${place}/`))?.[1];
+  return inside ?? nothing;
+};
+const known = new Map<Box, ReturnType<typeof factOf>>();
+export function fact(box: Box) {
+  const found = known.get(box) ?? factOf(box);
+  known.set(box, found);
+  return found;
 }
-const newBill = ({ bills }: Model, states: readonly string[]) => {
-  for (const state of states) bills[state] = (bills[state] ?? 0) + 1;
-};
+export const reasonsAt = (place: string) => about.get(place)?.why ?? nothing.why;
 
-export const kinds = {
-  a: ["wages", "age", "ssn", "food", "pension", "military", "gross", "taxable"],
-  c: ["age", "months", "support", "credit", "yearEnd", "certificate"],
-  o: ["yearEnd"],
-};
-export const billStates = ["US-MA", "US-NM"] as const;
-const ownerOf = (box: Box) => box.split(".")[0];
-const nameOf = (box: Box) => box.split(".")[1];
-const isPerson = (owner: string) => /^[aco]\d+$/.test(owner);
-export const personOfRow = (row: string) => row.split("@")[1];
+/** Lists that hold people's ids, where each box asks whether one person is on it. */
+const namesPeople = /(?:CertifiedChildIds|filedCarePersonIds|dcDisabilityClaimants|eligibleClaimantIds)$/;
+export const listOf = (box: Box) => (namesPeople.test(above(box)) ? above(box) : undefined);
+export const namesSomebody = (box: Box) =>
+  /\/(?:claimantId|workerId|InsuredId|PayerId|rentShare\/id)$|InsuredId$|PayerId$/.test(box);
 
-export function firstVisit(): Model {
-  const saved: Saved = {
-    home: "US-CA",
-    tenure: "owner",
-    status: "single",
-    adults: ["a1"],
-    children: [],
-    care: [],
-    rows: new Map(),
-    noDays: false,
-    answers: new Map<Box, Value>([
-      ["a1.wages", 0],
-      ["a1.age", 35],
-      ["a1.ssn", true],
-    ]),
-    assumed: new Set(["home", "status", "a1.wages", "a1.age", "a1.ssn", "children", "tenure"]),
-  };
-  return { saved, open: new Map(), version: 0, bills: {} };
+/** The state whose property bill a box holds. */
+function billAt(home: string, box: Box) {
+  if (box === homeBill) return home.slice(3);
+  return /^(..)ComparisonPropertyBill$/.exec(box)?.[1].toUpperCase();
+}
+/** The state whose bill an answer describes. */
+function billFor(home: string, box: Box) {
+  for (const reason of fact(box).why) {
+    const state = /^(?:no)?bill:(\w+)$/.exec(reason)?.[1];
+    if (state) return state === "home" ? home.slice(3) : state;
+  }
+  return billAt(home, box);
 }
 
 /** Boxes that count together. */
-export function groupOf({ saved }: Model, box: Box) {
-  const owner = ownerOf(box);
-  if (owner === "home") return `bill:${saved.home}`;
-  if (owner.startsWith("US-")) return `bill:${owner}`;
-  return isPerson(owner) || owner.startsWith("r") ? owner : box;
+export function groupOf({ saved: { home } }: Pick<Model, "saved">, box: Box) {
+  if (isIn(box, "homeOverrides/dcScheduleH")) return "homeOverrides/dcScheduleH";
+  const row = rowOf(box);
+  if (row) return `row ${row}`;
+  const person = ownerOf(box);
+  if (person && !fact(box).why.has("newcomer")) return person;
+  const state = billFor(home, box);
+  return state ? `bill ${state}` : box.split("/").slice(0, 2).join("/");
 }
 
-const whole = new Set(["wages", "pension", "careCost", "bill", "mortgage"]);
-const integer = new Set(["age", "careAge", "yearEnd", "food", "months", "days", "star5"]);
-const most: Record<string, number> = { age: 120, careAge: 120, yearEnd: 120, food: 12, months: 12 };
-const yesNo = new Set(["ssn", "support", "credit", "certificate", "relief", "renter"]);
+// ---- Texts ----------------------------------------------------------------------------------------------------------
+
+const whole =
+  /\/(?:grossAnnualWages|annualHealthPremium|traditional401kAnnual|roth401kAnnual|annualQualifyingPension|netExpenses|annualPropertyBill)$|^household\/(?!qualifyingRentMonths|annualMiles|litres)/;
+const isAge = /\/(?:age|ageAtCare)$|custodialYearEndAges/;
 /** What a box's text says. Undefined is blank, and "?" is something the box can't hold. */
 function meaning(box: Box, text: string): Value | undefined {
-  const name = nameOf(box);
   if (text === "") return undefined;
-  if (name === "noDays") return text === "none" ? true : "?";
-  if (yesNo.has(name)) return text === "yes" ? true : text === "no" ? false : "?";
-  const digits = name === "wages" ? text.replace(/,(\d{3})$/, "$1") : text;
-  if (!/^\d+(\.\d\d?)?$/.test(digits)) return "?";
-  const amount = whole.has(name) ? Math.round(Number(digits)) : Number(digits);
-  if (integer.has(name) && !Number.isInteger(amount)) return "?";
-  return amount > (most[name] ?? Number.POSITIVE_INFINITY) || (name === "days" && amount === 0) ? "?" : amount;
+  if (listOf(box)) return text === "yes" ? true : text === "no" ? false : "?";
+  const place = placeOf(box);
+  if (text === "none") return box.endsWith("inPension") || box.endsWith("qualifyingCare") ? {} : [];
+  if ((text === "yes" || text === "no") && accepts(place, text === "yes")) return text === "yes";
+  const digits = box.endsWith("/grossAnnualWages") ? text.replace(/,(\d{3})$/, "$1") : text;
+  if (/^\d+(\.\d*)?$/.test(digits)) {
+    const amount = whole.test(box) ? Math.round(Number(digits)) : Number(digits);
+    if (isAge.test(box) && amount > 120) return "?";
+    if (accepts(place, amount)) return amount;
+  }
+  return !namesSomebody(box) && accepts(place, text) ? text : namesSomebody(box) && isName(text) ? text : "?";
+}
+const say = (value: Value | undefined) =>
+  value === undefined ? "" : value === true ? "yes" : value === false ? "no" : String(value);
+
+/** The text a box shows. */
+export function read(model: Model, box: Box): string {
+  const text = model.open.get(groupOf(model, box))?.text ?? new Map<Box, string>();
+  const typed = [...text.keys()].findLast(section => isIn(box, section));
+  if (typed) return typed === box ? (text.get(box) ?? "") : "";
+  const list = listOf(box);
+  const { answers } = model.saved;
+  if (!list) return say(answers.get(box));
+  const names = answers.get(list);
+  return Array.isArray(names) ? say(names.includes(nameOf(box))) : "";
 }
 
-const all = ({ adults, children, care }: Saved) => [...adults, ...children, ...care];
-const dropBoxes = (saved: Saved, gone: (box: Box) => boolean) => {
-  for (const box of [...saved.answers.keys()]) if (gone(box)) saved.answers.delete(box);
-  for (const box of [...saved.assumed]) if (box.includes(".") && gone(box)) saved.assumed.delete(box);
+// ---- What ends with what ---------------------------------------------------------------------------------------------
+
+const without = <T>(list: readonly T[], item: T) => list.filter(other => other !== item);
+export const everybody = ({ adults, children, care }: Saved) => [...new Set([...adults, ...children, ...care])];
+const isSame = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+
+/** Something that happened, as a question about each answer: does it end, and for which of its reasons? */
+type Cause = (box: Box, value: Value | string) => string | undefined;
+
+/** The full name of the other answer in a reason such as `nyPension=ordinary`, for the same person. */
+function otherIn(reason: string, box: Box) {
+  const [, name = "", mark = "", values = ""] = /^([^!?=]*?[^!?=0]|[^!?=]*)(!|\?|0|=)(.*)$/.exec(reason) ?? [];
+  if (!mark) return;
+  const other = name.startsWith("/") ? name.slice(1) : `${above(box)}/${name}`;
+  return { other, mark, values: values.split("|") };
+}
+/** Whether an answer can't stand while the other one says this. */
+const isWrong = (mark: string, values: string[], now: Value | undefined) =>
+  mark === "=" ? !values.includes(say(now)) : mark === "0" ? !now : now === undefined;
+
+const isPension = (other: Box, box: Box) =>
+  other.endsWith("/annualQualifyingPension") && [undefined, ownerOf(other)].includes(ownerOf(box));
+const paysTogether = (list: Value | undefined) => Array.isArray(list) && list.length > 1;
+
+/** Another answer changed from `was` to `now`. */
+const changed =
+  (home: string, other: Box, was: Value | undefined, now: Value | undefined): Cause =>
+  box => {
+    for (const reason of fact(box).why) {
+      if (/^payment$|^pension$/.test(reason) && isPension(other, box) && (was ?? 0) !== (now ?? 0))
+        if (reason === "payment" || !now) return reason;
+      const state = /^(?:no)?bill:(\w+)$/.exec(reason)?.[1];
+      if (state && billAt(home, other) === (state === "home" ? home.slice(3) : state) && was !== undefined)
+        if (now === undefined || reason.startsWith("bill")) return reason;
+      if (reason === "payers" && other === `${above(above(box))}/eligibleClaimantIds`) return reason;
+      if (reason === "relief" && home === "US-WI" && other === relief && was === false && now === undefined)
+        return reason;
+      const cause = otherIn(reason, box);
+      if (cause?.other === other && (cause.mark === "!" || isWrong(cause.mark, cause.values, now))) return reason;
+    }
+  };
+/** The household itself changed: `tenure`, `status`, `couple`, `newcomer`, `children`, `statement` or `moved:MA`. */
+const happened =
+  (event: string): Cause =>
+  box => {
+    const { why } = fact(box);
+    if (why.has(event)) return event;
+    const bill = event === "tenure" ? "" : event.startsWith("moved:") ? event.slice("moved:".length) : "none";
+    return [...why].find(reason => /^(?:no)?bill:/.test(reason) && reason.endsWith(bill) && !reason.endsWith("home"));
+  };
+const left =
+  (person: string): Cause =>
+  (box, value) => {
+    if (box.split("/").includes(person) && !fact(box).staysOnForm) return "person";
+    if (namesSomebody(box) && value === person) return "leaver";
+  };
+
+/** Takes answers out of the household, and everything that ends with them. What was typed together stays. */
+class Ending {
+  causes: Cause[] = [];
+  constructor(
+    readonly saved: Saved,
+    readonly seen: Set<string>,
+    readonly typed: ReadonlySet<Box> = new Set(),
+  ) {}
+  take(box: Box) {
+    const { answers, home, assumed } = this.saved;
+    const was = answers.get(box);
+    answers.delete(box);
+    assumed.delete(box);
+    if (was !== undefined) this.now(changed(home, box, was, undefined));
+  }
+  now(cause: Cause) {
+    this.causes.push(cause);
+    const { answers, home } = this.saved;
+    for (const [box, value] of [...answers]) {
+      if (!answers.has(box) || [...this.typed].some(typed => isIn(box, typed) || listOf(typed) === box)) continue;
+      const why = cause(box, value);
+      if (!why) continue;
+      this.seen.add(`${placeOf(box)} ${why}`);
+      this.take(box);
+      // The same answer has another place once its section goes.
+      const heir = {
+        "filingUnit/paScheduleDC/excludedDependentCareBenefits":
+          "filingUnit/dependentCare/excludedDependentCareBenefits",
+        "homeOverrides/ksHomestead/federalEitcReceived": "filingUnit/ksFederalEitcReceived",
+      }[box];
+      if (heir && home && !answers.has(heir)) answers.set(heir, value);
+    }
+  }
+}
+
+/** Forget what was typed about something that has gone. */
+function forget(model: Model, causes: Cause[], gone: (box: Box) => boolean = () => false) {
+  for (const [group, { text, typed }] of model.open) {
+    const row = group.startsWith("row ") ? group.slice("row ".length) : undefined;
+    const isGone = (box: Box, words: string) => gone(box) || causes.some(cause => cause(box, words));
+    if (row && isGone(row, "")) model.open.delete(group);
+    const before = text.size;
+    for (const [box, words] of text)
+      if (isGone(box, words)) {
+        text.delete(box);
+        typed.delete(box);
+      }
+    if (before && !text.size) model.open.delete(group);
+  }
+}
+
+// ---- Accepting --------------------------------------------------------------------------------------------------------
+
+function put(saved: Saved, box: Box, value: Value | undefined) {
+  const { answers } = saved;
+  const list = listOf(box);
+  if (list) {
+    const names = answers.get(list);
+    const others = Array.isArray(names) ? names : [];
+    if (value === undefined) answers.delete(list);
+    else if (value === false) answers.set(list, without(others, nameOf(box)));
+    else if (!others.includes(nameOf(box))) answers.set(list, [...others, nameOf(box)]);
+    return;
+  }
+  // A whole section replaces its parts, and a part replaces an answer for the whole.
+  for (const other of [...answers.keys()])
+    if (other !== box && (isIn(other, box) || isIn(box, other))) answers.delete(other);
+  if (value === undefined) answers.delete(box);
+  else answers.set(box, value);
+}
+const get = (saved: Saved, box: Box) => {
+  const names = saved.answers.get(listOf(box) ?? "");
+  return listOf(box) ? (Array.isArray(names) ? names.includes(nameOf(box)) : undefined) : saved.answers.get(box);
 };
-const without = <T>(list: T[], item: T) => list.filter(other => other !== item);
 
-/** Whether the whole household holds together. */
-function isValid(saved: Saved) {
-  const { answers, adults, children, care, tenure, home } = saved;
-  const n = (box: Box) => answers.get(box) as number | undefined;
-  const has = (owner: string, names: string[]) => names.every(name => answers.has(`${owner}.${name}`));
-  if (!adults.every(a => has(a, ["wages", "age", "ssn"]))) return false;
-  if (!children.every(c => has(c, ["age", "months", "credit"]))) return false;
-  if (!care.every(p => has(p, ["careAge", "careCost"]))) return false;
-  for (const rows of saved.rows.values()) if (!rows.every(row => has(row, ["days", "fee"]))) return false;
-  for (const a of adults) {
-    if (answers.has(`${a}.gross`) !== answers.has(`${a}.taxable`)) return false;
-    if ((n(`${a}.taxable`) ?? 0) > (n(`${a}.gross`) ?? 0)) return false;
-    if ((n(`${a}.military`) ?? 0) > (n(`${a}.pension`) ?? 0)) return false;
+/** Whether what was typed later leaves no room for an earlier answer: a cleared bill, or a whole section. */
+function retires(saved: Saved, box: Box, later: Box) {
+  if (box === later) return false;
+  if (isIn(box, later)) return true;
+  const list = listOf(later);
+  const now = get(saved, later);
+  if (list && isIn(box, list) && now === undefined) return true;
+  for (const reason of fact(box).why) {
+    if (/^payment$|^pension$/.test(reason) && isPension(later, box) && !now) return true;
+    const state = /^(?:no)?bill:(\w+)$/.exec(reason)?.[1];
+    if (state && billAt(saved.home, later) === (state === "home" ? saved.home.slice(3) : state) && now === undefined)
+      return true;
+    const payers = `${above(above(box))}/eligibleClaimantIds`;
+    if (reason === "payers" && isIn(later, payers) && !paysTogether(saved.answers.get(payers))) return true;
+    const cause = otherIn(reason, box);
+    if (cause?.other === later && isWrong(cause.mark === "!" ? "?" : cause.mark, cause.values, now)) return true;
   }
-  if (children.some(c => answers.get(`${c}.support`) && answers.get(`${c}.credit`))) return false;
-  for (const p of care) {
-    const during = n(`${p}.careAge`) ?? 0;
-    for (const later of [n(`${p}.age`), n(`${p}.yearEnd`)])
-      if (later !== undefined && later !== during && later !== during + 1) return false;
-  }
-  if (tenure === "renter" && ["home.bill", "US-MA.bill", "US-NM.bill", "all.mortgage"].some(b => answers.has(b)))
-    return false;
-  if (answers.has("home.relief") && !answers.has("home.bill")) return false;
-  return !answers.has(`${home}.bill`);
+  return false;
 }
 
-const daysOf = ({ rows, answers }: Saved, person: string) =>
-  (rows.get(person) ?? []).map(row => [answers.get(`${row}.days`), answers.get(`${row}.fee`)]);
+const daysOf = ({ rows, answers }: Saved, person: string) => {
+  const list = start.days(person);
+  return (rows.get(list) ?? []).map(row => ["days", "dailyFee"].map(name => answers.get(`${list}/${row}/${name}`)));
+};
 
-/** The household with a group's text in it, or undefined if it can't count yet. */
-function accepted(model: Model, group: string, { text, typed }: Open): Saved | undefined {
-  const saved = structuredClone(model.saved);
-  const { answers, assumed } = saved;
-  const before = model.saved.answers;
+/** The household with a group's text in it and what that ends, or undefined if it can't count yet. */
+function accepted(model: Model, group: string, { text, typed }: Open): { saved: Saved; ending: Ending } | undefined {
+  const { saved: before } = model;
+  const saved = structuredClone(before);
+  const { answers, assumed, rows } = saved;
+  const boxes = [...text.keys()];
+  const wrong = new Set<Box>();
   for (const [box, words] of text) {
     const value = meaning(box, words);
-    if (value === "?") return undefined;
-    if (nameOf(box) === "benefits") for (const name of ["gross", "taxable"]) answers.delete(`${group}.${name}`);
-    else if (value === undefined) answers.delete(box);
-    else answers.set(box, value);
-    if (typed.has(box)) assumed.delete(box);
+    const { limits, version } = model;
+    const owner = namesSomebody(box) ? words : ownerOf(box);
+    if (value === "?" || (owner && owner !== group && !isAccepted(model, owner))) wrong.add(box);
+    else if (box !== star5) put(saved, box, value);
+    else if (value === undefined) put(saved, split, undefined);
+    else if (limits?.version !== version || (value as number) > limits.quality) wrong.add(box);
+    else {
+      answers.set(star5, value);
+      answers.set(`${split}/regular`, limits.total - (value as number));
+    }
   }
-  if (isPerson(group)) {
+  const counted = boxes.filter((box, i) => !boxes.slice(i + 1).some(later => retires(saved, box, later)));
+  for (const box of boxes) if (!counted.includes(box) && !listOf(box)) answers.delete(box);
+  if (counted.some(box => wrong.has(box))) return;
+  for (const box of typed) assumed.delete(box);
+
+  const events: string[] = [];
+  if (isName(group)) {
+    const isMember = [...before.adults, ...before.children].includes(group);
     const kind = group[0];
-    if (!all(saved).includes(group) && kind !== "o") {
+    if (!isMember && kind !== "o" && boxes.some(box => isIn(box, adult(group)) || isIn(box, child(group)))) {
       (kind === "a" ? saved.adults : saved.children).push(group);
       if (kind === "a") saved.status = "married-filing-jointly";
-      for (const box of text.keys()) if (!typed.has(box) && !nameOf(box).startsWith("care")) assumed.add(box);
-      assumed.delete(kind === "a" ? "status" : "children");
+      for (const box of boxes) if (!typed.has(box) && !isIn(box, care(group))) assumed.add(box);
+      events.push(...(kind === "a" ? ["status", "couple", "newcomer"] : ["children"]));
     }
-    const age = `${group}.careAge`;
-    if (!saved.care.includes(group) && text.has(`${group}.careCost`)) {
+    const isClaim = boxes.some(box => isIn(box, care(group)));
+    if (isClaim && !saved.care.includes(group)) {
       saved.care.push(group);
-      if (kind !== "o" && !text.has(age)) assumed.add(age);
+      events.push("federalclaim");
     }
-    // Nobody typed the age during care, so it follows the child's age.
-    if (assumed.has(age)) answers.set(age, answers.get(`${group}.age`) ?? "?");
-    const certificate = text.get(`${group}.certificate`);
-    if (certificate !== undefined) {
-      const others = without(saved.certified ?? [], group);
-      const wasOn = saved.certified?.includes(group);
-      if (certificate === "yes") saved.certified = wasOn ? saved.certified : [...others, group];
-      if (certificate === "no") saved.certified = others;
-      if (certificate === "" && wasOn) saved.certified = others.length ? others : undefined;
-      answers.delete(`${group}.certificate`);
-    }
-    if (!answers.get(`${group}.pension`)) {
-      if (text.get(`${group}.military`)) return undefined;
-      answers.delete(`${group}.military`);
+    // Nobody typed the age during care, so it follows the person's age.
+    const during = `${care(group)}/ageAtCare`;
+    if (saved.care.includes(group) && kind !== "o" && !text.has(during)) {
+      if (!answers.has(during)) assumed.add(during);
+      const age = answers.get(`${kind === "a" ? adult(group) : child(group)}/age`);
+      if (assumed.has(during) && age !== undefined) answers.set(during, age);
     }
   }
-  if (group.startsWith("r")) {
-    const person = personOfRow(group);
-    if (!all(saved).includes(person)) return undefined;
-    const rows = saved.rows.get(person) ?? [];
-    const isBlank = !answers.has(`${group}.days`) && !answers.has(`${group}.fee`);
-    if (isBlank) saved.rows.set(person, without(rows, group));
-    else if (!rows.includes(group)) saved.rows.set(person, [...rows, group]);
-    if (!isBlank) saved.noDays = false;
+  if (group.startsWith("row ")) {
+    const box = group.slice("row ".length);
+    const list = above(box);
+    const old = rows.get(list) ?? [];
+    const isBlank = ![...answers.keys()].some(other => isIn(other, box));
+    if (isBlank) rows.set(list, without(old, nameOf(box)));
+    else if (!old.includes(nameOf(box))) rows.set(list, [...old, nameOf(box)]);
   }
-  if (group === "all.noDays") {
-    saved.rows.clear();
-    dropBoxes(saved, box => box.startsWith("r"));
-    saved.noDays = answers.delete(group);
+  for (const [list, names] of rows)
+    rows.set(
+      list,
+      names.filter(name => [...answers.keys()].some(box => isIn(box, `${list}/${name}`))),
+    );
+
+  const ending = new Ending(saved, model.seen, new Set(counted));
+  for (const event of events) ending.now(happened(event));
+  for (const box of new Set([...before.answers.keys(), ...answers.keys()])) {
+    const [was, now] = [before.answers.get(box), answers.get(box)];
+    if (!isSame(was, now) && (was !== undefined || boxes.some(typed => isIn(box, typed) || listOf(typed) === box)))
+      ending.now(changed(saved.home, box, was, now));
   }
-  if (group === "all.star5") {
-    const star5 = answers.get(group) as number | undefined;
-    answers.delete(group);
-    const { limits, version } = model;
-    if (star5 !== undefined && (limits?.version !== version || star5 > limits.quality)) return undefined;
-    saved.split = star5 === undefined || !limits ? undefined : { regular: limits.total - star5, star5 };
-  }
-  if (group.startsWith("bill:")) {
-    const state = group.slice("bill:".length);
-    const bill = state === saved.home ? "home.bill" : `${state}.bill`;
-    if (before.has(bill) && before.get(bill) !== answers.get(bill)) {
-      if (!text.has(`${state}.share`)) answers.delete(`${state}.share`);
-      if (!answers.has("home.bill") && !text.has("home.relief")) answers.delete("home.relief");
-    }
-  }
-  for (const person of saved.rows.keys()) {
+  settleAssumed(saved, events);
+  for (const person of everybody(saved)) {
     const days = daysOf(saved, person);
-    const total = days.reduce((sum, [count]) => sum + (count as number), 0);
-    if (total > 365 && String(days) !== String(daysOf(model.saved, person))) return undefined;
+    const total = days.reduce((sum, [count]) => sum + Number(count), 0);
+    if (total > 365 && !isSame(days, daysOf(before, person))) return;
   }
-  return isValid(saved) ? saved : undefined;
+  // Whatever was typed is there, unless another entry in the same group replaced it.
+  for (const [i, box] of counted.entries()) {
+    const value = meaning(box, text.get(box) ?? "");
+    const isReplaced = box === star5 || counted.slice(i + 1).some(part => part !== box && isIn(part, box));
+    if (typed.has(box) && value !== undefined && !isReplaced && !isSame(get(saved, box), value)) return;
+  }
+  return model.holds(saved) ? { saved, ending } : undefined;
+}
+function settleAssumed({ assumed, answers }: Saved, events: string[]) {
+  if (events.includes("children")) assumed.delete("children");
+  if (events.includes("status")) assumed.delete("status");
+  for (const box of [...assumed]) if (box.includes("/") && !answers.has(box)) assumed.delete(box);
+}
+
+/** Count what has happened, so that an old box shows. */
+function count(model: Model, before: Saved) {
+  const { saved, since, bills } = model;
+  const more = (name: string) => {
+    since[name] = (since[name] ?? 0) + 1;
+  };
+  for (const name of ["home", "tenure", "status"] as const) if (before[name] !== saved[name]) more(name);
+  if (!isSame(before.adults, saved.adults)) more("couple");
+  if (saved.adults.some(name => !before.adults.includes(name))) more("newcomer");
+  if (!isSame(before.children, saved.children)) more("children");
+  if (before.care.some(name => !saved.care.includes(name))) more("statement");
+  const states = new Set([...cards.flatMap(card => Object.keys(card.asks).flatMap(box => billAt("", box) || []))]);
+  for (const state of new Set([...states, before.home.slice(3), saved.home.slice(3)])) {
+    const [was, now] = [before, saved].map(one =>
+      one.answers.get(one.home === `US-${state}` ? homeBill : `${state.toLowerCase()}ComparisonPropertyBill`),
+    );
+    const isMoved = before.home !== saved.home && [before.home, saved.home].includes(`US-${state}`);
+    if (state && (before.tenure !== saved.tenure || isMoved || (was !== undefined && was !== now)))
+      bills[state] = (bills[state] ?? 0) + 1;
+  }
 }
 
 function tryGroup(model: Model, group: string): boolean {
   const open = model.open.get(group);
   if (!open) return false;
-  const isNewRow = group.startsWith("r") && !model.saved.rows.get(personOfRow(group))?.includes(group);
-  if (isNewRow && [...open.text.values()].every(text => text === "")) return model.open.delete(group);
-  const saved = accepted(model, group, open);
+  const row = group.startsWith("row ") ? group.slice("row ".length) : undefined;
+  const isNew = row && !model.saved.rows.get(above(row))?.includes(nameOf(row));
+  if (isNew && [...open.text.values()].every(text => text === "")) return model.open.delete(group);
+  const result = accepted(model, group, open);
   open.left = true;
-  if (!saved) return false;
-  const bill = group === `bill:${saved.home}` ? "home.bill" : `${group.slice("bill:".length)}.bill`;
-  const old = model.saved.answers.get(bill);
-  if (old !== undefined && old !== saved.answers.get(bill)) newBill(model, [group.slice("bill:".length)]);
-  model.saved = saved;
+  if (!result) return false;
+  const before = model.saved;
+  model.saved = result.saved;
   model.version++;
   model.open.delete(group);
-  if (group === "all.noDays") closeGroups(model, other => other.startsWith("r"));
+  count(model, before);
+  forget(model, result.ending.causes, box => [...open.text.keys()].some(whole => whole !== box && isIn(box, whole)));
   return true;
 }
 
@@ -239,26 +452,38 @@ function tryGroup(model: Model, group: string): boolean {
 function settle(model: Model) {
   while ([...model.open].some(([group, { left }]) => left && tryGroup(model, group)));
 }
-function closeGroups(model: Model, gone: (group: string) => boolean) {
-  for (const group of [...model.open.keys()]) if (gone(group)) model.open.delete(group);
-}
-function changed(model: Model) {
-  model.version++;
-  settle(model);
-}
 
-export const isPending = (model: Model, owner: string) => model.open.has(owner) && !isAccepted(model, owner);
-export const isAccepted = ({ saved }: Model, owner: string) =>
-  all(saved).includes(owner) || [...saved.rows.values()].some(rows => rows.includes(owner));
-export const isClaimed = (model: Model, person: string) =>
-  model.saved.care.includes(person) || !!model.open.get(person)?.text.has(`${person}.careCost`);
-/** The new spouse who isn't finished yet. */
-const waiting = (model: Model) =>
-  [...model.open.keys()].find(group => group[0] === "a" && isPending(model, group) && isPerson(group));
+// ---- Steps ------------------------------------------------------------------------------------------------------------
+
+export const isAccepted = ({ saved }: Model, person: string) =>
+  everybody(saved).includes(person) ||
+  [...saved.answers.keys()].some(box => ownerOf(box) === person && !fact(box).staysOnForm);
+export const isHere = (model: Model, person: string) => isAccepted(model, person) || model.open.has(person);
+export const isClaimed = ({ saved, open }: Model, person: string) =>
+  saved.care.includes(person) || [...(open.get(person)?.text.keys() ?? [])].some(box => isIn(box, care(person)));
+const waiting = ({ saved, open }: Model) =>
+  [...open.keys()].find(group => /^a\d/.test(group) && !saved.adults.includes(group));
+
+/** What an old box has to share with a new one to be the same. Undefined if it isn't on the page. */
+export function identity(model: Model, box: Box) {
+  const { saved, open, since, bills } = model;
+  const row = rowOf(box);
+  const person = ownerOf(box);
+  if (row && !open.has(`row ${row}`) && !saved.rows.get(above(row))?.includes(nameOf(row))) return;
+  if (person && !isHere(model, person)) return;
+  const isStatement = box.startsWith(`${people}/`);
+  if (person && isStatement && !isClaimed(model, person)) return;
+  const names = ["opened", ...fact(box).why, ...(isStatement ? [`care ${person}`] : [])];
+  if (box.startsWith("homeOverrides/")) names.push("home");
+  const state = billFor(saved.home, box);
+  const seen = names.filter(name => /^[a-z]+( \w+)?$/.test(name)).map(name => since[name] ?? 0);
+  return JSON.stringify([groupOf(model, box), seen, state && bills[state]]);
+}
 
 export function type(model: Model, box: Box, text: string, isTyped = true) {
   const group = groupOf(model, box);
   const open = model.open.get(group) ?? { text: new Map(), typed: new Set(), left: false };
+  open.text.delete(box);
   open.text.set(box, text);
   if (isTyped) open.typed.add(box);
   open.left = false;
@@ -267,126 +492,130 @@ export function type(model: Model, box: Box, text: string, isTyped = true) {
 export function leave(model: Model, group: string) {
   if (tryGroup(model, group)) settle(model);
 }
-export function clear(model: Model, box: Box) {
-  type(model, box, "");
-  const group = groupOf(model, box);
-  const { text, typed } = model.open.get(group) as Open;
-  if (nameOf(box) === "benefits")
-    for (const name of ["gross", "taxable"]) {
-      text.delete(`${group}.${name}`);
-      typed.delete(`${group}.${name}`);
-    }
-  leave(model, group);
-}
 export function undo(model: Model, group: string) {
-  if (isPending(model, group) && isPerson(group)) removePerson(model, group);
+  if (isName(group) && !isAccepted(model, group)) removePerson(model, group);
   else model.open.delete(group);
 }
 
+const starting: Record<string, Record<string, string>> = {
+  a: { grossAnnualWages: "", age: "", eligibleSsn: "yes" },
+  c: {
+    age: "",
+    monthsInHome: "12",
+    relationship: "child",
+    eligibleSsn: "yes",
+    fullTimeStudent: "no",
+    permanentlyDisabled: "no",
+    eitcQualifyingChild: "no",
+    childTaxCreditQualifyingChild: "no",
+    otherDependentCreditEligible: "no",
+  },
+  o: { ageAtCare: "", netExpenses: "" },
+};
 export function add(model: Model, person: string) {
-  const starting: Record<string, [string, string][]> = {
-    a: [
-      ["wages", ""],
-      ["age", ""],
-      ["ssn", "yes"],
-    ],
-    c: [
-      ["age", ""],
-      ["months", "12"],
-      ["credit", "no"],
-    ],
-    o: [
-      ["careAge", ""],
-      ["careCost", ""],
-    ],
-  };
-  for (const [name, text] of starting[person[0]]) type(model, `${person}.${name}`, text, false);
+  const list = { a: adult, c: child, o: care }[person[0] as "a"](person);
+  for (const [name, text] of Object.entries(starting[person[0]])) type(model, `${list}/${name}`, text, false);
 }
-export const addCare = (model: Model, person: string) => type(model, `${person}.careCost`, "", false);
-export function addRow(model: Model, row: string) {
-  model.open.set(row, { text: new Map(), typed: new Set(), left: false });
+export const addCare = (model: Model, person: string) => type(model, `${care(person)}/netExpenses`, "", false);
+export function addRow(model: Model, row: Box) {
+  model.open.set(`row ${row}`, { text: new Map(), typed: new Set(), left: false });
 }
 
-function takeOut(model: Model, person: string) {
-  const { saved } = model;
-  const isTheirs = (owner: string) => owner === person || personOfRow(owner) === person;
-  if (saved.children.includes(person)) saved.assumed.delete("children");
-  if (saved.care.includes(person)) saved.split = undefined;
-  for (const list of ["adults", "children", "care"] as const) saved[list] = without(saved[list], person);
-  saved.rows.delete(person);
-  dropBoxes(saved, box => isTheirs(ownerOf(box)));
-  closeGroups(model, isTheirs);
+/** Change the household outside its boxes. */
+function change(model: Model, edit: (saved: Saved, ending: Ending) => void, gone?: (box: Box) => boolean) {
+  const before = model.saved;
+  const claimed = [...model.open.keys()].filter(group => isName(group) && isClaimed(model, group));
+  model.saved = structuredClone(before);
+  const ending = new Ending(model.saved, model.seen);
+  edit(model.saved, ending);
+  settleAssumed(model.saved, before.children.length === model.saved.children.length ? [] : ["children"]);
+  const { answers, rows } = model.saved;
+  for (const [list, names] of rows)
+    rows.set(
+      list,
+      names.filter(name => [...answers.keys()].some(box => isIn(box, `${list}/${name}`))),
+    );
+  model.version++;
+  count(model, before);
+  forget(model, ending.causes, gone);
+  for (const person of new Set([...claimed, ...before.care]))
+    if (!isClaimed(model, person)) model.since[`care ${person}`] = (model.since[`care ${person}`] ?? 0) + 1;
+  settle(model);
+}
+function takeCare(saved: Saved, ending: Ending, person: string) {
+  const wasClaimed = saved.care.includes(person);
+  saved.care = without(saved.care, person);
+  ending.now(box => (isIn(box, care(person)) ? "care" : undefined));
+  if (wasClaimed) ending.now(happened("statement"));
+  if (!saved.care.length && wasClaimed && !careFacts(saved)) return;
+}
+const careFacts = ({ answers }: Saved) => [...answers.keys()].some(box => box.startsWith("filingUnit/dependentCare/"));
+function takeOut(saved: Saved, ending: Ending, person: string) {
+  const [wasAdult, wasChild] = [saved.adults.includes(person), saved.children.includes(person)];
+  if (saved.care.includes(person)) takeCare(saved, ending, person);
+  saved.adults = without(saved.adults, person);
+  saved.children = without(saved.children, person);
+  // The others on a list are still on it, and an empty list still says nobody is.
+  for (const [box, value] of saved.answers)
+    if (Array.isArray(value) && namesPeople.test(box) && !fact(`${box}/${person}`).staysOnForm) {
+      if (!value.includes(person)) continue;
+      saved.answers.set(box, without(value, person));
+      ending.seen.add(`${placeOf(`${box}/${person}`)} person`);
+      ending.now(changed(saved.home, box, value, without(value, person)));
+    }
+  ending.now(left(person));
+  if (wasAdult) ending.now(happened("couple"));
+  if (wasChild) ending.now(happened("children"));
 }
 export function removePerson(model: Model, person: string) {
-  takeOut(model, person);
-  changed(model);
+  change(model, (saved, ending) => takeOut(saved, ending, person));
 }
-export function removeRow(model: Model, row: string) {
-  const { saved } = model;
-  const person = personOfRow(row);
-  saved.rows.set(person, without(saved.rows.get(person) ?? [], row));
-  dropBoxes(saved, box => ownerOf(box) === row);
-  model.open.delete(row);
-  changed(model);
-}
-function takeCareOut(model: Model, person: string) {
-  const { saved } = model;
-  if (saved.care.includes(person)) saved.split = undefined;
-  saved.care = without(saved.care, person);
-  dropBoxes(saved, box => box === `${person}.careAge` || box === `${person}.careCost`);
-  const open = model.open.get(person);
-  for (const box of [`${person}.careAge`, `${person}.careCost`]) {
-    open?.text.delete(box);
-    open?.typed.delete(box);
-  }
-  if (!open?.text.size) model.open.delete(person);
+export function removeRow(model: Model, row: Box) {
+  change(
+    model,
+    (_, ending) => ending.now(box => (isIn(box, row) ? "row" : undefined)),
+    box => isIn(box, row),
+  );
 }
 export function removeCare(model: Model, person: string) {
-  if (person[0] === "o") return removePerson(model, person);
-  takeCareOut(model, person);
-  changed(model);
+  if (person[0] === "o") removePerson(model, person);
+  else change(model, (saved, ending) => takeCare(saved, ending, person));
 }
-
-export function move(model: Model, to: Place) {
-  const { saved } = model;
-  const both = [saved.home, to];
-  saved.assumed.delete("home");
-  if (to !== saved.home) {
-    dropBoxes(saved, box => ownerOf(box) === "home" || both.includes(box.replace(".share", "") as Place));
-    saved.answers.delete(`${to}.bill`);
-    closeGroups(model, group => both.includes(group.replace("bill:", "") as Place));
+export function move(model: Model, to: string) {
+  change(model, (saved, ending) => {
+    const from = saved.home;
+    saved.assumed.delete("home");
+    if (from === to) return;
+    ending.now(box => (box.startsWith("homeOverrides/") ? "home" : undefined));
+    for (const state of [from, to]) ending.now(happened(`moved:${state.slice(3)}`));
     saved.home = to;
-    newBill(model, both);
-  }
-  changed(model);
+  });
 }
 export function setTenure(model: Model, tenure: Saved["tenure"]) {
-  const { saved } = model;
-  saved.assumed.delete("tenure");
-  if (tenure !== saved.tenure) {
-    dropBoxes(saved, box => ownerOf(box) === "home" || box.startsWith("US-") || box === "all.mortgage");
-    closeGroups(model, group => group.startsWith("bill:") || group === "all.mortgage");
+  change(model, (saved, ending) => {
+    saved.assumed.delete("tenure");
+    if (tenure === saved.tenure) return;
     saved.tenure = tenure;
-    newBill(model, [saved.home, ...billStates]);
-  }
-  changed(model);
+    ending.now(happened("tenure"));
+  });
 }
 /** `spouse` is the name for a new one. */
 export function setStatus(model: Model, status: Status, spouse: string) {
-  const { saved } = model;
+  const isJoint = status === "married-filing-jointly";
   const pending = waiting(model);
-  if (status === "married-filing-jointly") {
-    if (pending) return;
-    if (saved.adults.length === 1) return add(model, spouse);
-  } else {
-    const leaving = saved.adults[1] ?? pending;
-    if (leaving) takeOut(model, leaving);
-    // Nobody else can claim care for the only adult.
-    takeCareOut(model, saved.adults[0]);
+  if (isJoint && pending) return;
+  if (isJoint && model.saved.adults.length === 1) return add(model, spouse);
+  change(model, (saved, ending) => {
+    saved.assumed.delete("status");
+    const leaving = isJoint ? undefined : (saved.adults[1] ?? pending);
+    if (status !== saved.status) ending.now(happened("status"));
     saved.status = status;
-  }
-  saved.assumed.delete("status");
-  changed(model);
+    if (!leaving) return;
+    const wasCouple = saved.adults.length > 1;
+    takeOut(saved, ending, leaving);
+    // Nobody else can claim care for the only adult.
+    if (wasCouple) takeCare(saved, ending, saved.adults[0]);
+  });
 }
 export function reply(model: Model, version: number, sameView: boolean, total: number, quality: number) {
   if (version !== model.version || !sameView) return;
@@ -394,43 +623,72 @@ export function reply(model: Model, version: number, sameView: boolean, total: n
   settle(model);
 }
 
+// ---- Links ------------------------------------------------------------------------------------------------------------
+
 /** The household as text, with its rows by position. */
-export function contents(saved: Saved) {
-  const rows = [...saved.rows].filter(([, ids]) => ids.length).map(([person]) => [person, daysOf(saved, person)]);
-  const answers = [...saved.answers].filter(([box]) => !box.startsWith("r"));
-  const parts = [answers, [...saved.assumed].map(name => [name]), rows].map(list => (list as [string][]).toSorted());
-  const { adults, children, care, certified, split, home, tenure, status } = saved;
-  return JSON.stringify([
-    parts,
-    adults,
-    children,
-    care,
-    certified,
-    split,
-    !rows.length && saved.noDays,
-    home,
-    tenure,
-    status,
-  ]);
+export function contents({ rows, answers, assumed, ...rest }: Saved) {
+  const text = [...answers].map(([box, value]) => {
+    const row = rowOf(box);
+    const place = row ? box.replace(row, `${above(row)}/#${rows.get(above(row))?.indexOf(nameOf(row))}`) : box;
+    return JSON.stringify([place, value]);
+  });
+  return JSON.stringify([text.toSorted(), [...assumed].toSorted(), Object.entries(rest).toSorted()]);
 }
 /** Open a saved household. `name` gives each of its rows a new name. */
-export function openLink(model: Model, link: Saved, name: (person: string) => string) {
+export function openLink(model: Model, link: Saved, name: () => string) {
   if (contents(link) === contents(model.saved)) return;
   const saved = structuredClone(link);
-  for (const [person, rows] of saved.rows)
+  for (const [list, rows] of saved.rows)
     saved.rows.set(
-      person,
+      list,
       rows.map(row => {
-        const fresh = name(person);
-        for (const box of ["days", "fee"])
-          saved.answers.set(`${fresh}.${box}`, saved.answers.get(`${row}.${box}`) ?? 0);
-        dropBoxes(saved, box => ownerOf(box) === row);
+        const fresh = name();
+        for (const [box, value] of [...saved.answers])
+          if (isIn(box, `${list}/${row}`)) {
+            saved.answers.delete(box);
+            saved.answers.set(box.replace(`${list}/${row}`, `${list}/${fresh}`), value);
+          }
         return fresh;
       }),
     );
   model.saved = saved;
-  newBill(model, [saved.home, ...billStates]);
+  model.bills = {};
+  model.since.opened = (model.since.opened ?? 0) + 1;
   model.open.clear();
   model.limits = undefined;
   model.version++;
 }
+
+/** The household in which a card is asked. */
+export function household({ home = "US-NV", rents, couple, child: hasChild, given = {} }: Card): Saved {
+  const answers = new Map<Box, Value>();
+  const tell = (list: Box, facts: Record<string, Value>) => {
+    for (const [name, value] of Object.entries(facts)) answers.set(`${list}/${name}`, value);
+  };
+  tell(adult("a1"), { grossAnnualWages: 25_000, age: 70, eligibleSsn: true });
+  if (couple) tell(adult("a2"), { grossAnnualWages: 25_000, age: 70, eligibleSsn: true });
+  const no = ["fullTimeStudent", "permanentlyDisabled", "eitcQualifyingChild", "childTaxCreditQualifyingChild"];
+  if (hasChild) {
+    tell(child("c1"), { age: 5, monthsInHome: 12, relationship: "child", eligibleSsn: true });
+    tell(child("c1"), Object.fromEntries([...no, "otherDependentCreditEligible"].map(name => [name, false])));
+  }
+  for (const [box, value] of Object.entries(given)) answers.set(box, value);
+  return {
+    home,
+    tenure: rents ? "renter" : "owner",
+    status: couple ? "married-filing-jointly" : "single",
+    adults: couple ? ["a1", "a2"] : ["a1"],
+    children: hasChild ? ["c1"] : [],
+    care: Object.keys(given).some(box => isIn(box, care("c1"))) ? ["c1"] : [],
+    rows: new Map(),
+    answers,
+    assumed: new Set(),
+  };
+}
+export function firstVisit(holds: Model["holds"]): Model {
+  const saved = household({ home: "US-CA", asks: {} });
+  saved.answers.set(`${adult("a1")}/grossAnnualWages`, 0).set(`${adult("a1")}/age`, 35);
+  saved.assumed = new Set(["home", "status", "children", "tenure", ...saved.answers.keys()]);
+  return { saved, open: new Map(), version: 0, bills: {}, since: {}, holds, seen: new Set() };
+}
+export { samples };

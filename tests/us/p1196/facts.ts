@@ -243,7 +243,10 @@ export const cards: Card[] = [
     // Pennsylvania's own schedule is for a household without a federal claim.
     home: "US-PA",
     child: true,
-    given: { "filingUnit/paScheduleDC/qualifyingExpenses": [500], "filingUnit/paScheduleDC/receivedFederalCredit": false },
+    given: {
+      "filingUnit/paScheduleDC/qualifyingExpenses": [500],
+      "filingUnit/paScheduleDC/receivedFederalCredit": false,
+    },
     at: "filingUnit/paScheduleDC/",
     asks: everyone(
       "qualifyingExpenses/<r> receivedFederalCredit excludedDependentCareBenefits earnedIncomeLimit",
@@ -454,7 +457,9 @@ export const cards: Card[] = [
   {
     home: "US-HI",
     child: true,
-    asks: everyone(`${adult}hiDisability ${adult}hiPresenceMonths ${child}hiPresenceMonths ${child}hiGestationPresence`),
+    asks: everyone(
+      `${adult}hiDisability ${adult}hiPresenceMonths ${child}hiPresenceMonths ${child}hiGestationPresence`,
+    ),
   },
   {
     home: "US-GA",
@@ -528,8 +533,10 @@ export const cards: Card[] = [
     couple: true,
     child: true,
     asks: {
-      ...everyone(`withoutMedicareOrEmployerPlan federalEligibleLine1 longTermCare federalEligibleLongTermCare
-        includedInOtherMedical line3IncludedInOtherMedical`.replace(/\S+/g, "filingUnit/ohMedicalPremiums/$&")),
+      ...everyone(
+        `withoutMedicareOrEmployerPlan federalEligibleLine1 longTermCare federalEligibleLongTermCare
+        includedInOtherMedical line3IncludedInOtherMedical`.replace(/\S+/g, "filingUnit/ohMedicalPremiums/$&"),
+      ),
       "filingUnit/ohMedicalPremiums/longTermCareInsuredId": "leaver",
       [`${adult}ohAdultMunicipalWages`]: "",
       [`${child}ohDependentExemption`]: "",
