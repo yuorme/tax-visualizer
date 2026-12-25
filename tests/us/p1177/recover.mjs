@@ -910,6 +910,20 @@ for (const id of ["annualTaxableSpending", "1", "__proto__", "dependent-90071992
     await page.click("#copy-link");
     await page.getByText("Link copied", { exact: true }).waitFor();
   };
+cases["identity: a number stays retired through another removal, Undo and a reload"] = async t => {
+  const { open, enter, wage, undo, reload, unit } = t;
+  const two = structuredClone(family);
+  two.filingUnit.dependents.push(child("dependent-2", 6));
+  await open(two);
+  await enter(wage("count"), "1");
+  await enter(wage("count"), "0");
+  await enter(wage("wages-1"), "x");
+  await undo.click();
+  await reload();
+  await enter(wage("count"), "1");
+  await enter(wage("dependent-age-1"), "4");
+  assert.equal((await unit()).dependents[0].id, "dependent-3");
+};
 cases["identity: a space in an id joins nobody's groups"] = async t => {
   const { open, enter, wage, box, undo } = t;
   const care = structuredClone(family);
