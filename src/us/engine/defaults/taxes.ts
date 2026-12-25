@@ -11,7 +11,7 @@ import { covered } from "../federal/parameters.ts";
 import { iowaResidentProgram } from "../household/iowa-surtax.ts";
 import { northDakotaPropertyTax } from "../household/north-dakota.ts";
 import { ohioLocalReturn } from "../state/base/regions/mw/ohio.ts";
-import { missingPaLocalPension, paCareSetAside, paLocalWages, paRetirementEit } from "../state/local-income.ts";
+import { paCareSetAside, paLocalWages, paRetirementEit } from "../state/local-income.ts";
 import { decimalSum, totalIncomeWages } from "../wage-arithmetic.ts";
 import { coCityOccupationalFees } from "./colorado.ts";
 import { michiganCityTax } from "./michigan-city.ts";
@@ -48,7 +48,6 @@ function line(identity: TaxLineIdentity, amount: ResolvedInput<"USD/year">): Tax
     amount: amount.value,
     ...(amount.origin === "Default" && amount.assumption && { assumption: amount.assumption }),
     ...(amount.origin === "Default" && amount.credits?.some(c => c.amount) && { credits: amount.credits }),
-    ...(amount.guessed !== undefined && { guessed: amount.guessed }),
     evidence,
   };
 }
@@ -199,7 +198,7 @@ export function calculateDefaultTaxes({
   const cityFee = workerOccupationalTax(data, scenario.filingUnit.adults, inputs.cityEffectivePercentOfGross, "city");
   const coFee = coCityOccupationalFees(data, scenario.filingUnit.adults, inputs.cityEffectivePercentOfGross);
   const pa = paCityTax({ data, quantities, scenario, inputs });
-  const cityTax = (inputs: JurisdictionInputs): ResolvedInput<"USD/year"> => {
+  const cityTax = (): ResolvedInput<"USD/year"> => {
     const rate = inputs.cityEffectivePercentOfGross;
     if (data.jurisdiction === "US-WV" && rate.status === "available" && rate.origin === "Default")
       return wvServiceFees(data, scenario.filingUnit.adults);
@@ -225,20 +224,6 @@ export function calculateDefaultTaxes({
     if (tax.status !== "available") return tax;
     const eit = paRetirementEit(data, inputs, scenario.filingUnit);
     return eit ? { ...tax, value: decimalSum(tax.value, eit) } : tax;
-  };
-  /** Pennsylvania's amount keeps its guess about a pension nobody has classified, and says how much that guess adds. */
-  const paTax = (): ResolvedInput<"USD/year"> => {
-    const under = (facts: Partial<JurisdictionInputs>) =>
-      paCityTax({ data, quantities, scenario, inputs: { ...inputs, ...facts } })?.tax ??
-      cityTax({ ...inputs, ...facts });
-    const tax = pa?.tax ?? cityTax(inputs);
-    if (data.jurisdiction !== "US-PA" || !missingPaLocalPension(scenario.filingUnit, inputs)) return tax;
-    const least = under({ paExcludeLocalPension: true });
-    const most = under({ northeastPensionBound: "taxable" });
-    if (tax.status !== "available" || least.status !== "available") return tax;
-    return most.status === "available" && most.value === least.value
-      ? tax
-      : { ...tax, guessed: decimalSum(tax.value, -least.value) };
   };
   const localTax = (
     rate: typeof inputs.countyEffectivePercentOfGross,
@@ -278,9 +263,10 @@ export function calculateDefaultTaxes({
       inputs.miCityTax?.tax ??
         michiganCityTax({ scenario, data, quantities, inputs })?.tax ??
         ohioLocalReturn(scenario, data, quantities, "municipal", undefined, inputs.ohExemptPensionIds) ??
+        pa?.tax ??
         cityFee ??
         coFee ??
-        paTax(),
+        cityTax(),
     ),
     ...(pa?.refund ? [pa.refund] : []),
     line(

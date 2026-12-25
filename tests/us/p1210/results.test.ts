@@ -4,7 +4,7 @@ import test from "node:test";
 import { runInNewContext } from "node:vm";
 import { build } from "esbuild";
 import { countryModules, loadUsBuild } from "../../../scripts/build.ts";
-import { amounts, check, data, price, priced } from "../../../scripts/us/test-fixtures/state-result.ts";
+import { amounts, check, data, finished, price, priced } from "../../../scripts/us/test-fixtures/state-result.ts";
 import { parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
 import { jurisdictionSchema } from "../../../src/us/contracts/values.ts";
 import { profileScenario } from "../../../src/us/publication/check.ts";
@@ -28,7 +28,21 @@ function* launchColumns(profiles: typeof launch.profiles) {
       }
 }
 
-test("the parts add to the total in all 1,530 launch columns, with and without the launch answers", () => {
+/** Counts results by status and the states seen blank. The shared check allows only a complete one a breakdown. */
+function tally() {
+  const count = { complete: 0, blank: 0, withheld: 0 };
+  const blank = new Set<string>();
+  return {
+    count,
+    blank,
+    add: ({ status, jurisdiction }: StateResult) => {
+      count[status]++;
+      if (status === "blank") blank.add(jurisdiction);
+    },
+  };
+}
+
+test("in all 1,530 launch columns the parts add to the total, and a state without one has no parts", () => {
   const withheld = withheldJurisdictions(2026);
   const visitor = structuredClone(launch.profiles);
   for (const profile of visitor) {
@@ -39,12 +53,14 @@ test("the parts add to the total in all 1,530 launch columns, with and without t
     ["launch", launch.profiles],
     ["visitor", visitor],
   ] as const) {
-    const count = { all: 0, complete: 0, blank: 0, withheld: 0 };
+    const { count, add } = tally();
     for (const { scenario, result, label } of launchColumns(profiles)) {
-      count.all++;
-      count[check(scenario, result, `${name} ${label}`, withheld.includes(result.jurisdiction)).status]++;
+      const held = withheld.includes(result.jurisdiction);
+      add(check(scenario, result, `${name} ${label}`, held));
+      // Its own parts must still add up on the day it is released.
+      if (held) check(scenario, result, `${name} ${label} released`);
     }
-    assert.equal(count.all, 1530, name);
+    assert.equal(count.complete + count.blank + count.withheld, 1530, name);
     assert.equal(count.withheld, 30 * withheld.length, name);
     assert.ok(count.complete > 700 && count.blank > 0, `${name} ${JSON.stringify(count)}`);
   }
@@ -114,8 +130,8 @@ function randomHousehold(seed: number): UsScenario {
   });
 }
 
-test("the parts add to the total for 300 random households", () => {
-  const count = { complete: 0, blank: 0, withheld: 0 };
+test("the same holds for 300 random households", () => {
+  const { count, blank, add } = tally();
   const negative = new Set<string>();
   for (let seed = 1; seed <= 300; seed++) {
     const scenario = randomHousehold(seed * 7919);
@@ -123,18 +139,27 @@ test("the parts add to the total for 300 random households", () => {
     const others = [0, 1, 2, 3].map(i => states[(seed * 5 + i * 13) % states.length]);
     for (const result of price(scenario, [scenario.home, ...others])) {
       const row = check(scenario, result, `seed ${seed} ${scenario.home} in ${result.jurisdiction}`);
-      count[row.status]++;
+      add(row);
       if (row.subtotal < 0) negative.add(result.jurisdiction);
     }
   }
   assert.ok(count.complete > 500 && count.blank > 100, JSON.stringify(count));
+  // These households never leave Nevada blank. One with an unsplit Social Security benefit does.
+  assert.deepEqual(
+    states.filter(state => !blank.has(state)),
+    ["US-NV"],
+  );
+  const nevada = household("US-NV", { wages: [30000], adultAge: 70 });
+  nevada.household = {};
+  nevada.filingUnit.adults[0].socialSecurityBenefits = { gross: 20000, taxable: 0 };
+  assert.equal(priced(nevada).status, "blank");
   assert.ok(negative.size > 5, "net refunds are covered");
 });
 
 test("Texas: a parent on $20,000 owes payroll tax and gets $6,127 back", () => {
   // docs/verification/2026/us/p5.md: tax of $393 is met by the child credit. EITC is $4,427 and ACTC $1,700.
   const s = household("US-TX", { wages: [20000], dependents: [child(8)] });
-  const row = priced(s);
+  const row = finished(s);
   assert.deepEqual(amounts(row), {
     fed: 0,
     state: 0,
@@ -145,7 +170,6 @@ test("Texas: a parent on $20,000 owes payroll tax and gets $6,127 back", () => {
     fuel: 0,
     benefits: -6127,
   });
-  assert.ok(row.status === "complete" && row.canOrder);
   assert.equal(row.netTax, -4597);
   assert.equal(row.grossTax, 1530);
   assert.deepEqual(row.credits, [
@@ -161,7 +185,7 @@ test("Illinois shows the $410 credit for an $8,200 bill", () => {
     tenure: "owner",
     overrides: { annualPropertyBill: 8200, propertyReliefAlreadyIncluded: true },
   });
-  const row = priced(s);
+  const row = finished(s);
   // 5% of the bill. State tax is 4.95% of ($75,000 − $2,925), or $3,568 to the dollar, less the credit.
   assert.deepEqual(
     row.credits.filter(c => c.line === "state"),
@@ -175,7 +199,7 @@ test("North Dakota property relief lowers the bill, and a lot or rent refund is 
   const applicant = { applicantAge: 65, permanentlyTotallyDisabled: false, adjustedHouseholdIncome: 35000 };
   const id = "nd-income-return-housing-credit";
   const property = (s: UsScenario) => {
-    const row = priced(s);
+    const row = finished(s);
     return [row.ledger.property.amount, row.ledger.benefits.amount, row.credits.filter(c => c.id === id)];
   };
   // 20% of the $9,600 rent less 4% of the $35,000 income is $520.
@@ -223,7 +247,7 @@ test("a repayment credit is a benefit", () => {
   const repaid = household("US-TX", { wages: [90000], adultAge: 68 });
   repaid.filingUnit.adults[0].socialSecurityBenefits = { gross: 1000, taxable: 0, nontaxable: -9000 };
   repaid.filingUnit.excessBenefitRepayment = { includedInPriorIncome: 8000, priorTaxDecrease: 2000 };
-  const row = priced(repaid);
+  const row = finished(repaid);
   assert.deepEqual(row.credits, [{ id: "federal-claim-of-right-credit", amount: 2000, line: "benefits" }]);
 });
 
@@ -240,9 +264,9 @@ test("the federal credit for the elderly is listed", () => {
   Object.assign(result.tax, { netYearlyTax: result.tax.knownTaxSubtotal });
   federal.nonrefundableCredits += 75;
   Object.assign(federal.additionalLines, { elderlyCredit: 75 });
-  assert.deepEqual(check(scenario, result, "Schedule R").credits, [
-    { id: "federal-elderly-credit", amount: 75, line: "fed" },
-  ]);
+  const row = check(scenario, result, "Schedule R");
+  assert.ok(row.status === "complete");
+  assert.deepEqual(row.credits, [{ id: "federal-elderly-credit", amount: 75, line: "fed" }]);
 });
 
 test("a withheld state never has a total or an order, and still lists its questions", () => {
@@ -270,9 +294,6 @@ test("a blank state asks one question for each missing answer", () => {
     // The bill is missing from both the property line and the return, and the local lines wait for the return.
     assert.equal(row.questions.filter(q => /property bill/i.test(q.reason)).length, 1, state);
     assert.ok(!row.questions.some(q => /county-income|city-income|income-election/.test(q.path)), state);
-    // Known parts stay, without an order.
-    assert.ok((row.ledger.payroll.amount ?? 0) > 0);
-    assert.equal(row.ledger.property.amount, null);
   }
 });
 

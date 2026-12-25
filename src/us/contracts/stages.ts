@@ -417,8 +417,6 @@ export type TaxLine = TaxLineIdentity &
         assumption?: string;
         /** Credits and refunds this amount already counts. */
         credits?: readonly LineCredit[];
-        /** An unanswered question can change this amount. This much of it, perhaps $0, rests on a guess. */
-        guessed?: number;
       }
     | { status: "inapplicable"; reason: string; evidence: readonly Evidence[]; amount?: never }
     /** The gaps name the answers this line waits for, when it knows them. */
