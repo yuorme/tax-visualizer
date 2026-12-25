@@ -143,7 +143,9 @@ export function acceptDraft(edited: WageDraft, previous: UsScenario = edited.sce
   }
 }
 
-const retiredId = (n: unknown) => (Number.isSafeInteger(n) && Number(n) > 0 ? { retired: Number(n) } : {});
+/** A number that our ids don't reach was never one of ours. */
+const retiredId = (n: unknown) =>
+  Number.isInteger(n) && Number(n) > 0 && Number(n) < 1e6 ? { retired: Number(n) } : {};
 
 export function linkedDraft(scenario: UsScenario, hash: string): WageDraft {
   const params = new URLSearchParams(hash.slice(1));

@@ -8,7 +8,7 @@ import { changeHome, type UsScenario } from "../../contracts/household.ts";
 import { jurisdictionSchema } from "../../contracts/values.ts";
 import { textBoxes } from "../boxes.ts";
 import { editGuard, putAfter } from "../guard.ts";
-import { type Roster, removePeople, resizeRoster, rosterOf } from "../people.ts";
+import { newPersonId, peopleIn, personGroup, type Roster, removePeople, resizeRoster, rosterOf } from "../people.ts";
 import { regionChart, regionLabel, regionOf } from "../regions/chart.ts";
 import { careAgeProblem, careDraftFromScenario } from "../topics/care.ts";
 import { topicEditor } from "../topics/editor.ts";
@@ -74,9 +74,11 @@ export function wageEditor(
   const calculator = new CalculationClient<EstimateRequest, TopicEstimate>(workerSource);
   const boxes = textBoxes(root, [form, $("us-topics")], box => (box.form === form ? () => enter(box) : undefined));
   const guard = editGuard([form, $("us-topics"), $("us-region-chart"), qs(root, ".us-destination")], undo, group =>
-    topics.showCareAge(group.replace("care:", "")),
+    topics.showCareAge(group),
   );
-  const topics = topicEditor($("us-topics"), boxes, update, guard.sweep);
+  const topics = topicEditor($("us-topics"), boxes, update, guard.sweep, used =>
+    newPersonId("care-person", base, { retired: roster.retired, used }),
+  );
   const chart = regionChart($("us-region-chart"), region => {
     topics.view.region = region;
     update();
@@ -107,8 +109,9 @@ export function wageEditor(
   let defaults: Set<string>;
   /** Everything that Undo goes back to, with the link it was written to. Missing until a household is accepted. */
   let finished: { hash: string; defaults: string[]; view: TopicView } | undefined;
-  /** The highest number in the id of anyone who has been removed. */
-  let retired: number | undefined;
+  /** The link of the household that the calculator was last asked for, and its reply while the page shows it. */
+  let asked: string | undefined;
+  let shown: TopicEstimate | undefined;
   /** Something is refused. The page is locked around it. */
   let unfinished = false;
   /** Work from before a reload, which waits for the calculator's fields and limits. The page is locked until then. */
@@ -155,6 +158,7 @@ export function wageEditor(
 
   async function calculate(scenario: UsScenario, region: Region, current: number) {
     noteFocus();
+    shown = undefined;
     results.textContent = "Calculating…";
     chart.clear("Calculating…");
     try {
@@ -164,6 +168,7 @@ export function wageEditor(
       const answer = await calculator.calculate({ scenario, destination, chartMembers: regions[region] });
       await boxes.landed();
       if (answer && current === generation) {
+        shown = answer;
         chart.render(answer.chart, scenario.home, destination);
         topics.render(scenario, answer);
         showEstimate(results, answer.home, jurisdictionNames[scenario.home], answer.sources);
@@ -180,7 +185,10 @@ export function wageEditor(
       }
     } catch {
       if (current === generation) {
-        results.textContent = "The estimate could not be calculated for this household.";
+        // The next household is calculated even if it is this one again. Work that waits for the reply goes on waiting.
+        asked = undefined;
+        const retry = waiting ? " Reload the page to bring back your last entry." : "";
+        results.textContent = `The estimate could not be calculated for this household.${retry}`;
         chart.clear(results.textContent);
       }
     }
@@ -200,31 +208,45 @@ export function wageEditor(
     try {
       // A refused edit may have been partly written, so it only ever touches a copy.
       const next = structuredClone(from);
-      const read = topics.read({ ...next, filingUnit: readFilingUnit(next, entries, roster) }, !!finished);
+      const rows = [...roster.adults, ...roster.dependents];
+      const { adults, dependents } = next.filingUnit;
+      removePeople(
+        next,
+        [...adults, ...dependents].map(({ id }) => id).filter(id => !rows.includes(id)),
+      );
+      const read = topics.read({ ...next, filingUnit: readFilingUnit(next.filingUnit, entries, roster) }, !!finished);
       const problem = careAgeProblem(read.filingUnit);
       if (problem) throw new Error(problem);
-      const highest = Math.max(retired ?? 0, removePeople(base, read));
+      // Someone who was only on the care claim leaves with their card.
+      const staying = peopleIn(read.filingUnit);
+      const highest = removePeople(
+        read,
+        peopleIn(base.filingUnit).filter(id => !staying.includes(id)),
+      );
+      const retired = Math.max(roster.retired ?? 0, highest);
       const seeded = controls.map(el => el.name).filter(key => defaults.has(key));
       if (topics.defaultTenure) seeded.push("tenure");
       const view = structuredClone(topics.view);
       const hasView =
         view.region || view.destination || view.topic !== "Household" || view.units !== "us" || view.advanced.length;
       unwritten = acceptDraft(
-        { scenario: read, defaults: seeded, ...(hasView && { view }), ...(highest && { retired: highest }) },
+        { scenario: read, defaults: seeded, ...(hasView && { view }), ...(retired && { retired }) },
         base,
       );
       base = unwritten.draft.scenario;
       finished = { hash: unwritten.hash, defaults: [...defaults], view };
-      retired = highest;
       unfinished = false;
       entered.clear();
       saved = savedEntries(base);
-      roster = rosterOf(base.filingUnit);
+      roster = rosterOf(base.filingUnit, retired);
       guard.release();
       showForm();
       edits = [];
       refused = undefined;
-      topics.accept(base, highest);
+      // The page has the totals of this household already, or waits for them.
+      const same = finished.hash === asked;
+      if (same) unwritten = undefined;
+      topics.accept(base, same ? shown : undefined);
       copy.disabled = false;
     } catch (error) {
       unfinished = true;
@@ -261,19 +283,23 @@ export function wageEditor(
       return errorMessage;
     };
     if (invalid) invalid.setAttribute("aria-describedby", errorMessage.id);
-    const care = guard.unfinished(marked).find(group => group.startsWith("care:"));
-    const shown = !care || topicBox(care);
-    guard.hold({
-      ...describe(edited[0] ?? invalid),
-      // A household that was opened with a problem may need more than one repair, and has no earlier totals to keep.
-      lock: !!finished,
-      canUndo: !!finished,
-      ...(care && !shown && { elsewhere: { group: care, label: "age during care" } }),
-      place: placeError,
-    });
+    note(edited[0] ?? invalid, placeError, true, guard.unfinished(marked).find(isHiddenCare));
     // The visitor may have moved on to a control that has just been locked.
     if (document.activeElement?.matches(":disabled")) at?.focus({ preventScroll: true });
   }
+  /**
+   * Say what is unfinished. A household that was opened with a problem isn't locked, because it may need more than one
+   * repair and has nothing to go back to.
+   */
+  function note(control: HTMLElement | null | undefined, place: () => HTMLElement, lock: boolean, elsewhere?: string) {
+    guard.hold({ ...describe(control), lock: lock && !!finished, canUndo: !!finished, elsewhere, place });
+  }
+  /** Whether a group holds an age during care that can't be seen on this page. */
+  const isHiddenCare = (group: string) =>
+    !!base.filingUnit.dependentCare?.persons.some(({ personId }) => personGroup("care", personId) === group) &&
+    !$("us-topics")
+      .querySelector(`[data-group="${CSS.escape(group)}"]`)
+      ?.getClientRects().length;
   /** The outermost collapsed section around a control. What is inside can't be seen or reached. */
   function closedSection(el: Element) {
     let closed: HTMLElement | undefined;
@@ -281,28 +307,23 @@ export function wageEditor(
       if (!part.open) closed = part;
     return closed;
   }
-  const topicBox = (group: string) =>
-    $("us-topics")
-      .querySelector(`[data-group="${CSS.escape(group)}"]`)
-      ?.getClientRects().length;
-
-  /** Name a control, and what the last accepted household holds there. */
+  /** Name a control, and the value that the totals on the page use for it. */
   function describe(control: HTMLElement | null | undefined): { name: string; value?: string } {
+    if (waiting) return { name: "Your last entry" };
     if (!control) return { name: "This change" };
+    // A new person is unfinished as a whole.
+    if (control.dataset.group === "people") {
+      if (control.id === "us-count" || edits.includes("us-count")) {
+        const count = `${saved.count} ${saved.count === 1 ? "dependent" : "dependents"}`;
+        return { name: "Number of dependents", ...(shown && { value: count }) };
+      }
+      control = $("us-filing");
+    }
     const legend = (control.closest("fieldset") ?? control).querySelector("legend")?.textContent;
     const label = root.querySelector(`label[for="${CSS.escape(control.id)}"]`) ?? control.closest("label");
     const text = label?.textContent?.replace(/\s*\((?:USD|US mpg)\)/, "").trim();
-    // A new person is unfinished as a whole.
-    if (control.dataset.group === "people") {
-      const count = saved.count === 1 ? "1 dependent" : `${saved.count} dependents`;
-      const filing = $<HTMLSelectElement>("us-filing");
-      const status = Array.from(filing.options).find(option => option.value === saved.filing)?.text;
-      return control.id === "us-count" || edits.includes("us-count")
-        ? { name: "Number of dependents", value: count }
-        : { name: "Eligible filing status", value: status };
-    }
     const name = [legend, text].filter(Boolean).join(" · ") || "This change";
-    return { name, ...(finished && { value: valueInUse(control) }) };
+    return { name, ...(shown && { value: valueInUse(control) }) };
   }
 
   function valueInUse(control: HTMLElement): string | undefined {
@@ -339,15 +360,12 @@ export function wageEditor(
     refused = undefined;
     waiting = undefined;
     if (!finished) return;
-    roster = rosterOf(base.filingUnit);
-    const { hash } = finished;
+    roster = rosterOf(base.filingUnit, roster.retired);
     defaults = new Set(finished.defaults);
     guard.release();
     shownHome = base.home;
     topics.undo(finished.view);
     update();
-    // The page already shows and has saved this household.
-    if (unwritten?.hash === hash) unwritten = undefined;
     const box = document.getElementById(first ?? "");
     ((box?.matches("form") ? box.querySelector("select") : box) ?? home).focus({ preventScroll: true });
   }
@@ -358,6 +376,7 @@ export function wageEditor(
     unwritten = undefined;
     keep();
     if (accepted) {
+      asked = accepted.hash;
       commit(accepted.draft, accepted.hash);
       void calculate(base, accepted.draft.view?.region ?? regionOf(base.home), ++generation);
     }
@@ -388,12 +407,12 @@ export function wageEditor(
     });
   }
 
-  /** Lock the page until the calculator's reply, unless this work belongs to another household. */
+  /** Lock the page until the calculator replies, unless this work belongs to another household. */
   function expect(work: Unfinished | undefined) {
     if (!work || !finished || !sameLink(work.link, finished.hash)) return;
     waiting = work;
     keepUnfinished(work);
-    guard.hold({ name: "Your last entry", lock: true, canUndo: true, place: () => form });
+    note(undefined, () => form, true);
   }
   /** Bring back unfinished work, now that the page has every box and limit it had then. */
   function resume(work: Unfinished) {
@@ -409,13 +428,7 @@ export function wageEditor(
       el?.closest("details")?.setAttribute("open", "");
     if (!work.typed || !(box instanceof HTMLInputElement) || box.disabled) return;
     boxes.retype(box, work.typed.text);
-    if (unfinished) return;
-    guard.hold({
-      ...describe(box),
-      lock: false,
-      canUndo: true,
-      place: () => box,
-    });
+    if (!unfinished) note(box, () => box, false);
   }
   window.addEventListener("pagehide", () => {
     if (root.hidden) return;
@@ -429,7 +442,7 @@ export function wageEditor(
   function showForm() {
     const names = () => Array.from(form.querySelectorAll<HTMLInputElement | HTMLSelectElement>("[name]"));
     const before = new Set(names().map(el => el.name));
-    resizeRoster(roster, peopleAskedFor(entries), base, retired);
+    resizeRoster(roster, peopleAskedFor(entries), base);
     showPeople(roster);
     const controls = names();
     const after = new Set(controls.map(el => el.name));
@@ -462,7 +475,7 @@ export function wageEditor(
     const [, kind, n] = /^(age|dependent-age)-(\d+)$/.exec(name) ?? [];
     const { adults, dependents } = base.filingUnit;
     const person = kind && (kind === "age" ? adults : dependents)[Number(n) - 1];
-    return person ? `${name} care:${person.id}` : name;
+    return person ? `${name} ${personGroup("care", person.id)}` : name;
   }
 
   /** Record what one control holds, and nothing else. */
@@ -485,18 +498,17 @@ export function wageEditor(
       edits = [];
       refused = undefined;
       waiting = undefined;
-      finished = undefined;
+      finished = asked = shown = undefined;
       unfinished = false;
       guard.release();
       base = openedScenario(draft.scenario);
       saved = savedEntries(base);
-      roster = rosterOf(base.filingUnit);
+      roster = rosterOf(base.filingUnit, draft.retired);
       shownHome = base.home;
       defaults = new Set(draft.defaults);
-      topics.restore(draft.view, defaults.has("tenure"), draft.retired);
+      topics.restore(draft.view, defaults.has("tenure"));
       $("us-adults").replaceChildren();
       $("us-dependents").replaceChildren();
-      retired = draft.retired;
       // Accepting the household clears what was kept.
       const work = readUnfinished();
       update();

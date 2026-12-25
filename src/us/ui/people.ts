@@ -1,36 +1,20 @@
 import type { FilingUnit, UsScenario } from "../contracts/household.ts";
+import { syncDependentCareWithFilingUnit } from "./topics/care.ts";
 
 /**
  * People are known by their ids: other answers, such as a Nebraska certificate or New Mexico care days, name them. An id
- * is never given to someone else, so a new person starts unanswered.
+ * is never given to someone else, so a new person starts unanswered. Links and saves can hold any text as an id.
  */
-function peopleIn(unit: FilingUnit) {
-  return new Set([
-    ...[...unit.adults, ...unit.dependents].map(person => person.id),
-    ...(unit.dependentCare?.persons.map(person => person.personId) ?? []),
-  ]);
-}
+export const peopleIn = ({ adults, dependents, dependentCare }: FilingUnit) => [
+  ...new Set([...adults, ...dependents].map(({ id }) => id).concat(dependentCare?.persons.map(p => p.personId) ?? [])),
+];
 
-const numberOf = (id: string) => {
-  const n = Number(/-(\d+)$/.exec(id)?.[1] ?? 0);
-  return Number.isSafeInteger(n) ? n : 0;
-};
+/** Only a number that this page could have given out. */
+const numberOf = (id: string) => Number(/-(\d{1,6})$/.exec(id)?.[1] ?? 0);
 
-/**
- * An id for a new person. `retired` is the highest number that a removed person had. Links from before it was saved can
- * still name someone who has left, so any id the household mentions is taken too.
- */
-export function newPersonId(
-  prefix: "adult" | "dependent" | "care-person",
-  household: unknown,
-  { from = 1, retired = 0, used = [] }: { from?: number; retired?: number; used?: Iterable<string> } = {},
-) {
-  const mentioned = JSON.stringify(household);
-  const taken = new Set(used);
-  let n = retired ? Math.max(from, retired + 1) : from;
-  while (taken.has(`${prefix}-${n}`) || mentioned.includes(`"${prefix}-${n}"`)) n++;
-  return `${prefix}-${n}`;
-}
+/** The name of a person's group of controls. Names are listed with spaces between them, so an id's own are escaped. */
+export const personGroup = (kind: "care" | "dc-care", id: string) =>
+  `${kind}:${JSON.stringify(id).replaceAll(" ", "\\u0020")}`;
 
 /**
  * Who the rows of the form stand for, by id. While an edit is unfinished they can differ from the accepted household:
@@ -39,48 +23,93 @@ export function newPersonId(
 export interface Roster {
   adults: string[];
   dependents: string[];
+  /** The highest number that a removed person's id had. New people get a higher one. */
+  retired?: number;
 }
-export const rosterOf = ({ adults, dependents }: FilingUnit): Roster => ({
+export const rosterOf = ({ adults, dependents }: FilingUnit, retired?: number): Roster => ({
   adults: adults.map(({ id }) => id),
   dependents: dependents.map(({ id }) => id),
+  retired,
 });
+
+/** Links from before the retired number was saved can still name someone who has left, so any id they hold is taken. */
+export function newPersonId(
+  prefix: "adult" | "dependent" | "care-person",
+  household: unknown,
+  { from = 1, retired = 0, used = [] }: { from?: number; retired?: number; used?: readonly string[] } = {},
+) {
+  const mentioned = JSON.stringify(household);
+  let n = retired ? Math.max(from, retired + 1) : from;
+  while (used.includes(`${prefix}-${n}`) || mentioned.includes(`"${prefix}-${n}"`)) n++;
+  return `${prefix}-${n}`;
+}
 
 /** `household` is the accepted one, which still names everyone who has left since. */
 export function resizeRoster(
   roster: Roster,
-  sizes: Partial<Record<keyof Roster, number>>,
+  sizes: Partial<Record<"adults" | "dependents", number>>,
   household: UsScenario,
-  retired = 0,
 ) {
+  const { retired } = roster;
   for (const [list, prefix] of [
     ["adults", "adult"],
     ["dependents", "dependent"],
   ] as const) {
-    const ids = roster[list];
-    const size = sizes[list] ?? ids.length;
-    ids.splice(size);
-    while (ids.length < size) ids.push(newPersonId(prefix, household, { from: ids.length + 1, retired, used: ids }));
+    const used = roster[list];
+    const size = sizes[list] ?? used.length;
+    used.splice(size);
+    while (used.length < size) used.push(newPersonId(prefix, household, { from: used.length + 1, retired, used }));
   }
 }
 
-/** Drop what the household still says about people who have left. Returns the highest number that any of them had. */
-export function removePeople(before: UsScenario, after: UsScenario) {
-  const present = peopleIn(after.filingUnit);
-  const gone = new Set([...peopleIn(before.filingUnit)].filter(id => !present.has(id)));
-  function forget(part: object) {
-    for (const [key, value] of Object.entries(part)) {
-      const held = part as Record<string, unknown>;
-      if (gone.has(key)) delete held[key];
-      if (!value || typeof value !== "object" || gone.has(key)) continue;
-      const size = Object.keys(value).length;
-      if (Array.isArray(value) && value.some(item => gone.has(item))) held[key] = value.filter(item => !gone.has(item));
-      else forget(value);
-      // An empty list or record would say "none", which nobody has answered.
-      if (size && !Object.keys(held[key] as object).length) delete held[key];
-    }
-  }
-  if (gone.size) forget(after);
-  const dcClaim = after.homeOverrides?.dcScheduleH;
-  if (dcClaim?.claimantId && gone.has(dcClaim.claimantId)) delete dcClaim.claimantId;
-  return Math.max(0, ...[...gone].map(numberOf));
+/** Entries by person, without the leavers'. An emptied record would say "none", which nobody has answered. */
+function dropEntries<K extends string>(
+  holder: { [key in K]?: Record<string, unknown> } | undefined,
+  key: K,
+  gone: readonly string[],
+) {
+  const entries = Object.entries(holder?.[key] ?? {});
+  const staying = entries.filter(([id]) => !gone.includes(id));
+  if (!holder || staying.length === entries.length) return;
+  if (staying.length) holder[key] = Object.fromEntries(staying);
+  else delete holder[key];
+}
+
+/** What was said about a couple, or about filing together, doesn't hold for another status or another spouse. */
+export function setFilingStatus(unit: FilingUnit, status: FilingUnit["filingStatus"]) {
+  if (status === unit.filingStatus) return;
+  unit.filingStatus = status;
+  delete unit.caRenterEligible;
+  delete unit.maForm1?.assessedSpouseCount;
+}
+
+/**
+ * Take people out with every fact about them. An answer about someone who stays never changes. Where it can't be priced
+ * without the leaver (DC's payers and claimant, a certificate, the insured) it stays whole and the calculator asks again.
+ * Returns the highest number in the ids. tests/us/p1177/people.test.ts lists every place that can name a person.
+ */
+export function removePeople(s: UsScenario, gone: readonly string[]) {
+  const { filingUnit: unit, homeOverrides: home } = s;
+  const { maForm1: form, nmPitRc } = unit;
+  const before = { ...unit };
+  const left = (id: string | undefined) => id !== undefined && gone.includes(id);
+  unit.adults = unit.adults.filter(({ id }) => !left(id));
+  unit.dependents = unit.dependents.filter(({ id }) => !left(id));
+  dropEntries(s, "nmCoveredQuarters", gone);
+  dropEntries(s, "orWbfHours", gone);
+  dropEntries(home, "moPensions", gone);
+  dropEntries(unit, "paDescendantRelationships", gone);
+  dropEntries(form, "people", gone);
+  dropEntries(nmPitRc, "custodialYearEndAges", gone);
+  dropEntries(nmPitRc, "qualifyingCare", gone);
+  if (nmPitRc && !Object.keys(nmPitRc).length) delete unit.nmPitRc;
+  if (form?.filedCarePersonIds) form.filedCarePersonIds = form.filedCarePersonIds.filter(id => !left(id));
+  if (left(unit.defaultPremiumPayerId)) delete unit.defaultPremiumPayerId;
+  if (left(unit.dcScheduleN?.claimantId)) delete unit.dcScheduleN;
+  if (left(home?.dcScheduleH?.rentShare?.id)) delete home?.dcScheduleH?.rentShare;
+  // The certificate goes on naming the leaver while it is also an answer about another child.
+  if (before.dependents.length && !unit.dependents.length) delete unit.neForm7203CertifiedChildIds;
+  if (unit.adults.length < before.adults.length) setFilingStatus(unit, "single");
+  syncDependentCareWithFilingUnit(before, unit);
+  return Math.max(0, ...gone.map(numberOf));
 }

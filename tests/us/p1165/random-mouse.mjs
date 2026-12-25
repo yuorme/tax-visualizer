@@ -497,6 +497,10 @@ async function play(page, seed, log) {
       const details = el.closest("details");
       if (details) details.open = true;
       el.scrollIntoView({ block });
+      // Chromium scrolls the page while a button is held within 20 px of the window's edge. A slow drag there would
+      // select something else (seed 5 on a busy machine), so every press stays at least 40 px away.
+      const { top, bottom } = el.getBoundingClientRect();
+      window.scrollBy(0, Math.min(0, top - 40) + Math.max(0, bottom + 40 - innerHeight));
       const { x, y, width, height } = el.getBoundingClientRect();
       return { x, y, width, height };
     }, block);

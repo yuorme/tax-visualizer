@@ -1,4 +1,5 @@
 import type { FilingUnit, UsScenario } from "../../contracts/household.ts";
+import { personGroup } from "../people.ts";
 
 type Dependent = FilingUnit["dependents"][number];
 export type DcCare = NonNullable<Dependent["dcChildCare"]>;
@@ -291,7 +292,7 @@ export function renderDcCareForms(
     const key = JSON.stringify([entry.child.id, entry.number, entry.sharedItemization, entry.child.dcChildCare]);
     const form =
       existing.get(key) ?? careForm(entry, save, typed, unapplied?.id === entry.child.id ? unapplied.text : undefined);
-    Object.assign((form as HTMLElement).dataset, { binding: key, group: `dc-care:${entry.child.id}` });
+    Object.assign((form as HTMLElement).dataset, { binding: key, group: personGroup("dc-care", entry.child.id) });
     existing.delete(key);
     if (root.children[index] !== form) root.insertBefore(form, root.children[index] ?? null);
   }

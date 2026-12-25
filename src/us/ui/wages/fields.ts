@@ -1,6 +1,6 @@
 import { $, must } from "../../../ui/dom.ts";
 import { type FilingUnit, filingUnitSchema, type UsScenario } from "../../contracts/household.ts";
-import type { Roster } from "../people.ts";
+import { type Roster, setFilingStatus } from "../people.ts";
 import { syncDependentCareWithFilingUnit } from "../topics/care.ts";
 
 export const maxDependents = 6; // Editor capacity, independent of tax eligibility.
@@ -70,10 +70,8 @@ const newPerson: Record<string, Entry> = {
 };
 /** What a control starts with for a person who isn't in the household yet. */
 export const newEntry: Entries = name => newPerson[name.replace(/-\d+$/, "")];
-const facts = [...Object.keys(creditFacts), ...Object.keys(otherFacts)] as (
-  | keyof typeof creditFacts
-  | keyof typeof otherFacts
-)[];
+type Fact = keyof typeof creditFacts | keyof typeof otherFacts;
+const facts = [...Object.keys(creditFacts), ...Object.keys(otherFacts)] as Fact[];
 
 /** The accepted household as the form's controls hold it. */
 export function savedEntries({ home, filingUnit: unit }: UsScenario) {
@@ -159,22 +157,8 @@ export function showPeople({ adults, dependents }: Roster) {
   resizeRows($("us-dependents"), dependents.length, dependentRow);
 }
 
-/**
- * Take out everyone who isn't on the roster, as if that had been accepted before anyone new joined. Whatever else names
- * them goes once the whole household has been read.
- */
-function withoutLeavers(before: FilingUnit, { adults, dependents }: Roster): FilingUnit {
-  const unit = structuredClone(before);
-  unit.adults = unit.adults.filter(({ id }) => adults.includes(id));
-  unit.dependents = unit.dependents.filter(({ id }) => dependents.includes(id));
-  // A later joint return is with someone else, so it counts as a change of status.
-  if (unit.adults.length < before.adults.length) unit.filingStatus = "single";
-  syncDependentCareWithFilingUnit(before, unit);
-  return unit;
-}
-
-export function readFilingUnit(scenario: UsScenario, entries: Entries, roster: Roster): FilingUnit {
-  const base = withoutLeavers(scenario.filingUnit, roster);
+/** Read the form over `base`, which no longer has anyone who has left. What the form doesn't show stays as it was. */
+export function readFilingUnit(base: FilingUnit, entries: Entries, roster: Roster): FilingUnit {
   function readNumber(key: string, name: string, max = Number.MAX_SAFE_INTEGER) {
     const entry = entries(key);
     if (typeof entry === "number" && Number.isSafeInteger(entry) && entry >= 0 && entry <= max) return entry;
@@ -195,27 +179,17 @@ export function readFilingUnit(scenario: UsScenario, entries: Entries, roster: R
   });
   const dependents = roster.dependents.map((id, i) => {
     const n = i + 1;
-    const known = base.dependents.find(dependent => dependent.id === id);
     return {
+      ...base.dependents.find(dependent => dependent.id === id),
       id,
       age: readNumber(`dependent-age-${n}`, `a whole-number age for dependent ${n}`, maximumEditorAge),
       monthsInHome: readNumber(`months-${n}`, `whole months at home for dependent ${n}`, maximumMonths),
       relationship: dependentSchema.relationship.parse(entries(`relationship-${n}`)),
-      eligibleSsn: entries(`eligibleSsn-${n}`) === true,
-      fullTimeStudent: entries(`fullTimeStudent-${n}`) === true,
-      permanentlyDisabled: entries(`permanentlyDisabled-${n}`) === true,
-      eitcQualifyingChild: entries(`eitcQualifyingChild-${n}`) === true,
-      childTaxCreditQualifyingChild: entries(`childTaxCreditQualifyingChild-${n}`) === true,
-      otherDependentCreditEligible: entries(`otherDependentCreditEligible-${n}`) === true,
-      ...(known?.okSalesResident !== undefined && { okSalesResident: known.okSalesResident }),
-      ...(known?.neParentOrLegalGuardian !== undefined && { neParentOrLegalGuardian: known.neParentOrLegalGuardian }),
-      ...(known?.neQualifyingCareProgram !== undefined && { neQualifyingCareProgram: known.neQualifyingCareProgram }),
-      ...(known?.dcChildCare && { dcChildCare: known.dcChildCare }),
+      ...(Object.fromEntries(facts.map(key => [key, entries(`${key}-${n}`) === true])) as Record<Fact, boolean>),
     };
   });
-  const unit = { ...base, filingStatus, adults, dependents };
-  if (filingStatus !== base.filingStatus) delete unit.caRenterEligible;
-  if (!adults.some(a => a.id === unit.defaultPremiumPayerId)) delete unit.defaultPremiumPayerId;
+  const unit = { ...base, adults, dependents };
+  setFilingStatus(unit, filingStatus);
   syncDependentCareWithFilingUnit(base, unit);
   return unit;
 }

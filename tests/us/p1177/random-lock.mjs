@@ -91,7 +91,31 @@ const kinds = {
     ],
     care: { "dependent-1": { age: "8", paid: "3000" }, "dependent-2": { age: "12", paid: "2500" } },
   }),
+  "rent payers": () => ({
+    home: "US-DC",
+    topic: "Home",
+    filing: joint,
+    adults: [
+      { id: "adult-1", wages: "24500", age: "70", ssn: true },
+      { id: "adult-2", wages: "24900", age: "69", ssn: true },
+    ],
+    kids: [],
+    payers: { eligible: ["adult-1", "adult-2"], share: { id: "adult-1", monthly: "175" } },
+  }),
 };
+/** Links and saves can hold any text as an id. Two of three households have such people. */
+const otherIds = [
+  {},
+  { "adult-1": "1", "adult-2": "single", "dependent-1": "kid a", "dependent-2": "kid b" },
+  { "adult-2": "adult-9007199254740991", "dependent-1": "annualTaxableSpending", "dependent-2": "0" },
+];
+const household = (kind, variant) =>
+  JSON.parse(JSON.stringify(kinds[kind]()), (_, value) => {
+    const rename = text => otherIds[variant][text] ?? text;
+    if (typeof value === "string") return rename(value);
+    if (!value || typeof value !== "object" || Array.isArray(value)) return value;
+    return Object.fromEntries(Object.entries(value).map(([key, item]) => [rename(key), item]));
+  });
 
 function address(h) {
   const care = h.kids.filter(({ id }) => h.care?.[id]);
@@ -101,6 +125,12 @@ function address(h) {
     employment: "ordinary-covered-private-sector",
     tenure: "owner",
     household: { annualTaxableSpending: 0, annualMiles: 0 },
+    ...(h.payers && {
+      tenure: "renter",
+      housingSubsidyStatus: "unsubsidized",
+      household: { annualTaxableSpending: 0, annualMiles: 0, monthlyQualifyingRent: 1500, qualifyingRentMonths: 12 },
+      homeOverrides: { home: "US-DC", year: 2026, dcScheduleH: claimOf(h.payers) },
+    }),
     ...(h.share !== undefined && {
       nhHomesteadRelief: { assessedValueAfterExemptions: 200000, qualifyingHomesteadPercent: Number(h.share) },
     }),
@@ -110,12 +140,12 @@ function address(h) {
     filingUnit: {
       filingStatus: h.filing,
       eligibleForFilingStatus: true,
-      adults: h.adults.map(({ id, wages, age, ssn, disabled }) => ({
+      adults: h.adults.map(({ id, wages, age, ssn, disabled }, i) => ({
         id,
         age: Number(age),
         eligibleSsn: ssn,
         grossAnnualWages: Number(wages),
-        ...(id === "adult-1" && { annualHealthPremium: 0 }),
+        ...(i === 0 && { annualHealthPremium: 0 }),
         ...(disabled && { hiDisability: disabled === "true" }),
         ...(h.benefits && {
           socialSecurityBenefits: { gross: Number(h.benefits.gross), taxable: Number(h.benefits.taxable) },
@@ -159,6 +189,11 @@ const scheduleOf = ({ birth, subsidy, claimant, mode, month, paid, facility }) =
         : [{ serviceMonth: Number(month), qualifiedDcFacility: facility === "true", amountPaid: Number(paid) }],
   }),
 });
+const claimOf = ({ claimant, eligible, share }) => ({
+  ...(claimant && { claimantId: claimant }),
+  ...(eligible && { eligibleClaimantIds: eligible }),
+  ...(share && { rentShare: { id: share.id, monthly: Number(share.monthly) } }),
+});
 /** What a link or device save says, in the same words whoever wrote it. */
 function facts(s) {
   const { filingUnit: u } = s;
@@ -185,6 +220,11 @@ function facts(s) {
       certified: u.neForm7203CertifiedChildIds ?? null,
       care: (u.dependentCare?.persons ?? []).map(p => [p.personId, p.ageAtCare, p.netExpenses]),
       share: s.nhHomesteadRelief?.qualifyingHomesteadPercent ?? null,
+      payers: {
+        claimant: s.homeOverrides?.dcScheduleH?.claimantId ?? null,
+        eligible: s.homeOverrides?.dcScheduleH?.eligibleClaimantIds ?? null,
+        share: s.homeOverrides?.dcScheduleH?.rentShare ?? null,
+      },
     }),
   );
 }
@@ -206,8 +246,8 @@ class Model {
     this.used = new Set([...household.adults, ...household.kids].map(p => p.id));
   }
   valid() {
-    const { adults, kids, benefits, share, care = {}, schedule, counted } = this.work;
-    if (schedule || counted !== undefined) return false;
+    const { adults, kids, benefits, share, care = {}, schedule, counted, split } = this.work;
+    if (schedule || counted !== undefined || split !== undefined) return false;
     if (!adults.every(a => whole(a.wages) && whole(a.age, 120))) return false;
     if (!kids.every(k => whole(k.age, 120) && whole(k.months, 12))) return false;
     if (benefits) {
@@ -249,6 +289,13 @@ class Model {
     this.typing = undefined;
     if (box) this.finish(box.control, box.text);
   }
+  /** The controls after the box that is being typed in has been left. */
+  left() {
+    const after = Object.assign(new Model(this.done), { ...this, work: structuredClone(this.work) });
+    after.groups = new Set(this.groups);
+    after.leave();
+    return controls(after);
+  }
   undo() {
     this.typing = undefined;
     this.refused = false;
@@ -266,6 +313,10 @@ class Model {
         work.certified = work.certified.filter(other => other !== id);
         if (!work.certified.length) delete work.certified;
       }
+      // The list of payers and the claimant go on naming whoever left, so that the page asks again.
+      if (work.payers?.share?.id === id) delete work.payers.share;
+      // Without a child nobody has answered the certificate question, not even with No.
+      if (!work.kids.length) delete work.certified;
     }
     while (this.work[list].length < size) this.work[list].push(create());
   }
@@ -368,7 +419,46 @@ function controls(m) {
         v => (mine.paid = v),
       );
     });
-  if (work.home === "US-DC")
+  if (work.payers) {
+    // Whoever is choosing sees the finished household's people.
+    const { adults, payers } = m.done;
+    const known = id => adults.some(a => a.id === id);
+    const people = adults.map(a => `adult:${a.id}`);
+    const { claimant, eligible, share } = payers;
+    add(
+      "topic-dcClaimant",
+      "list",
+      "claimant",
+      claimant ? (known(claimant) ? `adult:${claimant}` : "saved") : "",
+      ["", ...people],
+      v => {
+        delete work.payers.claimant;
+        if (v) work.payers.claimant = v.slice(6);
+      },
+    );
+    const all = eligible?.length > 1 ? "all" : eligible?.length ? `adult:${eligible[0]}` : "none";
+    add(
+      "topic-dcEligible",
+      "list",
+      "payers",
+      eligible ? (eligible.every(known) ? all : "saved") : "",
+      ["", "none", ...people, ...(adults.length > 1 ? ["all", "all"] : [])],
+      v => {
+        if (v !== "all") delete work.payers.share;
+        delete work.payers.eligible;
+        if (v) work.payers.eligible = v === "none" ? [] : v === "all" ? work.adults.map(a => a.id) : [v.slice(6)];
+      },
+    );
+    if (eligible?.length === 2 && adults.length === 2)
+      add("topic-dcRentShare", "text", "split", work.split ?? share?.monthly ?? "", ["175", "900", "x", ""], v => {
+        delete work.split;
+        const { id } = adults[adults.findIndex(a => a.id === share?.id) === 1 ? 1 : 0];
+        if (v && !whole(v)) work.split = v;
+        else if (v) work.payers.share = { id, monthly: v };
+        else delete work.payers.share;
+      });
+  }
+  if (work.home === "US-DC" && work.schedules)
     m.done.kids.forEach(({ id, age, childTaxCreditQualifyingChild }, i) => {
       if (Number(age) > 3 || !childTaxCreditQualifyingChild || !work.kids.some(kid => kid.id === id)) return;
       const blank = { birth: "", subsidy: "", claimant: "", mode: "" };
@@ -399,7 +489,7 @@ function controls(m) {
 async function play(page, seed, log, totalOf) {
   const r = randomFrom(seed);
   const names = Object.keys(kinds);
-  const m = new Model(kinds[names[seed % names.length]]());
+  const m = new Model(household(names[seed % names.length], Math.floor(seed / names.length) % otherIds.length));
   const start = address(m.done);
   await page.goto("about:blank");
   await page.goto(start);
@@ -516,7 +606,11 @@ async function play(page, seed, log, totalOf) {
       await page.touchscreen.tap(...point);
       // The click of a tap follows on its own.
       await page.waitForTimeout(60);
-    } else await page.mouse.click(...point);
+    } else {
+      await page.mouse.click(...point);
+      // The page saves once the click has landed. The click can come after the mouse is up.
+      await page.waitForTimeout(30);
+    }
     pressed = Date.now();
     if (control && m.typing?.control.id === control.id) return true;
     resumed = false;
@@ -555,6 +649,11 @@ async function play(page, seed, log, totalOf) {
       log.push(`choose ${value} in ${control.id}`);
       // Playwright only chooses from lists that are open for editing. A press on a locked one does nothing.
       if (locked && !m.typing) return check();
+      // Nor can anyone choose from a list that leaves with the box that they were typing in, only press it.
+      if (!m.left().some(c => c.id === control.id)) {
+        await press(box(control.id), { control });
+        return check();
+      }
       await page.evaluate(
         ([id, value]) => {
           const list = document.getElementById(id);
@@ -638,7 +737,8 @@ async function play(page, seed, log, totalOf) {
       assert.equal(status, m.refused ? "Link copied without the unfinished entry" : "Link copied");
     },
     async "Back from another household"() {
-      const other = address({ ...kinds.spouse(), filing: "single", adults: [kinds.spouse().adults[0]] });
+      const [first] = kinds.spouse().adults;
+      const other = address({ ...kinds.spouse(), filing: "single", adults: [{ ...first, wages: "47123" }] });
       await page.goto(other);
       await settled();
       assert.equal(await page.locator("#us-unfinished").count(), 0, "another household has nothing unfinished");

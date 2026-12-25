@@ -3,6 +3,7 @@ import { $ } from "../../../ui/dom.ts";
 import { pruneDcDisabilityClaimants, type UsScenario } from "../../contracts/household.ts";
 import { jurisdictionSchema } from "../../contracts/values.ts";
 import type { TextBoxes } from "../boxes.ts";
+import { personGroup } from "../people.ts";
 import {
   applyCareDraft,
   type CareDraft,
@@ -94,12 +95,13 @@ export interface TopicEdits {
   dcUnapplied?: { id: string; text: DcCareText };
 }
 
-/** `drawn` runs after each redraw, whose new controls may have to be locked. */
+/** `drawn` runs after each redraw, whose new controls may have to be locked. `newCareId` is for another care person. */
 export function topicEditor(
   root: HTMLElement,
   boxes: TextBoxes,
   update: (edited?: HTMLElement) => void,
   drawn: () => void,
+  newCareId: (used: string[]) => string,
 ) {
   root.innerHTML = `<style>${css}</style><div class="us-topic-toolbar">
     <label>Topic <select id="us-topic"></select></label>
@@ -121,8 +123,6 @@ export function topicEditor(
   let lastUnit: UsScenario["filingUnit"] | undefined;
   let lastScenario: UsScenario;
   let lastEstimate: TopicEstimate | undefined;
-  /** Undo returns to a household that needs no new estimate. */
-  let undone: TopicEstimate | undefined;
   // Keep conditional inputs mounted between an edit and the worker's reply.
   const noOkRelief: TopicEstimate["okRelief"] = { gaps: [], sales: false, property: false };
   let okRelief = noOkRelief;
@@ -137,8 +137,6 @@ export function topicEditor(
   let clearCareClaim = false;
   /** Schedule ELC entries that haven't been applied. */
   let dcUnapplied: TopicEdits["dcUnapplied"];
-  /** The highest number that a removed person's id had. */
-  let retired = 0;
   /** The default last filled into each box. */
   const prefills = new WeakMap<HTMLInputElement, string>();
   const rowOf = new WeakMap<Element, FieldRow>();
@@ -298,7 +296,7 @@ export function topicEditor(
   /** The group that a field is finished with. */
   function groupOf(id: string, unit: UsScenario["filingUnit"]) {
     const care = pitCgPerson(id, unit);
-    if (care) return `care:${care}`;
+    if (care) return personGroup("care", care);
     if (id.startsWith("orWbf")) return id.replace(/^\w+/, "orWbf");
     if (id.startsWith("socialSecurity")) return `social-security ${id.replace(/.*-/, "retirement-")}`;
     if (view.topic === "Retirement" && /-\d+$/.test(id)) return id.replace(/.*-/, "retirement-");
@@ -364,7 +362,7 @@ export function topicEditor(
     person.onchange = () => {
       const chosen = person.value;
       edit((draft, at) => {
-        draft.rows = reassignCareDraftRow(lastScenario.filingUnit, draft.rows, at, chosen, retired);
+        draft.rows = reassignCareDraftRow(lastScenario.filingUnit, draft.rows, at, chosen, newCareId);
         card.dataset.person = draft.rows[at].personId;
       });
     };
@@ -408,7 +406,7 @@ export function topicEditor(
     return Object.assign(card, {
       show(n: number, entry: CareDraftRow, options: [string, string][], tip: string) {
         card.dataset.person = entry.personId;
-        card.dataset.group = `care:${entry.personId}`;
+        card.dataset.group = personGroup("care", entry.personId);
         legend.textContent = `Care person ${n}`;
         origin.id = `us-topic-care-person-${n}-origin`;
         remove.setAttribute("aria-label", `Remove care person ${n}`);
@@ -697,7 +695,7 @@ export function topicEditor(
         const next = currentCareDraft(lastScenario);
         if (next.rows.length >= maxCarePersons) return;
         const replacingLegacy = Boolean(lastScenario.filingUnit.paScheduleDC);
-        const added = nextCarePerson(lastScenario.filingUnit, next.rows, replacingLegacy, retired);
+        const added = nextCarePerson(lastScenario.filingUnit, next.rows, replacingLegacy, newCareId);
         next.rows.push(added);
         if (replacingLegacy) next.legacyPending = true;
         carePending = next;
@@ -890,10 +888,9 @@ export function topicEditor(
   }
 
   return {
-    restore(saved: TopicView | undefined, seededTenure: boolean, retiredId = 0) {
+    restore(saved: TopicView | undefined, seededTenure: boolean) {
       view = viewSchema.parse(saved ?? {});
       tenureDefault = seededTenure;
-      retired = retiredId;
       discard();
       clearDcCareForms();
       lastHome = undefined;
@@ -959,15 +956,14 @@ export function topicEditor(
       if (s.homeOverrides && Object.keys(s.homeOverrides).length === 2) delete s.homeOverrides;
       return s;
     },
-    accept(s: UsScenario, retiredId = 0) {
+    /** `estimate` is this household's, if the page shows it already. */
+    accept(s: UsScenario, estimate?: TopicEstimate) {
       const edits = new Map(pending);
       const from = lastUnit ?? s.filingUnit;
       if (pending.has("tenure")) tenureDefault = !pending.get("tenure");
-      retired = retiredId;
       discard();
       renumberRows(id => pitCgMovedId(id, from, s.filingUnit, edits));
-      render(s, undone);
-      undone = undefined;
+      render(s, estimate);
     },
     /** Show the last accepted household in the current view, with the refused text still in its box. */
     refuse() {
@@ -980,7 +976,6 @@ export function topicEditor(
       discard();
       clearDcCareForms();
       view = structuredClone(saved);
-      undone = lastEstimate;
     },
     get edits(): TopicEdits | undefined {
       if (!pending.size && !carePending && !clearCareClaim && !dcCarePending && !dcUnapplied) return undefined;
@@ -1006,12 +1001,11 @@ export function topicEditor(
       return field.choices?.find(([value]) => value === text)?.[1] ?? text;
     },
     /** Open the care person's card, whose age during care goes with their year-end age. */
-    showCareAge(personId: string) {
+    showCareAge(group: string) {
       view.topic = "Dependent care";
       if (!view.advanced.includes(view.topic)) view.advanced.push(view.topic);
       update();
-      const card = container.querySelector<HTMLElement>(`[data-person="${CSS.escape(personId)}"]`);
-      card?.querySelector<HTMLInputElement>("input")?.focus();
+      container.querySelector<HTMLElement>(`[data-group="${CSS.escape(group)}"] input`)?.focus();
     },
     render,
     get view() {

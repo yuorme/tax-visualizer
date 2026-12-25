@@ -66,10 +66,10 @@ export function nextCarePerson(
   unit: FilingUnit,
   existing: readonly CareDraftRow[],
   blankExpenses = false,
-  retired = 0,
+  newId = (used: string[]) => newPersonId("care-person", unit, { used }),
 ): CareDraftRow {
-  const used = new Set(existing.map(r => r.personId));
-  const unusedDependent = unit.dependents.find(d => !used.has(d.id));
+  const used = existing.map(r => r.personId);
+  const unusedDependent = unit.dependents.find(d => !used.includes(d.id));
   const netExpenses = blankExpenses ? "" : "0";
   if (unusedDependent) {
     return {
@@ -80,7 +80,7 @@ export function nextCarePerson(
     };
   }
   return {
-    personId: newPersonId("care-person", unit, { used, retired }),
+    personId: newId(used),
     ageAtCare: "",
     netExpenses,
     incapableOfSelfCare: false,
@@ -93,7 +93,7 @@ export function reassignCareDraftRow(
   rows: readonly CareDraftRow[],
   index: number,
   chosen: string,
-  retired = 0,
+  newId = (used: string[]) => newPersonId("care-person", unit, { used }),
 ): CareDraftRow[] {
   const next = rows.map(row => ({ ...row }));
   const row = next[index];
@@ -104,8 +104,7 @@ export function reassignCareDraftRow(
   delete row.itemizedSumText;
   row.incapableOfSelfCare = false;
   if (isOtherSentinel(chosen)) {
-    const used = new Set(next.filter((_, j) => j !== index).map(r => r.personId));
-    row.personId = newPersonId("care-person", unit, { used, retired });
+    row.personId = newId(next.filter((_, j) => j !== index).map(r => r.personId));
     row.ageAtCare = "";
   } else {
     row.personId = chosen;
@@ -173,7 +172,7 @@ function parseCarePersons(unit: FilingUnit, rows: readonly CareDraftRow[]): Care
   const persons: CarePerson[] = [];
   for (const [index, row] of rows.entries()) {
     const n = index + 1;
-    const personId = row.personId.trim();
+    const { personId } = row;
     if (!personId || isOtherSentinel(personId)) {
       throw new FieldError(`care-person-${n}`, `Choose care person ${n}.`);
     }
@@ -334,22 +333,23 @@ export function careAgeProblem(unit: FilingUnit) {
   }
 }
 
+/** Whose care counts: nobody who has left, and the spouses only on a joint return. */
+function claimable(previous: FilingUnit, next: FilingUnit) {
+  const ids = (unit: FilingUnit) => [...unit.adults, ...unit.dependents].map(({ id }) => id);
+  const removed = ids(previous).filter(id => !ids(next).includes(id));
+  if (next.adults.length !== 2) removed.push(...next.adults.map(({ id }) => id));
+  return ({ personId }: { personId: string }) => !removed.includes(personId);
+}
+
 /** Remove the care entries of household members who have left. */
 export function syncDependentCareWithFilingUnit(previous: FilingUnit, next: FilingUnit) {
   const care = next.dependentCare;
   if (!care) return;
-  const previousMemberIds = new Set([...previous.adults.map(a => a.id), ...previous.dependents.map(d => d.id)]);
-  const nextMemberIds = new Set([...next.adults.map(a => a.id), ...next.dependents.map(d => d.id)]);
-  const removedIds = new Set([...previousMemberIds].filter(id => !nextMemberIds.has(id)));
-  const disallowedAdultIds = next.adults.length !== 2 ? new Set(next.adults.map(a => a.id)) : new Set<string>();
-  const updatedPersons = care.persons.filter(
-    ({ personId }) => !removedIds.has(personId) && !disallowedAdultIds.has(personId),
-  );
-  const updated: CareClaim = { ...care, persons: updatedPersons };
+  const updated: CareClaim = { ...care, persons: care.persons.filter(claimable(previous, next)) };
   if (
     next.meCareProviderExpenses &&
-    (updatedPersons.length !== care.persons.length ||
-      updatedPersons.some(person => {
+    (updated.persons.length !== care.persons.length ||
+      updated.persons.some(person => {
         const before = previous.dependents.find(d => d.id === person.personId);
         const after = next.dependents.find(d => d.id === person.personId);
         // Form 2441 residence can change at the first birthday even with the same service age.
@@ -366,14 +366,5 @@ export function syncDependentCareWithFilingUnit(previous: FilingUnit, next: Fili
 }
 
 /** Synchronize in-progress care draft rows when household dependents or filing status change in the top form. */
-export function syncCareDraftRows(
-  previous: FilingUnit,
-  next: FilingUnit,
-  rows: readonly CareDraftRow[],
-): CareDraftRow[] {
-  const previousMemberIds = new Set([...previous.adults.map(a => a.id), ...previous.dependents.map(d => d.id)]);
-  const nextMemberIds = new Set([...next.adults.map(a => a.id), ...next.dependents.map(d => d.id)]);
-  const removedIds = new Set([...previousMemberIds].filter(id => !nextMemberIds.has(id)));
-  const disallowedAdultIds = next.adults.length !== 2 ? new Set(next.adults.map(a => a.id)) : new Set<string>();
-  return rows.filter(row => !removedIds.has(row.personId) && !disallowedAdultIds.has(row.personId));
-}
+export const syncCareDraftRows = (previous: FilingUnit, next: FilingUnit, rows: readonly CareDraftRow[]) =>
+  rows.filter(claimable(previous, next));

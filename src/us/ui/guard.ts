@@ -14,7 +14,7 @@ export function putAfter(place: Element, el: Element) {
 export function editGuard(roots: readonly HTMLElement[], undo: () => void, show: (group: string) => void) {
   const bar = document.createElement("div");
   bar.id = "us-unfinished";
-  bar.innerHTML = `<p></p><button type="button" class="linkbtn" id="us-unfinished-show"></button>
+  bar.innerHTML = `<p></p><button type="button" class="linkbtn" id="us-unfinished-show">Show age during care</button>
     <button type="button" id="us-undo" data-undo>Undo</button>`;
   const [text, showButton, undoButton] = bar.children as unknown as [HTMLElement, HTMLButtonElement, HTMLButtonElement];
   undoButton.onclick = undo;
@@ -74,8 +74,8 @@ export function editGuard(roots: readonly HTMLElement[], undo: () => void, show:
       value?: string;
       lock: boolean;
       canUndo: boolean;
-      /** A linked box on another card, which the visitor can open from here. */
-      elsewhere?: { group: string; label: string };
+      /** The group of an age during care on another card, which the visitor can open from here. */
+      elsewhere?: string;
       place: () => HTMLElement | undefined;
     }) {
       const { name, value, elsewhere } = options;
@@ -86,10 +86,7 @@ export function editGuard(roots: readonly HTMLElement[], undo: () => void, show:
       locked = options.lock;
       ({ place } = options);
       showButton.hidden = !elsewhere;
-      if (elsewhere) {
-        showButton.textContent = `Show ${elsewhere.label}`;
-        showButton.onclick = () => show(elsewhere.group);
-      }
+      showButton.onclick = () => show(elsewhere ?? "");
       undoButton.hidden = !options.canUndo;
       undoButton.setAttribute("aria-label", `Undo ${name}`);
       sweep();
