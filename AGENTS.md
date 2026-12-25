@@ -1,6 +1,6 @@
 # Provincial Tax Compare
 
-This static household tax comparison app builds to one self-contained HTML file. See README.md for layout,
+This static household tax comparison app builds to `index.html` (Canada) and one US script. See README.md for layout,
 [commands](docs/agents/commands.md) for common tasks, GitHub Issues for work, `docs/SCOPE.md` for decisions
 and `docs/verification/` for evidence. Claude Code loads these rules via `CLAUDE.md`. Roles live in `docs/agents/`.
 
@@ -43,7 +43,8 @@ Agent shells use `fnm exec --using=26 <cmd>` (system Node v16). Install exact pi
 ## UI conventions
 - Must work at 375 px and 430 px wide with no sideways scrolling, in light and dark mode.
 - Explanations go in info tooltips, not visible hint text. Chart columns use two-letter codes.
-- Keep the page a single self-contained file (it's also published as an artifact).
+- Keep the page to two files that work offline from a folder and as an artifact: `index.html` with Canada, and one US
+  script that loads only when the US view opens (#1218). Stay under CI's size limit for each (`npm run size`).
 
 ## Roles
 The **orchestrator** (the main session) scopes issues, dispatches, runs reviews, queues merges and writes retros.
