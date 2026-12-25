@@ -35,7 +35,9 @@ function line(identity: TaxLineIdentity, amount: ResolvedInput<"USD/year">): Tax
           status: "missing",
           reason: amount.reason,
           ...(amount.gaps && { gaps: amount.gaps }),
-          ...(amount.path && { gaps: [{ path: amount.path, reason: amount.reason }] }),
+          // The property line itself stands for its bill.
+          ...(amount.path &&
+            amount.path !== "annualPropertyBill" && { gaps: [{ path: amount.path, reason: amount.reason }] }),
         }
       : { ...identity, status: "inapplicable", reason: amount.reason, evidence: [amount.evidence] };
   }
