@@ -700,16 +700,17 @@ function save() {
 
 $("copy-link").addEventListener("click", async () => {
   const url = shareUrl();
+  const note = countries.shareNote;
   try {
     await navigator.clipboard.writeText(url);
-    $("share-status").textContent = "Link copied";
+    $("share-status").textContent = `Link copied${note}`;
   } catch {
     $("share-fallback").hidden = false;
     const input = $<HTMLInputElement>("share-url");
     input.value = url;
     input.focus();
     input.select();
-    $("share-status").textContent = "Select and copy the link";
+    $("share-status").textContent = `Select and copy the link${note && `. It is${note}`}`;
   }
 });
 window.addEventListener("hashchange", () => {

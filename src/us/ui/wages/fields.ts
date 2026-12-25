@@ -1,5 +1,6 @@
 import { $, must } from "../../../ui/dom.ts";
 import { type FilingUnit, filingUnitSchema, type UsScenario } from "../../contracts/household.ts";
+import { type Roster, setFilingStatus } from "../people.ts";
 import { syncDependentCareWithFilingUnit } from "../topics/care.ts";
 
 export const maxDependents = 6; // Editor capacity, independent of tax eligibility.
@@ -69,10 +70,8 @@ const newPerson: Record<string, Entry> = {
 };
 /** What a control starts with for a person who isn't in the household yet. */
 export const newEntry: Entries = name => newPerson[name.replace(/-\d+$/, "")];
-const facts = [...Object.keys(creditFacts), ...Object.keys(otherFacts)] as (
-  | keyof typeof creditFacts
-  | keyof typeof otherFacts
-)[];
+type Fact = keyof typeof creditFacts | keyof typeof otherFacts;
+const facts = [...Object.keys(creditFacts), ...Object.keys(otherFacts)] as Fact[];
 
 /** The accepted household as the form's controls hold it. */
 export function savedEntries({ home, filingUnit: unit }: UsScenario) {
@@ -144,14 +143,22 @@ function resizeRows(container: HTMLElement, length: number, add: (row: HTMLEleme
 const isCount = (entry: Entry): entry is number =>
   typeof entry === "number" && Number.isInteger(entry) && entry >= 0 && entry <= maxDependents;
 
-/** Show a row for each person. While the count is invalid the current rows stay, however many a link asks for. */
-export function showPeople(entries: Entries) {
-  resizeRows($("us-adults"), entries("filing") === "married-filing-jointly" ? 2 : 1, adultRow);
+/** How many people the entries ask for. While the count is invalid the current rows stay, however many a link asks for. */
+export function peopleAskedFor(entries: Entries) {
   const count = entries("count");
-  if (isCount(count)) resizeRows($("us-dependents"), count, dependentRow);
+  return {
+    adults: entries("filing") === "married-filing-jointly" ? 2 : 1,
+    ...(isCount(count) && { dependents: count }),
+  };
+}
+/** Show a row for each person. */
+export function showPeople({ adults, dependents }: Roster) {
+  resizeRows($("us-adults"), adults.length, adultRow);
+  resizeRows($("us-dependents"), dependents.length, dependentRow);
 }
 
-export function readFilingUnit(base: FilingUnit, entries: Entries): FilingUnit {
+/** Read the form over `base`, which no longer has anyone who has left. What the form doesn't show stays as it was. */
+export function readFilingUnit(base: FilingUnit, entries: Entries, roster: Roster): FilingUnit {
   function readNumber(key: string, name: string, max = Number.MAX_SAFE_INTEGER) {
     const entry = entries(key);
     if (typeof entry === "number" && Number.isSafeInteger(entry) && entry >= 0 && entry <= max) return entry;
@@ -159,57 +166,30 @@ export function readFilingUnit(base: FilingUnit, entries: Entries): FilingUnit {
     throw new Error(`Enter ${name}${max === Number.MAX_SAFE_INTEGER ? " of zero or more" : ` from 0 to ${max}`}.`);
   }
   const filingStatus = filingUnitSchema.shape.filingStatus.parse(entries("filing"));
-  const count = readNumber("count", "a whole number of dependents", maxDependents);
-  const ids = new Set([...base.adults, ...base.dependents].map(p => p.id));
-  function newId(prefix: string, n: number) {
-    while (ids.has(`${prefix}-${n}`)) n++;
-    const id = `${prefix}-${n}`;
-    ids.add(id);
-    return id;
-  }
-  const adults = Array.from({ length: filingStatus === "married-filing-jointly" ? 2 : 1 }, (_, i) => {
+  readNumber("count", "a whole number of dependents", maxDependents);
+  const adults = roster.adults.map((id, i) => {
     const n = i + 1;
     return {
-      ...base.adults[i],
-      id: base.adults[i]?.id ?? newId("adult", n),
+      ...base.adults.find(adult => adult.id === id),
+      id,
       grossAnnualWages: readNumber(`wages-${n}`, `annual wages for earner ${n}`),
       age: readNumber(`age-${n}`, `a whole-number age for earner ${n}`, maximumEditorAge),
       eligibleSsn: entries(`ssn-${n}`) === true,
     };
   });
-  const dependents = Array.from({ length: count }, (_, i) => {
+  const dependents = roster.dependents.map((id, i) => {
     const n = i + 1;
     return {
-      id: base.dependents[i]?.id ?? newId("dependent", n),
+      ...base.dependents.find(dependent => dependent.id === id),
+      id,
       age: readNumber(`dependent-age-${n}`, `a whole-number age for dependent ${n}`, maximumEditorAge),
       monthsInHome: readNumber(`months-${n}`, `whole months at home for dependent ${n}`, maximumMonths),
       relationship: dependentSchema.relationship.parse(entries(`relationship-${n}`)),
-      eligibleSsn: entries(`eligibleSsn-${n}`) === true,
-      fullTimeStudent: entries(`fullTimeStudent-${n}`) === true,
-      permanentlyDisabled: entries(`permanentlyDisabled-${n}`) === true,
-      eitcQualifyingChild: entries(`eitcQualifyingChild-${n}`) === true,
-      childTaxCreditQualifyingChild: entries(`childTaxCreditQualifyingChild-${n}`) === true,
-      otherDependentCreditEligible: entries(`otherDependentCreditEligible-${n}`) === true,
-      ...(base.dependents[i]?.okSalesResident !== undefined && {
-        okSalesResident: base.dependents[i].okSalesResident,
-      }),
-      ...(base.dependents[i]?.neParentOrLegalGuardian !== undefined && {
-        neParentOrLegalGuardian: base.dependents[i].neParentOrLegalGuardian,
-      }),
-      ...(base.dependents[i]?.neQualifyingCareProgram !== undefined && {
-        neQualifyingCareProgram: base.dependents[i].neQualifyingCareProgram,
-      }),
-      ...(base.dependents[i]?.dcChildCare && { dcChildCare: base.dependents[i].dcChildCare }),
+      ...(Object.fromEntries(facts.map(key => [key, entries(`${key}-${n}`) === true])) as Record<Fact, boolean>),
     };
   });
-  const unit = { ...base, filingStatus, adults, dependents };
-  if (filingStatus !== base.filingStatus) delete unit.caRenterEligible;
-  if (!adults.some(a => a.id === unit.defaultPremiumPayerId)) delete unit.defaultPremiumPayerId;
-  if (count < base.dependents.length && unit.nmPitRc?.qualifyingCare) {
-    const qualifyingCare = { ...unit.nmPitRc.qualifyingCare };
-    for (const child of base.dependents.slice(count)) delete qualifyingCare[child.id];
-    unit.nmPitRc = { ...unit.nmPitRc, qualifyingCare };
-  }
+  const unit = { ...base, adults, dependents };
+  setFilingStatus(unit, filingStatus);
   syncDependentCareWithFilingUnit(base, unit);
   return unit;
 }

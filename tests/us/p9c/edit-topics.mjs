@@ -705,8 +705,8 @@ async function exercise(page) {
   assert.equal(await origin("combinedSalesPercent"), "Default");
   await field("combinedSalesPercent").fill("101");
   assert.match(await page.locator("#us-form-error").textContent(), /0 to 100/);
-  assert.equal(await page.locator("#copy-link").isDisabled(), true);
-  assert.equal(await page.locator(".us-total").count(), 0);
+  assert.equal(await page.locator("#us-unfinished").count(), 1);
+  assert.equal(await page.locator("#us-estimate .us-total").count(), 1);
   await fill("combinedSalesPercent", 100);
   assert.equal(draft().homeOverrides.combinedSalesPercent, 100);
   await fill("combinedSalesPercent", 5);
@@ -1205,10 +1205,14 @@ async function exercise(page) {
   assert.match(await paBar.getAttribute("aria-label"), /Coverage gap/);
   await select("permanentlyDisabledUnableToWork", "false");
   assert.match(await paBar.getAttribute("aria-label"), /Estimated yearly tax \$1,856/);
-  // Keep an invalid entry when PA remains visible via the new home's default region.
+  // A move and a new region wait for an invalid entry, so it can't be lost or applied elsewhere.
   await field("householdIncomeLine13").fill("invalid");
-  await page.selectOption("#us-home", "US-NJ");
+  assert.equal(await page.locator("#us-home").isDisabled(), true);
+  assert.equal(await page.getByRole("radio", { name: "West", exact: true }).isDisabled(), true);
   assert.equal(await field("householdIncomeLine13").inputValue(), "invalid");
+  await page.click("#us-undo");
+  assert.equal(await field("householdIncomeLine13").inputValue(), "");
+  await page.selectOption("#us-home", "US-NJ");
   await region("West");
   assert.equal(await field("householdIncomeLine13").count(), 0);
   await region("Northeast");
@@ -1271,6 +1275,7 @@ async function exercise(page) {
   const okBill = "okComparisonPropertyBill";
   await field(okBill).fill("invalid");
   assert.equal(await field(okBill).getAttribute("aria-invalid"), "true");
+  await page.click("#us-undo");
   await region("West");
   assert.equal(await field(okBill).count(), 0);
   await region("South Central");
@@ -1312,6 +1317,7 @@ async function exercise(page) {
   assert.match(await nmBar.getAttribute("aria-label"), /Coverage gap/);
   await field(nmBill).fill("invalid");
   assert.equal(await field(nmBill).getAttribute("aria-invalid"), "true");
+  await page.click("#us-undo");
   await region("South Central");
   assert.equal(await field(nmBill).count(), 0);
   await region("West");

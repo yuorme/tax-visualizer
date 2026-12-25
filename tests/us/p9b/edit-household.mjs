@@ -446,8 +446,8 @@ try {
       assert.equal(draft().filingUnit.adults[1].grossAnnualWages, 41000);
       await page.fill("#us-dependent-age-1", "121");
       assert.match(await page.textContent("#us-form-error"), /age for dependent 1 from 0 to 120/);
-      assert.equal(await copy.isDisabled(), true);
-      assert.equal(await page.locator(".us-total").count(), 0);
+      assert.equal(await page.locator("#us-unfinished").count(), 1);
+      assert.equal(await page.locator("#us-estimate .us-total").count(), 1);
       await page.fill("#us-dependent-age-1", "120");
       await total("$15,570");
       assert.equal(draft().filingUnit.dependents[0].age, 120);
@@ -466,15 +466,15 @@ try {
       await total("$13,870");
       await page.fill("#us-count", "7");
       assert.match(await page.textContent("#us-form-error"), /dependents from 0 to 6/);
-      assert.equal(await copy.isDisabled(), true);
-      assert.equal(await page.locator(".us-total").count(), 0);
+      assert.equal(await page.locator("#us-unfinished").count(), 1);
+      assert.equal(await page.locator("#us-estimate .us-total").count(), 1);
       await page.fill("#us-count", "1");
       await page.fill("#us-age-2", "");
       assert.match(await page.textContent("#us-form-error"), /age for earner 2/);
       assert.equal(await page.getAttribute("#us-age-2", "max"), "120");
       await page.fill("#us-age-2", "121");
       assert.match(await page.textContent("#us-form-error"), /age for earner 2 from 0 to 120/);
-      assert.equal(await copy.isDisabled(), true);
+      assert.equal(await page.locator("#us-unfinished").count(), 1);
       await page.fill("#us-age-2", "120");
       await page.locator(".us-total").waitFor();
       assert.equal(draft().filingUnit.adults[1].age, 120);
@@ -540,7 +540,7 @@ try {
       await page.check("#us-ssn-1");
       await page.fill("#us-age-1", "24");
       await page.selectOption("#us-filing", "married-filing-jointly");
-      assert.equal(await copy.isDisabled(), true);
+      assert.equal(await page.locator("#us-unfinished").count(), 1);
       await page.fill("#us-wages-2", "5000");
       assert.match(await page.textContent("#us-form-error"), /age for earner 2/);
       await page.fill("#us-age-2", "24");

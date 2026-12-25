@@ -269,11 +269,13 @@ async function exercise(page, width, theme) {
   await ready(page, "incomplete");
   assert.equal(await page.getByRole("combobox", { name: "Earner 1 birth month" }).inputValue(), "");
 
-  // Invalid editor entries drop the comparison instead of leaving another household's numbers (both reviewers).
+  // A refused entry changes nothing here. The comparison stays with the last finished household, like the totals.
+  const pairText = await card.textContent();
   await page.locator("#us-wages-1").fill("");
-  await ready(page, "stale");
-  assert.equal(await page.locator("#us-pair-table").count(), 0);
+  await page.locator("#us-unfinished").waitFor();
+  assert.equal(await card.textContent(), pairText);
   await page.locator("#us-wages-1").fill("6040");
+  await page.locator("#us-unfinished").waitFor({ state: "detached" });
   await ready(page, "incomplete");
 
   // Editor states P11 rejects are listed, never an error (Neon): head of household without a child, and an owner's
