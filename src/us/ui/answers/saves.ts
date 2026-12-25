@@ -1,9 +1,10 @@
 import { z } from "zod";
 import { supportedVersion } from "../../../ui/country/fragment.ts";
 import { defaultUsScenario, readUsDraft, restoreUsScenario, usScenarioHash } from "../../../ui/country/us-scenario.ts";
-import type { UsScenario } from "../../contracts/household.ts";
+import { retainKansasReceipt, type UsScenario } from "../../contracts/household.ts";
+import { openedScenario } from "../wages/draft.ts";
 import { care } from "./owners.ts";
-import { at, type Field, isBox } from "./paths.ts";
+import { at, drop, type Field, isBox } from "./paths.ts";
 
 /** What a link carries: the accepted household, and the starting values nobody has typed. */
 export interface Linked {
@@ -55,7 +56,31 @@ export function linkOf({ household, assumed }: Linked) {
   return hash;
 }
 
-function linked(household: UsScenario, names: readonly string[]): Linked {
+/** The household as the page opens it: whole dollars, and answers from older links in the places the page now edits. */
+function opened(raw: UsScenario) {
+  const household = structuredClone(raw);
+  const { filingUnit, homeOverrides } = household;
+  const { adults } = filingUnit;
+  retainKansasReceipt(household);
+  const tree = { household, rows: {} };
+  drop(tree, "homeOverrides/ksHomestead/federalEitcReceived");
+  for (const place of ["pa1000", "nhHomesteadRelief"] as const) {
+    if (homeOverrides?.[place]) Object.assign(household, { [place]: homeOverrides[place] });
+    drop(tree, `homeOverrides/${place}`);
+  }
+  if (filingUnit.vtVeteran === false || adults.length === 1) {
+    for (const adult of adults) adult.vtVeteran ??= filingUnit.vtVeteran;
+    delete filingUnit.vtVeteran;
+  }
+  try {
+    return openedScenario(restoreUsScenario(JSON.parse(JSON.stringify(household))));
+  } catch {
+    return openedScenario(raw);
+  }
+}
+
+function linked(raw: UsScenario, names: readonly string[]): Linked {
+  const household = opened(raw);
   const places = linkPlaces(household);
   return { household, assumed: names.flatMap(name => places.get(name) ?? []) };
 }

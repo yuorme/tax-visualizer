@@ -22,7 +22,8 @@ const pa1000 = {
   tenure: "landlordPaidTaxOrPilt supplementalCityResident qualifyingRentPaid",
   "bill:PA": "qualifyingPropertyTaxPaid",
 };
-const nhParcel = "assessedValueAfterExemptions qualifyingHomesteadPercent equalizationRatio stateEducationTaxPerThousand";
+const nhParcel =
+  "assessedValueAfterExemptions qualifyingHomesteadPercent equalizationRatio stateEducationTaxPerThousand";
 
 export const table: ReadonlyMap<Field, readonly string[]> = new Map([
   ...under("", {
@@ -57,9 +58,11 @@ export const table: ReadonlyMap<Field, readonly string[]> = new Map([
       nycCareResidence nycCareResidence/{status cityTax residentIncomeShare} njFirstWorkerExcludedCareBenefits
       maForm1/{paidOverHalfHomeUpkeep assessedSpouseCount exclusionSource} mnRenterDisabled wiHomesteadDisabled
       wiFirstSpouseCareWageAddition scFirstSpouseCareWageAddition ar2441/firstSpouseWageAddition njSpecialExclusion
-      ctRailroadRemainder vtVeteran meDisabledVeteran mdPensionDisability mdRtcEligible mdRtcIncome azTitleXvi
+      ctRailroadRemainder meDisabledVeteran mdPensionDisability mdRtcEligible mdRtcIncome azTitleXvi
       azPtcHouseholdIncome nmPitRc/pensionBasis
       dependentCare/deemedEarningsMonths/#/{workerId month actualEarnedIncome reason}`,
+    // One answer for the couple gives way to an answer about either spouse.
+    "adults ~adults/*/vtVeteran": "vtVeteran",
     "adults children": "maForm1/allQualifyingPeopleIdentified",
     children: "riPartialMonthMember",
     "adults !pension": "orRetirementHouseholdIncome",
@@ -189,7 +192,15 @@ function under(start: Field, rows: Record<string, string>, always = ""): [Field,
     return mark + (key.startsWith("/") ? key.slice(1) : start + key) + values;
   };
   const each = (names: string) =>
-    list(names.replace(/(\S*)\{([^}]*)\}/g, (_, section, inner) => ` ${list(inner).map(name => section + name).join(" ")}`));
+    list(
+      names.replace(
+        /(\S*)\{([^}]*)\}/g,
+        (_, section, inner) =>
+          ` ${list(inner)
+            .map(name => section + name)
+            .join(" ")}`,
+      ),
+    );
   return Object.entries(rows).flatMap(([ends, names]) =>
     each(names).map((name): [Field, string[]] => [start + name, list(ends + always).map(full)]),
   );

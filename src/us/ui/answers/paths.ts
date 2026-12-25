@@ -48,6 +48,9 @@ function schemasAt(keys: readonly string[]) {
   return found;
 }
 
+export const accepts = (field: Field, value: unknown) =>
+  schemasAt(keysOf(field)).some(schema => z.core.safeParse(schema, value).success);
+
 const elementsAt = (keys: readonly string[]) =>
   schemasAt(keys).flatMap(schema => {
     const { element } = definition(schema);
@@ -175,8 +178,8 @@ const kept = new Set(["household", "filingUnit", "adults", "dependents"]);
 function isEmpty(value: unknown, key: string) {
   if (Array.isArray(value)) return !value.length;
   if (!isBox(value)) return false;
+  if (key === "homeOverrides") return Object.keys(value).every(name => name === "home" || name === "year");
   const left = Object.keys(value).length;
-  if (key === "homeOverrides") return left === 2;
   return !left || (left === 1 && Array.isArray(value.persons) && !value.persons.length);
 }
 
