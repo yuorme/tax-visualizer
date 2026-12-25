@@ -179,8 +179,12 @@ export function stateResult(scenario: UsScenario, result: HouseholdJurisdictionR
         parts.local.push(-line.guessed);
       }
     // West Virginia lowers a disabled owner's bill. Only an entered bill already shows it.
-    const disability = incomeTax.gaps.some(gap => gap.path === "wvDisabled");
-    if (disability && tax.lines.some(l => l.category === "property" && l.status === "estimated")) {
+    const disability = scenario.filingUnit.adults.some(a => a.wvDisabled === undefined);
+    if (
+      jurisdiction === "US-WV" &&
+      disability &&
+      tax.lines.some(l => l.category === "property" && l.status === "estimated")
+    ) {
       waits.add("property");
       parts.property = [];
     }

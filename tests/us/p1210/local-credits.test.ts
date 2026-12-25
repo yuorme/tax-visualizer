@@ -130,6 +130,47 @@ test("Ohio: the $50 senior credit and the credit for a workplace district are lo
   listed(priced(s), [city]);
 });
 
+test("Ohio: the senior credit stops at each district's own tax on $1,000", () => {
+  const s = resident("US-OH", { wages: [1000], adultAge: 67 });
+  s.filingUnit.ohPriorLumpSumDistributionCredit = false;
+  // The $2,400 exemption leaves no income for a traditional district. An earned-income district taxes $1,000 at its
+  // rate, in whole dollars. That is $20 at most, so the credit cancels all of it and never reaches $50.
+  const credited =
+    10450 * 3 + // 0.25%
+    38470 * 5 + // 0.5%
+    244535 * 8 + // 0.75%
+    379907 * 10 + // 1%
+    90553 * 13 + // 1.25%
+    143441 * 15 + // 1.5%
+    23420 * 18 + // 1.75%
+    24306 * 20; // 2%
+  const row = priced(s);
+  const senior = row.credits.find(c => c.id === "oh-school-district-senior-credit");
+  assert.equal(senior?.line, "local");
+  cent(senior?.amount ?? 0, credited / 11900510, "the part applied");
+  // At 40 the same districts collect what the credit cancels at 67.
+  s.filingUnit.adults[0].age = 40;
+  cent((priced(s).ledger.local.amount ?? 0) - (row.ledger.local.amount ?? 0), credited / 11900510, "tax cancelled");
+});
+
+test("Kentucky: Camargo's fee cancels only its own amount of the county fee in the year of a 65th birthday", () => {
+  // Both exempt $10,000 of pay from 65, but Montgomery County goes by the age on January 1 and Camargo by the age at
+  // year-end. The county charges 2% of $32,000, or $640. Camargo charges 2% of $22,000, or $440, and $200 stays due.
+  const others =
+    (587 + 1565 + 963 + 7270 + 18453 + 852) * 320 + // 1% county fee
+    (2231 + 1262 + 19428 + 989) * 160 + // 0.5%
+    2137 * 640; // Jeffersonville has no exemption, so its 2% cancels the whole county fee
+  const s = resident("US-KY", { wages: [32000], adultAge: 65 });
+  const at = (age: number, camargo: number) => {
+    s.filingUnit.adults[0].age = age;
+    listed(priced(s), [{ id: "city-fee-credit-on-county-fee", amount: camargo / 4606864, line: "local" }]);
+  };
+  at(65, others + 1051 * 440);
+  at(64, others + 1051 * 640);
+  // From 66 the county exempts $10,000 too, so both places owe it $440 and both city fees cover that.
+  at(66, others - 2137 * 640 + (1051 + 2137) * 440);
+});
+
 const nd = "nd-income-return-housing-credit";
 const applicant = { applicantAge: 67, permanentlyTotallyDisabled: false, adjustedHouseholdIncome: 31000 };
 
@@ -221,6 +262,70 @@ test("Pennsylvania: one relationship answers both the state and the Philadelphia
   cent(grandchild.netTax ?? 0, 18.37, "grandchild");
   // Only a grandchild brings tax forgiveness: the $101 state tax on $3,300 at 3.07%, and part of the city's wage tax.
   cent((other.netTax ?? 0) - (grandchild.netTax ?? 0), 101 - (grandchild.ledger.benefits.amount ?? 0), "forgiveness");
+});
+
+test("Pennsylvania's city tax stays open until the pension is classified", () => {
+  const base = (wages: number) => {
+    const s = resident("US-PA", { wages: [wages], adultAge: 68 });
+    s.filingUnit.adults[0].annualQualifyingPension = 55000;
+    Object.assign(s.household, { monthlyQualifyingRent: 0, annualTaxableSpending: 0, annualMiles: 0 });
+    return s;
+  };
+  const answer = (s: UsScenario, facts: Partial<UsScenario["filingUnit"]["adults"][number]>) => {
+    Object.assign(s.filingUnit.adults[0], facts);
+    return priced(s);
+  };
+  const open = { amount: null, coverage: "missing" };
+  // Nothing is known without wages, whether the kind of pension or only its local treatment is unanswered.
+  const s = base(0);
+  let row = priced(s);
+  assert.deepEqual([row.ledger.local, asked(row), row.subtotal], [open, ["paPension"], 0]);
+  row = answer(s, { paPension: "taxable" });
+  assert.deepEqual([row.ledger.local, asked(row)], [open, ["paLocalTaxablePension"]]);
+  // The visible subtotal still counts the city tax the page always showed.
+  cent(row.subtotal, 845.68, "subtotal");
+  const none = answer(s, { paLocalTaxablePension: 0 });
+  assert.deepEqual(none.ledger.local, { amount: 0, coverage: "estimated" });
+  // $3,457 of federal tax and 3.07% of $55,000.
+  cent(none.netTax ?? 0, 3457 + 1689, "no local pay");
+  const all = answer(s, { paLocalTaxablePension: 55000 });
+  cent(all.ledger.local.amount ?? 0, 845.68, "city tax on $55,000");
+  cent(all.netTax ?? 0, 5991.68, "all local pay");
+  assert.equal(answer(base(0), { paPension: "ordinary" }).ledger.local.amount, 0);
+
+  // Beside $30,000 of wages, the tax on the wages is a known part of the answer.
+  const worker = base(30000);
+  const wages = answer(base(30000), { paPension: "ordinary" }).ledger.local.amount;
+  const part = { amount: wages, coverage: "missing", incomplete: true };
+  assert.ok(wages);
+  assert.deepEqual(priced(worker).ledger.local, part);
+  assert.deepEqual(answer(worker, { paPension: "taxable" }).ledger.local, part);
+  const both = answer(worker, { paLocalTaxablePension: 55000 }).ledger.local.amount ?? 0;
+  assert.equal(Math.round(both), Math.round(wages + 845.68), "each city return is in whole dollars");
+
+  // A city percentage of zero settles the city's tax, whatever the pension is.
+  const untaxed = base(0);
+  untaxed.homeOverrides = { home: "US-PA", year: 2026, cityEffectivePercentOfGross: 0 };
+  row = priced(untaxed);
+  assert.equal(row.status, "blank");
+  assert.equal(row.ledger.local.amount, 0);
+  assert.notEqual(row.ledger.local.coverage, "missing");
+});
+
+test("West Virginia's bill stays open while a disability could lower it", () => {
+  const s = resident("US-WV", { wages: [55000], adultAge: 40, tenure: "owner" });
+  const row = priced(s);
+  assert.deepEqual(asked(row), ["wvSurvivor"]);
+  assert.deepEqual(row.ledger.property, { amount: null, coverage: "missing" });
+  s.filingUnit.adults[0].wvDisabled = false;
+  const bill = price(s)[0].tax.lines.find(l => l.id === "property")?.amount;
+  assert.deepEqual(priced(s).ledger.property, { amount: bill, coverage: "estimated" });
+  s.filingUnit.adults[0].wvDisabled = true;
+  assert.deepEqual(asked(priced(s)), ["annualPropertyBill"]);
+  // An entered bill is known either way.
+  delete s.filingUnit.adults[0].wvDisabled;
+  s.homeOverrides = { home: "US-WV", year: 2026, annualPropertyBill: 1500 };
+  assert.deepEqual(priced(s).ledger.property, { amount: 1500, coverage: "calculated" });
 });
 
 test("a pension or a bill that two lines need is one question", () => {

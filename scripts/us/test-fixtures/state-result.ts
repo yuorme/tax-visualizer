@@ -26,7 +26,7 @@ function guesses(scenario: UsScenario, { jurisdiction, tax, incomeTax }: Househo
   const none = { local: 0, property: 0 };
   if (incomeTax.status !== "incomplete") return none;
   const amount = (lines: typeof tax.lines, id: string) => lines.find(l => l.id === id)?.amount ?? 0;
-  if (jurisdiction === "US-WV" && incomeTax.gaps.some(g => g.path === "wvDisabled")) {
+  if (jurisdiction === "US-WV" && scenario.filingUnit.adults.some(a => a.wvDisabled === undefined)) {
     const entered = scenario.home === jurisdiction && scenario.homeOverrides?.annualPropertyBill !== undefined;
     return { ...none, property: entered ? 0 : amount(tax.lines, "property") };
   }
