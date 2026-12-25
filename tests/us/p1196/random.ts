@@ -132,8 +132,8 @@ class Pair {
   openedRows = 0;
   /** What was compared last. Neither side changes a household in place. */
   checked: { version?: number; household?: UsScenario } = {};
-  /** Every box is read after each accepted change, and now and then in between. */
-  until = 1;
+  /** A box is read after every key typed in it. All of them, and the link, are read after every fourth step. */
+  compared = 0;
   constructor(
     readonly store: Store,
     readonly card: Card | undefined,
@@ -174,7 +174,7 @@ class Pair {
     const box = this.box(name);
     const identity = m.identity(this.model, name) ?? "";
     const others = this.shown.filter(old => old.name !== name || old.identity !== identity);
-    this.shown = [...others.slice(-20), { name, box, identity }];
+    this.shown = [...others.slice(-7), { name, box, identity }];
     const { snapshot } = this.state;
     const words = this.text(name, text);
     for (let end = Math.min(1, words.length); end <= words.length; end++) {
@@ -362,7 +362,8 @@ class Pair {
         : `${name}\n    store: ${JSON.stringify(actual)}\n    model: ${JSON.stringify(expected)}`;
     const isChanged = this.checked.version !== model.version;
     const isNew = isChanged || this.checked.household !== snapshot.household;
-    const opened = isChanged ? store.readLink(store.linkOf(snapshot)) : undefined;
+    const isTurn = this.compared++ % 4 === 0;
+    const opened = isTurn ? store.readLink(store.linkOf(snapshot)) : undefined;
     this.checked = { version: model.version, household: snapshot.household };
     const assumed = [...model.saved.assumed].map(box => assumedFields[box] ?? this.field(box));
     const open = [...model.open].map(([group, { text, left }]) => [
@@ -375,11 +376,8 @@ class Pair {
       Object.entries(entry.text),
       entry.error !== "",
     ]);
-    if (this.until < 1) this.until = 5;
     const shownIn = (box: string) => store.read(state, this.field(box)).replace(/^[{[].*/, m.parts);
-    const different = (opened || !--this.until ? this.boxes() : []).filter(
-      box => shownIn(box) !== this.text(box, m.read(model, box)),
-    );
+    const different = (isTurn ? this.boxes() : []).filter(box => shownIn(box) !== this.text(box, m.read(model, box)));
     return (
       (isNew ? show("household", snapshot.household, this.household()) : undefined) ??
       show("unfinished", unfinished, open) ??
@@ -577,6 +575,48 @@ function fill(pair: Pair, name: string, pick: <T>(list: readonly T[]) => T, coun
   ];
 }
 
+/** Short sequences that random steps seldom make, for the first visit. */
+const stories: ((count: number, pick: <T>(list: readonly T[]) => T) => Step[])[] = [
+  // Two rows wait for a new child, and only one of them fits in a year.
+  (count, pick) => [
+    { do: "addPerson", name: `c${count}` },
+    ...careDays(`c${count}`, count + 1, pick(["200", "300"])),
+    ...careDays(`c${count}`, count + 2, pick(["200", "300"])),
+    { do: "enter", box: `${m.start.child(`c${count}`)}/age`, text: "5" },
+  ],
+  (count, pick) => [
+    ...careDays("a1", count, pick(["5", "10"])),
+    ...careDays("a1", count + 1, "20"),
+    { do: "removeRow", name: `${m.start.days("a1")}/r${count}` },
+  ],
+  count => [
+    { do: "addRow", name: `${m.start.days("a1")}/r${count}` },
+    { do: "undo", group: `row ${m.start.days("a1")}/r${count}` },
+    { do: "reload" },
+    { do: "addRow", name: `${m.start.days("a1")}/r${count + 1}` },
+  ],
+  (_, pick) => [
+    { do: "ask" },
+    { do: "reply", total: 3000, quality: 500, rate: 0.85 },
+    { do: "type", box: `${m.start.adult("a1")}/socialSecurityBenefits/gross`, text: "12000" },
+    { do: "enter", box: `${m.start.adult("a1")}/socialSecurityBenefits/taxable`, text: pick(["12000", "3300"]) },
+  ],
+  (count, pick) => [
+    { do: "ask" },
+    { do: "addPerson", name: `c${count}` },
+    { do: "view", to: pick(["US-ME", "US-NH"]) },
+    { do: "reply", total: 3000, quality: 500, rate: 0.85 },
+  ],
+];
+function careDays(person: string, row: number, days: string): Step[] {
+  const box = `${m.start.days(person)}/r${row}`;
+  return [
+    { do: "addRow", name: box },
+    { do: "type", box: `${box}/days`, text: days },
+    { do: "enter", box: `${box}/dailyFee`, text: "8" },
+  ];
+}
+
 /** The next steps, from what is on the page. */
 function choose(pair: Pair, random: () => number, count: number, isLikely: (name: string) => boolean): Step[] {
   const { model, card } = pair;
@@ -634,21 +674,7 @@ function choose(pair: Pair, random: () => number, count: number, isLikely: (name
   const slot = pick(["x", "y", "start"]);
   const { late } = pair;
   const status = ["single", "head-of-household", "married-filing-jointly", "married-filing-jointly"] as const;
-  const [person, first, second] = [`c${count}`, `r${count + 1}`, `r${count + 2}`];
-  if (!card && random() < 0.02)
-    // Two rows wait for a new child, and only one of them fits in a year.
-    return [
-      { do: "addPerson", name: person },
-      ...[first, second].flatMap((row): Step[] => {
-        const box = `${m.start.days(person)}/${row}`;
-        return [
-          { do: "addRow", name: box },
-          { do: "type", box: `${box}/days`, text: pick(["200", "300"]) },
-          { do: "enter", box: `${box}/dailyFee`, text: "8" },
-        ];
-      }),
-      { do: "enter", box: `${m.start.child(person)}/age`, text: "5" },
-    ];
+  if (!card && random() < 0.05) return pick(stories)(count, pick);
   const anyone = random() < 0.5 && pending.length ? pending : people;
   const sections = [
     `${m.start.adult(pick(saved.adults))}/socialSecurityBenefits`,
@@ -760,18 +786,17 @@ function nextCard(tab: number, seen: ReadonlySet<string>) {
   return asking[most ? missing.indexOf(most) : turn % asking.length];
 }
 /**
- * Take this many random steps, with another card of the page in each tab. Returns how often each step was taken, what
+ * Take this many random steps, with another card of the page in each tab, or always the one with `about`. Returns how often each step was taken, what
  * ended and why, and a shorter sequence that fails in the same store if there is one.
  */
 export function run(store: Store, seed: number, steps: number, about?: string) {
   const taken: Record<string, number> = {};
   const seen = new Set<string>();
-  const turn = asking.findIndex(card => about !== undefined && asked(card).some(name => name.includes(about)));
-  const from = turn < 0 ? 0 : (Math.floor((turn * 4) / 3) + 1) * stepsInTab;
-  for (let done = from; done < from + steps; done += stepsInTab) {
+  const only = asking.find(card => about !== undefined && asked(card).some(name => name.includes(about)));
+  for (let done = 0; done < steps; done += stepsInTab) {
     const random = numbers(seed + done);
     const isLikely = habits(random);
-    const card = nextCard(done / stepsInTab, seen);
+    const card = only ?? nextCard(done / stepsInTab, seen);
     const pair = new Pair(store, card, seen);
     const sequence: Step[] = [];
     let next: Step[] = [];

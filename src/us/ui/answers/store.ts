@@ -35,10 +35,8 @@ export interface State {
   versions: Record<string, number>;
   /** A message about the last action, such as a refused move. */
   notice: string;
-  /** The last calculation, for limits that only the calculator knows. */
-  reply?: Request & { maineCare?: MaineCare };
-  /** The year's limits from the last calculation, which hold for any household. */
-  limits?: FederalTopicLimits;
+  /** The last calculation, for limits that only the calculator knows. `limits` hold for any household this year. */
+  reply?: Request & { maineCare?: MaineCare; limits?: FederalTopicLimits };
 }
 
 /**
@@ -368,7 +366,7 @@ function attempt(state: State, group: GroupId): State {
     const tooManyDays = newCareDaysProblem(next.snapshot.household, state.snapshot.household);
     if (tooManyDays) throw new Refusal(tooManyDays);
     if (typed.some(field => /\/(?:socialSecurity|railroadEquivalent)Benefits/.test(field))) {
-      const maxTaxableRate = state.limits?.socialSecurityMaxTaxableRate;
+      const maxTaxableRate = state.reply?.limits?.socialSecurityMaxTaxableRate;
       validateCombinedSocialSecurity(next.snapshot.household.filingUnit.adults, new Map(), maxTaxableRate);
     }
     typed.forEach((field, i) => {
@@ -530,7 +528,7 @@ function act(state: State, action: Action): State {
       const { request, view, maineCare, limits } = action;
       // The household or the view has changed since this was asked.
       if (request.revision !== state.snapshot.revision || request.view !== view) return state;
-      return settle({ ...state, reply: { ...request, maineCare }, limits });
+      return settle({ ...state, reply: { ...request, maineCare, limits } });
     }
   }
 }
