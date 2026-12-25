@@ -259,9 +259,16 @@ const cases = {
     await page.waitForFunction(() => !document.getElementById("us-script"));
     assert.ok(!(await status.isVisible()));
     assert.ok(await copy.isEnabled());
-    site.answer = fail;
+    // Two switches can wait for the same request. Only the last one reports it.
     await toggle.click();
+    await waiting();
+    await toggle.click();
+    await canadian();
+    await toggle.click();
+    await waiting();
+    answer();
     await again.waitFor();
+    assert.equal(await again.count(), 1);
     site.answer = ok;
     await again.click();
     await usReady();
