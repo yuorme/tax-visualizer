@@ -108,7 +108,9 @@ See [Milestone retros](docs/agents/retros.md#milestone-retros) for retro procedu
 
 ## Merging
 `main` requires a PR and a passing `check` job (admin bypass for emergencies). The finishing agent pushes and runs
-`gh pr create` with `Closes #N` and `--draft --label needs-human` for human merges.
+`gh pr create`. Put `Closes #N` in the PR body (`Refs #N` for partial work). Use `--draft` for human merges.
+The workflow labels process paths. Add `--label needs-human` for labelled issues and significant layout changes
+requiring owner merge.
 The orchestrator dispatches reviewers and sends findings to the fixer. Each reviewer posts a PR comment with their
 verdict, including both in a pair and every experiment arm. State model and effort in every PR body, comment and review.
 Use merge commits to preserve hashes for `.git-blame-ignore-revs`. Never squash or rebase.

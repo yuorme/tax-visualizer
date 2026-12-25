@@ -17,11 +17,13 @@ Before you start:
 - In the first round follow AGENTS.md's Validation and run `check:auto` against the PR base once before pushing.
   Reviewers rely on CI for that head. Reserve a [host slot](dispatch.md#local-validation) for full local suites.
 - Local US checks skip browser specs. CI runs them. Run `npm run e2e:country-links` pre-push only if UI changes need it.
-- For each answer, test the correct total for every covered household that could give it. In US-only PRs,
-  [rare cases](../SCOPE.md#not-covered-in-the-us) never block or get new questions.
+- Before coding, list every household that could truthfully give each answer. Record the independently expected
+  total for each covered case and use the list as tests. Mark rare US cases as
+  [not covered](../SCOPE.md#not-covered-in-the-us) without adding questions or blocking.
 - For US engine changes, follow the [US engine checklist](us-engine.md) before opening the pull request.
-- For #736 sign-off, combine each editor propagation check with an independent calculation or bound for the
-  edited signed annual total per tenure. Allow 0.1% of ordinary household income ($15 minimum) in US-only PRs.
+- For #736 sign-off, pair each editor propagation check with an independent calculation or bound on the edited
+  signed annual total per tenure. Hold the state if the independent bound cannot rule out an ordinary household
+  error above the applicable limit. Allow 0.1% of ordinary household income ($15 minimum) in US-only PRs.
 
 While working:
 - Apply the [statute precedence rule](#statute-precedence) when checking published guidance.
@@ -63,7 +65,9 @@ When done:
   the commit message is a good starting point for its body, which starts with your model and effort, for example
   `Coder: Codex Sol (`<exact model ID>`), effort `xhigh`.` Once a pull request exists, push only after checking
   it's still open: `[ "$(gh pr view <branch> --json state --jq .state)" = OPEN ]`.
-- For [human merges](../../AGENTS.md#merging), use `gh pr create --draft --label needs-human`.
+- Put `Closes #N` in the PR body (`Refs #N` for partial work). Use `--draft` for
+  [human merges](../../AGENTS.md#merging). The workflow labels process paths. Add `--label needs-human` for
+  labelled issues and significant layout changes requiring owner merge.
 - After pushing a fix, report and stop. The orchestrator watches CI.
 - Report in about 250 words (up to about 600 for engine or rule changes and multi-file refactors). Lead with the
   result, pull request number, branch and commit hash, then deviations from the task and open questions. Details

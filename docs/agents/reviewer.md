@@ -37,7 +37,8 @@ Steps:
    - Every new/changed engine rule path has golden coverage in this PR, with independently checked expectations
      and material boundaries; passing old fixtures or capturing engine output alone does not establish coverage.
    - New data years have reference tests from outside sources.
-   - Every estimate, pin and coverage note in docs, test comments and the PR body must link an open issue. Verify
+   - Subject to the [US-only exception](#pre-launch-us-until-640), every estimate, pin and coverage note in docs,
+     test comments and the PR body must link an open issue. Verify
      with `gh issue view N --json state`. A closed issue or missing link blocks. A pin without evidence that
      correct data can't fix the gap also blocks. A data error always blocks
      (US-only pull requests: subject to the pre-launch rule below).
@@ -95,5 +96,6 @@ to the heading. If your verdict is optional for merge, say so in the comment.
 
 ## Pre-launch US (until #640)
 
-[US-only PRs](us-engine.md#pre-launch-us-until-640) allow 0.1% of ordinary household income ($15 floor).
-Rare cases never block or get new questions.
+Apply the [US-only checklist](us-engine.md#pre-launch-us-until-640) for scope, dollar limits, blockers and reporting.
+Disclosed usual answers and typical bills are exempt from step 3’s issue requirement. All other non-dollar checks
+and blockers still apply.

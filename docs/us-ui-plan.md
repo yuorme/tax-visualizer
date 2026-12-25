@@ -1,25 +1,30 @@
 # Finishing the US entry form and results
 
-**Prototype first, 25 December 2026.** The [owner’s decision](https://github.com/yuorme/tax-visualizer/issues/1227)
-replaces the earlier order. Until US launch, merge US layout PRs after independent review and green CI.
+**Prototype first.** On 25 December 2026, the owner asked for two page prototypes, one by Claude Opus and one
+by Astra. Each reviews the other’s prototype. The owner picks one before steps 14 to 16 are finished.
+Until US launch, merge US layout PRs after independent review and green CI.
 
 ## Launch
 
 1. Split the page. Done in [#1223](https://github.com/yuorme/tax-visualizer/pull/1223).
 2. Always show a total ([#1227](https://github.com/yuorme/tax-visualizer/issues/1227)). Fill missing senior bills
-   first, then other blanks. Use typical senior homes where applicable, otherwise the working-age bill without a
-   senior discount. Mark assumptions beside the total and link the control. Entered answers win. Follow
-   [US scope](SCOPE.md#us-launch-scope) for coverage limits. Leave DC unnumbered.
+   first. Use typical senior homes where applicable, otherwise the working-age bill without a senior discount.
+   Extend `src/us/engine/household/usual-answers.ts` for other blanks. Keep guesses out of saves and links.
+   Mark assumptions beside the total and link the control. Entered answers win. Follow
+   [US scope](SCOPE.md#us-launch-scope) for coverage limits. Keep each state under 100 ms without searching
+   possible answers. List remaining gaps in each PR.
 3. Step 14 builds the frame, side-by-side results and pinned phone chart.
 4. Step 15 moves people, children, care and home. Keep each child's care with that child.
 5. Step 16 moves the remaining cards, results table and assumed answers.
 
-Check all 1,500 non-DC launch comparisons and 200 random ordinary households. Preserve existing complete totals.
+Check all 1,500 non-DC launch comparisons and 200 random ordinary households. Require totals for every non-DC
+comparison in both sets and 50 of 51 for each of #1227’s three examples. Preserve existing complete totals.
 Steps 14 and 15 are Complex and 16 is Normal. All three get paired reviews.
 
 ### Layout B
 
-You chose B, the Canadian page's layout, as [#347](https://github.com/yuorme/tax-visualizer/issues/347) agreed.
+The earlier choice in [#347](https://github.com/yuorme/tax-visualizer/issues/347) was layout B, the Canadian
+page's layout.
 
 - **Desktop.** The form is on the left. Totals, chart and table stay in view on the right.
 - **Phone.** The chart and both totals stay pinned at the top, and pay comes next.
@@ -80,6 +85,7 @@ go when you close it. Opening a link, or going Back to another household, drops 
 | **Widowed** | Any adult ever widowed, even if they have since remarried |
 
 Narrower wording can miss $250 for a Vermont veteran. Same-year widowhood and remarriage are outside coverage.
+Offer “No to all three” in step 17b.
 
 | Answer | What it does |
 | --- | --- |
@@ -126,7 +132,7 @@ halves of steps 5, 6, 7, 19, 21, 22, 24 and 25 to 29.
 | 6 | New Jersey student exemption, with its question ([#1152](https://github.com/yuorme/tax-visualizer/issues/1152)) | $25 to $55 less for those families | Normal | One |
 | 32 | Louisiana's care provider rating, 0 to 5 stars for each child. The engine has the rule | Families paying for care can finish Louisiana. A blank leaves a $100 range | Normal | One |
 | 7 | Iowa and Utah assumed answers, with one box each ([#1153](https://github.com/yuorme/tax-visualizer/issues/1153)) | Both fill for working-age households | Normal | One |
-| 30 | Refine usual answers and record Pennsylvania’s coverage limit in D | More states fill, each marked as assumed. Disclose the $460 risk | Normal | Pair |
+| 30 | Refine usual answers, finish fixes deferred from #1164 and disclose Pennsylvania’s limit. | More states fill, each marked as assumed. Pennsylvania shows the $460 risk | Normal | Pair |
 | 8 | DC shows no number, blank states say why, New Mexico's two-quarter assumption is explained | DC is hatched | Normal | One |
 | 31 | Does someone claim you as a dependent, or could they? Three answers, below | No wrong total for a claimed ($393) or claimable ($580) adult | Normal | Pair |
 | 19 | DC: rent, who pays it, child care when comparing, and the four senior bills | DC gets answers, still hatched | Normal | Pair |
@@ -182,7 +188,6 @@ Steps sharing a file run one after another, including open PRs. The table record
 | --- | --- |
 | 1, 2, #1164, 3, 5, 6, 32, 7, 30, 8, 31, 19, one at a time in that order | 9 in its own folder, and drafting #916 evidence |
 | 13 | 20 |
-| 14, 15, 16 | 20 if still open, then 21. They share a test file |
 | 17a | 9 |
 | 17b, 18, 23, 10, 11, 12, 22, 24, one at a time | 21, except beside 22 and 24 |
 

@@ -115,8 +115,9 @@ needed and break this into two files" ([#1218](https://github.com/yuorme/tax-vis
 
 ## Included
 
-**US District of Columbia, 2026.** Senior wage households can compare the D-40 and Schedule H. The credit uses
-the eligible owner of record or rent payer. A final DC lease can follow earlier DC ownership.
+**US District of Columbia, 2026.** The engine models D-40 and Schedule H for senior wage households.
+The page shows no DC total. The credit uses the eligible owner of record or rent payer. A final DC lease can
+follow earlier DC ownership.
 [Worked DC returns and remaining claim facts](verification/2026/us/p683-dc-schedule-h.md) ·
 [Working-age renters and the rental answer](verification/2026/us/p928-dc-renters.md)
 

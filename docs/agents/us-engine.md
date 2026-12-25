@@ -8,7 +8,8 @@ form and instructions against each result.
   Probe January 1 and adjacent birthdays at age cutoffs.
 - Which dependents qualify with an ITIN and which need an SSN.
 - Whether the limit uses the spouses' combined liability.
-- Test blanks, explicit No or zero and qualifying values through household and filed paths, including stale saves.
+- Test blanks, explicit No or zero and qualifying values through household and filed paths, including stale saved
+  answers that contradict filed lines. Verify which facts control and that known totals survive.
   Prove zeros. Never silently omit a tax. Outside US-only PRs, record every unverified or unmodelled case as a gap.
 - For US-only PRs, use the usual answer or typical property bill for a blank. Show the assumption beside the total
   and link its control. Entries win. No separate approval or search over possible answers. If there's no control,
@@ -30,16 +31,20 @@ defines it (`data/us/`, `src/us/`, `tests/us/`, US source captures) or a US veri
 reviewer.md step 7's $2 test.
 
 For ordinary [launch households](../SCOPE.md#us-launch-scope), allow 0.1% of household income with a $15 floor
-($75 on $75,000). Combine findings and assumptions before taking the absolute difference in signed annual tax
-in USD for identical inputs, jurisdiction and year. This replaces [reviewer](reviewer.md) steps 3 and 7's dollar
-tests. Keep all source and estimate checks. List [rare cases](../SCOPE.md#not-covered-in-the-us) as not covered.
+($75 on $75,000). This replaces the dollar tests in [reviewer](reviewer.md) steps 3 and 7. Keep all source
+and estimate checks. List [rare cases](../SCOPE.md#not-covered-in-the-us) as not covered.
 They never block a PR or get a new question.
 
-Report minor errors above $2 through the limit separately for Minor Errors, including assumptions. File nothing
-at $2 or less. Request changes only for these blockers:
+Use the answer true for most people who see the question. Hold disclosed usual answers and typical bills fixed
+in the independent calculation. Never count or file the difference from a visitor’s actual circumstances.
+Combine only errors in rules, rates, thresholds, data or calculations and assumptions that are atypical or
+unmarked. Take the absolute difference in signed annual tax in USD for identical inputs, jurisdiction and year.
+Report only errors over $2 through the limit as minor. File nothing at $2 or less.
 
-- An ordinary household error above the limit, including wrong rules, rates, thresholds and data.
-- A silent zero, undisclosed omission or assumption, or a missing answer that stops a total.
+In addition to the reviewer’s non-dollar blockers, request changes for the following.
+
+- An ordinary household error above the limit.
+- Silent zeros, undisclosed omissions or assumptions, ignored entries and blanks that stop totals always block.
 - New engine behaviour missing the golden cases or targeted tests AGENTS.md requires, including coverage of
   changed rule paths and material boundaries under step 3.
 - A missing or closed issue link on a real gap, estimate or pin, or a pin without the evidence required by step 3.
