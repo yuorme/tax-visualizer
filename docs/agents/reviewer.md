@@ -75,15 +75,13 @@ Steps:
    whole-dollar money inputs and rate or override precision reachable through supported inputs. A computed rounding
    error that moves a result by $2 or more on such an input blocks. Rounding-only differences under $2 are minor
    (a rounding difference is not a wrong rule, rate, threshold or data value, which blocks at any amount).
-   US pull requests under the pre-launch rule below use its $15 threshold instead of the $2 and any-amount tests.
-   Findings that require a fractional-dollar US money input are out of scope.
-   Display rounding is minor unless it reorders a comparison.
+   US-only PRs use the [pre-launch rule](#pre-launch-us-until-640) for dollar findings.
+   Ignore fractional-dollar US money inputs. Display rounding is minor unless it reorders a comparison.
 8. For each process change (retro proposals, `AGENTS.md`, `CLAUDE.md`, `docs/agents/`), weigh evidence for and against:
    the incident or numbers cited, missed defects, cost, overlap with existing rules. Recommend keep, revise or drop.
 
-Write throwaway scripts with your file tool (or editor) to a file under `$TMPDIR` or another scratch directory
-outside the worktree, never into tracked files; avoid heredocs. Send long output to a file and read only its summary
-or failures; sample large fixtures by script instead of reading them.
+Write scratch scripts outside the worktree with an editor. Avoid heredocs. Read only summaries or failures
+from long output and sample large fixtures by script.
 
 ## Reporting
 
@@ -97,4 +95,5 @@ to the heading. If your verdict is optional for merge, say so in the comment.
 
 ## Pre-launch US (until #640)
 
-Apply the [US-only review rules](us-engine.md#pre-launch-us-until-640) for scope, blocking and reporting.
+[US-only PRs](us-engine.md#pre-launch-us-until-640) allow 0.1% of ordinary household income ($15 floor).
+Rare cases never block or get new questions.

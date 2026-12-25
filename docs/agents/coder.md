@@ -17,20 +17,18 @@ Before you start:
 - In the first round follow AGENTS.md's Validation and run `check:auto` against the PR base once before pushing.
   Reviewers rely on CI for that head. Reserve a [host slot](dispatch.md#local-validation) for full local suites.
 - Local US checks skip browser specs. CI runs them. Run `npm run e2e:country-links` pre-push only if UI changes need it.
-- Before coding a rule that depends on a visitor's answer, list every household that could truthfully give
-  that answer and the correct tax total for each, then use the list as your test cases ("widowed this year"
-  on a joint return can mean remarried or filing with the spouse who died, #1185).
+- For each answer, test the correct total for every covered household that could give it. In US-only PRs,
+  [rare cases](../SCOPE.md#not-covered-in-the-us) never block or get new questions.
 - For US engine changes, follow the [US engine checklist](us-engine.md) before opening the pull request.
 - For #736 sign-off, combine each editor propagation check with an independent calculation or bound for the
-  edited signed annual total in each applicable tenure. Hold the state if the error could exceed $15.
+  edited signed annual total per tenure. Allow 0.1% of ordinary household income ($15 minimum) in US-only PRs.
 
 While working:
 - Apply the [statute precedence rule](#statute-precedence) when checking published guidance.
 - Keep amounts, rates and thresholds in `data/years/`, never in code. Add sources; mark estimates `estimated: true`.
-- Every real gap, estimate and pin in docs, test comments and the PR body must link an open issue. In a
-  US-only pull request, an assumption that stays within the $15 rule (reviewer.md, pre-launch US) is only disclosed
-  in the tooltip or notes; link no issue. The reviewer lists any above $2 as minor findings, and the orchestrator
-  files those in milestone "19 · Minor Errors (backlog)".
+- Link real gaps, estimates and pins in docs, test comments and the PR body to open issues. US-only PRs need
+  no separate approval or issue for usual answers or typical bills. Mark them beside the total and let entries win.
+  Never hide tax or stop a total for a blank. Follow [US review rules](us-engine.md#pre-launch-us-until-640).
 - Follow AGENTS.md's golden-baseline policy: diagnose failures, preserve existing cases and add separate fixtures.
 - For golden changes, the PR body gives changed cell and case counts by year and province, reasons, a few
   before/after examples and rule-to-golden mapping. Identify cells combining two changes and explain how they
@@ -65,9 +63,7 @@ When done:
   the commit message is a good starting point for its body, which starts with your model and effort, for example
   `Coder: Codex Sol (`<exact model ID>`), effort `xhigh`.` Once a pull request exists, push only after checking
   it's still open: `[ "$(gh pr view <branch> --json state --jq .state)" = OPEN ]`.
-- For pull requests that [need human merge](../../AGENTS.md#merging), use `gh pr create --draft`.
-  Add `--label needs-human` if the issue has that label or the PR makes significant layout changes.
-  The workflow labels PRs that touch human-merge paths.
+- For [human merges](../../AGENTS.md#merging), use `gh pr create --draft --label needs-human`.
 - After pushing a fix, report and stop. The orchestrator watches CI.
 - Report in about 250 words (up to about 600 for engine or rule changes and multi-file refactors). Lead with the
   result, pull request number, branch and commit hash, then deviations from the task and open questions. Details

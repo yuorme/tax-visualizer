@@ -32,10 +32,10 @@ Agent shells use `fnm exec --using=26 <cmd>` (system Node v16). Install exact pi
 - **New engine features (e.g. seniors) cover only the latest two tax years.** State coverage; don't imply older years
   are complete. At merge, the coder or orchestrator files a separate back-fill issue in the History milestone as fits.
   Corrections to existing rules are not new features and may span affected years.
-- **Materiality: $15** (US-only pull requests, until #640): the absolute difference in a household's signed annual
-  total tax in USD, for one jurisdiction and tax year with identical inputs, combined across findings. It governs
-  acceptance, review findings, coverage gaps and follow-ups; never a silently wrong result above it. Shared and
-  Canadian pull requests keep $2. Scope: [docs/SCOPE.md](docs/SCOPE.md#us-launch-scope); rules:
+- **Materiality.** Until #640, US-only PRs allow 0.1% of ordinary household income, with a $15 floor
+  ($75 on $75,000). Combine errors in signed annual tax per jurisdiction and year. Shared and Canadian PRs keep $2.
+  Show assumptions beside totals. List rare cases as [not covered](docs/SCOPE.md#not-covered-in-the-us).
+  They never block US PRs or get new questions. See [scope](docs/SCOPE.md#us-launch-scope),
   [reviewer](docs/agents/reviewer.md#pre-launch-us-until-640), [US engine checklist](docs/agents/us-engine.md).
 - **New years need reference tests** from figures published outside this project (top marginal rates at minimum).
 - **The engine never touches the DOM**, and the UI never computes tax.
@@ -108,8 +108,7 @@ See [Milestone retros](docs/agents/retros.md#milestone-retros) for retro procedu
 
 ## Merging
 `main` requires a PR and a passing `check` job (admin bypass for emergencies). The finishing agent pushes and runs
-`gh pr create` with `Closes #N` in the body and `--draft` for human merges. At open, the workflow adds `needs-human`
-for the paths below. The opener adds `--label needs-human` for `needs-human` issues and significant layout changes.
+`gh pr create` with `Closes #N` and `--draft --label needs-human` for human merges.
 The orchestrator dispatches reviewers and sends findings to the fixer. Each reviewer posts a PR comment with their
 verdict, including both in a pair and every experiment arm. State model and effort in every PR body, comment and review.
 Use merge commits to preserve hashes for `.git-blame-ignore-revs`. Never squash or rebase.
@@ -117,7 +116,7 @@ See [Merge queue](docs/agents/merge.md#merge-queue) for draft handoff, queueing 
 
 The user merges a pull request when any of these conditions apply:
 - its issue is labelled `needs-human`, or
-- it makes significant layout changes, or
+- it makes significant layout changes (until US launch, US layout PRs merge after review and green CI), or
 - it changes this merge process, `AGENTS.md`, `CLAUDE.md`, `docs/agents/`, `.claude/` or `.codex/`.
 
 The user may merge while an agent is still working. Before every push, check that
