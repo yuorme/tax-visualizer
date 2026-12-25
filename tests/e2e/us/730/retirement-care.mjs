@@ -723,14 +723,19 @@ async function exercise(page, width, theme) {
     mnRenterDisabled: true,
     neForm7203ReservedAmount: 1000,
     njTaxableRental: false,
-    caRenterEligible: false,
     ohPriorLumpSumDistributionCredit: true,
   };
   const first = { ...ca.filingUnit.adults[0], ...personal };
   const second = { ...first, id: "adult-2" };
   await open({
     ...ca,
-    filingUnit: { ...ca.filingUnit, ...answers, filingStatus: "married-filing-jointly", adults: [first, second] },
+    filingUnit: {
+      ...ca.filingUnit,
+      ...answers,
+      caRenterEligible: false,
+      filingStatus: "married-filing-jointly",
+      adults: [first, second],
+    },
   });
   await page.selectOption("#us-filing", "head-of-household");
   await settled();
@@ -753,6 +758,7 @@ async function exercise(page, width, theme) {
   assert.equal(unit.adults.length, 2);
   for (const key of Object.keys(personal)) assert.equal(unit.adults[1][key], undefined, key);
   for (const [key, value] of Object.entries(answers)) assert.equal(unit[key], value, key);
+  assert.equal(unit.caRenterEligible, undefined);
 
   // These two answers belong to this couple or to the second adult alone.
   await open({

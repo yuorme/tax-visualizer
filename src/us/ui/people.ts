@@ -78,9 +78,10 @@ function dropEntries<K extends string>(
 /** What was said about a couple, or about filing together, doesn't hold for another status or another spouse. */
 export function setFilingStatus(unit: FilingUnit, status: FilingUnit["filingStatus"]) {
   if (status === unit.filingStatus) return;
+  // California's renter answer belongs to the adults who gave it: drop it when a spouse joins or leaves.
+  if (unit.filingStatus === "married-filing-jointly" || status === "married-filing-jointly")
+    delete unit.caRenterEligible;
   unit.filingStatus = status;
-  // A blank is taken as Yes, so forgetting a No would turn it into the opposite answer.
-  if (unit.caRenterEligible !== false) delete unit.caRenterEligible;
   delete unit.maForm1?.assessedSpouseCount;
 }
 

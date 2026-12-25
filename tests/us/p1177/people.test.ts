@@ -149,8 +149,8 @@ const leaving: Record<string, (s: Plain, id: string) => void> = {
   "filingUnit.adults[].id": ({ filingUnit: u }, id) => {
     const adults = without(u.adults, id, (a: Plain) => a.id);
     if (adults.length === u.adults.length) return;
-    // These describe the couple. The first two are asked again, but a No to California stays (#1153).
-    if (u.caRenterEligible !== false) delete u.caRenterEligible;
+    // These describe the couple, so they are asked again when a spouse leaves.
+    delete u.caRenterEligible;
     delete u.maForm1?.assessedSpouseCount;
     u.filingStatus = "single";
     // Only spouses on a joint return have care, or months of deemed earnings, of their own.
@@ -542,21 +542,34 @@ test("a couple's answers don't pass to another status or another spouse", () => 
   const answers = { caRenterEligible: true, maForm1: { assessedSpouseCount: 1 } };
   // An older save can still hold them after the spouse has gone.
   const alone = family({ ...answers, filingStatus: "single", adults: [adult("adult-1")] });
-  for (const status of ["head-of-household", joint]) {
+  for (const [status, renter] of [
+    ["head-of-household", true],
+    [joint, undefined],
+  ] as const) {
     const { filingUnit: unit } = read(alone, status, 2).after;
-    assert.deepEqual([unit.caRenterEligible, unit.maForm1], [undefined, {}], status);
+    assert.deepEqual([unit.caRenterEligible, unit.maForm1], [renter, {}], status);
   }
   assert.deepEqual(read(alone, "single", 2).after.filingUnit.maForm1, answers.maForm1);
 });
 
-test("a No to California's renter credit survives another status, because a blank is taken as Yes", () => {
+test("California's renter answer belongs to the adults who gave it", () => {
   for (const answer of [false, true, "one-spouse"] as const) {
     const couple = family({ caRenterEligible: answer });
-    const kept = answer === false ? false : undefined;
     const { after } = read(couple, "single", 2);
-    assert.equal(after.filingUnit.caRenterEligible, kept);
-    assert.equal(read(after, joint, 2).after.filingUnit.caRenterEligible, kept);
+    assert.equal(after.filingUnit.caRenterEligible, undefined);
     assert.equal(read(couple, joint, 1).after.filingUnit.caRenterEligible, answer);
+    // Replacing the spouse within one unfinished edit drops the old couple's answer too.
+    const roster = rosterOf(couple.filingUnit);
+    read(couple, "single", 2, roster);
+    assert.equal(read(couple, joint, 2, roster).after.filingUnit.caRenterEligible, undefined);
+  }
+  for (const answer of [false, true] as const) {
+    const alone = family({ filingStatus: "single", adults: [adult("adult-1")], caRenterEligible: answer });
+    const head = read(alone, "head-of-household", 2).after;
+    assert.equal(head.filingUnit.caRenterEligible, answer);
+    assert.equal(read(head, "single", 2).after.filingUnit.caRenterEligible, answer);
+    assert.equal(read(alone, joint, 2).after.filingUnit.caRenterEligible, undefined);
+    assert.equal(read(head, joint, 2).after.filingUnit.caRenterEligible, undefined);
   }
 });
 

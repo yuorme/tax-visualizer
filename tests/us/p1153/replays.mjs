@@ -245,7 +245,24 @@ for (const [state, topic, id, exception] of questions.filter(([, , id]) => /^(va
       );
       assert.equal(await box(`${key}-2`).inputValue(), "");
       assert.equal(await total(), expected.fresh);
-      assert.equal((await assumed()).length, 2);
+      const checkEarnerNotes = async panel => {
+        const notes = await assumed(panel);
+        assert.equal(notes.length, 2);
+        for (const n of [1, 2]) {
+          const [label, , note] = notes[n - 1];
+          const control = box(`${key}-${n}`);
+          assert.ok(await control.isVisible());
+          const controlLabel = await control.evaluate(el => el.labels[0]?.textContent?.trim() ?? "");
+          assert.equal(label, controlLabel, `${panel} earner ${n}`);
+          assert.ok(note.includes(`Change “${controlLabel}” under ${topic}`), `${panel} earner ${n}: ${note}`);
+        }
+      };
+      await checkEarnerNotes("#us-estimate");
+      if (!together) {
+        await open({ ...couple(3, { age: 42, grossAnnualWages: 40000 }), home: "US-TX" }, topic, state);
+        await page.locator("#us-comparison .us-total").waitFor();
+        await checkEarnerNotes("#us-comparison");
+      }
     };
 
 cases["a new child has no Nebraska reservation ($737)"] = async t => {
@@ -277,17 +294,24 @@ cases["a new child has no Nebraska reservation ($737)"] = async t => {
   assert.equal((await assumed()).length, 1);
 };
 
-cases["an entered California No survives a new filing status"] = async t => {
-  const { open, wage, box, total, page } = t;
-  await open(renter("US-CA", single, [adult(1)], { caRenterEligible: false }, rent), "Household");
-  assert.equal(await total(), 9271);
-  for (const [status, amount] of [
-    [head, undefined],
-    [single, 9271],
+cases["an entered California Yes or No stays between single and head"] = async t => {
+  const { open, wage, box, total, page, assumed } = t;
+  for (const [answer, singleTotal] of [
+    [false, 9271],
+    [true, 9211],
   ]) {
-    await wage("filing").selectOption(status);
-    assert.equal(await box("caRenterEligible").inputValue(), "false");
-    if (amount) assert.equal(await total(), amount);
+    await open(renter("US-CA", single, [adult(1)], { caRenterEligible: answer }, rent), "Household");
+    assert.equal(await total(), singleTotal);
+    assert.deepEqual(await assumed(), []);
+    for (const [status, amount] of [
+      [head, undefined],
+      [single, singleTotal],
+    ]) {
+      await wage("filing").selectOption(status);
+      assert.equal(await box("caRenterEligible").inputValue(), String(answer));
+      assert.deepEqual(await assumed(), []);
+      if (amount) assert.equal(await total(), amount);
+    }
   }
   // The card with a province names the same control.
   const card = page.locator("#us-pair-table .cp-total td").first();
@@ -298,6 +322,58 @@ cases["an entered California No survives a new filing status"] = async t => {
     ),
   );
   assert.match(await card.textContent(), /US\$9,211/);
+};
+
+cases["California drops a couple's No when a spouse leaves or is replaced ($4,219 and $7,405)"] = async t => {
+  const { open, wage, box, total, enter, unit, reload, assumed, page } = t;
+  const note = /Yes assumed\. Change “California renter’s credit housing requirements met” under Household\./;
+  const couple = renter(
+    "US-CA",
+    joint,
+    [adult(1, { age: 40, grossAnnualWages: 30000 }), adult(2, { age: 41, grossAnnualWages: 20000 })],
+    { caRenterEligible: false },
+    rent,
+  );
+  const card = page.locator("#us-pair-table .cp-total td").first();
+  const expectFreshCouple = async () => {
+    assert.equal((await unit()).caRenterEligible, undefined);
+    assert.equal(await box("caRenterEligible").inputValue(), "");
+    assert.equal(await total(), 7405);
+    const notes = await assumed();
+    assert.equal(notes.length, 1);
+    assert.match(notes[0][2], note);
+    await page.waitForFunction(() =>
+      /US\$7,405/.test(document.querySelector("#us-pair-table .cp-total td")?.textContent ?? ""),
+    );
+    const pairText = await card.textContent();
+    assert.match(pairText, /US\$7,405/);
+    assert.match(pairText, note);
+  };
+
+  // Couple with No -> single -> reload ($4,219) -> add eligible spouse aged 37 earning $25,000 ($7,405).
+  await open(couple, "Household");
+  await wage("filing").selectOption(single);
+  await reload();
+  assert.equal((await unit()).caRenterEligible, undefined);
+  assert.equal(await box("caRenterEligible").inputValue(), "");
+  assert.equal(await total(), 4219);
+  assert.match((await assumed())[0][2], note);
+  await wage("filing").selectOption(joint);
+  await enter(wage("wages-2"), "25000");
+  await enter(wage("age-2"), "37");
+  await expectFreshCouple();
+
+  // Replacing the spouse within one unfinished edit across reload also drops the No ($7,405).
+  await open(couple, "Household");
+  await enter(wage("count"), "1");
+  await wage("filing").selectOption(single);
+  assert.equal((await unit()).adults.length, 2);
+  await wage("filing").selectOption(joint);
+  await enter(wage("count"), "0");
+  await enter(wage("wages-2"), "25000");
+  await enter(wage("age-2"), "37");
+  await reload();
+  await expectFreshCouple();
 };
 
 const passed = [];
