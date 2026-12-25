@@ -141,13 +141,7 @@ function* stateReturns(
   const exemptBase = exempt.incomeTax.value.stateReturn.bases[0];
   const taxableBase = taxable.incomeTax.value.stateReturn.bases[0];
   const bounded = nyBoundedTiming(data, unit, exempt.incomeTax.value.federal.adjustedGrossIncome);
-  const steps = nyInteriorWithin(
-    data,
-    exemptBase,
-    taxableBase,
-    !!unit.dependentCare,
-    bounded ? budget.left : Infinity,
-  );
+  const steps = nyInteriorWithin(data, exemptBase, taxableBase, !!unit.dependentCare, bounded ? budget.left : Infinity);
   if (!steps) {
     yield undefined;
     return;

@@ -360,6 +360,8 @@ test("Bounded timing caps interior pricings by table-step count: care household 
     settled.filingUnit.adults[0].nyAfterBirthday = 100;
     const baseOut = calculateHousehold(settled, nyData);
     assert.equal(baseOut.quantities.workers.status, "complete");
+    assert.equal(baseOut.results[0].incomeTax.status, "complete");
+    const templateBase = baseOut.results[0].incomeTax.value.stateReturn.bases[0];
     const pension = s.filingUnit.adults[0].annualQualifyingPension ?? 0;
     const subFor = (j: { nyTrialSubtraction?: number; northeastPensionBound?: string }) =>
       j.nyTrialSubtraction ?? (j.northeastPensionBound === "exempt" ? pension : 200);
@@ -375,9 +377,9 @@ test("Bounded timing caps interior pricings by table-step count: care household 
         hhCalls++;
         const copy = structuredClone(baseOut.results[0]);
         assert.equal(copy.incomeTax.status, "complete");
-        copy.incomeTax.value.stateReturn.bases[0] = {
-          ...copy.incomeTax.value.stateReturn.bases[0],
-          subtractions: subFor(j),
+        copy.incomeTax.value.stateReturn = {
+          ...copy.incomeTax.value.stateReturn,
+          bases: [{ ...templateBase, subtractions: subFor(j) }],
         };
         return copy;
       },
@@ -392,14 +394,12 @@ test("Bounded timing caps interior pricings by table-step count: care household 
       req.jurisdictionInputs,
       j => {
         flCalls++;
+        const sub = subFor(j);
         const base = {
-          jurisdiction: "US-NY" as const,
-          filingStatus: s.filingUnit.filingStatus,
-          adjustedGrossIncome: 7200 + pension,
-          subtractions: subFor(j),
-          deduction: 11200,
+          ...templateBase,
+          adjustedGrossIncome: 7200 + pension - sub,
+          subtractions: sub,
           taxableIncome: 0,
-          returnLines: {},
         };
         return { status: "complete", value: { base, total: 0 } };
       },
