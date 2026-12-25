@@ -32,6 +32,37 @@ export function newPersonId(
   return `${prefix}-${n}`;
 }
 
+/**
+ * Who the rows of the form stand for, by id. While an edit is unfinished they can differ from the accepted household:
+ * rows leave and join at the end, and whoever joins is someone new, even in the place of a person who has just left.
+ */
+export interface Roster {
+  adults: string[];
+  dependents: string[];
+}
+export const rosterOf = ({ adults, dependents }: FilingUnit): Roster => ({
+  adults: adults.map(({ id }) => id),
+  dependents: dependents.map(({ id }) => id),
+});
+
+/** `household` is the accepted one, which still names everyone who has left since. */
+export function resizeRoster(
+  roster: Roster,
+  sizes: Partial<Record<keyof Roster, number>>,
+  household: UsScenario,
+  retired = 0,
+) {
+  for (const [list, prefix] of [
+    ["adults", "adult"],
+    ["dependents", "dependent"],
+  ] as const) {
+    const ids = roster[list];
+    const size = sizes[list] ?? ids.length;
+    ids.splice(size);
+    while (ids.length < size) ids.push(newPersonId(prefix, household, { from: ids.length + 1, retired, used: ids }));
+  }
+}
+
 /** Drop what the household still says about people who have left. Returns the highest number that any of them had. */
 export function removePeople(before: UsScenario, after: UsScenario) {
   const present = peopleIn(after.filingUnit);

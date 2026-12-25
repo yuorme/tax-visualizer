@@ -16,7 +16,7 @@ import {
   reassignCareDraftRow,
   syncCareDraftRows,
 } from "./care.ts";
-import { type DcCare, type DcCareText, dcCareChildren, dcCareTip, renderDcCareForms } from "./dc-care.ts";
+import { type DcCare, type DcCareText, dcCareChildren, dcCareText, dcCareTip, renderDcCareForms } from "./dc-care.ts";
 import type { FederalTopicLimits, TopicEstimate } from "./estimate.ts";
 import {
   applyTopicPending,
@@ -128,7 +128,8 @@ export function topicEditor(
   let okRelief = noOkRelief;
   let meCare: TopicEstimate["meCare"];
   let nhDp8: TopicEstimate["nhDp8"];
-  let federalLimits: FederalTopicLimits = {};
+  /** Missing until the calculator's first reply. */
+  let federalLimits: FederalTopicLimits | undefined;
   let dcCareAgeLimit: number | undefined;
   const pending = new Map<string, string>();
   let carePending: CareDraft | null = null;
@@ -146,7 +147,7 @@ export function topicEditor(
   const container = $("us-topic-fields");
 
   function careTopicTip() {
-    const cutoff = federalLimits.careQualifyingChildAgeExclusive;
+    const cutoff = federalLimits?.careQualifyingChildAgeExclusive;
     const childRule =
       cutoff !== undefined
         ? `qualifying children under age ${cutoff}`
@@ -155,7 +156,7 @@ export function topicEditor(
   }
 
   function incapableTip() {
-    const cutoff = federalLimits.careQualifyingChildAgeExclusive;
+    const cutoff = federalLimits?.careQualifyingChildAgeExclusive;
     const ageRule =
       cutoff !== undefined
         ? `a dependent age ${cutoff} or older`
@@ -768,7 +769,7 @@ export function topicEditor(
 
   function render(s: UsScenario, estimate?: TopicEstimate) {
     if (lastYear !== s.year) {
-      federalLimits = {};
+      federalLimits = undefined;
       dcCareAgeLimit = undefined;
       meCare = undefined;
       nhDp8 = undefined;
@@ -877,13 +878,14 @@ export function topicEditor(
     });
   }
 
+  /** These forms keep what was typed in them. The next redraw builds them again. */
+  const clearDcCareForms = () => document.getElementById("us-dc-care-forms")?.replaceChildren();
+
   function discard() {
     pending.clear();
     carePending = null;
-    dcCarePending = undefined;
     clearCareClaim = false;
-    // The form still holds what was typed.
-    if (dcUnapplied) document.getElementById("us-dc-care-forms")?.replaceChildren();
+    dcCarePending = undefined;
     dcUnapplied = undefined;
   }
 
@@ -893,6 +895,7 @@ export function topicEditor(
       tenureDefault = seededTenure;
       retired = retiredId;
       discard();
+      clearDcCareForms();
       lastHome = undefined;
       okRelief = noOkRelief;
       meCare = undefined;
@@ -907,7 +910,8 @@ export function topicEditor(
       lastHome = s.home;
       render(s);
     },
-    read(s: UsScenario) {
+    /** `calculated` means that a reply is here or on its way, so an entry can wait for its limit. */
+    read(s: UsScenario, calculated: boolean) {
       let careRows: CareDraft["rows"] | undefined;
       try {
         if (view.topic === "Dependent care") {
@@ -936,6 +940,9 @@ export function topicEditor(
         if (view.topic !== "Dependent care" || pending.size) {
           const edits = lastUnit ? pitCgEdits(pending, lastUnit, s.filingUnit) : pending;
           applyTopicPending(view.topic, s, view, edits, tenureDefault, federalLimits, meCare, nhDp8);
+          const benefits = [...edits.keys()].findLast(id => id.startsWith("socialSecurity"));
+          if (benefits && !federalLimits && calculated)
+            throw new FieldError(benefits, "Checking the federal limit on taxable Social Security benefits.");
         }
       } catch (error) {
         if (error instanceof FieldError) {
@@ -964,11 +971,14 @@ export function topicEditor(
     },
     /** Show the last accepted household in the current view, with the refused text still in its box. */
     refuse() {
+      // Something else is unfinished, so these are locked. A press may just have changed one of them.
+      if (!dcUnapplied && !dcCarePending) clearDcCareForms();
       render(lastScenario, lastEstimate);
     },
     /** Take back every edit that isn't accepted. */
     undo(saved: TopicView) {
       discard();
+      clearDcCareForms();
       view = structuredClone(saved);
       undone = lastEstimate;
     },
@@ -982,8 +992,11 @@ export function topicEditor(
       for (const [id, text] of edits?.pending ?? []) pending.set(id, text);
       carePending = edits?.care ?? null;
       clearCareClaim = edits?.clearCare ?? false;
-      dcCarePending = edits?.dc;
-      dcUnapplied = edits?.dcUnapplied;
+      const { dc, dcUnapplied: typed } = edits ?? {};
+      // Refused answers come back in their form, to be applied again.
+      dcUnapplied = typed ?? (dc?.care && { id: dc.id, text: dcCareText(dc.care) });
+      dcCarePending = dcUnapplied ? undefined : dc;
+      clearDcCareForms();
     },
     /** What the last accepted household holds in one of this editor's boxes, as the visitor would read it. */
     accepted(control: Element) {

@@ -19,7 +19,7 @@ type PaymentText = Record<"month" | "facility" | "paid", string>;
 /** What a form holds before it is applied. */
 export type DcCareText = Record<"birth" | "subsidy" | "claimant" | "mode", string> & { payments: PaymentText[] };
 
-function savedText(care?: DcCare): DcCareText {
+export function dcCareText(care?: DcCare): DcCareText {
   return {
     birth: care?.birthMonth.toString() ?? "",
     subsidy: care?.receivedDistrictSubsidy.toString() ?? "",
@@ -180,7 +180,7 @@ function careForm(
   unapplied?: DcCareText,
 ) {
   const care = child.dcChildCare;
-  const text = unapplied ?? savedText(care);
+  const text = unapplied ?? dcCareText(care);
   const id = `us-dc-care-${number}`;
   const form = make("form");
   form.id = `${id}-form`;
@@ -244,15 +244,18 @@ function careForm(
     ...payments?.read(),
   });
   // Rows and the payment choice change without an event of their own, so compare after every edit and click.
-  const saved = JSON.stringify(savedText(care));
+  const saved = JSON.stringify(dcCareText(care));
   let last = JSON.stringify(text);
   const compare = () => {
     const now = read();
-    if (JSON.stringify(now) === last) return;
+    // A press that closed this form has also replaced it.
+    if (!form.isConnected || JSON.stringify(now) === last) return;
     last = JSON.stringify(now);
     typed(child.id, form, last === saved ? undefined : now);
   };
-  for (const type of ["input", "change", "click"]) form.addEventListener(type, compare);
+  // A list reports a change next, once it is known to be open for editing.
+  form.addEventListener("input", ({ target }) => target instanceof HTMLSelectElement || compare());
+  for (const type of ["change", "click"]) form.addEventListener(type, compare);
   form.onsubmit = event => {
     event.preventDefault();
     const { mode, payments: rows } = read();

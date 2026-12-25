@@ -1,3 +1,8 @@
+/** Put an element after another, unless it is there already. Moving it would drop the focus and repeat an alert. */
+export function putAfter(place: Element, el: Element) {
+  if (place.nextElementSibling !== el) place.after(el);
+}
+
 /**
  * One unfinished group at a time. A group is what has to be finished together: one box, or boxes that limit each other,
  * such as a child's year-end age and age during care. While it is refused, every other control that could change the
@@ -40,11 +45,17 @@ export function editGuard(roots: readonly HTMLElement[], undo: () => void, show:
           el.removeAttribute("title");
         }
       }
-    if (text.textContent && !bar.isConnected) place()?.after(bar);
+    follow();
+  }
+  /** Keep the bar with its box, or outside a section that has been closed around it. */
+  function follow() {
+    const at = text.textContent ? place() : undefined;
+    if (at) putAfter(at, bar);
   }
 
   return {
     sweep,
+    follow,
     /** Everything unlocks. Call it before drawing the accepted household. */
     release() {
       open = new Set();
@@ -81,7 +92,6 @@ export function editGuard(roots: readonly HTMLElement[], undo: () => void, show:
       }
       undoButton.hidden = !options.canUndo;
       undoButton.setAttribute("aria-label", `Undo ${name}`);
-      place()?.after(bar);
       sweep();
     },
   };

@@ -1,6 +1,6 @@
 import { $, must } from "../../../ui/dom.ts";
 import { type FilingUnit, filingUnitSchema, type UsScenario } from "../../contracts/household.ts";
-import { newPersonId } from "../people.ts";
+import type { Roster } from "../people.ts";
 import { syncDependentCareWithFilingUnit } from "../topics/care.ts";
 
 export const maxDependents = 6; // Editor capacity, independent of tax eligibility.
@@ -145,15 +145,36 @@ function resizeRows(container: HTMLElement, length: number, add: (row: HTMLEleme
 const isCount = (entry: Entry): entry is number =>
   typeof entry === "number" && Number.isInteger(entry) && entry >= 0 && entry <= maxDependents;
 
-/** Show a row for each person. While the count is invalid the current rows stay, however many a link asks for. */
-export function showPeople(entries: Entries) {
-  resizeRows($("us-adults"), entries("filing") === "married-filing-jointly" ? 2 : 1, adultRow);
+/** How many people the entries ask for. While the count is invalid the current rows stay, however many a link asks for. */
+export function peopleAskedFor(entries: Entries) {
   const count = entries("count");
-  if (isCount(count)) resizeRows($("us-dependents"), count, dependentRow);
+  return {
+    adults: entries("filing") === "married-filing-jointly" ? 2 : 1,
+    ...(isCount(count) && { dependents: count }),
+  };
+}
+/** Show a row for each person. */
+export function showPeople({ adults, dependents }: Roster) {
+  resizeRows($("us-adults"), adults.length, adultRow);
+  resizeRows($("us-dependents"), dependents.length, dependentRow);
 }
 
-export function readFilingUnit(scenario: UsScenario, entries: Entries, retired = 0): FilingUnit {
-  const base = scenario.filingUnit;
+/**
+ * Take out everyone who isn't on the roster, as if that had been accepted before anyone new joined. Whatever else names
+ * them goes once the whole household has been read.
+ */
+function withoutLeavers(before: FilingUnit, { adults, dependents }: Roster): FilingUnit {
+  const unit = structuredClone(before);
+  unit.adults = unit.adults.filter(({ id }) => adults.includes(id));
+  unit.dependents = unit.dependents.filter(({ id }) => dependents.includes(id));
+  // A later joint return is with someone else, so it counts as a change of status.
+  if (unit.adults.length < before.adults.length) unit.filingStatus = "single";
+  syncDependentCareWithFilingUnit(before, unit);
+  return unit;
+}
+
+export function readFilingUnit(scenario: UsScenario, entries: Entries, roster: Roster): FilingUnit {
+  const base = withoutLeavers(scenario.filingUnit, roster);
   function readNumber(key: string, name: string, max = Number.MAX_SAFE_INTEGER) {
     const entry = entries(key);
     if (typeof entry === "number" && Number.isSafeInteger(entry) && entry >= 0 && entry <= max) return entry;
@@ -161,27 +182,22 @@ export function readFilingUnit(scenario: UsScenario, entries: Entries, retired =
     throw new Error(`Enter ${name}${max === Number.MAX_SAFE_INTEGER ? " of zero or more" : ` from 0 to ${max}`}.`);
   }
   const filingStatus = filingUnitSchema.shape.filingStatus.parse(entries("filing"));
-  const count = readNumber("count", "a whole number of dependents", maxDependents);
-  const used = new Set<string>();
-  function newId(prefix: "adult" | "dependent", from: number) {
-    const id = newPersonId(prefix, scenario, { from, retired, used });
-    used.add(id);
-    return id;
-  }
-  const adults = Array.from({ length: filingStatus === "married-filing-jointly" ? 2 : 1 }, (_, i) => {
+  readNumber("count", "a whole number of dependents", maxDependents);
+  const adults = roster.adults.map((id, i) => {
     const n = i + 1;
     return {
-      ...base.adults[i],
-      id: base.adults[i]?.id ?? newId("adult", n),
+      ...base.adults.find(adult => adult.id === id),
+      id,
       grossAnnualWages: readNumber(`wages-${n}`, `annual wages for earner ${n}`),
       age: readNumber(`age-${n}`, `a whole-number age for earner ${n}`, maximumEditorAge),
       eligibleSsn: entries(`ssn-${n}`) === true,
     };
   });
-  const dependents = Array.from({ length: count }, (_, i) => {
+  const dependents = roster.dependents.map((id, i) => {
     const n = i + 1;
+    const known = base.dependents.find(dependent => dependent.id === id);
     return {
-      id: base.dependents[i]?.id ?? newId("dependent", n),
+      id,
       age: readNumber(`dependent-age-${n}`, `a whole-number age for dependent ${n}`, maximumEditorAge),
       monthsInHome: readNumber(`months-${n}`, `whole months at home for dependent ${n}`, maximumMonths),
       relationship: dependentSchema.relationship.parse(entries(`relationship-${n}`)),
@@ -191,16 +207,10 @@ export function readFilingUnit(scenario: UsScenario, entries: Entries, retired =
       eitcQualifyingChild: entries(`eitcQualifyingChild-${n}`) === true,
       childTaxCreditQualifyingChild: entries(`childTaxCreditQualifyingChild-${n}`) === true,
       otherDependentCreditEligible: entries(`otherDependentCreditEligible-${n}`) === true,
-      ...(base.dependents[i]?.okSalesResident !== undefined && {
-        okSalesResident: base.dependents[i].okSalesResident,
-      }),
-      ...(base.dependents[i]?.neParentOrLegalGuardian !== undefined && {
-        neParentOrLegalGuardian: base.dependents[i].neParentOrLegalGuardian,
-      }),
-      ...(base.dependents[i]?.neQualifyingCareProgram !== undefined && {
-        neQualifyingCareProgram: base.dependents[i].neQualifyingCareProgram,
-      }),
-      ...(base.dependents[i]?.dcChildCare && { dcChildCare: base.dependents[i].dcChildCare }),
+      ...(known?.okSalesResident !== undefined && { okSalesResident: known.okSalesResident }),
+      ...(known?.neParentOrLegalGuardian !== undefined && { neParentOrLegalGuardian: known.neParentOrLegalGuardian }),
+      ...(known?.neQualifyingCareProgram !== undefined && { neQualifyingCareProgram: known.neQualifyingCareProgram }),
+      ...(known?.dcChildCare && { dcChildCare: known.dcChildCare }),
     };
   });
   const unit = { ...base, filingStatus, adults, dependents };

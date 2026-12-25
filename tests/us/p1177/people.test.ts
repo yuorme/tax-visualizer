@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
-import { newPersonId, removePeople } from "../../../src/us/ui/people.ts";
+import { parseScenario, pruneDcDisabilityClaimants, type UsScenario } from "../../../src/us/contracts/household.ts";
+import { newPersonId, removePeople, resizeRoster, rosterOf } from "../../../src/us/ui/people.ts";
 import { linkedDraft, wageHash } from "../../../src/us/ui/wages/draft.ts";
+import { newEntry, readFilingUnit, savedEntries } from "../../../src/us/ui/wages/fields.ts";
 
 const child = (id: string, age: number) => ({
   id,
@@ -116,4 +117,76 @@ test("the retired number travels in the link only when someone was removed", () 
   assert.equal(linkedDraft(scenario, hash).retired, 5);
   for (const wrong of ["-1", "x", "1.5", "1e99"])
     assert.equal(linkedDraft(scenario, plain.concat(`&retired=${wrong}`)).retired, undefined, wrong);
+});
+
+/** Read the form for these rows, with the same new answers for everyone who joins. */
+function read(
+  scenario: UsScenario,
+  filing: string,
+  count: number,
+  roster = rosterOf(scenario.filingUnit),
+  retired = 0,
+) {
+  const { adults, dependents } = scenario.filingUnit;
+  resizeRoster(roster, { adults: filing === "married-filing-jointly" ? 2 : 1, dependents: count }, scenario, retired);
+  const saved = savedEntries(scenario);
+  const entries = (name: string) => {
+    if (name === "filing") return filing;
+    if (name === "count") return count;
+    const [, field, n] = /^(.+)-(\d+)$/.exec(name) ?? [];
+    const row = Number(n) - 1;
+    const adultRow = /^(wages|age|ssn)$/.test(field);
+    const id = adultRow ? roster.adults[row] : roster.dependents[row];
+    const known = (adultRow ? adults : dependents)[row]?.id === id;
+    return known ? saved[name] : (newEntry(name) ?? 30);
+  };
+  const after = { ...structuredClone(scenario), filingUnit: readFilingUnit(scenario, entries, roster) };
+  pruneDcDisabilityClaimants(after);
+  return { after, roster, retired: Math.max(retired, removePeople(scenario, after)) };
+}
+
+test("someone replaced in one edit is as new as someone replaced in two", () => {
+  const before = family(
+    {
+      caRenterEligible: "one-spouse",
+      dcRental: {
+        housing: "taxable-unassisted",
+        eligibleClaimantIds: ["adult-1", "adult-2"],
+        rentShare: { id: "adult-2", monthly: 500 },
+      },
+      dependentCare: {
+        persons: [
+          { personId: "adult-2", ageAtCare: 40, netExpenses: 100, incapableOfSelfCare: true },
+          { personId: "dependent-2", ageAtCare: 8, netExpenses: 200 },
+        ],
+        deemedEarningsMonths: [{ month: 3, workerId: "adult-2" }],
+      },
+      nmPitRc: { qualifyingCare: { "dependent-2": [{ days: 20, dailyFee: 5 }] } },
+      neForm7203ReservedAmount: 100,
+      neForm7203CertifiedChildIds: ["dependent-2"],
+    },
+    { orWbfHours: { "adult-1": 900, "adult-2": 1000 } },
+  );
+  const kept = structuredClone(before);
+  const joint = "married-filing-jointly";
+  // Everything while the first edit is still unfinished.
+  const roster = rosterOf(before.filingUnit);
+  read(before, "single", 1, roster);
+  const once = read(before, joint, 2, roster);
+  assert.deepEqual(before, kept, "the accepted household isn't touched");
+  // The same with the household accepted in between.
+  const left = read(before, "single", 1);
+  const twice = read(left.after, joint, 2, undefined, left.retired);
+  assert.deepEqual(once.after, twice.after);
+  assert.equal(once.retired, twice.retired);
+  assert.deepEqual(once.roster, { adults: ["adult-1", "adult-3"], dependents: ["dependent-1", "dependent-3"] });
+  assert.doesNotMatch(JSON.stringify(once.after), /(adult|dependent)-2"/);
+  assert.equal(once.after.filingUnit.caRenterEligible, undefined);
+  assert.equal(once.after.filingUnit.dcRental && "rentShare" in once.after.filingUnit.dcRental, false);
+  // Several people who join together are different people.
+  const { roster: grown } = read(left.after, joint, 4, undefined, left.retired);
+  assert.deepEqual(grown.dependents, ["dependent-1", "dependent-3", "dependent-4", "dependent-5"]);
+  // Rows that stay keep their people, whatever happens after them.
+  assert.deepEqual(read(before, joint, 1).roster.dependents, ["dependent-1"]);
+  assert.deepEqual(read(before, joint, 3).roster.dependents, ["dependent-1", "dependent-2", "dependent-3"]);
 });

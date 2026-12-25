@@ -7,14 +7,14 @@ import { $, qs } from "../../../ui/dom.ts";
 import { changeHome, type UsScenario } from "../../contracts/household.ts";
 import { jurisdictionSchema } from "../../contracts/values.ts";
 import { textBoxes } from "../boxes.ts";
-import { editGuard } from "../guard.ts";
-import { removePeople } from "../people.ts";
+import { editGuard, putAfter } from "../guard.ts";
+import { type Roster, removePeople, resizeRoster, rosterOf } from "../people.ts";
 import { regionChart, regionLabel, regionOf } from "../regions/chart.ts";
 import { careAgeProblem, careDraftFromScenario } from "../topics/care.ts";
 import { topicEditor } from "../topics/editor.ts";
 import type { EstimateRequest, TopicEstimate } from "../topics/estimate.ts";
 import type { Region, TopicView } from "../topics/view.ts";
-import { acceptDraft, openedScenario, type WageDraft } from "./draft.ts";
+import { acceptDraft, openedScenario, sameLink, type WageDraft } from "./draft.ts";
 import {
   type Entry,
   enteredIn,
@@ -23,6 +23,7 @@ import {
   maxDependents,
   newEntry,
   numberField,
+  peopleAskedFor,
   readFilingUnit,
   savedEntries,
   showPeople,
@@ -85,11 +86,22 @@ export function wageEditor(
   /** The home on the page, which a refused household hasn't moved to yet. */
   let shownHome: UsScenario["home"];
   /** Finished entries of the wage form that aren't accepted yet, by control name. */
-  const entered = new Map<string, Entry>();
+  const entered = new Map<string, { entry: Entry; text: string }>();
   /** What the accepted household holds for each control. */
   let saved: Record<string, Entry> = {};
-  const entries = (name: string) =>
-    entered.has(name) ? entered.get(name) : name in saved ? saved[name] : newEntry(name);
+  /** Who the rows of the form stand for. It differs from the accepted household while people are joining or leaving. */
+  let roster: Roster = { adults: [], dependents: [] };
+  /** Whether a control belongs to someone who isn't in the accepted household, whatever that holds for its row. */
+  function isNew(name: string) {
+    const [, field, n] = /^(.+)-(\d+)$/.exec(name) ?? [];
+    if (!n) return false;
+    const list = /^(wages|age|ssn)$/.test(field) ? "adults" : "dependents";
+    return roster[list][Number(n) - 1] !== base.filingUnit[list][Number(n) - 1]?.id;
+  }
+  const entries = (name: string) => {
+    const mine = entered.get(name);
+    return mine ? mine.entry : isNew(name) ? newEntry(name) : saved[name];
+  };
   /** The household to save and calculate once the current event is over. */
   let unwritten: ReturnType<typeof acceptDraft> | undefined;
   let defaults: Set<string>;
@@ -99,6 +111,8 @@ export function wageEditor(
   let retired: number | undefined;
   /** Something is refused. The page is locked around it. */
   let unfinished = false;
+  /** Work from before a reload, which waits for the calculator's fields and limits. The page is locked until then. */
+  let waiting: Unfinished | undefined;
   let generation = 0;
   /** Controls edited since a household was last accepted, latest last. */
   let edits: string[] = [];
@@ -152,7 +166,6 @@ export function wageEditor(
       if (answer && current === generation) {
         chart.render(answer.chart, scenario.home, destination);
         topics.render(scenario, answer);
-        retype();
         showEstimate(results, answer.home, jurisdictionNames[scenario.home], answer.sources);
         if (destination) {
           showEstimate(comparison, answer.destination, jurisdictionNames[destination], answer.sources);
@@ -161,6 +174,9 @@ export function wageEditor(
           comparison.prepend(heading);
         }
         returnFocus();
+        if (waiting) resume(waiting);
+        // The reply can bring the box, default or limit that the unfinished work is about.
+        else if (unfinished && finished) update();
       }
     } catch {
       if (current === generation) {
@@ -184,7 +200,7 @@ export function wageEditor(
     try {
       // A refused edit may have been partly written, so it only ever touches a copy.
       const next = structuredClone(from);
-      const read = topics.read({ ...next, filingUnit: readFilingUnit(next, entries, retired) });
+      const read = topics.read({ ...next, filingUnit: readFilingUnit(next, entries, roster) }, !!finished);
       const problem = careAgeProblem(read.filingUnit);
       if (problem) throw new Error(problem);
       const highest = Math.max(retired ?? 0, removePeople(base, read));
@@ -203,6 +219,7 @@ export function wageEditor(
       unfinished = false;
       entered.clear();
       saved = savedEntries(base);
+      roster = rosterOf(base.filingUnit);
       guard.release();
       showForm();
       edits = [];
@@ -234,9 +251,13 @@ export function wageEditor(
     const marked = invalid ? [...edited, invalid] : edited;
     const at = invalid ?? edited.at(-1);
     const placeError = () => {
-      if (at?.isConnected && at instanceof HTMLFormElement) at.append(errorMessage);
-      else if (at?.isConnected) (at.closest("label") ?? at).after(errorMessage);
-      else form.append(errorMessage);
+      const closed = at?.isConnected && closedSection(at);
+      if (closed) putAfter(closed, errorMessage);
+      else if (at?.isConnected && !(at instanceof HTMLFormElement)) putAfter(at.closest("label") ?? at, errorMessage);
+      else {
+        const parent = at?.isConnected ? at : form;
+        if (errorMessage.parentElement !== parent) parent.append(errorMessage);
+      }
       return errorMessage;
     };
     if (invalid) invalid.setAttribute("aria-describedby", errorMessage.id);
@@ -252,6 +273,13 @@ export function wageEditor(
     });
     // The visitor may have moved on to a control that has just been locked.
     if (document.activeElement?.matches(":disabled")) at?.focus({ preventScroll: true });
+  }
+  /** The outermost collapsed section around a control. What is inside can't be seen or reached. */
+  function closedSection(el: Element) {
+    let closed: HTMLElement | undefined;
+    for (let part = el.closest("details"); part; part = part.parentElement?.closest("details") ?? null)
+      if (!part.open) closed = part;
+    return closed;
   }
   const topicBox = (group: string) =>
     $("us-topics")
@@ -269,7 +297,7 @@ export function wageEditor(
       const count = saved.count === 1 ? "1 dependent" : `${saved.count} dependents`;
       const filing = $<HTMLSelectElement>("us-filing");
       const status = Array.from(filing.options).find(option => option.value === saved.filing)?.text;
-      return edits.includes("us-count")
+      return control.id === "us-count" || edits.includes("us-count")
         ? { name: "Number of dependents", value: count }
         : { name: "Eligible filing status", value: status };
     }
@@ -309,8 +337,9 @@ export function wageEditor(
     entered.clear();
     edits = [];
     refused = undefined;
-    typed = undefined;
+    waiting = undefined;
     if (!finished) return;
+    roster = rosterOf(base.filingUnit);
     const { hash } = finished;
     defaults = new Set(finished.defaults);
     guard.release();
@@ -341,63 +370,67 @@ export function wageEditor(
     refuse();
   }
 
-  /** Text that a reload interrupted. Its box may only appear with the first estimate. */
-  let typed: Unfinished["typed"];
-
-  /** Keep what isn't finished in this tab. */
+  /** Keep what isn't finished in this tab. What was submitted and what is only being typed stay apart. */
   function keep() {
     if (!finished) return;
+    if (waiting) return keepUnfinished(waiting);
     const box = boxes.typed();
-    const open = box ? { id: box.id, text: box.value } : typed;
-    if (!unfinished && !open) return keepUnfinished(undefined);
-    const read = (name: string): [string, string | boolean][] => {
-      const control = form.elements.namedItem(name);
-      if (!(control instanceof HTMLInputElement || control instanceof HTMLSelectElement)) return [];
-      return [[name, control.type === "checkbox" ? (control as HTMLInputElement).checked : control.value]];
-    };
+    if (!unfinished && !box) return keepUnfinished(undefined);
     keepUnfinished({
       link: finished.hash,
-      entries: [...entered.keys()].flatMap(read),
+      entries: [...entered],
+      roster,
+      defaults: [...defaults],
       topics: topics.edits,
       view: topics.view,
       edits,
-      typed: open,
+      ...(box && { typed: { id: box.id, text: box.value } }),
     });
   }
 
-  function resume(work: Unfinished | undefined) {
-    if (!work || work.link !== finished?.hash) return;
-    topics.resume(work.topics, work.view);
-    for (const [name, value] of work.entries) {
-      const control = form.elements.namedItem(name);
-      if (!(control instanceof HTMLInputElement || control instanceof HTMLSelectElement)) continue;
-      if (typeof value === "string") control.value = value;
-      else if (control instanceof HTMLInputElement) control.checked = value;
-      defaults.delete(name);
-      entered.set(name, enteredIn(control));
-      // A count or filing status adds the rows of the entries after it.
-      showForm();
-    }
-    ({ edits, typed } = work);
-    if (work.entries.length || work.topics) update();
-    retype();
+  /** Lock the page until the calculator's reply, unless this work belongs to another household. */
+  function expect(work: Unfinished | undefined) {
+    if (!work || !finished || !sameLink(work.link, finished.hash)) return;
+    waiting = work;
+    keepUnfinished(work);
+    guard.hold({ name: "Your last entry", lock: true, canUndo: true, place: () => form });
   }
-  function retype() {
-    const box = typed && document.getElementById(typed.id);
-    if (!typed || !(box instanceof HTMLInputElement) || box.disabled) return;
-    boxes.retype(box, typed.text);
-    typed = undefined;
-    if (!unfinished) guard.hold({ ...describe(box), lock: false, canUndo: true, place: () => box });
+  /** Bring back unfinished work, now that the page has every box and limit it had then. */
+  function resume(work: Unfinished) {
+    waiting = undefined;
+    guard.release();
+    topics.resume(work.topics, work.view);
+    ({ roster, edits } = work);
+    defaults = new Set(work.defaults);
+    for (const [name, { entry, text }] of work.entries) entered.set(name, { entry: entry ?? Number.NaN, text });
+    update();
+    const box = work.typed && document.getElementById(work.typed.id);
+    for (const el of [box, root.querySelector('[aria-invalid="true"]')])
+      el?.closest("details")?.setAttribute("open", "");
+    if (!work.typed || !(box instanceof HTMLInputElement) || box.disabled) return;
+    boxes.retype(box, work.typed.text);
+    if (unfinished) return;
+    guard.hold({
+      ...describe(box),
+      lock: false,
+      canUndo: true,
+      place: () => box,
+    });
   }
   window.addEventListener("pagehide", () => {
-    if (!root.hidden) keep();
+    if (root.hidden) return;
+    boxes.flush();
+    keep();
   });
+  // Closing a section would hide the note and Undo with the unfinished box.
+  form.addEventListener("toggle", guard.follow, true);
 
   /** Show every entry of the wage form, except in a box that is being typed in. */
   function showForm() {
     const names = () => Array.from(form.querySelectorAll<HTMLInputElement | HTMLSelectElement>("[name]"));
     const before = new Set(names().map(el => el.name));
-    showPeople(entries);
+    resizeRoster(roster, peopleAskedFor(entries), base, retired);
+    showPeople(roster);
     const controls = names();
     const after = new Set(controls.map(el => el.name));
     for (const name of before) {
@@ -409,12 +442,11 @@ export function wageEditor(
       const { name } = control;
       const entry = entries(name);
       // A person who isn't in the household yet starts with the editor's defaults.
-      if (!before.has(name) && entry !== undefined && !(name in saved)) defaults.add(name);
+      if (!before.has(name) && entry !== undefined && isNew(name) && !entered.has(name)) defaults.add(name);
       if (control instanceof HTMLSelectElement) control.value = String(entry);
       else if (control.type === "checkbox") control.checked = entry === true;
       else {
-        const text = entryText(control, entry);
-        if (text !== undefined) boxes.show(control, text);
+        boxes.show(control, entryText(control, entry) ?? entered.get(name)?.text ?? "");
       }
       const origin = $(`us-origin-${name}`);
       control.setAttribute("aria-describedby", origin.id);
@@ -426,7 +458,7 @@ export function wageEditor(
 
   /** The group that a control of the wage form is finished with. */
   function groupOf(name: string) {
-    if (name === "count" || name === "filing" || (!(name in saved) && name !== "home")) return "people";
+    if (name === "count" || name === "filing" || isNew(name)) return "people";
     const [, kind, n] = /^(age|dependent-age)-(\d+)$/.exec(name) ?? [];
     const { adults, dependents } = base.filingUnit;
     const person = kind && (kind === "age" ? adults : dependents)[Number(n) - 1];
@@ -436,7 +468,7 @@ export function wageEditor(
   /** Record what one control holds, and nothing else. */
   function enter(control: HTMLInputElement | HTMLSelectElement) {
     defaults.delete(control.name);
-    entered.set(control.name, enteredIn(control));
+    entered.set(control.name, { entry: enteredIn(control), text: control.value });
     update(control);
   }
 
@@ -451,12 +483,14 @@ export function wageEditor(
       boxes.discard();
       entered.clear();
       edits = [];
-      refused = typed = undefined;
+      refused = undefined;
+      waiting = undefined;
       finished = undefined;
       unfinished = false;
       guard.release();
       base = openedScenario(draft.scenario);
       saved = savedEntries(base);
+      roster = rosterOf(base.filingUnit);
       shownHome = base.home;
       defaults = new Set(draft.defaults);
       topics.restore(draft.view, defaults.has("tenure"), draft.retired);
@@ -466,7 +500,7 @@ export function wageEditor(
       // Accepting the household clears what was kept.
       const work = readUnfinished();
       update();
-      resume(work);
+      expect(work);
     },
     suspend() {
       keep();
@@ -477,7 +511,7 @@ export function wageEditor(
     /** Resolves once no press or tap is under way. */
     landed: boxes.landed,
     get unfinished() {
-      return unfinished || !!boxes.typed();
+      return unfinished || !!waiting || !!boxes.typed();
     },
   };
 }

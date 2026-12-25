@@ -99,6 +99,18 @@ function linkText(value: unknown): string {
   );
 }
 
+/** Whether two of our links hold the same household and view. An edited one can list its entries in another order. */
+export function sameLink(a: string, b: string) {
+  const read = (hash: string) =>
+    linkText(
+      Array.from(new URLSearchParams(hash.slice(1)), ([key, text]) => [
+        key,
+        key === "draft" || key === "topics" ? JSON.parse(text) : text,
+      ]),
+    );
+  return a === b || read(a) === read(b);
+}
+
 function refusal(error: unknown) {
   if (error instanceof RangeError) return "This household is too large for its link. Remove some entries.";
   // Rules between entries carry a readable message. The others describe the data's shape.

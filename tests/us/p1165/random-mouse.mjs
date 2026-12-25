@@ -607,8 +607,6 @@ async function play(page, seed, log) {
   }
   async function press(control, times = 1, writes = times) {
     log.push(`${times > 1 ? "double click" : "click"} ${control.id ?? control.name ?? `Clear ${control.beside}`}`);
-    // The press on a locked control finishes the open box first, to unlock it. Its click then acts by itself.
-    const unlocks = m.locks(control) ? 1 : 0;
     const box = await place(control);
     await page.mouse.click(...middle(box), { clickCount: times });
     const there = land(control);
@@ -616,7 +614,7 @@ async function play(page, seed, log) {
       if (there && times === 1) m.apply(control.change(!control.now), control.group);
     } else if (there) m.apply(control.change, control.group);
     if (!m.refused) m.blanks++;
-    if (writes) await check(log.at(-1), writes + unlocks);
+    if (writes) await check(log.at(-1), writes);
   }
   async function choose(control) {
     log.push(`open ${control.id}`);
