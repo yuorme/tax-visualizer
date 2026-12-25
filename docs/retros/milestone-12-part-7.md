@@ -3,7 +3,7 @@
 **Twelve counted merges. Four states' local wage taxes are now worked out for each household, and page rework step 1
 is live.** The main lesson is that checks which reused the code's own shortcuts passed wrong amounts.
 
-The window starts after part 6 (December 24, 03:54 UTC) and ends at retro start, December 25 at 00:45 UTC. It
+The window starts after part 6 (December 24, 03:54 UTC) and ends at retro start, December 25 at 00:34 UTC. It
 excludes the Markdown-only #1163, #1122 and #1194. Session end triggered this retro.
 
 ## Dispatch and approval
