@@ -228,8 +228,9 @@ test("OR annual hours from the editor reproduce flat reporting on both published
   assert.equal(result.digest, "8f5acc71c8025a9a0105292dd26dab90a202288c7f047cf37533a9de515863e5");
   assert.deepEqual([detail.cases, detail.pass, detail.rawMismatch, detail.otherBlockers], [30, 30, 14, 0]);
   assert.equal(detail.publication, "published");
-  assert.equal(detail.worst?.id, "OR/single-eitc/owner");
-  guardCell("OR/single-eitc/owner/worst", required(detail.worst).delta, -10.6833);
+  // Without a city deduction the owner's gap is $9.97 (p1203-or.md), so the renter's is the largest.
+  assert.equal(detail.worst?.id, "OR/single-eitc/renter");
+  guardCell("OR/single-eitc/renter/worst", required(detail.worst).delta, -10.5214);
   const data = { ...ctx.data, jurisdictions: ctx.data.jurisdictions.filter(j => j.jurisdiction === "US-OR") };
   const evidence = readEvidence("OR");
   let paid = 0;
