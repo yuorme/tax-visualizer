@@ -1,0 +1,64 @@
+Title: City of Glendale Monthly Occupational Privilege Tax Return
+URL: https://www.glendale.co.us/DocumentCenter/View/81
+Fetched: 2026-12-24
+SHA-256 of the original: 03c0ddeb41bb3c058fe2f593cb0d160ad466ae2edbd2da0adc42744ba9dacc76
+Publication date modified: 2003-09-24
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+Tax Department CITY OF GLENDALE
+950 South Birch Street OCCUPATIONAL PRIVILEGE TAX RETURN
+Glendale, CO 80246
+(303) 639-4706
+YOU MUST FILE A RETURN EVEN IF YOU HAVE DETERMINED THAT NO TAX IS DUE
+INSTRUCTIONS
+LINE A This line should include all employees that receive gross compensation of $750 or more in a month and work all or part of their time within
+Glendale. Employees that have furnished a form verifying another employer is withholding, would be excluded from this total.
+LINE B This line should include all employees that receive gross compensation of $750 or more in a month and work all or part of their time within
+Glendale. This figure should include all employees even though the employee may have another employer that is withholding. Self-employed
+individuals, owners, partners and officers who are not paid a salary or commission are subject to only the employer portion of the tax, andmust
+be included in this line.
+LINE C This line is a total of the employees on line A and line B multiplied by the tax rate of $5.00 per month.
+LINE D Include Penalty of 10% or $100, which ever is greater, if return is not filed by due date indicated on this form.
+LINE E Include Interest of 1% for each month the return is filed after the due date. Any portion of a month counts as a whole month.
+LINE F Credits: Include a full explanation of reason for the credit claimed. Attach appropriate documentation with all details.
+LINE G City Issued Adjustment from previous period: If an amount shows up on this line, add if balance due, deduct if credit.
+LINE H This line is a total of lines C + D + E - F +/- G. If you file a tax return showing “NO TAX LIABILITY”, please include a full explanation.
+Account Number Period Covered Due Date
+Line DESCRIPTION
+A Number of Employees from whom tax was withheld:
+B Number of Employees for whom business must match: TAX RATE GRAND TOTAL
+C Total (A + B = C) X $ 5.00 $ C
+D Late Filing Penalty: Line C x 10% or $100 which ever is greater + $ D
+E Late Filing Interest: Line C x 1.5% per each month delinquent + $ E
+F Less Credit (Documentation must be attached) - $ F
+G Balance From Previous Period + or - $ G
+H Total Due: (Add C + D + E - F +/- G) $ H
+CHECK BOXES AND COMPLETE INFORMATION AS APPROPRIATE
+□ MAILING ADDRESS CHANGE
+(For Sales Tax Returns)
+_______________________________________
+_______________________________________
+_______________________________________ □ FINAL RETURN - CANCEL ACCOUNT
+OUT OF BUSINESS DATE____________________
+□ MAILING ADDRESS CHANGE
+(For OPT Returns)
+_______________________________________
+_______________________________________
+_______________________________________ □ CHANGE OF OWNERSHIP DATE______________
+New Owner________________________________
+New Address (Use space at left)
+□ LOCATION ADDRESS
+CHANGE
+_______________________________________
+_______________________________________
+_______________________________________ □ PHONE CHANGE (______) ___________________
+MAKE A COPY OF THIS RETURN FOR YOUR RECORDS, AND MAIL ORIGINAL WITH THE PROPER PAYMENT TO THE CITY OF GLENDALE
+I, hereby certify, under penalty of perjury, that the statements
+made herein are to the best of my knowledge true and correct.
+BY: ______________________________________________
+TITLE: ___________________________________________
+DATE: ___________________________________________

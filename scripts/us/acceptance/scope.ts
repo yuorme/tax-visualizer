@@ -193,6 +193,10 @@ export const reviewedCaptures: Readonly<Record<string, { digest: string; review:
     digest: "d744bb44b1f4f340af39c429539c18426a403f6ab2aeea21d314adeb48677d8d",
     review: "https://github.com/yuorme/tax-visualizer/pull/964#issuecomment-7796789113",
   },
+  CO: {
+    digest: "ba45b6ae511884799e0e6ee28b00260950a44f404a8e5ffaef70a8501932e8cf",
+    review: "https://github.com/yuorme/tax-visualizer/pull/1209#issuecomment-8059811460",
+  },
   CT: {
     digest: "2d65863fa983935a21f835b6768e02c7ed8a0d1ead80bf5bd0fe1d6179d25928",
     review: "https://github.com/yuorme/tax-visualizer/pull/997#issuecomment-7834477937",
@@ -308,7 +312,7 @@ export const reviewedCaptures: Readonly<Record<string, { digest: string; review:
   },
 };
 // The 870 original worksheet rows already have independent regional reproduction tests.
-export const originalHandDigest = "1c65852d6592bea8b5fa99fd33324b8f89a3e19796d5595bd3afa5dc5a70e0fe";
+export const originalHandDigest = "3f1691fc39f6eef8d7acab4b5340c94c34abbe278a8dadb8b665e63cfb764aed";
 
 export const statesDir = path.resolve(import.meta.dirname, "../../../tests/us/p736/states");
 const text = z.string().trim().min(1);
