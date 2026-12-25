@@ -9,8 +9,8 @@ import { applyTopicPending, fieldsFor } from "../../../src/us/ui/topics/fields.t
 import { type Topic, topicNames, viewSchema } from "../../../src/us/ui/topics/view.ts";
 import { wholeDollarScenario } from "../../../src/us/ui/wages/draft.ts";
 import { wageEstimate } from "../../../src/us/ui/wages/estimate.ts";
-import { household, year } from "../p414-midwest/production.ts";
 import { input } from "../p6c-sc/helpers.ts";
+import { household, year } from "../p414-midwest/production.ts";
 
 const nyData = { ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === "US-NY") };
 
@@ -19,10 +19,7 @@ function priceHh(s: UsScenario) {
 }
 
 function priceFiled(s: UsScenario) {
-  const income = s.filingUnit.adults.reduce(
-    (sum, a) => sum + a.grossAnnualWages + (a.annualQualifyingPension ?? 0),
-    0,
-  );
+  const income = s.filingUnit.adults.reduce((sum, a) => sum + a.grossAnnualWages + (a.annualQualifyingPension ?? 0), 0);
   const x = input(
     {
       id: "p1198",
@@ -38,10 +35,12 @@ function priceFiled(s: UsScenario) {
     },
     year,
   );
+  assert.equal(x.federal.pass, "final");
   const req = {
     ...x,
     filingUnit: s.filingUnit,
     workers: x.workers.map((w, i) => ({ ...w, workerId: s.filingUnit.adults[i].id })),
+    federal: x.federal,
     pass: "final" as const,
     federalTaxSubtraction: 0,
     elections: { ...x.elections, state: "standard" as const },
@@ -65,7 +64,11 @@ function buildIssueViaPageInputs() {
   const set = (topic: Topic, entries: Record<string, string>) => {
     const est = topicEstimate({ scenario: wholeDollarScenario(s), destination: view.destination }, nyData);
     const fields = fieldsFor(topic, s, view, est);
-    for (const key of Object.keys(entries)) assert.ok(fields.some(f => f.id === key), `${topic}/${key}`);
+    for (const key of Object.keys(entries))
+      assert.ok(
+        fields.some(f => f.id === key),
+        `${topic}/${key}`,
+      );
     applyTopicPending(topic, s, view, new Map(Object.entries(entries)));
   };
   set("Household", { "premium-1": "0", "premium-2": "0", annualTaxableSpending: "0" });
@@ -150,7 +153,12 @@ test("Overlap 0, overlap equal to the smaller line, one dollar beyond, and blank
 
 test("One adult: immaterial publishes, material asks timing alone, smaller line and phaseout boundaries", () => {
   // Immaterial single adult: -$168.37 across all feasible timings [60, 180], overlap 0, 120, and blank.
-  const imm = household("US-NY", { status: "single", wages: [8000], adultAge: 59, entries: { monthlyQualifyingRent: 0 } });
+  const imm = household("US-NY", {
+    status: "single",
+    wages: [8000],
+    adultAge: 59,
+    entries: { monthlyQualifyingRent: 0 },
+  });
   Object.assign(imm.filingUnit.adults[0], {
     annualQualifyingPension: 240,
     nyPension: "ordinary",
@@ -173,7 +181,12 @@ test("One adult: immaterial publishes, material asks timing alone, smaller line 
   assert.match(gapText(priceHh(immBeyond)), /nyDisabilityOverlap/);
 
   // Material single adult: asks nyAfterBirthday alone (never nyDisabilityOverlap) for valid overlaps.
-  const mat = household("US-NY", { status: "single", wages: [13500], adultAge: 59, entries: { monthlyQualifyingRent: 0 } });
+  const mat = household("US-NY", {
+    status: "single",
+    wages: [13500],
+    adultAge: 59,
+    entries: { monthlyQualifyingRent: 0 },
+  });
   Object.assign(mat.filingUnit.adults[0], {
     annualQualifyingPension: 1500,
     nyPension: "ordinary",
@@ -224,7 +237,12 @@ test("One adult: immaterial publishes, material asks timing alone, smaller line 
   );
 
   // FAGI phaseout reduces IT-221 line 11 to $100 (< line 5 = $200 < line 1 = $250).
-  const phase = household("US-NY", { status: "single", wages: [14800], adultAge: 59, entries: { monthlyQualifyingRent: 0 } });
+  const phase = household("US-NY", {
+    status: "single",
+    wages: [14800],
+    adultAge: 59,
+    entries: { monthlyQualifyingRent: 0 },
+  });
   Object.assign(phase.filingUnit.adults[0], {
     annualQualifyingPension: 300,
     nyPension: "ordinary",
@@ -474,7 +492,12 @@ test("Both spouses with pensions: joint proration, IT-221-I Example 5, and spous
 
   // Direct API call with nyDisabilityOverlap entered and own nyDisabilityLine5 blank:
   // must ask nyDisabilityLine5 (never nyDisabilityOverlap) when feasible, and flag nyDisabilityOverlap when > limit.
-  const ownOpen = household("US-NY", { status: "single", wages: [8000], adultAge: 59, entries: { monthlyQualifyingRent: 0 } });
+  const ownOpen = household("US-NY", {
+    status: "single",
+    wages: [8000],
+    adultAge: 59,
+    entries: { monthlyQualifyingRent: 0 },
+  });
   Object.assign(ownOpen.filingUnit.adults[0], {
     annualQualifyingPension: 240,
     nyPension: "ordinary",
@@ -493,7 +516,9 @@ test("Both spouses with pensions: joint proration, IT-221-I Example 5, and spous
 function it221Feasible(adults: UsScenario["filingUnit"]["adults"]) {
   const fagi = adults.reduce((sum, a) => sum + a.grossAnnualWages + (a.annualQualifyingPension ?? 0), 0);
   const excess = Math.max(0, Math.round(fagi) - 15000);
-  const pay = adults.map(a => (a.nyDisabilityLine5 ? (a.nyDisabilityPay ?? (a.annualQualifyingPension ?? 0) - (a.nyExemptPension ?? 0)) : 0));
+  const pay = adults.map(a =>
+    a.nyDisabilityLine5 ? (a.nyDisabilityPay ?? (a.annualQualifyingPension ?? 0) - (a.nyExemptPension ?? 0)) : 0,
+  );
   const totalPay = pay.reduce((a, b) => a + b, 0);
   const allowed = Math.max(0, adults.reduce((s, a) => s + Math.round(a.nyDisabilityLine5 ?? 0), 0) - excess);
   return adults.map((a, i) => {
@@ -622,7 +647,8 @@ test("240 random NY households with blank timing: every completed total matches 
       // When NY taxable income is 0, table and schedule agree identically so the total matches every feasible answer.
       // When positive in the first bracket, open comparisons use IT-201 tables while settled returns use the schedule (<= $2).
       if (blankBase.taxableIncome === 0 && high - low < 1e-6) {
-        for (const t of totals) assert.ok(Math.abs(result.netYearlyTax - t) < 1e-6, `case ${i}: ${result.netYearlyTax} !== ${t}`);
+        for (const t of totals)
+          assert.ok(Math.abs(result.netYearlyTax - t) < 1e-6, `case ${i}: ${result.netYearlyTax} !== ${t}`);
       } else {
         assert.ok(Math.abs(result.netYearlyTax - totals[0]) <= 2, `case ${i}: ${result.netYearlyTax} vs ${totals[0]}`);
       }
