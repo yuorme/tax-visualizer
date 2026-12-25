@@ -140,7 +140,8 @@ and Michigan city tax on other income. Until then those totals are blank or labe
 | **12. Pennsylvania couples:** was a claimant widowed and remarried within the tax year? | No | Up to **$460** off |
 | **13. Every adult:** does someone else claim you as a dependent, or could they? | Nobody | **$393** or **$580** too low in two examples |
 
-You also chose Opus to code, with Astra and Opus reviewing.
+You also chose Opus to code. That evening you decided that every pair is two blind Astra high reviews. This replaces the
+pair of one Astra and one Opus review.
 
 ### Defaults unless you change them
 
@@ -202,10 +203,10 @@ halves of steps 5, 6, 7, 19, 21, 22, 24 and 25 to 29.
 | 28 | Full dependent rules, with [#1147](https://github.com/yuorme/tax-visualizer/pull/1147). Replaces 31's stop | Right totals for a claimed worker | Normal | Pair | Later |
 | 29 | Michigan city tax on other income ([#821](https://github.com/yuorme/tax-visualizer/issues/821)) | A Michigan total for those incomes | Complex | Pair | Later |
 
-**Reviews.** **One** is one Astra high review. **Pair** is two blind first reviews, Astra high and Opus high. AGENTS.md
-asks for two Astra high reviews in a pair. The mixed pair is the owner's choice of 24 December 2026, an exception for
-these steps. The pairs on 1 and 16 are extra under the same choice, because AGENTS.md doesn't require them. Any other PR
-that turns out to reach four rule paths, or to add an input shared across states, also gets the pair.
+**Reviews.** **One** is one Astra high review. **Pair** is two blind first reviews, both Astra high, as AGENTS.md asks.
+The owner decided this on the evening of 24 December 2026, replacing the pair of one Astra and one Opus review. The
+pairs on 1 and 16 are extra, because AGENTS.md doesn't require them. Any other PR that turns out to reach four rule
+paths, or to add an input shared across states, also gets the pair.
 
 **Launch tests.** Three separate ones: every Must step is merged; [SCOPE](SCOPE.md#us-launch-scope) holds for 51 of 51,
 with complete fixtures and reachable inputs; and #1108, tracked on its own. The gaps in steps 25, 26 and 29 stay
