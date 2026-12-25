@@ -131,6 +131,7 @@ class Pair {
   loads = 0;
   openedRows = 0;
   checked = -1;
+  compared?: Answers.State;
   constructor(
     readonly store: Store,
     readonly card: Card | undefined,
@@ -360,7 +361,9 @@ class Pair {
       entry.error !== "",
     ]);
     const shownIn = (box: string) => store.read(state, this.field(box)).replace(/^[{[].*/, m.parts);
-    const different = this.boxes().filter(box => shownIn(box) !== this.text(box, m.read(model, box)));
+    const isNew = this.compared !== state;
+    this.compared = state;
+    const different = (isNew ? this.boxes() : []).filter(box => shownIn(box) !== this.text(box, m.read(model, box)));
     return (
       show("household", snapshot.household, this.household()) ??
       show("unfinished", unfinished, open) ??
@@ -454,8 +457,9 @@ export function endings(): Set<string> {
     for (const name of asked(card)) {
       const list = m.listOf(name);
       for (const reason of m.reasonsAt(m.placeOf(name))) found.add(pairOf(list ?? name, reason));
-      if (/<[acp]>/.test(name)) found.add(pairOf(name, "person"));
-      if (name.includes("dependentCare/persons/<p>")) found.add(pairOf(name, "care"));
+      // A statement goes before its person does.
+      const isClaim = name.includes("dependentCare/persons/<p>");
+      if (/<[acp]>/.test(name)) found.add(pairOf(name, isClaim ? "care" : "person"));
       if (name.startsWith("homeOverrides/")) found.add(pairOf(list ?? name, "home"));
     }
   }
@@ -512,6 +516,8 @@ function plan(pair: Pair, box: string, reason: string, pick: <T>(list: readonly 
 
 /** Fill in every box that counts together with this one, or only this one. */
 function fill(pair: Pair, name: string, pick: <T>(list: readonly T[]) => T, count: number): Step[] {
+  if (name === m.star5)
+    return [{ do: "ask" }, { do: "reply", total: 6000, quality: 3000 }, { do: "enter", box: name, text: "2300" }];
   const group = m.groupOf(pair.model, name);
   const list = name.split("/<r>")[0];
   const added = `${list}/r${count}`;

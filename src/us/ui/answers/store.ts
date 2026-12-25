@@ -300,11 +300,11 @@ function write(state: State, next: Proposal, group: GroupId, open: OpenGroup) {
       refused.set(field, error);
     }
   }
+  const after = (field: Field) => fields.slice(fields.indexOf(field) + 1);
   // A pension cleared after its class was typed takes the class with it, even one that couldn't be read.
-  const counted = fields.filter(
-    (field, i) => !fields.slice(i + 1).some(later => owners.isRuledOut(next, field, later)),
-  );
-  for (const field of fields) if (!counted.includes(field)) drop(next, field);
+  const counted = fields.filter(field => !after(field).some(later => owners.isRuledOut(next, field, later)));
+  for (const field of fields)
+    if (!counted.includes(field) && !after(field).some(whole => within(field, whole))) drop(next, field);
   for (const field of counted) if (refused.has(field)) throw refused.get(field);
 
   next.assumed = next.assumed.filter(field => !open.touched.includes(field));

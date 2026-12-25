@@ -21,7 +21,7 @@ export interface Card {
   rents?: true;
   couple?: true;
   child?: true;
-  /** What the household has already said, by the names in model.ts. */
+  /** What the household has already said. An `<a>` stands for every adult in it. */
   given?: Record<string, string | number | boolean | object>;
   /** The section, and its answers. */
   at?: string;
@@ -34,7 +34,7 @@ export interface Card {
   unasked?: true;
 }
 
-const pension = { "filingUnit/adults/a1/annualQualifyingPension": 9000 };
+const pension = { "filingUnit/adults/<a>/annualQualifyingPension": 9000 };
 const statement = {
   "filingUnit/dependentCare/persons/c1/ageAtCare": 5,
   "filingUnit/dependentCare/persons/c1/netExpenses": 3000,
@@ -49,7 +49,7 @@ const portions = ["500", "2300", "12000"];
 /** One card for a pension's class in each state, which stands for this payment or for as long as there is one. */
 const classes = (why: string, homes: Record<string, string>) =>
   Object.entries(homes).map(
-    ([home, name]): Card => ({ home: `US-${home}`, given: pension, at: adult, asks: { [name]: why } }),
+    ([home, name]): Card => ({ home: `US-${home}`, couple: true, given: pension, at: adult, asks: { [name]: why } }),
   );
 /** The state's bill in its own column of the comparison, while the household lives elsewhere. */
 const compared = (state: string, asks: Record<string, string> = {}, refused?: true): Card => ({
@@ -159,6 +159,7 @@ export const cards: Card[] = [
   },
   {
     home: "US-CA",
+    couple: true,
     child: true,
     given: statement,
     asks: { "filingUnit/dependentCare/caServiceLocation": "", [`${adult}caSeniorHead`]: "" },
@@ -260,6 +261,7 @@ export const cards: Card[] = [
   },
   {
     home: "US-MN",
+    couple: true,
     asks: { "filingUnit/mnClaimsLicensedDayCareExpenses": "", [`${adult}mnDisabilityIncome`]: "" },
   },
   { home: "US-IA", asks: { "filingUnit/iaClaimsEarlyChildhoodDevelopment": "" } },
@@ -279,15 +281,23 @@ export const cards: Card[] = [
   ...classes("pension", { KY: "kyExemptPension", LA: "laExemptPension", OK: "okExemptPension" }),
   {
     home: "US-IN",
+    couple: true,
     given: pension,
     at: `${adult}inPension`,
     asks: everyone("  /military /railroad /railroadExtra /civil /survivor /disability", "payment"),
     texts: { inPension: ["none", "unclassified"], military: portions, civil: portions },
   },
-  { home: "US-NJ", given: pension, at: adult, asks: everyone("njGrossPension njTaxablePension", "payment") },
+  {
+    home: "US-NJ",
+    couple: true,
+    given: pension,
+    at: adult,
+    asks: everyone("njGrossPension njTaxablePension", "payment"),
+  },
   {
     home: "US-NY",
-    given: { ...pension, "filingUnit/adults/a1/nyPension": "ordinary" },
+    couple: true,
+    given: { ...pension, "filingUnit/adults/<a>/nyPension": "ordinary" },
     at: adult,
     asks: {
       nyPension: "payment",
@@ -302,7 +312,8 @@ export const cards: Card[] = [
   },
   {
     home: "US-PA",
-    given: { ...pension, "filingUnit/adults/a1/paPension": "ordinary" },
+    couple: true,
+    given: { ...pension, "filingUnit/adults/<a>/paPension": "ordinary" },
     at: adult,
     asks: {
       paPension: "payment",
@@ -315,18 +326,21 @@ export const cards: Card[] = [
   },
   {
     home: "US-SC",
-    given: { ...pension, "filingUnit/adults/a1/scPension": "ordinary" },
+    couple: true,
+    given: { ...pension, "filingUnit/adults/<a>/scPension": "ordinary" },
     at: adult,
     asks: { scPension: "payment", scMilitaryPortion: "payment scPension=ordinary" },
   },
   {
     home: "US-KS",
+    couple: true,
     given: pension,
     at: adult,
     asks: { ksPension: "payment", ksExemptPension: "payment ksPension=" },
   },
   {
     home: "US-NE",
+    couple: true,
     given: pension,
     at: adult,
     asks: { nePension: "payment", neExemptPension: "payment nePension=" },
@@ -334,7 +348,7 @@ export const cards: Card[] = [
   {
     home: "US-OR",
     couple: true,
-    given: { ...pension, "filingUnit/adults/a1/orPension": "federal" },
+    given: { ...pension, "filingUnit/adults/<a>/orPension": "federal" },
     asks: {
       [`${adult}orPension`]: "pension",
       [`${adult}orPriorService`]: "pension orPension=federal",
@@ -346,8 +360,9 @@ export const cards: Card[] = [
   },
   {
     home: "US-ID",
+    couple: true,
     child: true,
-    given: { ...pension, "filingUnit/adults/a1/idPension": "railroad" },
+    given: { ...pension, "filingUnit/adults/<a>/idPension": "railroad" },
     asks: {
       [`${adult}idPension`]: "pension",
       [`${adult}idRailroadNet`]: "pension idPension=railroad",
@@ -359,6 +374,7 @@ export const cards: Card[] = [
   },
   {
     home: "US-ND",
+    couple: true,
     given: pension,
     at: `${adult}ndPensionExclusions/`,
     asks: everyone("railroad peaceOfficer military", "pension"),
@@ -376,6 +392,7 @@ export const cards: Card[] = [
   },
   {
     home: "US-IA",
+    couple: true,
     given: pension,
     at: adult,
     asks: {
@@ -405,6 +422,7 @@ export const cards: Card[] = [
   },
   {
     home: "US-MI",
+    couple: true,
     given: pension,
     asks: {
       [`${adult}miCityQualifiedPension`]: "pension",
@@ -429,7 +447,7 @@ export const cards: Card[] = [
     home: "US-NE",
     couple: true,
     child: true,
-    given: { "filingUnit/adults/a1/annualHealthPremium": 3300, "filingUnit/adults/a1/neRetiredPublicSafety": true },
+    given: { "filingUnit/adults/<a>/annualHealthPremium": 3300, "filingUnit/adults/<a>/neRetiredPublicSafety": true },
     asks: {
       [`${adult}neRetiredPublicSafety`]: "",
       [`${adult}annualHealthPremium`]: "",
@@ -446,21 +464,25 @@ export const cards: Card[] = [
   },
   {
     home: "US-IN",
+    couple: true,
     at: `${adult}inElderlyClaim/`,
     asks: everyone("residentMonths prisonDays"),
   },
-  { home: "US-VA", at: adult, asks: everyone("vaDisabilityIncome vaFuneralPremium") },
+  { home: "US-VA", couple: true, at: adult, asks: everyone("vaDisabilityIncome vaFuneralPremium") },
   {
     home: "US-WV",
+    couple: true,
     asks: { [`${adult}wvDisabled`]: "", [`${adult}wvSurvivor`]: "", "filingUnit/wvHeptcOtherIncome": "" },
   },
   {
     home: "US-NJ",
+    couple: true,
     at: adult,
     asks: everyone("njDisabled njPensionDisability njPriorDisability"),
   },
   {
     home: "US-HI",
+    couple: true,
     child: true,
     asks: everyone(
       `${adult}hiDisability ${adult}hiPresenceMonths ${child}hiPresenceMonths ${child}hiGestationPresence`,
@@ -468,11 +490,13 @@ export const cards: Card[] = [
   },
   {
     home: "US-GA",
+    couple: true,
     asks: { [`${adult}gaRetirementDisability`]: "" },
   },
-  { home: "US-DE", asks: { [`${adult}deDisabled`]: "" } },
+  { home: "US-DE", couple: true, asks: { [`${adult}deDisabled`]: "" } },
   {
     home: "US-LA",
+    couple: true,
     child: true,
     asks: {
       [`${adult}laHomeAdaptations`]: "",
@@ -493,7 +517,7 @@ export const cards: Card[] = [
     asks: { "orWbfHours/<a>": "" },
     texts: { orWbfHours: ["500", "untracked-flat"] },
   },
-  { home: "US-OR", given: { "orWbfHours/a1": [80, 80] }, asks: { "orWbfHours/<a>/<r>": "" } },
+  { home: "US-OR", couple: true, given: { "orWbfHours/a1": [80, 80] }, asks: { "orWbfHours/<a>/<r>": "" } },
   {
     home: "US-DC",
     couple: true,
@@ -577,7 +601,7 @@ export const cards: Card[] = [
     home: "US-WI",
     couple: true,
     rents: true,
-    given: { "filingUnit/adults/a1/legallyBlind": true },
+    given: { "filingUnit/adults/<a>/legallyBlind": true },
     asks: {
       "filingUnit/wiHomesteadDisabled": "couple",
       "filingUnit/wiFirstSpouseCareWageAddition": "couple",
@@ -751,7 +775,7 @@ export const cards: Card[] = [
       ...everyone("ohSchoolDistrict/base ohSchoolDistrict/ratePercent ohMunicipalRatePercent"),
       ...everyone(
         "ohMunicipalBase/kind ohMunicipalBase/municipality ohMunicipalBase/exemptIncome ohMunicipalBase/deductionAddbacks",
-        "ohMunicipalRatePercent?",
+        "/homeOverrides/ohMunicipalRatePercent?",
       ),
     },
     texts: { kind: ["ohio-agi", "ohio-agi", "qualifying-wages"], municipality: ["mentor"] },

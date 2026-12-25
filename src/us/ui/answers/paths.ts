@@ -37,14 +37,18 @@ function plain(schema: z.core.$ZodType): z.core.$ZodType[] {
 }
 
 /** What the contract accepts at a field. The limits on one answer come from here and nowhere else. */
+const known = new Map<Field, z.core.$ZodType[]>();
 function schemasAt(keys: readonly string[]) {
-  let found = plain(scenarioSchema);
+  const field = at(...keys);
+  let found = known.get(field) ?? plain(scenarioSchema);
+  if (known.has(field)) return found;
   for (const key of keys)
     found = found.flatMap(schema => {
       const { shape, valueType, element } = definition(schema);
       const child = shape ? (Object.hasOwn(shape, key) ? shape[key] : undefined) : (valueType ?? element);
       return child ? plain(child) : [];
     });
+  known.set(field, found);
   return found;
 }
 

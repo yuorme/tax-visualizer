@@ -59,8 +59,16 @@ const split = "filingUnit/meCareProviderExpenses";
 export const star5 = `${split}/star5`;
 const isName = (part: string) => /^[aco]\d+$/.test(part);
 const isRow = (part: string) => /^r\d+$/.test(part);
-export const ownerOf = (box: Box) => box.split("/").find(isName);
-const rowOf = (box: Box) => /^.*?\/r\d+(?=\/|$)/.exec(box)?.[0];
+/** The same question about the same box has the same answer, and these are asked all the time. */
+function once<T>(answer: (box: Box) => T) {
+  const known = new Map<Box, T>();
+  return (box: Box) => {
+    if (!known.has(box)) known.set(box, answer(box));
+    return known.get(box) as T;
+  };
+}
+export const ownerOf = once(box => box.split("/").find(isName));
+const rowOf = once(box => /^.*?\/r\d+(?=\/|$)/.exec(box)?.[0]);
 const isIn = (box: Box, section: Box) => box === section || box.startsWith(`${section}/`);
 const above = (box: Box) => box.slice(0, box.lastIndexOf("/"));
 const nameOf = (box: Box) => box.slice(box.lastIndexOf("/") + 1);
@@ -68,11 +76,12 @@ const nameOf = (box: Box) => box.slice(box.lastIndexOf("/") + 1);
 // ---- What each answer is about, from facts.ts ----------------------------------------------------------------------
 
 /** A name in facts.ts or the model, as contract.ts writes it. */
-export const placeOf = (box: Box) =>
+export const placeOf = once(box =>
   box
     .split("/")
     .map(part => (isName(part) || /^<[acpx]>$/.test(part) ? "@" : isRow(part) || part === "<r>" ? "#" : part))
-    .join("/");
+    .join("/"),
+);
 const about = new Map<string, { why: Set<string>; staysOnForm: boolean }>();
 for (const { at = "", asks } of cards)
   for (const [name, why] of Object.entries(asks)) {
@@ -83,36 +92,31 @@ for (const { at = "", asks } of cards)
   }
 const nothing = { why: new Set<string>(), staysOnForm: false };
 /** An answer for a whole section is about the same thing as what's inside it. */
-const factOf = (box: Box) => {
+export const fact = once(box => {
   const place = placeOf(box);
   const inside = about.get(place) ?? [...about].find(([other]) => other.startsWith(`${place}/`))?.[1];
   return inside ?? nothing;
-};
-const known = new Map<Box, ReturnType<typeof factOf>>();
-export function fact(box: Box) {
-  const found = known.get(box) ?? factOf(box);
-  known.set(box, found);
-  return found;
-}
+});
 export const reasonsAt = (place: string) => about.get(place)?.why ?? nothing.why;
 
 /** Lists that hold people's ids, where each box asks whether one person is on it. */
 const namesPeople = /(?:CertifiedChildIds|filedCarePersonIds|dcDisabilityClaimants|eligibleClaimantIds)$/;
-export const listOf = (box: Box) => (namesPeople.test(above(box)) ? above(box) : undefined);
-export const namesSomebody = (box: Box) =>
-  /\/(?:claimantId|workerId|InsuredId|PayerId|rentShare\/id)$|InsuredId$|PayerId$/.test(box);
+export const listOf = once(box => (namesPeople.test(above(box)) ? above(box) : undefined));
+export const namesSomebody = once(box => /\/(?:claimantId|workerId|rentShare\/id)$|InsuredId$|PayerId$/.test(box));
 
 /** The state whose property bill a box holds. */
 function billAt(home: string, box: Box) {
   if (box === homeBill) return home.slice(3);
   return /^(..)ComparisonPropertyBill$/.exec(box)?.[1].toUpperCase();
 }
+/** The state in a reason such as `bill:MA`. */
+function billIn(reason: string, home: string) {
+  const state = /^(?:no)?bill:(\w+)$/.exec(reason)?.[1];
+  return state === "home" ? home.slice(3) : state;
+}
 /** The state whose bill an answer describes. */
 function billFor(home: string, box: Box) {
-  for (const reason of fact(box).why) {
-    const state = /^(?:no)?bill:(\w+)$/.exec(reason)?.[1];
-    if (state) return state === "home" ? home.slice(3) : state;
-  }
+  for (const reason of fact(box).why) if (billIn(reason, home)) return billIn(reason, home);
   return billAt(home, box);
 }
 
@@ -181,8 +185,8 @@ const without = <T>(list: readonly T[], item: T) => list.filter(other => other !
 export const everybody = ({ adults, children, care }: Saved) => [...new Set([...adults, ...children, ...care])];
 const isSame = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 
-/** Something that happened, as a question about each answer: does it end, and for which of its reasons? */
-type Cause = (box: Box, value: Value | string) => string | undefined;
+/** Something that happened, as a question about each answer: for which of its reasons does it end? */
+type Cause = (box: Box, value: Value | string) => string[];
 
 /** The full name of the other answer in a reason such as `nyPension=ordinary`, for the same person. */
 function otherIn(reason: string, box: Box) {
@@ -202,37 +206,37 @@ const paysTogether = (list: Value | undefined) => Array.isArray(list) && list.le
 /** Another answer changed from `was` to `now`. */
 const changed =
   (home: string, other: Box, was: Value | undefined, now: Value | undefined): Cause =>
-  box => {
-    for (const reason of fact(box).why) {
-      if (/^payment$|^pension$/.test(reason) && isPension(other, box) && (was ?? 0) !== (now ?? 0))
-        if (reason === "payment" || !now) return reason;
-      const state = /^(?:no)?bill:(\w+)$/.exec(reason)?.[1];
-      if (state && billAt(home, other) === (state === "home" ? home.slice(3) : state) && was !== undefined)
-        if (now === undefined || reason.startsWith("bill")) return reason;
-      if (reason === "payers" && other === `${above(above(box))}/eligibleClaimantIds`) return reason;
-      if (reason === "relief" && home === "US-WI" && other === relief && was === false && now === undefined)
-        return reason;
+  box =>
+    [...fact(box).why].filter(reason => {
+      if (reason === "payment" || reason === "pension")
+        return isPension(other, box) && (was ?? 0) !== (now ?? 0) && (reason === "payment" || !now);
+      const state = billIn(reason, home);
+      if (state)
+        return billAt(home, other) === state && was !== undefined && (now === undefined || reason.startsWith("bill"));
+      if (reason === "payers") return other === `${above(above(box))}/eligibleClaimantIds`;
+      if (reason === "relief") return home === "US-WI" && other === relief && was === false && now === undefined;
       const cause = otherIn(reason, box);
-      if (cause?.other === other && (cause.mark === "!" || isWrong(cause.mark, cause.values, now))) return reason;
-    }
-  };
+      return cause?.other === other && (cause.mark === "!" || isWrong(cause.mark, cause.values, now));
+    });
 /** The household itself changed: `tenure`, `status`, `couple`, `newcomer`, `children`, `statement` or `moved:MA`. */
 const happened =
   (event: string): Cause =>
-  box => {
-    const { why } = fact(box);
-    if (why.has(event)) return event;
-    const state = event.startsWith("moved:") ? event.slice("moved:".length) : undefined;
-    return [...why].find(
-      reason => /^(?:no)?bill:/.test(reason) && (event === "tenure" || (state && reason.endsWith(`:${state}`))),
+  box =>
+    [...fact(box).why].filter(
+      reason =>
+        reason === event ||
+        (/^(?:no)?bill:/.test(reason) && (event === "tenure" || event === reason.replace(/^.*:/, "moved:"))),
     );
-  };
 const left =
   (person: string): Cause =>
   (box, value) => {
-    if (box.split("/").includes(person) && !fact(box).staysOnForm) return "person";
-    if (namesSomebody(box) && value === person) return "leaver";
+    if (box.split("/").includes(person) && !fact(box).staysOnForm) return ["person"];
+    return namesSomebody(box) && value === person ? ["leaver"] : [];
   };
+const isWithin =
+  (section: Box, why: string): Cause =>
+  box =>
+    isIn(box, section) ? [why] : [];
 
 /** Takes answers out of the household, and everything that ends with them. What was typed together stays. */
 class Ending {
@@ -251,29 +255,31 @@ class Ending {
   }
   now(cause: Cause) {
     this.causes.push(cause);
-    const { answers, home } = this.saved;
-    for (const [box, value] of [...answers]) {
-      if (!answers.has(box) || [...this.typed].some(typed => isIn(box, typed) || listOf(typed) === box)) continue;
+    const { answers } = this.saved;
+    const ended = [...answers].filter(([box, value]) => {
+      if ([...this.typed].some(typed => isIn(box, typed) || listOf(typed) === box)) return false;
       const why = cause(box, value);
-      if (!why) continue;
-      this.seen.add(`${placeOf(box)} ${why}`);
+      for (const reason of why) this.seen.add(`${placeOf(box)} ${reason}`);
+      return why.length;
+    });
+    for (const [box, value] of ended) {
       this.take(box);
       // The same answer has another place once its section goes.
-      const heir = {
-        "filingUnit/paScheduleDC/excludedDependentCareBenefits":
-          "filingUnit/dependentCare/excludedDependentCareBenefits",
-        "homeOverrides/ksHomestead/federalEitcReceived": "filingUnit/ksFederalEitcReceived",
-      }[box];
-      if (heir && home && !answers.has(heir)) answers.set(heir, value);
+      const heir = heirs[box];
+      if (heir && !answers.has(heir)) answers.set(heir, value);
     }
   }
 }
+const heirs: Record<Box, Box> = {
+  "filingUnit/paScheduleDC/excludedDependentCareBenefits": "filingUnit/dependentCare/excludedDependentCareBenefits",
+  "homeOverrides/ksHomestead/federalEitcReceived": "filingUnit/ksFederalEitcReceived",
+};
 
 /** Forget what was typed about something that has gone. */
 function forget(model: Model, causes: Cause[], gone: (box: Box) => boolean = () => false) {
   for (const [group, { text, typed }] of model.open) {
     const row = group.startsWith("row ") ? group.slice("row ".length) : undefined;
-    const isGone = (box: Box, words: string) => gone(box) || causes.some(cause => cause(box, words));
+    const isGone = (box: Box, words: string) => gone(box) || causes.some(cause => cause(box, words).length);
     if (row && isGone(row, "")) model.open.delete(group);
     const before = text.size;
     for (const [box, words] of text)
@@ -318,9 +324,8 @@ function retires(saved: Saved, box: Box, later: Box) {
   if (list && isIn(box, list) && now === undefined) return true;
   for (const reason of fact(box).why) {
     if (/^payment$|^pension$/.test(reason) && isPension(later, box) && !now) return true;
-    const state = /^(?:no)?bill:(\w+)$/.exec(reason)?.[1];
-    if (state && billAt(saved.home, later) === (state === "home" ? saved.home.slice(3) : state) && now === undefined)
-      return true;
+    const state = billIn(reason, saved.home);
+    if (state && billAt(saved.home, later) === state && now === undefined) return true;
     const payers = `${above(above(box))}/eligibleClaimantIds`;
     if (reason === "payers" && isIn(later, payers) && !paysTogether(saved.answers.get(payers))) return true;
     const cause = otherIn(reason, box);
@@ -428,6 +433,7 @@ function settleAssumed({ assumed, answers }: Saved, events: string[]) {
   for (const box of [...assumed]) if (box.includes("/") && !answers.has(box)) assumed.delete(box);
 }
 
+const compared = [...about.keys()].flatMap(place => billAt("", place) ?? []).filter(Boolean);
 /** Count what has happened, so that an old box shows. */
 function count(model: Model, before: Saved) {
   const { saved, since, bills } = model;
@@ -439,8 +445,7 @@ function count(model: Model, before: Saved) {
   if (saved.adults.some(name => !before.adults.includes(name))) more("newcomer");
   if (!isSame(before.children, saved.children)) more("children");
   if (before.care.some(name => !saved.care.includes(name))) more("statement");
-  const states = new Set([...cards.flatMap(card => Object.keys(card.asks).flatMap(box => billAt("", box) || []))]);
-  for (const state of new Set([...states, before.home.slice(3), saved.home.slice(3)])) {
+  for (const state of new Set([...compared, before.home.slice(3), saved.home.slice(3)])) {
     const [was, now] = [before, saved].map(one =>
       one.answers.get(one.home === `US-${state}` ? homeBill : `${state.toLowerCase()}ComparisonPropertyBill`),
     );
@@ -560,7 +565,7 @@ function change(model: Model, edit: (saved: Saved, ending: Ending) => void, gone
 function takeCare(saved: Saved, ending: Ending, person: string) {
   const wasClaimed = saved.care.includes(person);
   saved.care = without(saved.care, person);
-  ending.now(box => (isIn(box, care(person)) ? "care" : undefined));
+  ending.now(isWithin(care(person), "care"));
   if (wasClaimed) ending.now(happened("statement"));
 }
 function takeOut(saved: Saved, ending: Ending, person: string) {
@@ -586,7 +591,7 @@ export function removePerson(model: Model, person: string) {
 export function removeRow(model: Model, row: Box) {
   change(
     model,
-    (_, ending) => ending.now(box => (isIn(box, row) ? "row" : undefined)),
+    (_, ending) => ending.now(isWithin(row, "row")),
     box => isIn(box, row),
   );
 }
@@ -599,7 +604,7 @@ export function move(model: Model, to: string) {
     const from = saved.home;
     saved.assumed.delete("home");
     if (from === to) return;
-    ending.now(box => (box.startsWith("homeOverrides/") ? "home" : undefined));
+    ending.now(isWithin("homeOverrides", "home"));
     for (const state of [from, to]) ending.now(happened(`moved:${state.slice(3)}`));
     saved.home = to;
   });
@@ -685,7 +690,8 @@ export function household({ home = "US-NV", rents, couple, child: hasChild, give
     tell(child("c1"), { age: 5, monthsInHome: 12, relationship: "child", eligibleSsn: true });
     tell(child("c1"), Object.fromEntries([...no, "otherDependentCreditEligible"].map(name => [name, false])));
   }
-  for (const [box, value] of Object.entries(given)) answers.set(box, value);
+  for (const [box, value] of Object.entries(given))
+    for (const person of couple ? ["a1", "a2"] : ["a1"]) answers.set(box.replace("<a>", person), value);
   return {
     home,
     tenure: rents ? "renter" : "owner",
