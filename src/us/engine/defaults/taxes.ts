@@ -31,7 +31,15 @@ export interface DefaultTaxesInput {
 function line(identity: TaxLineIdentity, amount: ResolvedInput<"USD/year">): TaxLine {
   if (amount.status !== "available") {
     return amount.status === "missing"
-      ? { ...identity, status: "missing", reason: amount.reason }
+      ? {
+          ...identity,
+          status: "missing",
+          reason: amount.reason,
+          ...(amount.gaps && { gaps: amount.gaps }),
+          // The property line itself stands for its bill.
+          ...(amount.path &&
+            amount.path !== "annualPropertyBill" && { gaps: [{ path: amount.path, reason: amount.reason }] }),
+        }
       : { ...identity, status: "inapplicable", reason: amount.reason, evidence: [amount.evidence] };
   }
   const evidence = amount.origin === "Default" ? [amount.evidence] : [];
@@ -40,6 +48,7 @@ function line(identity: TaxLineIdentity, amount: ResolvedInput<"USD/year">): Tax
     status: evidence.some(e => e.estimated) ? "estimated" : "calculated",
     amount: amount.value,
     ...(amount.origin === "Default" && amount.assumption && { assumption: amount.assumption }),
+    ...(amount.origin === "Default" && amount.credits?.some(c => c.amount) && { credits: amount.credits }),
     evidence,
   };
 }
@@ -87,7 +96,12 @@ function fuelLine(
   }
   // A full-year exemption is known independently of driving quantities; taxable periods still need gallons.
   if (gallons.status === "incomplete") {
-    return { ...identity, status: "missing", reason: gallons.gaps.map(g => `${g.path}: ${g.reason}`).join("; ") };
+    return {
+      ...identity,
+      status: "missing",
+      reason: gallons.gaps.map(g => `${g.path}: ${g.reason}`).join("; "),
+      gaps: gallons.gaps,
+    };
   }
   return {
     ...identity,
@@ -118,7 +132,9 @@ function paCityTax({
           }),
         );
   if (local.status === "incomplete")
-    return { tax: { status: "missing", unit: "USD/year", reason: local.gaps.map(g => g.reason).join("; ") } };
+    return {
+      tax: { status: "missing", unit: "USD/year", reason: local.gaps.map(g => g.reason).join("; "), gaps: local.gaps },
+    };
   const { bill, refund, refundGap } = local.value;
   const petition = {
     kind: "tax",
@@ -138,7 +154,7 @@ function paCityTax({
         : method,
     },
     refund: refundGap
-      ? { ...petition, status: "missing", reason: `${refundGap.path}: ${refundGap.reason}` }
+      ? { ...petition, status: "missing", reason: `${refundGap.path}: ${refundGap.reason}`, gaps: [refundGap] }
       : refund
         ? {
             ...petition,
