@@ -427,7 +427,7 @@ test("TX head of household and MFJ dependent care match independent 2026 Form 24
   assert.equal(complete(topicEstimate({ scenario: hoh }, data).home).netYearlyTax, 6341);
 
   const row1 = nextCarePerson(hoh.filingUnit, []);
-  assert.deepEqual(row1, { personId: "dependent-1", ageAtCare: "4", netExpenses: "0", incapableOfSelfCare: false });
+  assert.deepEqual(row1, { personId: "dependent-1", ageAtCare: "4", netExpenses: "0" });
   applyCareDrafts(hoh.filingUnit, [{ ...row1, netExpenses: "5999.60" }]);
   assert.deepEqual(hoh.filingUnit.dependentCare, {
     persons: [{ personId: "dependent-1", ageAtCare: 4, netExpenses: 6000 }],
@@ -448,7 +448,7 @@ test("TX head of household and MFJ dependent care match independent 2026 Form 24
   // Federal before credits $4,431 - $2,200 CTC + $4,896 FICA = $7,127.
   assert.equal(complete(topicEstimate({ scenario: excludedCase }, data).home).netYearlyTax, 7127);
   applyCareDraft(excludedCase.filingUnit, {
-    rows: [{ personId: "dependent-1", ageAtCare: "4", netExpenses: "3000", incapableOfSelfCare: false }],
+    rows: [{ personId: "dependent-1", ageAtCare: "4", netExpenses: "3000" }],
     excludedBenefits: "5000",
   });
   assert.deepEqual(excludedCase.filingUnit.dependentCare, {
@@ -552,7 +552,7 @@ test("care person reassignment resets person-specific facts and legacy paSchedul
   assert.equal(reassignedRows[0].extra, undefined);
   assert.equal(reassignedRows[0].itemizedExpenses, undefined);
   assert.equal(reassignedRows[0].itemizedSumText, undefined);
-  assert.equal(reassignedRows[0].incapableOfSelfCare, false);
+  assert.equal(reassignedRows[0].incapableOfSelfCare, undefined);
 
   applyCareDrafts(reassignScenario.filingUnit, reassignedRows);
   assert.deepEqual(reassignScenario.filingUnit.dependentCare?.persons, [
