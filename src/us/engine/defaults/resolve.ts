@@ -170,8 +170,9 @@ function netBenefitCents(
           // A dollar of recovery replaces two of net benefits until the lower tier is limited by the
           // benefits themselves. Past that point it replaces less than a dollar and the sum rises.
           const turn = moneyCents(Math.min(Number(leastTaxable) / 100 / lowerRate, adjustedBase - base));
-          const none = least(otherIncome);
-          const net = turn < lowest ? lowest : turn < none ? turn : none;
+          let net = least(otherIncome);
+          if (turn < net) net = turn;
+          if (net < lowest) net = lowest;
           minimum = net + leastCents(0n, recovery, r => fits(net, otherIncome + r));
         } else minimum = lowest;
       }
