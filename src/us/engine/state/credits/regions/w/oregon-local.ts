@@ -193,22 +193,24 @@ export function oregonUnfinishedCityLine(
   const most = (input: ResolvedInput) =>
     input.status === "available" ? Math.ceil(input.value) : Number.POSITIVE_INFINITY;
   // Medical costs can lower income twice: on Schedule OR-A and in the subtraction for older adults.
-  const medical = [
-    most(annualUnreimbursedMedical),
-    ...workers.value.map(w => (w.healthPremiumTreatment === "after-tax" ? most(w.healthPremium) : 0)),
-    ...filingUnit.adults.map(a => Math.ceil(a.orMedical ?? 0)),
-  ].reduce((sum, cost) => sum + 2 * cost, 0);
+  const premiums = workers.value.map(w => (w.healthPremiumTreatment === "after-tax" ? most(w.healthPremium) : 0));
+  const medical = Math.max(
+    premiums.reduce((sum, premium) => sum + premium, most(annualUnreimbursedMedical)),
+    filingUnit.adults.reduce((sum, a) => sum + Math.ceil(a.orMedical ?? 0), 0),
+  );
   const lowest =
     wages -
     number(group(salt, "salt"), "maximum-deduction", "USD/year") -
     most(annualMortgageInterest) -
     most(annualCharitableGifts) -
-    medical -
+    2 * medical -
     federalSubtractionMaximum(data);
   const owed = possible && !filingUnit.excessBenefitRepayment && lowest > limit;
   const estimate = cityEstimateMetadata(city, population.stateTotal.evidence, portlandShare, eugeneShare, []);
   const pending =
-    possible && !owed ? " Portland’s Arts Tax isn’t included yet. We add it once the open questions are answered." : "";
+    possible && !owed
+      ? " Portland’s Arts Tax isn’t included yet. If it’s due, we add it once the open questions are answered."
+      : "";
   return {
     ...line,
     amount: owed ? decimalSum(portland, line.amount) : line.amount,

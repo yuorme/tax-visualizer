@@ -310,9 +310,9 @@ test("the default preserves the personal disability question and clearing zero r
   assert.equal(known.eligibleForRanking, false);
   assert.equal(known.gaps.length, 1);
   assert.match(known.gaps[0].reason, /orSevereDisability/);
-  assert.equal(Math.round(known.knownTaxSubtotal), 9192);
+  assert.equal(Math.round(known.knownTaxSubtotal), 9185);
   set("Household", { "orWbfHours-1": 0 });
-  assert.equal(Math.round(tax().knownTaxSubtotal), 9173);
+  assert.equal(Math.round(tax().knownTaxSubtotal), 9166);
   set("Household", { "orWbfHours-1": "" });
   assert.equal(s.orWbfHours, undefined);
   assert.deepEqual(tax(), known);

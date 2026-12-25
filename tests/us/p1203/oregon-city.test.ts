@@ -458,6 +458,14 @@ test("an unfinished Oregon return keeps Eugene's tax, and Portland's only when n
     );
   shown(premium(71_150), 71_150, 0, true);
   shown(premium(71_151), 71_151, 50, false);
+  const share = (wages: number) => single(wages, s => (s.filingUnit.adults[0].orMedical = 1_000));
+  shown(share(71_150), 71_150, 0, true);
+  shown(share(71_151), 71_151, 50, false);
+  const repaid = single(100_000, s => {
+    s.filingUnit.adults[0].socialSecurityBenefits = { gross: 0, taxable: 0, nontaxable: -5_000 };
+    s.filingUnit.excessBenefitRepayment = { includedInPriorIncome: 5_000 };
+  });
+  shown(repaid, 100_000, 0, true);
   // $40,000 plus $2,840 for one dependent.
   const parent = (wages: number) =>
     scenario("US-OR", "head-of-household", [wages], {
