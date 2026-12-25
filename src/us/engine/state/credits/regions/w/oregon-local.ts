@@ -148,9 +148,9 @@ export function oregonEugeneCityTax(
   return { amount: result.amount, evidence: [population.stateTotal.evidence, ...result.evidence] };
 }
 
-/** Dollars of Oregon taxable income. One federal and one Oregon tax-table row together move it by less, so a
- * comparison farther than this from the limit cannot change between two priced bills with the same elections. */
-const tableRows = 50;
+/** Dollars of Oregon taxable income. The federal tax table's steps move it by less, so a comparison farther than
+ * this from the limit cannot change between two priced bills with the same elections. */
+const tableSteps = 50;
 
 /** Oregon's default city line while its income tax return is incomplete. Eugene's payroll tax needs only wages.
  * Portland's Arts Tax turns on one comparison with Oregon taxable income, so reprice the return with every answer
@@ -280,7 +280,7 @@ export function oregonIncompleteCityTax({
           Math.max(a.income, b.income) -
           Math.min(a.deduction, b.deduction) -
           (same ? Math.min(a.federalTax, b.federalTax) : 0);
-        if (least > limit + tableRows || most < limit - tableRows) return true;
+        if (least > limit + tableSteps || most < limit - tableSteps) return true;
         const middle = Math.floor((low + high) / 2);
         return settled(low, middle) && settled(middle, high);
       };

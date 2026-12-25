@@ -329,5 +329,73 @@
       "beforeNet": 426367.88,
       "afterNet": 426290.66
     }
+  ],
+  "unanswered": [
+    {
+      "id": "single-100k-blank-bill",
+      "status": "single",
+      "wages": [100000],
+      "blankBill": true,
+      "city": 25.820791,
+      "subtotal": 8394.540791,
+      "answers": [
+        { "bill": 0, "city": 25.820791, "total": 27172.540791 },
+        { "bill": 100000, "city": 25.820791, "total": 119269.540791 }
+      ]
+    },
+    {
+      "id": "joint-55k-blank-relief-and-disability",
+      "status": "married-filing-jointly",
+      "wages": [55000, 0],
+      "blankDisability": true,
+      "billBeforeRelief": 15000,
+      "city": null,
+      "subtotal": 19611.22,
+      "answers": [
+        { "bill": 0, "city": 24.975853, "total": 8287.195853 },
+        { "bill": 15000, "city": 10.114587, "total": 22643.334587 }
+      ]
+    }
+  ],
+  "payments": [
+    {
+      "id": "single-31619-portland-only-in-payment",
+      "wages": 31619,
+      "bill": 10000,
+      "mortgage": 0,
+      "localPayment": 10.338025,
+      "payment": 1320.338025,
+      "oregonTaxable": 19994,
+      "federal": 1615,
+      "oregon": 1168,
+      "city": 2.907392,
+      "total": 15444.813892
+    },
+    {
+      "id": "single-30001-under-limit-after-federal-subtraction",
+      "wages": 30001,
+      "bill": 9000,
+      "mortgage": 0,
+      "localPayment": 0,
+      "payment": 1256,
+      "oregonTaxable": 19578,
+      "federal": 1423,
+      "oregon": 1132,
+      "city": 0,
+      "total": 14078.8035
+    },
+    {
+      "id": "single-120k-itemizer-at-table-row",
+      "wages": 120000,
+      "bill": 6000,
+      "mortgage": 19974,
+      "localPayment": 29.498822,
+      "payment": 8776.498822,
+      "oregonTaxable": 85247,
+      "federal": 13462,
+      "oregon": 7141,
+      "city": 29.498822,
+      "total": 36671.218822
+    }
   ]
 }

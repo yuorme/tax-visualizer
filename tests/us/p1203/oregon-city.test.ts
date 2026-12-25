@@ -448,6 +448,137 @@ test("unanswered Oregon elections that cannot change city taxes keep city-income
   assert.equal(workCity?.status, "missing");
 });
 
+const cents = (actual: number | undefined, expected: number, label: string) =>
+  assert.ok(actual !== undefined && Math.abs(actual - expected) < 1e-6, `${label}: ${actual} != ${expected}`);
+
+/** Owners aged 68 with no premiums, spending or driving. A bill entered here is after relief. */
+function seniors(status: "single" | "married-filing-jointly", wages: readonly number[], bill?: number, gifts = 0) {
+  return scenario("US-OR", status, wages, {
+    tenure: "owner",
+    ages: wages.map(() => 68),
+    healthPremium: wages.map(() => 0),
+    household: { annualTaxableSpending: 0, annualMiles: 0, annualCharitableGifts: gifts },
+    ...(bill !== undefined && { overrides: { annualPropertyBill: bill, propertyReliefAlreadyIncluded: true } }),
+  });
+}
+
+function homeColumn(s: UsScenario) {
+  const result = calculateHousehold(s, orCa).results.find(r => r.jurisdiction === "US-OR");
+  assert.ok(result);
+  const city = result.tax.lines.find(l => l.id === "city-income");
+  assert.ok(city);
+  return { ...result, city };
+}
+
+test("golden: an unanswered bill, relief or disability question withholds the city line only when it can move it", () => {
+  for (const row of golden.unanswered) {
+    const status = row.status as "single" | "married-filing-jointly";
+    const open = seniors(status, row.wages);
+    if (row.blankDisability) delete open.filingUnit.adults[0].orSevereDisability;
+    if (row.billBeforeRelief)
+      open.homeOverrides = {
+        home: "US-OR",
+        year: 2026,
+        annualPropertyBill: row.billBeforeRelief,
+        propertyReliefAlreadyIncluded: false,
+      };
+    const { tax, incomeTax, city } = homeColumn(open);
+    assert.equal(tax.status, "incomplete", row.id);
+    cents(tax.knownTaxSubtotal, row.subtotal, `${row.id} subtotal`);
+    assert.equal(incomeTax.status, "incomplete");
+    if (row.blankBill) assert.ok(incomeTax.gaps.some(g => g.path === "annualPropertyBill"));
+    if (row.city === null) assert.equal(city.status, "missing", row.id);
+    else cents(city.amount, row.city, row.id);
+    for (const answer of row.answers) {
+      const answered = homeColumn(seniors(status, row.wages, answer.bill));
+      assert.equal(answered.tax.status, "complete");
+      cents(answered.city.amount, answer.city, `${row.id} city at ${answer.bill}`);
+      cents(answered.tax.knownTaxSubtotal, answer.total, `${row.id} total at ${answer.bill}`);
+    }
+  }
+});
+
+test("golden: Eugene is withheld before the Oregon return and Portland's payment follows the federal subtraction", () => {
+  for (const row of golden.payments) {
+    const s = scenario("US-OR", "single", [row.wages], {
+      tenure: "owner",
+      healthPremium: [0],
+      household: { annualTaxableSpending: 0, annualMiles: 0, annualMortgageInterest: row.mortgage },
+      overrides: { annualPropertyBill: row.bill, propertyReliefAlreadyIncluded: true },
+    });
+    const { tax, incomeTax } = oregonResult(s);
+    const { value } = incomeTax;
+    const amountOf = (id: string) => tax.lines.find(l => l.id === id)?.amount;
+    cents(value.preliminaryLocalPayment, row.localPayment, `${row.id} local payment`);
+    cents(value.estimatedStateLocalIncomeTaxPaid.value, row.payment, `${row.id} payment`);
+    assert.equal(value.stateReturn.bases[0].taxableIncome, row.oregonTaxable, row.id);
+    assert.equal(amountOf("federal-income"), row.federal, row.id);
+    assert.equal(amountOf("state-income"), row.oregon, row.id);
+    cents(amountOf("city-income"), row.city, `${row.id} city`);
+    cents(tax.netYearlyTax, row.total, `${row.id} total`);
+  }
+});
+
+test("the city line is published exactly when every allowed bill gives the same tax", () => {
+  // $40,400 is the most property tax either return deducts. Relief can leave any part of an entered bill.
+  const every = (top: number) => Array.from({ length: 21 }, (_, i) => Math.round((top * i) / 20));
+  const published = { yes: 0, no: 0 };
+  for (const status of ["single", "married-filing-jointly"] as const)
+    for (let wages = 24_000; wages <= 96_000; wages += 6_000)
+      for (const relief of [false, true]) {
+        const pay = status === "single" ? [wages] : [wages, 0];
+        const open = seniors(status, pay);
+        if (relief) {
+          delete open.filingUnit.adults[0].orSevereDisability;
+          open.homeOverrides = {
+            home: "US-OR",
+            year: 2026,
+            annualPropertyBill: 9_000,
+            propertyReliefAlreadyIncluded: false,
+          };
+        }
+        const { tax, city } = homeColumn(open);
+        if (tax.status === "complete") continue;
+        const answers = new Set<string>();
+        for (const bill of every(relief ? 9_000 : 40_400))
+          for (const disabled of relief ? [false, true] : [false]) {
+            const s = seniors(status, pay, bill);
+            s.filingUnit.adults[0].orSevereDisability = disabled;
+            answers.add((homeColumn(s).city.amount ?? Number.NaN).toFixed(4));
+          }
+        const id = `${status} ${wages} ${relief ? "relief" : "bill"}: ${[...answers]}`;
+        assert.equal(city.status !== "missing", answers.size === 1, id);
+        if (city.status === "missing") published.no++;
+        else {
+          published.yes++;
+          assert.ok(answers.has((city.amount ?? 0).toFixed(4)), id);
+        }
+      }
+  assert.ok(published.yes >= 10 && published.no >= 10, JSON.stringify(published));
+});
+
+test("a bill between two that owe Eugene alone can still owe Portland's tax", () => {
+  // $48,000 of wages and $2,000 of gifts, no federal tax. The standard return takes $7,820 and the whole gift:
+  // $38,180. Itemizing adds the bill, $1,760 of the gift and $24 of local tax. A $6,052 bill first beats $7,820
+  // but leaves $40,164, over Portland's $40,000. A $6,216 bill brings it back to exactly $40,000.
+  // At $40,400 the bill alone fills the property and local tax cap: $48,000 - $42,160.
+  const { portlandShare, eugeneShare } = golden.weights;
+  const eugene = 48_000 * 0.0044 * eugeneShare;
+  for (const [bill, taxable, portland] of [
+    [0, 38_180, 0],
+    [6_051, 38_180, 0],
+    [6_052, 40_164, 100],
+    [6_215, 40_001, 100],
+    [6_216, 40_000, 0],
+    [40_400, 5_840, 0],
+  ] as const) {
+    const s = oregonResult(seniors("married-filing-jointly", [48_000, 0], bill, 2_000));
+    assert.equal(s.incomeTax.value.stateReturn.bases[0].taxableIncome, taxable, `${bill}`);
+    cents(s.tax.lines.find(l => l.id === "city-income")?.amount, portland * portlandShare + eugene, `${bill}`);
+  }
+  assert.equal(homeColumn(seniors("married-filing-jointly", [48_000, 0], undefined, 2_000)).city.status, "missing");
+});
+
 test("all 50 non-Oregon jurisdictions are byte-identical to baseline", () => {
   const fullBaseline = withoutOregonCity(data);
   const high = scenario("US-CA", "single", [300_000], { tenure: "owner" });

@@ -232,6 +232,10 @@ for (const column of year.jurisdictions) {
       const wageTax = (80013 * (3.74 * 181 + 3.735 * 184)) / 36500;
       owner = { ...singleOwner, filedCountyPayment: (11_356_467_670 + 1_574_281 * wageTax) / 13_059_432 };
     }
+    if (column.jurisdiction === "US-OR") {
+      // Portland's $50 above $20,000 of taxable income and Eugene's 0.44% of wages, over all residents (p1203-or.md).
+      owner = { ...singleOwner, filedCountyPayment: (635_109 * 50 + 178_618 * 0.0044 * 80013) / 4_273_586 };
+    }
     if (column.jurisdiction === "US-OH" && column.localIncome.status === "missing") {
       // #420 owns the district default. Enter Arcadia's filed SDIT as an effective gross rate.
       owner = arcadiaOwner(column);
