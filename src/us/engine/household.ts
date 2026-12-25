@@ -441,15 +441,19 @@ function calculateBar(
         status: "incomplete",
         gaps: [...incomeGaps, ...(incomeTax.status === "incomplete" ? incomeTax.gaps : [])],
       };
-    if (jurisdiction === "US-OR" && incomeTax.status === "incomplete")
-      orCity = oregonIncompleteCityTax({
-        data,
-        federalData,
-        filingUnit,
-        workers: workers.value,
-        inputs,
-        price: (candidate, unit) => runElection(candidate, { ...scenario, filingUnit: unit }),
-      });
+    if (jurisdiction === "US-OR" && incomeTax.status === "incomplete") {
+      const known = covered(() =>
+        oregonIncompleteCityTax({
+          data,
+          federalData,
+          filingUnit,
+          workers: workers.value,
+          inputs,
+          price: (candidate, unit) => runElection(candidate, { ...scenario, filingUnit: unit }),
+        }),
+      );
+      if (known.status === "complete") orCity = known.value;
+    }
   }
   if (incomeTax.status === "complete") {
     const best = incomeTax.value;
