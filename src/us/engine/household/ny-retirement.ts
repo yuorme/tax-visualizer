@@ -31,7 +31,7 @@ function retirementAnswers(unit: FilingUnit, inputs: JurisdictionInputs, pension
     const unclassified = unresolvedPension(person, inputs, "nyPension");
     const timing = missingNyPayments(person, inputs, pensionAge);
     const line5 = missingNyDisability(person, disabilityAge);
-    const overlap = missingNyOverlap(person, disabilityAge);
+    const overlap = missingNyOverlap(person, disabilityAge, pensionAge);
     const nonexempt = decimalSum(a.annualQualifyingPension ?? 0, -(a.nyExemptPension ?? 0));
     const possible =
       a.age < disabilityAge &&
@@ -235,7 +235,20 @@ export function priceNyRetirement(
           return price({ ...scenario, filingUnit: { ...unit, adults } }, { ...j, annualOwnerTax }, bases);
         };
         for (const result of stateReturns(data, !!unit.dependentCare, facts, common, !baseline, trial)) {
-          if (result.tax.status === "incomplete") return { status: "complete", value: result };
+          if (result.tax.status === "incomplete") {
+            if (
+              result.incomeTax.status === "incomplete" &&
+              result.incomeTax.gaps.every(
+                g => g.path === "nyDisabilityLine5" && g.reason.startsWith("Enter IT-221 line 5"),
+              ) &&
+              !open.has("nyDisabilityLine5")
+            )
+              return {
+                status: "incomplete",
+                gaps: [...open].map(path => ({ path, reason: `${questions[path]} (#696)` })),
+              };
+            return { status: "complete", value: result };
+          }
           baseline ??= result;
           // Within an EIC row the earned route for ACTC is flat or linear up
           // to its cap. Payroll can peak just before the next EIC row, the

@@ -84,6 +84,7 @@ export function filedRetirement(formula: StateBaseFormula, key: PensionKey): Sta
     const benefits =
       (key === "mePension" || ctOrRi) && benefitStatements(input.filingUnit).some(b => b.nontaxable === undefined);
     const ny = key === "nyPension";
+    const pensionAge = ny ? number(context.program.params, "pension-age", "years") : undefined;
     const disabilityAge = ny ? number(context.program.params, "disability-age-under", "years") : undefined;
     const local = key === "paPension" && missingPaLocalPension(input.filingUnit, j);
     if (
@@ -93,7 +94,7 @@ export function filedRetirement(formula: StateBaseFormula, key: PensionKey): Sta
       !benefits &&
       !partial &&
       !local &&
-      !missingNyOverlap(input.filingUnit, disabilityAge) &&
+      !missingNyOverlap(input.filingUnit, disabilityAge, pensionAge) &&
       !missingNyDisability(input.filingUnit, disabilityAge)
     )
       return formula(context);
@@ -340,6 +341,10 @@ export function newYorkSubtraction(input: StateBaseInput, params: Fields) {
     Math.round(federalLines(input).adjustedGrossIncome) - number(params, "disability-phaseout", "USD/year"),
   );
   const best = input.jurisdictionInputs.northeastPensionBound === "exempt";
+  // The worksheet handles short weeks. Bound an absent line 5 by all weekly payments possible this year.
+  const weeks = Math.ceil(
+    (Date.UTC(input.data.year + 1, 0, 1) - Date.UTC(input.data.year, 0, 1)) / (7 * 24 * 60 * 60 * 1000),
+  );
   const portions = input.filingUnit.adults.map(a => {
     const pension = a.annualQualifyingPension ?? 0;
     const kind = pension
@@ -353,36 +358,85 @@ export function newYorkSubtraction(input: StateBaseInput, params: Fields) {
     const remaining = decimalSum(pension, -exempt);
     const privatePay = ordinary ? decimalSum(remaining, -(a.nyIneligiblePension ?? 0)) : 0;
     const window = nyPaymentWindow(a, age);
-    const eligible =
-      window === "none" ? 0 : window === "all" ? privatePay : (a.nyAfterBirthday ?? (best ? privatePay : 0));
-    if (eligible > privatePay || privatePay < 0)
+    if ((a.nyAfterBirthday ?? 0) > privatePay || privatePay < 0)
       throw new CoverageError("nyAfterBirthday", "Check NY private pension amounts");
-    const pay = a.age < disabilityAge && (ordinary || kind === "ineligible") ? (a.nyDisabilityPay ?? remaining) : 0;
-    // The worksheet handles short weeks. Bound an absent line 5 by all weekly payments possible this year.
-    const weeks = Math.ceil(
-      (Date.UTC(input.data.year + 1, 0, 1) - Date.UTC(input.data.year, 0, 1)) / (7 * 24 * 60 * 60 * 1000),
-    );
-    const limit = Math.min(pay, weeks * weekly);
-    const line5 = pay ? Math.round(a.nyDisabilityLine5 ?? (best ? limit : 0)) : 0;
+    const rawPay = a.age < disabilityAge && (ordinary || kind === "ineligible") ? (a.nyDisabilityPay ?? remaining) : 0;
+    const limit = Math.min(rawPay, weeks * weekly);
+    const line5 = rawPay ? Math.round(a.nyDisabilityLine5 ?? (best ? limit : 0)) : 0;
     if (line5 > Math.round(limit))
       throw new CoverageError("nyDisabilityLine5", "Check IT-221 line 5 against the weekly limit");
-    return { exempt, remaining, eligible, line5, pay: line5 ? pay : 0, overlap: a.nyDisabilityOverlap };
+    return {
+      a,
+      exempt,
+      remaining,
+      privatePay,
+      window,
+      afterBirthday: a.nyAfterBirthday,
+      line5,
+      pay: line5 ? rawPay : 0,
+      rawPay,
+      limit: Math.round(limit),
+      openLine5: rawPay > 0 && a.nyDisabilityLine5 === undefined,
+      openPay: rawPay > 0 && a.nyDisabilityPay === undefined,
+      overlap: a.nyDisabilityOverlap,
+    };
   });
   const totalPay = decimalSum(...portions.map(p => p.pay));
   const allowed = Math.max(0, decimalSum(...portions.map(p => p.line5), -excess));
-  const amounts = portions.map(p => {
+  const amounts = portions.map((p, i) => {
     const disability = totalPay ? Math.round((allowed * p.pay) / totalPay) : 0;
     // S-124 is already deducted. Only the part of line 29 outside that same payment is additional.
-    // If the pay is mixed, price both feasible intersections before applying this recipient's cap.
-    const least = Math.max(0, decimalSum(disability, p.eligible, -p.remaining));
-    const most = Math.min(disability, p.eligible);
+    // With timing open and overlap given, limit timing to amounts that can yield that overlap
+    // for this IT-221 line 11 exclusion: [overlap, min(privatePay, remaining - disability + overlap)].
+    const minEligible = Math.min(p.privatePay, p.overlap ?? 0);
+    const maxEligible =
+      p.overlap === undefined
+        ? p.privatePay
+        : Math.max(0, Math.min(p.privatePay, decimalSum(p.remaining, -disability, p.overlap)));
+    const eligible =
+      p.window === "none"
+        ? 0
+        : p.window === "all"
+          ? p.privatePay
+          : (p.afterBirthday ?? (best ? maxEligible : minEligible));
+    const least = Math.max(0, decimalSum(disability, eligible, -p.remaining));
+    const most = Math.min(disability, eligible);
     const shared = p.overlap ?? (best ? least : most);
-    if (shared < least || shared > most)
+    if (shared < least || shared > most) {
+      if (input.jurisdictionInputs.nyPensionTrial && p.overlap !== undefined) {
+        const fixed = p.window === "none" ? 0 : p.window === "all" ? p.privatePay : p.afterBirthday;
+        if (p.overlap <= (fixed ?? p.privatePay)) {
+          const reqMin = p.overlap;
+          const reqMax = fixed === undefined ? p.remaining : decimalSum(p.remaining, -fixed, p.overlap);
+          const other = portions[1 - i];
+          if (p.openLine5) {
+            const maxSelf = Math.max(0, decimalSum(p.limit, -excess));
+            if (maxSelf >= reqMin)
+              throw new CoverageError("nyDisabilityLine5", "Enter IT-221 line 5, or zero if ineligible (#696)");
+          }
+          if (other?.openLine5 && p.pay > 0) {
+            const solo = Math.max(0, decimalSum(p.line5, -excess));
+            const lowD = Math.round(
+              (Math.max(0, decimalSum(p.line5, 1, -excess)) * p.pay) / decimalSum(p.pay, other.rawPay),
+            );
+            const minOtherPay = other.openPay ? other.limit : other.rawPay;
+            const highD = Math.round(
+              (Math.max(0, decimalSum(p.line5, other.limit, -excess)) * p.pay) / decimalSum(p.pay, minOtherPay),
+            );
+            if ((solo >= reqMin && solo <= reqMax) || (lowD <= reqMax && highD >= reqMin)) {
+              if (!other.a.nyPension || other.a.nyPension === "unclassified")
+                throw new CoverageError("nyPension", "Identify the New York pension class (#696)");
+              throw new CoverageError("nyDisabilityLine5", "Enter IT-221 line 5, or zero if ineligible (#696)");
+            }
+          }
+        }
+      }
       throw new CoverageError(
         "nyDisabilityOverlap",
         "Check the overlap of IT-221 line 11 and eligible line 29 payments (#696)",
       );
-    return decimalSum(p.exempt, Math.min(cap, p.remaining, decimalSum(p.eligible, disability, -shared)));
+    }
+    return decimalSum(p.exempt, Math.min(cap, p.remaining, decimalSum(eligible, disability, -shared)));
   });
   return Math.round(taxableBenefitTotal(input.filingUnit)) + Math.round(decimalSum(...amounts));
 }

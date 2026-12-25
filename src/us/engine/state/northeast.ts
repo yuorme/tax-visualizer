@@ -43,7 +43,8 @@ export function missingNyPayments(u: FilingUnit, inputs: JurisdictionInputs, age
         a.annualQualifyingPension &&
         a.nyAfterBirthday === undefined &&
         (a.nyPension === "ordinary" || (!a.nyPension && inputs.ordinaryPrivatePension)) &&
-        nyPaymentWindow(a, age) === "partial",
+        nyPaymentWindow(a, age) === "partial" &&
+        decimalSum(a.annualQualifyingPension, -(a.nyExemptPension ?? 0), -(a.nyIneligiblePension ?? 0)) > 0,
     )
   );
 }
@@ -64,11 +65,18 @@ export function missingNyDisability(u: FilingUnit, age?: number) {
   return u.adults.some(a => possibleDisability(a, age) > 0);
 }
 
-export function missingNyOverlap(unit: FilingUnit, age?: number) {
+export function missingNyOverlap(unit: FilingUnit, age?: number, pensionAge?: number) {
   return (
     age !== undefined &&
     unit.adults.some(
-      a => a.age < age && a.nyPension === "ordinary" && a.nyDisabilityLine5 && a.nyDisabilityOverlap === undefined,
+      a =>
+        a.age < age &&
+        a.nyPension === "ordinary" &&
+        a.nyDisabilityLine5 &&
+        a.nyDisabilityOverlap === undefined &&
+        (pensionAge === undefined || nyPaymentWindow(a, pensionAge) !== "none") &&
+        a.nyAfterBirthday !== 0 &&
+        decimalSum(a.annualQualifyingPension ?? 0, -(a.nyExemptPension ?? 0), -(a.nyIneligiblePension ?? 0)) > 0,
     )
   );
 }
@@ -240,7 +248,7 @@ export function priceNortheast<T>(
   const pension = unresolvedPension(u, inputs, key);
   const payments = missingNyPayments(u, inputs, nyAge);
   const disability = missingNyDisability(u, disabilityAge);
-  const overlap = missingNyOverlap(u, disabilityAge);
+  const overlap = missingNyOverlap(u, disabilityAge, nyAge);
   const local = code === "US-PA" && missingPaLocalPension(u, inputs);
   const bill = inputs.annualOwnerTax;
   const ctRi = code === "US-CT" || code === "US-RI";
