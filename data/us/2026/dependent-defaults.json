@@ -1,0 +1,10 @@
+{
+  "childTaxCreditAgeUnder": 17,
+  "earnedIncomeAgeUnder": 19,
+  "studentAgeUnder": 24,
+  "monthsAtHomeOver": 6,
+  "sources": [
+    "https://www.irs.gov/instructions/i1040s8",
+    "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/qualifying-child-rules"
+  ]
+}

@@ -27,6 +27,7 @@ import {
   readFilingUnit,
   savedEntries,
   showPeople,
+  withCreditDefaults,
 } from "./fields.ts";
 import { showEstimate } from "./result.ts";
 import { keepUnfinished, readUnfinished, type Unfinished } from "./unfinished.ts";
@@ -202,7 +203,7 @@ export function wageEditor(
     shownHome = selectedHome;
     const from = base.home === selectedHome ? base : changeHome(base, selectedHome);
     topics.setHome(from);
-    const controls = showForm();
+    const { controls, answers } = showForm();
     errorMessage.remove();
     for (const el of root.querySelectorAll('[aria-invalid="true"]')) el.removeAttribute("aria-invalid");
     try {
@@ -214,7 +215,7 @@ export function wageEditor(
         next,
         [...adults, ...dependents].map(({ id }) => id).filter(id => !rows.includes(id)),
       );
-      const read = topics.read({ ...next, filingUnit: readFilingUnit(next.filingUnit, entries, roster) }, !!finished);
+      const read = topics.read({ ...next, filingUnit: readFilingUnit(next.filingUnit, answers, roster) }, !!finished);
       const problem = careAgeProblem(read.filingUnit);
       if (problem) throw new Error(problem);
       // Someone who was only on the care claim leaves with their card.
@@ -451,9 +452,10 @@ export function wageEditor(
       entered.delete(name);
       defaults.delete(name);
     }
+    const answers = withCreditDefaults(entries, defaults, roster, base.filingUnit);
     for (const control of controls) {
       const { name } = control;
-      const entry = entries(name);
+      const entry = answers(name);
       // A person who isn't in the household yet starts with the editor's defaults.
       if (!before.has(name) && entry !== undefined && isNew(name) && !entered.has(name)) defaults.add(name);
       if (control instanceof HTMLSelectElement) control.value = String(entry);
@@ -466,7 +468,7 @@ export function wageEditor(
       control.dataset.group = groupOf(name);
       origin.textContent = control.value === "" ? "" : defaults.has(name) ? "Default" : "User-entered";
     }
-    return controls;
+    return { controls, answers };
   }
 
   /** The group that a control of the wage form is finished with. */
