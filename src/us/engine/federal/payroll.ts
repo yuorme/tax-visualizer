@@ -53,7 +53,12 @@ export function calculateFederalPayroll({ filingUnit, workers, data }: FederalPa
           status: result.value.evidence.some(e => e.estimated) ? "estimated" : "calculated",
           ...result.value,
         }
-      : { ...identity, status: "missing" as const, reason: result.gaps.map(g => `${g.path}: ${g.reason}`).join("; ") };
+      : {
+          ...identity,
+          status: "missing" as const,
+          reason: result.gaps.map(g => `${g.path}: ${g.reason}`).join("; "),
+          gaps: result.gaps,
+        };
   });
   if (data.payroll.status === "available") {
     for (const rule of data.payroll.programs) {

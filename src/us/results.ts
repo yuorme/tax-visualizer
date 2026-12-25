@@ -1,8 +1,9 @@
 import type { CountryResult, LedgerEntry } from "../ui/country-result.ts";
+import { type AssumedAnswer, assumedAnswers } from "./assumed-answers.ts";
+import type { UsScenario } from "./contracts/household.ts";
 import type { AppliedCredit, FederalReturnLines, TaxLine } from "./contracts/stages.ts";
-import type { CoverageGap, Jurisdiction } from "./contracts/values.ts";
+import type { CoverageGap, Jurisdiction, LineCredit } from "./contracts/values.ts";
 import type { HouseholdJurisdictionResult } from "./engine/household.ts";
-import { ohioHistoryAssumption } from "./engine/state/mi-oh-claims.ts";
 import { decimalSum } from "./engine/wage-arithmetic.ts";
 
 /** The Canadian chart's types, with the state in place of the province. County and city income taxes have no
@@ -11,29 +12,28 @@ export const usLines = ["fed", "state", "local", "payroll", "sales", "property",
 export type UsLine = (typeof usLines)[number];
 
 export interface StateCredit {
-  /** The program's id in the year's data, or federal-* for a credit on the federal return. */
+  /** The program's id in the year's data, federal-* on the federal return, or the local worksheet's own id. */
   id: string;
   /** Positive dollars applied this year. */
   amount: number;
   /** The type this credit has already reduced. Those in benefits add up to that type's amount. */
-  line: "fed" | "state" | "property" | "benefits";
+  line: "fed" | "state" | "local" | "property" | "benefits";
 }
 
-/** A usual answer used in place of a blank one. #1164 supplies more of these on the household result. */
-export interface AssumedAnswer {
-  /** The id of the box that changes the answer. It is on the page when this state is the home or the comparison. */
-  control: string;
-  label: string;
-  effective: string;
-  note: string;
-}
+export type UsLedgerEntry = LedgerEntry & {
+  /** Another line of this type is still unknown, so the amount is only the known part. An amount of null is
+   * unknown altogether. */
+  incomplete?: true;
+};
 
 /** One state's result for the chart, the table and the list of assumed answers. Refunds are negative. */
-export type StateResult = Pick<CountryResult<UsLine>, "ledger" | "grossTax"> & {
+export type StateResult = Pick<CountryResult<UsLine>, "grossTax"> & {
   jurisdiction: Jurisdiction;
+  ledger: Record<UsLine, UsLedgerEntry>;
   /** Sum of the ledger. It is a known part of the tax unless the status is complete. */
   subtotal: number;
-  /** Credits on a finished income tax return. When that return is blank, only separate refunds are known. */
+  /** Credits already counted in the ledger. When the income tax return is blank, its credits are unknown, but
+   * those on a local or property bill stay. */
   credits: StateCredit[];
   assumedAnswers: readonly AssumedAnswer[];
 } & (
@@ -88,55 +88,44 @@ const federalCredits = (federal: FederalReturnLines) => {
 // North Dakota pays this relief through the property line, never the income tax line.
 const propertyCredit = "nd-income-return-housing-credit";
 
-/** Answers that would complete the state. A line that only waits for the income tax return isn't a question. */
-function questions({ incomeTax, tax }: HouseholdJurisdictionResult): CoverageGap[] {
-  const gaps = incomeTax.status === "incomplete" ? [...incomeTax.gaps] : [];
-  for (const line of tax.lines) {
-    if (line.status !== "missing" || line.id === "income-election") continue;
-    if (line.category === "local-income" && gaps.length) continue;
-    gaps.push({ path: line.id, reason: line.reason });
-  }
-  return gaps.filter((gap, i) => gaps.findIndex(g => g.reason === gap.reason) === i);
-}
+// One answer can go by several names, depending on which worksheet asks for it.
+const bill = "annualPropertyBill";
+const answerOf: Readonly<Record<string, string>> = { housingPayment: bill, annualOwnerTax: bill, property: bill };
 
-function assumedAnswers(
-  result: HouseholdJurisdictionResult & { assumedAnswers?: readonly AssumedAnswer[] },
-): readonly AssumedAnswer[] {
-  const answers = [...(result.assumedAnswers ?? [])];
-  for (const line of result.tax.lines) {
-    if (!("assumption" in line) || !line.assumption) continue;
-    const note = line.assumption;
-    if (note.includes(ohioHistoryAssumption))
-      answers.push({
-        control: "ohPriorLumpSumRetirementCredit",
-        label: "Prior Ohio lump sum retirement credit",
-        effective: "No past claim",
-        note: ohioHistoryAssumption,
-      });
-    const quarters = "assumedQuarters" in line ? line.assumedQuarters : undefined;
-    if (line.id !== "or-workers-benefit-fund" && quarters === undefined) continue;
-    for (const [, n] of note.matchAll(/earner (\d+)/g))
-      answers.push(
-        quarters === undefined
-          ? {
-              control: `orWbfHours-${n}`,
-              label: `Earner ${n} Oregon WBF annual assessable hours`,
-              effective: "Full-time",
-              note,
-            }
-          : {
-              control: `nmCoveredQuarters-${n}`,
-              label: `Earner ${n} NM covered quarter-ends`,
-              effective: `${quarters} quarter-ends`,
-              note,
-            },
-      );
+/** Answers that would complete the state, each once. A line that only waits for the income tax return isn't a
+ * question. */
+function questions({ filingUnit }: UsScenario, { incomeTax, tax }: HouseholdJurisdictionResult): CoverageGap[] {
+  const missing = tax.lines.filter(line => line.status === "missing");
+  // The return can wait for a whole line, which knows its own answers. A line priced only for a comparison
+  // names one in front of its reason.
+  const named = (gap: CoverageGap): readonly CoverageGap[] => {
+    const own = missing.find(line => line.id === gap.path)?.gaps;
+    if (own) return own;
+    const [, path, reason] = (gap.path.includes("-") && gap.reason.match(/^([A-Za-z][\w.-]*): (.+)$/)) || [];
+    return path ? [{ path, reason }] : [gap];
+  };
+  const returned = incomeTax.status === "incomplete" ? incomeTax.gaps : [];
+  const gaps = returned.flatMap(named);
+  for (const { id, category, reason } of missing) {
+    if (id === "income-election") continue;
+    const own = named({ path: id, reason });
+    // A local line with no named answer waits for the return.
+    if (category !== "local-income" || !returned.length || own[0].path !== id) gaps.push(...own);
   }
-  return answers;
+  const answer = ({ path }: CoverageGap) => answerOf[path] ?? path;
+  // The kind of pension usually settles Pennsylvania's local amount too. Its box only opens for a taxable pension.
+  const pension = gaps.some(g => g.path === "paPension");
+  const open = filingUnit.adults.some(
+    a => (a.paPension === "taxable" || !!a.paTaxablePension) && a.paLocalTaxablePension === undefined,
+  );
+  return gaps
+    .filter((gap, i) => gaps.findIndex(g => answer(g) === answer(gap) || g.reason === gap.reason) === i)
+    .filter(gap => gap.path !== "paLocalTaxablePension" || !pension || open)
+    .map(gap => ({ ...gap, path: answer(gap) }));
 }
 
 /** Sort one state's finished tax lines into types. Nothing here prices a tax. */
-export function stateResult(result: HouseholdJurisdictionResult, withheld: boolean): StateResult {
+export function stateResult(scenario: UsScenario, result: HouseholdJurisdictionResult, withheld: boolean): StateResult {
   const { jurisdiction, tax, incomeTax } = result;
   const parts = Object.fromEntries(usLines.map(line => [line, [] as number[]])) as Record<UsLine, number[]>;
   for (const line of tax.lines) if (line.amount !== undefined) parts[linesOf(line)[0]].push(line.amount);
@@ -149,16 +138,17 @@ export function stateResult(result: HouseholdJurisdictionResult, withheld: boole
     if (same) same.amount = decimalSum(same.amount, amount);
     else credits.push({ id, amount, line });
   };
-  const refund = (id: string, amount: number | undefined, from: "fed" | "state") => {
+  const refund = (id: string, amount: number | undefined, from: "fed" | "state" | "local" | "property") => {
     if (!amount) return;
     parts[from].push(amount);
     parts.benefits.push(-amount);
     add(id, amount, "benefits");
   };
-  // A property refund above the bill, such as North Dakota's for renters, is a benefit.
-  const propertyRefund = Math.max(0, -decimalSum(...parts.property));
-  parts.property.push(propertyRefund);
-  parts.benefits.push(-propertyRefund);
+  const settle = (credits: readonly LineCredit[] = [], line: "local" | "property") => {
+    for (const { programId, amount, refundable } of credits)
+      if (refundable) refund(programId, amount, line);
+      else add(programId, amount, line);
+  };
 
   if (incomeTax.status === "complete") {
     const { federal, stateTaxes } = incomeTax.value;
@@ -168,34 +158,39 @@ export function stateResult(result: HouseholdJurisdictionResult, withheld: boole
     const applied = (key: "nonrefundableCredits" | "refundableCredits"): AppliedCredit[] =>
       stateTaxes.flatMap(t => t[key]);
     for (const { programId, amount } of applied("nonrefundableCredits")) add(programId, amount, "state");
-    for (const { programId, amount } of applied("refundableCredits")) {
+    for (const { programId, amount } of applied("refundableCredits"))
       if (programId !== propertyCredit) refund(programId, amount, "state");
-      else {
-        const paid = Math.min(amount, propertyRefund);
-        add(programId, paid, "benefits");
-        add(programId, decimalSum(amount, -paid), "property");
-      }
-    }
+    // Local worksheets on the state return, such as New York City's and Maryland's.
+    for (const { localCredits } of stateTaxes)
+      for (const list of Object.values(localCredits ?? {})) settle(list, "local");
   }
-  for (const line of tax.lines)
-    if (line.category === "refundable-credit" && line.amount !== undefined) add(line.id, 0 - line.amount, "benefits");
+  for (const line of tax.lines) {
+    if (line.amount === undefined) continue;
+    if (line.category === "local-income" || line.category === "property") settle(line.credits, lineOf[line.category]);
+    if (line.category === "refundable-credit") add(line.id, 0 - line.amount, "benefits");
+  }
 
   const ledger = Object.fromEntries(
     usLines.map(key => {
       const lines = tax.lines.filter(line => linesOf(line).includes(key));
       const coverage = coverageOf(lines);
-      const known =
-        coverage !== "missing" || lines.some(l => l.amount !== undefined) || (key === "benefits" && propertyRefund);
-      return [key, { amount: known ? decimalSum(...parts[key]) : null, coverage }];
+      if (coverage !== "missing") return [key, { amount: decimalSum(...parts[key]), coverage }];
+      // Zeros beside an unknown line say nothing about the type, so only a real amount counts as a known part.
+      return [
+        key,
+        parts[key].some(amount => amount)
+          ? { amount: decimalSum(...parts[key]), coverage, incomplete: true }
+          : { amount: null, coverage },
+      ];
     }),
-  ) as Record<UsLine, LedgerEntry>;
+  ) as Record<UsLine, UsLedgerEntry>;
   const shared = {
     jurisdiction,
     ledger,
     grossTax: decimalSum(...usLines.filter(key => key !== "benefits").map(key => ledger[key].amount ?? 0)),
     subtotal: tax.knownTaxSubtotal,
     credits,
-    assumedAnswers: assumedAnswers(result),
+    assumedAnswers: assumedAnswers(scenario, result),
   };
   if (!withheld && tax.status === "complete")
     return { ...shared, status: "complete", netTax: tax.netYearlyTax, canOrder: tax.eligibleForRanking };
@@ -204,6 +199,6 @@ export function stateResult(result: HouseholdJurisdictionResult, withheld: boole
     status: withheld ? "withheld" : "blank",
     netTax: null,
     canOrder: false,
-    questions: questions(result),
+    questions: questions(scenario, result),
   };
 }

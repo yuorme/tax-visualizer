@@ -82,12 +82,13 @@ function cityBill(input: CreditInput, params: Fields, care: number) {
         roundProduct(income - number(band, "from", "USD/year"), number(band, "rate", "fraction"))
       : 0);
   const reduction = eligible ? schoolReduction(params, schedule, income) : 0;
-  const line54 = Math.max(0, tax - household);
+  const householdCredit = Math.min(tax, household);
+  const line54 = tax - householdCredit;
   const eic = cityEic(params, adjustedGrossIncome, federalLines(input).earnedIncomeCredit);
   // IT-270 lines 6–11 subtract care and EIC, but neither school credit.
   // Care itself is already paid through the separate IT-216 ledger.
   const elimination = roundShare(Math.max(0, line54 - care - eic), remaining, width);
-  return { line54, bill: line54 - eic - elimination - reduction - fixed };
+  return { line54, householdCredit, bill: line54 - eic - elimination - reduction - fixed };
 }
 
 /** Price the city and Yonkers returns of this household on each candidate, including the preliminary
@@ -95,7 +96,7 @@ function cityBill(input: CreditInput, params: Fields, care: number) {
 export function newYorkLocal(
   input: CreditInput,
   credits: readonly AppliedCredit[],
-): Pick<StateIncomeTax, "returnLines" | "localSupplement"> | undefined {
+): Pick<StateIncomeTax, "returnLines" | "localSupplement" | "localCredits"> | undefined {
   const { base, data, jurisdictionInputs: facts, filingUnit } = input;
   const city = facts.cityEffectivePercentOfGross;
   if (city.status !== "available" || city.origin !== "Default") return;
@@ -134,11 +135,17 @@ export function newYorkLocal(
     if (!count) throw new CoverageError(id, "Missing resident levy");
     return count;
   };
-  const { line54, bill } = cityBill(input, params, credits.find(c => c.programId === nycCare)?.amount ?? 0);
+  const { line54, householdCredit, bill } = cityBill(
+    input,
+    params,
+    credits.find(c => c.programId === nycCare)?.amount ?? 0,
+  );
   const count = residents("nyc-resident");
   const yonkersCount = residents("yonkers-resident");
   const weighted = (nyc: number) => (nyc * count + yonkers * yonkersCount) / total.value;
-  const refund = (Math.max(0, -bill) * count) / total.value;
+  const share = (dollars: number) => (dollars * count) / total.value;
+  const refund = share(Math.max(0, -bill));
+  const refundable = "nyc-refundable-credits";
   return {
     returnLines: {
       countyIncomeTax: wageLocalTax(facts, input.workers).county,
@@ -146,10 +153,17 @@ export function newYorkLocal(
       nyCityPayment: weighted(line54),
       cityIncomeTax: weighted(Math.max(0, bill)),
     },
+    // The refundable credits cancel tax first. The supplement below carries the rest.
+    localCredits: {
+      "city-income": [
+        { programId: "nyc-household-credit", refundable: false, amount: share(householdCredit) },
+        { programId: refundable, refundable: true, amount: share(line54 - Math.max(0, bill)) },
+      ],
+    },
     // A resident's net refund is a separate signed line, never a smaller Schedule A payment.
     ...(refund && {
       localSupplement: {
-        programId: "nyc-refundable-credits",
+        programId: refundable,
         refundable: true,
         amount: refund,
         evidence: combineEvidence([rule.evidence, total.evidence]),

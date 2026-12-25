@@ -262,7 +262,7 @@ export function topicEstimate(
   }
   return {
     /** Every state in the request, for the layout's chart, table and assumed answers (#1211). */
-    states: results.map(r => stateResult(r, withheld.includes(r.jurisdiction))),
+    states: results.map(r => stateResult(scenario, r, withheld.includes(r.jurisdiction))),
     home: column(home),
     destination: column(away),
     showNmRebateCounty:
