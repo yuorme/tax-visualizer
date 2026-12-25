@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import * as store from "../../../src/us/ui/answers/store.ts";
+import { leaves } from "./contract.ts";
+import { places } from "./model.ts";
 import { run } from "./random.ts";
 
 /**
@@ -20,4 +22,11 @@ test(`${steps.toLocaleString("en-US")} random edits, reloads and link opens agre
   assert.equal(Object.keys(taken).length, 23);
   // Every question of facts.ts was answered, and that answer ended for each of its reasons.
   assert.deepEqual(missing, []);
+});
+
+test("facts.ts knows every answer that the contract can save", () => {
+  assert.deepEqual(
+    [...leaves.keys()].filter(place => !places.includes(place)),
+    [],
+  );
 });

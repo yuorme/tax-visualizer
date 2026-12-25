@@ -11,7 +11,10 @@
  * - `tenure`, `status`; `couple` when an adult joins or leaves; `newcomer` when one joins; `children` when one of them
  *   joins or leaves; `statement` when a care statement is removed; `leaver` when the person it names leaves.
  * - `bill:MA` when that state's bill is another one or gone, `nobill:MA` when it's gone. `home` stands for the home state.
+ * - `moved:MA` when the household moves to or from that state.
  * - `payment` when this adult's pension is another amount, and `pension` when there is none.
+ * - `payers` when other people pay the DC rent, `federalclaim` when a federal care claim begins, and `relief` when
+ *   Wisconsin's answer about its credits is cleared after a No.
  * - `x!` when answer x changes, `x?` when it's blank, `x0` when it's blank or zero, and `x=a|b` when it says anything
  *   else. A blank only counts as allowed after `|`. A name starting with `/` is a full one.
  */

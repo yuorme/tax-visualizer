@@ -3,7 +3,7 @@ import { restoreUsScenario, usScenarioHash } from "../../../src/ui/country/us-sc
 import type { UsScenario } from "../../../src/us/contracts/household.ts";
 import type * as Answers from "../../../src/us/ui/answers/store.ts";
 import { openedScenario } from "../../../src/us/ui/wages/draft.ts";
-import { accepts, samples } from "./contract.ts";
+import { samples } from "./contract.ts";
 import { type Card, cards } from "./facts.ts";
 import * as m from "./model.ts";
 
@@ -821,5 +821,3 @@ export function run(store: Store, seed: number, steps: number, about?: string) {
   }
   return { taken, missing: missing(seen) };
 }
-
-export { accepts };

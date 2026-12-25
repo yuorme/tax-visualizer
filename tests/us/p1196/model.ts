@@ -1,4 +1,4 @@
-import { accepts, samples } from "./contract.ts";
+import { accepts } from "./contract.ts";
 import { type Card, cards } from "./facts.ts";
 
 /**
@@ -93,6 +93,8 @@ for (const { at = "", asks } of cards)
     for (const reason of why.split(/\s+/)) if (reason) fact.why.add(reason);
     about.set(place, fact);
   }
+/** Every place that a card knows, whether or not the page asks. */
+export const places = [...about.keys()];
 const nothing = { why: new Set<string>(), staysOnForm: false };
 /** An answer for a whole section is about the same thing as what's inside it. */
 export const fact = once(box => {
@@ -739,4 +741,3 @@ export function firstVisit(holds: Model["holds"]): Model {
   saved.assumed = new Set(["home", "status", "children", "tenure", ...saved.answers.keys()]);
   return { saved, open: new Map(), version: 0, bills: {}, since: {}, holds, seen: new Set() };
 }
-export { samples };
