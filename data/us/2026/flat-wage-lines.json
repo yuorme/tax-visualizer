@@ -1,0 +1,32 @@
+{
+  "year": 2026,
+  "description": "Local income and state employee payroll lines verified against official publications as a flat share of all covered gross wages across $15,000 to $1,000,000, with no bracket, credit, exemption, cap or minimum.",
+  "lines": [
+    {
+      "jurisdiction": "US-PA",
+      "category": "employee-payroll",
+      "lineId": "pa-employee-unemployment",
+      "source": {
+        "publisher": "Pennsylvania Department of Labor & Industry",
+        "title": "Form UC-749 Rev 09-25 Contribution Rate Chart (2026) and UC Employer's Handbook UCP-36 p. 9; 43 P.S. §§ 753(x), 781.4",
+        "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dli/documents/uc/employer/uc-tax-rates/uc-749%20rev%2009-25.pdf",
+        "supplementaryUrl": "https://www.pa.gov/content/dam/copapwp-pagov/en/dli/documents/uc/employer/uc_employershandbook.pdf"
+      },
+      "reason": "0.07% employee withholding on total gross wages with no wage cap (UC-749 footnote A; the employer $10,000 taxable wage base does not apply), no bracket, credit or minimum, and employee-financed cafeteria (§125) and 401(k) salary reductions remain included in covered wages (UCP-36 p. 9).",
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "jurisdiction": "US-WA",
+      "category": "employee-payroll",
+      "lineId": "wa-cares-long-term-care",
+      "source": {
+        "publisher": "Washington Employment Security Department and Department of Social and Health Services",
+        "title": "WA Cares Fund — How the Fund Works, ESD Paid Leave & WA Cares Premiums; RCW 50B.04.080, WAC 192-510-025",
+        "url": "https://wacaresfund.wa.gov/how-it-works",
+        "supplementaryUrl": "https://paidleave.wa.gov/estimate-your-paid-leave-payments/"
+      },
+      "reason": "0.58% employee premium on all gross wages with no wage cap (unlike WA PFML's Social Security cap), no bracket, credit or minimum, and no employee §125 or 401(k) salary-reduction exclusion under WAC 192-510-025 for ordinary covered Washington workers.",
+      "checkedOn": "2026-12-24"
+    }
+  ]
+}
