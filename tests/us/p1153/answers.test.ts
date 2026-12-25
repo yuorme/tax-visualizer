@@ -181,6 +181,37 @@ test("WV SCTC-A keeps disability open until the earner answers, in either spouse
   }
 });
 
+test("WV SCTC-A with a spouse who qualifies by age takes a blank worker as No", () => {
+  const s = renter("US-WV");
+  s.tenure = "owner";
+  delete s.household.monthlyQualifyingRent;
+  s.homeOverrides = {
+    home: s.home,
+    year: s.year,
+    cityEffectivePercentOfGross: 0,
+    annualPropertyBill: 900,
+    propertyReliefAlreadyIncluded: true,
+    wvSctcTax: 300,
+  };
+  const u = s.filingUnit;
+  u.filingStatus = "married-filing-jointly";
+  u.wvHeptcOtherIncome = 0;
+  const [worker] = u.adults;
+  Object.assign(worker, { age: 40, grossAnnualWages: 30000 });
+  u.adults.push({ ...worker, id: "adult-2", age: 66, grossAnnualWages: 0 });
+  const blank = home(saved(s));
+  // The spouse's age accounts for the credit, so only the worker's own question is assumed.
+  assert.ok(blank.assumedAnswers.some(a => a.control === "wvDisabled-1"));
+  assert.ok(!blank.assumedAnswers.some(a => a.control === "wvDisabled-2"));
+  // Payroll 2,295 + net bill 900 + state tax on 30,000 − 4,000 of 664 − SCTC-A 300. No federal income tax.
+  assert.equal(blank.tax.netYearlyTax, 3559);
+  worker.wvDisabled = false;
+  assert.equal(home(saved(s)).tax.netYearlyTax, 3559);
+  // The 8,000 disability modification leaves 18,000, taxed 437.
+  worker.wvDisabled = true;
+  assert.equal(home(saved(s)).tax.netYearlyTax, 3332);
+});
+
 for (const [state, topic, id, , exception] of cases)
   test(`${id} survives a change of tenure and a saved link`, () => {
     let s = renter(state);

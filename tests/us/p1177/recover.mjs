@@ -984,7 +984,10 @@ cases["identity: California asks a single renter again"] = async t => {
   await reload();
   assert.equal((await unit()).caRenterEligible, undefined);
   assert.equal(await box("caRenterEligible").inputValue(), "");
-  assert.match(await page.locator("#us-estimate").textContent(), /^Known yearly tax subtotal/);
+  // The question is open again, so the total takes the usual Yes and says so (#1153). The credit is $60 for one filer.
+  const estimate = await page.locator("#us-estimate").textContent();
+  assert.match(estimate, /^Estimated yearly tax\$4,219/);
+  assert.match(estimate, /California renter’s credit housing requirements met\s*iYes assumed/);
   await box("caRenterEligible").selectOption("false");
   assert.equal(await total(), "$4,279");
 };

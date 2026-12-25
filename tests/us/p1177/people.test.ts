@@ -149,8 +149,8 @@ const leaving: Record<string, (s: Plain, id: string) => void> = {
   "filingUnit.adults[].id": ({ filingUnit: u }, id) => {
     const adults = without(u.adults, id, (a: Plain) => a.id);
     if (adults.length === u.adults.length) return;
-    // These describe the couple. The first two are asked again.
-    delete u.caRenterEligible;
+    // These describe the couple. The first two are asked again, but a No to California stays (#1153).
+    if (u.caRenterEligible !== false) delete u.caRenterEligible;
     delete u.maForm1?.assessedSpouseCount;
     u.filingStatus = "single";
     // Only spouses on a joint return have care, or months of deemed earnings, of their own.
@@ -547,6 +547,35 @@ test("a couple's answers don't pass to another status or another spouse", () => 
     assert.deepEqual([unit.caRenterEligible, unit.maForm1], [undefined, {}], status);
   }
   assert.deepEqual(read(alone, "single", 2).after.filingUnit.maForm1, answers.maForm1);
+});
+
+test("a No to California's renter credit survives another status, because a blank is taken as Yes", () => {
+  for (const answer of [false, true, "one-spouse"] as const) {
+    const couple = family({ caRenterEligible: answer });
+    const kept = answer === false ? false : undefined;
+    const { after } = read(couple, "single", 2);
+    assert.equal(after.filingUnit.caRenterEligible, kept);
+    assert.equal(read(after, joint, 2).after.filingUnit.caRenterEligible, kept);
+    assert.equal(read(couple, joint, 1).after.filingUnit.caRenterEligible, answer);
+  }
+});
+
+test("a past Ohio distribution claim leaves with the only spouse who made it", () => {
+  const claim = { ohPriorDistributionRecipient: true };
+  for (const [first, second, kept] of [
+    [{}, claim, undefined],
+    [claim, {}, true],
+    [claim, claim, true],
+    // Nobody is named, so the page goes on treating it as the household's.
+    [{}, {}, true],
+  ] as const) {
+    const couple = family({
+      ohPriorLumpSumDistributionCredit: true,
+      adults: [adult("adult-1", first), adult("adult-2", second)],
+    });
+    assert.equal(leave(couple, ["adult-2"]).filingUnit.ohPriorLumpSumDistributionCredit, kept);
+    assert.equal(leave(couple, ["dependent-1"]).filingUnit.ohPriorLumpSumDistributionCredit, true);
+  }
 });
 
 /** An example of what a schema allows. */

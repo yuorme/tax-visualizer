@@ -37,6 +37,7 @@ export const countryLinkSpecs = [
   "tests/us/p9d/select-region.mjs",
   "tests/us/p826/editor.mjs",
   "tests/us/p838/editor.mjs",
+  "tests/us/p1153/replays.mjs",
   "tests/us/p1165/finish-boxes.mjs",
   "tests/us/p1165/random-edits.mjs",
   "tests/us/p1165/random-mouse.mjs",
