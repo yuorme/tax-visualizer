@@ -1,3 +1,4 @@
+import assert from "node:assert/strict";
 import { isDeepStrictEqual } from "node:util";
 import { restoreUsScenario, usScenarioHash } from "../../../src/ui/country/us-scenario.ts";
 import type { UsScenario } from "../../../src/us/contracts/household.ts";
@@ -820,4 +821,13 @@ export function run(store: Store, seed: number, steps: number, about?: string) {
     }
   }
   return { taken, missing: missing(seen) };
+}
+
+/** A run in which nothing may differ, every step is tried, and each answer of facts.ts ends for each of its reasons. */
+export function check(store: Store, seed: number, steps: number) {
+  const { failure, taken, missing } = run(store, seed, steps);
+  assert.equal(failure, undefined, `\n${failure}`);
+  for (const [step, count] of Object.entries(taken)) assert.ok(count > steps / 1000, `${step} was hardly tried`);
+  assert.equal(Object.keys(taken).length, 23);
+  assert.deepEqual(missing, []);
 }

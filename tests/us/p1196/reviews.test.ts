@@ -410,6 +410,30 @@ test("a launch example's pension class goes back to unknown, not to blank", () =
   });
 });
 
+// Two that the wider random test found.
+test("a payment doesn't outlast the undone statement it waited for", () => {
+  const before = household({ home: "US-DC", filingUnit: { dependents: [child("dependent-2", 7)] } });
+  const page = new Page(before).do({ type: "add", what: "care", person: "dependent-2" });
+  page.type(`${page.addRow(care("dependent-2", "netExpenses"))}/amountPaid`, "500");
+  page.undo(care("dependent-2", "netExpenses"));
+  assert.deepEqual(page.open, {});
+  ends(page, before);
+});
+
+test("the last payment of a care statement goes only with the statement", () => {
+  const payment = { qualifiedDcFacility: true, serviceMonth: 2, amountPaid: 500 };
+  const persons = [{ personId: "dependent-2", ageAtCare: 7, netExpenses: [payment] }];
+  const filingUnit = { dependents: [child("dependent-2", 7)], dependentCare: { persons } };
+  const before = household({ home: "US-DC", filingUnit });
+  const page = new Page(before);
+  page.remove(page.rows(care("dependent-2", "netExpenses"))[0]);
+  assert.notEqual(page.state.notice, "");
+  ends(page, before);
+  ends(page.remove(care("dependent-2")), before, after => {
+    delete after.filingUnit.dependentCare;
+  });
+});
+
 // ---- The table
 
 test("the table has one entry for each answer that the contract can save, and nothing else", () => {

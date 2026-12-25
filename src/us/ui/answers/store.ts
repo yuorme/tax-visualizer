@@ -482,8 +482,7 @@ function add(state: State, action: Extract<Action, { type: "add" }>): State {
 }
 
 function leave(state: State, group: GroupId): State {
-  if (!state.drafts.open[group]) return state;
-  const next = attempt(state, group);
+  const next = state.drafts.open[group] ? attempt(state, group) : state;
   return next.drafts.open[group] ? next : settle(next);
 }
 
@@ -538,10 +537,11 @@ export function apply(before: State, action: Action): State {
   const state = before.notice ? { ...before, notice: "" } : before;
   const next = act(state, action);
   if (next === state || action.type === "open") return next;
-  // A statement removed before it was finished has gone too, though the household never had it.
+  // A statement removed before it was finished has gone too, with its payments, though the household never had it.
   const claims = Object.keys(state.drafts.open)
     .map(group => group.slice("person/".length))
     .filter(id => isClaimed(state, id) && !isClaimed(next, id));
   const { events } = owners.changeBetween(state.snapshot, next.snapshot);
-  return { ...next, versions: raise(next.versions, new Set([...events, ...claims.map(id => `care/${id}`)])) };
+  const versions = raise(next.versions, new Set([...events, ...claims.map(id => `care/${id}`)]));
+  return { ...forget(next, field => claims.some(id => within(field, statementOf(id)))), versions };
 }

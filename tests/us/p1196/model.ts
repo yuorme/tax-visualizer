@@ -546,8 +546,13 @@ export function leave(model: Model, group: string) {
   if (tryGroup(model, group)) settle(model);
 }
 export function undo(model: Model, group: string) {
-  if (isName(group) && !isAccepted(model, group)) removePerson(model, group);
-  else model.open.delete(group);
+  if (isName(group) && !isAccepted(model, group)) return removePerson(model, group);
+  const wasClaimed = isName(group) && isClaimed(model, group);
+  model.open.delete(group);
+  if (!wasClaimed || isClaimed(model, group)) return;
+  // Payments wait for their statement, so without it they go too.
+  forget(model, [], box => isIn(box, care(group)));
+  model.since[`care ${group}`] = (model.since[`care ${group}`] ?? 0) + 1;
 }
 
 const starting: Record<string, Record<string, string>> = {
@@ -618,6 +623,9 @@ export function removePerson(model: Model, person: string) {
   change(model, (saved, ending) => takeOut(saved, ending, person));
 }
 export function removeRow(model: Model, row: Box) {
+  // A care statement needs its expenses, so its last payment goes only with the statement.
+  const rows = model.saved.rows.get(above(row)) ?? [];
+  if (above(row).endsWith("/netExpenses") && rows.length === 1 && rows.includes(nameOf(row))) return;
   change(
     model,
     (_, ending) => ending.now(isWithin(row, "row")),
