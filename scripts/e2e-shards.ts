@@ -134,6 +134,7 @@ const supportModules = new Set([
   "tests/us/filed-senior-state.ts",
   "tests/us/p1196/contract.ts",
   "tests/us/p1196/facts.ts",
+  "tests/us/p1196/faults.ts",
   "tests/us/p1196/model.ts",
   "tests/us/p1196/page.ts",
   "tests/us/p1196/random.ts",

@@ -127,7 +127,7 @@ export class Page {
   }
   /** Add a row to a list and return its field. */
   addRow(list: string) {
-    this.do({ type: "add", what: "row", list });
+    this.do({ type: "add", what: "row", box: this.box(list) });
     return `${list}/row-${this.state.drafts.nextId - 1}`;
   }
   rows(list: string) {

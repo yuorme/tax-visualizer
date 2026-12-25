@@ -1,13 +1,14 @@
 import type { UsScenario } from "../../contracts/household.ts";
 import type { Jurisdiction } from "../../contracts/values.ts";
 import { accepts, at, type Field, get, holdsRows, keysOf, listsPeople, showText, type Tree } from "./paths.ts";
-import { table } from "./table.ts";
+import { comparisons, table } from "./table.ts";
 
 /** `person/<id>`, `row/<field>`, `bill/<state>/<version>` or `answer/<field>`. Its boxes count together. */
 export type GroupId = string;
 
 export const care = "filingUnit/dependentCare/persons";
 const homeBill = "homeOverrides/annualPropertyBill";
+const pension = "filingUnit/adults/*/annualQualifyingPension";
 /** Whether a field is this one or lies inside it. */
 export const within = (field: Field, start: Field) => field === start || field.startsWith(`${start}/`);
 
@@ -45,11 +46,8 @@ const people = [...table.keys()].filter(name => name.includes("/*")).map(name =>
 export const personalPlaces = [...new Set(people)].filter(place => !listsPeople(keysOf(place)));
 
 export function personOf(field: Field) {
-  const place =
-    entryOf(field)
-      ?.name.split("/")
-      .findIndex(key => key === "*" || key === "+") ?? -1;
-  return place < 0 ? undefined : keysOf(field)[place];
+  const name = entryOf(field)?.name.split("/") ?? [];
+  return keysOf(field)[name.findIndex(key => key === "*" || key === "+")];
 }
 /** Whether the answer is a person's id, such as who claims the DC credit. */
 export const namesPerson = (field: Field) =>
@@ -57,9 +55,6 @@ export const namesPerson = (field: Field) =>
 
 const billField = (state: string, home: Jurisdiction) =>
   home === `US-${state}` ? homeBill : `${state.toLowerCase()}ComparisonPropertyBill`;
-const billStates = [...table.keys()].flatMap(
-  name => /^(..)ComparisonPropertyBill$/.exec(name)?.[1].toUpperCase() ?? [],
-);
 
 /** The state whose property bill a field is about, such as `MA`. */
 function billOf(field: Field, home: Jurisdiction) {
@@ -99,9 +94,10 @@ export interface Change {
   /** The table's words for what changed, such as `tenure`, and `care/<id>` for a statement that has gone. */
   events: ReadonlySet<string>;
   left: ReadonlySet<string>;
+  typed: readonly Field[];
 }
 
-export function changeBetween(before: Tree, after: Tree, leaving: readonly string[] = []): Change {
+export function changeBetween(before: Tree, after: Tree, leaving: readonly string[], typed: readonly Field[]): Change {
   const events = new Set<string>();
   const [a, b] = [before.household, after.household];
   const missing = (from: readonly string[], to: readonly string[]) => from.filter(id => !to.includes(id));
@@ -124,23 +120,28 @@ export function changeBetween(before: Tree, after: Tree, leaving: readonly strin
   const relief = "homeOverrides/propertyReliefAlreadyIncluded";
   if (b.home === "US-WI" && get(before, relief) === false && get(after, relief) === undefined) events.add("gross");
   const everybody = ({ adults, children, claim }: typeof was) => [...adults, ...children, ...claim];
-  return { before, after, events, left: new Set([...leaving, ...missing(everybody(was), everybody(now))]) };
+  const left = new Set([...leaving, ...missing(everybody(was), everybody(now))]);
+  const { adults, dependents, dependentCare } = a.filingUnit;
+  const cared = dependentCare?.persons.map(({ personId, ageAtCare }) => ({ id: personId, age: ageAtCare })) ?? [];
+  if ([...adults, ...dependents, ...cared].some(({ id, age }) => age >= 18 && left.has(id))) events.add("grown");
+  return { before, after, events, left, typed };
 }
 
-/** Read `~key`, `!key`, `-key`, `key=a|b` or a bill: the answers it's about, what ends with them, and what can't stay. */
-function causesOf(end: string, field: Field, { household: { home, filingUnit } }: Tree) {
+/** Read `~key`, `!key`, `-key`, `^key`, `key=a|b` or a bill: the answers it's about, what ends with them, what can't stay. */
+function causesOf(end: string, person: string | undefined, { household: { home, filingUnit } }: Tree) {
   const [, no, state] = /^(no)?bill:(\w+)$/.exec(end) ?? [];
   if (state) {
     const isGone = (now: unknown) => now === undefined;
     const ends = (was: unknown, now: unknown) => was !== undefined && (no ? isGone(now) : !isSame(was, now));
-    return [{ on: state === "home" ? homeBill : billField(state, home), ends, rulesOut: isGone }];
+    return [{ name: end, on: state === "home" ? homeBill : billField(state, home), ends, rulesOut: isGone }];
   }
-  const [, mark, key, values] = /^([~!-]?)([^=]+)(?:=(.*))?$/.exec(end) ?? [];
+  const [, mark, key, values] = /^([~!^-]?)([^=]+)(?:=(.*))?$/.exec(end) ?? [];
   if (!mark && values === undefined) return [];
-  const isPension = key.endsWith("/annualQualifyingPension");
+  const isPension = key === pension;
   const rulesOut = (now: unknown) => {
     if (mark === "!") return !now;
     if (mark === "-") return now === undefined;
+    if (mark === "^") return true;
     // One payer can't have a share of the rent.
     if (mark) return now === undefined ? !isPension : Array.isArray(now) && now.length < 2;
     return !values.split("|").includes(showText(now));
@@ -149,35 +150,35 @@ function causesOf(end: string, field: Field, { household: { home, filingUnit } }
   const amount = (value: unknown) => (isPension ? (value ?? 0) : value);
   const ends = (was: unknown, now: unknown) =>
     mark === "~" ? !isSame(amount(was), amount(now)) : rulesOut(now) && !rulesOut(was);
-  const person = personOf(field);
-  // A fact about the household can depend on any adult's pension.
+  // A fact about the household can depend on any adult's answer.
   const ids = person === undefined && key.includes("*") ? filingUnit.adults.map(({ id }) => id) : [person ?? ""];
-  return ids.map(id => ({ on: key.replace("*", at(id)), ends, rulesOut }));
+  return ids.map(id => ({ name: end.replace("*", at(id)), on: key.replace("*", at(id)), ends, rulesOut }));
 }
+const isMet = ({ before, after, typed }: Change, { name, on, ends }: ReturnType<typeof causesOf>[number]) =>
+  name.startsWith("^") ? typed.includes(on) : ends(get(before, on), get(after, on));
 const isSame = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 
 /** Whether an answer ended with a change. `value` is what it says. */
-export function isEnded({ before, after, events, left }: Change, field: Field, value: unknown) {
+export function isEnded(change: Change, field: Field, value: unknown) {
+  const { before, events, left } = change;
   const { name = "", ends = [] } = entryOf(field) ?? {};
-  const person = personOf(field) ?? "";
-  if (left.has(person) && !name.includes("/+")) return true;
+  const person = personOf(field);
+  if (left.has(person ?? "") && !name.includes("/+")) return true;
   if (within(field, care) && events.has(`care/${person}`)) return true;
   if (namesPerson(field) && left.has(String(value))) return true;
   return ends.some(end => {
     if (events.has(end)) return true;
     const bill = /bill:(\w+)$/.exec(end)?.[1];
     if (bill && (events.has("tenure") || events.has(`moved:${bill}`))) return true;
-    return causesOf(end, field, before).some(cause => cause.ends(get(before, cause.on), get(after, cause.on)));
+    return causesOf(end, person, before).some(cause => isMet(change, cause));
   });
 }
 
 /** An adult's pension answers that can say `unclassified`. */
 export const pensionClasses = (id: string) =>
-  [...table]
-    .filter(
-      ([name, ends]) => ends.includes("~filingUnit/adults/*/annualQualifyingPension") && accepts(name, "unclassified"),
-    )
-    .map(([name]) => name.replace("*", at(id)));
+  [...table].flatMap(([name, ends]) =>
+    ends.includes(`~${pension}`) && accepts(name, "unclassified") ? name.replace("*", at(id)) : [],
+  );
 
 /** Whether an answer can't stand beside `later`, which was typed after it: a cleared pension, or a whole section. */
 export function isRuledOut(tree: Tree, field: Field, later: Field) {
@@ -185,23 +186,26 @@ export function isRuledOut(tree: Tree, field: Field, later: Field) {
   const list = later.slice(0, later.lastIndexOf("/"));
   // Without an answer about everybody there is no list.
   if (listsPeople(keysOf(list)) && within(field, list) && get(tree, later) === undefined) return true;
-  return !!entryOf(field)?.ends.some(end =>
-    causesOf(end, field, tree).some(
-      ({ on, rulesOut }) => (within(later, on) || within(on, later)) && rulesOut(get(tree, on)),
-    ),
-  );
+  const causes = entryOf(field)?.ends.flatMap(end => causesOf(end, personOf(field), tree)) ?? [];
+  return causes.some(({ on, rulesOut }) => (within(later, on) || within(on, later)) && rulesOut(get(tree, on)));
 }
 
-/** What a box depends on being the same one, besides its group: the table's words for changes that end it. */
-export function dependsOn(field: Field) {
+/** Everything that a box needs to stay the same, besides its group. `replacedBy` has what of that a change replaced. */
+export function dependsOn(field: Field, tree: Tree) {
   const person = personOf(field);
-  const statement = person !== undefined && within(field, care) ? [`care/${person}`] : [];
-  return [...(entryOf(field)?.ends.filter(end => /^[a-z]+$/.test(end)) ?? []), ...statement];
+  // Whoever could be named is different once an adult joins or leaves.
+  const names = (end: string) => [end === "named" ? "adults" : end, ...causesOf(end, person, tree).map(c => c.name)];
+  return [...(entryOf(field)?.ends.flatMap(names) ?? []), ...(within(field, care) ? [`care/${person}`] : [])];
 }
+const allEnds = [...new Set([...table.values()].flat())];
+export const replacedBy = (change: Change) => [
+  ...change.events,
+  ...allEnds.flatMap(end => causesOf(end, undefined, change.after).flatMap(c => (isMet(change, c) ? c.name : []))),
+];
 
 /** The states whose bill was replaced, cleared or moved. */
 export const endedBills = ({ before, after, events }: Change) =>
-  [...new Set([...billStates, before.household.home.slice(3), after.household.home.slice(3)])].filter(state => {
+  [...new Set([...comparisons, before.household.home.slice(3), after.household.home.slice(3)])].filter(state => {
     if (events.has("tenure") || events.has(`moved:${state}`)) return true;
     const [was, now] = [before, after].map(tree => get(tree, billField(state, tree.household.home)));
     return was !== undefined && was !== now;

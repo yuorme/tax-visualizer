@@ -56,10 +56,10 @@ export type Action =
   | { type: "leave" | "undo"; box: Box }
   /** Blank an answer, or a whole section such as a benefit statement, and leave the box. */
   | { type: "clear"; box: Box }
-  /** `row` needs its list. `care` is for somebody in the household, or without `person` for a child living elsewhere. */
+  /** `row` needs the box of its list. `care` is for somebody here, or without `person` for a child living elsewhere. */
   | { type: "add"; what: "dependent" }
   | { type: "add"; what: "care"; person?: string }
-  | { type: "add"; what: "row"; list: Field }
+  | { type: "add"; what: "row"; box: Box }
   /** A dependent, a care statement or a row. */
   | { type: "remove"; box: Box }
   | { type: "move"; home: Jurisdiction }
@@ -77,6 +77,7 @@ const status = "filingUnit/filingStatus";
 const statementOf = (id: string) => `${care}/${at(id)}`;
 const rosterOf = ({ household: { filingUnit } }: Tree) => [...filingUnit.adults, ...filingUnit.dependents];
 const inRoster = (tree: Tree, id: string) => rosterOf(tree).some(person => person.id === id);
+const personIn = (group: GroupId) => (group.startsWith("person/") ? group.slice("person/".length) : "");
 const isAccepted = (tree: Tree, id: string) =>
   owners.personalPlaces.some(place => get(tree, `${place}/${at(id)}`) !== undefined);
 /** Accepted, or still being filled in. */
@@ -103,7 +104,7 @@ export function boxOf(state: State, field: Field): Box | undefined {
     return;
   const id = personOf(field);
   if (id !== undefined && (!isHere(state, id) || (within(field, care) && !isClaimed(state, id)))) return;
-  const of = ["opened", ...owners.dependsOn(field)].map(name => versions[name] ?? 0).join("/");
+  const of = ["opened", ...owners.dependsOn(field, snapshot)].map(name => versions[name] ?? 0).join("/");
   return { field, group, of };
 }
 
@@ -131,7 +132,8 @@ function begin(from: Linked | Snapshot, session: string, nextId: number, previou
   const rows = paths.alignRows({ household: from.household, rows: old?.rows ?? {} }, () => `row-${next++}`);
   const changes = (previous?.changes ?? 0) + 1;
   const revision = old?.revision ?? `${session}-${changes}`;
-  const assumed = from.assumed.filter(field => get({ household: from.household, rows }, field) !== undefined);
+  // A link holds no other starting values, so with one of those from a damaged save nothing would count.
+  const assumed = from.assumed.filter(field => [...saved.linkPlaces(from.household).values()].includes(field));
   const snapshot = { bills: {}, ...from, assumed, revision, rows, nextId: next };
   const versions = raise(previous?.versions ?? {}, ["opened"]);
   return { snapshot, drafts: { revision, nextId: next, open: {} }, session, changes, versions, notice: "" };
@@ -224,7 +226,7 @@ const heirs: Record<Field, Field> = {
 /** Take out every answer the change ends, and then those that end with these, until nothing more does. */
 function sweep(before: Tree, next: Tree, { typed = [], leaving = [] }: Edit) {
   for (;;) {
-    const change = owners.changeBetween(before, next, leaving);
+    const change = owners.changeBetween(before, next, leaving, typed);
     const ended = paths
       .fieldsIn(next)
       .filter(field => owners.isEnded(change, field, get(next, field)) && !typed.some(start => within(field, start)));
@@ -237,7 +239,7 @@ function sweep(before: Tree, next: Tree, { typed = [], leaving = [] }: Edit) {
       else if (value === true && change.left.has(person)) set(next, field, false);
       else drop(next, field);
       const heir = heirs[field];
-      if (heir && get(next, heir) === undefined && !typed.includes(heir)) set(next, heir, value);
+      if (heir && !typed.includes(heir)) set(next, heir, value);
     }
   }
 }
@@ -258,15 +260,12 @@ function commit(state: State, next: Proposal, edit: Edit): State {
   for (const field of removed) drop(next, field);
   const change = sweep(state.snapshot, next, edit);
   declassify(state.snapshot, next, change);
-  next.assumed = next.assumed.filter(
-    field =>
-      get(next, field) !== undefined &&
-      !(field === dependents && change.events.has("children")) &&
-      !(field === status && change.events.has("status")),
-  );
+  const { events } = change;
+  const isChosen = (field: Field) => events.has({ [dependents]: "children", [status]: "status" }[field] ?? "");
+  next.assumed = next.assumed.filter(field => get(next, field) !== undefined && !isChosen(field));
   next.bills = raise(next.bills, owners.endedBills(change));
   return forget(
-    accept(state, next),
+    { ...accept(state, next), versions: raise(state.versions, owners.replacedBy(change)) },
     (field, text) =>
       owners.isEnded(change, field, text) ||
       // A form that has been filed can still name somebody who left, but a new entry can't.
@@ -290,7 +289,7 @@ function splitMaineCare({ reply, snapshot }: State, next: Tree, star5: unknown) 
 /** Put a group's boxes into a copy of the household, and return those that count. */
 function write(state: State, next: Proposal, group: GroupId, open: OpenGroup) {
   const fields = Object.keys(open.text);
-  const id = group.startsWith("person/") ? group.slice("person/".length) : "";
+  const id = personIn(group);
   const refused = new Map<Field, Refusal>();
   for (const field of fields) {
     try {
@@ -365,6 +364,12 @@ function attempt(state: State, group: GroupId): State {
     // Older links with too many days for one child still open, and their rows can be removed.
     const tooManyDays = newCareDaysProblem(next.snapshot.household, state.snapshot.household);
     if (tooManyDays) throw new Refusal(tooManyDays);
+    // Only clearing an older claim says that it had no expenses.
+    const older = state.snapshot.household.filingUnit.paScheduleDC?.qualifyingExpenses.some(Boolean);
+    const { dependentCare } = next.snapshot.household.filingUnit;
+    const paid = dependentCare?.persons.flatMap<number | { amountPaid: number }>(({ netExpenses }) => netExpenses);
+    if (older && paid?.every(amount => !(typeof amount === "number" ? amount : amount.amountPaid)))
+      throw new Refusal("Enter care expenses above $0, or clear the older care claim.");
     if (typed.some(field => /\/(?:socialSecurity|railroadEquivalent)Benefits/.test(field))) {
       const maxTaxableRate = state.reply?.limits?.socialSecurityMaxTaxableRate;
       validateCombinedSocialSecurity(next.snapshot.household.filingUnit.adults, new Map(), maxTaxableRate);
@@ -454,7 +459,7 @@ function setStatus(state: State, to: UsScenario["filingUnit"]["filingStatus"]): 
   const { snapshot, drafts } = state;
   const [, second] = snapshot.household.filingUnit.adults;
   const waiting = Object.keys(drafts.open)
-    .map(group => group.slice("person/".length))
+    .map(personIn)
     .find(id => !inRoster(snapshot, id) && isTyped(drafts.open[`person/${id}`], `${adults}/${id}`));
   const isJoint = to === "married-filing-jointly";
   if (isJoint && waiting) return state;
@@ -468,9 +473,8 @@ function add(state: State, action: Extract<Action, { type: "add" }>): State {
   if (action.what === "dependent")
     return addPerson(state, "dependent", dependents, { age: "", ...saved.startingChild });
   if (action.what === "row") {
-    const { list } = action;
-    const owner = personOf(`${list}/`);
-    if (!paths.holdsRows(paths.keysOf(list)) || (owner !== undefined && !isHere(state, owner))) return state;
+    const { field: list } = action.box;
+    if (!paths.holdsRows(paths.keysOf(list))) return state;
     const [id, next] = newId(state, "row");
     return openWith(next, `row/${list}/${id}`, {});
   }
@@ -499,10 +503,8 @@ function act(state: State, action: Action): State {
       return leave(state, action.box.group);
     case "undo": {
       const { group } = action.box;
-      const id = group.startsWith("person/") ? group.slice("person/".length) : undefined;
-      return id === undefined || isAccepted(state.snapshot, id)
-        ? close(state, group)
-        : change(state, { leaving: [id] });
+      const id = personIn(group);
+      return !id || isAccepted(state.snapshot, id) ? close(state, group) : change(state, { leaving: [id] });
     }
     case "clear": {
       const { field, group } = action.box;
@@ -539,9 +541,9 @@ export function apply(before: State, action: Action): State {
   if (next === state || action.type === "open") return next;
   // A statement removed before it was finished has gone too, with its payments, though the household never had it.
   const claims = Object.keys(state.drafts.open)
-    .map(group => group.slice("person/".length))
+    .map(personIn)
     .filter(id => isClaimed(state, id) && !isClaimed(next, id));
-  const { events } = owners.changeBetween(state.snapshot, next.snapshot);
-  const versions = raise(next.versions, new Set([...events, ...claims.map(id => `care/${id}`)]));
-  return { ...forget(next, field => claims.some(id => within(field, statementOf(id)))), versions };
+  const names = claims.map(id => `care/${id}`);
+  const isGone = (field: Field) => claims.some(id => within(field, statementOf(id)));
+  return { ...forget(next, isGone), versions: raise(next.versions, names) };
 }

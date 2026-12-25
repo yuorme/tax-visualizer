@@ -455,6 +455,356 @@ test("the last payment of a care statement goes only with the statement", () => 
   });
 });
 
+// ---- Round 2
+
+/** Send every event that a box can send, one at a time. None of them may change anything. */
+function isGone(page: Page, name: string, box: Box) {
+  const { state } = page;
+  const events = ["leave", "undo", "clear", "remove"] as const;
+  for (const type of events) assert.equal(page.do({ type, box }).state, state, `${name}: ${type}`);
+  assert.equal(page.do({ type: "type", box, text: "500" }).state, state, `${name}: type`);
+  assert.equal(page.do({ type: "add", what: "row", box }).state, state, `${name}: add a row`);
+}
+
+test("R1: a late class of the last pension doesn't exempt the next one", () => {
+  const filingUnit = single({ age: 68, grossAnnualWages: 31_000, annualQualifyingPension: 17_000 });
+  const before = household({ home: "US-NY", tenure: "renter", filingUnit });
+  const kind = person("adult-1", "nyPension");
+  const page = new Page(before).enter(kind, "exempt");
+  const old = page.box(kind);
+  page.clear(pension).type(pension, "54000").type(kind, "ordinary").leave(kind);
+  isGone(page, "class", old);
+  ends(page, before, after => {
+    Object.assign(after.filingUnit.adults[0], { annualQualifyingPension: 54_000, nyPension: "ordinary" });
+  });
+});
+
+const split = "homeOverrides/dcScheduleH";
+const payer = (id: string) => `${split}/eligibleClaimantIds/${id}`;
+const lease = (monthly?: number) => ({
+  finalDcRentalMonths: 12,
+  eligibleClaimantIds: ["adult-1", "adult-2"],
+  ...(monthly && { rentShare: { id: "adult-1", monthly } }),
+});
+const dcRent = (monthly?: number) =>
+  household({
+    ...at("US-DC", { dcScheduleH: lease(monthly) }),
+    tenure: "renter",
+    housingSubsidyStatus: "unsubsidized",
+    household: { monthlyQualifyingRent: 1400 },
+    filingUnit: { adults: couple },
+  });
+test("R1: a late share of the rent isn't for the next two payers", () => {
+  const page = new Page(dcRent(1250));
+  const old = page.box(`${split}/rentShare/monthly`);
+  page.enter(payer("adult-2"), "no").enter(payer("adult-2"), "yes");
+  // `ends` would reload the page, and no box outlives that.
+  assert.deepEqual(page.household, dcRent());
+  page.type(`${split}/rentShare/id`, "adult-1").enter(`${split}/rentShare/monthly`, "700");
+  isGone(page, "share", old);
+  ends(page, dcRent(700));
+});
+
+test("R1: no event reaches what has replaced its owner", () => {
+  const nm = "filingUnit/nmPitRc/qualifyingCare/dependent-2";
+  const payment = { qualifiedDcFacility: true, serviceMonth: 2, amountPaid: 500 };
+  const cases: [name: string, before: UsScenario, field: string | ((page: Page) => string), (page: Page) => Page][] = [
+    ["person", withCare, "filingUnit/dependents/dependent-2", page => page.remove("filingUnit/dependents/dependent-2")],
+    [
+      "statement",
+      withCare,
+      care("dependent-2", "netExpenses"),
+      page => page.remove(care("dependent-2")).do({ type: "add", what: "care", person: "dependent-2" }),
+    ],
+    [
+      "payment",
+      household({
+        home: "US-DC",
+        filingUnit: {
+          ...claim,
+          dependentCare: { persons: [{ personId: "dependent-2", ageAtCare: 7, netExpenses: [payment] }] },
+        },
+      }),
+      page => page.rows(care("dependent-2", "netExpenses"))[0],
+      page => page.remove(care("dependent-2")).do({ type: "add", what: "care", person: "dependent-2" }),
+    ],
+    [
+      "row",
+      household({
+        filingUnit: { ...claim, nmPitRc: { qualifyingCare: { "dependent-2": [{ days: 1, dailyFee: 2 }] } } },
+      }),
+      page => `${page.rows(nm)[0]}/days`,
+      page => page.remove(page.rows(nm)[0]),
+    ],
+    [
+      "bill",
+      household(at("US-MA", { annualPropertyBill: 3300 })),
+      "filingUnit/maEligiblePropertyTax",
+      page => page.enter(homeBill, "4000"),
+    ],
+    [
+      "pension",
+      household({ home: "US-VA", filingUnit: single({ annualQualifyingPension: 9000 }) }),
+      person("adult-1", "vaPension"),
+      page => page.enter(pension, "12000").enter(pension, "9000"),
+    ],
+    [
+      "pension that has gone",
+      household({ home: "US-CA", filingUnit: single({ annualQualifyingPension: 9000 }) }),
+      person("adult-1", "caPension"),
+      page => page.clear(pension).enter(pension, "9000"),
+    ],
+    [
+      "class",
+      household({ home: "US-NY", filingUnit: single({ annualQualifyingPension: 9000, nyPension: "ordinary" }) }),
+      person("adult-1", "nyExemptPension"),
+      page => page.enter(person("adult-1", "nyPension"), "exempt").enter(person("adult-1", "nyPension"), "ordinary"),
+    ],
+    [
+      "claimant",
+      dcRent(),
+      `${split}/claimantId`,
+      page => {
+        page.do(goSingle);
+        join(page);
+        return page;
+      },
+    ],
+    [
+      "subsidy",
+      household({ ...at("US-DC", { dcScheduleH: { annualRentalSupplement: 500 } }), tenure: "renter" }),
+      `${split}/annualRentalSupplement`,
+      page => page.enter("housingSubsidyStatus", "unsubsidized").enter("housingSubsidyStatus", "subsidized"),
+    ],
+    [
+      "home",
+      household({ home: "US-OH" }),
+      "homeOverrides/ohMunicipalRatePercent",
+      page => page.do({ type: "move", home: "US-TX" }).do({ type: "move", home: "US-OH" }),
+    ],
+    ["tenure", caRenter, "filingUnit/caRenterEligible", page => page.do(tenure("owner")).do(tenure("renter"))],
+    ["household", withCare, wages, page => page.openLink(new Page(household()).link).openLink(new Page(withCare).link)],
+  ];
+  for (const [name, before, field, replace] of cases) {
+    const page = new Page(before);
+    const old = page.box(typeof field === "string" ? field : field(page));
+    // It counts until its owner goes, also after another change.
+    page.enter("household/annualMiles", "100");
+    assert.deepEqual(page.box(old.field), old, name);
+    isGone(replace(page), name, old);
+  }
+});
+
+test("R1: a box outlasts the end of somebody else's statement, but not of its own unfinished one", () => {
+  const both = [child("dependent-2", 7), child("dependent-3", 9)];
+  const persons = both.map(({ id, age }) => ({ personId: id, ageAtCare: age, netExpenses: 3000 }));
+  const before = household({ home: "US-TX", filingUnit: { dependents: both, dependentCare: { persons } } });
+  const page = new Page(before);
+  const [first, second] = both.map(({ id }) => page.box(care(id, "netExpenses")));
+  page.remove(care("dependent-2")).late(second, "80");
+  isGone(page, "first statement", first);
+  ends(page, before, after => {
+    after.filingUnit.dependentCare = { persons: [{ ...persons[1], netExpenses: 80 }] };
+  });
+  // The second time, the household never had the statement.
+  const again = () =>
+    page.do({ type: "add", what: "care", person: "dependent-2" }).box(care("dependent-2", "netExpenses"));
+  const old = again();
+  page.undo(old.field);
+  again();
+  isGone(page, "undone statement", old);
+  assert.equal(page.read(old.field), "");
+});
+
+const maineCare = (answers: Partial<UsScenario["filingUnit"]> = {}) =>
+  household({
+    home: "US-ME",
+    filingUnit: {
+      adults: [adult("adult-1", { grossAnnualWages: 57_000 })],
+      dependents: [
+        child("dependent-2", 7),
+        child("dependent-3", 26, { permanentlyDisabled: true, relationship: "other" }),
+      ],
+      dependentCare: { persons: [{ personId: "dependent-2", ageAtCare: 7, netExpenses: 2700 }] },
+      meCareProviderExpenses: { regular: 2700, star5: 0 },
+      meAdultCareExpenses: [2600],
+      ...answers,
+    },
+  });
+test("R2: Maine's care for adults ends with an adult, and not with a child's statement", () => {
+  const before = maineCare();
+  const withoutClaim = (after: UsScenario) => {
+    delete after.filingUnit.dependentCare;
+    delete after.filingUnit.meCareProviderExpenses;
+  };
+  ends(new Page(before).remove(care("dependent-2")), before, withoutClaim);
+  ends(new Page(before).remove("filingUnit/dependents/dependent-2"), before, after => {
+    withoutClaim(after);
+    after.filingUnit.dependents.shift();
+  });
+  const page = new Page(before);
+  const spouse = join(page);
+  const joint = structuredClone(before);
+  joint.filingUnit.adults.push(adult(spouse));
+  joint.filingUnit.filingStatus = "married-filing-jointly";
+  ends(page, joint);
+  // Either of these could be the adult whom the amount is for.
+  ends(page.do(goSingle), before, after => {
+    after.filingUnit.filingStatus = "single";
+    delete after.filingUnit.meAdultCareExpenses;
+  });
+  ends(new Page(before).remove("filingUnit/dependents/dependent-3"), before, after => {
+    after.filingUnit.dependents.pop();
+    delete after.filingUnit.meAdultCareExpenses;
+  });
+});
+
+test("R2: what isn't about the care statements outlasts the last of them", () => {
+  const months = [{ workerId: "adult-1", month: 3, reason: "student" as const }];
+  const kept = {
+    caServiceLocation: "mixed" as const,
+    orStudentCare: true,
+    orCareAlsoClaimedAsMedical: false,
+    excludedDependentCareBenefits: 0,
+    deemedEarningsMonths: months,
+  };
+  const nmPitRc = { qualifyingCare: { "dependent-2": [{ days: 5, dailyFee: 8 }] }, additionalHouseholdIncome: 0 };
+  const dependentCare = { ...claim.dependentCare, ...kept };
+  const before = household({
+    filingUnit: { ...claim, adults: couple, dependentCare, nmPitRc: { ...nmPitRc, allPaymentsInCareClaim: true } },
+  });
+  ends(new Page(before).remove(care("dependent-2")), before, after => {
+    Object.assign(after.filingUnit, { dependentCare: { persons: [], ...kept }, nmPitRc });
+  });
+});
+
+const older = (qualifyingExpenses: number[], excludedDependentCareBenefits?: number) =>
+  household({
+    home: "US-PA",
+    filingUnit: {
+      adults: [adult("adult-1", { grossAnnualWages: 57_000 })],
+      dependents: [child("dependent-2", 7)],
+      paScheduleDC: {
+        qualifyingExpenses,
+        receivedFederalCredit: true,
+        ...(excludedDependentCareBenefits !== undefined && { excludedDependentCareBenefits }),
+      },
+    },
+  });
+const paid = care("dependent-2", "netExpenses");
+const addCare = { type: "add", what: "care", person: "dependent-2" } as const;
+const replaced =
+  (netExpenses: number, more = {}) =>
+  (after: UsScenario) => {
+    delete after.filingUnit.paScheduleDC;
+    after.filingUnit.dependentCare = { persons: [{ personId: "dependent-2", ageAtCare: 7, netExpenses }], ...more };
+  };
+test("R3: $0 doesn't replace an older care claim with expenses", () => {
+  const before = older([2700]);
+  const page = new Page(before).do(addCare).enter(paid, "0");
+  ends(page, before);
+  assert.deepEqual(page.errors, ["Enter care expenses above $0, or clear the older care claim."]);
+  assert.equal(page.read(paid), "0");
+  ends(new Page(before).do(addCare).enter(paid, ""), before);
+  ends(page.enter(paid, "3000"), before, replaced(3000));
+  // Once somebody has cleared it, the $0 that waited counts.
+  const cleared = new Page(before).do(addCare).enter(paid, "0").clear("filingUnit/paScheduleDC");
+  ends(cleared, before, replaced(0));
+});
+test("R3: an older claim's own zeros are answers", () => {
+  ends(new Page(older([0])).do(addCare).enter(paid, "0"), older([0]), replaced(0));
+  const benefits = { excludedDependentCareBenefits: 0 };
+  ends(new Page(older([2700], 0)).do(addCare).enter(paid, "3000"), older([2700], 0), replaced(3000, benefits));
+  ends(new Page(older([2700])).do(addCare).enter(paid, "3000"), older([2700]), replaced(3000));
+});
+test("R3: Maine's split of an older claim's bills ends with that claim", () => {
+  const { paScheduleDC } = older([2700]).filingUnit;
+  const before = maineCare({ dependentCare: undefined, paScheduleDC });
+  const isReplaced = (after: UsScenario) => {
+    replaced(3000)(after);
+    delete after.filingUnit.meCareProviderExpenses;
+  };
+  ends(new Page(before).do(addCare).enter(paid, "3000"), before, isReplaced);
+});
+
+test("R3: an answer or Clear in the new box replaces the older one, and a zero is an answer", () => {
+  const kansas = (receipt?: number, shared?: number) =>
+    household({
+      ...at("US-KS", {
+        annualPropertyBill: 3300,
+        ...(receipt !== undefined && { ksHomestead: { federalEitcReceived: receipt } }),
+      }),
+      ...(shared !== undefined && { filingUnit: { ksFederalEitcReceived: shared } }),
+    });
+  const box = "filingUnit/ksFederalEitcReceived";
+  for (const before of [kansas(800), kansas(800, 0), kansas(0, 800)]) {
+    ends(new Page(before).enter(box, "0"), kansas(undefined, 0));
+    ends(new Page(before).enter(box, "800"), kansas(undefined, 800));
+    ends(new Page(before).clear(box), kansas());
+    // The older one counts while both are there, so it's the one that stays.
+    const receipt = before.homeOverrides?.ksHomestead?.federalEitcReceived;
+    ends(
+      new Page(before).clear(homeBill),
+      household({ home: "US-KS", filingUnit: { ksFederalEitcReceived: receipt } }),
+    );
+  }
+  const refund = (answers: Overrides) => household(at("US-KS", { annualPropertyBill: 3300, ...answers }));
+  const awarded = "homeOverrides/ksPriorYearRefundAwarded";
+  ends(new Page(refund({ ksPriorYearRefundReceived: false })).clear(awarded), refund({}));
+
+  const dc = (dcScheduleH?: NonNullable<Overrides["dcScheduleH"]>) =>
+    household({ ...at("US-DC", { dcScheduleH }), ...(!dcScheduleH && { homeOverrides: undefined }) });
+  ends(new Page(dc({ claimantAge: 70 })).clear(`${split}/claimantId`), JSON.parse(JSON.stringify(dc())));
+  ends(new Page(dc({ claimantAge: 70 })).enter(`${split}/claimantId`, "adult-1"), dc({ claimantId: "adult-1" }));
+
+  const vermont = (vtVeteran?: boolean) =>
+    household({ home: "US-VT", filingUnit: { adults: couple, ...(vtVeteran !== undefined && { vtVeteran }) } });
+  ends(new Page(vermont(true)).clear(person("adult-1", "vtVeteran")), vermont());
+  ends(new Page(vermont(true)).enter(person("adult-1", "vtVeteran"), "no"), vermont(), after => {
+    after.filingUnit.adults[0].vtVeteran = false;
+  });
+});
+
+test("a saved starting value that a link can't name doesn't stop the next answers", () => {
+  const premium = person("adult-1", "annualHealthPremium");
+  const before = household({ filingUnit: single({ annualHealthPremium: 1200 }) });
+  const page = damaged(new Page(before), ({ snapshot }) => snapshot.assumed.push(premium, wages));
+  assert.deepEqual(page.state.snapshot.assumed, [wages]);
+  ends(page.enter(wages, "30000").do({ type: "move", home: "US-TX" }), before, after => {
+    after.filingUnit.adults[0].grossAnnualWages = 30_000;
+    after.home = "US-TX";
+  });
+});
+
+test("the military part of a South Carolina pension is for this amount, also with the same class typed again", () => {
+  const answers = { annualQualifyingPension: 9000, scPension: "ordinary" as const };
+  const before = household({ home: "US-SC", filingUnit: single({ ...answers, scMilitaryPortion: 500 }) });
+  const page = new Page(before).type(pension, "12000").enter(person("adult-1", "scPension"), "ordinary");
+  ends(page, before, after => {
+    after.filingUnit.adults = single({ ...answers, annualQualifyingPension: 12_000 }).adults;
+  });
+});
+
+test("a counter that is too low doesn't give an unfinished row's id to a finished one", () => {
+  const list = "filingUnit/nmPitRc/qualifyingCare/dependent-2";
+  const row = { days: 5, dailyFee: 8 };
+  const page = new Page(household({ filingUnit: { dependents: claim.dependents } }));
+  page.type(`${page.addRow(list)}/days`, "7");
+  for (const _ of "12") {
+    const added = page.addRow(list);
+    page.type(`${added}/days`, "5").enter(`${added}/dailyFee`, "8");
+  }
+  const after = damaged(page, ({ snapshot, drafts }) => {
+    Object.assign(snapshot, { nextId: 1, rows: {} });
+    drafts.nextId = 1;
+  });
+  const [waiting] = Object.keys(after.open).map(group => group.slice("row/".length));
+  assert.equal(after.read(`${waiting}/days`), "7");
+  assert.ok(!after.rows(list).includes(waiting));
+  after.enter(`${waiting}/dailyFee`, "1");
+  assert.deepEqual(after.unit.nmPitRc?.qualifyingCare?.["dependent-2"], [row, row, { days: 7, dailyFee: 1 }]);
+});
+
 // ---- The table
 
 test("the table has one entry for each answer that the contract can save, and nothing else", () => {
@@ -463,7 +813,7 @@ test("the table has one entry for each answer that the contract can save, and no
   // Every answer that a rule names is a real one, or a section of real ones.
   for (const [name, ends] of table)
     for (const end of ends) {
-      const key = /^[~!-]?([^=]*\/[^=]*)/.exec(end)?.[1];
+      const key = /^[~!^-]?([^=]*\/[^=]*)/.exec(end)?.[1];
       const isKnown = key && [...table.keys()].some(other => other === key || other.startsWith(`${key}/`));
       assert.ok(!key || isKnown, `${name} ends with ${key}, which isn't an answer`);
     }

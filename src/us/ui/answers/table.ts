@@ -9,13 +9,15 @@ import type { Field } from "./paths.ts";
  *
  * What ends an answer:
  * - `tenure`, `status`, `home`: a change of it. `adults`: one joins or leaves, for facts about either or both of them.
- *   `joined`: a new adult, whom nobody has asked about. `children`: a dependent joins or leaves.
+ *   `joined`: a new adult, whom nobody has asked about. `children`: a dependent joins or leaves. `grown`: anybody of 18
+ *   or over leaves, for amounts that name no person.
  * - `claim`: a care statement is removed. `named`: the person it names leaves. `moved:XX`: a move to or from the state.
  * - `bill:XX`: the state's bill is replaced, cleared or moved. `nobill:XX`: it is cleared or moved.
  * - `~key`: any change of that answer. `!key`: it becomes blank or zero. `-key`: it becomes blank. `key=a|b`: it becomes
- *   anything but these. The key is in the same section unless it starts with a slash. `pension` is this adult's pension.
+ *   anything but these. `^key`: somebody answers or clears it, for an older format of the same answer. The key is in the
+ *   same section unless it starts with a slash. `pension` is this adult's pension.
  */
-const comparisons = "PA OK NM AL AR CA DE FL GA ID KY MS NC SC TX VA WA MA RI IL ME".split(" ");
+export const comparisons = "PA OK NM AL AR CA DE FL GA ID KY MS NC SC TX VA WA MA RI IL ME".split(" ");
 const pa1000 = {
   adults: "claimantAge coResidentSpouseAge widowedDuringYear permanentlyDisabledUnableToWork householdIncomeLine13",
   "adults widowedDuringYear=yes|": "widowedDays",
@@ -27,9 +29,9 @@ const nhParcel =
 
 export const table: ReadonlyMap<Field, readonly string[]> = new Map([
   ...under("", {
-    "": `country year home residenceAndWork employment seniorResidence tenure housingSubsidyStatus
-      nmCoveredQuarters/* orWbfHours/{* */#} household/{annualTaxableSpending homeValue monthlyQualifyingRent
-      qualifyingRentMonths annualMiles litresPer100Km annualCharitableGifts annualUnreimbursedMedical}`,
+    "": `country year home residenceAndWork employment seniorResidence tenure housingSubsidyStatus nmCoveredQuarters/*
+      orWbfHours/{* */#} household/{annualTaxableSpending homeValue monthlyQualifyingRent qualifyingRentMonths
+      annualMiles litresPer100Km annualCharitableGifts annualUnreimbursedMedical}`,
     tenure: `household/annualMortgageInterest nhHomesteadRelief/{town ${nhParcel}}`,
   }),
   ...comparisons.flatMap(state =>
@@ -46,23 +48,22 @@ export const table: ReadonlyMap<Field, readonly string[]> = new Map([
       iaClaimsEarlyChildhoodDevelopment wiAdditionalHomesteadIncome wiPriorHomesteadRepayment neForm7203ReservedAmount
       neForm7203CertifiedChildIds/+ azSharedHome riAdditionalMember riAdditionalIncome wvHeptcOtherIncome
       maAdditionalIncome nmMedical nmRebateCounty nmPitRc/{additionalHouseholdIncome custodialYearEndAges/*
-      qualifyingCare/*/#/days qualifyingCare/*/#/dailyFee} dependentCare/persons/*/{personId ageAtCare
-      orAgeOnJanuary1 nyAgeAtYearEnd incapableOfSelfCare residenceTestMet netExpenses netExpenses/#/qualifiedDcFacility
+      qualifyingCare/*/#/days qualifyingCare/*/#/dailyFee} dependentCare/persons/*/{personId ageAtCare orAgeOnJanuary1
+      nyAgeAtYearEnd incapableOfSelfCare residenceTestMet netExpenses netExpenses/#/qualifiedDcFacility
       netExpenses/#/serviceMonth netExpenses/#/amountPaid} dependentCare/{caServiceLocation orStudentCare
       orCareAlsoClaimedAsMedical excludedDependentCareBenefits} refundableAmericanOpportunityCredit
       nonrefundableEducationCredit excessBenefitRepayment/{includedInPriorIncome priorTaxDecrease}`,
     named: "defaultPremiumPayerId ohMedicalPremiums/longTermCareInsuredId dcScheduleN/claimantId",
     "-dcScheduleN/claimantId": `dcScheduleN/{minorChildrenLivingApartUnderOrder courtOrderDays governmentCollection
       currentSupportDue supportPaidByYearEnd}`,
-    adults: `okSalesClaim ohPriorLumpSumRetirementCredit ohPriorLumpSumDistributionCredit
-      nycCareResidence nycCareResidence/{status cityTax residentIncomeShare} njFirstWorkerExcludedCareBenefits
+    adults: `okSalesClaim ohPriorLumpSumRetirementCredit ohPriorLumpSumDistributionCredit nycCareResidence
+      nycCareResidence/{status cityTax residentIncomeShare} njFirstWorkerExcludedCareBenefits
       maForm1/{paidOverHalfHomeUpkeep assessedSpouseCount exclusionSource} mnRenterDisabled wiHomesteadDisabled
       wiFirstSpouseCareWageAddition scFirstSpouseCareWageAddition ar2441/firstSpouseWageAddition njSpecialExclusion
       ctRailroadRemainder meDisabledVeteran mdPensionDisability mdRtcEligible mdRtcIncome azTitleXvi
-      azPtcHouseholdIncome nmPitRc/pensionBasis
-      dependentCare/deemedEarningsMonths/#/{workerId month actualEarnedIncome reason}`,
-    // One answer for the couple gives way to an answer about either spouse.
-    "adults ~adults/*/vtVeteran": "vtVeteran",
+      azPtcHouseholdIncome nmPitRc/pensionBasis dependentCare/deemedEarningsMonths/#/{workerId month
+      actualEarnedIncome reason}`,
+    "adults ^adults/*/vtVeteran": "vtVeteran",
     "adults children": "maForm1/allQualifyingPeopleIdentified",
     children: "riPartialMonthMember",
     "adults !pension": "orRetirementHouseholdIncome",
@@ -82,19 +83,20 @@ export const table: ReadonlyMap<Field, readonly string[]> = new Map([
     "bill:RI": "riEligibleTax",
     "bill:ME": "meDeferredTax meEligiblePropertyTax",
     "bill:IL": "ilEligiblePropertyTax",
-    claim: `meCareProviderExpenses/{regular star5} nmPitRc/allPaymentsInCareClaim
-      nyCareWorksheet/{qualifyingPersons netExpenses underFourDependentExpenses}
+    // The first two are about the federal claim's bills, by person or in the older claim, and the third about others.
+    "claim -paScheduleDC/qualifyingExpenses": "meCareProviderExpenses/{regular star5}",
+    grown: "meAdultCareExpenses/#",
+    claim: `nmPitRc/allPaymentsInCareClaim nyCareWorksheet/{qualifyingPersons netExpenses underFourDependentExpenses}
       ar2441/attendance/{approvedDays otherDays}`,
-    "claim adults": "meAdultCareExpenses/#",
     "dependentCare/persons=|none": `paScheduleDC/{qualifyingExpenses/# receivedFederalCredit
       excludedDependentCareBenefits earnedIncomeLimit}`,
   }),
   ...under("filingUnit/adults/*/", {
     "": `id age januaryFirstBirthday legallyBlind inElderlyClaim/{residentMonths prisonDays} eligibleSsn
-      annualQualifyingPension laHomeAdaptations gaRetirementDisability njDisabled njPensionDisability njPriorDisability
-      hiDisability hiPresenceMonths vtVeteran deDisabled vaDisabilityIncome vaFuneralPremium wvDisabled wvSurvivor
-      caSeniorHead orMedical orSevereDisability idFoodMonths neRetiredPublicSafety mnDisabilityIncome
-      miSpecialExemption socialSecurityBenefits/{gross taxable nontaxable}
+      annualQualifyingPension laHomeAdaptations gaRetirementDisability njDisabled njPensionDisability
+      njPriorDisability hiDisability hiPresenceMonths vtVeteran deDisabled vaDisabilityIncome vaFuneralPremium
+      wvDisabled wvSurvivor caSeniorHead orMedical orSevereDisability idFoodMonths neRetiredPublicSafety
+      mnDisabilityIncome miSpecialExemption socialSecurityBenefits/{gross taxable nontaxable}
       railroadEquivalentBenefits/{gross taxable nontaxable} iaDisabledForPensionExclusion claimableAsDependent
       careFullTimeStudent ohAdultMunicipalWages grossAnnualWages annualHealthPremium healthPremiumTreatment
       traditional401kAnnual roth401kAnnual neApprovedStaffLevel neCertifiedStaffCredit`,
@@ -149,13 +151,13 @@ export const table: ReadonlyMap<Field, readonly string[]> = new Map([
       adults: "moPtcEligible vtHomestead/householdIncomeLineZ",
       "~pension !pension": "moPensions/*/{public military railroad}",
       joined: "dcDisabilityClaimants dcDisabilityClaimants/*",
-      tenure: `wiPropertyTaxPaid miHomesteadTaxableValueExcludingFarmland miHomeHeating/{billing exemptions billedCosts}
-        miFarmland/{agreementTax otherEligibleTax} vtAnnualUnitNetRent nhHomesteadRelief/{${nhParcel}}
+      tenure: `wiPropertyTaxPaid miHomesteadTaxableValueExcludingFarmland miHomeHeating/{billing exemptions
+        billedCosts} miFarmland/{agreementTax otherEligibleTax} vtAnnualUnitNetRent nhHomesteadRelief/{${nhParcel}}
         vtHomestead/{listedHousesiteValue educationRatePercent municipalRatePercent commonLevelOfAppraisal
-        incomeSpendingAdjustment}
-        dcScheduleH/{priorDcOwnerMonths finalDcRentalMonths priorDcRentalMonths taxablePrivateRental}`,
+        incomeSpendingAdjustment} dcScheduleH/{priorDcOwnerMonths finalDcRentalMonths priorDcRentalMonths
+        taxablePrivateRental}`,
       named: "dcScheduleH/claimantId",
-      "adults dcScheduleH/claimantId=": "dcScheduleH/claimantAge",
+      "adults ^dcScheduleH/claimantId": "dcScheduleH/claimantAge",
       "tenure joined": "dcScheduleH/eligibleClaimantIds/*",
       "tenure adults ~dcScheduleH/eligibleClaimantIds": "dcScheduleH/rentShare/{id monthly}",
       "tenure /housingSubsidyStatus=subsidized|unknown|": "dcScheduleH/annualRentalSupplement",
@@ -165,21 +167,20 @@ export const table: ReadonlyMap<Field, readonly string[]> = new Map([
       "bill:home": `wvSctcTax inLakeResidentialCreditClaimed ksHomestead/{eligibleGeneralPropertyTax
         deductiblePropertyTaxPaid timelyPaidTax}`,
       "bill:home propertyReliefAlreadyIncluded=yes|": "njEmbeddedRelief",
-      "nobill:home": `propertyReliefAlreadyIncluded ksPriorYearRefundAwarded ksRefundAdvance
-        ksHomestead/{assistance otherHouseholdIncome priorYearRefundAwarded priorYearRefundReceived
-        refundAdvance otherClaimFiled}
+      "nobill:home": `propertyReliefAlreadyIncluded ksPriorYearRefundAwarded ksRefundAdvance ksHomestead/{assistance
+        otherHouseholdIncome priorYearRefundAwarded priorYearRefundReceived refundAdvance otherClaimFiled}
         mnHomesteadRefundReceived/{specialOnly priorYearHouseholdIncome qualifyingLotRent
         specialRefund/adjustedPriorPropertyTax specialRefund/improvementsAndExclusionsPercent}`,
       // The page now asks about the receipt itself, and an older answer moves there when it ends here.
-      "nobill:home ~/filingUnit/ksFederalEitcReceived": "ksHomestead/federalEitcReceived",
-      "nobill:home ksPriorYearRefundAwarded=": "ksPriorYearRefundReceived",
+      "nobill:home ^/filingUnit/ksFederalEitcReceived": "ksHomestead/federalEitcReceived",
+      "nobill:home ^ksPriorYearRefundAwarded": "ksPriorYearRefundReceived",
       "nobill:home adults": `ksHomestead/{wagesOrKansasAgi otherTaxableIncome eligibleSocialSecurityAndSsi
         additionalPensionsAndRailroad disabilityVeteranOrSurvivorQualification svrBaseYear svrBaseYear/value
         svrBaseYear/tax svrQualification svrOtherKansasAgi} ndPropertyRelief/{tenure primaryResidenceApproved
-        paidInFullByDiscountDeadline applicantAge permanentlyTotallyDisabled adjustedHouseholdIncome annualEligibleRent}
-        ndPropertyRelief/homestead/{applicantAge permanentlyTotallyDisabled adjustedHouseholdIncome
-        taxableAssessedValue millRate} ndPropertyRelief/mobileHomeLotRefund/{applicantAge permanentlyTotallyDisabled
-        adjustedHouseholdIncome annualEligibleRent}`,
+        paidInFullByDiscountDeadline applicantAge permanentlyTotallyDisabled adjustedHouseholdIncome
+        annualEligibleRent} ndPropertyRelief/homestead/{applicantAge permanentlyTotallyDisabled
+        adjustedHouseholdIncome taxableAssessedValue millRate} ndPropertyRelief/mobileHomeLotRefund/{applicantAge
+        permanentlyTotallyDisabled adjustedHouseholdIncome annualEligibleRent}`,
     },
     " home",
   ),
@@ -188,21 +189,13 @@ export const table: ReadonlyMap<Field, readonly string[]> = new Map([
 function under(start: Field, rows: Record<string, string>, always = ""): [Field, string[]][] {
   const list = (text: string) => text.split(/\s+/).filter(Boolean);
   const full = (end: string) => {
-    const [, mark, key, values = ""] = /^([~!-]?)([^=]+)(=.*)?$/.exec(end) ?? [];
+    const [, mark, key, values = ""] = /^([~!^-]?)([^=]+)(=.*)?$/.exec(end) ?? [];
     if (!mark && !values) return end;
     if (key === "pension") return `${mark}filingUnit/adults/*/annualQualifyingPension`;
     return mark + (key.startsWith("/") ? key.slice(1) : start + key) + values;
   };
-  const each = (names: string) =>
-    list(
-      names.replace(
-        /(\S*)\{([^}]*)\}/g,
-        (_, section, inner) =>
-          ` ${list(inner)
-            .map(name => section + name)
-            .join(" ")}`,
-      ),
-    );
+  const inside = (_: string, section: string, inner: string) => ` ${inner.trim().replace(/\S+/g, `${section}$&`)}`;
+  const each = (names: string) => list(names.replace(/(\S*)\{([^}]*)\}/g, inside));
   return Object.entries(rows).flatMap(([ends, names]) =>
     each(names).map((name): [Field, string[]] => [start + name, list(ends + always).map(full)]),
   );

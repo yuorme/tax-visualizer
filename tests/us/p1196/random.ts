@@ -125,7 +125,7 @@ class Pair {
   ids = new Map([["a1", "adult-1"]]);
   seen = new Set(["adult-1"]);
   /** Boxes as they were when somebody typed in them, for a late event after they have gone. */
-  shown: { name: string; box: Answers.Box; identity: string }[] = [];
+  shown: { name: string; box: Answers.Box; identity: string; isOld: boolean }[] = [];
   links = new Map<string, { hash: string; saved: m.Saved }>();
   view = "US-ME";
   asked?: { request: Answers.Request; version: number };
@@ -174,8 +174,8 @@ class Pair {
   type(name: string, text: string) {
     const box = this.box(name);
     const identity = m.identity(this.model, name) ?? "";
-    const others = this.shown.filter(old => old.name !== name || old.identity !== identity);
-    this.shown = [...others.slice(-7), { name, box, identity }];
+    const others = this.shown.filter(old => old.name !== name || old.isOld);
+    this.shown = [...others.slice(-7), { name, box, identity, isOld: false }];
     const { snapshot } = this.state;
     const words = this.text(name, text);
     for (let end = Math.min(1, words.length); end <= words.length; end++) {
@@ -227,10 +227,18 @@ class Pair {
     return !(state && (tenure === "renter" || home === `US-${state}`)) && m.isThere(this.model, box);
   }
   get late() {
-    return this.shown.filter(old => old.identity !== m.identity(this.model, old.name));
+    return this.shown.filter(old => old.isOld);
   }
 
   step(step: Step) {
+    this.model.news = [];
+    this.take(step);
+    for (const old of this.shown)
+      old.isOld ||=
+        old.identity !== m.identity(this.model, old.name) ||
+        this.model.news.some(cause => m.isReplaced(cause, old.name));
+  }
+  take(step: Step) {
     const { model, state } = this;
     switch (step.do) {
       case "type":
@@ -274,7 +282,7 @@ class Pair {
         const person = m.ownerOf(list);
         const isClaim = list.startsWith("filingUnit/dependentCare/persons/");
         if (this.ids.has(row) || (person && !(isClaim ? m.isClaimed : m.isHere)(model, person))) return;
-        this.send({ type: "add", what: "row", list: this.field(list) });
+        this.send({ type: "add", what: "row", box: this.box(list) });
         this.learn(row, state);
         return m.addRow(model, step.name);
       }
@@ -377,6 +385,11 @@ class Pair {
       Object.entries(entry.text),
       entry.error !== "",
     ]);
+    /** Whether the store still listens to a box, which must be so until it's about something else. */
+    const listens = ({ box }: { box: Answers.Box }) => {
+      const now = store.boxOf(state, box.field);
+      return now?.group === box.group && now.of === box.of;
+    };
     const shownIn = (box: string) => store.read(state, this.field(box)).replace(/^[{[].*/, m.parts);
     const different = (isTurn ? this.boxes() : []).filter(box => shownIn(box) !== this.text(box, m.read(model, box)));
     return (
@@ -391,6 +404,11 @@ class Pair {
       (opened && show("link", opened.household, snapshot.household)) ??
       (opened && show("link's starting values", opened.assumed.toSorted(), snapshot.assumed.toSorted())) ??
       show("revisions", drafts.revision, snapshot.revision) ??
+      show(
+        "boxes that still count",
+        this.shown.filter(listens).map(({ name }) => name),
+        this.shown.filter(({ isOld }) => !isOld).map(({ name }) => name),
+      ) ??
       show("reply", state.reply?.maineCare?.total, model.limits?.total)
     );
   }
@@ -464,11 +482,10 @@ function textsFor(pair: Pair, box: string): string[] {
 }
 
 const pairOf = (box: string, reason: string) => `${m.placeOf(box).replace(/\/#$/, "")} ${reason}`;
-const reasonsOf = (name: string) =>
-  [...m.reasonsAt(m.placeOf(name))].flatMap(reason =>
-    m.twoWays.test(reason) ? [reason, `${reason}, replaced`] : [reason],
-  );
-/** Every answer on a card with everything that ends it, which a full run has to try. */
+const bothWays = (reasons: Iterable<string>) =>
+  [...reasons].flatMap(reason => (m.twoWays.test(reason) ? [reason, `${reason}, replaced`] : [reason]));
+const reasonsOf = (name: string) => bothWays(m.reasonsAt(m.placeOf(name)));
+/** Every answer on a card with everything that ends it there, which a full run has to try. */
 function endings(cards: readonly Card[]): Set<string> {
   const found = new Set<string>();
   for (const card of cards) {
@@ -476,7 +493,8 @@ function endings(cards: readonly Card[]): Set<string> {
     for (const name of asked(card)) {
       const list = m.listOf(name);
       // A renter has no bill to lose.
-      for (const reason of reasonsOf(name))
+      const reasons = Object.entries(card.asks).find(([ask]) => (card.at ?? "") + ask === name)?.[1] ?? "";
+      for (const reason of bothWays(reasons.split(/\s+/).filter(Boolean)))
         if (!card.rents || !reason.startsWith("nobill:home")) found.add(pairOf(list ?? name, reason));
       // A statement goes before its person does.
       const isClaim = name.includes("dependentCare/persons/<p>");
@@ -506,14 +524,16 @@ function plan(pair: Pair, box: string, ending: string, pick: <T>(list: readonly 
   if (state && !saved.answers.has(billBox(state))) return [enter(billBox(state), "2300")];
   if (state) return [no || !isReplaced ? { do: "clear", box: billBox(state) } : enter(billBox(state), "4100")];
   if (reason.startsWith("moved:")) return [{ do: "move", to: `US-${reason.slice("moved:".length)}` }];
-  const other = /^([^!?=]*?[^!?=0]|[^!?=]*)(!|\?|0|=)(.*)$/.exec(reason);
+  const other = /^([^!?=^]*?[^!?=^0]|[^!?=^]*)(!|\?|0|=|\^)(.*)$/.exec(reason);
   if (other) {
     const name = other[1].startsWith("/") ? other[1].slice(1) : `${box.slice(0, box.lastIndexOf("/"))}/${other[1]}`;
     const allowed = other[3].split("|");
     const choices = textsFor(pair, name).filter(text => text !== m.read(pair.model, name));
     const wrong = choices.filter(text => !allowed.includes(text) && !/,/.test(text));
     if (other[2] === "=" && wrong.length) return [enter(name, pick(wrong))];
-    if (other[2] === "!" && choices.length && pick([true, true, false])) return [enter(name, pick(choices))];
+    // An older claim is cleared as a whole.
+    if (name.includes("/paScheduleDC/")) return [{ do: "clear", box: "filingUnit/paScheduleDC" }];
+    if (/[!^]/.test(other[2]) && choices.length && pick([true, true, false])) return [enter(name, pick(choices))];
     return [{ do: "clear", box: name }];
   }
   const steps: Record<string, () => Step[]> = {
@@ -680,6 +700,7 @@ function choose(pair: Pair, random: () => number, count: number, isLikely: (name
   const sections = [
     `${m.start.adult(pick(saved.adults))}/socialSecurityBenefits`,
     "filingUnit/neForm7203CertifiedChildIds",
+    ...(Object.keys(card?.given ?? {}).some(name => name.includes("paScheduleDC")) ? ["filingUnit/paScheduleDC"] : []),
   ];
   const home = card?.home ?? "US-NV";
   const steps: Record<Step["do"], [weight: number, () => Step]> = {
@@ -725,7 +746,6 @@ function choose(pair: Pair, random: () => number, count: number, isLikely: (name
   return [{ do: "reload" }];
 }
 const needed = endings(cards);
-const missing = (seen: ReadonlySet<string>) => [...needed].filter(ending => !seen.has(ending));
 
 const always = /^(?:enter|addPerson|back)$|(?:Wages|\/age|monthsInHome|ageAtCare|netExpenses|\/days|dailyFee)$/;
 /** Each tab leaves out some of the optional boxes and steps, so that the others meet more often. */
@@ -777,27 +797,30 @@ function shorten(store: Store, card: Card | undefined, failing: Step[]) {
 
 const stepsInTab = 150;
 const asking = cards.filter(card => !card.unasked);
-/** The first visit now and then. Otherwise each card once, and then the one that misses the most endings. */
-function nextCard(tab: number, seen: ReadonlySet<string>) {
+/** The random test runs in this many files, so that each takes well under a minute in CI. */
+export const parts = 4;
+/** The first visit now and then. Otherwise each card once, and then those that still miss an ending. */
+function nextCard(tab: number, seen: ReadonlySet<string>, asking: readonly Card[]) {
   const turn = tab - Math.ceil(tab / 4);
   if (tab % 4 === 0) return;
   if (turn < asking.length) return asking[turn];
-  const missing = asking.map(card => [...endings([card])].filter(ending => !seen.has(ending)).length);
-  const most = Math.max(...missing);
-  return asking[most ? missing.indexOf(most) : turn % asking.length];
+  // Many cards miss little at the end, so take turns.
+  const unfinished = asking.filter(card => [...endings([card])].some(ending => !seen.has(ending)));
+  const next = unfinished.length ? unfinished : asking;
+  return next[turn % next.length];
 }
 /**
- * Take this many random steps, with another card of the page in each tab, or always the one with `about`. Returns how often each step was taken, what
- * ended and why, and a shorter sequence that fails in the same store if there is one.
+ * Take this many random steps, with another one of these cards in each tab, or always the one with `about`. Returns how
+ * often each step was taken, what ended and why, and a shorter sequence that fails in the same store if there is one.
  */
-export function run(store: Store, seed: number, steps: number, about?: string) {
+export function run(store: Store, seed: number, steps: number, about?: string, from: readonly Card[] = asking) {
   const taken: Record<string, number> = {};
   const seen = new Set<string>();
   const only = asking.find(card => about !== undefined && asked(card).some(name => name.includes(about)));
   for (let done = 0; done < steps; done += stepsInTab) {
     const random = numbers(seed + done);
     const isLikely = habits(random);
-    const card = only ?? nextCard(done / stepsInTab, seen);
+    const card = only ?? nextCard(done / stepsInTab, seen, from);
     const pair = new Pair(store, card, seen);
     const sequence: Step[] = [];
     let next: Step[] = [];
@@ -814,18 +837,24 @@ export function run(store: Store, seed: number, steps: number, about?: string) {
       const problem = replay(store, card, short)?.problem;
       return {
         taken,
-        missing: missing(seen),
+        missing: [],
         failure: `Card ${where}\n${lines.join("\n")}\n  ${problem}`,
         length: short.length,
       };
     }
   }
-  return { taken, missing: missing(seen) };
+  return { taken, missing: [...endings(from)].filter(ending => !seen.has(ending)) };
 }
 
-/** A run in which nothing may differ, every step is tried, and each answer of facts.ts ends for each of its reasons. */
-export function check(store: Store, seed: number, steps: number) {
-  const { failure, taken, missing } = run(store, seed, steps);
+/**
+ * A run in which nothing may differ, every step is tried, and each answer of facts.ts ends for each of its reasons. Each
+ * part has every fourth card of the page, so together they have them all.
+ */
+export function check(store: Store, part: number) {
+  const seed = Number(process.env.ANSWER_SEED ?? 1196) + part * 1_000_000;
+  const steps = Number(process.env.ANSWER_STEPS ?? 100_000) / parts;
+  const own = asking.filter((_, i) => i % parts === part - 1);
+  const { failure, taken, missing } = run(store, seed, steps, undefined, own);
   assert.equal(failure, undefined, `\n${failure}`);
   for (const [step, count] of Object.entries(taken)) assert.ok(count > steps / 1000, `${step} was hardly tried`);
   assert.equal(Object.keys(taken).length, 23);

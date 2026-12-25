@@ -25,7 +25,7 @@ export const startingChild = {
 };
 
 /** Links name starting values as the first US pages did, by the person's position. Fields go by the person's id. */
-function linkPlaces({ filingUnit }: UsScenario) {
+export function linkPlaces({ filingUnit }: UsScenario) {
   const places = new Map<string, Field>([
     ["home", "home"],
     ["filing", "filingUnit/filingStatus"],

@@ -39,8 +39,8 @@ export interface Model {
   rate?: number;
   /** Counts the bills each state has had. */
   bills: Record<string, number>;
-  /** Counts everything else that has happened to the household, so an old box shows. */
-  since: Record<string, number>;
+  /** What the last step did to the household, so that an old box shows. The harness empties it before each step. */
+  news: Cause[];
   /** Whether the contract takes a household as it is. The harness answers this. */
   holds: (saved: Saved) => boolean;
   /** Every reason for which an answer has gone, as `place reason`. */
@@ -195,7 +195,7 @@ type Cause = (box: Box, value: Value | string) => string[];
 
 /** The full name of the other answer in a reason such as `nyPension=ordinary`, for the same person. */
 export function otherIn(reason: string, box: Box) {
-  const [, name = "", mark = "", values = ""] = /^([^!?=]*?[^!?=0]|[^!?=]*)(!|\?|0|=)(.*)$/.exec(reason) ?? [];
+  const [, name = "", mark = "", values = ""] = /^([^!?=^]*?[^!?=^0]|[^!?=^]*)(!|\?|0|=|\^)(.*)$/.exec(reason) ?? [];
   if (!mark) return;
   const other = name.startsWith("/") ? name.slice(1) : `${above(box)}/${name}`;
   return { other, mark, values: values.split("|") };
@@ -206,6 +206,10 @@ const isWrong = (mark: string, values: string[], now: Value | undefined) =>
 
 const isPension = (other: Box, box: Box) =>
   other.endsWith("/annualQualifyingPension") && [undefined, ownerOf(other)].includes(ownerOf(box));
+/** Stands for any person's name, in the question whether a box that names somebody is still the same. */
+const anybody = "(anybody)";
+/** Whether something that happened has made a box one about something else. */
+export const isReplaced = (cause: Cause, box: Box) => cause(box, namesSomebody(box) ? anybody : "").length > 0;
 const paysTogether = (list: Value | undefined) => Array.isArray(list) && list.length > 1;
 
 /** These end when the other answer goes, and also when there is another one. */
@@ -226,17 +230,27 @@ const changed =
         if (reason === "payers") return other === `${above(above(box))}/eligibleClaimantIds`;
         if (reason === "relief") return home === "US-WI" && other === relief && was === false && now === undefined;
         const cause = otherIn(reason, box);
-        return cause?.other === other && (cause.mark === "!" || turnsWrong(cause.mark, cause.values));
+        if (cause?.other !== other || cause.mark === "^") return false;
+        return cause.mark === "!" || turnsWrong(cause.mark, cause.values);
       })
       .map(reason => (now && twoWays.test(reason) ? `${reason}, replaced` : reason));
   };
+/** These boxes were answered or cleared, even if they say what they said. */
+const answered =
+  (boxes: readonly Box[]): Cause =>
+  box =>
+    [...fact(box).why].filter(reason => {
+      const { mark, other = "" } = otherIn(reason, box) ?? {};
+      return mark === "^" && boxes.some(one => placeOf(one) === placeOf(other));
+    });
 /** The household itself changed: `tenure`, `status`, `couple`, `newcomer`, `children`, `statement` or `moved:MA`. */
 const happened =
   (event: string): Cause =>
-  box =>
+  (box, value) =>
     [...fact(box).why].filter(
       reason =>
         reason === event ||
+        (reason === "leaver" && event === "couple" && value === anybody) ||
         (/^(?:no)?bill:/.test(reason) && (event === "tenure" || event === reason.replace(/^.*:/, "moved:"))),
     );
 const left =
@@ -280,7 +294,7 @@ class Ending {
       this.take(box);
       // The same answer has another place once its section goes.
       const heir = heirs[box];
-      if (heir && !answers.has(heir)) answers.set(heir, value);
+      if (heir && !this.typed.has(heir)) answers.set(heir, value);
     }
   }
 }
@@ -343,6 +357,7 @@ function retires(saved: Saved, box: Box, later: Box) {
     const payers = `${above(above(box))}/eligibleClaimantIds`;
     if (reason === "payers" && isIn(later, payers) && !paysTogether(saved.answers.get(payers))) return true;
     const cause = otherIn(reason, box);
+    if (cause?.other === later && cause.mark === "^") return true;
     if (cause?.other === later && isWrong(cause.mark === "!" ? "?" : cause.mark, cause.values, now)) return true;
   }
   return false;
@@ -352,6 +367,10 @@ const daysOf = ({ rows, answers }: Saved, person: string) => {
   const list = start.days(person);
   return (rows.get(list) ?? []).map(row => ["days", "dailyFee"].map(name => answers.get(`${list}/${row}/${name}`)));
 };
+
+/** Whether there is anything to pay in these answers: an older claim's expenses, or those of every care statement. */
+const isPaid = ({ answers }: Saved, box: RegExp) =>
+  [...answers].some(([name, value]) => box.test(name) && [value].flat().some(Number));
 
 /** The household with a group's text in it and what that ends, or undefined if it can't count yet. */
 function accepted(model: Model, group: string, { text, typed }: Open): { saved: Saved; ending: Ending } | undefined {
@@ -390,8 +409,8 @@ function accepted(model: Model, group: string, { text, typed }: Open): { saved: 
     }
     const isClaim = boxes.some(box => isIn(box, care(group)));
     if (isClaim && !saved.care.includes(group)) {
+      if (!saved.care.length) events.push("federalclaim");
       saved.care.push(group);
-      events.push("federalclaim");
     }
     // Nobody typed the age during care, so it follows the person's age.
     const during = `${care(group)}/ageAtCare`;
@@ -419,8 +438,12 @@ function accepted(model: Model, group: string, { text, typed }: Open): { saved: 
     if (!isSame(was, now) && (was !== undefined || boxes.some(typed => isIn(box, typed) || listOf(typed) === box)))
       ending.now(changed(saved.home, box, was, now));
   }
+  ending.now(answered(counted));
   settleAssumed(saved, events);
   closeUp(saved);
+  // No expenses in place of some is for the visitor to say, by clearing the older claim.
+  const wasPaid = isPaid(before, /paScheduleDC\/qualifyingExpenses/);
+  if (wasPaid && saved.care.length && !isPaid(saved, /persons\/.*\/(?:netExpenses|amountPaid)$/)) return;
   for (const person of everybody(saved)) {
     const days = daysOf(saved, person);
     const total = days.reduce((sum, [count]) => sum + Number(count), 0);
@@ -460,17 +483,8 @@ function settleAssumed({ assumed, answers }: Saved, events: string[]) {
 }
 
 const compared = [...about.keys()].flatMap(place => billAt("", place) ?? []).filter(Boolean);
-/** Count what has happened, so that an old box shows. */
-function count(model: Model, before: Saved) {
-  const { saved, since, bills } = model;
-  const more = (name: string) => {
-    since[name] = (since[name] ?? 0) + 1;
-  };
-  for (const name of ["home", "tenure", "status"] as const) if (before[name] !== saved[name]) more(name);
-  if (!isSame(before.adults, saved.adults)) more("couple");
-  if (saved.adults.some(name => !before.adults.includes(name))) more("newcomer");
-  if (!isSame(before.children, saved.children)) more("children");
-  if (before.care.some(name => !saved.care.includes(name))) more("statement");
+/** Count each state's bills. */
+function count({ saved, bills }: Model, before: Saved) {
   for (const state of new Set([...compared, before.home.slice(3), saved.home.slice(3)])) {
     const [was, now] = [before, saved].map(one =>
       one.answers.get(one.home === `US-${state}` ? homeBill : `${state.toLowerCase()}ComparisonPropertyBill`),
@@ -495,6 +509,7 @@ function tryGroup(model: Model, group: string): boolean {
   model.version++;
   model.open.delete(group);
   count(model, before);
+  model.news.push(...result.ending.causes);
   forget(model, result.ending.causes, box => [...open.text.keys()].some(whole => whole !== box && isIn(box, whole)));
   return true;
 }
@@ -523,17 +538,11 @@ export function isThere(model: Model, box: Box) {
   if (person && !isHere(model, person)) return false;
   return !(person && box.startsWith(`${people}/`)) || isClaimed(model, person);
 }
-/** What an old box has to share with a new one to be the same. Undefined if it isn't on the page. */
+/** What an old box has to share with a new one, if nothing in the news has replaced it. Undefined if it isn't here. */
 export function identity(model: Model, box: Box) {
   if (!isThere(model, box)) return;
-  const { saved, since, bills } = model;
-  const person = ownerOf(box);
-  const isStatement = box.startsWith(`${people}/`);
-  const names = ["opened", ...fact(box).why, ...(isStatement ? [`care ${person}`] : [])];
-  if (box.startsWith("homeOverrides/")) names.push("home");
-  const state = billFor(saved.home, box);
-  const seen = names.filter(name => /^[a-z]+( \w+)?$/.test(name)).map(name => since[name] ?? 0);
-  return JSON.stringify([groupOf(model, box), seen, state && bills[state]]);
+  const state = billFor(model.saved.home, box);
+  return JSON.stringify([groupOf(model, box), state && model.bills[state]]);
 }
 
 export function type(model: Model, box: Box, text: string, isTyped = true) {
@@ -555,7 +564,7 @@ export function undo(model: Model, group: string) {
   if (!wasClaimed || isClaimed(model, group)) return;
   // Payments wait for their statement, so without it they go too.
   forget(model, [], box => isIn(box, care(group)));
-  model.since[`care ${group}`] = (model.since[`care ${group}`] ?? 0) + 1;
+  model.news.push(isWithin(care(group), "care"));
 }
 
 const starting: Record<string, Record<string, string>> = {
@@ -594,8 +603,8 @@ function change(model: Model, edit: (saved: Saved, ending: Ending) => void, gone
   model.version++;
   count(model, before);
   forget(model, ending.causes, box => ending.gone.has(ownerOf(box) ?? "") || (gone?.(box) ?? false));
-  for (const person of new Set([...claimed, ...before.care]))
-    if (!isClaimed(model, person)) model.since[`care ${person}`] = (model.since[`care ${person}`] ?? 0) + 1;
+  model.news.push(...ending.causes);
+  for (const person of claimed) if (!isClaimed(model, person)) model.news.push(isWithin(care(person), "care"));
   settle(model);
 }
 function takeCare(saved: Saved, ending: Ending, person: string) {
@@ -607,6 +616,8 @@ function takeCare(saved: Saved, ending: Ending, person: string) {
 function takeOut(saved: Saved, ending: Ending, person: string) {
   ending.gone.add(person);
   const [wasAdult, wasChild] = [saved.adults.includes(person), saved.children.includes(person)];
+  const ages = [`${adult(person)}/age`, `${child(person)}/age`, `${care(person)}/ageAtCare`];
+  const isGrown = ages.some(age => Number(saved.answers.get(age) ?? 0) >= 18);
   if (saved.care.includes(person)) takeCare(saved, ending, person);
   saved.adults = without(saved.adults, person);
   saved.children = without(saved.children, person);
@@ -621,6 +632,7 @@ function takeOut(saved: Saved, ending: Ending, person: string) {
   ending.now(left(person));
   if (wasAdult) ending.now(happened("couple"));
   if (wasChild) ending.now(happened("children"));
+  if (isGrown) ending.now(happened("grownup"));
 }
 export function removePerson(model: Model, person: string) {
   change(model, (saved, ending) => takeOut(saved, ending, person));
@@ -712,7 +724,7 @@ export function openLink(model: Model, link: Saved, name: () => string) {
     );
   model.saved = saved;
   model.bills = {};
-  model.since.opened = (model.since.opened ?? 0) + 1;
+  model.news.push(() => ["opened"]);
   model.open.clear();
   model.limits = undefined;
   model.rate = undefined;
@@ -750,5 +762,5 @@ export function firstVisit(holds: Model["holds"]): Model {
   const saved = household({ home: "US-CA", asks: {} });
   saved.answers.set(`${adult("a1")}/grossAnnualWages`, 0).set(`${adult("a1")}/age`, 35);
   saved.assumed = new Set(["home", "status", "children", "tenure", ...saved.answers.keys()]);
-  return { saved, open: new Map(), version: 0, bills: {}, since: {}, holds, seen: new Set() };
+  return { saved, open: new Map(), version: 0, bills: {}, news: [], holds, seen: new Set() };
 }

@@ -9,14 +9,29 @@
  *
  * Beside each name is what makes the answer about something else:
  * - `tenure`, `status`; `couple` when an adult joins or leaves; `newcomer` when one joins; `children` when one of them
- *   joins or leaves; `statement` when a care statement is removed; `leaver` when the person it names leaves.
+ *   joins or leaves; `grownup` when anybody of 18 or over leaves; `statement` when a care statement is removed; `leaver`
+ *   when the person it names leaves.
  * - `bill:MA` when that state's bill is another one or gone, `nobill:MA` when it's gone. `home` stands for the home state.
  * - `moved:MA` when the household moves to or from that state.
  * - `payment` when this adult's pension is another amount, and `pension` when there is none.
- * - `payers` when other people pay the DC rent, `federalclaim` when a federal care claim begins, and `relief` when
- *   Wisconsin's answer about its credits is cleared after a No.
+ * - `payers` when other people pay the DC rent, `federalclaim` when a federal care claim replaces the older one, and
+ *   `relief` when Wisconsin's answer about its credits is cleared after a No.
  * - `x!` when answer x changes, `x?` when it's blank, `x0` when it's blank or zero, and `x=a|b` when it says anything
- *   else. A blank only counts as allowed after `|`. A name starting with `/` is a full one.
+ *   else. A blank only counts as allowed after `|`. `x^` when x is answered or cleared at all, because this is the same
+ *   answer in an older format, and the page drops it on any edit of the new box. A name starting with `/` is a full one.
+ *
+ * What a care change ends, one by one:
+ * - Maine's Star 5 split divides the bills on federal Form 2441 (topics/fields.ts, `meStar5`). topics/care.ts drops it
+ *   when a statement goes, and when statements replace the older claim or somebody clears that.
+ * - Maine's column C (`meAdultCareExpenses`) excludes every bill on the federal form (contracts/household.ts), so no
+ *   statement matters to it. It has one amount for each adult in care and doesn't say whose, so it ends when any of them
+ *   may have left the household.
+ * - New York's worksheet and Arkansas's attendance count people, dollars and days over the whole claim. New Mexico's
+ *   answer says that this claim holds every payment. Each is about the statements together.
+ * - The months in which a spouse studied or couldn't work are about the spouse. topics/care.ts keeps them, the service
+ *   location, Oregon's two answers and the excluded benefits when the last statement goes.
+ * - Pennsylvania's older claim ends when statements with expenses replace it. $0 doesn't replace expenses: topics/care.ts
+ *   refuses it until somebody clears the older claim.
  */
 export interface Card {
   /** Where the page asks. Nevada, which asks nothing of its own, if it's left out. */
@@ -217,10 +232,26 @@ export const cards: Card[] = [
     asks: {
       "filingUnit/meCareProviderExpenses/star5": "statement",
       "filingUnit/meCareProviderExpenses/regular": "statement",
-      "filingUnit/meAdultCareExpenses/<r>": "couple statement",
+      "filingUnit/meAdultCareExpenses/<r>": "grownup",
       "filingUnit/meDisabledVeteran": "couple",
     },
     // The rest of the care bills, which nobody types.
+    texts: { regular: [] },
+  },
+  {
+    // The same split of an older claim's bills.
+    home: "US-ME",
+    child: true,
+    given: {
+      "filingUnit/paScheduleDC/qualifyingExpenses": [3000],
+      "filingUnit/paScheduleDC/receivedFederalCredit": true,
+      "filingUnit/meCareProviderExpenses/regular": 1000,
+      "filingUnit/meCareProviderExpenses/star5": 2000,
+    },
+    asks: everyone(
+      "filingUnit/meCareProviderExpenses/star5 filingUnit/meCareProviderExpenses/regular",
+      "/filingUnit/paScheduleDC/qualifyingExpenses?",
+    ),
     texts: { regular: [] },
   },
   {
@@ -512,7 +543,7 @@ export const cards: Card[] = [
       "filingUnit/laOtherFamilyIncome": "",
     },
   },
-  { home: "US-VT", couple: true, asks: { [`${adult}vtVeteran`]: "" } },
+  { home: "US-VT", couple: true, given: { "filingUnit/vtVeteran": true }, asks: { [`${adult}vtVeteran`]: "" } },
   {
     home: "US-NM",
     couple: true,
@@ -525,7 +556,7 @@ export const cards: Card[] = [
     asks: { "orWbfHours/<a>": "" },
     texts: { orWbfHours: ["500", "untracked-flat"] },
   },
-  { home: "US-OR", couple: true, given: { "orWbfHours/a1": [80, 80] }, asks: { "orWbfHours/<a>/<r>": "" } },
+  { home: "US-OR", couple: true, given: { "orWbfHours/<a>": [80, 80] }, asks: { "orWbfHours/<a>/<r>": "" } },
   {
     home: "US-DC",
     couple: true,
@@ -795,7 +826,7 @@ export const cards: Card[] = [
     rents: true,
     asks: {
       "homeOverrides/dcScheduleH/claimantId": "leaver",
-      "homeOverrides/dcScheduleH/claimantAge": "couple claimantId=",
+      "homeOverrides/dcScheduleH/claimantAge": "couple claimantId^",
       "homeOverrides/dcScheduleH/eligibleClaimantIds": "tenure newcomer",
       "homeOverrides/dcScheduleH/eligibleClaimantIds/<a>": "tenure newcomer",
       "homeOverrides/dcScheduleH/rentShare/id": "tenure couple payers",
@@ -834,13 +865,17 @@ export const cards: Card[] = [
   {
     home: "US-KS",
     couple: true,
-    // The receipt as older links have it.
-    given: { ...homeBill, "homeOverrides/ksHomestead/federalEitcReceived": 800 },
+    // The receipt as older links have it. It counts before the other one, in the engine and on the page.
+    given: {
+      ...homeBill,
+      "homeOverrides/ksHomestead/federalEitcReceived": 800,
+      "filingUnit/ksFederalEitcReceived": 0,
+    },
     asks: {
       "filingUnit/ksFederalEitcReceived": "",
       "homeOverrides/annualPropertyBill": "tenure",
       "homeOverrides/ksPriorYearRefundAwarded": "nobill:home",
-      "homeOverrides/ksPriorYearRefundReceived": "nobill:home ksPriorYearRefundAwarded=",
+      "homeOverrides/ksPriorYearRefundReceived": "nobill:home ksPriorYearRefundAwarded^",
       "homeOverrides/ksRefundAdvance": "nobill:home",
       ...everyone(
         `eligibleGeneralPropertyTax deductiblePropertyTaxPaid timelyPaidTax`.replace(
@@ -866,10 +901,10 @@ export const cards: Card[] = [
     // This receipt moves to the shared answer when its section goes.
     unasked: true,
     home: "US-KS",
-    asks: { "homeOverrides/ksHomestead/federalEitcReceived": "nobill:home /filingUnit/ksFederalEitcReceived!" },
+    asks: { "homeOverrides/ksHomestead/federalEitcReceived": "nobill:home /filingUnit/ksFederalEitcReceived^" },
   },
   // One answer for a couple, from before the page asked about each of them.
-  { unasked: true, home: "US-VT", asks: { "filingUnit/vtVeteran": "couple" } },
+  { unasked: true, home: "US-VT", asks: { "filingUnit/vtVeteran": "couple /filingUnit/adults/<a>/vtVeteran^" } },
   {
     home: "US-IA",
     rents: true,

@@ -2,12 +2,12 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import test from "node:test";
+import type { TestContext } from "node:test";
 import { pathToFileURL } from "node:url";
 import { build } from "esbuild";
 import { run } from "./random.ts";
 
-/** What random.test.ts would notice: each deliberate fault in the store has to fail the same random steps. */
+/** What the random test would notice: each deliberate fault in the store has to fail the same random steps. */
 type File = "store" | "owners" | "paths" | "saves" | "table";
 const answersDir = path.resolve(import.meta.dirname, "../../../src/us/ui/answers");
 const ends = '  const { name = "", ends = [] } = entryOf(field) ?? {};\n';
@@ -158,12 +158,52 @@ const faults: Fault[] = [
     "if (was.adults.length > 1 && now.adults.length < 2)",
     "if (false)",
   ],
+  // Two that survived the second version, and one for each thing that review found.
+  [
+    "keep the military part of another amount",
+    "table",
+    '"~pension !pension scPension=ordinary"',
+    '"!pension scPension=ordinary"',
+    "scMilitaryPortion",
+  ],
+  [
+    "stop listening to every statement when one goes",
+    "store",
+    ".map(name => versions[name] ?? 0)",
+    '.map(name => Math.max(0, ...Object.keys(versions).filter(one => one === name || (name.startsWith("care/") && one.startsWith("care/"))).map(one => versions[one])))',
+    "dependentCare/persons",
+  ],
+  ["listen to the class of the last pension", "owners", "...causesOf(end, person, tree).map(c => c.name)", ""],
+  [
+    "end Maine's care for adults with a child's statement",
+    "table",
+    'grown: "meAdultCareExpenses/#"',
+    '"grown claim": "meAdultCareExpenses/#"',
+    "meAdultCareExpenses",
+  ],
+  keep("keep Maine's care for an adult who left", "meAdultCareExpenses"),
+  [
+    "let $0 replace an older care claim",
+    "store",
+    "if (older && paid?.every(",
+    "if (false && paid?.every(",
+    "paScheduleDC",
+  ],
+  [
+    "keep an older answer beside a cleared one",
+    "owners",
+    'name.startsWith("^") ? typed.includes(on)',
+    'name.startsWith("^") ? typed.includes(on) && get(after, on) !== undefined',
+    "ksHomestead/federalEitcReceived",
+  ],
 ];
 
-test("the random test catches each deliberate fault", async t => {
+/** Try one of the two halves of the list, so that each file takes well under a minute in CI. */
+export async function check(t: TestContext, half: 0 | 1) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "answers-"));
   t.after(() => fs.rmSync(dir, { recursive: true }));
-  for (const [i, [name, file, original, faulty, about]] of faults.entries())
+  for (const [i, [name, file, original, faulty, about]] of faults.entries()) {
+    if (i % 2 !== half) continue;
     await t.test(name, async t => {
       const outfile = path.join(dir, `${i}.mjs`);
       await build({
@@ -195,4 +235,5 @@ test("the random test catches each deliberate fault", async t => {
       assert.ok(failure, `nothing noticed "${name}"`);
       t.diagnostic(`${name}: caught, ${length} steps\n${failure.slice(0, 1500)}`);
     });
-});
+  }
+}
