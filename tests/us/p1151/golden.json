@@ -89,10 +89,10 @@
       "taxable": 15579
     },
     "OR": {
-      "payment": 2406.1488342576936,
+      "payment": 2408.625711989884,
       "federal": -80,
       "state": 312,
-      "taxable": 32815
+      "taxable": 32812
     }
   }
 }

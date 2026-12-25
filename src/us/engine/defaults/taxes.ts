@@ -11,6 +11,7 @@ import { covered } from "../federal/parameters.ts";
 import { iowaResidentProgram } from "../household/iowa-surtax.ts";
 import { northDakotaPropertyTax } from "../household/north-dakota.ts";
 import { ohioLocalReturn } from "../state/base/regions/mw/ohio.ts";
+import { oregonEugeneCityTax } from "../state/credits/regions/w/oregon-local.ts";
 import { paCareSetAside, paLocalWages, paRetirementEit } from "../state/local-income.ts";
 import { decimalSum, totalIncomeWages } from "../wage-arithmetic.ts";
 import { coCityOccupationalFees } from "./colorado.ts";
@@ -198,6 +199,37 @@ export function calculateDefaultTaxes({
   const cityFee = workerOccupationalTax(data, scenario.filingUnit.adults, inputs.cityEffectivePercentOfGross, "city");
   const coFee = coCityOccupationalFees(data, scenario.filingUnit.adults, inputs.cityEffectivePercentOfGross);
   const pa = paCityTax({ data, quantities, scenario, inputs });
+  const orCityDefault = (() => {
+    const rate = inputs.cityEffectivePercentOfGross;
+    if (data.jurisdiction !== "US-OR" || rate.status !== "available" || rate.origin !== "Default") return;
+    const { workers } = quantities;
+    if (workers.status === "incomplete")
+      return {
+        tax: {
+          status: "missing",
+          unit: "USD/year",
+          reason: workers.gaps.map(g => g.reason).join("; "),
+          gaps: workers.gaps,
+        } as const,
+      };
+    const eugene = oregonEugeneCityTax(data, workers.value);
+    if (!eugene) return;
+    return {
+      tax: {
+        ...rate,
+        unit: "USD/year",
+        value: eugene.amount,
+        evidence: {
+          sources: [...new Set(eugene.evidence.flatMap(e => e.sources))],
+          vintage: [...new Set(eugene.evidence.map(e => e.vintage))].join("; "),
+          basis: "derived",
+          estimated: true,
+          derivation:
+            "Preliminary resident-weighted Eugene Community Safety Payroll Tax withholding before Oregon return.",
+        },
+      } satisfies ResolvedInput<"USD/year">,
+    };
+  })();
   const cityTax = (): ResolvedInput<"USD/year"> => {
     const rate = inputs.cityEffectivePercentOfGross;
     if (data.jurisdiction === "US-WV" && rate.status === "available" && rate.origin === "Default")
@@ -257,13 +289,14 @@ export function calculateDefaultTaxes({
     line(
       {
         ...identity("city-income", "local-income"),
-        ...((cityFee || coFee) && { householdLocal: true }),
+        ...((cityFee || coFee || orCityDefault) && { householdLocal: true }),
         ...(coFee && { independentOfReturn: true }),
       },
       inputs.miCityTax?.tax ??
         michiganCityTax({ scenario, data, quantities, inputs })?.tax ??
         ohioLocalReturn(scenario, data, quantities, "municipal", undefined, inputs.ohExemptPensionIds) ??
         pa?.tax ??
+        orCityDefault?.tax ??
         cityFee ??
         coFee ??
         cityTax(),

@@ -31,6 +31,7 @@ import {
 import { type AssumedAnswer, withUsualAnswers } from "./household/usual-answers.ts";
 import { calculateEmployeePayroll } from "./payroll/index.ts";
 import { lakeGap, pensionGap, unknownIndianaPension } from "./state/base/regions/mw/indiana.ts";
+import { oregonUnfinishedCityLine } from "./state/credits/regions/w/oregon-local.ts";
 import { type KansasClaim, ksClaimSchema } from "./state/ks/homestead.ts";
 import { kansasPaymentGap } from "./state/ks/refunds.ts";
 import { ohioHistoryNote } from "./state/mi-oh-claims.ts";
@@ -535,6 +536,10 @@ function calculateBar(
     for (const [index, line] of lines.entries()) {
       const { id } = line;
       if (line.independentOfReturn) continue;
+      if (jurisdiction === "US-OR" && id === "city-income" && line.householdLocal && line.amount !== undefined) {
+        lines[index] = oregonUnfinishedCityLine(line, data);
+        continue;
+      }
       if (line.householdLocal || ((id === "county-income" || id === "city-income") && inputs.localAssumptions?.[id]))
         lines[index] = {
           kind: "tax",
