@@ -262,7 +262,8 @@ def capture_supplement(rows, worksheet, region):
         # The pinned capture priced Colorado's city charge as a share of gross wages, deducted on Schedule A.
         # Later worksheets price it per worker outside Schedule A, so keep the captured input.
         sys.path.insert(0, str(STATES.parent))
-        from west_worksheet import default_city_rates
+        from west_worksheet import default_city_rates, or_eugene_payroll
+        from worksheet import worker_payments
         co_rate = default_city_rates()["CO"]
     for key, row in zip(keys, rows, strict=True):
         state = row["state"]
@@ -279,8 +280,8 @@ def capture_supplement(rows, worksheet, region):
                 paid = float(payment)
         situation["tax_units"][key]["local_income_tax"] = {year: paid}
         if preliminary is not None:
-            # Oregon's preliminary state tax precedes the income-based Metro and Multnomah local estimate.
-            prelim_local = float(sheet["default-city-income"]) if state == "OR" else local
+            # Oregon paychecks withhold only Eugene's payroll tax. Portland, Metro and Multnomah bill later.
+            prelim_local = or_eugene_payroll(worker_payments("OR", row["filingUnit"])) if state == "OR" else local
             preliminary["tax_units"][key]["local_income_tax"] = {year: prelim_local}
     if preliminary is not None:
         # Reprice the preliminary state payment for the West locality change.

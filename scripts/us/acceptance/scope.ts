@@ -312,7 +312,7 @@ export const reviewedCaptures: Readonly<Record<string, { digest: string; review:
   },
 };
 // The 870 original worksheet rows already have independent regional reproduction tests.
-export const originalHandDigest = "3f1691fc39f6eef8d7acab4b5340c94c34abbe278a8dadb8b665e63cfb764aed";
+export const originalHandDigest = "37fb0f8f9d94980ad1f37c8d89bf5832c4ec54d795198d36943ba32e03293054";
 
 export const statesDir = path.resolve(import.meta.dirname, "../../../tests/us/p736/states");
 const text = z.string().trim().min(1);
