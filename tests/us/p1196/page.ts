@@ -1,3 +1,4 @@
+import assert from "node:assert/strict";
 import type { UsScenario } from "../../../src/us/contracts/household.ts";
 import {
   type Action,
@@ -143,9 +144,25 @@ export class Page {
     this.state = start({ hash, device, tab: saves(this.state).tab }, `load${++loads}`);
     return this;
   }
+  /** A copy of what this tab saves. */
+  saved(): Pick<State, "snapshot" | "drafts"> {
+    return JSON.parse(saves(this.state).tab);
+  }
   openLink(hash: string) {
     const link = readLink(hash);
     if (!link) throw new Error("Not a US link");
     return this.do({ type: "open", link });
   }
+}
+
+/** The household must end as `before` with these changes, valid, and reopen from its link and both saves. */
+export function ends(page: Page, before: UsScenario, edit: (after: UsScenario) => void = () => {}) {
+  const after = structuredClone(before);
+  edit(after);
+  assert.deepEqual(page.household, after);
+  assert.deepEqual(new Page({ hash: page.link }).household, after);
+  const open = structuredClone(page.open);
+  page.reload();
+  assert.deepEqual(page.household, after);
+  assert.deepEqual(page.open, open);
 }

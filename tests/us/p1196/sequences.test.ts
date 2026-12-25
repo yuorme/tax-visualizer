@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import type { UsScenario } from "../../../src/us/contracts/household.ts";
-import { adult, care, child, household, nmRows, Page, person } from "./page.ts";
+import { adult, care, child, ends, household, nmRows, Page, person } from "./page.ts";
 
 // Each fixed sequence from docs/us-ui-plan.md, appendix E. The amounts in the names are the yearly tax errors that the
 // current page made in the reviews of #1115, #1120, #1122, #1164 and #1169.
@@ -9,18 +9,6 @@ import { adult, care, child, household, nmRows, Page, person } from "./page.ts";
 const wages = person("adult-1", "grossAnnualWages");
 const bill = "nmComparisonPropertyBill";
 const nmBill = household({ nmComparisonPropertyBill: 3300, filingUnit: { adults: [adult("adult-1", { age: 70 })] } });
-
-/** The household must end as `before` with these changes, valid, and reopen from its link and both saves. */
-function ends(page: Page, before: UsScenario, edit: (after: UsScenario) => void = () => {}) {
-  const after = structuredClone(before);
-  edit(after);
-  assert.deepEqual(page.household, after);
-  assert.deepEqual(new Page({ hash: page.link }).household, after);
-  const open = structuredClone(page.open);
-  page.reload();
-  assert.deepEqual(page.household, after);
-  assert.deepEqual(page.open, open);
-}
 
 // ---- Counted too early (rule 1)
 
