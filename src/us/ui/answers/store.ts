@@ -213,6 +213,12 @@ interface Edit {
   removed?: readonly Field[];
 }
 
+/** Two answers say the same thing in another place once the section around them ends. */
+const heirs: Record<Field, Field> = {
+  "filingUnit/paScheduleDC/excludedDependentCareBenefits": "filingUnit/dependentCare/excludedDependentCareBenefits",
+  "homeOverrides/ksHomestead/federalEitcReceived": "filingUnit/ksFederalEitcReceived",
+};
+
 /** Take out every answer the change ends, and then those that end with these, until nothing more does. */
 function sweep(before: Tree, next: Tree, { typed = [], leaving = [] }: Edit) {
   for (;;) {
@@ -228,9 +234,8 @@ function sweep(before: Tree, next: Tree, { typed = [], leaving = [] }: Edit) {
       // A list still says No about the others after somebody on it leaves.
       else if (value === true && change.left.has(person)) set(next, field, false);
       else drop(next, field);
-      // The benefits an employer left out are the same on Pennsylvania's own schedule and in the federal claim.
-      if (field === "filingUnit/paScheduleDC/excludedDependentCareBenefits")
-        set(next, "filingUnit/dependentCare/excludedDependentCareBenefits", value);
+      const heir = heirs[field];
+      if (heir && get(next, heir) === undefined && !typed.includes(heir)) set(next, heir, value);
     }
   }
 }

@@ -2,7 +2,8 @@ import type { UsScenario } from "../../../src/us/contracts/household.ts";
 import {
   type Action,
   apply,
-  groupOf,
+  type Box,
+  boxOf,
   linkOf,
   read,
   readLink,
@@ -84,29 +85,35 @@ export class Page {
     this.state = apply(this.state, action);
     return this;
   }
-  group(field: string) {
-    const group = groupOf(this.state.snapshot, field);
-    if (!group) throw new Error(`${field} has no group`);
-    return group;
+  box(field: string): Box {
+    const box = boxOf(this.state, field);
+    if (!box) throw new Error(`${field} has no box`);
+    return box;
   }
   /** Type without leaving the box, one key at a time. */
   type(field: string, text: string) {
-    const group = this.group(field);
-    for (let end = text ? 1 : 0; end <= text.length; end++)
-      this.do({ type: "type", group, field, text: text.slice(0, end) });
+    const box = this.box(field);
+    for (let end = text ? 1 : 0; end <= text.length; end++) this.do({ type: "type", box, text: text.slice(0, end) });
     return this;
   }
   leave(field: string) {
-    return this.do({ type: "leave", group: this.group(field) });
+    return this.do({ type: "leave", box: this.box(field) });
   }
   enter(field: string, text: string) {
     return this.type(field, text).leave(field);
   }
+  /** A late event from a box that may have gone. */
+  late(box: Box, text: string) {
+    return this.do({ type: "type", box, text }).do({ type: "leave", box });
+  }
   clear(field: string) {
-    return this.do({ type: "clear", group: this.group(field), field });
+    return this.do({ type: "clear", box: this.box(field) });
+  }
+  undo(field: string) {
+    return this.do({ type: "undo", box: this.box(field) });
   }
   remove(field: string) {
-    return this.do({ type: "remove", field });
+    return this.do({ type: "remove", box: this.box(field) });
   }
   /** Add somebody and return the id. */
   add(what: "dependent" | "care") {

@@ -64,11 +64,11 @@ test("another tab's save never takes this tab's unfinished entries", () => {
 test("a link to another household opens it without this one's entries", () => {
   const old = linkOf({ household: household({ maComparisonPropertyBill: 3300 }), assumed: [] });
   const page = new Page({ hash: old }).enter(wages, "30000").type(wages, "4");
-  const late = { group: page.group("filingUnit/maEligiblePropertyTax"), field: "filingUnit/maEligiblePropertyTax" };
+  const [box, pay] = [page.box("filingUnit/maEligiblePropertyTax"), page.box(wages)];
   page.openLink(page.link);
   assert.equal(page.read(wages), "4", "the same household keeps them");
   page.enter("maComparisonPropertyBill", "4000").type(wages, "5").openLink(old);
-  page.do({ type: "type", ...late, text: "900" }).do({ type: "leave", group: late.group });
+  page.late(box, "900").late(pay, "900");
   assert.deepEqual(page.household, household({ maComparisonPropertyBill: 3300 }));
   assert.deepEqual(page.open, {});
   // A reload on another household's address, too.
@@ -109,17 +109,14 @@ test("older links in cents open in whole dollars, as on the page today", () => {
     filingUnit: { adults: [adult("adult-1", { grossAnnualWages: 25_000.5, annualHealthPremium: 1200.25 })] },
   });
   const hash = usScenarioHash(cents);
-  const rounded = start({ hash }, "tab", wholeDollarScenario);
+  const rounded = start({ hash }, "tab");
   assert.deepEqual(rounded.snapshot.household, wholeDollarScenario(cents));
-  assert.deepEqual(
-    start({ device: JSON.stringify(cents) }, "tab", wholeDollarScenario).snapshot.household,
-    rounded.snapshot.household,
-  );
+  assert.deepEqual(start({ device: JSON.stringify(cents) }, "tab").snapshot.household, rounded.snapshot.household);
   // The address still says cents on the reload, and this tab's entries still belong to it.
   const page = new Page({ hash });
   page.state = rounded;
   page.type(wages, "5");
-  const again = start({ hash, tab: saves(page.state).tab }, "again", wholeDollarScenario);
+  const again = start({ hash, tab: saves(page.state).tab }, "again");
   assert.deepEqual(again.drafts.open, page.open);
 });
 

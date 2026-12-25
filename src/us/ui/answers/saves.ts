@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { supportedVersion } from "../../../ui/country/fragment.ts";
 import { defaultUsScenario, readUsDraft, restoreUsScenario, usScenarioHash } from "../../../ui/country/us-scenario.ts";
-import { retainKansasReceipt, type UsScenario } from "../../contracts/household.ts";
+import type { UsScenario } from "../../contracts/household.ts";
 import { openedScenario } from "../wages/draft.ts";
 import { care } from "./owners.ts";
 import { at, drop, type Field, isBox } from "./paths.ts";
@@ -61,9 +61,7 @@ function opened(raw: UsScenario) {
   const household = structuredClone(raw);
   const { filingUnit, homeOverrides } = household;
   const { adults } = filingUnit;
-  retainKansasReceipt(household);
   const tree = { household, rows: {} };
-  drop(tree, "homeOverrides/ksHomestead/federalEitcReceived");
   for (const place of ["pa1000", "nhHomesteadRelief"] as const) {
     if (homeOverrides?.[place]) Object.assign(household, { [place]: homeOverrides[place] });
     drop(tree, `homeOverrides/${place}`);

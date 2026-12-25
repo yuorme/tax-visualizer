@@ -166,10 +166,12 @@ export const table: ReadonlyMap<Field, readonly string[]> = new Map([
         deductiblePropertyTaxPaid timelyPaidTax}`,
       "bill:home propertyReliefAlreadyIncluded=yes|": "njEmbeddedRelief",
       "nobill:home": `propertyReliefAlreadyIncluded ksPriorYearRefundAwarded ksRefundAdvance
-        ksHomestead/{federalEitcReceived assistance otherHouseholdIncome priorYearRefundAwarded priorYearRefundReceived
+        ksHomestead/{assistance otherHouseholdIncome priorYearRefundAwarded priorYearRefundReceived
         refundAdvance otherClaimFiled}
         mnHomesteadRefundReceived/{specialOnly priorYearHouseholdIncome qualifyingLotRent
         specialRefund/adjustedPriorPropertyTax specialRefund/improvementsAndExclusionsPercent}`,
+      // The page now asks about the receipt itself, and an older answer moves there when it ends here.
+      "nobill:home ~/filingUnit/ksFederalEitcReceived": "ksHomestead/federalEitcReceived",
       "nobill:home ksPriorYearRefundAwarded=": "ksPriorYearRefundReceived",
       "nobill:home adults": `ksHomestead/{wagesOrKansasAgi otherTaxableIncome eligibleSocialSecurityAndSsi
         additionalPensionsAndRailroad disabilityVeteranOrSurvivorQualification svrBaseYear svrBaseYear/value

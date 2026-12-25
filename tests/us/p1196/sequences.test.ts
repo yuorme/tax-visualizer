@@ -159,7 +159,7 @@ test("a link from before the 365-day limit opens, and only its own days must fit
   const [first] = page.rows(nmRows("child-1"));
   page.enter(`${first}/dailyFee`, "2");
   assert.equal(page.errors.length, 1);
-  page.do({ type: "undo", group: page.group(`${first}/days`) }).remove(first);
+  page.undo(`${first}/days`).remove(first);
   assert.deepEqual(page.unit.nmPitRc?.qualifyingCare, { "child-1": [{ days: 10, dailyFee: 8 }] });
 });
 
@@ -243,7 +243,8 @@ test("a removed child's unfinished days don't move to another child ($280, $288,
 });
 
 test("a child living elsewhere leaves with their statements ($572)", () => {
-  const page = new Page(siblings).enter(`${nmRows("care-person-1")}/row-3/days`, "360");
+  const page = new Page(siblings);
+  page.enter(`${page.rows(nmRows("care-person-1"))[2]}/days`, "360");
   page.remove(care("care-person-1"));
   ends(page, siblings, after => {
     delete after.filingUnit.dependentCare;
@@ -358,18 +359,15 @@ test("a rejected amount can't bring back the cleared one, or stay as its first d
   const after = household({ maComparisonPropertyBill: 4000 });
   ends(page.enter(field, "1,500"), after);
   assert.equal(page.read(field), "1,500");
-  ends(page.do({ type: "undo", group: page.group(field) }), after);
+  ends(page.undo(field), after);
   assert.equal(page.read(field), "");
 });
 
 test("a box of the old bill can't write to the new one", () => {
   const page = new Page(household({ maComparisonPropertyBill: 3300 }));
   const field = "filingUnit/maEligiblePropertyTax";
-  const group = page.group(field);
-  page
-    .enter("maComparisonPropertyBill", "4000")
-    .do({ type: "type", group, field, text: "900" })
-    .do({ type: "leave", group });
+  const box = page.box(field);
+  page.enter("maComparisonPropertyBill", "4000").late(box, "900");
   ends(page, household({ maComparisonPropertyBill: 4000 }));
   assert.deepEqual(page.open, {});
 });
@@ -384,10 +382,9 @@ test("care for a removed child doesn't return as another person's ($1,050)", () 
   for (const spouse of [false, true]) {
     const page = new Page(before);
     const id = page.addSpouse();
-    page.enter(care("child-1", "netExpenses"), "5000").remove("filingUnit/dependents/child-1");
-    // A late event from the box that has gone.
-    const late = { group: "person/child-1", field: care("child-1", "netExpenses") };
-    page.do({ type: "type", ...late, text: "5000" }).do({ type: "leave", group: late.group });
+    page.enter(care("child-1", "netExpenses"), "5000");
+    const box = page.box(care("child-1", "netExpenses"));
+    page.remove("filingUnit/dependents/child-1").late(box, "5000");
     if (spouse) page.enter(person(id, "grossAnnualWages"), "40000").enter(person(id, "age"), "40");
     else page.do({ type: "setStatus", status: "head-of-household" });
     ends(
@@ -666,9 +663,8 @@ test("somebody who was added stays unfinished while every box is blank", () => {
 
 test("an unfinished comparison bill ends when the owner starts renting", () => {
   const page = new Page(household()).type(bill, "2300");
-  const group = page.group(bill);
-  page.do({ type: "setTenure", tenure: "renter" }).do({ type: "type", group, field: bill, text: "13" });
-  page.do({ type: "leave", group });
+  const box = page.box(bill);
+  page.do({ type: "setTenure", tenure: "renter" }).late(box, "13");
   ends(page, household({ tenure: "renter" }));
   assert.deepEqual(page.open, {});
 });
