@@ -37,6 +37,8 @@ While working:
   were computed independently of the engine. Commit a verification note with reasoning, sources and calculations;
   never commit a cell-by-cell list anywhere. Keep commit messages short.
 - Add or update tests for what you change: reference tests for new data, unit tests for new engine programs.
+- Derive worksheets, check scripts and random-test models from the law, the page or the plan. Never take figures,
+  field lists or clearing rules from the code they check ([M12](../retros/milestone-12-part-7.md)).
 - For test-infrastructure PRs, report [comparable CI medians](retros.md#recording-ci-times) in the PR.
 - For UI work, check the page at 375 px, 430 px and desktop width, in light and dark mode
   (`npm run compare -- origin/main` shows what changed in text and control state).
