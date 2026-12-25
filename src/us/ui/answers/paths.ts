@@ -18,8 +18,7 @@ export class Refusal extends Error {}
 
 export const at = (...keys: string[]): Field =>
   keys.map(key => key.replaceAll("~", "~0").replaceAll("/", "~1")).join("/");
-const plainKey = (key: string) => (key.includes("~") ? key.replaceAll("~1", "/").replaceAll("~0", "~") : key);
-export const keysOf = (field: Field) => field.split("/").map(plainKey);
+export const keysOf = (field: Field) => field.split("/").map(key => key.replaceAll("~1", "/").replaceAll("~0", "~"));
 
 type Box = Record<string, unknown>;
 export const isBox = (value: unknown): value is Box =>

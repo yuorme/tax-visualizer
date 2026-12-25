@@ -410,7 +410,19 @@ test("a launch example's pension class goes back to unknown, not to blank", () =
   });
 });
 
-// Two that the wider random test found.
+// Three that the wider random test found.
+test("an entry refused because of a care claim outlasts a change to that claim", () => {
+  const page = new Page(withCare).do({ type: "move", home: "US-PA" });
+  const before = page.household;
+  const limit = "filingUnit/paScheduleDC/earnedIncomeLimit";
+  page.enter(limit, "500").enter(care("dependent-2", "netExpenses"), "3300");
+  assert.equal(page.read(limit), "500");
+  assert.equal(page.errors.length, 1);
+  ends(page, before, after => {
+    after.filingUnit.dependentCare = { persons: [{ personId: "dependent-2", ageAtCare: 7, netExpenses: 3300 }] };
+  });
+});
+
 test("a payment doesn't outlast the undone statement it waited for", () => {
   const before = household({ home: "US-DC", filingUnit: { dependents: [child("dependent-2", 7)] } });
   const page = new Page(before).do({ type: "add", what: "care", person: "dependent-2" });
