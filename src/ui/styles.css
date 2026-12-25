@@ -987,6 +987,9 @@ table.cmp .worse {
 .us-waiting {
   min-height: 100vh;
 }
+.us-waiting p {
+  margin: 0;
+}
 #us-view:focus {
   outline: none;
 }

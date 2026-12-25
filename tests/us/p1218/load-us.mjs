@@ -1,6 +1,6 @@
 // Run after npm run build: node tests/us/p1218/load-us.mjs [<part of a case name>]
 // The page asks for the US script only when the US view opens (#1218). A local server stands in for the published site,
-// so each case can hold, drop or replace that script. The last cases open the folder from disk.
+// so each case can hold, refuse or replace that script. The last cases open the folder from disk.
 import assert from "node:assert/strict";
 import { cpSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync } from "node:fs";
 import { createServer } from "node:http";
@@ -25,7 +25,8 @@ function restoreSite() {
   Object.assign(site, { html, asked: [], heads: 0, answer: ok, page: response => response.end(site.html) });
 }
 const ok = response => response.writeHead(200, { "content-type": "text/javascript" }).end(script);
-const drop = response => response.destroy();
+// The browser itself repeats a request whose connection drops, so an error answer keeps the counts exact.
+const fail = response => response.writeHead(503).end();
 const gone = response => response.writeHead(404).end();
 /** Holds the script until it is let go. */
 function hold() {
@@ -186,7 +187,7 @@ const cases = {
     await page.waitForTimeout(200);
     assert.deepEqual(await canadian(), before);
     assert.ok(await canada.isVisible());
-    site.answer = drop;
+    site.answer = fail;
     await toggle.click();
     await usReady();
     assert.equal(site.asked.length, 1);
@@ -218,7 +219,7 @@ const cases = {
   }) {
     await page.goto(address);
     await canadian();
-    site.answer = drop;
+    site.answer = fail;
     await toggle.click();
     await again.waitFor();
     assert.equal(
@@ -244,19 +245,19 @@ const cases = {
   },
   async "a failure after going back shows nothing, and a US link that fails can be tried again"(t) {
     const { page, toggle, again, status, canadian, waiting, usReady, copy } = t;
-    let fail;
+    let answer;
     site.answer = response => {
-      fail = () => response.destroy();
+      answer = () => fail(response);
     };
     await page.goto(address + usLink(draft), { waitUntil: "commit" });
     await waiting();
     await toggle.click();
     await canadian();
-    fail();
+    answer();
     await page.waitForFunction(() => !document.getElementById("us-script"));
     assert.ok(!(await status.isVisible()));
     assert.ok(await copy.isEnabled());
-    site.answer = drop;
+    site.answer = fail;
     await toggle.click();
     await again.waitFor();
     site.answer = ok;
@@ -333,9 +334,10 @@ const cases = {
     assert.equal(await page.inputValue("#us-wages-1"), "82,000");
   },
   async "older and unreadable links open what they always did"({ page, canadian, usReady, waiting, toggle }) {
-    await page.addInitScript(() =>
-      localStorage.setItem("taxcmp", JSON.stringify({ v: 3, year: 2026, home: "AB", people: [{ ord: 99999 }] })),
-    );
+    await page.addInitScript(() => {
+      if (location.protocol === "http:")
+        localStorage.setItem("taxcmp", JSON.stringify({ v: 3, year: 2026, home: "AB", people: [{ ord: 99999 }] }));
+    });
     await page.goto(`${address}#s=1&country=US&year=2026`);
     await usReady();
     assert.equal(await page.inputValue("#us-home"), "US-CA");
