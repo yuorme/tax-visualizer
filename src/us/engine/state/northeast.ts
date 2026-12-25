@@ -9,7 +9,7 @@ import { decimalSum } from "../wage-arithmetic.ts";
 import { netBenefits } from "./base/regions/ne/retirement.ts";
 import { roundShare } from "./federal-deduction/rounding.ts";
 import { missingPaLocalPension, paPensionTrials } from "./local-income.ts";
-import { nyInterior } from "./ny-tables.ts";
+import { maxNyInteriorSteps, nyInteriorWithin } from "./ny-tables.ts";
 
 export type PensionKey =
   | "ctPension"
@@ -35,7 +35,11 @@ export function nyPaymentWindow(a: FilingUnit["adults"][number], age: number) {
   if (a.age > Math.ceil(age) || (a.age === Math.ceil(age) && a.januaryFirstBirthday)) return "all";
   return "partial";
 }
-export function missingNyPayments(u: FilingUnit, inputs: JurisdictionInputs, age?: number) {
+function nyPrivatePay(a: FilingUnit["adults"][number]) {
+  return decimalSum(a.annualQualifyingPension ?? 0, -(a.nyExemptPension ?? 0), -(a.nyIneligiblePension ?? 0));
+}
+
+export function missingNyPayments(u: FilingUnit, inputs: JurisdictionInputs, age?: number, strict = true) {
   return (
     age !== undefined &&
     u.adults.some(
@@ -44,7 +48,7 @@ export function missingNyPayments(u: FilingUnit, inputs: JurisdictionInputs, age
         a.nyAfterBirthday === undefined &&
         (a.nyPension === "ordinary" || (!a.nyPension && inputs.ordinaryPrivatePension)) &&
         nyPaymentWindow(a, age) === "partial" &&
-        decimalSum(a.annualQualifyingPension, -(a.nyExemptPension ?? 0), -(a.nyIneligiblePension ?? 0)) > 0,
+        (!strict || nyPrivatePay(a) > 0),
     )
   );
 }
@@ -65,19 +69,56 @@ export function missingNyDisability(u: FilingUnit, age?: number) {
   return u.adults.some(a => possibleDisability(a, age) > 0);
 }
 
-export function missingNyOverlap(unit: FilingUnit, age?: number, pensionAge?: number) {
+export function missingNyOverlap(unit: FilingUnit, age?: number, pensionAge?: number, strict = true) {
   return (
     age !== undefined &&
-    unit.adults.some(
-      a =>
-        a.age < age &&
-        a.nyPension === "ordinary" &&
-        a.nyDisabilityLine5 &&
-        a.nyDisabilityOverlap === undefined &&
-        (pensionAge === undefined || nyPaymentWindow(a, pensionAge) !== "none") &&
-        a.nyAfterBirthday !== 0 &&
-        decimalSum(a.annualQualifyingPension ?? 0, -(a.nyExemptPension ?? 0), -(a.nyIneligiblePension ?? 0)) > 0,
-    )
+    unit.adults.some(a => {
+      if (!(a.age < age && a.nyPension === "ordinary" && a.nyDisabilityLine5 && a.nyDisabilityOverlap === undefined))
+        return false;
+      if (!strict) return true;
+      const window = pensionAge === undefined ? undefined : nyPaymentWindow(a, pensionAge);
+      return window !== "none" && !(window === "partial" && a.nyAfterBirthday === 0) && nyPrivatePay(a) > 0;
+    })
+  );
+}
+
+// Keep IT-201 table pricing independent of narrowed prompt guards so households completed by main never shift.
+export function nyUsesTables(u: FilingUnit, inputs: JurisdictionInputs, pensionAge?: number, disabilityAge?: number) {
+  return (
+    unresolvedPension(u, inputs, "nyPension") ||
+    missingNyPayments(u, inputs, pensionAge, false) ||
+    missingNyDisability(u, disabilityAge) ||
+    missingNyOverlap(u, disabilityAge, pensionAge, false)
+  );
+}
+
+export function nyBoundedTiming(data: JurisdictionData, unit: FilingUnit, fagi: number) {
+  const set = data.incomeTax.base;
+  const rule = set.status === "available" && set.programs.find(p => p.program === "ny-resident-base-v2");
+  if (!rule) return false;
+  const age = number(rule.params, "pension-age", "years");
+  const dis = number(rule.params, "disability-age-under", "years");
+  const excess = Math.max(0, Math.round(fagi) - number(rule.params, "disability-phaseout", "USD/year"));
+  const pay = unit.adults.map(a =>
+    a.age < dis && a.nyDisabilityLine5
+      ? (a.nyDisabilityPay ?? decimalSum(a.annualQualifyingPension ?? 0, -(a.nyExemptPension ?? 0)))
+      : 0,
+  );
+  const totalPay = decimalSum(...pay);
+  const allowed = Math.max(
+    0,
+    decimalSum(...unit.adults.map(a => (a.age < dis ? Math.round(a.nyDisabilityLine5 ?? 0) : 0)), -excess),
+  );
+  return unit.adults.some(
+    (a, i) =>
+      a.annualQualifyingPension &&
+      a.nyAfterBirthday === undefined &&
+      a.nyDisabilityOverlap !== undefined &&
+      (!a.nyPension || a.nyPension === "ordinary") &&
+      nyPaymentWindow(a, age) === "partial" &&
+      nyPrivatePay(a) > 0 &&
+      (a.nyDisabilityOverlap > 0 ||
+        (totalPay ? Math.round((allowed * pay[i]) / totalPay) : 0) > (a.nyIneligiblePension ?? 0)),
   );
 }
 
@@ -313,9 +354,10 @@ export function priceNortheast<T>(
     if (personal && u.maAdditionalIncome === undefined) claims.push("maAdditionalIncome");
   }
   const nyTrial = code === "US-NY" && (pension || payments || disability || overlap);
+  const nyTables = code === "US-NY" && nyUsesTables(u, inputs, nyAge, disabilityAge);
   const common: JurisdictionInputs = {
     ...inputs,
-    ...(nyTrial && { nyPensionTrial: true as const }),
+    ...((nyTrial || nyTables) && { nyPensionTrial: true as const }),
     northeastClaimBound: "common",
     ...(pension && { ordinaryPrivatePension: true }),
   };
@@ -375,11 +417,37 @@ export function priceNortheast<T>(
   let low = total(baseline.value, common),
     high = low;
   const endpoints: StateTaxBase[] = [];
+  let stepOverflow = false;
+  const incomplete = (): Covered<T> => {
+    const paths = [
+      ...(pension ? [key] : []),
+      ...(payments ? ["nyAfterBirthday"] : []),
+      ...(disability ? ["nyDisabilityLine5"] : []),
+      ...(overlap ? ["nyDisabilityOverlap"] : []),
+      ...(local ? ["paLocalTaxablePension"] : []),
+      ...(gross ? ["annualPropertyBill"] : []),
+      ...claims,
+    ];
+    return {
+      status: "incomplete",
+      gaps: paths.map(path => ({
+        path,
+        reason:
+          reasons[path] ??
+          (path === key ? "Identify the pension class (#696)" : `Confirm ${path} for the state return (#794)`),
+      })),
+    };
+  };
   function* alternatives(): Generator<JurisdictionInputs> {
     yield* variants.slice(1);
     if (nyTrial && endpoints.length === 2) {
-      for (const nyTrialSubtraction of nyInterior(data, endpoints[0], endpoints[1], !!u.dependentCare))
-        yield { ...common, nyTrialSubtraction };
+      const limit = nyBoundedTiming(data, u, endpoints[0].adjustedGrossIncome) ? maxNyInteriorSteps : Infinity;
+      const steps = nyInteriorWithin(data, endpoints[0], endpoints[1], !!u.dependentCare, limit);
+      if (!steps) {
+        stepOverflow = true;
+        return;
+      }
+      for (const nyTrialSubtraction of steps) yield { ...common, nyTrialSubtraction };
     }
     if (!gross || bill.status !== "available") return;
     // Line 2 fixes a minimum direct payment. Test the endpoints first, then
@@ -406,27 +474,9 @@ export function priceNortheast<T>(
     const value = total(result.value, j);
     low = Math.min(low, value);
     high = Math.max(high, value);
-    if (decimalSum(high, -low) > materiality.annualTaxUsd) {
-      const paths = [
-        ...(pension ? [key] : []),
-        ...(payments ? ["nyAfterBirthday"] : []),
-        ...(disability ? ["nyDisabilityLine5"] : []),
-        ...(overlap ? ["nyDisabilityOverlap"] : []),
-        ...(local ? ["paLocalTaxablePension"] : []),
-        ...(gross ? ["annualPropertyBill"] : []),
-        ...claims,
-      ];
-      return {
-        status: "incomplete",
-        gaps: paths.map(path => ({
-          path,
-          reason:
-            reasons[path] ??
-            (path === key ? "Identify the pension class (#696)" : `Confirm ${path} for the state return (#794)`),
-        })),
-      };
-    }
+    if (decimalSum(high, -low) > materiality.annualTaxUsd) return incomplete();
   }
+  if (stepOverflow) return incomplete();
   return baseline;
 }
 

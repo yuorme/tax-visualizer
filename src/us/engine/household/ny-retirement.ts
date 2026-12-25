@@ -6,8 +6,15 @@ import type { FederalData, JurisdictionData } from "../../data/schema.ts";
 import { covered, number, positive, program } from "../federal/parameters.ts";
 import { missingDisabilityWages } from "../federal/seniors.ts";
 import type { HouseholdJurisdictionResult } from "../household.ts";
-import { missingNyDisability, missingNyOverlap, missingNyPayments, unresolvedPension } from "../state/northeast.ts";
-import { nyInterior } from "../state/ny-tables.ts";
+import {
+  missingNyDisability,
+  missingNyOverlap,
+  missingNyPayments,
+  nyBoundedTiming,
+  nyUsesTables,
+  unresolvedPension,
+} from "../state/northeast.ts";
+import { maxNyInteriorSteps, nyInteriorWithin } from "../state/ny-tables.ts";
 import { decimalSum } from "../wage-arithmetic.ts";
 
 type Adult = FilingUnit["adults"][number];
@@ -116,26 +123,37 @@ function* combinations(recipients: Recipient[], interior?: EarnedRows) {
 
 function* stateReturns(
   data: JurisdictionData,
-  care: boolean,
+  unit: FilingUnit,
+  compare: boolean,
   facts: JurisdictionInputs,
   common: JurisdictionInputs,
   first: boolean,
   trial: (j: JurisdictionInputs) => Result,
+  budget: { left: number },
 ) {
-  if (first || !facts.nyPensionTrial) yield trial(common);
-  if (!facts.nyPensionTrial) return;
+  if (first || !compare) yield trial(common);
+  if (!compare) return;
   const exempt = trial({ ...facts, northeastPensionBound: "exempt" });
   yield exempt;
   const taxable = trial({ ...facts, northeastPensionBound: "taxable" });
   yield taxable;
   if (exempt.incomeTax.status !== "complete" || taxable.incomeTax.status !== "complete") return;
-  for (const nyTrialSubtraction of nyInterior(
+  const exemptBase = exempt.incomeTax.value.stateReturn.bases[0];
+  const taxableBase = taxable.incomeTax.value.stateReturn.bases[0];
+  const bounded = nyBoundedTiming(data, unit, exemptBase.adjustedGrossIncome);
+  const steps = nyInteriorWithin(
     data,
-    exempt.incomeTax.value.stateReturn.bases[0],
-    taxable.incomeTax.value.stateReturn.bases[0],
-    care,
-  ))
-    yield trial({ ...common, nyTrialSubtraction });
+    exemptBase,
+    taxableBase,
+    !!unit.dependentCare,
+    bounded ? budget.left : Infinity,
+  );
+  if (!steps) {
+    yield undefined;
+    return;
+  }
+  if (bounded) budget.left -= steps.length;
+  for (const nyTrialSubtraction of steps) yield trial({ ...common, nyTrialSubtraction });
 }
 
 // Keep a single signed range across both people, both payroll bases and every
@@ -163,18 +181,14 @@ export function priceNyRetirement(
   const set = data.incomeTax.base;
   const rule = set.status === "available" && set.programs.find(p => p.program === "ny-resident-base-v2");
   if (!rule) return;
-  const answers = covered(() =>
-    retirementAnswers(
-      unit,
-      inputs,
-      number(rule.params, "pension-age", "years"),
-      number(rule.params, "disability-age-under", "years"),
-    ),
-  );
+  const pensionAge = number(rule.params, "pension-age", "years");
+  const disabilityAge = number(rule.params, "disability-age-under", "years");
+  const answers = covered(() => retirementAnswers(unit, inputs, pensionAge, disabilityAge));
   if (answers.status === "incomplete") return answers;
   const { open, recipients } = answers.value;
   if (gross) open.add("annualPropertyBill");
-  if (!open.size) return;
+  const tables = nyUsesTables(unit, inputs, pensionAge, disabilityAge);
+  if (!open.size && !tables) return;
   // “No” does not specify how much sick pay was taxable. Keep the federal
   // coverage check even when blank line 5 would trigger a New York comparison.
   if (
@@ -194,9 +208,10 @@ export function priceNyRetirement(
   const facts: JurisdictionInputs = {
     ...inputs,
     northeastClaimBound: "common",
-    ...(state && { nyPensionTrial: true }),
+    ...(tables && { nyPensionTrial: true }),
   };
   const common = { ...facts, ...(open.has("nyPension") && { ordinaryPrivatePension: true }) };
+  const budget = { left: maxNyInteriorSteps };
   let baseline: Result | undefined;
   let low = 0,
     high = 0;
@@ -234,21 +249,13 @@ export function priceNyRetirement(
           const adults = pair.map(p => (j.northeastPensionBound === "exempt" ? p.exempt : p.adult));
           return price({ ...scenario, filingUnit: { ...unit, adults } }, { ...j, annualOwnerTax }, bases);
         };
-        for (const result of stateReturns(data, !!unit.dependentCare, facts, common, !baseline, trial)) {
-          if (result.tax.status === "incomplete") {
-            if (
-              result.incomeTax.status === "incomplete" &&
-              result.incomeTax.gaps.every(
-                g => g.path === "nyDisabilityLine5" && g.reason.startsWith("Enter IT-221 line 5"),
-              ) &&
-              !open.has("nyDisabilityLine5")
-            )
-              return {
-                status: "incomplete",
-                gaps: [...open].map(path => ({ path, reason: `${questions[path]} (#696)` })),
-              };
-            return { status: "complete", value: result };
-          }
+        for (const result of stateReturns(data, unit, state, facts, common, !baseline, trial, budget)) {
+          if (!result)
+            return {
+              status: "incomplete",
+              gaps: [...open].map(path => ({ path, reason: `${questions[path]} (#696)` })),
+            };
+          if (result.tax.status === "incomplete") return { status: "complete", value: result };
           baseline ??= result;
           // Within an EIC row the earned route for ACTC is flat or linear up
           // to its cap. Payroll can peak just before the next EIC row, the

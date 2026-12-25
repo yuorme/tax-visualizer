@@ -29,6 +29,24 @@ export function schoolReduction(params: Fields, schedule: Fields, income: number
         roundProduct(income - threshold, number(params, "excess-reduction", "fraction"));
 }
 
+export const maxNyInteriorSteps = 16;
+
+// Bounded timing comparisons cap interior pricings by table-step count so each run stays under 50 ms.
+export function nyInteriorWithin(
+  data: JurisdictionData,
+  exempt: StateTaxBase,
+  taxable: StateTaxBase,
+  care: boolean,
+  limit = maxNyInteriorSteps,
+) {
+  const steps: number[] = [];
+  for (const sub of nyInterior(data, exempt, taxable, care)) {
+    if (steps.length >= limit) return;
+    steps.push(sub);
+  }
+  return steps;
+}
+
 // The two recipients' feasible shares add to a single interval on IT-201.
 // Within a pair of table rows the only downward step as taxable income rises
 // is the rounded school reduction. Visit both sides of each change. Where
