@@ -9,13 +9,13 @@ import { compareBlockers } from "../../../src/us/publication/check.ts";
 import { launchInputPaths } from "../../../src/us/publication/inputs.ts";
 
 const root = path.resolve(import.meta.dirname, "../../..");
-// The Household, Home, Driving and Retirement editors, and the country editor that builds the US scenario.
+// The Household, Home, Driving and Retirement editors, and the US view that opens them.
 export const editorFiles = [
   "src/us/ui/wages/editor.ts",
   "src/us/ui/wages/fields.ts",
   "src/us/ui/topics/editor.ts",
   "src/us/ui/topics/fields.ts",
-  "src/ui/country/switcher.ts",
+  "src/us/ui/page.ts",
 ];
 // Fields no control asks for: adult and dependent ids are record keys the editor assigns, and
 // eligibleForFilingStatus is z.literal(true) in src/us/contracts/household.ts.

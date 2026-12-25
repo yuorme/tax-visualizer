@@ -75,6 +75,7 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run build
+      - run: npm run size
       - run: npm run e2e:inventory
 
   node-tests-1:

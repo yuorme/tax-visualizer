@@ -1,9 +1,9 @@
 import regions from "virtual:us/regions";
-import { bindChartKeys } from "../../../ui/chart.ts";
+import { bindChartKeys } from "../../../ui/chart-keys.ts";
 import { jurisdictionNames } from "../../../ui/country/jurisdiction-names.ts";
 import { $, must, qs } from "../../../ui/dom.ts";
-import { hideTip } from "../../../ui/tooltips.ts";
 import type { Jurisdiction } from "../../contracts/values.ts";
+import { shell } from "../shell.ts";
 import type { TopicEstimate } from "../topics/estimate.ts";
 import { type Region, regionSchema } from "../topics/view.ts";
 import css from "./regions.css" with { type: "text" };
@@ -44,7 +44,7 @@ export function regionChart(root: HTMLElement, select: (region: Region) => void)
   bindChartKeys(plot);
 
   function clear(message: string) {
-    if (plot.querySelector('[aria-describedby="tip"]')) hideTip();
+    if (plot.querySelector('[aria-describedby="tip"]')) shell().hideTip();
     plot.replaceChildren();
     status.textContent = message;
   }

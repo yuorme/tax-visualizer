@@ -388,6 +388,7 @@ test("the local US check runs Node and inventory checks without launching browse
     "npm run typecheck",
     "npm run test:shard -- all us",
     "npm run build",
+    "npm run size",
     "npm run e2e:inventory",
   ]);
 });
@@ -731,7 +732,14 @@ const appScopes = ["us", ...browserScopes];
 const allScopes = ["docs", "labeler", ...appScopes];
 const scopeCommand = "node scripts/check-scope.mjs --event";
 const docsCommand = "node scripts/check-docs.mjs";
-const staticCommands = ["npm ci", "npm run lint", "npm run typecheck", "npm run build", "npm run e2e:inventory"];
+const staticCommands = [
+  "npm ci",
+  "npm run lint",
+  "npm run typecheck",
+  "npm run build",
+  "npm run size",
+  "npm run e2e:inventory",
+];
 const labelerCommand = "node --import tsx --test tests/needs-human.test.ts";
 const firstShardCommand = `if [[ "$TEST_SCOPE" == labeler ]]; then
   ${labelerCommand}

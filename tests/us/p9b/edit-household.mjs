@@ -1,4 +1,4 @@
-// Run against the single-file build. Amounts use P8b and the independent schedules in p9b.md, p1181.md and p1182-ky.md.
+// Run against the build. Amounts use P8b and the independent schedules in p9b.md, p1181.md and p1182-ky.md.
 import assert from "node:assert/strict";
 import { globSync, mkdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -120,12 +120,28 @@ async function oregonLocalRow(page, open, fits) {
   await open(single);
   await check("#us-estimate", "$1,232");
   const field = page.locator("#us-topic-countyEffectivePercentOfGross");
-  assert.equal(await field.textContent(), "Estimated tax $1,231.97");
+  assert.equal(await field.textContent(), "Estimated tax $1,232.36");
   const tip = page.getByRole("button", { name: "About county effective % of gross wages" });
   assert.match(await tip.getAttribute("data-tip"), /Most Oregonians pay neither/);
+  const checkCity = async root => {
+    const cityLine = page.locator(`${root} [data-line="city-income"]`);
+    const cityText = await cityLine.textContent();
+    assert.ok(cityText.startsWith("$62 · Default · "), cityText);
+    assert.match(cityText, /Portland’s Arts Education Tax applies in Portland/);
+    assert.match(cityText, /Eugene’s 0\.44% payroll tax applies in Eugene/);
+    const citySource = page.locator(root).getByRole("button", { name: "Source for city income tax" });
+    assert.match(await citySource.getAttribute("data-tip"), /Chapter 6\.10|Arts Education/);
+    await fits();
+  };
+  await checkCity("#us-estimate");
+  const cityField = page.locator("#us-topic-cityEffectivePercentOfGross");
+  assert.equal(await cityField.textContent(), "Estimated tax $62.29");
+  const cityTip = page.getByRole("button", { name: "About city effective % of gross wages" });
+  assert.match(await cityTip.getAttribute("data-tip"), /Most Oregonians pay neither/);
   await open({ ...single, home: "US-CA" });
   await page.selectOption("#us-destination", "US-OR");
   await check("#us-comparison", "$1,213");
+  await checkCity("#us-comparison");
 }
 
 async function householdLocalRows(page, open, fits) {

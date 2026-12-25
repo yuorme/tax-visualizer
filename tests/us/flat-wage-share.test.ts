@@ -85,6 +85,9 @@ const LOW_INCOME_ZEROS: Readonly<Record<string, readonly string[]>> = {
   "US-OR local-income/county-income": SLOTS.filter(
     slot => wageOf(slot) <= 75_000 || (slot.startsWith("joint") && wageOf(slot) === 150_000),
   ),
+  // Portland Arts Tax ($20,000 single / $40,000 joint OR taxable income) and Eugene payroll tax
+  // (exempt at or below Oregon's $31,304 H1 / $32,344 H2 full-time minimum wage).
+  "US-OR local-income/city-income": BELOW_STANDARD_DEDUCTION,
 };
 
 /** Every line that must appear, with the households where it must be $0. It must be positive for all others. */
@@ -113,8 +116,6 @@ const OPEN_FINDINGS: readonly Finding[] = [
   ["US-AL local-income/city-income", 1006, 0.10738523976485667], // Wage bases; #1024 covers the city weights.
   ["US-AL local-income/county-income", 1024, 0.001599818836114466], // Macon County's weight.
   ["US-DE local-income/city-income", 1183, 0.0866926049481486], // Wilmington's wage base.
-  // Portland Arts Tax and Eugene payroll tax. The fix adds low-income zeros.
-  ["US-OR local-income/city-income", 1203, 0.02829766851538731],
 ];
 
 const flatWageLinesSchema = z.object({

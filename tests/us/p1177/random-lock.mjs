@@ -7,13 +7,12 @@
 // Arguments: first seed, sequences, another build's path, and the path of a build to look the totals up in. CI plays
 // seeds 1-20. After changing the lock, reloads or identities play more by hand: random-lock.mjs 1 320 (12 minutes).
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { chromium } from "playwright";
-import { BUILT_HTML, openPage, PAGE_URL } from "../../e2e/page.mjs";
+import { BUILT_HTML, openPage, PAGE_URL, readBuild, serveBuild } from "../../e2e/page.mjs";
 
 const [first = "1", sequences = "20", path, reference] = process.argv.slice(2);
-const html = path ? readFileSync(path, "utf8") : BUILT_HTML;
-const referenceHtml = reference ? readFileSync(reference, "utf8") : html;
+const html = path ? readBuild(path) : BUILT_HTML;
+const referenceHtml = reference ? readBuild(reference) : html;
 
 function randomFrom(seed) {
   let state = seed;
@@ -856,11 +855,7 @@ try {
         hasTouch: true,
         reducedMotion: "reduce",
       });
-      await context.route("**/*", route =>
-        route.request().url() === PAGE_URL
-          ? route.fulfill({ contentType: "text/html; charset=utf-8", body: html })
-          : route.abort("blockedbyclient"),
-      );
+      await serveBuild(context, html);
       await context.addInitScript(() => {
         if (!navigator.clipboard) Object.defineProperty(navigator, "clipboard", { value: {} });
       });

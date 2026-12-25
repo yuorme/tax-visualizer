@@ -83,3 +83,121 @@ or-resident-base:
         value: 1.5
         unit: percent
         evidence: *pfa
+  or-resident-city-v1:
+    fields:
+      rule: >-
+        Portland Arts Education and Access Income Tax (PCC Chapter 6.10, Ordinance 192185) taxes residents aged 18+
+        at $50 per adult ($50 single/MFS/HoH/QSS, $100 MFJ) when Oregon taxable income after dependent deductions
+        (PCC 6.10.140: one HHS poverty guideline step per dependent for single/MFS, half step for MFJ/HoH/QSS)
+        exceeds $20,000 (single/MFS) or $40,000 (MFJ/HoH/QSS). Eugene Community Safety Payroll Tax (Ordinance 20616,
+        EC 3.720–3.738) taxes employees working in Eugene at 0.44% of ORS Chapter 316 subject wages (gross minus
+        pre-tax deductions), exempting minimum-wage workers ($15.05/hr Jan–Jun 2026, $15.55/hr Jul–Dec 2026;
+        2,080 hours/yr cutoffs $31,304 and $32,344 under even monthly pay; the 0.30% tier at $15.00/hr is obsolete
+        in 2026). See docs/verification/2026/us/p1203-or.md.
+      portland-arts-per-adult:
+        status: available
+        value: 50
+        unit: USD/year
+        evidence: &arts
+          sources: [p1203-or-pcc-6-10, p4-w-or-arts, p1203-or-arts-exemptions]
+          vintage: "2026"
+          basis: published
+          estimated: false
+      portland-arts-minimum-age:
+        status: available
+        value: 18
+        unit: years
+        evidence:
+          sources: [p1203-or-pcc-6-10, p1203-or-arts-lic1111]
+          vintage: "2026"
+          basis: published
+          estimated: false
+      portland-arts-threshold:
+        fields:
+          single:
+            status: available
+            value: 20000
+            unit: USD/year
+            evidence: *arts
+          joint:
+            status: available
+            value: 40000
+            unit: USD/year
+            evidence: *arts
+      portland-arts-dependent-step:
+        status: available
+        value: 5680
+        unit: USD/year
+        evidence:
+          sources: [p1203-or-pcc-6-10, p4-w-or-fpl-2026]
+          vintage: "2026"
+          basis: published
+          estimated: false
+      portland-arts-dependent-multiplier:
+        fields:
+          single:
+            status: available
+            value: 1
+            unit: multiplier
+            evidence: *arts
+          joint:
+            status: available
+            value: 0.5
+            unit: multiplier
+            evidence: *arts
+      eugene-rate:
+        status: available
+        value: 0.44
+        unit: percent
+        evidence: &eugene
+          sources: [p4-w-or-eugene, p4-w-or-eugene-guide]
+          vintage: "2026"
+          basis: published
+          estimated: false
+      eugene-full-time-hours:
+        status: available
+        value: 2080
+        unit: count
+        evidence:
+          sources: [p4-w-or-eugene, p4-w-or-eugene-guide, p1203-or-boli-minwage]
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: >-
+            Annualize Oregon's hourly Standard minimum wage (ORS 653.025) at full-time 40 hours/week × 52 weeks/year
+            = 2,080 hours/year to match Eugene's pay-period gross-wage exemption cutoffs ($31,304 Jan–Jun,
+            $32,344 Jul–Dec 2026).
+      eugene-periods:
+        - fields:
+            minimum-wage:
+              status: available
+              value: 15.05
+              unit: USD
+              evidence: &boli
+                sources: [p1203-or-boli-schedule, p1203-or-boli-minwage]
+                vintage: "2026"
+                basis: published
+                estimated: false
+            share-of-year:
+              status: available
+              value: 0.5
+              unit: fraction
+              evidence: &eugeneHalf
+                sources: [p4-w-or-eugene-guide, p1203-or-boli-schedule]
+                vintage: "2026"
+                basis: derived
+                estimated: true
+                derivation: >-
+                  Assumes full-year work with even monthly pay (6 of 12 months Jan–Jun 2026 and 6 of 12 months
+                  Jul–Dec 2026) and no overtime.
+        - fields:
+            minimum-wage:
+              status: available
+              value: 15.55
+              unit: USD
+              evidence: *boli
+            share-of-year:
+              status: available
+              value: 0.5
+              unit: fraction
+              evidence: *eugeneHalf

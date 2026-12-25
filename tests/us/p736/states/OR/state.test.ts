@@ -172,8 +172,8 @@ test("OR preserves the West cells and corrects only the reviewed employee line i
       id,
     );
     assert.equal(matched.state_income_tax, statewide.state_income_tax, id);
-    // West re-prices state withholding. A $1 difference affects only uncapped singles.
-    const saving = profile === "single-high-itemizing" ? (tenure === "owner" ? "0.3164" : "0.3204") : "0.0000";
+    // West re-prices state withholding. A $1 difference at 32% affects only uncapped singles.
+    const saving = profile === "single-high-itemizing" ? "0.3203" : "0.0000";
     assert.equal((amount(statewide, "income_tax") - amount(matched, "income_tax")).toFixed(4), saving, id);
     assert.equal(run.worstPayrollProgram.toFixed(3), gap.toFixed(3), id);
     assert.equal(run.attribution, gap > tolerance ? "or-leave" : "", id);

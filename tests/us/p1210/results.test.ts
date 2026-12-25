@@ -1,9 +1,7 @@
 // Page step 13 (#1210): every state's result by type of tax, with its credits, questions and status.
 import assert from "node:assert/strict";
 import test from "node:test";
-import { runInNewContext } from "node:vm";
-import { build } from "esbuild";
-import { countryModules, loadUsBuild } from "../../../scripts/build.ts";
+import { buildUsScript } from "../../../scripts/build.ts";
 import { amounts, check, data, finished, price, priced } from "../../../scripts/us/test-fixtures/state-result.ts";
 import { parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
 import { jurisdictionSchema } from "../../../src/us/contracts/values.ts";
@@ -331,15 +329,8 @@ test("a Maine total recovered from an old link's care split is the one sent", ()
 });
 
 test("the built worker withholds DC and sends plain data", async () => {
-  const us = loadUsBuild(data);
-  const { outputFiles } = await build({
-    stdin: { contents: 'import worker from "virtual:us/worker"; inspect(worker);' },
-    plugins: [await countryModules(us)],
-    bundle: true,
-    write: false,
-  });
-  let source = "";
-  runInNewContext(outputFiles[0].text, { inspect: (text: string) => (source = text) });
+  // Without a document, the US script is its own calculator.
+  const { text: source } = await buildUsScript(data);
   type Reply = { answer?: { states: StateResult[] }; error?: string };
   const reply = await new Promise<Reply>(resolve => {
     const self = { postMessage: (message: Reply) => resolve(structuredClone(message)), onmessage: undefined };
