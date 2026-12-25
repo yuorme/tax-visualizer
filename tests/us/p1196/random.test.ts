@@ -9,27 +9,46 @@ import * as store from "../../../src/us/ui/answers/store.ts";
 import { run } from "./random.ts";
 
 /**
- * The random test of docs/us-ui-plan.md, appendix E: 100,000 steps in CI, in well under a minute. For a longer run:
+ * The random test of docs/us-ui-plan.md, appendix E: 100,000 steps in CI. For a longer run, or another one:
  *
- *   ANSWER_STEPS=1000000 node --import tsx --test tests/us/p1196/random.test.ts
+ *   ANSWER_STEPS=1000000 ANSWER_SEED=2 node --import tsx --test tests/us/p1196/random.test.ts
  *
- * A failure prints the shortest sequence of steps that still goes wrong, in the names of model.ts.
+ * A failure prints a shorter sequence of steps that still goes wrong, in the names of model.ts.
  */
-const seed = 1196;
+const seed = Number(process.env.ANSWER_SEED ?? 1196);
 const steps = Number(process.env.ANSWER_STEPS ?? 100_000);
 
 test(`${steps.toLocaleString("en-US")} random edits, reloads and link opens agree with the simpler model`, () => {
-  const { failure, taken } = run(store, seed, steps);
+  const { failure, taken, missing } = run(store, seed, steps);
   assert.equal(failure, undefined, `\n${failure}`);
   for (const [step, count] of Object.entries(taken)) assert.ok(count > steps / 1000, `${step} was hardly tried`);
-  assert.equal(Object.keys(taken).length, 22);
+  assert.equal(Object.keys(taken).length, 23);
+  // Every question of facts.ts was answered, and that answer ended for each of its reasons.
+  assert.deepEqual(missing, []);
 });
 
+type File = "store" | "owners" | "paths" | "saves" | "table";
 const answersDir = path.resolve(import.meta.dirname, "../../../src/us/ui/answers");
-/** Each fault changes one place in the store: [what goes wrong, file, original, faulty]. */
-const faults: [string, "store" | "paths" | "saves", string, string][] = [
+const ends = '  const { name = "", ends = [] } = entryOf(field) ?? {};\n';
+/** `about` is a question the fault needs, so its run can start at the first tab with that card. */
+type Fault = [name: string, file: File, original: string, faulty: string, about?: string];
+/** A fault in which one kind of answer never ends. */
+const keep = (name: string, kept: string): Fault => [
+  name,
+  "owners",
+  ends,
+  `${ends}  if (/${kept}/.test(field)) return false;\n`,
+  kept.split("|")[0],
+];
+/** Each fault changes one place in the store. */
+const faults: Fault[] = [
   // The nine from appendix E.
-  ["drop a keystroke", "store", "{ [field]: text }", "{ [field]: text.length > 3 ? text.slice(0, -1) : text }"],
+  [
+    "drop a keystroke",
+    "store",
+    "{ [action.box.field]: action.text }",
+    "{ [action.box.field]: action.text.length > 3 ? action.text.slice(0, -1) : action.text }",
+  ],
   ["reuse a row", "paths", "tree.rows[at(...above)]?.splice(place, 1);", "tree.rows[at(...above)]?.pop();"],
   [
     "reorder commits",
@@ -40,10 +59,10 @@ const faults: [string, "store" | "paths" | "saves", string, string][] = [
   [
     "lose a finished child",
     "store",
-    "  if (tab.drafts.revision === tab.snapshot.revision)",
+    "  if (isWhole(state.snapshot, tab.drafts))",
     "  if (Object.keys(tab.drafts.open).some(group => group.startsWith('person/dependent')))\n" +
       "    state.snapshot.household.filingUnit.dependents.pop();\n" +
-      "  if (tab.drafts.revision === tab.snapshot.revision)",
+      "  if (isWhole(state.snapshot, tab.drafts))",
   ],
   [
     "delete on a view change",
@@ -78,19 +97,17 @@ const faults: [string, "store" | "paths" | "saves", string, string][] = [
     "if (false && sorted",
   ],
   ["rule 3: give out an id again", "store", "[tab?.snapshot, tab?.drafts, device]", "[tab?.snapshot, device]"],
-  [
-    "rule 3: keep the text of somebody who has gone",
-    "store",
-    "settle(forget(accept(state, next), isGone))",
-    "settle(accept(state, next))",
-  ],
-  ["rule 3: keep the old bill's version", "store", "  next.bills = raise(next.bills, [state]);\n", ""],
+  ["rule 3: keep the text of what has gone", "store", "&& !isGone(field, text);", ";"],
+  ["rule 3: keep an unfinished row that has gone", "store", 'isGone(group.slice("row/".length), "")', "false"],
+  ["rule 3: let an entry name somebody who left", "store", 'change.left.has(personOf(field) ?? "") ||', ""],
+  ["rule 3: listen to an old box", "store", " || now.of !== box.of", ""],
+  ["rule 3: keep the old bill's version", "store", "next.bills = raise(next.bills, owners.endedBills(change));", ""],
   ["rule 4: an empty section says No", "paths", "if (name && !kept.has(name)", "if (name === '' && !kept.has(name)"],
   [
     "rule 5: a move drops other cards' entries",
     "store",
-    '    field === "home" ||\n    (from',
-    '    !within(field, "home") ||\n    (from',
+    'choose(state, "home", action.home)',
+    'choose(withOpen(state, {}), "home", action.home)',
   ],
   ["rule 6: put the old answer back in a refused box", "store", "[group]: { ...open, error: error.message }", ""],
   ["rule 7: forget the unfinished on reload", "store", "state.drafts.open = tab.drafts.open;", "state.notice = '';"],
@@ -106,12 +123,66 @@ const faults: [string, "store" | "paths" | "saves", string, string][] = [
     "assumed.map(field => names.get(field))",
     "[].map(field => names.get(field))",
   ],
+  [
+    "keep the class of a pension that was cleared after it",
+    "store",
+    "!after(field).some(later => owners.isRuledOut(next, field, later))",
+    "field",
+  ],
+  ["accept more taxable Social Security than the page allows", "store", "maxTaxableRate)", "undefined)", "taxable"],
+  // The five and the fourteen that survived the first version of this test (reviews of #1197).
+  [
+    "drop 25 on the way to a wage",
+    "store",
+    "{ [action.box.field]: action.text }",
+    "{ [action.box.field]: action.text === '25' ? '' : action.text }",
+  ],
+  ["ignore unfinished text in read", "store", 'drafts.open[groupOf(snapshot, field) ?? ""]?.text ?? {}', "{}"],
+  [
+    "forget that a child's Social Security number was assumed",
+    "store",
+    "field => !open.touched.includes(field) && !within(field, care)",
+    "field => !open.touched.includes(field) && !within(field, care) && !/dependents.*Ssn/.test(field)",
+  ],
+  keep("keep DC's split of the rent", "rentShare"),
+  keep("keep Maine's deferred tax", "meDeferredTax"),
+  keep("keep the Oregon hours of somebody who left", "orWbfHours"),
+  keep("keep the Missouri pension of somebody who left", "moPensions"),
+  keep("keep the Pennsylvania relationship of somebody who left", "paDescendant"),
+  keep("keep somebody who left as the premium payer", "defaultPremiumPayerId"),
+  keep("keep somebody who left on DC's disability list", "dcDisabilityClaimants"),
+  keep("keep DC's Schedule N after its claimant left", "dcScheduleN"),
+  keep("keep the deemed months of somebody who left", "deemedEarningsMonths"),
+  [
+    "keep New Jersey's relief with a new bill",
+    "table",
+    '"bill:home propertyReliefAlreadyIncluded=yes|"',
+    '"nobill:home propertyReliefAlreadyIncluded=yes|"',
+    "njEmbeddedRelief",
+  ],
+  [
+    "lose the older Kansas receipt",
+    "store",
+    '  "homeOverrides/ksHomestead/federalEitcReceived": "filingUnit/ksFederalEitcReceived",\n',
+    "",
+    "ksFederalEitcReceived",
+  ],
+  keep("keep the facts about Kansas's refund without its bill", "ksPriorYearRefund|ksRefundAdvance"),
+  keep("keep Pennsylvania's rent facts after a purchase", "landlordPaid|supplementalCity|qualifyingRentPaid"),
+  keep("keep New York's rent facts after a purchase", "nyTaxableRental|nyResidenceMonths"),
+  keep("keep Oklahoma's property claim after a sale", "okPropertyClaim"),
+  [
+    "keep a single filer's care for themselves",
+    "owners",
+    "if (was.adults.length > 1 && now.adults.length < 2)",
+    "if (false)",
+  ],
 ];
 
 test("the random test catches each deliberate fault", async t => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "answers-"));
   t.after(() => fs.rmSync(dir, { recursive: true }));
-  for (const [i, [name, file, original, faulty]] of faults.entries())
+  for (const [i, [name, file, original, faulty, about]] of faults.entries())
     await t.test(name, async t => {
       const outfile = path.join(dir, `${i}.mjs`);
       await build({
@@ -124,7 +195,12 @@ test("the random test catches each deliberate fault", async t => {
         plugins: [
           {
             name: "fault",
-            setup({ onLoad }) {
+            setup({ onLoad, onResolve }) {
+              // Everything outside the store is the real thing.
+              onResolve({ filter: /^zod$|^\.\.\// }, ({ path: name, resolveDir }) => ({
+                path: name === "zod" ? import.meta.resolve(name) : pathToFileURL(path.resolve(resolveDir, name)).href,
+                external: true,
+              }));
               onLoad({ filter: new RegExp(`answers/${file}\\.ts$`) }, ({ path }) => {
                 const parts = fs.readFileSync(path, "utf8").split(original);
                 assert.equal(parts.length, 2, `the store has the original of "${name}" once`);
@@ -134,8 +210,8 @@ test("the random test catches each deliberate fault", async t => {
           },
         ],
       });
-      const { failure, length } = run(await import(pathToFileURL(outfile).href), seed, 30_000);
+      const { failure, length } = run(await import(pathToFileURL(outfile).href), seed, 30_000, about);
       assert.ok(failure, `nothing noticed "${name}"`);
-      t.diagnostic(`${name}: caught, ${length} steps\n${failure}`);
+      t.diagnostic(`${name}: caught, ${length} steps\n${failure.slice(0, 1500)}`);
     });
 });

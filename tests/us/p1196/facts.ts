@@ -831,7 +831,8 @@ export const cards: Card[] = [
   {
     home: "US-KS",
     couple: true,
-    given: homeBill,
+    // The receipt as older links have it.
+    given: { ...homeBill, "homeOverrides/ksHomestead/federalEitcReceived": 800 },
     asks: {
       "filingUnit/ksFederalEitcReceived": "",
       "homeOverrides/annualPropertyBill": "tenure",
@@ -859,7 +860,7 @@ export const cards: Card[] = [
     },
   },
   {
-    // An older link's receipt, which moves to the shared answer when its section goes.
+    // This receipt moves to the shared answer when its section goes.
     unasked: true,
     home: "US-KS",
     asks: { "homeOverrides/ksHomestead/federalEitcReceived": "nobill:home /filingUnit/ksFederalEitcReceived!" },

@@ -20,7 +20,7 @@ type Step =
   | { do: "save" | "back" | "visit"; name: string }
   | { do: "reload" | "newTab" | "ask" }
   | { do: "view"; to: string }
-  | { do: "reply"; total: number; quality: number };
+  | { do: "reply"; total: number; quality: number; rate: number };
 type Store = typeof Answers;
 
 // ---- The household a card is about, in the page's own form ------------------------------------------------------------
@@ -130,7 +130,8 @@ class Pair {
   asked?: { request: Answers.Request; version: number };
   loads = 0;
   openedRows = 0;
-  checked = -1;
+  /** What was compared last. Neither side changes a household in place. */
+  checked: { version?: number; household?: UsScenario } = {};
   /** Every box is read after each accepted change, and now and then in between. */
   until = 1;
   constructor(
@@ -215,13 +216,14 @@ class Pair {
     this.shown = [];
     this.asked = undefined;
     this.model.limits = undefined;
+    this.model.rate = undefined;
   }
 
   /** The page asks owners for other states' bills, and never for a second one for their own state. */
   shows(box: string) {
     const { home, tenure } = this.model.saved;
     const state = /^(..)ComparisonPropertyBill$/.exec(box)?.[1].toUpperCase();
-    return !(state && (tenure === "renter" || home === `US-${state}`)) && m.identity(this.model, box) !== undefined;
+    return !(state && (tenure === "renter" || home === `US-${state}`)) && m.isThere(this.model, box);
   }
   get late() {
     return this.shown.filter(old => old.identity !== m.identity(this.model, old.name));
@@ -330,9 +332,13 @@ class Pair {
       case "reply": {
         if (!this.asked) return;
         const { request, version } = this.asked;
-        const { total, quality } = step;
-        this.send({ type: "reply", request, view: this.view, maineCare: { total, possibleQuality: quality } });
-        return m.reply(model, version, request.view === this.view, total, quality);
+        const { total, quality, rate } = step;
+        const answer = {
+          maineCare: { total, possibleQuality: quality },
+          limits: { socialSecurityMaxTaxableRate: rate },
+        };
+        this.send({ type: "reply", request, view: this.view, ...answer });
+        return m.reply(model, version, request.view === this.view, total, quality, rate);
       }
     }
   }
@@ -354,8 +360,10 @@ class Pair {
       isDeepStrictEqual(actual, expected)
         ? undefined
         : `${name}\n    store: ${JSON.stringify(actual)}\n    model: ${JSON.stringify(expected)}`;
-    const opened = this.checked === model.version ? undefined : store.readLink(store.linkOf(snapshot));
-    this.checked = model.version;
+    const isChanged = this.checked.version !== model.version;
+    const isNew = isChanged || this.checked.household !== snapshot.household;
+    const opened = isChanged ? store.readLink(store.linkOf(snapshot)) : undefined;
+    this.checked = { version: model.version, household: snapshot.household };
     const assumed = [...model.saved.assumed].map(box => assumedFields[box] ?? this.field(box));
     const open = [...model.open].map(([group, { text, left }]) => [
       this.group(group),
@@ -373,7 +381,7 @@ class Pair {
       box => shownIn(box) !== this.text(box, m.read(model, box)),
     );
     return (
-      show("household", snapshot.household, this.household()) ??
+      (isNew ? show("household", snapshot.household, this.household()) : undefined) ??
       show("unfinished", unfinished, open) ??
       show("assumed", snapshot.assumed.toSorted(), assumed.toSorted()) ??
       show(
@@ -457,6 +465,10 @@ function textsFor(pair: Pair, box: string): string[] {
 }
 
 const pairOf = (box: string, reason: string) => `${m.placeOf(box).replace(/\/#$/, "")} ${reason}`;
+const reasonsOf = (name: string) =>
+  [...m.reasonsAt(m.placeOf(name))].flatMap(reason =>
+    m.twoWays.test(reason) ? [reason, `${reason}, replaced`] : [reason],
+  );
 /** Every answer on a card with everything that ends it, which a full run has to try. */
 function endings(cards: readonly Card[]): Set<string> {
   const found = new Set<string>();
@@ -477,8 +489,9 @@ function endings(cards: readonly Card[]): Set<string> {
 }
 
 /** Steps that make something happen to an answer for one of its reasons. */
-function plan(pair: Pair, box: string, reason: string, pick: <T>(list: readonly T[]) => T, count: number): Step[] {
+function plan(pair: Pair, box: string, ending: string, pick: <T>(list: readonly T[]) => T, count: number): Step[] {
   const { saved } = pair.model;
+  const [reason, isReplaced] = ending.split(", ");
   const person = m.ownerOf(box);
   const enter = (box: string, text: string): Step => ({ do: "enter", box, text });
   const pension = `${m.start.adult(person ?? "a1")}/annualQualifyingPension`;
@@ -492,7 +505,7 @@ function plan(pair: Pair, box: string, reason: string, pick: <T>(list: readonly 
     state === "home" || saved.home === `US-${state}` ? m.homeBill : `${state.toLowerCase()}ComparisonPropertyBill`;
   const [, no, state] = /^(no)?bill:(\w+)$/.exec(reason) ?? [];
   if (state && !saved.answers.has(billBox(state))) return [enter(billBox(state), "2300")];
-  if (state) return [no || pick([true, false]) ? { do: "clear", box: billBox(state) } : enter(billBox(state), "4100")];
+  if (state) return [no || !isReplaced ? { do: "clear", box: billBox(state) } : enter(billBox(state), "4100")];
   if (reason.startsWith("moved:")) return [{ do: "move", to: `US-${reason.slice("moved:".length)}` }];
   const other = /^([^!?=]*?[^!?=0]|[^!?=]*)(!|\?|0|=)(.*)$/.exec(reason);
   if (other) {
@@ -515,7 +528,7 @@ function plan(pair: Pair, box: string, reason: string, pick: <T>(list: readonly 
     care: () => [{ do: "removeCare", name: person ?? "c1" }],
     person: () => (person?.startsWith("a") ? [single] : [{ do: "remove", name: person ?? "c1" }]),
     leaver: () => [single],
-    payment: () => [enter(pension, pick(["9500", "12000", "0"]))],
+    payment: () => [enter(pension, pick(isReplaced ? ["9500", "12000"] : ["", "0"]))],
     pension: () => [enter(pension, pick(["", "0"]))],
     payers: () => [enter(`homeOverrides/dcScheduleH/eligibleClaimantIds/${pick(saved.adults)}`, "no")],
     federalclaim: () => [{ do: "addCare", name: "c1" }, enter(`${m.start.care("c1")}/netExpenses`, "3000")],
@@ -527,7 +540,11 @@ function plan(pair: Pair, box: string, reason: string, pick: <T>(list: readonly 
 /** Fill in every box that counts together with this one, or only this one. */
 function fill(pair: Pair, name: string, pick: <T>(list: readonly T[]) => T, count: number): Step[] {
   if (name === m.star5)
-    return [{ do: "ask" }, { do: "reply", total: 6000, quality: 3000 }, { do: "enter", box: name, text: "2300" }];
+    return [
+      { do: "ask" },
+      { do: "reply", total: 6000, quality: 3000, rate: 0.85 },
+      { do: "enter", box: name, text: "2300" },
+    ];
   const group = m.groupOf(pair.model, name);
   const list = name.split("/<r>")[0];
   const added = `${list}/r${count}`;
@@ -568,7 +585,7 @@ function choose(pair: Pair, random: () => number, count: number, isLikely: (name
   const { people } = pair;
   const names = card ? asked(card) : [];
 
-  const reasonsFor = (name: string) => [...m.reasonsAt(m.placeOf(name)), "home", "person", "care"];
+  const reasonsFor = (name: string) => [...reasonsOf(name), "home", "person", "care"];
   const isMissing = (name: string, reason: string) => {
     const wanted = pairOf(m.listOf(name) ?? name, reason);
     return needed.has(wanted) && !model.seen.has(wanted);
@@ -617,6 +634,21 @@ function choose(pair: Pair, random: () => number, count: number, isLikely: (name
   const slot = pick(["x", "y", "start"]);
   const { late } = pair;
   const status = ["single", "head-of-household", "married-filing-jointly", "married-filing-jointly"] as const;
+  const [person, first, second] = [`c${count}`, `r${count + 1}`, `r${count + 2}`];
+  if (!card && random() < 0.02)
+    // Two rows wait for a new child, and only one of them fits in a year.
+    return [
+      { do: "addPerson", name: person },
+      ...[first, second].flatMap((row): Step[] => {
+        const box = `${m.start.days(person)}/${row}`;
+        return [
+          { do: "addRow", name: box },
+          { do: "type", box: `${box}/days`, text: pick(["200", "300"]) },
+          { do: "enter", box: `${box}/dailyFee`, text: "8" },
+        ];
+      }),
+      { do: "enter", box: `${m.start.child(person)}/age`, text: "5" },
+    ];
   const anyone = random() < 0.5 && pending.length ? pending : people;
   const sections = [
     `${m.start.adult(pick(saved.adults))}/socialSecurityBenefits`,
@@ -652,7 +684,10 @@ function choose(pair: Pair, random: () => number, count: number, isLikely: (name
     newTab: [0.5, () => ({ do: "newTab" })],
     ask: [5, () => ({ do: "ask" })],
     view: [5, () => ({ do: "view", to: pick(["US-ME", "US-NH"]) })],
-    reply: [6, () => ({ do: "reply", total: pick([3000, 6000]), quality: pick([500, 2300, 3000]) })],
+    reply: [
+      6,
+      () => ({ do: "reply", total: pick([3000, 6000]), quality: pick([500, 2300, 3000]), rate: pick([0.85, 0.5]) }),
+    ],
   };
   const likely = Object.entries(steps).filter(([name]) => isLikely(name));
   let place = random() * likely.reduce((sum, [, [weight]]) => sum + weight, 0);
@@ -728,10 +763,12 @@ function nextCard(tab: number, seen: ReadonlySet<string>) {
  * Take this many random steps, with another card of the page in each tab. Returns how often each step was taken, what
  * ended and why, and a shorter sequence that fails in the same store if there is one.
  */
-export function run(store: Store, seed: number, steps: number) {
+export function run(store: Store, seed: number, steps: number, about?: string) {
   const taken: Record<string, number> = {};
   const seen = new Set<string>();
-  for (let done = 0; done < steps; done += stepsInTab) {
+  const turn = asking.findIndex(card => about !== undefined && asked(card).some(name => name.includes(about)));
+  const from = turn < 0 ? 0 : (Math.floor((turn * 4) / 3) + 1) * stepsInTab;
+  for (let done = from; done < from + steps; done += stepsInTab) {
     const random = numbers(seed + done);
     const isLikely = habits(random);
     const card = nextCard(done / stepsInTab, seen);

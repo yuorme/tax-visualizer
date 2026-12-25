@@ -35,6 +35,8 @@ export interface Model {
   /** Changes with every accepted change, so an old reply shows. */
   version: number;
   limits?: { version: number; total: number; quality: number };
+  /** How much of all Social Security can be taxable, once a calculation has said so. */
+  rate?: number;
   /** Counts the bills each state has had. */
   bills: Record<string, number>;
   /** Counts everything else that has happened to the household, so an old box shows. */
@@ -204,21 +206,25 @@ const isPension = (other: Box, box: Box) =>
   other.endsWith("/annualQualifyingPension") && [undefined, ownerOf(other)].includes(ownerOf(box));
 const paysTogether = (list: Value | undefined) => Array.isArray(list) && list.length > 1;
 
+/** These end when the other answer goes, and also when there is another one. */
+export const twoWays = /^(?:payment|bill:\w+)$/;
 /** Another answer changed from `was` to `now`. */
 const changed =
   (home: string, other: Box, was: Value | undefined, now: Value | undefined): Cause =>
   box =>
-    [...fact(box).why].filter(reason => {
-      if (reason === "payment" || reason === "pension")
-        return isPension(other, box) && (was ?? 0) !== (now ?? 0) && (reason === "payment" || !now);
-      const state = billIn(reason, home);
-      if (state)
-        return billAt(home, other) === state && was !== undefined && (now === undefined || reason.startsWith("bill"));
-      if (reason === "payers") return other === `${above(above(box))}/eligibleClaimantIds`;
-      if (reason === "relief") return home === "US-WI" && other === relief && was === false && now === undefined;
-      const cause = otherIn(reason, box);
-      return cause?.other === other && (cause.mark === "!" || isWrong(cause.mark, cause.values, now));
-    });
+    [...fact(box).why]
+      .filter(reason => {
+        if (reason === "payment" || reason === "pension")
+          return isPension(other, box) && (was ?? 0) !== (now ?? 0) && (reason === "payment" || !now);
+        const state = billIn(reason, home);
+        if (state)
+          return billAt(home, other) === state && was !== undefined && (now === undefined || reason.startsWith("bill"));
+        if (reason === "payers") return other === `${above(above(box))}/eligibleClaimantIds`;
+        if (reason === "relief") return home === "US-WI" && other === relief && was === false && now === undefined;
+        const cause = otherIn(reason, box);
+        return cause?.other === other && (cause.mark === "!" || isWrong(cause.mark, cause.values, now));
+      })
+      .map(reason => (now && twoWays.test(reason) ? `${reason}, replaced` : reason));
 /** The household itself changed: `tenure`, `status`, `couple`, `newcomer`, `children`, `statement` or `moved:MA`. */
 const happened =
   (event: string): Cause =>
@@ -415,6 +421,13 @@ function accepted(model: Model, group: string, { text, typed }: Open): { saved: 
     const total = days.reduce((sum, [count]) => sum + Number(count), 0);
     if (total > 365 && !isSame(days, daysOf(before, person))) return;
   }
+  const isBenefit = (box: Box) => /(?:socialSecurity|railroadEquivalent)Benefits/.test(box);
+  if (counted.some(isBenefit) && model.rate !== undefined) {
+    const [gross, taxable] = ["gross", "taxable"].map(part =>
+      [...answers].reduce((sum, [box, value]) => sum + (isBenefit(box) && nameOf(box) === part ? Number(value) : 0), 0),
+    );
+    if (Math.round(taxable * 100) > Math.round(gross * 100 * model.rate)) return;
+  }
   // Whatever was typed is there, unless another entry in the same group replaced it.
   for (const [i, box] of counted.entries()) {
     const value = meaning(box, text.get(box) ?? "");
@@ -497,15 +510,20 @@ export const isClaimed = ({ saved, open }: Model, person: string) =>
 const waiting = ({ saved, open }: Model) =>
   [...open.keys()].find(group => /^a\d/.test(group) && !saved.adults.includes(group));
 
-/** What an old box has to share with a new one to be the same. Undefined if it isn't on the page. */
-export function identity(model: Model, box: Box) {
-  const { saved, open, since, bills } = model;
+/** Whether a box's row, person and statement are here. */
+export function isThere(model: Model, box: Box) {
   const row = rowOf(box);
   const person = ownerOf(box);
-  if (row && !open.has(`row ${row}`) && !saved.rows.get(above(row))?.includes(nameOf(row))) return;
-  if (person && !isHere(model, person)) return;
+  if (row && !model.open.has(`row ${row}`) && !model.saved.rows.get(above(row))?.includes(nameOf(row))) return false;
+  if (person && !isHere(model, person)) return false;
+  return !(person && box.startsWith(`${people}/`)) || isClaimed(model, person);
+}
+/** What an old box has to share with a new one to be the same. Undefined if it isn't on the page. */
+export function identity(model: Model, box: Box) {
+  if (!isThere(model, box)) return;
+  const { saved, since, bills } = model;
+  const person = ownerOf(box);
   const isStatement = box.startsWith(`${people}/`);
-  if (person && isStatement && !isClaimed(model, person)) return;
   const names = ["opened", ...fact(box).why, ...(isStatement ? [`care ${person}`] : [])];
   if (box.startsWith("homeOverrides/")) names.push("home");
   const state = billFor(saved.home, box);
@@ -644,8 +662,9 @@ export function setStatus(model: Model, status: Status, spouse: string) {
     if (wasCouple) takeCare(saved, ending, saved.adults[0]);
   });
 }
-export function reply(model: Model, version: number, sameView: boolean, total: number, quality: number) {
+export function reply(model: Model, version: number, sameView: boolean, total: number, quality: number, rate: number) {
   if (version !== model.version || !sameView) return;
+  model.rate = rate;
   model.limits = { version, total, quality };
   settle(model);
 }
@@ -683,6 +702,7 @@ export function openLink(model: Model, link: Saved, name: () => string) {
   model.since.opened = (model.since.opened ?? 0) + 1;
   model.open.clear();
   model.limits = undefined;
+  model.rate = undefined;
   model.version++;
 }
 

@@ -2,6 +2,8 @@ import { z } from "zod";
 import { restoreUsScenario } from "../../../ui/country/us-scenario.ts";
 import { newCareDaysProblem, type UsScenario } from "../../contracts/household.ts";
 import type { Jurisdiction } from "../../contracts/values.ts";
+import type { FederalTopicLimits } from "../topics/estimate.ts";
+import { FieldError, validateCombinedSocialSecurity } from "../topics/fields.ts";
 import { openedScenario } from "../wages/draft.ts";
 import * as owners from "./owners.ts";
 import { care, type GroupId, groupOf, personOf, within } from "./owners.ts";
@@ -35,6 +37,8 @@ export interface State {
   notice: string;
   /** The last calculation, for limits that only the calculator knows. */
   reply?: Request & { maineCare?: MaineCare };
+  /** The year's limits from the last calculation, which hold for any household. */
+  limits?: FederalTopicLimits;
 }
 
 /**
@@ -65,7 +69,7 @@ export type Action =
   | { type: "setStatus"; status: UsScenario["filingUnit"]["filingStatus"] }
   /** A link or Back, read with `readLink`. */
   | { type: "open"; link: Linked }
-  | { type: "reply"; request: Request; view: string; maineCare?: MaineCare };
+  | { type: "reply"; request: Request; view: string; maineCare?: MaineCare; limits?: FederalTopicLimits };
 
 const maineSplit = "filingUnit/meCareProviderExpenses";
 const adults = "filingUnit/adults";
@@ -363,6 +367,10 @@ function attempt(state: State, group: GroupId): State {
     // Older links with too many days for one child still open, and their rows can be removed.
     const tooManyDays = newCareDaysProblem(next.snapshot.household, state.snapshot.household);
     if (tooManyDays) throw new Refusal(tooManyDays);
+    if (typed.some(field => /\/(?:socialSecurity|railroadEquivalent)Benefits/.test(field))) {
+      const maxTaxableRate = state.limits?.socialSecurityMaxTaxableRate;
+      validateCombinedSocialSecurity(next.snapshot.household.filingUnit.adults, new Map(), maxTaxableRate);
+    }
     typed.forEach((field, i) => {
       const isReplaced =
         within(field, maineSplit) || typed.slice(i).some(part => part !== field && within(part, field));
@@ -372,7 +380,7 @@ function attempt(state: State, group: GroupId): State {
     });
     return close(next, group);
   } catch (error) {
-    if (!(error instanceof Refusal)) throw error;
+    if (!(error instanceof Refusal || error instanceof FieldError)) throw error;
     return withOpen(state, { ...state.drafts.open, [group]: { ...open, error: error.message } });
   }
 }
@@ -519,10 +527,10 @@ function act(state: State, action: Action): State {
         ? state
         : begin(action.link, state.session, state.drafts.nextId, state);
     case "reply": {
-      const { request, view, maineCare } = action;
+      const { request, view, maineCare, limits } = action;
       // The household or the view has changed since this was asked.
       if (request.revision !== state.snapshot.revision || request.view !== view) return state;
-      return settle({ ...state, reply: { ...request, maineCare } });
+      return settle({ ...state, reply: { ...request, maineCare }, limits });
     }
   }
 }
