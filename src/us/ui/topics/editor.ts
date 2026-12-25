@@ -4,12 +4,13 @@ import { pruneDcDisabilityClaimants, type UsScenario } from "../../contracts/hou
 import { jurisdictionSchema } from "../../contracts/values.ts";
 import type { TextBoxes } from "../boxes.ts";
 import { personGroup } from "../people.ts";
+import { plain, visit } from "../words.ts";
+import { cardMarkup, distribute, labels, restoreCards, summarize } from "./cards.ts";
 import {
   applyCareDraft,
   type CareDraft,
   type CareDraftRow,
   careDraftFromScenario,
-  carePersonLabel,
   carePersonOptions,
   legacyCareSummary,
   maxCarePersons,
@@ -17,7 +18,7 @@ import {
   reassignCareDraftRow,
   syncCareDraftRows,
 } from "./care.ts";
-import { type DcCare, type DcCareText, dcCareChildren, dcCareText, dcCareTip, renderDcCareForms } from "./dc-care.ts";
+import { type DcCare, type DcCareText, dcCareChildren, dcCareText, renderDcCareForms } from "./dc-care.ts";
 import type { FederalTopicLimits, TopicEstimate } from "./estimate.ts";
 import {
   applyTopicPending,
@@ -30,7 +31,7 @@ import {
   type TopicField,
 } from "./fields.ts";
 import css from "./topics.css" with { type: "text" };
-import { type TopicView, topicNames, viewSchema } from "./view.ts";
+import { type Topic, type TopicView, topicNames, viewSchema } from "./view.ts";
 
 function node<K extends keyof HTMLElementTagNameMap>(tag: K, text?: string) {
   const el = document.createElement(tag);
@@ -103,17 +104,12 @@ export function topicEditor(
   drawn: () => void,
   newCareId: (used: string[]) => string,
 ) {
-  root.innerHTML = `<style>${css}</style><div class="us-topic-toolbar">
-    <label>Topic <select id="us-topic"></select></label>
-    <label>Level <select id="us-level"><option>Basic</option><option>Advanced</option></select></label>
-    <label id="us-units-label">Driving units <select id="us-units"><option value="us">US customary</option>
-    <option value="metric">Metric</option></select></label></div><div id="us-topic-fields"></div>`;
-  const picker = $<HTMLSelectElement>("us-topic"),
-    level = $<HTMLSelectElement>("us-level"),
-    units = $<HTMLSelectElement>("us-units"),
+  root.innerHTML = `<style>${css}</style><div id="us-topic-fields">${cardMarkup()}</div>`;
+  const container = $("us-care");
+  const sources = new Map<string, Topic>();
+  const units = $<HTMLSelectElement>("us-units"),
     destination = $<HTMLSelectElement>("us-destination");
-  for (const topic of topicNames) picker.add(new Option(topic, topic));
-  destination.add(new Option("Home only", ""));
+  destination.add(new Option("Choose state", ""));
   for (const code of jurisdictionSchema.options) destination.add(new Option(jurisdictionNames[code], code));
 
   let view: TopicView = viewSchema.parse({});
@@ -140,19 +136,6 @@ export function topicEditor(
   /** The default last filled into each box. */
   const prefills = new WeakMap<HTMLInputElement, string>();
   const rowOf = new WeakMap<Element, FieldRow>();
-  /** The Show buttons of the Basic care summary, by what they show. */
-  const shows = new Map<string, HTMLButtonElement>();
-  const container = $("us-topic-fields");
-
-  function careTopicTip() {
-    const cutoff = federalLimits?.careQualifyingChildAgeExclusive;
-    const childRule =
-      cutoff !== undefined
-        ? `qualifying children under age ${cutoff}`
-        : "qualifying children under Form 2441's age limit";
-    return `Work-related care expenses for ${childRule} or a spouse or dependent incapable of self-care (Form 2441). Switch Level to Advanced to add care persons.`;
-  }
-
   function incapableTip() {
     const cutoff = federalLimits?.careQualifyingChildAgeExclusive;
     const ageRule =
@@ -162,28 +145,17 @@ export function topicEditor(
     return `Check if this person was physically or mentally incapable of self-care (required for a spouse on a joint return or ${ageRule}).`;
   }
 
-  function navigate() {
-    view.topic = topicNames.find(n => n === picker.value) ?? "Household";
+  units.onchange = () => {
     view.units = units.value === "metric" ? "metric" : "us";
+    update();
+  };
+  destination.onchange = () => {
     view.destination = destination.value ? jurisdictionSchema.parse(destination.value) : undefined;
     update();
-  }
-  picker.onchange = navigate;
-  units.onchange = navigate;
-  destination.onchange = navigate;
-  level.onchange = () => {
-    view.advanced = view.advanced.filter(t => t !== view.topic);
-    if (level.value === "Advanced") view.advanced.push(view.topic);
-    navigate();
   };
 
-  function openAdvancedAndFocus(elementId: string) {
-    if (!view.advanced.includes(view.topic)) view.advanced.push(view.topic);
-    update();
-    document.getElementById(elementId)?.focus();
-  }
-
   function recordEdit(id: string, value: string) {
+    view.topic = sources.get(id) ?? view.topic;
     if (id.startsWith("orWbfMethod-")) pending.delete(id.replace("orWbfMethod-", "orWbfHours-"));
     if (id.startsWith("ndPensionExclusions-")) {
       // A classification choice supersedes earlier amount edits for this recipient.
@@ -216,7 +188,7 @@ export function topicEditor(
     rowOf.set(row, parts);
     action.onclick = () => {
       const { id, clearGroup = [id] } = parts.field;
-      if (!editable) return openAdvancedAndFocus(`us-topic-${id}`);
+      if (!editable) return;
       for (const target of clearGroup) {
         recordEdit(target, "");
         const box = document.getElementById(`us-topic-${target}`);
@@ -246,9 +218,12 @@ export function topicEditor(
     const id = `us-topic-${f.id}`;
     control.id = id;
     origin.id = `${id}-origin`;
-    label.textContent = f.label;
+    const nameFor = f.id === "annualMiles" && view.units === "metric" ? f.label : (labels[f.id] ?? f.label);
+    label.textContent = plain(nameFor)
+      .replace(/^Earner 1 /, "Your ")
+      .replace(/^Earner 2 /, "Spouse’s ");
     if (label instanceof HTMLLabelElement) label.htmlFor = id;
-    const name = f.label.toLowerCase();
+    const name = label.textContent.toLowerCase();
     tip.setAttribute("aria-label", `About ${name}`);
     action.setAttribute("aria-label", editable ? (f.clearLabel ?? `Clear ${name}`) : `Show ${name}`);
     if (control instanceof HTMLSelectElement && f.choices)
@@ -262,7 +237,7 @@ export function topicEditor(
   function renumberRows(moved: (id: string) => string | undefined) {
     const focused = document.activeElement;
     const taken = new Map<string, HTMLElement>();
-    for (const row of container.querySelectorAll<HTMLElement>(".us-topic-row")) {
+    for (const row of root.querySelectorAll<HTMLElement>(".us-topic-row")) {
       const parts = rowOf.get(row);
       if (!parts) continue;
       const id = moved(parts.field.id);
@@ -299,7 +274,7 @@ export function topicEditor(
     if (care) return personGroup("care", care);
     if (id.startsWith("orWbf")) return id.replace(/^\w+/, "orWbf");
     if (id.startsWith("socialSecurity")) return `social-security ${id.replace(/.*-/, "retirement-")}`;
-    if (view.topic === "Retirement" && /-\d+$/.test(id)) return id.replace(/.*-/, "retirement-");
+    if (sources.get(id) === "Retirement" && /-\d+$/.test(id)) return id.replace(/.*-/, "retirement-");
     return linkedBoxes.find(boxes => boxes.includes(id))?.[0] ?? id;
   }
 
@@ -431,161 +406,12 @@ export function topicEditor(
     });
   }
 
-  /** The same button each time, so that a press on it still works after finishing a box has redrawn the summary. */
-  function showButton(key: string, label: string, run: () => void) {
-    const show = shows.get(key) ?? node("button", "Show");
-    shows.set(key, show);
-    show.type = "button";
-    show.className = "linkbtn";
-    show.setAttribute("aria-label", label);
-    show.onclick = run;
-    return show;
-  }
-
-  function renderCare(s: UsScenario, advanced: boolean) {
+  function renderCare(s: UsScenario) {
     const draft = carePending ?? careDraftFromScenario(s.filingUnit);
     const rows = draft.rows;
     const legacy = legacyCareSummary(s.filingUnit);
     const savedExcluded = (s.filingUnit.dependentCare ?? s.filingUnit.paScheduleDC)?.excludedDependentCareBenefits;
-    const hasExcluded = draft.excludedBenefits.trim() !== "" || savedExcluded !== undefined;
     const dcChildren = dcCareChildren(s, dcCareAgeLimit);
-
-    if (!advanced) {
-      const existing = container.firstElementChild;
-      if (!(existing instanceof HTMLElement) || existing.dataset.careMode !== "basic") container.replaceChildren();
-      let wrapper = container.firstElementChild as HTMLElement | null;
-      if (!wrapper) {
-        wrapper = node("div");
-        wrapper.dataset.careMode = "basic";
-        container.append(wrapper);
-      }
-      wrapper.replaceChildren();
-      if (rows.length === 0 && !legacy && !hasExcluded && !dcChildren.length) {
-        const row = node("div");
-        row.className = "us-topic-row";
-        const caption = node("div");
-        caption.className = "us-label";
-        const label = node("span", "Federal dependent care");
-        const origin = node("small", "Default");
-        origin.className = "us-origin";
-        origin.id = "us-topic-dependentCare-origin";
-        caption.append(label, infoButton("About dependent care", careTopicTip()), origin);
-        const value = node("span", "None");
-        value.id = "us-topic-dependentCare";
-        value.setAttribute("aria-describedby", origin.id);
-        row.append(caption, value);
-        wrapper.append(row);
-        return;
-      }
-      if (legacy && rows.length === 0) {
-        const row = node("div");
-        row.className = "us-topic-row";
-        const caption = node("div");
-        caption.className = "us-label";
-        const label = node("span", "Saved dependent care claim");
-        const origin = node("small", "User-entered");
-        origin.className = "us-origin";
-        origin.id = "us-topic-care-legacy-origin";
-        caption.append(
-          label,
-          infoButton(
-            "About saved dependent care claim",
-            "Saved dependent care claim from an older link. Click Show to replace it with per-person entries or clear dependent care.",
-          ),
-          origin,
-        );
-        const peopleText = `${legacy.count} ${legacy.count === 1 ? "person" : "persons"}`;
-        const value = node("span", `${peopleText} · $${legacy.total.toLocaleString("en-US")}/year`);
-        value.id = "us-topic-care-legacy";
-        value.setAttribute("aria-describedby", origin.id);
-        const show = showButton("legacy", "Show saved dependent care claim", () =>
-          openAdvancedAndFocus("us-topic-care-add"),
-        );
-        row.append(caption, value, show);
-        wrapper.append(row);
-      }
-      rows.forEach((entry, index) => {
-        const n = index + 1;
-        const row = node("div");
-        row.className = "us-topic-row";
-        const caption = node("div");
-        caption.className = "us-label";
-        const personName = carePersonLabel(s.filingUnit, entry.personId);
-        const label = node("span", `Care person ${n} · ${personName}`);
-        const origin = node("small", "User-entered");
-        origin.className = "us-origin";
-        origin.id = `us-topic-care-summary-${n}-origin`;
-        caption.append(
-          label,
-          infoButton(
-            `About care person ${n}`,
-            "Work-related net care payments entered for Form 2441. Click Show to edit or remove this care person in Advanced.",
-          ),
-          origin,
-        );
-        const dollars = Number(entry.netExpenses);
-        const formatted =
-          entry.netExpenses !== "" && Number.isFinite(dollars)
-            ? `$${Math.round(dollars).toLocaleString("en-US")}/year`
-            : entry.netExpenses || "—";
-        const parts = [`Age at care ${entry.ageAtCare || "—"}`, formatted];
-        if (entry.incapableOfSelfCare) parts.push("Incapable of self-care");
-        const value = node("span", parts.join(" · "));
-        value.id = `us-topic-care-summary-${n}`;
-        value.setAttribute("aria-describedby", origin.id);
-        const show = showButton(`person ${entry.personId}`, `Show care person ${n}`, () =>
-          openAdvancedAndFocus(`us-topic-care-expenses-${n}`),
-        );
-        row.append(caption, value, show);
-        wrapper.append(row);
-      });
-      if (hasExcluded) {
-        const row = node("div");
-        row.className = "us-topic-row";
-        const caption = node("div");
-        caption.className = "us-label";
-        const label = node("span", "Excluded employer dependent care benefits");
-        const origin = node("small", "User-entered");
-        origin.className = "us-origin";
-        origin.id = "us-topic-care-excluded-summary-origin";
-        caption.append(
-          label,
-          infoButton(
-            "About excluded employer dependent care benefits",
-            "Employer dependent-care assistance excluded under IRC §129 (Form 2441 Part III). Click Show to edit or clear in Advanced.",
-          ),
-          origin,
-        );
-        const amount = savedExcluded ?? Number(draft.excludedBenefits);
-        const text = Number.isFinite(amount)
-          ? `$${Math.round(amount).toLocaleString("en-US")}/year`
-          : draft.excludedBenefits;
-        const value = node("span", text);
-        value.id = "us-topic-care-excluded-summary";
-        value.setAttribute("aria-describedby", origin.id);
-        const show = showButton("excluded", "Show excluded employer dependent care benefits", () =>
-          openAdvancedAndFocus("us-topic-care-excluded"),
-        );
-        row.append(caption, value, show);
-        wrapper.append(row);
-      }
-      for (const { child, number } of dcChildren) {
-        const row = node("div");
-        row.className = "us-topic-row";
-        const caption = node("div");
-        caption.className = "us-label";
-        const label = `Schedule ELC · Dependent ${number}`;
-        const origin = node("small", child.dcChildCare ? "User-entered" : "Default");
-        origin.className = "us-origin";
-        caption.append(node("span", label), infoButton(`About ${label}`, dcCareTip), origin);
-        const show = showButton(`child ${child.id}`, `Show ${label}`, () =>
-          openAdvancedAndFocus(`us-dc-care-${number}-birth`),
-        );
-        row.append(caption, show);
-        wrapper.append(row);
-      }
-      return;
-    }
 
     let wrapper = container.firstElementChild as HTMLElement | null;
     if (wrapper?.dataset.careMode !== "advanced") {
@@ -721,7 +547,10 @@ export function topicEditor(
       actions.append(add, clearAll);
       const dcForms = node("div");
       dcForms.id = "us-dc-care-forms";
-      wrapper.append(header, legacyRow, list, excludedRow, actions, dcForms);
+      const benefits = node("details");
+      benefits.className = "us-more";
+      benefits.append(node("summary", "Employer care benefits"), excludedRow);
+      wrapper.append(header, legacyRow, list, actions, benefits, dcForms);
       container.append(wrapper);
     }
 
@@ -796,39 +625,19 @@ export function topicEditor(
     lastScenario = s;
     lastUnit = s.filingUnit;
     lastEstimate = estimate;
-    picker.value = view.topic;
+    summarize(s, estimate);
     units.value = view.units;
     destination.value = view.destination ?? "";
-    const advanced = view.advanced.includes(view.topic);
-    level.value = advanced ? "Advanced" : "Basic";
-    $("us-units-label").hidden = view.topic !== "Driving";
-    if (view.topic === "Dependent care") {
-      renderCare(s, advanced);
-      let stateFields = container.querySelector<HTMLElement>(".us-state-care");
-      if (!stateFields) {
-        stateFields = node("div");
-        stateFields.className = "us-state-care";
-        container.append(stateFields);
-      }
-      const fields = fieldsFor(view.topic, s, view, estimate, tenureDefault, undefined, meCare);
-      renderFields(
-        stateFields,
-        advanced ? fields : fields.filter(f => f.entered || f.alwaysEditable),
-        advanced,
-        estimate,
-      );
-      drawn();
-      return;
+    renderCare(s);
+    const sets = new Map<Topic, TopicField[]>();
+    for (const topic of topicNames) {
+      sets.set(topic, fieldsFor(topic, s, view, estimate, tenureDefault, okRelief, meCare, nhDp8));
     }
-    if (container.firstElementChild instanceof HTMLElement && container.firstElementChild.dataset.careMode) {
-      container.replaceChildren();
-    }
-    const fields = fieldsFor(view.topic, s, view, estimate, tenureDefault, okRelief, undefined, nhDp8);
-    renderFields(container, fields, advanced, estimate);
+    distribute(s, sets, sources, (el, fields) => renderFields(el, fields, estimate));
     drawn();
   }
 
-  function renderFields(parent: HTMLElement, fields: TopicField[], advanced: boolean, estimate?: TopicEstimate) {
+  function renderFields(parent: HTMLElement, fields: TopicField[], estimate?: TopicEstimate) {
     // Keep inputs mounted when another field appears, e.g. relief after a bill. The row being typed in stays until its
     // text counts, even if a late worker reply no longer asks for it.
     const spare = new Map<string, HTMLElement>();
@@ -837,7 +646,7 @@ export function topicEditor(
       if (parts) spare.set(parts.field.id, row as HTMLElement);
     }
     const bindings = fields.map(f => {
-      const editable = !!f.set && (advanced || !!f.alwaysEditable);
+      const editable = !!f.set;
       const old = spare.get(f.id);
       const parts = old && rowOf.get(old);
       const fits =
@@ -856,22 +665,25 @@ export function topicEditor(
       nameRow(parts, f);
       const { tip, origin, control: el, action } = parts;
       tip.hidden = !f.hint;
-      tip.dataset.tip = f.hint ?? "";
+      tip.dataset.tip = plain(f.hint ?? "");
       el.setAttribute("aria-describedby", origin.id);
       origin.textContent =
         f.id === "gallons" ? "Calculated" : f.entered ? "User-entered" : (f.emptyOrigin ?? "Default");
       action.hidden = !f.entered || !f.set || (editable && !!f.hideClear);
       if (el instanceof HTMLSelectElement) {
-        el.options[0].text = f.emptyChoice ?? (f.entered || !f.effective ? "Use default" : `Default · ${f.effective}`);
+        el.options[0].text =
+          f.id === "tenure"
+            ? "Own (default)"
+            : plain(f.emptyChoice ?? (f.entered || !f.effective ? "Use default" : `Default · ${f.effective}`));
         el.value = pending.get(f.id) ?? f.entry;
       } else if (el instanceof HTMLInputElement) {
-        el.placeholder = f.effective;
+        el.placeholder = plain(f.effective);
         const text = pending.get(f.id) ?? f.entry;
         if (estimate && !f.entered && !pending.has(f.id)) prefills.set(el, text);
         // The worker's reply brings the default back. Blanking it until then would drop the visitor's selection.
         if (estimate || text || !el.value || el.value !== prefills.get(el)) boxes.show(el, text);
       } else {
-        el.textContent = f.effective || f.entry || (estimate ? "Unavailable" : "Calculating…");
+        el.textContent = plain(f.effective || f.entry || (estimate ? "Unavailable" : "Calculating…"));
       }
     });
   }
@@ -890,6 +702,7 @@ export function topicEditor(
   return {
     restore(saved: TopicView | undefined, seededTenure: boolean) {
       view = viewSchema.parse(saved ?? {});
+      restoreCards(saved?.topic);
       tenureDefault = seededTenure;
       discard();
       clearDcCareForms();
@@ -911,7 +724,8 @@ export function topicEditor(
     read(s: UsScenario, calculated: boolean) {
       let careRows: CareDraft["rows"] | undefined;
       try {
-        if (view.topic === "Dependent care") {
+        if (carePending || clearCareClaim || dcUnapplied || dcCarePending) {
+          view.topic = "Dependent care";
           if (carePending !== null || clearCareClaim) {
             // A pending split refers to the previous federal expenses.
             pending.delete("meStar5");
@@ -1001,11 +815,29 @@ export function topicEditor(
       return field.choices?.find(([value]) => value === text)?.[1] ?? text;
     },
     /** Open the care person's card, whose age during care goes with their year-end age. */
+    careFor(id: string) {
+      const next = currentCareDraft(lastScenario);
+      let i = next.rows.findIndex(row => row.personId === id);
+      if (i === -1) {
+        if (next.rows.length >= maxCarePersons) return;
+        const unit = lastScenario.filingUnit;
+        i = next.rows.length;
+        next.rows.push(nextCarePerson(unit, next.rows, !!unit.paScheduleDC, newCareId));
+        next.rows = reassignCareDraftRow(unit, next.rows, i, id, newCareId);
+        if (unit.paScheduleDC) next.legacyPending = true;
+        carePending = next;
+        clearCareClaim = false;
+        render(lastScenario, lastEstimate);
+        update();
+      }
+      visit($(`us-topic-care-expenses-${i + 1}`));
+    },
     showCareAge(group: string) {
       view.topic = "Dependent care";
       if (!view.advanced.includes(view.topic)) view.advanced.push(view.topic);
       update();
-      container.querySelector<HTMLElement>(`[data-group="${CSS.escape(group)}"] input`)?.focus();
+      const input = container.querySelector<HTMLElement>(`[data-group="${CSS.escape(group)}"] input`);
+      if (input) visit(input);
     },
     render,
     get view() {

@@ -106,10 +106,19 @@ export function entryText(box: HTMLInputElement, entry: Entry) {
 }
 
 function adultRow(row: HTMLElement, n: number) {
-  row.innerHTML = `<legend>Earner ${n}</legend><div class="us-pair">
-    ${numberField(`wages-${n}`, "Annual gross wages (USD)", null, true)}
-    ${numberField(`age-${n}`, "Age at year end", maximumEditorAge)}</div>
-    ${check(`ssn-${n}`, "Eligible Social Security number")}`;
+  row.innerHTML = `<legend class="sr-only">${n === 1 ? "Your details" : "Spouse’s details"}</legend>
+    <div class="us-pay">
+      <div class="us-field">
+        <div class="us-label"><label for="us-wages-${n}">Pay before tax</label>${origin(`wages-${n}`)}</div>
+        <div class="money"><span>$</span><input id="us-wages-${n}" name="wages-${n}" type="text" inputmode="decimal"
+          autocomplete="off" data-money required><span class="per">a year</span></div>
+      </div>
+      ${numberField(`age-${n}`, "Year-end age", maximumEditorAge)}
+    </div>
+    <div class="us-range"><input type="range" id="us-slider-${n}" min="0" step="1000" max="250000"
+      data-group="wages-${n}" aria-label="Annual pay for earner ${n}">
+      <div aria-hidden="true"><span>$0</span><span>$50k</span><span>$100k</span><span>$150k</span><span>$200k</span><span>$250k</span></div>
+    </div>`;
 }
 
 function dependentRow(row: HTMLElement, n: number) {
@@ -122,6 +131,7 @@ function dependentRow(row: HTMLElement, n: number) {
       .join("");
   row.innerHTML = `<legend>Dependent ${n}</legend>
     ${numberField(`dependent-age-${n}`, "Age at year end", maximumEditorAge)}
+    <button type="button" class="linkbtn us-child-care" data-child="${n}">Care expenses for dependent ${n}</button>
     <div class="lbl-row">Credit eligibility <button type="button" class="info" aria-label="About dependent credit eligibility"
       data-tip="Check each credit this dependent qualifies for. Age alone does not establish eligibility, so new dependents start with these boxes unchecked.">i</button></div>
     ${checks(creditFacts)}
@@ -155,6 +165,9 @@ export function peopleAskedFor(entries: Entries) {
 export function showPeople({ adults, dependents }: Roster) {
   resizeRows($("us-adults"), adults.length, adultRow);
   resizeRows($("us-dependents"), dependents.length, dependentRow);
+  resizeRows($("us-ssns"), adults.length, (row, n) => {
+    row.innerHTML = `<legend class="sr-only">Social Security</legend>${check(`ssn-${n}`, n === 1 ? "I have an eligible Social Security number" : "My spouse has an eligible Social Security number")}`;
+  });
 }
 
 /** Read the form over `base`, which no longer has anyone who has left. What the form doesn't show stays as it was. */

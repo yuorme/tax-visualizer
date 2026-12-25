@@ -1,6 +1,6 @@
-// The US view as index.html uses it: the household form and results, with the California–province card below.
+// The US view as index.html uses it: the household form and results, with a separate California–province view.
 import { readUsDraft } from "../../ui/country/us-scenario.ts";
-import { qs } from "../../ui/dom.ts";
+import { $ } from "../../ui/dom.ts";
 import { pairView } from "./pair/view.ts";
 import { connectShell, type Shell } from "./shell.ts";
 import { acceptDraft, linkedDraft, savedDraft, type WageDraft } from "./wages/draft.ts";
@@ -32,13 +32,7 @@ export function openUs(panel: HTMLElement, shell: Shell, link: string | null) {
         () => pair?.stale(),
       );
       if (!pair) {
-        // P12: the California–province card follows the editor's committed household.
-        const card = document.createElement("section");
-        card.className = "us-card";
-        card.id = "us-pair";
-        card.setAttribute("aria-labelledby", "us-pair-title");
-        qs(panel, ".us-workspace").append(card);
-        pair = pairView(card, editor.landed);
+        pair = pairView($("us-pair"), editor.landed);
       }
       editor.restore(draft);
     },

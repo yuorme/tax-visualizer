@@ -1,4 +1,3 @@
-import regions from "virtual:us/regions";
 import workerSource from "virtual:us/worker";
 import { ZodError } from "zod";
 import { CalculationClient } from "../../../ui/calculation-client.ts";
@@ -9,32 +8,27 @@ import { jurisdictionSchema } from "../../contracts/values.ts";
 import { textBoxes } from "../boxes.ts";
 import { editGuard, putAfter } from "../guard.ts";
 import { newPersonId, peopleIn, personGroup, type Roster, removePeople, resizeRoster, rosterOf } from "../people.ts";
-import { regionChart, regionLabel, regionOf } from "../regions/chart.ts";
+import { regionChart, regionOf } from "../regions/chart.ts";
 import { careAgeProblem, careDraftFromScenario } from "../topics/care.ts";
 import { topicEditor } from "../topics/editor.ts";
 import type { EstimateRequest, TopicEstimate } from "../topics/estimate.ts";
-import type { Region, TopicView } from "../topics/view.ts";
+import type { TopicView } from "../topics/view.ts";
+import { element, money, plain, reveal, visit } from "../words.ts";
 import { acceptDraft, openedScenario, sameLink, type WageDraft } from "./draft.ts";
 import {
   type Entry,
   enteredIn,
   entryText,
-  field,
   maxDependents,
   newEntry,
-  numberField,
   peopleAskedFor,
   readFilingUnit,
   savedEntries,
   showPeople,
 } from "./fields.ts";
+import { frame, resultViews } from "./frame.ts";
 import { showEstimate } from "./result.ts";
 import { keepUnfinished, readUnfinished, type Unfinished } from "./unfinished.ts";
-import css from "./wages.css" with { type: "text" };
-
-function info(name: string, text: string) {
-  return `<button type="button" class="info" aria-label="${name}" data-tip="${text}">i</button>`;
-}
 
 export function wageEditor(
   root: HTMLElement,
@@ -42,27 +36,7 @@ export function wageEditor(
   /** The household that was opened can't be calculated, so there are no totals. */
   refuse: () => void = () => {},
 ) {
-  root.innerHTML = `<style>${css}</style><div class="us-workspace">
-    <section class="us-card" id="us-region-chart" aria-labelledby="us-chart-title"></section>
-    <section class="us-card"><div class="lbl-row"><h2>Wage household</h2>
-    ${info("About US tax estimates", "Estimates assume full-year residence and work in your home jurisdiction and one covered private-sector job per earner. We estimate state income tax paid before refundable credits, as with ordinary withholding. Arkansas uses tax after credits. In DC, enter your actual payment to change it. Your household is saved on this device. An unfinished entry stays in this browser tab until you close it or open another household.")}</div>
-    <form id="us-form" novalidate>
-    <div class="us-pair">${field("home", "Home jurisdiction", "<select CONTROL></select>")}
-    ${field(
-      "filing",
-      "Eligible filing status",
-      `<select CONTROL>
-      <option value="single">Single</option><option value="head-of-household">Head of household</option>
-      <option value="married-filing-jointly">Married filing jointly</option></select>`,
-    )}</div>
-    <div id="us-adults"></div>
-    ${numberField("count", "Number of dependents", maxDependents)}
-    <div id="us-dependents"></div></form><section id="us-topics" aria-label="Household assumptions editor"></section></section>
-    <section class="us-card us-result" aria-label="Jurisdiction estimates">
-      <p id="us-region"></p><h2 id="us-result-home"></h2>
-      <div id="us-estimate" role="status"></div>
-      <label class="us-destination">Compare with <select id="us-destination"></select></label>
-      <div id="us-comparison" role="status"></div></section></div>`;
+  frame(root);
   const form = $<HTMLFormElement>("us-form");
   const errorMessage = document.createElement("p");
   errorMessage.id = "us-form-error";
@@ -72,17 +46,24 @@ export function wageEditor(
   const results = $("us-estimate");
   const copy = $<HTMLButtonElement>("copy-link");
   const calculator = new CalculationClient<EstimateRequest, TopicEstimate>(workerSource);
-  const boxes = textBoxes(root, [form, $("us-topics")], box => (box.form === form ? () => enter(box) : undefined));
-  const guard = editGuard([form, $("us-topics"), $("us-region-chart"), qs(root, ".us-destination")], undo, group =>
-    topics.showCareAge(group),
-  );
+  const editor = qs<HTMLElement>(root, ".us-control");
+  const boxes = textBoxes(root, [editor, $("us-states")], box => (box.form === form ? () => enter(box) : undefined));
+  const guard = editGuard([editor, $("us-states")], undo, group => topics.showCareAge(group));
   const topics = topicEditor($("us-topics"), boxes, update, guard.sweep, used =>
     newPersonId("care-person", base, { retired: roster.retired, used }),
   );
-  const chart = regionChart($("us-region-chart"), region => {
-    topics.view.region = region;
-    update();
-  });
+  const chart = regionChart(
+    $("us-region-chart"),
+    region => {
+      topics.view.region = region;
+      update();
+    },
+    code => {
+      topics.view.destination = code;
+      update();
+    },
+  );
+  resultViews(root, chart.expand);
   /** The last accepted household. Only accepting another one changes it. */
   let base: UsScenario;
   /** The home on the page, which a refused household hasn't moved to yet. */
@@ -127,7 +108,7 @@ export function wageEditor(
   /** Recalculating replaces these controls. Without this a first click on one while a box is open would be lost. */
   function noteFocus() {
     const el = document.activeElement;
-    const area = ["us-region-plot", "us-estimate", "us-comparison"].map(id => $(id)).find(part => part.contains(el));
+    const area = ["us-region-plot", "us-answers"].map(id => $(id)).find(part => part.contains(el));
     if (area && el) replaced = { area, name: controlName(el) };
     else if (el !== document.body) replaced = undefined;
   }
@@ -156,28 +137,26 @@ export function wageEditor(
     );
   }
 
-  async function calculate(scenario: UsScenario, region: Region, current: number) {
+  async function calculate(scenario: UsScenario, current: number) {
     noteFocus();
     shown = undefined;
-    results.textContent = "Calculating…";
+    $("us-states").setAttribute("aria-busy", "true");
+    $("us-answers").hidden = true;
+    results.textContent = "…";
+    $("us-comparison").textContent = "…";
+    $("us-ledger").replaceChildren();
     chart.clear("Calculating…");
     try {
       const { destination } = topics.view;
-      const comparison = $("us-comparison");
-      comparison.replaceChildren();
-      const answer = await calculator.calculate({ scenario, destination, chartMembers: regions[region] });
+      const answer = await calculator.calculate({ scenario, destination, chartMembers: jurisdictionSchema.options });
       await boxes.landed();
       if (answer && current === generation) {
         shown = answer;
-        chart.render(answer.chart, scenario.home, destination);
+        $("us-states").setAttribute("aria-busy", "false");
+        chart.render(answer, scenario.home, destination);
         topics.render(scenario, answer);
-        showEstimate(results, answer.home, jurisdictionNames[scenario.home], answer.sources);
-        if (destination) {
-          showEstimate(comparison, answer.destination, jurisdictionNames[destination], answer.sources);
-          const heading = document.createElement("h2");
-          heading.textContent = jurisdictionNames[destination];
-          comparison.prepend(heading);
-        }
+        showEstimate(scenario, destination, answer);
+        guard.sweep();
         returnFocus();
         if (waiting) resume(waiting);
         // The reply can bring the box, default or limit that the unfinished work is about.
@@ -189,7 +168,9 @@ export function wageEditor(
         asked = undefined;
         const retry = waiting ? " Reload the page to bring back your last entry." : "";
         results.textContent = `The estimate could not be calculated for this household.${retry}`;
-        chart.clear(results.textContent);
+        $("us-states").setAttribute("aria-busy", "false");
+        $("us-comparison").textContent = "";
+        chart.clear("");
       }
     }
   }
@@ -257,13 +238,21 @@ export function wageEditor(
         invalid = refused ? document.getElementById(refused) : null;
         if (invalid?.matches("input, select")) invalid.setAttribute("aria-invalid", "true");
       }
-      errorMessage.textContent = error instanceof Error ? error.message : "Check the household entries.";
+      errorMessage.textContent = error instanceof Error ? plain(error.message) : "Check the household entries.";
       hold(invalid);
     }
     const region = (unfinished ? finished?.view : topics.view)?.region ?? regionOf(base.home);
-    chart.select(region, base.year);
-    $("us-region").textContent = `${regionLabel(regionOf(base.home))} · ${base.year} · USD`;
-    $("us-result-home").textContent = jurisdictionNames[base.home];
+    chart.select(region);
+    $("us-year").textContent = `${base.year} · USD`;
+    $("us-example").hidden = !(
+      defaults.has("wages-1") &&
+      base.filingUnit.adults[0].grossAnnualWages === 75000 &&
+      base.filingUnit.filingStatus === "single" &&
+      !base.filingUnit.dependents.length &&
+      base.tenure === "owner" &&
+      !Object.keys(base.household).length &&
+      !base.homeOverrides
+    );
     boxes.afterEvent(write);
   }
 
@@ -272,6 +261,11 @@ export function wageEditor(
     const edited = edits.flatMap(id => document.getElementById(id) ?? []);
     const marked = invalid ? [...edited, invalid] : edited;
     const at = invalid ?? edited.at(-1);
+    if (at) {
+      const n = [...$("us-adults").children].findIndex(row => row.contains(at));
+      if (n >= 0) chooseAdult(n);
+      reveal(at);
+    }
     const placeError = () => {
       const closed = at?.isConnected && closedSection(at);
       if (closed) putAfter(closed, errorMessage);
@@ -378,13 +372,16 @@ export function wageEditor(
     if (accepted) {
       asked = accepted.hash;
       commit(accepted.draft, accepted.hash);
-      void calculate(base, accepted.draft.view?.region ?? regionOf(base.home), ++generation);
+      void calculate(base, ++generation);
     }
     if (finished) return;
     copy.disabled = true;
     $("share-fallback").hidden = true;
     $("share-status").textContent = "";
-    results.textContent = "Complete the household entries to see your estimate.";
+    $("us-answers").hidden = true;
+    $("us-ledger").replaceChildren();
+    $("us-comparison").replaceChildren();
+    results.textContent = "Complete your entries.";
     chart.clear(results.textContent);
     refuse();
   }
@@ -424,8 +421,7 @@ export function wageEditor(
     for (const [name, { entry, text }] of work.entries) entered.set(name, { entry: entry ?? Number.NaN, text });
     update();
     const box = work.typed && document.getElementById(work.typed.id);
-    for (const el of [box, root.querySelector('[aria-invalid="true"]')])
-      el?.closest("details")?.setAttribute("open", "");
+    for (const el of [box, root.querySelector('[aria-invalid="true"]')]) if (el instanceof HTMLElement) reveal(el);
     if (!work.typed || !(box instanceof HTMLInputElement) || box.disabled) return;
     boxes.retype(box, work.typed.text);
     if (!unfinished) note(box, () => box, false);
@@ -436,15 +432,96 @@ export function wageEditor(
     keep();
   });
   // Closing a section would hide the note and Undo with the unfinished box.
-  form.addEventListener("toggle", guard.follow, true);
+  editor.addEventListener("toggle", guard.follow, true);
+  let active = 0;
+  function chooseAdult(index: number) {
+    active = index;
+    for (const [i, row] of Array.from($("us-adults").children).entries()) {
+      (row as HTMLElement).hidden = i !== index;
+      $("us-people").children[i]?.setAttribute("aria-pressed", String(i === index));
+    }
+  }
+
+  function people() {
+    const tabs = $("us-people");
+    const counts = [roster.adults.length, roster.dependents.length].join("-");
+    if (tabs.dataset.counts !== counts) {
+      tabs.dataset.counts = counts;
+      tabs.replaceChildren();
+      function tab(title: string, run: () => void, add = false) {
+        const button = element("button", undefined, add ? "person add" : "person");
+        button.type = "button";
+        button.append(element("b", title));
+        if (!add) button.append(element("small"));
+        button.onclick = run;
+        tabs.append(button);
+      }
+      roster.adults.forEach((_, i) => {
+        tab(i ? "Spouse" : "You", () => chooseAdult(i));
+      });
+      roster.dependents.forEach((_, i) => {
+        tab(`Child ${i + 1}`, () => visit($(`us-dependent-age-${i + 1}`)));
+      });
+      if (roster.adults.length === 1)
+        tab(
+          "+ Spouse",
+          () => {
+            const filing = $<HTMLSelectElement>("us-filing");
+            filing.value = "married-filing-jointly";
+            enter(filing);
+            visit($("us-wages-2"));
+          },
+          true,
+        );
+      if (roster.dependents.length < maxDependents)
+        tab(
+          "+ Child",
+          () => {
+            const count = $<HTMLInputElement>("us-count");
+            count.value = String(roster.dependents.length + 1);
+            enter(count);
+            visit($(`us-dependent-age-${count.value}`));
+          },
+          true,
+        );
+    }
+    chooseAdult(Math.min(active, roster.adults.length - 1));
+    roster.adults.forEach((_, i) => {
+      const value = entries(`wages-${i + 1}`);
+      qs(tabs.children[i], "small").textContent =
+        typeof value === "number" && Number.isFinite(value) ? money(value) : "Enter pay";
+      const slider = $<HTMLInputElement>(`us-slider-${i + 1}`);
+      const box = $<HTMLInputElement>(`us-wages-${i + 1}`);
+      slider.dataset.group = box.dataset.group;
+      slider.value = String(value || 0);
+      slider.oninput = () => {
+        box.value = Number(slider.value).toLocaleString("en-US");
+      };
+      slider.onchange = () => enter(box);
+    });
+    roster.dependents.forEach((_, i) => {
+      const age = entries(`dependent-age-${i + 1}`);
+      qs(tabs.children[i + roster.adults.length], "small").textContent = Number.isFinite(age)
+        ? `Age ${age}`
+        : "Enter age";
+    });
+    for (const button of editor.querySelectorAll<HTMLButtonElement>(".us-child-care"))
+      button.onclick = () => topics.careFor(roster.dependents[Number(button.dataset.child) - 1]);
+  }
 
   /** Show every entry of the wage form, except in a box that is being typed in. */
   function showForm() {
-    const names = () => Array.from(form.querySelectorAll<HTMLInputElement | HTMLSelectElement>("[name]"));
+    const names = () => [
+      home,
+      ...editor.querySelectorAll<HTMLInputElement | HTMLSelectElement>(
+        "#us-form [name], #us-ssns [name], #us-dependents [name]",
+      ),
+    ];
     const before = new Set(names().map(el => el.name));
     resizeRoster(roster, peopleAskedFor(entries), base);
     showPeople(roster);
     const controls = names();
+    for (const control of controls) if (control.form !== form) control.setAttribute("form", form.id);
     const after = new Set(controls.map(el => el.name));
     for (const name of before) {
       if (after.has(name)) continue;
@@ -466,6 +543,7 @@ export function wageEditor(
       control.dataset.group = groupOf(name);
       origin.textContent = control.value === "" ? "" : defaults.has(name) ? "Default" : "User-entered";
     }
+    people();
     return controls;
   }
 
@@ -486,7 +564,8 @@ export function wageEditor(
   }
 
   form.addEventListener("submit", e => e.preventDefault());
-  form.addEventListener("change", ({ target }) => {
+  root.addEventListener("change", ({ target }) => {
+    if (!(target instanceof HTMLInputElement || target instanceof HTMLSelectElement) || target.form !== form) return;
     if (target instanceof HTMLSelectElement || (target instanceof HTMLInputElement && target.type === "checkbox"))
       enter(target);
   });
@@ -507,6 +586,7 @@ export function wageEditor(
       shownHome = base.home;
       defaults = new Set(draft.defaults);
       topics.restore(draft.view, defaults.has("tenure"));
+      active = 0;
       $("us-adults").replaceChildren();
       $("us-dependents").replaceChildren();
       // Accepting the household clears what was kept.

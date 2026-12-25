@@ -322,7 +322,7 @@ export function textBoxes(
       return;
     }
     // Buttons act on the finished household. Those with a tooltip only show it, and a form's own button submits next.
-    const button = within(event.target, "button:not([data-tip])");
+    const button = within(event.target, "button:not([data-tip]), button.code");
     if (!(button instanceof HTMLButtonElement) || (button.form && button.type === "submit")) return;
     finishUnder(button);
     if (button.disabled || !button.isConnected) stop(event);

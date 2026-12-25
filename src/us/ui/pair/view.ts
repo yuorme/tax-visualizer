@@ -4,6 +4,7 @@ import workerSource from "virtual:us/worker";
 import { CalculationClient } from "../../../ui/calculation-client.ts";
 import type { UsScenario } from "../../contracts/household.ts";
 import { shell } from "../shell.ts";
+import { plain } from "../words.ts";
 import type { PairAnswer, PairReply, PairRequest } from "./estimate.ts";
 import { type PairCell, type PairModel, pairModel } from "./model.ts";
 import css from "./pair.css" with { type: "text" };
@@ -13,7 +14,7 @@ const STORAGE_KEY = "taxcmp-us-pair";
 
 function element<K extends keyof HTMLElementTagNameMap>(tag: K, text?: string, className?: string) {
   const el = document.createElement(tag);
-  if (text !== undefined) el.textContent = text;
+  if (text !== undefined) el.textContent = plain(text);
   if (className) el.className = className;
   return el;
 }
@@ -22,7 +23,7 @@ function info(label: string, text: string) {
   const button = element("button", "i", "info");
   button.type = "button";
   button.setAttribute("aria-label", label);
-  button.dataset.tip = text;
+  button.dataset.tip = plain(text);
   return button;
 }
 
@@ -119,7 +120,7 @@ export function pairView(root: HTMLElement, landed: () => Promise<void>) {
     ?.append(
       info(
         "About the California–province comparison",
-        "The same household living all year in California or in a Canadian province. Both sides use the household above, entered in US dollars, and the same spending, home and driving amounts. Tax covers income, employee payroll, sales, property and gasoline taxes less refundable family credits and benefits. Health premiums are shown apart and never count as tax.",
+        "The same household living all year in California or in a Canadian province. Both sides use your household, entered in US dollars, and the same spending, home and driving amounts. Tax covers income, employee payroll, sales, property and gasoline taxes less refundable family credits and benefits. Health premiums are shown apart and never count as tax.",
       ),
     );
   const province = root.querySelector<HTMLSelectElement>("#us-pair-province") as HTMLSelectElement;

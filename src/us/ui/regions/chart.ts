@@ -1,16 +1,16 @@
 import regions from "virtual:us/regions";
 import { bindChartKeys } from "../../../ui/chart-keys.ts";
 import { jurisdictionNames } from "../../../ui/country/jurisdiction-names.ts";
-import { $, must, qs } from "../../../ui/dom.ts";
+import { $, must } from "../../../ui/dom.ts";
 import type { Jurisdiction } from "../../contracts/values.ts";
+import type { StateResult } from "../../results.ts";
 import { shell } from "../shell.ts";
 import type { TopicEstimate } from "../topics/estimate.ts";
 import { type Region, regionSchema } from "../topics/view.ts";
+import { element, money } from "../words.ts";
 import css from "./regions.css" with { type: "text" };
 
-const dollars = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
-const compact = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 0 });
-
+const compact = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 });
 export const regionLabel = (region: Region) =>
   region
     .split("-")
@@ -22,77 +22,170 @@ export const regionOf = (home: Jurisdiction) =>
     "US region",
   );
 
-export function regionChart(root: HTMLElement, select: (region: Region) => void) {
+export const withheldReason = "We’re still checking the calculation for this area.";
+
+/** Each region uses the same zero line and scale in the nationwide view. Only finished amounts are ranked. */
+export function regionChart(
+  root: HTMLElement,
+  select: (region: Region) => void,
+  compare: (code: Jurisdiction) => void,
+) {
   root.innerHTML = `<style>${css}</style>
-    <div class="us-chart-header"><h2 id="us-chart-title">Yearly tax by jurisdiction</h2><span id="us-chart-unit"></span></div>
-    <fieldset id="us-region-picker"><legend>Region</legend></fieldset>
-    <div id="us-region-plot" role="group" aria-labelledby="us-chart-title"></div>
+    <div class="us-chart-header">
+      <select class="prov-select" id="us-region-picker" aria-label="Chart region"></select>
+      <b id="us-all-title" hidden>50 states &amp; DC</b>
+      <span>Lowest first <button class="info" type="button" aria-label="About the state chart"
+        data-tip="Choose a state to compare it with home. Each region starts with the lowest yearly tax. A question mark means we need more information. Stripes mean the result is still being checked. Use the left and right arrow keys to explore, then Enter to select.">i</button></span>
+    </div>
+    <div id="us-region-plot" class="net-view" role="group" aria-label="Estimated yearly tax by state"></div>
     <div id="us-chart-status" role="status"></div>`;
-  const picker = $<HTMLFieldSetElement>("us-region-picker");
+  const picker = $<HTMLSelectElement>("us-region-picker");
   const plot = $("us-region-plot");
   const status = $("us-chart-status");
-  for (const region of regionSchema.options) {
-    const label = document.createElement("label");
-    const radio = document.createElement("input");
-    radio.type = "radio";
-    radio.name = "us-chart-region";
-    radio.value = region;
-    radio.onchange = () => select(region);
-    label.append(radio, regionLabel(region));
-    picker.append(label);
-  }
+  for (const region of regionSchema.options) picker.add(new Option(regionLabel(region), region));
+  picker.onchange = () => select(regionSchema.parse(picker.value));
   bindChartKeys(plot);
+  let all = false;
+  let answer: TopicEstimate | undefined;
+  let home: Jurisdiction;
+  let destination: Jurisdiction | undefined;
 
-  function clear(message: string) {
+  function draw() {
+    if (!answer) return;
+    const focus = plot.querySelector<HTMLButtonElement>(":focus")?.dataset.state;
     if (plot.querySelector('[aria-describedby="tip"]')) shell().hideTip();
-    plot.replaceChildren();
-    status.textContent = message;
-  }
-  return {
-    select(region: Region, year: number) {
-      for (const radio of picker.querySelectorAll("input")) radio.checked = radio.value === region;
-      $("us-chart-unit").textContent = `${year} · USD`;
-    },
-    clear,
-    render(columns: TopicEstimate["chart"], home: Jurisdiction, destination?: Jurisdiction) {
-      const amounts = columns.map(c => c.total ?? 0);
-      const low = Math.min(0, ...amounts);
-      const span = Math.max(0, ...amounts) - low || 1;
-      plot.style.setProperty("--zero", `${(-low / span) * 100}%`);
-      const entry = columns.find(c => c.jurisdiction === home) ?? columns[0];
-      for (const column of columns) {
-        const { jurisdiction, total, subtotal } = column;
-        const name = jurisdictionNames[jurisdiction];
-        const role = jurisdiction === home ? " (home)" : jurisdiction === destination ? " (destination)" : "";
-        const detail =
-          total !== null
-            ? `Estimated yearly tax ${dollars.format(total)}`
-            : subtotal !== null
-              ? `Coverage gap · Known yearly tax subtotal ${dollars.format(subtotal)}`
-              : "No jurisdiction data";
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "code us-chart-column";
-        button.tabIndex = column === entry ? 0 : -1;
-        button.dataset.tip = [`${name}${role}`, detail, column.assumption].filter(Boolean).join(" · ");
-        const code = jurisdiction.slice(3);
-        button.setAttribute("aria-label", `${code} · ${button.dataset.tip}`);
-        button.innerHTML =
-          '<span class="us-bar-track"><span class="us-bar-value"></span></span><span class="us-bar-code"></span>';
-        const track = qs(button, ".us-bar-track");
-        const value = qs(track, ".us-bar-value");
-        value.textContent = total === null ? "—" : compact.format(total).replace("-", "−");
-        track.style.setProperty("--value", `${(((total ?? 0) - low) / span) * 100}%`);
-        if (total !== null) {
-          const bar = document.createElement("i");
-          bar.className = "us-tax-bar";
-          track.append(bar);
-          button.classList.toggle("negative", total < 0);
+    const selected = all ? regionSchema.options : [regionSchema.parse(picker.value)];
+    const states = answer.states.filter(s => selected.includes(regionOf(s.jurisdiction)));
+    const amounts = states.flatMap(s => (s.canOrder ? [s.netTax] : []));
+    const low = Math.min(0, ...amounts);
+    const high = Math.max(0, ...amounts);
+    const span = high - low || 1;
+    const pos = (value: number) => `${(100 * (value - low)) / span}%`;
+    const assumptions = new Set(answer.chart.filter(c => c.assumption).map(c => c.jurisdiction));
+    const entry = [focus, destination, home].find(id => states.some(s => s.jurisdiction === id));
+    const chart = document.createDocumentFragment();
+    let first: HTMLButtonElement | undefined;
+    let current: HTMLButtonElement | undefined;
+    for (const region of selected) {
+      const group = element("div", undefined, "us-row");
+      const title = regionLabel(region);
+      if (all) group.append(element("div", title, "us-row-label"));
+      const grid = element("div", undefined, "cc-grid");
+      const base = element("i", undefined, "base");
+      base.style.bottom = pos(0);
+      grid.append(base);
+      if (!all) {
+        for (const n of [0.5, 1]) {
+          const line = element("i");
+          line.style.bottom = `${n * 100}%`;
+          if (low + n * span !== 0) grid.append(line);
         }
-        qs(button, ".us-bar-code").textContent = code;
-        plot.append(button);
       }
-      status.textContent = columns.some(c => c.total === null) ? "— Coverage gap" : "";
+      const columns = element("div", undefined, "cc-cols");
+      columns.setAttribute("role", "group");
+      columns.setAttribute("aria-label", title);
+      const ordered = states
+        .filter(s => regionOf(s.jurisdiction) === region)
+        .sort((a, b) =>
+          a.canOrder && b.canOrder
+            ? a.netTax - b.netTax
+            : Number(b.canOrder) - Number(a.canOrder) ||
+              Number(a.status === "withheld") - Number(b.status === "withheld") ||
+              a.jurisdiction.localeCompare(b.jurisdiction),
+        );
+      for (const state of ordered) {
+        const code = state.jurisdiction;
+        const button = column(state, home, destination, assumptions.has(code), pos, span);
+        button.onclick = () => {
+          shell().hideTip();
+          if (code !== home) compare(code);
+        };
+        columns.append(button);
+        first ??= button;
+        if (code === entry) current = button;
+      }
+      const wrap = element("div", undefined, "cc-plot");
+      wrap.append(grid, columns);
+      group.append(wrap);
+      chart.append(group);
+    }
+    const stop = current ?? first;
+    if (stop) stop.tabIndex = 0;
+    plot.replaceChildren(chart);
+    if (focus) stop?.focus({ preventScroll: true });
+    status.replaceChildren();
+    if (states.some(s => s.status === "blank")) status.append(element("span", "?  Needs an answer"));
+    if (states.some(s => s.status === "withheld"))
+      status.append(element("span", "DC is still being checked", "us-stripes"));
+    if (states.some(s => s.canOrder && assumptions.has(s.jurisdiction)))
+      status.append(element("span", "* Assumed answers"));
+  }
+
+  return {
+    select(region: Region) {
+      picker.value = region;
+    },
+    expand(expanded: boolean) {
+      all = expanded;
+      picker.hidden = all;
+      $("us-all-title").hidden = !all;
+      plot.classList.toggle("us-all", all);
+      draw();
+    },
+    clear(message: string) {
+      if (plot.querySelector('[aria-describedby="tip"]')) shell().hideTip();
+      answer = undefined;
+      plot.replaceChildren();
+      status.textContent = message;
+    },
+    render(next: TopicEstimate, local: Jurisdiction, away?: Jurisdiction) {
+      answer = next;
+      home = local;
+      destination = away;
+      draw();
     },
   };
+}
+
+function column(
+  state: StateResult,
+  home: Jurisdiction,
+  destination: Jurisdiction | undefined,
+  assumed: boolean,
+  pos: (value: number) => string,
+  span: number,
+) {
+  const id = state.jurisdiction;
+  const code = id.slice(3);
+  const role = id === home ? "home" : id === destination ? "dest" : "";
+  const label = role === "home" ? " (home)" : role ? " (comparison)" : "";
+  const detail = state.canOrder
+    ? money(state.netTax) + (assumed ? " with assumed answers" : "")
+    : state.status === "withheld"
+      ? withheldReason
+      : "More answers needed";
+  const button = element("button", undefined, "code col us-chart-column");
+  button.type = "button";
+  button.tabIndex = -1;
+  button.dataset.state = id;
+  button.dataset.tip = `${jurisdictionNames[id]}${label} · ${detail}`;
+  button.setAttribute("aria-label", `${code} · ${button.dataset.tip}`);
+  button.setAttribute("aria-pressed", String(role === "dest"));
+  if (role) button.classList.add(`is-${role}`);
+  const track = element("span", undefined, "col-plot");
+  const caption = element("span", code, "us-code");
+  if (state.canOrder) {
+    const total = state.netTax;
+    const bar = element("span", undefined, "net-bar");
+    bar.style.bottom = pos(Math.min(0, total));
+    bar.style.height = `${(100 * Math.abs(total)) / span}%`;
+    const value = element("span", compact.format(total).replace("-", "−"), "cv");
+    value.style.setProperty("--value-position", pos(Math.max(0, total)));
+    track.append(bar, value);
+    if (assumed) caption.append(element("sup", "*"));
+  } else {
+    track.append(element("span", state.status === "blank" ? "?" : "", `us-empty ${state.status}`));
+  }
+  button.append(track, caption);
+  return button;
 }

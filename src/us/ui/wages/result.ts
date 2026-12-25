@@ -1,202 +1,194 @@
-import { displayEfficiency } from "../../../ui/driving-units.ts";
-import type { Evidence, ResolvedInput } from "../../contracts/values.ts";
-import { evidenceText } from "../topics/evidence.ts";
-import type { WageEstimate } from "./estimate.ts";
+import { jurisdictionNames } from "../../../ui/country/jurisdiction-names.ts";
+import { $ } from "../../../ui/dom.ts";
+import { comparisonBills, type UsScenario } from "../../contracts/household.ts";
+import type { CoverageGap, Jurisdiction } from "../../contracts/values.ts";
+import { type StateResult, type UsLine, usLines } from "../../results.ts";
+import { withheldReason } from "../regions/chart.ts";
+import type { TopicEstimate } from "../topics/estimate.ts";
+import { element, money, plain, visit } from "../words.ts";
 
-const dollars = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
-const quantity = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
-const cents = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+const lines: Record<UsLine, [string, string]> = {
+  fed: ["Federal income", "fed"],
+  state: ["State income", "prov"],
+  local: ["Local income", "carbon"],
+  payroll: ["Payroll", "pay"],
+  sales: ["Sales", "sales"],
+  property: ["Property", "propc"],
+  fuel: ["Gasoline", "fuel"],
+  benefits: ["Refundable credits", "gain"],
+};
 
-function element<K extends keyof HTMLElementTagNameMap>(tag: K, text?: string) {
-  const el = document.createElement(tag);
-  if (text !== undefined) el.textContent = text;
-  return el;
+const gapNames: Record<string, string> = {
+  annualPropertyBill: "Yearly property tax bill",
+  nePtcQualifiedPaid: "Community college tax paid on Form PTC, line 2a",
+  iaRentReceipts: "Past rent, income, eligibility and reimbursements for both claim years",
+  utRenterRefund: "Prior rent, household income and eligibility for a rent refund",
+  ohDependentExemption: "Eligibility for Ohio’s dependent exemption",
+  "me-child-dependent-care": "Child care payments to a Star 5 provider",
+  "nh-low-moderate-property-relief": "Town and property details for tax relief",
+  miCityQualifiedPension: "How the city taxes your pension",
+};
+
+function target(key: string) {
+  return document.getElementById(`us-topic-${key}`);
 }
 
-function assumptionValue(input: Extract<ResolvedInput, { status: "available" }>) {
-  if (input.unit === "L/100km") return `${quantity.format(displayEfficiency(input.value, "us"))} US mpg`;
-  if (input.unit === "miles/year") return `${Math.round(input.value).toLocaleString("en-US")} miles/year`;
-  if (input.unit.startsWith("USD")) return dollars.format(input.value) + input.unit.slice(3);
-  return `${quantity.format(input.value)} ${input.unit}`;
-}
-
-function coverageReason(reason: string) {
-  const fragment = document.createDocumentFragment();
-  const issue = reason.match(/https:\/\/github\.com\/yuorme\/tax-visualizer\/issues\/(\d+)$/);
-  if (issue) {
-    const link = element("a", `Issue #${issue[1]}`);
-    link.href = issue[0];
-    fragment.append(reason.slice(0, issue.index), link);
-  } else fragment.append(reason);
-  return fragment;
-}
-
-function disclosure(root: HTMLElement, title: string, key: string, initiallyOpen = false) {
-  const details = element("details");
-  const summary = element("summary", title);
-  details.append(summary);
-  details.open = root.dataset[key] === undefined ? initiallyOpen : root.dataset[key] === "true";
-  // The click may also finish a box, which replaces the results before they report the toggle.
-  summary.onclick = () => {
-    root.dataset[key] = String(!details.open);
+function question(gap: CoverageGap, state: Jurisdiction, s: UsScenario) {
+  const key = gap.path.split(".").at(-1) ?? gap.path;
+  const aliases: Record<string, string | undefined> = {
+    annualPropertyBill: state === s.home ? key : comparisonBills.find(b => b.state === state)?.key,
+    "me-child-dependent-care": "meStar5",
+    "nh-low-moderate-property-relief": "nhDp8Town",
+    "ne-childcare-parent": "neReservation",
   };
-  details.ontoggle = () => {
-    if (details.isConnected) root.dataset[key] = String(details.open);
+  const id = key in aliases ? aliases[key] : key;
+  const adult = s.filingUnit.adults.findIndex(a => gap.path.startsWith(`${a.id}.`));
+  const box = id && (target(id) ?? target(`${id}-${Math.max(0, adult) + 1}`));
+  const reason = plain(gap.reason.split(/launch example/i)[0]).replace(/\.$/, "");
+  return { box, label: gapNames[key] ?? reason, reason };
+}
+
+function action(label: string, box: HTMLElement) {
+  const edit = element("button", label, "linkbtn");
+  edit.type = "button";
+  edit.onclick = () => {
+    $("us-breakdown-dialog").closest("dialog")?.close();
+    visit(box);
   };
-  return details;
+  return edit;
 }
 
-function termWithSource(
-  label: string,
-  evidence: Evidence | undefined,
-  sources: Record<string, string>,
-  calculation?: string,
-) {
-  const term = element("dt", label);
-  if (evidence || calculation) {
-    const tip = element("button", "i");
-    tip.type = "button";
-    tip.className = "info";
-    tip.setAttribute("aria-label", `Source for ${label.toLowerCase()}`);
-    const source = evidence
-      ? evidenceText(calculation ? { ...evidence, derivation: undefined } : evidence, sources)
-      : "";
-    tip.dataset.tip = [calculation, source].filter(Boolean).join(" ");
-    term.append(" ", tip);
-  }
-  return term;
-}
-
-export function showEstimate(root: HTMLElement, estimate: WageEstimate, home: string, sources: Record<string, string>) {
+function score(root: HTMLElement, state: StateResult | undefined) {
   root.replaceChildren();
-  if (estimate.status === "missing") {
-    root.append(element("h3", "Coverage gap"), element("p", `No jurisdiction data is available for ${home}.`));
+  if (!state) {
+    root.append(element("span", "Choose a state"));
+  } else if (state.canOrder) {
+    root.append(element("strong", money(state.netTax)));
+  } else {
+    root.append(element("b", state.status === "withheld" ? "Under review" : "Answers needed"));
+  }
+}
+
+function notes(root: HTMLElement, s: UsScenario, state: StateResult, column: TopicEstimate["home"]) {
+  const id = state.jurisdiction;
+  const code = id.slice(3);
+  if (state.status === "withheld") {
+    root.append(element("li", `${code} · ${withheldReason}`));
     return;
   }
-  const { tax } = estimate;
-  const total = tax.status === "complete";
-  root.append(element("h3", total ? "Estimated yearly tax" : "Known yearly tax subtotal"));
-  const amount = element("p", dollars.format(total ? tax.netYearlyTax : tax.knownTaxSubtotal));
-  amount.className = "us-total";
-  root.append(amount);
-  if (tax.status === "incomplete") {
-    const gaps = disclosure(root, "Coverage gaps", "showGaps");
-    const list = element("ul");
-    for (const gap of tax.gaps) {
-      const item = element("li");
-      item.append(coverageReason(gap.reason));
-      list.append(item);
+  if (state.status === "blank") {
+    for (const gap of state.questions) {
+      const { box, label, reason } = question(gap, id, s);
+      const row = element("li");
+      row.append(element("b", `${code} · `), `${label} `);
+      if (box) {
+        const link = action("Answer", box);
+        link.setAttribute("aria-label", `Answer for ${code} · ${label}`);
+        row.append(link);
+      } else {
+        row.append(element("span", "This form can’t collect that answer yet."));
+      }
+      if (reason && label !== reason && box) {
+        const tip = element("button", "i", "info");
+        tip.type = "button";
+        tip.setAttribute("aria-label", `About ${label}`);
+        tip.dataset.tip = reason;
+        row.append(" ", tip);
+      }
+      root.append(row);
     }
-    gaps.append(list);
-    root.append(gaps);
+    if (!state.questions.length)
+      root.append(element("li", `${code} · We don’t have enough information to estimate your taxes here.`));
   }
-  const answers = [...estimate.assumedAnswers];
-  if (estimate.ohioHistory)
+  if (column.status !== "available") return;
+  const answers = [...column.assumedAnswers];
+  if (column.ohioHistory)
     answers.push({
-      control: "ohPriorLumpSumRetirementCredit",
       label: "Prior Ohio retirement credit",
+      control: "ohPriorLumpSumRetirementCredit",
       effective: "No past claim",
-      note: estimate.ohioHistory,
+      note: column.ohioHistory,
     });
-  const local = disclosure(root, "Jurisdiction taxes", "showLocal", true);
-  const lines = element("dl");
-  for (const [id, label, key] of [
-    ["sales", "Sales tax", "combinedSalesPercent"],
-    ["county-income", "County income tax", "countyEffectivePercentOfGross"],
-    ["city-income", "City income tax", "cityEffectivePercentOfGross"],
-    ["property", "Owner property tax", "annualOwnerTax"],
-  ] as const) {
-    const line = tax.lines.find(item => item.id === id);
-    if (!line) continue;
-    const county = id === "county-income" ? estimate.inputs.inCountyTax?.tax : undefined;
-    const ct40 = county && !(county.status === "available" && county.origin === "User-entered");
-    const miCity = id === "city-income" ? estimate.inputs.miCityTax : undefined;
-    const input = ct40 ? county : miCity ? miCity.tax : estimate.inputs[key];
-    const serviceFee =
-      id === "city-income" &&
-      line.jurisdiction === "US-WV" &&
-      input.status === "available" &&
-      input.origin === "Default";
-    const occupationalFee = id === "city-income" && line.jurisdiction === "US-CO" && line.householdLocal;
-    const override = miCity?.wageOverride;
-    const split =
-      override &&
-      `${cents.format(override.wageTax)} on wages at ${override.percent}% (User-entered) · ${cents.format(override.retirementTax)} on retirement (City returns)`;
-    const rate = miCity
-      ? `${miCity.effectivePercentOfGross !== undefined ? ` at ${quantity.format(miCity.effectivePercentOfGross)}%` : ""} · City returns`
-      : ct40
-        ? " · CT-40"
-        : !serviceFee && !line.householdLocal && input.status === "available" && input.unit === "percent"
-          ? ` at ${id === "city-income" && input.origin === "User-entered" ? input.value : quantity.format(input.value)}%`
-          : "";
-    const origin = input.status === "available" ? ` · ${input.origin}` : "";
-    const amount = element("dd");
-    if (line.amount === undefined) amount.append(coverageReason(line.reason));
-    else {
-      amount.textContent = split
-        ? `${cents.format(line.amount)} · ${split}`
-        : `${dollars.format(line.amount)}${rate}${origin}`;
-      if (line.assumption && !occupationalFee) amount.append(` · ${line.assumption}`);
+  for (const [i, adult] of s.filingUnit.adults.entries()) {
+    const n = i + 1;
+    if (column.wbf?.earners.includes(`earner ${n}`))
+      answers.push({
+        label: `Earner ${n} work schedule`,
+        control: `orWbfMethod-${n}`,
+        effective: "Full time",
+        note: column.wbf.detail,
+      });
+    if (
+      id === "US-NM" &&
+      column.assumptions.some(a => a.label.startsWith("NM covered") && a.label.includes(`earner ${n}`)) &&
+      s.nmCoveredQuarters?.[adult.id] === undefined
+    )
+      answers.push({
+        label: `Earner ${n} covered quarters`,
+        control: `nmCoveredQuarters-${n}`,
+        effective: "All",
+        note: "",
+      });
+  }
+  for (const answer of answers) {
+    const row = element("li");
+    const label = plain(answer.label).replace(" (USD)", "");
+    const box = target(answer.control);
+    row.append(element("b", `${code} assumed · `), box ? action(label, box) : label, ` — ${answer.effective}`);
+    root.append(row);
+  }
+}
+
+/** The worker owns both the signed total and its allocation, including credits. */
+function breakdown(root: HTMLElement, states: StateResult[]) {
+  root.replaceChildren();
+  if (!states.some(s => s.canOrder)) {
+    root.append(element("p", "A breakdown will appear when a state has a total."));
+    return;
+  }
+  const table = element("table");
+  table.append(element("caption", "Estimated yearly tax in US dollars", "sr-only"));
+  const head = table.createTHead().insertRow();
+  head.append(element("th", "Type of tax"));
+  for (const state of states) {
+    const th = element("th", state.jurisdiction.slice(3));
+    th.scope = "col";
+    th.title = jurisdictionNames[state.jurisdiction];
+    head.append(th);
+  }
+  const body = table.createTBody();
+  for (const line of usLines) {
+    const row = body.insertRow();
+    const [label, color] = lines[line];
+    const th = element("th", label);
+    th.scope = "row";
+    const swatch = element("i", undefined, "sw");
+    swatch.style.backgroundColor = `var(--${color})`;
+    th.prepend(swatch);
+    row.append(th);
+    for (const state of states) {
+      const amount = state.canOrder ? state.ledger[line].amount : null;
+      row.append(element("td", amount === null ? "—" : money(amount)));
     }
-    amount.dataset.line = id;
-    const income = id === "property" && tax.lines.find(item => item.id === "state-income");
-    const advance =
-      income && "assumption" in income
-        ? answers.reduce((text, a) => text.replace(a.note, ""), income.assumption ?? "").trim() || undefined
-        : undefined;
-    const calculation = split
-      ? `${split}. City returns use exemptions left after wages. The extra tax on retirement is weighted by residents, including untaxed areas.`
-      : line.householdLocal
-        ? line.amount === undefined
-          ? line.reason
-          : line.assumption
-        : (miCity?.evidence.derivation ?? advance);
-    const localSources =
-      line.householdLocal && line.amount !== undefined
-        ? [...new Set(line.evidence.flatMap(e => e.sources))].map(id => sources[id] ?? id).join(" ")
-        : undefined;
-    lines.append(
-      termWithSource(
-        serviceFee ? "Municipal service fee" : occupationalFee ? "City occupational fees" : label,
-        localSources ? undefined : "evidence" in input ? input.evidence : miCity?.evidence,
-        sources,
-        localSources ? `${calculation} ${localSources}` : calculation,
-      ),
-      amount,
-    );
   }
-  const { wbf } = estimate;
-  if (wbf) {
-    lines.append(
-      termWithSource("Oregon WBF", wbf.evidence, sources, `${wbf.detail} Source: Oregon DCBS.`),
-      element("dd", `${cents.format(wbf.amount)} · Full-time assumed for ${wbf.earners}`),
-    );
-  }
-  for (const { label, effective, note } of answers)
-    lines.append(termWithSource(label, undefined, sources, note), element("dd", `${effective} assumed`));
-  local.append(lines);
-  root.append(local);
-  const details = disclosure(root, "Household assumptions", "showAssumptions");
-  const rows = element("dl");
-  for (const { label, input } of estimate.assumptions) {
-    rows.append(termWithSource(label, "evidence" in input ? input.evidence : undefined, sources));
-    if (input.status !== "available") {
-      rows.append(element("dd", input.reason));
-      continue;
-    }
-    const amount = element("dd", `${assumptionValue(input)} · ${input.origin}`);
-    rows.append(amount);
-  }
-  const gallons = estimate.gallons;
-  rows.append(
-    element("dt", "Annual gasoline"),
-    element(
-      "dd",
-      gallons.status === "complete"
-        ? `${quantity.format(gallons.value)} US gallons/year`
-        : gallons.gaps.map(g => g.reason).join(" "),
-    ),
+  const total = table.createTFoot().insertRow();
+  total.append(element("th", "Yearly total"));
+  for (const state of states) total.append(element("td", state.canOrder ? money(state.netTax) : "—"));
+  root.append(table);
+}
+
+export function showEstimate(s: UsScenario, destination: Jurisdiction | undefined, answer: TopicEstimate) {
+  const home = answer.states.find(state => state.jurisdiction === s.home);
+  const away = answer.states.find(state => state.jurisdiction === destination);
+  score($("us-estimate"), home);
+  score($("us-comparison"), away);
+  const list = $("us-answers");
+  list.replaceChildren();
+  if (home) notes(list, s, home, answer.home);
+  if (away) notes(list, s, away, answer.destination);
+  list.hidden = !list.childElementCount;
+  breakdown(
+    $("us-ledger"),
+    [home, away].filter((s): s is StateResult => !!s),
   );
-  details.append(rows);
-  root.append(details);
 }
