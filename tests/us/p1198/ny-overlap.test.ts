@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { defaultUsScenario } from "../../../src/ui/country/us-scenario.ts";
 import { changeHome, parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
-import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { priceNyRetirement } from "../../../src/us/engine/household/ny-retirement.ts";
+import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { calculateStateBase, stateBaseCandidates } from "../../../src/us/engine/state/base/index.ts";
 import { priceNortheast } from "../../../src/us/engine/state/northeast.ts";
 import { maxNyInteriorSteps } from "../../../src/us/engine/state/ny-tables.ts";
@@ -17,10 +17,33 @@ import { child, household, year } from "../p414-midwest/production.ts";
 
 const nyData = { ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === "US-NY") };
 const nyJurisdiction = nyData.jurisdictions[0];
+type AdultPatch = Partial<UsScenario["filingUnit"]["adults"][number]>;
 
-function priceHh(s: UsScenario) {
-  return calculateHousehold(s, nyData).results[0].tax;
+function p(pen: number, l1?: number, l5?: number, ov?: number, extra?: AdultPatch): AdultPatch {
+  return {
+    annualQualifyingPension: pen,
+    ...(l1 !== undefined && { nyDisabilityPay: l1 }),
+    ...(l5 !== undefined && { nyDisabilityLine5: l5 }),
+    ...(ov !== undefined && { nyDisabilityOverlap: ov }),
+    ...extra,
+  };
 }
+
+function ny(wages: number[], adults: AdultPatch[], status?: UsScenario["filingUnit"]["filingStatus"]) {
+  const s = household("US-NY", {
+    status: status ?? (wages.length > 1 ? "married-filing-jointly" : "single"),
+    wages,
+    adultAge: 59,
+    entries: { monthlyQualifyingRent: 0 },
+  });
+  adults.forEach((patch, i) => {
+    if (Object.keys(patch).length)
+      Object.assign(s.filingUnit.adults[i], { nyPension: "ordinary", disabilityLine1h: 0, ...patch });
+  });
+  return s;
+}
+
+const priceHh = (s: UsScenario) => calculateHousehold(s, nyData).results[0].tax;
 
 function filedReq(s: UsScenario) {
   const income = s.filingUnit.adults.reduce((sum, a) => sum + a.grossAnnualWages + (a.annualQualifyingPension ?? 0), 0);
@@ -100,17 +123,26 @@ function gapText(result: ReturnType<typeof priceHh>) {
   return JSON.stringify(result.gaps);
 }
 
+function filedPaths(s: UsScenario) {
+  const f = priceFiled(s).base;
+  assert.equal(f.status, "incomplete");
+  return f.gaps.map(g => g.path);
+}
+
+function assertComplete(s: UsScenario, net: string) {
+  const hh = priceHh(s);
+  assert.equal(hh.status, "complete");
+  assert.equal(hh.netYearlyTax.toFixed(2), net);
+  return priceFiled(s);
+}
+
 test("Issue #1198 household publishes $136.64 through page inputs, household and filed paths", () => {
   const s = buildIssueViaPageInputs();
   const page = wageEstimate(s, nyData).tax;
   assert.ok(page && page.status === "complete");
   assert.equal(page.netYearlyTax.toFixed(2), "136.64");
 
-  const hh = priceHh(s);
-  assert.equal(hh.status, "complete");
-  assert.equal(hh.netYearlyTax.toFixed(2), "136.64");
-
-  const filed = priceFiled(s);
+  const filed = assertComplete(s, "136.64");
   assert.equal(filed.base.status, "complete");
   assert.equal(filed.base.value[0].subtractions, 120);
   assert.equal(filed.base.value[0].taxableIncome, 0);
@@ -119,9 +151,7 @@ test("Issue #1198 household publishes $136.64 through page inputs, household and
   for (const timing of [60, 100, 120, 180]) {
     const entered = structuredClone(s);
     entered.filingUnit.adults[1].nyAfterBirthday = timing;
-    const r = priceHh(entered);
-    assert.equal(r.status, "complete");
-    assert.equal(r.netYearlyTax.toFixed(2), "136.64");
+    assertComplete(entered, "136.64");
   }
   for (const impossible of [59, 181]) {
     const entered = structuredClone(s);
@@ -137,267 +167,95 @@ test("Overlap 0, overlap equal to the smaller line, one dollar beyond, and blank
     const s = structuredClone(base);
     if (overlap === undefined) delete s.filingUnit.adults[1].nyDisabilityOverlap;
     else s.filingUnit.adults[1].nyDisabilityOverlap = overlap;
-    const hh = priceHh(s);
-    assert.equal(hh.status, "complete");
-    assert.equal(hh.netYearlyTax.toFixed(2), "136.64");
-    const filed = priceFiled(s);
-    assert.equal(filed.base.status, "complete");
-    assert.equal(filed.candidates.status, "complete");
+    const f = assertComplete(s, "136.64");
+    assert.equal(f.base.status, "complete");
+    assert.equal(f.candidates.status, "complete");
   }
   const beyond = structuredClone(base);
   beyond.filingUnit.adults[1].nyDisabilityOverlap = 121;
   assert.match(gapText(priceHh(beyond)), /nyDisabilityOverlap/);
-  const filedBeyond = priceFiled(beyond);
-  assert.equal(filedBeyond.base.status, "incomplete");
-  assert.deepEqual(
-    filedBeyond.base.gaps.map(g => g.path),
-    ["nyDisabilityOverlap"],
-  );
-  assert.equal(filedBeyond.candidates.status, "incomplete");
-  assert.deepEqual(
-    filedBeyond.candidates.gaps.map(g => g.path),
-    ["nyDisabilityOverlap"],
-  );
+  const fb = priceFiled(beyond);
+  assert.deepEqual(fb.base.status === "incomplete" ? fb.base.gaps.map(g => g.path) : [], ["nyDisabilityOverlap"]);
+  assert.deepEqual(fb.candidates.status === "incomplete" ? fb.candidates.gaps.map(g => g.path) : [], [
+    "nyDisabilityOverlap",
+  ]);
 });
 
 test("One adult: immaterial publishes, material asks timing alone, smaller line and phaseout boundaries", () => {
-  const imm = household("US-NY", { status: "single", wages: [8000], adultAge: 59, entries: { monthlyQualifyingRent: 0 } });
-  Object.assign(imm.filingUnit.adults[0], {
-    annualQualifyingPension: 240,
-    nyPension: "ordinary",
-    nyDisabilityPay: 120,
-    nyDisabilityLine5: 120,
-    nyDisabilityOverlap: 60,
-    disabilityLine1h: 0,
-  });
-  for (const overlap of [0, 60, 120, undefined]) {
-    const s = structuredClone(imm);
-    if (overlap === undefined) delete s.filingUnit.adults[0].nyDisabilityOverlap;
-    else s.filingUnit.adults[0].nyDisabilityOverlap = overlap;
-    const hh = priceHh(s);
-    assert.equal(hh.status, "complete");
-    assert.equal(hh.netYearlyTax.toFixed(2), "-168.37");
-    assert.equal(priceFiled(s).base.status, "complete");
-  }
-  imm.filingUnit.adults[0].nyDisabilityOverlap = 121;
-  assert.match(gapText(priceHh(imm)), /nyDisabilityOverlap/);
+  for (const ov of [0, 60, 120, undefined])
+    assert.equal(assertComplete(ny([8000], [p(240, 120, 120, ov)]), "-168.37").base.status, "complete");
+  assert.match(gapText(priceHh(ny([8000], [p(240, 120, 120, 121)]))), /nyDisabilityOverlap/);
 
-  const mat = household("US-NY", { status: "single", wages: [13500], adultAge: 59, entries: { monthlyQualifyingRent: 0 } });
-  Object.assign(mat.filingUnit.adults[0], {
-    annualQualifyingPension: 1500,
-    nyPension: "ordinary",
-    nyDisabilityPay: 500,
-    nyDisabilityLine5: 500,
-    nyDisabilityOverlap: 200,
-    disabilityLine1h: 0,
-  });
-  for (const overlap of [0, 200, 500]) {
-    const s = structuredClone(mat);
-    s.filingUnit.adults[0].nyDisabilityOverlap = overlap;
+  for (const ov of [0, 200, 500]) {
+    const s = ny([13500], [p(1500, 500, 500, ov)]);
     const g = gapText(priceHh(s));
     assert.match(g, /nyAfterBirthday/);
     assert.doesNotMatch(g, /nyDisabilityOverlap/);
-    const filed = priceFiled(s);
-    assert.equal(filed.base.status, "incomplete");
-    assert.deepEqual(
-      filed.base.gaps.map(gap => gap.path),
-      ["nyAfterBirthday"],
-    );
+    assert.deepEqual(filedPaths(s), ["nyAfterBirthday"]);
   }
-  const matBlank = structuredClone(mat);
-  delete matBlank.filingUnit.adults[0].nyDisabilityOverlap;
-  const blankGaps = gapText(priceHh(matBlank));
+  const blankGaps = gapText(priceHh(ny([13500], [p(1500, 500, 500)])));
   assert.match(blankGaps, /nyAfterBirthday/);
   assert.match(blankGaps, /nyDisabilityOverlap/);
+  assert.match(gapText(priceHh(ny([13500], [p(1500, 500, 500, 501)]))), /nyDisabilityOverlap/);
 
-  const matBeyond = structuredClone(mat);
-  matBeyond.filingUnit.adults[0].nyDisabilityOverlap = 501;
-  assert.match(gapText(priceHh(matBeyond)), /nyDisabilityOverlap/);
-
-  // Smaller line is privatePay = $400 (< D = $500): overlap 400 forces T = 400 and publishes $945.13; 401 fails.
-  const priv = structuredClone(mat);
-  Object.assign(priv.filingUnit.adults[0], { nyIneligiblePension: 1100, nyDisabilityOverlap: 400 });
-  const privHh = priceHh(priv);
-  assert.equal(privHh.status, "complete");
-  assert.equal(privHh.netYearlyTax.toFixed(2), "945.13");
-  assert.equal(priceFiled(priv).base.status, "complete");
+  // Smaller line is privatePay = $400 (< D = $500): overlap 400 forces T = 400 ($945.13); 401 fails.
+  const priv = ny([13500], [p(1500, 500, 500, 400, { nyIneligiblePension: 1100 })]);
+  assert.equal(assertComplete(priv, "945.13").base.status, "complete");
   priv.filingUnit.adults[0].nyDisabilityOverlap = 401;
   assert.throws(() => priceHh(priv), /Check disability pay and IT-221 line 5 against the nonexempt pension/);
-  const privFiledBad = priceFiled(priv);
-  assert.equal(privFiledBad.base.status, "incomplete");
-  assert.deepEqual(
-    privFiledBad.base.gaps.map(g => g.path),
-    ["nyDisabilityOverlap"],
-  );
+  assert.deepEqual(filedPaths(priv), ["nyDisabilityOverlap"]);
 
   // FAGI phaseout reduces IT-221 line 11 to $100 (< line 5 = $200 < line 1 = $250).
-  const phase = household("US-NY", { status: "single", wages: [14800], adultAge: 59, entries: { monthlyQualifyingRent: 0 } });
-  Object.assign(phase.filingUnit.adults[0], {
-    annualQualifyingPension: 300,
-    nyPension: "ordinary",
-    nyDisabilityPay: 250,
-    nyDisabilityLine5: 200,
-    nyDisabilityOverlap: 100,
-    disabilityLine1h: 0,
-  });
-  const phaseHh = priceHh(phase);
-  assert.equal(phaseHh.status, "complete");
-  assert.equal(phaseHh.netYearlyTax.toFixed(2), "1086.68");
-  assert.equal(priceFiled(phase).base.status, "complete");
+  const phase = ny([14800], [p(300, 250, 200, 100)]);
+  assert.equal(assertComplete(phase, "1086.68").base.status, "complete");
   phase.filingUnit.adults[0].nyDisabilityOverlap = 101;
   assert.match(gapText(priceHh(phase)), /nyDisabilityOverlap/);
   assert.equal(priceFiled(phase).base.status, "incomplete");
 });
 
 test("Both spouses with pensions: joint proration, IT-221-I Example 5, joint max, and main-matching limits", () => {
-  const joint = household("US-NY", {
-    status: "married-filing-jointly",
-    wages: [13000, 0],
-    adultAge: 59,
-    entries: { monthlyQualifyingRent: 0 },
-  });
-  Object.assign(joint.filingUnit.adults[0], {
-    annualQualifyingPension: 1200,
-    nyPension: "ordinary",
-    nyDisabilityPay: 600,
-    nyDisabilityLine5: 500,
-    disabilityLine1h: 0,
-  });
-  Object.assign(joint.filingUnit.adults[1], {
-    annualQualifyingPension: 1000,
-    nyPension: "ordinary",
-    nyDisabilityPay: 400,
-    nyDisabilityLine5: 400,
-    disabilityLine1h: 0,
-  });
   for (const [o1, o2] of [
     [200, 100],
     [0, 0],
     [420, 280],
     [undefined, undefined],
   ] as const) {
-    const s = structuredClone(joint);
-    if (o1 !== undefined) s.filingUnit.adults[0].nyDisabilityOverlap = o1;
-    if (o2 !== undefined) s.filingUnit.adults[1].nyDisabilityOverlap = o2;
-    const hh = priceHh(s);
-    assert.equal(hh.status, "complete");
-    assert.equal(hh.netYearlyTax.toFixed(2), "168.97");
-    assert.equal(priceFiled(s).base.status, "complete");
+    const s = ny([13000, 0], [p(1200, 600, 500, o1), p(1000, 400, 400, o2)]);
+    assert.equal(assertComplete(s, "168.97").base.status, "complete");
   }
   for (const [o1, o2] of [
     [421, 100],
     [200, 281],
   ] as const) {
-    const s = structuredClone(joint);
-    s.filingUnit.adults[0].nyDisabilityOverlap = o1;
-    s.filingUnit.adults[1].nyDisabilityOverlap = o2;
+    const s = ny([13000, 0], [p(1200, 600, 500, o1), p(1000, 400, 400, o2)]);
     assert.match(gapText(priceHh(s)), /nyDisabilityOverlap/);
     assert.equal(priceFiled(s).base.status, "incomplete");
   }
 
   // IT-221-I Example 5: prorated line 11 ($5,520) exceeds Earner 1's own line 5 ($5,200).
-  const ex5 = household("US-NY", {
-    status: "married-filing-jointly",
-    wages: [4000, 0],
-    adultAge: 59,
-    entries: { monthlyQualifyingRent: 0 },
-  });
-  Object.assign(ex5.filingUnit.adults[0], {
-    annualQualifyingPension: 6000,
-    nyPension: "ordinary",
-    nyDisabilityPay: 6000,
-    nyDisabilityLine5: 5200,
-    nyDisabilityOverlap: 5520,
-    disabilityLine1h: 0,
-  });
-  Object.assign(ex5.filingUnit.adults[1], {
-    annualQualifyingPension: 4000,
-    nyPension: "ordinary",
-    nyDisabilityPay: 4000,
-    nyDisabilityLine5: 4000,
-    nyDisabilityOverlap: 3680,
-    disabilityLine1h: 0,
-  });
-  const ex5Hh = priceHh(ex5);
-  assert.equal(ex5Hh.status, "complete");
-  assert.equal(ex5Hh.netYearlyTax.toFixed(2), "-74.85");
-  assert.equal(priceFiled(ex5).base.status, "complete");
+  const ex5 = ny([4000, 0], [p(6000, 6000, 5200, 5520), p(4000, 4000, 4000, 3680)]);
+  assert.equal(assertComplete(ex5, "-74.85").base.status, "complete");
   ex5.filingUnit.adults[0].nyDisabilityOverlap = 5521;
   assert.match(gapText(priceHh(ex5)), /nyDisabilityOverlap/);
 
   // Out-of-scope spouse blank line 5: behave identically to main (withhold rather than guess through spouse line 5).
-  const openSpouse = household("US-NY", {
-    status: "married-filing-jointly",
-    wages: [14760, 0],
-    adultAge: 59,
-    entries: { monthlyQualifyingRent: 0 },
-  });
-  Object.assign(openSpouse.filingUnit.adults[0], {
-    annualQualifyingPension: 240,
-    nyPension: "ordinary",
-    nyDisabilityPay: 200,
-    nyDisabilityLine5: 200,
-    nyDisabilityOverlap: 133,
-    disabilityLine1h: 0,
-  });
-  Object.assign(openSpouse.filingUnit.adults[1], {
-    age: 58,
-    annualQualifyingPension: 100,
-    nyPension: "ordinary",
-    nyDisabilityPay: 100,
-    disabilityLine1h: 0,
-  });
+  const openSpouse = ny([14760, 0], [p(240, 200, 200, 133), p(100, 100, undefined, undefined, { age: 58 })]);
   assert.match(gapText(priceHh(openSpouse)), /nyDisabilityOverlap/);
   assert.equal(priceFiled(openSpouse).base.status, "incomplete");
+  const openSpouseLow = ny([4760, 0], [p(240, 200, 200, 50), p(100, 100, undefined, undefined, { age: 58 })]);
+  assert.match(gapText(priceHh(openSpouseLow)), /nyDisabilityOverlap/);
 
   // Open own line 5 with settled spouse line 5 uses joint maximum: round((200 + 100) * 200 / 1200) = $50.
-  const jointMax = household("US-NY", {
-    status: "married-filing-jointly",
-    wages: [0, 0],
-    adultAge: 59,
-    entries: { monthlyQualifyingRent: 0 },
-  });
-  Object.assign(jointMax.filingUnit.adults[0], {
-    annualQualifyingPension: 400,
-    nyPension: "ordinary",
-    nyDisabilityPay: 200,
-    nyDisabilityOverlap: 100,
-    disabilityLine1h: 0,
-  });
-  Object.assign(jointMax.filingUnit.adults[1], {
-    age: 58,
-    annualQualifyingPension: 1000,
-    nyPension: "ordinary",
-    nyDisabilityPay: 1000,
-    nyDisabilityLine5: 100,
-    disabilityLine1h: 0,
-  });
+  const jointMax = ny([0, 0], [p(400, 200, undefined, 100), p(1000, 1000, 100, undefined, { age: 58 })]);
   assert.match(gapText(priceHh(jointMax)), /nyDisabilityOverlap/);
-  const jmFiled = priceFiled(jointMax);
-  assert.equal(jmFiled.base.status, "incomplete");
-  assert.deepEqual(
-    jmFiled.base.gaps.map(g => g.path),
-    ["nyDisabilityOverlap"],
-  );
+  assert.deepEqual(filedPaths(jointMax), ["nyDisabilityOverlap"]);
   jointMax.filingUnit.adults[0].nyDisabilityOverlap = 50;
   const jmOk = gapText(priceHh(jointMax));
   assert.match(jmOk, /nyDisabilityLine5/);
   assert.doesNotMatch(jmOk, /nyDisabilityOverlap/);
 
   // Open own line 5 with FAGI phaseout: FAGI $15,140 -> excess $140 -> maxSelf = $200 - $140 = $60.
-  const ownPhase = household("US-NY", {
-    status: "single",
-    wages: [14900],
-    adultAge: 59,
-    entries: { monthlyQualifyingRent: 0 },
-  });
-  Object.assign(ownPhase.filingUnit.adults[0], {
-    annualQualifyingPension: 240,
-    nyPension: "ordinary",
-    nyDisabilityPay: 200,
-    nyDisabilityOverlap: 60,
-    disabilityLine1h: 0,
-  });
+  const ownPhase = ny([14900], [p(240, 200, undefined, 60)]);
   const opOk = gapText(priceHh(ownPhase));
   assert.match(opOk, /nyDisabilityLine5/);
   assert.doesNotMatch(opOk, /nyDisabilityOverlap/);
@@ -406,7 +264,6 @@ test("Both spouses with pensions: joint proration, IT-221-I Example 5, joint max
 });
 
 test("Saved zero timing only suppresses overlap in partial year; full-year and table pricing match main", () => {
-  // Editor flow: age 59 with saved nyAfterBirthday = 0, then edited to age 61 (zero survives).
   const s: UsScenario = structuredClone(changeHome(defaultUsScenario(), "US-NY"));
   s.filingUnit.filingStatus = "single";
   s.filingUnit.adults = [{ ...s.filingUnit.adults[0], id: "adult-1", age: 59, grossAnnualWages: 12000 }];
@@ -438,17 +295,10 @@ test("Saved zero timing only suppresses overlap in partial year; full-year and t
   jan1Age60.filingUnit.adults[0].januaryFirstBirthday = true;
 
   for (const fullYear of [age61, jan1Age60]) {
-    for (const home of ["US-NY", "US-TX"] as const) {
+    for (const home of ["US-NY", "US-TX"] as const)
       assert.match(gapText(priceHh({ ...fullYear, home })), /nyDisabilityOverlap/);
-    }
-    const fBlank = priceFiled(fullYear);
-    assert.equal(fBlank.base.status, "incomplete");
-    assert.deepEqual(
-      fBlank.base.gaps.map(g => g.path),
-      ["nyDisabilityOverlap"],
-    );
-    assert.equal(fBlank.candidates.status, "incomplete");
-
+    assert.deepEqual(filedPaths(fullYear), ["nyDisabilityOverlap"]);
+    assert.equal(priceFiled(fullYear).candidates.status, "incomplete");
     for (const [overlap, net, sub] of [
       [0, "710.86", 2700],
       [600, "741.62", 2100],
@@ -456,216 +306,102 @@ test("Saved zero timing only suppresses overlap in partial year; full-year and t
     ] as const) {
       const entered = structuredClone(fullYear);
       entered.filingUnit.adults[0].nyDisabilityOverlap = overlap;
-      const r = priceHh(entered);
-      assert.equal(r.status, "complete");
-      assert.equal(r.netYearlyTax.toFixed(2), net);
-      const f = priceFiled(entered);
+      const f = assertComplete(entered, net);
       assert.equal(f.base.status, "complete");
       assert.equal(f.base.value[0].subtractions, sub);
     }
   }
 
   // Table pricing stays independent of narrowed prompts: single 58 with blank overlap equals main ($6,582.90).
-  const tableCase = household("US-NY", {
-    status: "single",
-    wages: [34001],
-    adultAge: 58,
-    entries: { monthlyQualifyingRent: 0 },
-  });
-  Object.assign(tableCase.filingUnit.adults[0], {
-    annualQualifyingPension: 1700,
-    nyPension: "ordinary",
-    nyDisabilityPay: 500,
-    nyDisabilityLine5: 500,
-    disabilityLine1h: 0,
-  });
-  const tableHh = priceHh(tableCase);
-  assert.equal(tableHh.status, "complete");
-  assert.equal(tableHh.netYearlyTax.toFixed(2), "6582.90");
+  assertComplete(ny([34001], [p(1700, 500, 500, undefined, { age: 58 })]), "6582.90");
 
   // Narrowed prompt guards: partial-year zero timing, under-59, and both zero-private guards suppress moot prompts.
-  const basePair = () => {
-    const p = household("US-NY", {
-      status: "married-filing-jointly",
-      wages: [25000, 0],
-      adultAge: 59,
-      entries: { monthlyQualifyingRent: 0 },
-    });
-    Object.assign(p.filingUnit.adults[1], {
-      age: 59,
-      annualQualifyingPension: 2000,
-      nyPension: "ordinary",
-      nyDisabilityPay: 0,
-      nyDisabilityLine5: 0,
-      disabilityLine1h: 0,
-    });
-    return p;
-  };
-  // 1) Partial-year saved zero timing suppresses nyDisabilityOverlap.
-  const zeroPartial = basePair();
-  Object.assign(zeroPartial.filingUnit.adults[0], {
-    annualQualifyingPension: 1500,
-    nyPension: "ordinary",
-    nyDisabilityPay: 500,
-    nyDisabilityLine5: 500,
-    nyAfterBirthday: 0,
-    disabilityLine1h: 0,
-  });
-  assert.doesNotMatch(gapText(priceHh(zeroPartial)), /nyDisabilityOverlap/);
-  assert.deepEqual(
-    priceFiled(zeroPartial).base.status === "incomplete" ? priceFiled(zeroPartial).base.gaps.map(g => g.path) : [],
-    ["nyAfterBirthday"],
+  const openTimingSpouse = p(2000, 0, 0);
+  for (const first of [
+    p(1500, 500, 500, undefined, { nyAfterBirthday: 0 }),
+    p(240, 120, 120, undefined, { age: 55 }),
+    p(500, 500, 500, undefined, { nyIneligiblePension: 500 }),
+  ]) {
+    const pair = ny([25000, 0], [first, openTimingSpouse]);
+    assert.doesNotMatch(gapText(priceHh(pair)), /nyDisabilityOverlap/);
+    assert.deepEqual(filedPaths(pair), ["nyAfterBirthday"]);
+  }
+  const zeroPrivTiming = ny(
+    [25000, 0],
+    [
+      p(500, 0, 0, undefined, { nyIneligiblePension: 500 }),
+      p(2000, undefined, undefined, undefined, { age: 62, nyPension: undefined }),
+    ],
   );
-  // 2) Under-59 suppresses nyDisabilityOverlap.
-  const under59 = basePair();
-  Object.assign(under59.filingUnit.adults[0], {
-    age: 55,
-    annualQualifyingPension: 240,
-    nyPension: "ordinary",
-    nyDisabilityPay: 120,
-    nyDisabilityLine5: 120,
-    disabilityLine1h: 0,
-  });
-  assert.doesNotMatch(gapText(priceHh(under59)), /nyDisabilityOverlap/);
-  assert.deepEqual(
-    priceFiled(under59).base.status === "incomplete" ? priceFiled(under59).base.gaps.map(g => g.path) : [],
-    ["nyAfterBirthday"],
-  );
-  // 3) Zero privatePay suppresses nyDisabilityOverlap.
-  const zeroPrivOverlap = basePair();
-  Object.assign(zeroPrivOverlap.filingUnit.adults[0], {
-    annualQualifyingPension: 500,
-    nyPension: "ordinary",
-    nyIneligiblePension: 500,
-    nyDisabilityPay: 500,
-    nyDisabilityLine5: 500,
-    disabilityLine1h: 0,
-  });
-  assert.doesNotMatch(gapText(priceHh(zeroPrivOverlap)), /nyDisabilityOverlap/);
-  assert.deepEqual(
-    priceFiled(zeroPrivOverlap).base.status === "incomplete"
-      ? priceFiled(zeroPrivOverlap).base.gaps.map(g => g.path)
-      : [],
-    ["nyAfterBirthday"],
-  );
-  // 4) Zero privatePay suppresses nyAfterBirthday when spouse has a material blank.
-  const zeroPrivTiming = household("US-NY", {
-    status: "married-filing-jointly",
-    wages: [25000, 0],
-    adultAge: 59,
-    entries: { monthlyQualifyingRent: 0 },
-  });
-  Object.assign(zeroPrivTiming.filingUnit.adults[0], {
-    annualQualifyingPension: 500,
-    nyPension: "ordinary",
-    nyIneligiblePension: 500,
-    nyDisabilityPay: 0,
-    nyDisabilityLine5: 0,
-    disabilityLine1h: 0,
-  });
-  Object.assign(zeroPrivTiming.filingUnit.adults[1], {
-    age: 62,
-    annualQualifyingPension: 2000,
-    disabilityLine1h: 0,
-  });
   const gPrivTiming = gapText(priceHh(zeroPrivTiming));
   assert.match(gPrivTiming, /nyPension/);
   assert.doesNotMatch(gPrivTiming, /nyAfterBirthday/);
-  const fPrivTiming = priceFiled(zeroPrivTiming);
-  assert.equal(fPrivTiming.base.status, "incomplete");
-  assert.deepEqual(
-    fPrivTiming.base.gaps.map(g => g.path),
-    ["nyPension"],
-  );
+  assert.deepEqual(filedPaths(zeroPrivTiming), ["nyPension"]);
 });
 
 test("Bounded timing caps interior pricings by table-step count: care household asks in 3 pricings", () => {
   function careScenario(pension: number) {
-    const s = household("US-NY", {
-      status: "head-of-household",
-      wages: [7200],
-      adultAge: 59,
-      entries: { monthlyQualifyingRent: 0 },
-    });
+    const s = ny([7200], [p(pension, 200, 200, 100)], "head-of-household");
     s.filingUnit.dependents = [child(5)];
     s.filingUnit.dependentCare = {
       persons: [{ personId: s.filingUnit.dependents[0].id, ageAtCare: 5, netExpenses: 600 }],
     };
-    Object.assign(s.filingUnit.adults[0], {
-      annualQualifyingPension: pension,
-      nyPension: "ordinary",
-      nyDisabilityPay: 200,
-      nyDisabilityLine5: 200,
-      nyDisabilityOverlap: 100,
-      disabilityLine1h: 0,
-    });
     return s;
   }
 
-  // Verdict care household (pension 2000 -> 1,799 interior steps > maxNyInteriorSteps) asks nyAfterBirthday alone.
   const verdictCare = careScenario(2000);
   const careGaps = gapText(priceHh(verdictCare));
   assert.match(careGaps, /nyAfterBirthday/);
   assert.doesNotMatch(careGaps, /nyDisabilityOverlap/);
-  const careFiled = priceFiled(verdictCare);
-  assert.equal(careFiled.base.status, "incomplete");
-  assert.deepEqual(
-    careFiled.base.gaps.map(g => g.path),
-    ["nyAfterBirthday"],
-  );
+  assert.deepEqual(filedPaths(verdictCare), ["nyAfterBirthday"]);
 
-  // Deterministic pricing-count guard on both household (priceNyRetirement) and filed (priceNortheast).
-  function countHouseholdPricings(s: UsScenario) {
+  function countPricings(s: UsScenario) {
     const settled = structuredClone(s);
     settled.filingUnit.adults[0].nyAfterBirthday = 100;
     const baseOut = calculateHousehold(settled, nyData);
     assert.equal(baseOut.quantities.workers.status, "complete");
-    const inputs = baseOut.results[0].inputs;
-    let calls = 0;
-    const res = priceNyRetirement(s, nyJurisdiction, year.federal, inputs, baseOut.quantities.workers.value, () => false, (v, j) => {
-      calls++;
-      const sub =
-        j.nyTrialSubtraction ??
-        (j.northeastPensionBound === "exempt" ? v.filingUnit.adults[0].annualQualifyingPension! : 200);
-      const copy = structuredClone(baseOut.results[0]);
-      assert.equal(copy.incomeTax.status, "complete");
-      copy.incomeTax.value.stateReturn.bases[0] = {
-        ...copy.incomeTax.value.stateReturn.bases[0],
-        subtractions: sub,
-      };
-      return copy;
-    });
-    return { calls, res };
-  }
-  function countFiledPricings(s: UsScenario) {
+    const pension = s.filingUnit.adults[0].annualQualifyingPension ?? 0;
+    const subFor = (j: { nyTrialSubtraction?: number; northeastPensionBound?: string }) =>
+      j.nyTrialSubtraction ?? (j.northeastPensionBound === "exempt" ? pension : 200);
+    let hhCalls = 0;
+    const hhRes = priceNyRetirement(
+      s,
+      nyJurisdiction,
+      year.federal,
+      baseOut.results[0].inputs,
+      baseOut.quantities.workers.value,
+      () => false,
+      (_v, j) => {
+        hhCalls++;
+        const copy = structuredClone(baseOut.results[0]);
+        assert.equal(copy.incomeTax.status, "complete");
+        copy.incomeTax.value.stateReturn.bases[0] = {
+          ...copy.incomeTax.value.stateReturn.bases[0],
+          subtractions: subFor(j),
+        };
+        return copy;
+      },
+    );
     const req = filedReq(s);
-    let calls = 0;
-    const res = priceNortheast(
+    let flCalls = 0;
+    const flRes = priceNortheast(
       nyJurisdiction,
       s.filingUnit,
       s.tenure,
       s.housingSubsidyStatus,
       req.jurisdictionInputs,
       j => {
-        calls++;
-        const sub =
-          j.nyTrialSubtraction ??
-          (j.northeastPensionBound === "exempt" ? s.filingUnit.adults[0].annualQualifyingPension! : 200);
-        return {
-          status: "complete",
-          value: {
-            base: {
-              jurisdiction: "US-NY",
-              filingStatus: s.filingUnit.filingStatus,
-              adjustedGrossIncome: 7200 + s.filingUnit.adults[0].annualQualifyingPension!,
-              subtractions: sub,
-              deduction: 11200,
-              taxableIncome: 0,
-              returnLines: {},
-            },
-            total: 0,
-          },
+        flCalls++;
+        const base = {
+          jurisdiction: "US-NY" as const,
+          filingStatus: s.filingUnit.filingStatus,
+          adjustedGrossIncome: 7200 + pension,
+          subtractions: subFor(j),
+          deduction: 11200,
+          taxableIncome: 0,
+          returnLines: {},
         };
+        return { status: "complete", value: { base, total: 0 } };
       },
       v => v.total,
       undefined,
@@ -673,26 +409,21 @@ test("Bounded timing caps interior pricings by table-step count: care household 
       65,
       v => v.base,
     );
-    return { calls, res };
+    return [
+      [hhRes?.status, hhCalls],
+      [flRes.status, flCalls],
+    ];
   }
 
-  // At limit (span = maxNyInteriorSteps + 1 -> exactly maxNyInteriorSteps interior steps): completes in 3 + limit calls.
-  const atLimit = careScenario(200 + maxNyInteriorSteps + 1);
-  const hhAt = countHouseholdPricings(atLimit);
-  assert.equal(hhAt.res?.status, "complete");
-  assert.equal(hhAt.calls, 3 + maxNyInteriorSteps);
-  const flAt = countFiledPricings(atLimit);
-  assert.equal(flAt.res.status, "complete");
-  assert.equal(flAt.calls, 3 + maxNyInteriorSteps);
-
-  // One step above limit and verdict's 1,799-step care household: stop at 3 pricings and ask nyAfterBirthday.
+  assert.deepEqual(countPricings(careScenario(200 + maxNyInteriorSteps + 1)), [
+    ["complete", 3 + maxNyInteriorSteps],
+    ["complete", 3 + maxNyInteriorSteps],
+  ]);
   for (const s of [careScenario(200 + maxNyInteriorSteps + 2), verdictCare]) {
-    const hhOver = countHouseholdPricings(s);
-    assert.equal(hhOver.res?.status, "incomplete");
-    assert.equal(hhOver.calls, 3);
-    const flOver = countFiledPricings(s);
-    assert.equal(flOver.res.status, "incomplete");
-    assert.equal(flOver.calls, 3);
+    assert.deepEqual(countPricings(s), [
+      ["incomplete", 3],
+      ["incomplete", 3],
+    ]);
   }
 });
 
@@ -743,33 +474,26 @@ test("440 random NY households (240 original + 200 ages 57–62 with saved zeros
     const bothPensions = joint && i % 2 === 0;
     const wages1 = int(0, extra ? 22000 : 17500);
     const wages2 = joint ? int(0, 4000) : 0;
-    const s = household("US-NY", {
-      status: joint ? "married-filing-jointly" : "single",
-      wages: joint ? [wages1, wages2] : [wages1],
-      adultAge: 59,
-      entries: { monthlyQualifyingRent: 0 },
-    });
+    const s = ny(joint ? [wages1, wages2] : [wages1], []);
     s.filingUnit.adults.forEach((a, idx) => {
       if (idx === 0 && joint && !bothPensions) {
         a.age = 58;
         return;
       }
-      a.age = extra ? int(57, 62) : next() < 0.7 ? 59 : 60;
-      if (extra && a.age === 60 && next() < 0.5) a.januaryFirstBirthday = true;
-      const pension = int(60, 1800);
-      const exempt = next() < 0.25 ? int(0, Math.floor(pension / 4)) : 0;
-      const remaining = pension - exempt;
-      const ineligible = next() < 0.25 ? int(0, Math.floor(remaining / 3)) : 0;
-      const line1 = int(1, remaining);
-      const line5 = int(1, line1);
+      const age = extra ? int(57, 62) : next() < 0.7 ? 59 : 60;
+      const pen = int(60, 1800);
+      const exempt = next() < 0.25 ? int(0, Math.floor(pen / 4)) : 0;
+      const rem = pen - exempt;
+      const inel = next() < 0.25 ? int(0, Math.floor(rem / 3)) : 0;
+      const l1 = int(1, rem);
       Object.assign(a, {
-        annualQualifyingPension: pension,
+        age,
+        ...(extra && age === 60 && next() < 0.5 && { januaryFirstBirthday: true }),
         nyPension: "ordinary",
-        ...(exempt && { nyExemptPension: exempt }),
-        ...(ineligible && { nyIneligiblePension: ineligible }),
-        nyDisabilityPay: line1,
-        nyDisabilityLine5: line5,
         disabilityLine1h: 0,
+        ...p(pen, l1, int(1, l1)),
+        ...(exempt && { nyExemptPension: exempt }),
+        ...(inel && { nyIneligiblePension: inel }),
         ...(extra && next() < 0.45 && { nyAfterBirthday: 0 }),
       });
     });
@@ -778,57 +502,54 @@ test("440 random NY households (240 original + 200 ages 57–62 with saved zeros
     s.filingUnit.adults.forEach((a, idx) => {
       if (!a.annualQualifyingPension) return;
       const { d, privatePay, partial, fullYear } = pre[idx];
-      const eligibleCap = fullYear ? privatePay : partial ? (a.nyAfterBirthday ?? privatePay) : 0;
-      const cap = Math.min(d, eligibleCap);
-      const remaining = a.annualQualifyingPension - (a.nyExemptPension ?? 0);
-      const floor = fullYear ? Math.max(0, d + privatePay - remaining) : 0;
+      const cap = Math.min(d, fullYear ? privatePay : partial ? (a.nyAfterBirthday ?? privatePay) : 0);
+      const floor = fullYear ? Math.max(0, d + privatePay - (a.annualQualifyingPension - (a.nyExemptPension ?? 0))) : 0;
       const mode = (i + idx) % 5;
-      if (mode === 0) a.nyDisabilityOverlap = floor;
-      else if (mode === 1) a.nyDisabilityOverlap = cap;
-      else if (mode === 2) delete a.nyDisabilityOverlap;
-      else a.nyDisabilityOverlap = int(floor, Math.max(floor, cap));
+      if (mode === 2) delete a.nyDisabilityOverlap;
+      else a.nyDisabilityOverlap = mode === 0 ? floor : mode === 1 ? cap : int(floor, Math.max(floor, cap));
     });
 
     const bounds = it221Feasible(s.filingUnit.adults);
-    const fullResult = calculateHousehold(s, nyData).results[0];
-    const result = fullResult.tax;
-
+    const result = priceHh(s);
     const picks = (idx: number) => {
       const a = s.filingUnit.adults[idx];
-      if (!a.annualQualifyingPension) return [{ timing: undefined as number | undefined, overlap: undefined as number | undefined }];
+      if (!a.annualQualifyingPension) return [[undefined, undefined] as const];
       const { d, privatePay, partial, fullYear, min, max } = bounds[idx];
-      const remaining = a.annualQualifyingPension - (a.nyExemptPension ?? 0);
-      const timings = partial && a.nyAfterBirthday === undefined ? [...new Set([min, Math.floor((min + max) / 2), max])] : [a.nyAfterBirthday];
-      const out: { timing: number | undefined; overlap: number | undefined }[] = [];
-      for (const t of timings) {
+      const rem = a.annualQualifyingPension - (a.nyExemptPension ?? 0);
+      const timings =
+        partial && a.nyAfterBirthday === undefined
+          ? [...new Set([min, Math.floor((min + max) / 2), max])]
+          : [a.nyAfterBirthday];
+      return timings.flatMap(t => {
         const elig = fullYear ? privatePay : partial ? (t ?? 0) : 0;
-        const lo = Math.max(0, d + elig - remaining);
+        const lo = Math.max(0, d + elig - rem);
         const hi = Math.min(d, elig);
-        const overlaps = a.nyDisabilityOverlap === undefined ? [...new Set([lo, Math.floor((lo + hi) / 2), hi])] : [a.nyDisabilityOverlap];
-        for (const o of overlaps) out.push({ timing: t, overlap: o });
-      }
-      return out;
+        const ovs =
+          a.nyDisabilityOverlap === undefined
+            ? [...new Set([lo, Math.floor((lo + hi) / 2), hi])]
+            : [a.nyDisabilityOverlap];
+        return ovs.map(o => [t, o] as const);
+      });
     };
 
     if (result.status === "complete") {
       completed++;
       const totals: number[] = [];
-      for (const p0 of picks(0)) {
-        for (const p1 of joint ? picks(1) : [{ timing: undefined, overlap: undefined }]) {
+      for (const [t0, o0] of picks(0)) {
+        for (const [t1, o1] of joint ? picks(1) : [[undefined, undefined] as const]) {
           const v = structuredClone(s);
-          if (p0.timing !== undefined) v.filingUnit.adults[0].nyAfterBirthday = p0.timing;
-          if (p0.overlap !== undefined) v.filingUnit.adults[0].nyDisabilityOverlap = p0.overlap;
+          if (t0 !== undefined) v.filingUnit.adults[0].nyAfterBirthday = t0;
+          if (o0 !== undefined) v.filingUnit.adults[0].nyDisabilityOverlap = o0;
           if (joint) {
-            if (p1.timing !== undefined) v.filingUnit.adults[1].nyAfterBirthday = p1.timing;
-            if (p1.overlap !== undefined) v.filingUnit.adults[1].nyDisabilityOverlap = p1.overlap;
+            if (t1 !== undefined) v.filingUnit.adults[1].nyAfterBirthday = t1;
+            if (o1 !== undefined) v.filingUnit.adults[1].nyDisabilityOverlap = o1;
           }
-          const r = calculateHousehold(v, nyData).results[0].tax;
+          const r = priceHh(v);
           if (r.status === "complete") totals.push(r.netYearlyTax);
         }
       }
       assert.ok(totals.length > 0, `case ${i}: no settled completions`);
-      const spread = Math.max(...totals) - Math.min(...totals);
-      assert.ok(spread <= 15 + 1e-6, `case ${i}: spread ${spread}`);
+      assert.ok(Math.max(...totals) - Math.min(...totals) <= 15 + 1e-6, `case ${i}`);
       for (const t of totals)
         assert.ok(Math.abs(result.netYearlyTax - t) <= 15 + 1e-6, `case ${i}: ${result.netYearlyTax} vs ${t}`);
     } else {

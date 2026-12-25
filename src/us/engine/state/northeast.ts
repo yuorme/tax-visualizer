@@ -417,35 +417,14 @@ export function priceNortheast<T>(
   let low = total(baseline.value, common),
     high = low;
   const endpoints: StateTaxBase[] = [];
-  let stepOverflow = false;
-  const incomplete = (): Covered<T> => {
-    const paths = [
-      ...(pension ? [key] : []),
-      ...(payments ? ["nyAfterBirthday"] : []),
-      ...(disability ? ["nyDisabilityLine5"] : []),
-      ...(overlap ? ["nyDisabilityOverlap"] : []),
-      ...(local ? ["paLocalTaxablePension"] : []),
-      ...(gross ? ["annualPropertyBill"] : []),
-      ...claims,
-    ];
-    return {
-      status: "incomplete",
-      gaps: paths.map(path => ({
-        path,
-        reason:
-          reasons[path] ??
-          (path === key ? "Identify the pension class (#696)" : `Confirm ${path} for the state return (#794)`),
-      })),
-    };
-  };
-  function* alternatives(): Generator<JurisdictionInputs> {
+  function* alternatives(): Generator<JurisdictionInputs | undefined> {
     yield* variants.slice(1);
     if (nyTrial && endpoints.length === 2) {
       const fagi = decimalSum(endpoints[0].adjustedGrossIncome, endpoints[0].subtractions);
       const limit = nyBoundedTiming(data, u, fagi) ? maxNyInteriorSteps : Infinity;
       const steps = nyInteriorWithin(data, endpoints[0], endpoints[1], !!u.dependentCare, limit);
       if (!steps) {
-        stepOverflow = true;
+        yield undefined;
         return;
       }
       for (const nyTrialSubtraction of steps) yield { ...common, nyTrialSubtraction };
@@ -469,15 +448,35 @@ export function priceNortheast<T>(
     }
   }
   for (const j of alternatives()) {
-    const result = price(j);
-    if (result.status === "incomplete") return result;
-    if (nyTrial && nyBase && j.northeastPensionBound) endpoints.push(nyBase(result.value));
-    const value = total(result.value, j);
-    low = Math.min(low, value);
-    high = Math.max(high, value);
-    if (decimalSum(high, -low) > materiality.annualTaxUsd) return incomplete();
+    if (j) {
+      const result = price(j);
+      if (result.status === "incomplete") return result;
+      if (nyTrial && nyBase && j.northeastPensionBound) endpoints.push(nyBase(result.value));
+      const value = total(result.value, j);
+      low = Math.min(low, value);
+      high = Math.max(high, value);
+    }
+    if (!j || decimalSum(high, -low) > materiality.annualTaxUsd) {
+      const paths = [
+        ...(pension ? [key] : []),
+        ...(payments ? ["nyAfterBirthday"] : []),
+        ...(disability ? ["nyDisabilityLine5"] : []),
+        ...(overlap ? ["nyDisabilityOverlap"] : []),
+        ...(local ? ["paLocalTaxablePension"] : []),
+        ...(gross ? ["annualPropertyBill"] : []),
+        ...claims,
+      ];
+      return {
+        status: "incomplete",
+        gaps: paths.map(path => ({
+          path,
+          reason:
+            reasons[path] ??
+            (path === key ? "Identify the pension class (#696)" : `Confirm ${path} for the state return (#794)`),
+        })),
+      };
+    }
   }
-  if (stepOverflow) return incomplete();
   return baseline;
 }
 
