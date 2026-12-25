@@ -1,20 +1,16 @@
-// Page step 13 (#1210): every state's result by type of tax, with its credits, assumed answers and status.
+// Page step 13 (#1210): every state's result by type of tax, with its credits, questions and status.
 import assert from "node:assert/strict";
 import test from "node:test";
 import { runInNewContext } from "node:vm";
 import { build } from "esbuild";
 import { countryModules, loadUsBuild } from "../../../scripts/build.ts";
 import { amounts, check, data, price, priced } from "../../../scripts/us/test-fixtures/state-result.ts";
-import type { AssumedAnswer } from "../../../src/us/assumed-answers.ts";
 import { parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
-import { type Jurisdiction, jurisdictionSchema } from "../../../src/us/contracts/values.ts";
-import type { HouseholdJurisdictionResult } from "../../../src/us/engine/household.ts";
+import { jurisdictionSchema } from "../../../src/us/contracts/values.ts";
 import { profileScenario } from "../../../src/us/publication/check.ts";
 import { loadProfiles, withheldJurisdictions } from "../../../src/us/publication/load.ts";
-import { type StateResult, stateResult } from "../../../src/us/results.ts";
+import type { StateResult } from "../../../src/us/results.ts";
 import { topicEstimate } from "../../../src/us/ui/topics/estimate.ts";
-import { applyTopicPending, fieldsFor } from "../../../src/us/ui/topics/fields.ts";
-import { topicNames, viewSchema } from "../../../src/us/ui/topics/view.ts";
 import { child, household } from "../p414-midwest/production.ts";
 
 const launch = loadProfiles(2026);
@@ -278,62 +274,6 @@ test("a blank state asks one question for each missing answer", () => {
     assert.ok((row.ledger.payroll.amount ?? 0) > 0);
     assert.equal(row.ledger.property.amount, null);
   }
-});
-
-const everyTopic = viewSchema.parse({ advanced: [...topicNames] });
-
-test("each assumed answer names a box, and filling that box removes it", () => {
-  // The Oregon return also asks about disability, so answer that first.
-  const oregon = household("US-FL", { wages: [30000, 40000], status: "married-filing-jointly" });
-  for (const adult of oregon.filingUnit.adults) adult.orSevereDisability = false;
-  const cases: [Jurisdiction, UsScenario, string, string[]][] = [
-    ["US-OH", household("US-FL", { wages: [60000] }), "false", ["ohPriorLumpSumRetirementCredit"]],
-    ["US-OR", oregon, "1000", ["orWbfHours-1", "orWbfHours-2"]],
-    ["US-NM", household("US-FL", { wages: [60000] }), "4", ["nmCoveredQuarters-1"]],
-    [
-      "US-NM",
-      household("US-FL", { wages: [0, 60000], status: "married-filing-jointly" }),
-      "2",
-      ["nmCoveredQuarters-2"],
-    ],
-  ];
-  for (const [destination, s, value, controls] of cases) {
-    const view = { ...everyTopic, destination };
-    const assumed = () => priced(s, destination).assumedAnswers;
-    const answers = assumed();
-    assert.deepEqual(
-      answers.map(a => a.control),
-      controls,
-    );
-    const left = [...controls];
-    for (const { control, label, effective, note } of answers) {
-      assert.ok(effective && note, control);
-      const topic = topicNames.find(name => fieldsFor(name, s, view).some(f => f.id === control));
-      assert.ok(topic, `${control} is on the page`);
-      assert.equal(fieldsFor(topic, s, view).find(f => f.id === control)?.label, label);
-      applyTopicPending(topic, s, view, new Map([[control, value]]));
-      left.shift();
-      assert.deepEqual(
-        assumed().map(a => a.control),
-        left,
-      );
-    }
-  }
-  assert.equal(priced(household("US-FL", { wages: [60000] }), "US-NM").assumedAnswers[0].effective, "4 quarter-ends");
-});
-
-test("answers that #1164 adds to a household result reach the page unchanged", () => {
-  const scenario = household("US-FL", { wages: [60000] });
-  const [result] = price(scenario, ["US-OH"]);
-  const usual: AssumedAnswer = {
-    control: "ohPriorLumpSumDistributionCredit",
-    label: "Prior Ohio lump sum distribution credit",
-    effective: "No past claim",
-    note: "No past claim assumed. Change “Prior Ohio lump sum distribution credit” under Retirement.",
-  };
-  const row = stateResult(scenario, { ...result, assumedAnswers: [usual] } as HouseholdJurisdictionResult, false);
-  assert.deepEqual(row.assumedAnswers[0], usual);
-  assert.equal(row.assumedAnswers[1].control, "ohPriorLumpSumRetirementCredit");
 });
 
 test("the request's home, comparison and chart states each get the result behind the visible total", () => {

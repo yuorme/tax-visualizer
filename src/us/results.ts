@@ -1,5 +1,4 @@
 import type { CountryResult, LedgerEntry } from "../ui/country-result.ts";
-import { type AssumedAnswer, assumedAnswers } from "./assumed-answers.ts";
 import type { UsScenario } from "./contracts/household.ts";
 import type { AppliedCredit, FederalReturnLines, TaxLine } from "./contracts/stages.ts";
 import type { CoverageGap, Jurisdiction, LineCredit } from "./contracts/values.ts";
@@ -26,16 +25,16 @@ export type UsLedgerEntry = LedgerEntry & {
   incomplete?: true;
 };
 
-/** One state's result for the chart, the table and the list of assumed answers. Refunds are negative. */
+/** One state's result for the chart and the table. Refunds are negative. */
 export type StateResult = Pick<CountryResult<UsLine>, "grossTax"> & {
   jurisdiction: Jurisdiction;
   ledger: Record<UsLine, UsLedgerEntry>;
-  /** Sum of the ledger. It is a known part of the tax unless the status is complete. */
+  /** The subtotal the page shows. Unless the status is complete it can be above the sum of the ledger, because it
+   * still counts an amount that waits for an answer. */
   subtotal: number;
   /** Credits already counted in the ledger. When the income tax return is blank, its credits are unknown, but
    * those on a local or property bill stay. */
   credits: StateCredit[];
-  assumedAnswers: readonly AssumedAnswer[];
 } & (
     | { status: "complete"; netTax: number; canOrder: true }
     /** A missing answer could change the total. */
@@ -206,7 +205,6 @@ export function stateResult(scenario: UsScenario, result: HouseholdJurisdictionR
     grossTax: decimalSum(...usLines.filter(key => key !== "benefits").map(key => ledger[key].amount ?? 0)),
     subtotal: tax.knownTaxSubtotal,
     credits,
-    assumedAnswers: assumedAnswers(scenario, result),
   };
   if (!withheld && tax.status === "complete")
     return { ...shared, status: "complete", netTax: tax.netYearlyTax, canOrder: tax.eligibleForRanking };

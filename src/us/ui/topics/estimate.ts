@@ -261,7 +261,7 @@ export function topicEstimate(
     } as const;
   }
   return {
-    /** Every state in the request, for the layout's chart, table and assumed answers (#1211). */
+    /** Every state in the request, for the layout's chart and table (#1211). */
     states: results.map(r => stateResult(scenario, r, withheld.includes(r.jurisdiction))),
     home: column(home),
     destination: column(away),
