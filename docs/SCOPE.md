@@ -103,6 +103,19 @@ amount cites known source IDs, every editor entry reaches the estimate with its 
 every launch input, and the acceptance comparisons above exist (#736). Source IDs prove citation, not amounts.
 [Check and current results](verification/2026/us/p10.md)
 
+## One file for each country
+
+Decided by the owner on 25 December 2026, replacing the single self-contained page: "only load each country when it's
+needed and break this into two files" ([#1218](https://github.com/yuorme/tax-visualizer/issues/1218)).
+
+- `index.html` has the shared page and Canada. `us-<hash>.js` has the US form, chart, California pair card, calculator
+  and data. A Canadian visit never downloads it. A US link asks for it before the rest of the page arrives.
+- The two files work from any one folder, also offline from disk. The script's name follows its contents, so a page
+  only runs the script it was built with. A tab left open across a new version asks for a reload.
+- The build fails if `index.html` picks up US code or a library. CI limits the compressed size of each file
+  (`scripts/check-size.mjs`).
+- Canada stays in `index.html`, and the US data isn't split by region.
+
 ## Included
 
 **US District of Columbia, 2026.** Senior wage households can compare the D-40 and Schedule H. The credit uses

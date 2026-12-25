@@ -97,7 +97,7 @@ const browserJobs = [...e2eFeatureShardNames, "e2e-desktop", "e2e-responsive"];
 const stepCounts = new Map([
   ["scope", 4],
   ["docs", 3],
-  ["node-static", 7],
+  ["node-static", 8],
   ["check", 6],
   ["deploy", 4],
   ...shardNames.map(id => [id, 4] as const),
@@ -156,6 +156,7 @@ const ciScripts = new Map([
   ["lint", "biome check --error-on-warnings && node scripts/check-docs.mjs"],
   ["typecheck", "tsc -p ."],
   ["build", "node --import tsx scripts/build.ts"],
+  ["size", "node scripts/check-size.mjs"],
   ["test:shard", "node scripts/test-shards.ts"],
   ["e2e:inventory", "node tests/e2e/check-inventory.mjs"],
   ["e2e:country-links", "node scripts/e2e-shards.ts"],

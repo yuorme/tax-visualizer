@@ -93,7 +93,7 @@ export async function buildUsScript(us = loadUsYear(taxYearSchema.value)) {
     // P12: the dated exchange rate for the California–province pair.
     ["virtual:us/fx", JSON.stringify(loadFx(us.year))],
     ["virtual:us/withheld", JSON.stringify(withheldJurisdictions(us.year))],
-    ["virtual:us/worker", "`(${taxcmpUsScript})()`"],
+    ["virtual:us/worker", '"(" + taxcmpUsScript + ")()"'],
   ]);
   const js = await bundle("src/us/ui/script.ts", [
     virtualModules("us", data),

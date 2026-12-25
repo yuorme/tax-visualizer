@@ -1,4 +1,4 @@
-// Run against the single-file build. Amounts use P8b and the independent schedules in p9b.md, p1181.md and p1182-ky.md.
+// Run against the build. Amounts use P8b and the independent schedules in p9b.md, p1181.md and p1182-ky.md.
 import assert from "node:assert/strict";
 import { globSync, mkdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
