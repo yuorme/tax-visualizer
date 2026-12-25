@@ -2,6 +2,7 @@
 // household, nearly always with one box left open: number arrows, lists, checkboxes, Clear, Remove, Show, double clicks
 // and quick clicks. A small model says what each edit does to the person, statement or bill that was pressed. After every
 // step the page, the device save and the link must match it with at most one write, and after a reload they still must.
+// While something is refused only its group is open, so a press elsewhere works only if it finishes the box that is open.
 // Arguments: first seed, sequences, and another build's path. CI plays seeds 1-24, which takes under a minute. After
 // changing how boxes finish, play more by hand: node tests/us/p1165/random-mouse.mjs 1 320 (about 8 minutes).
 import assert from "node:assert/strict";
@@ -168,6 +169,7 @@ const sorted = value =>
 class Model {
   constructor({ kind, basic, h }) {
     Object.assign(this, { kind, basic, accepted: h, waiting: [], refused: false, open: null, blanks: 0 });
+    this.groups = new Set();
     this.accepted.fields.annualTaxableSpending = kind === "couple" ? 0 : undefined;
   }
   /** The accepted household with the finished entries that couldn't be accepted yet. */
@@ -176,8 +178,9 @@ class Model {
     for (const change of this.waiting) change(next);
     return next;
   }
-  apply(change) {
+  apply(change, group) {
     this.waiting.push(change);
+    this.groups.add(group);
     const next = this.shown;
     for (const [id, rows] of Object.entries(next.days)) next.days[id] = rows.filter(r => r.days !== "" || r.fee !== "");
     const number = (value, max = 1e9) => Number.isSafeInteger(value) && value >= 0 && value <= max;
@@ -188,18 +191,30 @@ class Model {
       new Set(next.care.map(p => p.id)).size === next.care.length &&
       next.care.every(p => {
         const { age } = next.kids.find(kid => kid.id === p.id);
+        // Only the visitor changes either age.
         return number(p.expenses) && p.age <= age && p.age >= age - 1;
       }) &&
       Object.values(next.days).every(rows => rows.every(r => r.days > 0 && r.fee !== ""))
     );
     if (this.refused) return;
+    next.fresh = [];
     this.accepted = next;
     this.waiting = [];
+    this.groups.clear();
   }
   finish() {
     const box = this.open;
     this.open = null;
-    if (box) this.apply(box.change(box.text));
+    if (box) this.apply(box.change(box.text), box.group);
+  }
+  undo() {
+    this.open = null;
+    this.waiting = [];
+    this.groups.clear();
+    this.refused = false;
+  }
+  locks(control) {
+    return this.refused && !this.groups.has(control.group);
   }
 }
 
@@ -207,25 +222,32 @@ const number = text =>
   /^\d+$/.test(text.replace(/^(\d{1,3}),(\d{3})$/, "$1$2")) ? Number(text.replace(",", "")) : Number.NaN;
 const kidIn = (h, id) => h.kids.find(kid => kid.id === id);
 function setCount(h, count) {
+  h.fresh ??= [];
   for (const { id } of h.kids.splice(count)) {
     h.care = h.care.filter(p => p.id !== id);
     delete h.days[id];
+    if (h.fresh.includes(id)) h.fresh = h.fresh.filter(other => other !== id);
+    else retire(h, id);
   }
-  while (h.kids.length < count)
+  while (h.kids.length < count) {
+    const id = `dependent-${Math.max(h.kids.length, h.retired ?? 0, ...h.kids.map(kid => kid.id.split("-")[1])) + 1}`;
+    h.fresh.push(id);
     h.kids.push({
-      id: `dependent-${h.kids.length + 1}`,
+      id,
       age: undefined,
       months: 12,
       relationship: "child",
       ...Object.fromEntries(flags.map(flag => [flag, flag === "eligibleSsn"])),
     });
+  }
+}
+/** Nobody gets the id of someone who has left. */
+function retire(h, id) {
+  h.retired = Math.max(h.retired ?? 0, Number(id.split("-")[1]));
 }
 function setKidAge(h, id, age) {
   const kid = kidIn(h, id);
-  if (!kid) return;
-  kid.age = age;
-  const care = h.care.find(p => p.id === id);
-  if (care && (care.age > age || care.age < age - 1)) care.age = age;
+  if (kid) kid.age = age;
 }
 function setStatement(h, id, key, part, value) {
   if (!kidIn(h, id)) return;
@@ -243,6 +265,24 @@ function setStatement(h, id, key, part, value) {
  * edit of that person, statement or bill, and `there` says whether it is still on the page.
  */
 function controls(m, locked = m.refused) {
+  const all = everyControl(m, locked);
+  const { kids, care } = m.shown;
+  for (const control of all) {
+    const at = control.id ?? control.beside ?? "";
+    const [, part, n, row] = /^us-(.*?)-(\d+)(?:-(\d+))?$/.exec(at) ?? [];
+    const kid = kids[n - 1];
+    const known = m.accepted.kids.some(({ id }) => id === kid?.id);
+    if (control.statement) control.group = control.statement[0];
+    else if (/^Remove care person/.test(control.name)) control.group = care[control.name.split(" ").at(-1) - 1].id;
+    else if (/^topic-care-/.test(part)) control.group = care[n - 1].id;
+    else if (row) control.group = kid.id;
+    else if (/^us-(count|filing)$/.test(at)) control.group = "people";
+    else if (!at || /^(wages|age|ssn|topic-.*)$/.test(part ?? "topic-")) control.group = at || "none";
+    else control.group = !known ? "people" : part === "dependent-age" ? kid.id : at;
+  }
+  return all;
+}
+function everyControl(m, locked) {
   const list = [];
   const shown = m.shown;
   const text = (id, now, change, there, values, max) =>
@@ -309,6 +349,7 @@ function controls(m, locked = m.refused) {
       h.filing = value;
       if (value !== "head-of-household" || h.adults.length < 2) return;
       h.adults.length = 1;
+      retire(h, "adult-2");
       h.fields["premium-2"] = undefined;
     },
   });
@@ -456,6 +497,10 @@ async function play(page, seed, log) {
       const details = el.closest("details");
       if (details) details.open = true;
       el.scrollIntoView({ block });
+      // Chromium scrolls the page while a button is held within 20 px of the window's edge. A slow drag there would
+      // select something else (seed 5 on a busy machine), so every press stays at least 40 px away.
+      const { top, bottom } = el.getBoundingClientRect();
+      window.scrollBy(0, Math.min(0, top - 40) + Math.max(0, bottom + 40 - innerHeight));
       const { x, y, width, height } = el.getBoundingClientRect();
       return { x, y, width, height };
     }, block);
@@ -513,7 +558,7 @@ async function play(page, seed, log) {
   function land(control) {
     if (m.open?.id !== control.id || !control.id) m.finish();
     if (!m.refused) m.blanks++;
-    return control.there(m.shown);
+    return !m.locks(control) && control.there(m.shown);
   }
   const middle = ({ x, y, width, height }) => [x + width / 2, y + height / 2];
   async function type(control, value, { how = r.pick(["keys", "drag", "triple"]) } = {}) {
@@ -547,6 +592,7 @@ async function play(page, seed, log) {
     const up = r.chance(0.5);
     const times = r.pick([1, 1, 2, 3]);
     log.push(`${control.id} arrow ${up ? "up" : "down"} × ${times}`);
+    const locked = m.locks(control);
     const box = await place(control);
     const { clear } = await locate(control).evaluate(el => {
       const css = getComputedStyle(el);
@@ -556,7 +602,9 @@ async function play(page, seed, log) {
     await page.mouse.click(...at, { clickCount: times });
     const from = m.open?.id === control.id ? Number(m.open.text) : control.now;
     if (land(control)) {
-      const to = Math.max(0, Math.min(control.max, from + (up ? times : -times)));
+      // The press that unlocks a number box only puts the visitor in it.
+      const moves = locked ? times - 1 : times;
+      const to = Math.max(0, Math.min(control.max, from + (up ? moves : -moves)));
       if (to !== from || m.open?.id === control.id) m.open = { ...control, text: String(to) };
     }
     await check(log.at(-1), 1);
@@ -567,8 +615,8 @@ async function play(page, seed, log) {
     await page.mouse.click(...middle(box), { clickCount: times });
     const there = land(control);
     if (control.kind === "check") {
-      if (there && times === 1) m.apply(control.change(!control.now));
-    } else if (there) m.apply(control.change);
+      if (there && times === 1) m.apply(control.change(!control.now), control.group);
+    } else if (there) m.apply(control.change, control.group);
     if (!m.refused) m.blanks++;
     if (writes) await check(log.at(-1), writes);
   }
@@ -593,8 +641,14 @@ async function play(page, seed, log) {
       list.blur();
       list.focus();
     });
-    m.apply(control.change(value));
+    m.apply(control.change(value), control.group);
     await check(log.at(-1), 1);
+  }
+  async function undo() {
+    log.push("Undo");
+    await page.mouse.click(...middle(await place({ id: "us-undo" })));
+    m.undo();
+    await check("Undo", 0);
   }
 
   await page.evaluate(() => {
@@ -633,7 +687,14 @@ async function play(page, seed, log) {
     if (m.refused) {
       // Only what is missing or wrong can be corrected next, or a control that has nothing to do with it.
       const wrong = boxes.find(c => c.id !== m.open?.id && !Number.isSafeInteger(c.now));
-      if (wrong) await type(wrong, r.pick(wrong.values));
+      const { kids, care } = m.shown;
+      const aged = care.findIndex(p => ![0, 1].includes(kids.find(kid => kid.id === p.id)?.age - p.age));
+      if (r.chance(0.25)) await undo();
+      else if (!wrong && !m.open && aged >= 0) {
+        // The two ages are finished together.
+        const age = controls(m, false).find(c => c.id === `us-topic-care-age-${aged + 1}`);
+        await type(age, age.values[0]);
+      } else if (wrong) await type(wrong, r.pick(wrong.values));
       else if (m.open) {
         await page.keyboard.press("Enter");
         log.push("Enter");
@@ -673,7 +734,8 @@ async function play(page, seed, log) {
       await page.keyboard.press("ControlOrMeta+a");
       await page.keyboard.press("Backspace");
       const now = controls(m);
-      m.apply(now.find(c => c.id === days).change(""));
+      const first = now.find(c => c.id === days);
+      m.apply(first.change(""), first.group);
       // While it is half blank the whole household is refused, but its rows keep their places.
       m.open = { ...now.find(c => c.id === fee), text: "" };
       await page.evaluate(() => {
@@ -778,13 +840,16 @@ async function play(page, seed, log) {
     m.finish();
     await check("click the heading", 1);
   }
-  const before = m.refused ? undefined : await total();
+  const before = await total();
   log.push("reload");
   await page.reload();
   const after = await total();
-  if (before !== undefined) assert.equal(after, before, "the total after a reload");
-  Object.assign(m, { waiting: [], refused: false, open: null });
+  assert.equal(after, before, "the total after a reload");
+  // What was refused is still there, and can still be undone.
   await check("reload");
+  if (!m.refused) return;
+  await undo();
+  assert.equal(await total(), before, "the total after Undo");
 }
 
 const failed = [];

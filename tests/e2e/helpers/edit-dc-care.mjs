@@ -156,6 +156,10 @@ export async function exerciseDcCare(page) {
   assert.equal(await first.getByLabel("Schedule ELC payments", { exact: true }).count(), 0);
   await page.fill("#us-dependent-age-2", "3");
   await page.locator("#us-dependent-age-2").blur();
+  // Care at 5 doesn't fit a year-end age of 3, so the page asks for that age instead of changing it.
+  assert.match(await page.locator("#us-unfinished").textContent(), /isn’t finished/);
+  await page.fill("#us-topic-care-age-2", "3");
+  await page.locator("#us-topic-care-age-2").blur();
   await group(2).waitFor();
   await selectFacts(first, { month: "5" });
   await apply(first);
