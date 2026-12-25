@@ -54,7 +54,7 @@ const elementsAt = (keys: readonly string[]) =>
     return element ? plain(element) : [];
   });
 /** A list of people, such as the children on a certificate. Its fields ask whether one person is on it. */
-const listsPeople = (keys: readonly string[]) => elementsAt(keys).some(schema => schema instanceof z.ZodString);
+export const listsPeople = (keys: readonly string[]) => elementsAt(keys).some(schema => schema instanceof z.ZodString);
 export const holdsRows = (keys: readonly string[]) =>
   elementsAt(keys).some(schema => {
     const { shape } = definition(schema);
@@ -65,7 +65,7 @@ const number = /^-?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i;
 const grouped = /^\d{1,3}(?:,\d{3})+(?:\.\d*)?$/;
 /** The amounts the page rounds to whole dollars, both typed and from older links. */
 const wholeDollars =
-  /^(?:grossAnnualWages|annualHealthPremium|(?:traditional|roth)401kAnnual|annualQualifyingPension|netExpenses|annualTaxableSpending|homeValue|monthlyQualifyingRent|annualMortgageInterest|annualCharitableGifts|annualUnreimbursedMedical|annualPropertyBill|..ComparisonPropertyBill)$/;
+  /^(?:grossAnnualWages|annualHealthPremium|(?:traditional|roth)401kAnnual|annualQualifyingPension|netExpenses|annualTaxableSpending|homeValue|monthlyQualifyingRent|annualMortgageInterest|annualCharitableGifts|annualUnreimbursedMedical|annualPropertyBill)$/;
 /** The page's age boxes stop here. Links have no such limit. */
 const oldest = 120;
 
@@ -180,13 +180,32 @@ function isEmpty(value: unknown, key: string) {
   return !left || (left === 1 && Array.isArray(value.persons) && !value.persons.length);
 }
 
+/** Every answer in the household by its field. A list of people has one for each person on it. */
+export function fieldsIn({ household, rows }: Tree) {
+  const found: Field[] = [];
+  function visit(value: unknown, keys: string[]) {
+    const field = at(...keys);
+    const inner: [string, unknown][] = Array.isArray(value)
+      ? value.flatMap((item, i) => (typeof item === "number" ? [] : [[rows[field]?.[i] ?? String(idOf(item)), item]]))
+      : isBox(value)
+        ? Object.entries(value)
+        : [];
+    if (!inner.length) found.push(field);
+    for (const [key, item] of inner) visit(item, [...keys, key]);
+  }
+  visit(household, []);
+  return found;
+}
+
 /**
  * Take an answer out. A section it leaves empty goes too, because an empty list or record is an answer of its own: "No
- * qualifying days" must be chosen, never left over.
+ * qualifying days" must be chosen, never left over. A list of people says No about everybody it leaves out, so without an
+ * answer about one of them there is no list.
  */
 export function drop(tree: Tree, field: Field) {
   const keys = keysOf(field);
   const above = keys.slice(0, -1);
+  if (listsPeople(above)) return drop(tree, at(...above));
   const key = keys.at(-1) ?? "";
   const parent = find(tree, above);
   if (Array.isArray(parent)) {
@@ -210,7 +229,7 @@ export function alignRows({ household, rows }: Tree, newRow: () => RowId) {
       const list = at(...keys);
       const items = value.filter(isBox);
       if (items.length && items.every(item => idOf(item) === undefined))
-        aligned[list] = rows[list]?.length === items.length ? rows[list] : items.map(newRow);
+        aligned[list] = new Set(rows[list]).size === items.length ? rows[list] : items.map(newRow);
       value.forEach((item, i) => {
         visit(item, [...keys, aligned[list]?.[i] ?? String(idOf(item))]);
       });
