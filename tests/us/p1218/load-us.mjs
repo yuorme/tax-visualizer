@@ -119,6 +119,7 @@ const cases = {
     // The server keeps everything after the first lines until it has been asked for the script.
     const cut = html.indexOf("<style>");
     let early;
+    let inTime = false;
     const asked = new Promise(resolve => {
       early = resolve;
     });
@@ -129,11 +130,12 @@ const cases = {
     site.page = async response => {
       response.write(html.slice(0, cut));
       await Promise.race([asked, new Promise(resolve => setTimeout(resolve, 5000))]);
-      assert.equal(site.asked.length, 1, "the script was asked for too late");
+      inTime = site.asked.length === 1;
       response.end(html.slice(cut));
     };
     await page.goto(address + usLink(draft));
     await usReady();
+    assert.ok(inTime, "the script was asked for too late");
     assert.equal(await page.inputValue("#us-home"), "US-TX");
     assert.equal(await page.title(), "US Tax Compare 2026");
     assert.deepEqual(site.asked, [`/tax/${name}`]);
