@@ -193,10 +193,9 @@ export function oregonUnfinishedCityLine(
   const most = (input: ResolvedInput) =>
     input.status === "available" ? Math.ceil(input.value) : Number.POSITIVE_INFINITY;
   // Medical costs can lower income twice: on Schedule OR-A and in the subtraction for older adults.
-  const premiums = workers.value.map(w => (w.healthPremiumTreatment === "after-tax" ? most(w.healthPremium) : 0));
-  const medical = Math.max(
-    premiums.reduce((sum, premium) => sum + premium, most(annualUnreimbursedMedical)),
-    filingUnit.adults.reduce((sum, a) => sum + Math.ceil(a.orMedical ?? 0), 0),
+  const medical = workers.value.reduce(
+    (sum, w) => sum + (w.healthPremiumTreatment === "after-tax" ? most(w.healthPremium) : 0),
+    most(annualUnreimbursedMedical),
   );
   const lowest =
     wages -
