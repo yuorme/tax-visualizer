@@ -343,7 +343,12 @@ export function resolveIndianaCountyTax(
   });
   if (result.status === "incomplete")
     return {
-      tax: { status: "missing", unit: "USD/year", reason: result.gaps.map(g => `${g.path}: ${g.reason}`).join(", ") },
+      tax: {
+        status: "missing",
+        unit: "USD/year",
+        reason: result.gaps.map(g => `${g.path}: ${g.reason}`).join(", "),
+        gaps: result.gaps,
+      },
       liabilities: [],
     };
   const liabilities = result.value;
