@@ -215,7 +215,12 @@ class Pair {
     this.model.limits = undefined;
   }
 
-  shows = (box: string) => m.identity(this.model, box) !== undefined;
+  /** The page asks owners for other states' bills, and never for a second one for their own state. */
+  shows(box: string) {
+    const { home, tenure } = this.model.saved;
+    const state = /^(..)ComparisonPropertyBill$/.exec(box)?.[1].toUpperCase();
+    return !(state && (tenure === "renter" || home === `US-${state}`)) && m.identity(this.model, box) !== undefined;
+  }
   get late() {
     return this.shown.filter(old => old.identity !== m.identity(this.model, old.name));
   }
