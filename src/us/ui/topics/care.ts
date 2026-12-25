@@ -183,10 +183,7 @@ function parseCarePersons(unit: FilingUnit, rows: readonly CareDraftRow[]): Care
     const ageText = row.ageAtCare.trim();
     const ageAtCare = Number(ageText);
     if (!wholeNumber.test(ageText) || !Number.isSafeInteger(ageAtCare) || ageAtCare < 0 || ageAtCare > maximumCareAge) {
-      throw new FieldError(
-        `care-age-${n}`,
-        `Enter their age when cared for, from 0 to ${maximumCareAge}.`,
-      );
+      throw new FieldError(`care-age-${n}`, `Enter their age when cared for, from 0 to ${maximumCareAge}.`);
     }
     const found = memberById(unit, personId);
     if (found && (ageAtCare > found.member.age || ageAtCare < found.member.age - 1)) {
@@ -216,10 +213,7 @@ function parseCarePersons(unit: FilingUnit, rows: readonly CareDraftRow[]): Care
         !Number.isFinite(parsed) ||
         !Number.isSafeInteger(Math.round(parsed))
       ) {
-        throw new FieldError(
-          `care-expenses-${n}`,
-          "Enter what the care cost for the year, or remove it.",
-        );
+        throw new FieldError(`care-expenses-${n}`, "Enter what the care cost for the year, or remove it.");
       }
       netExpenses = Math.round(parsed);
     }
@@ -254,10 +248,7 @@ export function applyCareDraft(unit: FilingUnit, draft: CareDraft, clearClaim = 
   if (excludedText !== "") {
     const parsed = Number(excludedText);
     if (!validNumber.test(excludedText) || !Number.isFinite(parsed) || !Number.isSafeInteger(Math.round(parsed))) {
-      throw new FieldError(
-        "care-excluded",
-        "Enter the amount in the care account at work, or leave it blank.",
-      );
+      throw new FieldError("care-excluded", "Enter the amount in the care account at work, or leave it blank.");
     }
     excluded = Math.round(parsed);
   }
@@ -275,10 +266,7 @@ export function applyCareDraft(unit: FilingUnit, draft: CareDraft, clearClaim = 
     const hasPositiveLegacy = legacy.qualifyingExpenses.some(amount => amount > 0);
     const replacementTotal = persons.reduce((sum, person) => sum + personExpenseTotal(person), 0);
     if (hasPositiveLegacy && replacementTotal === 0) {
-      throw new FieldError(
-        "care-expenses-1",
-        "Enter a care cost above $0, or remove all care costs.",
-      );
+      throw new FieldError("care-expenses-1", "Enter a care cost above $0, or remove all care costs.");
     }
     delete unit.paScheduleDC;
     delete unit.meCareProviderExpenses;

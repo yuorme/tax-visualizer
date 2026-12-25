@@ -107,12 +107,15 @@ export function entryText(box: HTMLInputElement, entry: Entry) {
 }
 
 function payRow(row: HTMLElement, n: number) {
-  row.innerHTML = numberField(`wages-${n}`, n === 1 ? "Your pay before tax" : "Your spouse’s pay before tax", null, true);
+  // A new spouse needs a pay and an age, so both are asked in the same place.
+  row.innerHTML =
+    numberField(`wages-${n}`, n === 1 ? "Your yearly pay" : "Spouse’s yearly pay", null, true) +
+    (n === 1 ? "" : numberField(`age-${n}`, "Spouse’s age", maximumEditorAge));
 }
 
 function adultRow(row: HTMLElement, n: number) {
   row.innerHTML = `<legend>${n === 1 ? "You" : "Your spouse"}</legend>
-    ${numberField(`age-${n}`, "Age on December 31", maximumEditorAge)}
+    ${n === 1 ? numberField(`age-${n}`, "Age on December 31", maximumEditorAge) : ""}
     ${check(`ssn-${n}`, otherFacts.eligibleSsn)}`;
 }
 
@@ -190,16 +193,18 @@ export function readFilingUnit(base: FilingUnit, entries: Entries, roster: Roste
     const entry = entries(key);
     if (typeof entry === "number" && Number.isSafeInteger(entry) && entry >= 0 && entry <= max) return entry;
     input(key).setAttribute("aria-invalid", "true");
-    throw new Error(`Enter ${name}${max === Number.MAX_SAFE_INTEGER ? " of zero or more" : ` from 0 to ${max}`}.`);
+    throw new Error(
+      `Enter ${name}${max === Number.MAX_SAFE_INTEGER ? " for the year. It can be 0" : `, from 0 to ${max}`}.`,
+    );
   }
   const filingStatus = filingUnitSchema.shape.filingStatus.parse(entries("filing"));
-  readNumber("count", "a whole number of children and other dependents", maxDependents);
+  readNumber("count", "how many children and others you support", maxDependents);
   const adults = roster.adults.map((id, i) => {
     const n = i + 1;
     return {
       ...base.adults.find(adult => adult.id === id),
       id,
-      grossAnnualWages: readNumber(`wages-${n}`, n === 1 ? "your pay for the year, a number" : "your spouse’s pay for the year, a number"),
+      grossAnnualWages: readNumber(`wages-${n}`, n === 1 ? "your pay" : "your spouse’s pay"),
       age: readNumber(`age-${n}`, n === 1 ? "your age" : "your spouse’s age", maximumEditorAge),
       eligibleSsn: entries(`ssn-${n}`) === true,
     };

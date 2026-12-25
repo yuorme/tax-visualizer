@@ -4,6 +4,7 @@ import { pruneDcDisabilityClaimants, type UsScenario } from "../../contracts/hou
 import { jurisdictionSchema } from "../../contracts/values.ts";
 import type { TextBoxes } from "../boxes.ts";
 import { personGroup } from "../people.ts";
+import { baseOf, boxesFor, type Card, cardOfTopic, cards, choiceOf, labelOf, placeOf, tipOf } from "./cards.ts";
 import {
   applyCareDraft,
   type CareDraft,
@@ -29,7 +30,6 @@ import {
   pitCgPerson,
   type TopicField,
 } from "./fields.ts";
-import { baseOf, boxesFor, type Card, cardOfTopic, cards, choiceOf, labelOf, placeOf, tipOf } from "./cards.ts";
 import css from "./topics.css" with { type: "text" };
 import { type Topic, type TopicView, topicNames, viewSchema } from "./view.ts";
 
@@ -172,9 +172,7 @@ export function topicEditor(
   function incapableTip() {
     const cutoff = federalLimits?.careQualifyingChildAgeExclusive;
     const ageRule =
-      cutoff !== undefined
-        ? `someone aged ${cutoff} or over`
-        : "someone past the age limit for child care";
+      cutoff !== undefined ? `someone aged ${cutoff} or over` : "someone past the age limit for child care";
     return `Tick this if they couldn’t look after themselves because of a disability. Care for your spouse, or for ${ageRule}, only counts if this is ticked.`;
   }
 
@@ -433,7 +431,10 @@ export function topicEditor(
         legend.textContent = `Care for ${carePersonLabel(lastScenario.filingUnit, entry.personId)}`;
         origin.id = `us-topic-care-person-${n}-origin`;
         origin.textContent = "";
-        remove.setAttribute("aria-label", `Remove care for ${carePersonLabel(lastScenario.filingUnit, entry.personId)}`);
+        remove.setAttribute(
+          "aria-label",
+          `Remove care for ${carePersonLabel(lastScenario.filingUnit, entry.personId)}`,
+        );
         for (const [{ control, label, info }, key, name] of [
           [personField, "person", "who was cared for"],
           [ageField, "age", "their age when cared for"],
@@ -674,7 +675,14 @@ export function topicEditor(
     lastEstimate = estimate;
     destination.value = view.destination ?? "";
     if (estimate) needed = neededBoxes(estimate);
-    careRoot.hidden = card !== "children" || !(s.filingUnit.dependents.length || currentCareDraft(s).rows.length || s.filingUnit.dependentCare || s.filingUnit.paScheduleDC);
+    careRoot.hidden =
+      card !== "children" ||
+      !(
+        s.filingUnit.dependents.length ||
+        currentCareDraft(s).rows.length ||
+        s.filingUnit.dependentCare ||
+        s.filingUnit.paScheduleDC
+      );
     if (card === "children") renderCare(s);
     renderCard(s, estimate);
     drawn();
@@ -700,7 +708,10 @@ export function topicEditor(
         return [{ f, topic, order: needed.has(f.id) && place.order < 0 ? 99 : place.order }];
       }),
     );
-    return { usual: all.filter(p => p.order >= 0).sort((a, b) => a.order - b.order), rest: all.filter(p => p.order < 0) };
+    return {
+      usual: all.filter(p => p.order >= 0).sort((a, b) => a.order - b.order),
+      rest: all.filter(p => p.order < 0),
+    };
   }
 
   /** The boxes behind the answers that either total waits for. */
@@ -791,13 +802,21 @@ export function topicEditor(
         // A default that is a sentence is the calculator's own reason, which the page says in its own words.
         el.placeholder = /[a-z]{3}/.test(f.effective) ? "" : f.effective;
         const raw = pending.get(f.id) ?? f.entry;
-        const text = isMoney(f) ? grouped(raw) : /^\d+\.\d{3,}$/.test(raw) ? String(Math.round(Number(raw) * 10) / 10) : raw;
+        const text = isMoney(f)
+          ? grouped(raw)
+          : /^\d+\.\d{3,}$/.test(raw)
+            ? String(Math.round(Number(raw) * 10) / 10)
+            : raw;
         if (estimate && !f.entered && !pending.has(f.id)) prefills.set(el, text);
         // The worker's reply brings the default back. Blanking it until then would drop the visitor's selection.
         if (estimate || text || !el.value || el.value !== prefills.get(el)) boxes.show(el, text);
       } else {
         const text = f.effective || f.entry;
-        el.textContent = text ? [text, unitOf(f)].filter(Boolean).join(" ") : estimate ? "Not available" : "Calculating…";
+        el.textContent = text
+          ? [text, unitOf(f)].filter(Boolean).join(" ")
+          : estimate
+            ? "Not available"
+            : "Calculating…";
       }
     });
   }

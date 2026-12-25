@@ -44,7 +44,8 @@ export const everyState = order.flatMap(region => [...regions[region]]);
 /** Why a state has no total, in a sentence. */
 export function whyNone(state: StateResult) {
   const name = jurisdictionNames[state.jurisdiction];
-  if (state.status === "withheld") return `We’re still checking our ${name === "District of Columbia" ? "DC" : name} numbers, so there’s no total yet.`;
+  if (state.status === "withheld")
+    return `We’re still checking our ${name === "District of Columbia" ? "DC" : name} numbers, so there’s no total yet.`;
   if (state.status === "complete") return "";
   const [first, ...more] = state.questions;
   const need = first ? needOf(first.path, first.reason) : "one more answer";
@@ -56,7 +57,10 @@ export function stateChart(root: HTMLElement, pin: HTMLElement, choose: (state: 
     <div id="us-region-plot" role="group" aria-label="Yearly tax in every state, by region, lowest first"></div>
     <p id="us-chart-status" role="status"></p>
     <div class="legend us-types">${taxTypes
-      .map(t => `<span><i class="sw us-${t.colour}"></i>${t.label.replace("Social Security and other payroll tax", "Payroll taxes")}</span>`)
+      .map(
+        t =>
+          `<span><i class="sw us-${t.colour}"></i>${t.label.replace("Social Security and other payroll tax", "Payroll taxes")}</span>`,
+      )
       .join("")}<span><i class="sw sw-ben"></i>Credits paid back to you</span></div>
     <div class="legend"><span><i class="sw us-home-colour"></i>Home</span><span><i class="sw us-away-colour"></i>Compared</span>
       <span><i class="sw us-none"></i>No total yet</span><span>Tap a state to compare it</span></div>`;
@@ -85,7 +89,9 @@ export function stateChart(root: HTMLElement, pin: HTMLElement, choose: (state: 
       button.dataset.state = state;
       button.innerHTML = `<span class="us-col-plot"><span class="us-stack">${taxTypes
         .map(t => `<i class="us-${t.colour}"></i>`)
-        .join("")}</span><i class="us-ben"></i><i class="us-net"></i><span class="us-col-value"></span></span><span class="us-col-code">${state.slice(3)}</span>`;
+        .join(
+          "",
+        )}</span><i class="us-ben"></i><i class="us-net"></i><span class="us-col-value"></span></span><span class="us-col-code">${state.slice(3)}</span>`;
       button.onclick = () => {
         choose(state);
         // A finger covers the chart, and the total has just appeared above it.
@@ -178,8 +184,11 @@ export function stateChart(root: HTMLElement, pin: HTMLElement, choose: (state: 
         button.style.setProperty("--top-net", `${((Math.max(0, netTax) - low) / (highNet - low)) * 100}%`);
         value.textContent = compact(netTax);
         set(sliver, 0, netTax, highNet);
-        const parts = taxTypes.filter(t => Math.abs(ledger[t.line].amount) >= 1).map(t => `${t.label} ${usd(ledger[t.line].amount)}`);
-        if (Math.abs(ledger.benefits.amount) >= 1) parts.push(`Credits paid back to you ${usd(ledger.benefits.amount)}`);
+        const parts = taxTypes
+          .filter(t => Math.abs(ledger[t.line].amount) >= 1)
+          .map(t => `${t.label} ${usd(ledger[t.line].amount)}`);
+        if (Math.abs(ledger.benefits.amount) >= 1)
+          parts.push(`Credits paid back to you ${usd(ledger.benefits.amount)}`);
         button.dataset.tip = [`${name}${role}: ${usd(netTax)} a year`, ...parts].join("\n");
         button.setAttribute("aria-label", `${name}${role}: ${usd(netTax)} a year`);
       }

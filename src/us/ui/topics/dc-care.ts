@@ -35,7 +35,7 @@ export function dcCareText(care?: DcCare): DcCareText {
 }
 
 export const dcCareTip =
-  "Schedule ELC uses the child's age at the end of September and can limit pre-K service months. When missing facts together can change DC tax by at most $15, the estimate assumes a January birthday, no District subsidy or competing claim, and uses available eligible payment details. The estimate assumes no additional eligible payments from excluded employer benefits within that limit.";
+  "DC’s child care credit uses the child's age at the end of September and can limit pre-K service months. When missing facts together can change DC tax by at most $15, the estimate assumes a January birthday, no District subsidy or competing claim, and uses available eligible payment details. The estimate assumes no additional eligible payments from excluded employer benefits within that limit.";
 
 const monthFormat = new Intl.DateTimeFormat("en-US", { month: "long" });
 const months = Array.from({ length: 12 }, (_, month): [string, string] => [
@@ -94,9 +94,9 @@ function select(id: string, empty: string, choices: [string, string][], selected
 function paymentEditor(id: string, saved: DcCareText) {
   const mode = select(
     `${id}-payments`,
-    "Use default",
+    "Use the usual answer",
     [
-      ["none", "No Schedule ELC payments"],
+      ["none", "No payments"],
       ["itemize", "Enter payments"],
     ],
     saved.mode,
@@ -123,11 +123,7 @@ function paymentEditor(id: string, saved: DcCareText) {
     month.required = facility.required = paid.required = true;
     grid.append(
       careField(month, "Service month", "Choose the month when care was provided."),
-      careField(
-        paid,
-        "Amount paid (USD)",
-        "Enter the payment for this month after state social-service reimbursements.",
-      ),
+      careField(paid, "Amount paid", "Enter the payment for this month after state social-service reimbursements."),
       careField(
         facility,
         "Qualified DC facility",
@@ -187,9 +183,9 @@ function careForm(
   form.id = `${id}-form`;
   const section = make("fieldset");
   section.className = "us-care-person";
-  section.append(make("legend", `Schedule ELC · Dependent ${number}`));
-  const title = caption(make("span", "Child facts"), dcCareTip);
-  const origin = make("small", care ? "User-entered" : "Default");
+  section.append(make("legend", `DC’s child care credit: child ${number}`));
+  const title = caption(make("span", "About the child"), dcCareTip);
+  const origin = make("small", care ? "" : "Assumed");
   origin.className = "us-origin";
   origin.id = `${id}-origin`;
   title.append(origin);
@@ -215,8 +211,8 @@ function careForm(
     ),
     careField(
       claimant,
-      "Schedule ELC claim by another taxpayer",
-      "Choose Yes if another taxpayer claims Schedule ELC for this child for the same tax year.",
+      "Someone else claims it",
+      "Choose Yes if someone else claims DC’s child care credit for this child for the same year.",
     ),
   );
   section.append(title, grid);
@@ -224,16 +220,16 @@ function careForm(
   section.append(
     payments?.section ??
       caption(
-        make("span", "Using itemized dependent care payments"),
-        "Schedule ELC reads the saved service months and facility details from this child's dependent care claim.",
+        make("span", "Uses the payments entered above"),
+        "DC’s credit uses the months and places from the care costs above.",
       ),
   );
   const actions = make("div");
   actions.className = "us-care-actions";
-  const submit = make("button", "Apply Schedule ELC");
+  const submit = make("button", "Apply");
   submit.type = "submit";
   actions.append(submit);
-  if (care) actions.append(button("Clear Schedule ELC", () => save(child.id)));
+  if (care) actions.append(button("Clear", () => save(child.id)));
   section.append(actions);
   form.append(section);
   const read = (): DcCareText => ({

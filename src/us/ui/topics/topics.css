@@ -48,7 +48,7 @@
   border: 1px solid var(--rule);
   border-radius: 7px;
 }
-.us-care-person legend {
+.us-editor .us-care-person legend {
   padding-inline: 5px;
 }
 .us-care-head {

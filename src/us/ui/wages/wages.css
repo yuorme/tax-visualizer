@@ -22,7 +22,7 @@
 .us-workspace [hidden] {
   display: none;
 }
-.us-pill {
+#us-origin-wages-1:not(:empty) {
   padding: 1px 9px;
   border: 1px solid var(--accent);
   border-radius: 999px;
@@ -38,9 +38,22 @@
 }
 
 /* The form */
-#us-pay {
+/* Pay on the left. What goes with it on the right: how you file, then your spouse's age. */
+.us-pay-grid {
   display: grid;
-  gap: 10px;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+}
+#us-pay,
+#us-pay > div {
+  display: contents;
+}
+.us-pay-grid > .us-field {
+  grid-area: 1 / 2;
+}
+.us-workspace .us-pay-grid :is(select, input[type="number"], .money) {
+  min-height: 51px;
 }
 .us-field,
 .us-topic-row {
@@ -75,13 +88,21 @@
   font: 16px / 1.3 var(--font-body);
 }
 .us-workspace .control .money.sm {
+  min-height: 40px;
+  align-items: center;
   padding: 3px 9px;
+}
+.us-workspace .control .money .per {
+  font-size: 13px;
 }
 .us-workspace .control .money.sm input {
   font-size: 17px;
 }
 .us-workspace .control .money.sm > span:not(.per) {
   font-size: 15px;
+}
+#us-pay .money .per {
+  display: none;
 }
 #us-pay .money input {
   width: 9ch;
@@ -105,7 +126,7 @@
   grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
   gap: 10px 14px;
 }
-.us-editor fieldset:not(.tabbar) {
+.us-editor :where(fieldset:not(.tabbar)) {
   min-width: 0;
   margin: 0;
   padding: 0;
@@ -162,7 +183,7 @@
 .us-editor details .us-field {
   margin-top: 10px;
 }
-#us-cards button {
+#us-editor #us-cards button {
   grid-column: span 2;
 }
 #us-cards b {
@@ -183,6 +204,7 @@
 
 /* The results */
 .us-results .chart-heading h2 {
+  color: var(--ink);
   font-size: clamp(26px, 2.7vw, 38px);
 }
 #us-basis {
@@ -284,7 +306,9 @@
   margin: 6px 0 0;
 }
 #us-assumed p .linkbtn {
+  display: inline;
   max-width: none;
+  padding: 0;
 }
 #us-states-view {
   margin-top: 8px;
@@ -373,6 +397,15 @@ table.us-breakdown .sum :is(th, td) {
   color: var(--muted);
 }
 
+/* The California and Canada tab */
+#us-results #us-pair {
+  border: 0;
+  font-size: 14px;
+}
+#us-pair h2 {
+  font-size: 24px;
+}
+
 /* What isn't finished */
 #us-form-error {
   margin: 4px 0;
@@ -434,11 +467,20 @@ html:has(#us-unfinished) {
   /* Pay, then the results, then the rest of the household. */
   .us-workspace .us-results {
     position: static;
-    margin-block: 10px;
+    margin-block: 8px 10px;
     padding-bottom: 12px;
   }
   .us-results .chart-heading h2 {
-    font-size: 24px;
+    font-size: 22px;
+  }
+  .us-workspace .us-results {
+    padding-top: 10px;
+  }
+  .us-results .comparison-view {
+    width: 100%;
+  }
+  .us-results .comparison-view button {
+    flex: auto;
   }
   .us-results .result-tools {
     margin-bottom: 10px;
@@ -447,6 +489,7 @@ html:has(#us-unfinished) {
     min-height: 36px;
   }
   #us-basis {
+    margin-top: 1px;
     font-size: 13px;
   }
   .us-results .benchmarks {
@@ -458,13 +501,16 @@ html:has(#us-unfinished) {
   .us-results .prov-select {
     width: 100%;
   }
+  /* The pay box is the first thing on a phone, so its heading is only read out. */
   .us-pay-card .scenario-head {
-    margin-bottom: -4px;
-  }
-  .us-pay-card .scenario-head h2 {
-    font-size: 21px;
+    position: absolute;
+    clip-path: inset(50%);
   }
   .us-pay-card {
-    gap: 10px;
+    position: relative;
+    padding: 12px 14px;
+  }
+  #us-pay .money input {
+    font-size: 25px;
   }
 }

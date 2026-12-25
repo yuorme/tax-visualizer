@@ -1,7 +1,7 @@
 /* One grid for every region, so that all 51 columns have the same width: two rows of regions on a wide screen, one row
    per region on a narrow one. */
 #us-region-plot {
-  --plot: clamp(84px, 15vh, 150px);
+  --plot: clamp(80px, 13.5vh, 150px);
   display: grid;
   grid-template-columns: repeat(26, minmax(0, 1fr));
   row-gap: 8px;
@@ -69,11 +69,11 @@ button.us-col {
 .us-ben[hidden] {
   display: none;
 }
-.us-ben {
+.us-ben,
+.us-back {
   background:
     repeating-linear-gradient(135deg, color-mix(in srgb, var(--bg) 75%, transparent) 0 3px, transparent 3px 6px),
-    color-mix(in srgb, var(--gain) 30%, transparent);
-  border-block: 1px solid var(--ink);
+    color-mix(in srgb, var(--gain) 45%, transparent);
 }
 .us-net {
   display: none;
@@ -107,6 +107,7 @@ button.us-col {
 .us-g {
   background: var(--fuel);
 }
+
 .us-away-colour,
 .is-dest .us-net {
   background: var(--accent);
@@ -160,7 +161,7 @@ body:has(.us-col[aria-describedby="tip"]) #tip {
 }
 @container comparison (max-width: 620px) {
   #us-region-plot {
-    --plot: clamp(24px, 4.2vh, 40px);
+    --plot: clamp(24px, 3.7vh, 40px);
     grid-template-columns: repeat(13, minmax(0, 1fr));
     row-gap: 2px;
   }

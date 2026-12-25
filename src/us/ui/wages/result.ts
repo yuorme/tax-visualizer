@@ -48,7 +48,11 @@ export type GoTo = (id: string) => void;
 const stateIn = ({ estimate }: Results, code?: Jurisdiction) => estimate.states.find(s => s.jurisdiction === code);
 
 /** `find` gives the box that answers a question, if this page has one. */
-export function showTotals(results: Results, find: (path: string, state: Jurisdiction) => string | undefined, go: GoTo) {
+export function showTotals(
+  results: Results,
+  find: (path: string, state: Jurisdiction) => string | undefined,
+  go: GoTo,
+) {
   const { scenario, away } = results;
   const pair = [
     { state: stateIn(results, scenario.home), total: $("us-home-total") },
@@ -61,13 +65,19 @@ export function showTotals(results: Results, find: (path: string, state: Jurisdi
     total.classList.toggle("is-none", state?.status !== "complete");
     if (!state || state.status === "complete") continue;
     const line = element("p");
-    const boxes = [...new Set(state.questions.map(q => find(q.path, state.jurisdiction)))].filter(id => id !== undefined);
+    const boxes = [...new Set(state.questions.map(q => find(q.path, state.jurisdiction)))].filter(
+      id => id !== undefined,
+    );
     line.append(
       state.questions.length > 1 && state.status === "blank"
         ? `${jurisdictionNames[state.jurisdiction]} needs ${new Intl.ListFormat("en-US").format([...new Set(state.questions.map(q => needOf(q.path, q.reason)))].slice(0, 3))}.`
         : whyNone(state),
     );
-    if (state.status === "blank" && boxes.length) line.append(" ", link("Answer it", () => go(boxes[0])));
+    if (state.status === "blank" && boxes.length)
+      line.append(
+        " ",
+        link("Answer it", () => go(boxes[0])),
+      );
     needs.append(line);
   }
   const [home, other] = pair.map(({ state }) => (state?.status === "complete" ? state : undefined));
@@ -150,8 +160,15 @@ function stateAnswers(column: WageEstimate, code: string, joint: boolean): Assum
   if (column.wbf) answers.push({ id: "us-topic-orWbfMethod-1", label: "Hours worked", value: "Full time" });
   for (const { label, input } of column.assumptions)
     if (/^NM covered/.test(label) && input.status === "available")
-      answers.push({ id: "us-topic-nmCoveredQuarters-1", label: "Quarters with a covered job", value: String(input.value) });
-  return answers.map(a => ({ ...a, label: a.label.replace(new RegExp(`^(You: |Your spouse: )?${jurisdictionNames[code as Jurisdiction]} `), "$1") }));
+      answers.push({
+        id: "us-topic-nmCoveredQuarters-1",
+        label: "Quarters with a covered job",
+        value: String(input.value),
+      });
+  return answers.map(a => ({
+    ...a,
+    label: a.label.replace(new RegExp(`^(You: |Your spouse: )?${jurisdictionNames[code as Jurisdiction]} `), "$1"),
+  }));
 }
 
 export function showAssumed(results: Results, go: GoTo) {
@@ -175,20 +192,33 @@ export function showAssumed(results: Results, go: GoTo) {
     list.append(element("h3", title), rows);
   }
   const own = stateAnswers(estimate.home, scenario.home, joint);
-  if (stateIn(results, scenario.home)?.status === "complete") group(`Only for ${jurisdictionNames[scenario.home]}`, own);
+  if (stateIn(results, scenario.home)?.status === "complete")
+    group(`Only for ${jurisdictionNames[scenario.home]}`, own);
   if (away && stateIn(results, away)?.status === "complete")
     group(`Only for ${jurisdictionNames[away]}`, stateAnswers(estimate.destination, away, joint));
   const { list: typical, zero } = typicalAmounts(results);
   const people = scenario.filingUnit.dependents.flatMap((child, i): Assumed[] =>
     defaults.has(`childTaxCreditQualifyingChild-${i + 1}`) && child.childTaxCreditQualifyingChild
-      ? [{ id: `us-childTaxCreditQualifyingChild-${i + 1}`, label: `Child ${i + 1} counts for the child tax credit`, value: "Yes" }]
+      ? [
+          {
+            id: `us-childTaxCreditQualifyingChild-${i + 1}`,
+            label: `Child ${i + 1} counts for the child tax credit`,
+            value: "Yes",
+          },
+        ]
       : [],
   );
   group("For every state", [...typical, ...people]);
   if (zero.length) {
     const line = element("p", "Left at $0: ");
     for (const [i, { id, label }] of zero.entries())
-      line.append(i ? ", " : "", link(label.replace(/^Your /, "").replace(/^\w/, c => (i ? c.toLowerCase() : c)), () => go(id)));
+      line.append(
+        i ? ", " : "",
+        link(
+          label.replace(/^Your /, "").replace(/^\w/, c => (i ? c.toLowerCase() : c)),
+          () => go(id),
+        ),
+      );
     list.append(line);
   }
   root.hidden = !count;

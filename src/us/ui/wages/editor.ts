@@ -50,16 +50,15 @@ export function wageEditor(
 ) {
   root.innerHTML = `<style>${css}</style><form id="us-form" novalidate></form><div class="workspace us-workspace">
     <section class="control us-pay-card" id="us-pay-card" aria-labelledby="us-pay-title">
-      <div class="scenario-head"><h2 id="us-pay-title">Your household</h2>
-        <span class="lbl-row"><span id="us-example" class="us-pill" hidden>Example</span>${info("About these estimates", "An estimate of a full year of taxes for 2026: income, payroll, sales, property and gas tax, after credits. It assumes you live and work in one state all year. Your entries stay on this device.")}</span></div>
-      <div id="us-pay"></div>
+      <div class="scenario-head"><h2 id="us-pay-title">Your household</h2></div>
+      <div class="us-pay-grid"><div id="us-pay"></div>
       ${field(
         "filing",
-        "Filing as",
+        "Filing status",
         `<select CONTROL><option value="single">Single</option>
-        <option value="married-filing-jointly">Married, filing together</option>
+        <option value="married-filing-jointly">Married</option>
         <option value="head-of-household">Head of household</option></select>`,
-      )}
+      )}</div>
     </section>
     <section class="results us-results" id="us-results" aria-label="Results">
       <div class="result-tools"><fieldset class="seg comparison-view" aria-label="Results to show">
@@ -67,7 +66,7 @@ export function wageEditor(
         <button type="button" data-view="breakdown" aria-pressed="false">Breakdown</button>
         <button type="button" data-view="pair" aria-pressed="false">California and Canada</button></fieldset></div>
       <div id="us-comparison">
-        <div class="chart-heading"><h2>Tax across the US</h2><p id="us-basis"></p></div>
+        <div class="chart-heading"><div class="lbl-row"><h2>Tax across the US</h2>${info("About these estimates", "An estimate of a full year of taxes for 2026: income, payroll, sales, property and gas tax, after credits. It assumes you live and work in one state all year. Your entries stay on this device.")}</div><p id="us-basis"></p></div>
         <div class="benchmarks">
           <div><label class="benchmark-label" for="us-home">Home state</label>
             <select id="us-home" name="home" form="us-form" class="prov-select" aria-describedby="us-origin-home"></select>
@@ -243,7 +242,7 @@ export function wageEditor(
     showBreakdown($("us-breakdown-view"), drawnFrom);
     const pay = scenario.filingUnit.adults.reduce((sum, adult) => sum + adult.grossAnnualWages, 0);
     basis.textContent = defaults.has("wages-1")
-      ? `Example: one person who earns ${usd(pay)} and ${scenario.tenure === "renter" ? "rents" : "owns"} a home. Change it to yours.`
+      ? `Example: ${usd(pay)} of pay, ${scenario.tenure === "renter" ? "rents" : "owns"} a home. Make it yours.`
       : `All taxes for a year${pay ? ` on ${usd(pay)} of pay` : ""}, after credits`;
     chart.pinned(
       [
@@ -384,7 +383,6 @@ export function wageEditor(
       errorMessage.textContent = error instanceof Error ? error.message : "Check the household entries.";
       hold(invalid);
     }
-    $("us-example").hidden = !defaults.has("wages-1");
     boxes.afterEvent(write);
   }
 
@@ -616,8 +614,7 @@ export function wageEditor(
       const origin = $(`us-origin-${name}`);
       control.setAttribute("aria-describedby", origin.id);
       control.dataset.group = groupOf(name);
-      const example = /^(?:wages|age)-1$/.test(name) && defaults.has("wages-1");
-      origin.textContent = control.value === "" || !defaults.has(name) || !example ? "" : "Example";
+      origin.textContent = name === "wages-1" && defaults.has(name) ? "Example" : "";
     }
     for (const n of roster.dependents.keys()) $(`us-counts-${n + 1}`).textContent = creditsLine(n + 1);
     return controls;

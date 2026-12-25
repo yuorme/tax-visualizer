@@ -98,7 +98,7 @@ const ordinary: Record<string, Wording> = {
   annualTaxableSpending: {
     card: "spending",
     label: "Spending with sales tax",
-    tip: "What you spend in a year on things that are charged sales tax, before the tax. We fill in the IRS's usual amount for your income and household. Rent and most groceries don't count.",
+    tip: "What you spend in a year on things that are charged sales tax, before the tax. We fill in the IRS's usual amount for your income and household. Rent doesn't count, and in most states neither do groceries.",
   },
   annualMiles: {
     card: "spending",
@@ -212,12 +212,23 @@ export function labelOf(id: string, calculator: string, joint: boolean) {
   }
   const bill = /^([a-z]{2})ComparisonPropertyBill$/.exec(base);
   if (bill) return `Property tax bill in ${stateCodes.get(bill[1].toUpperCase())}`;
-  const known = base === "monthlyQualifyingRent" && /pad/.test(calculator) ? undefined : (ordinary[base] ?? rareWording[base])?.label;
+  const known =
+    base === "monthlyQualifyingRent" && /pad/.test(calculator)
+      ? undefined
+      : (ordinary[base] ?? rareWording[base])?.label;
   if (known)
     return known.replace(/\b(Y|y)our\b/, (_, y) => (n === 2 ? (y === "Y" ? whose(2) : "your spouse’s") : `${y}our`));
   const person = /^(?:Earner|Dependent) \d(?: · | )/.exec(calculator);
   const rest = calculator.replace(/\s*\((?:USD|US mpg|%|miles)\)/g, "").slice(person?.[0].length ?? 0);
-  const who = !person ? "" : person[0].startsWith("D") ? `Child ${n || person[0][10]}: ` : joint ? (n === 2 ? "Your spouse: " : "You: ") : "";
+  const who = !person
+    ? ""
+    : person[0].startsWith("D")
+      ? `Child ${n || person[0][10]}: `
+      : joint
+        ? n === 2
+          ? "Your spouse: "
+          : "You: "
+        : "";
   return who + sentence(plainNames(person ? sentence(rest) : rest));
 }
 
