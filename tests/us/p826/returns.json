@@ -50,7 +50,7 @@
       }
     },
     "blind": 8683,
-    "itemized": [4373, 1403, 14661],
+    "itemized": [4337, 1403, 14625],
     "caps": [49824, 74736],
     "public": 30000,
     "food": 155,
@@ -93,7 +93,7 @@
     "outsideCounty": 0,
     "centenarianBenefits": 2533.5,
     "centenarianCare": 307.25,
-    "longTermCare": [1507, 16091, 1502, 26782],
+    "longTermCare": [4307, 15475, 1502, 26166],
     "untaxed": -195
   }
 }

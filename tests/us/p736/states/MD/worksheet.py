@@ -25,27 +25,43 @@ def whole(x):
 
 
 @cache
-def weights():
+def localities():
     people = re.findall(r"^050,24,(\d+),Maryland,([^,]+),(\d+)", source("p4-sa-census-counties.txt"), re.M)
     rates = source("p4-sa-md-withholding.txt").splitlines()[88:112]
     assert len(people) == len(rates) == 24 and sum(int(n) for _, _, n in people) == 6265347
-    # Same order by county FIPS, with Baltimore City last. Unrounded flat levies.
-    bills = {}
+    areas = []
     for (code, name, n), line in zip(people, rates, strict=True):
         label = name if code == "005" else name.removesuffix(" County")
         assert line.replace("’", "'").lower().startswith(label.lower() + " ")
+        rate = None if code in ("003", "021") else int(line.split()[-1].rstrip("%").replace(".", ""))
+        areas.append((code, int(n), rate))
+    return areas
+
+
+def local_tax(t, single, eic):
+    # Form 502 lines 28–33. No launch return has a line 23 award (checked below).
+    # Work in basis points and whole dollars to preserve exact halves on both lines.
+    def rounded(product):
+        return (product + 5000) // 10000
+
+    bills = {}
+    for code, n, rate in localities():
         if code == "003":
-            assert line.startswith("Anne Arundel")
-            tax = whole(50000 * 0.027 + (68425 - 50000) * 0.0294)
-            assert f"68,400 68,450 {tax:,} 1,847" in source("p4-sa-fix-md-complete-tables.txt")
-        elif code == "021":
-            assert line.startswith("Frederick")
-            tax = 68400 * 0.0296
+            # Anne Arundel table below $100k, then schedule. No launch filer uses the short rows.
+            assert not t or t >= 100
+            row = t // 50 * 50 + 25 if t < 100000 else t
+            low, high = (50000, 400000) if single else (75000, 480000)
+            rate = 270
+            gross = rounded(schedule(row, [(0, rate), (low, 24), (high, 26)])) if t else 0
         else:
-            tax = 68400 * float(line.split()[-1].rstrip("%")) / 100
-        bills[code] = int(n) * tax
+            if code == "021":
+                # Frederick chooses one rate by taxable net income and status.
+                mid, high = (50000, 150000) if single else (100000, 250000)
+                rate = 225 if t <= 25000 else 275 if t <= mid else 296 if t <= high else 320
+            gross = rounded(t * rate)
+        bills[code] = n * max(0, gross - rounded(eic * 10 * rate))
     city = bills.pop("510")
-    return tuple(v / (6265347 * 75000) for v in (sum(bills.values()), city))
+    return sum(bills.values()) / 6265347, city / 6265347
 
 
 def schedule(base, bands):
@@ -185,7 +201,6 @@ def compute(row, view, *, care=True, saver=True, claims=True, joint_std=None, ex
     excess = agi - (100000 if single else 150000)
     allowance = 3200 if excess <= 0 else 1600 if excess <= 25000 else 800 if excess <= 50000 else 0
     exemptions = (n + k) * allowance + 1000 * old
-    county, city = weights()
     options = []
     for method, itemize in [
         ("standard", False),
@@ -218,8 +233,11 @@ def compute(row, view, *, care=True, saver=True, claims=True, joint_std=None, ex
         elif view == "aligned":
             county_tax, city_tax = local_bill - local_eic, 0
         else:
-            county_tax = gross * overrides.get("countyEffectivePercentOfGross", county * 100) / 100
-            city_tax = gross * overrides.get("cityEffectivePercentOfGross", city * 100) / 100
+            county_tax, city_tax = local_tax(taxable, single, eic)
+            if "countyEffectivePercentOfGross" in overrides:
+                county_tax = gross * overrides["countyEffectivePercentOfGross"] / 100
+            if "cityEffectivePercentOfGross" in overrides:
+                city_tax = gross * overrides["cityEffectivePercentOfGross"] / 100
         state = pre - nr - min(senior, pre - nr) - child - refund
         # No care fixture can win by itemizing. Both keep the same credit in both passes.
         award = 0

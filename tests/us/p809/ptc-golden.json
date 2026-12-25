@@ -3,11 +3,11 @@
   "returns": {
     "single": [1722, 15616.78, 1774, 12132.77],
     "single-eitc": [-100, 4667.4, -48, 1183.39],
-    "single-high-itemizing": [10905, 86289.25, 12255, 93142.95],
+    "single-high-itemizing": [10905, 86272.61, 12255, 93142.95],
     "hoh-one-child": [664, 8565.42, 716, 5081.41],
     "mfj-no-children": [3309, 26341.92, 3361, 22857.91],
     "mfj-two-children": [2047, 16862.87, 2099, 13378.86],
-    "mfj-high-itemizing": [15714, 121606.82, 17565, 128966.21]
+    "mfj-high-itemizing": [15714, 121594.34, 17565, 128966.21]
   },
   "noCareReservation": {
     "hoh-eitc-two-children": [-713, -3834.74, -661, -7318.75],

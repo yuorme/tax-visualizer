@@ -154,14 +154,18 @@ Only the part of the signed total that varies enters the comparison.
   eleven-month case already needs a question.
 - At $50,000 wages and $21,013 gifts, the 0.5% [charity floor](p702.md) leaves $20,763 deductible.
   DC taxes $29,237 at $1,554. Rent of $840.83 gives round(20% × $10,090) − $2,000 = $18 H.
-  Payments of $0, $2 and $18 leave $1,536, $1,538 and $1,554 in DC tax. Subtract those payments
-  from $29,237 for federal taxable amounts of $27,701, $27,699 and $27,683. The federal table gives
-  $3,079, $3,073 and $3,073. With $3,825 payroll, totals are **$8,440**, **$8,436** and **$8,452**.
-  The two endpoints alone miss the $16 range.
-- Lower the gifts by $1 to $21,012. DC tax stays $1,554. Federal taxable income is now $27,684 plus H.
-  At $15 H ($3 assistance) federal tax is $3,073, giving $8,452 − $15 = $8,437. At $16 H it rises $6.
-  The first row therefore spans just $15. With zero entered spending the estimate is **$8,452**.
-  The possible $18 H award still requires testing assisted sales rows when spending is blank. Adding $655 sales
+  Assistance of $0, $2 and $18 leaves $1,536, $1,538 and $1,554 in signed DC tax.
+  Deduct the same [$1,554 payment](p1151.md) each time. Federal tax on $27,683 is $3,073,
+  so with $3,825 payroll the first total moves **8,440 → 8,434**. The others remain $8,436 and $8,452.
+  With gifts of $20,994 or $20,993 the DC base is $29,256 or $29,257. The
+  [D-40 table](../sources/p4-sa-dc-tax-table.txt#L167) gives $1,557 before H on both returns.
+  Federal taxable income of $27,699 or $27,700 gives $3,073 or $3,079 and totals
+  with full H of $8,437 or $8,443.
+- Lower the original gifts by $1 to $21,012. DC tax stays $1,554. Previously H reduced the
+  estimated payment. At $16 H federal taxable income reached $27,700 and federal tax rose $6,
+  limiting the overall range to $15. Now $27,684 always gives $3,073 federal. The exempt
+  and ordinary renter totals are $8,452 and $8,434. Their $18 difference means **8,452 → withheld**
+  if rental status is unanswered, even with spending fixed at zero. Adding $655 sales
   at $3 assistance gives **$9,092**. At $10,000 assistance H is zero and sales are $695, giving **$9,147**.
   The $55 range requires an answer.
 - At $20,000 wages with $1 monthly rent, H is zero. Medical expenses of $21,441 less 7.5% of wages

@@ -285,7 +285,7 @@ test("MI homestead credit has an inclusive taxable-value ceiling, contribution f
   }
 });
 
-test("MI homestead refund currently reduces income-tax SALT for an owner who files the claim the next year", () => {
+test("MI homestead refund preserves income-tax SALT for an owner who files the claim the next year", () => {
   const owner = stateResult(
     household("US-MI", {
       wages: [65000],
@@ -297,9 +297,10 @@ test("MI homestead refund currently reduces income-tax SALT for an owner who fil
   assert.equal(owner.line("mi-schedule"), 2512);
   assert.equal(owner.credit("mi-homestead-credit"), 1710);
   assert.equal(owner.income.elections.federal, "itemized-income-tax");
-  assert.equal(owner.income.estimatedStateLocalIncomeTaxPaid.value, 802);
-  assert.equal(owner.income.federal.taxableIncome, 43198);
-  assert.equal(owner.tax("federal-income"), 4933);
+  assert.equal(owner.income.estimatedStateLocalIncomeTaxPaid.value, 2512);
+  assert.equal(owner.income.federal.taxableIncome, 41488);
+  assert.equal(owner.tax("federal-income"), 4729);
+  assert.equal(owner.tax("state-income"), 802);
   // The next-year recovery of property taxes leaves both paid taxes in current-year Schedule A.
   const filingYearBase = 65000 - 15000 - 6000 - 2512;
   const midpoint = Math.floor(filingYearBase / 50) * 50 + 25;

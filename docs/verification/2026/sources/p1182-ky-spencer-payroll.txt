@@ -1,0 +1,12 @@
+Title: Kentucky · Spencer occupational tax
+URL: https://webgen1files1.revize.com/spencercntyky/Documents/Government/Ordinances/ordin24_2007.pdf#page=5
+Fetched: 2026-12-24
+SHA-256 of the original: 5f60ca8cc487071fdffc94aeb61da09fd44d6c69f827b6b309f42b6db6315d74
+PDF pages: 5 of 15
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 5 of 15 ---
+
+Reading of the scanned source, pages 5.
+Section 3 includes wages for work throughout Spencer County. Use the 2026 county survey for the current rate.

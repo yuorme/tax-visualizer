@@ -20,6 +20,7 @@ import { priceNmExposure } from "../west/new-mexico.ts";
 import { combineEvidence, trackCreditMap, trackEvidence } from "./evidence.ts";
 import { hasForm2441Lines } from "./form-2441-match.ts";
 import { newYorkLocal } from "./regions/ne/new-york-local.ts";
+import { oregonLocal } from "./regions/w/oregon-local.ts";
 import { stateCreditJurisdictions, stateCreditRegistry } from "./registry.ts";
 import { bindSelectedUnits, type SelectedUnitInput } from "./selected-units.ts";
 import { CoverageError, dataRefundability, federalLines, propertyTaxAfterRelief, unmodelled } from "./shared.ts";
@@ -390,7 +391,7 @@ export function createStateCreditCalculator(
             const refund = input.data.jurisdiction === "US-NJ" ? result.amount : amount;
             returnLines.priorYearPropertyTaxRefund = (returnLines.priorYearPropertyTaxRefund ?? 0) + refund;
           }
-          // Separate payments count in household tax but do not reduce Schedule A income tax paid.
+          // North Dakota's state line nets income tax refunds only. Separate payments stay in household tax.
           if (
             !component.propertyBillRelief &&
             program.params["paid-separately"] !== true &&
@@ -408,15 +409,23 @@ export function createStateCreditCalculator(
       }
       returnLines.incomeTaxAfterCredits =
         input.schedule.taxBeforeCredits - usedNonrefundable - refundableIncomeTaxCredits;
-      if (input.data.jurisdiction === "US-NY")
-        Object.assign(returnLines, newYorkLocal(input, [...nonrefundableCredits, ...refundableCredits]));
+      const nyLocal =
+        input.data.jurisdiction === "US-NY"
+          ? newYorkLocal(input, [...nonrefundableCredits, ...refundableCredits])
+          : undefined;
+      const orLocal = input.data.jurisdiction === "US-OR" ? oregonLocal(input) : undefined;
+      if (orLocal) Object.assign(returnLines, orLocal.lines);
       return {
+        ...nyLocal,
         unitId: input.base.unitId,
         taxBeforeCredits: input.schedule.taxBeforeCredits,
         nonrefundableCredits,
         refundableCredits,
         netIncomeTax: input.schedule.taxBeforeCredits - usedNonrefundable - usedRefundable,
-        returnLines,
+        ...(orLocal && {
+          localEstimates: { "county-income": { assumption: orLocal.assumption, evidence: orLocal.evidence } },
+        }),
+        returnLines: { ...returnLines, ...nyLocal?.returnLines },
       };
     });
   return input => {

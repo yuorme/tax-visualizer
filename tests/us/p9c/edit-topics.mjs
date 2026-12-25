@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { chromium } from "playwright";
 import { tsImport } from "tsx/esm/api";
 import { topicContextsFor } from "../../../scripts/e2e-shards.ts";
+import { finishEdits } from "../../e2e/helpers/finish-edits.mjs";
 
 const { exerciseDcCare } = await tsImport("../../e2e/helpers/edit-dc-care.mjs", import.meta.url);
 const { profileScenario } = await tsImport("../../../src/us/publication/check.ts", import.meta.url);
@@ -566,7 +567,7 @@ async function exercise(page) {
   await page.getByRole("button", { name: "About qualifying community college property tax paid (usd)" }).focus();
   const ptcTip = await page.locator("#tip").textContent();
   assert.match(ptcTip, /Lincoln District 1.*Southeast Community College/);
-  assert.match(ptcTip, /unchanged withholding and a refund received after year-end/);
+  assert.match(ptcTip, /state income tax paid before refundable credits, as with ordinary withholding/);
   const launchTotal = await total();
   await fill("nePtcQualifiedPaid", 259);
   assert.equal((await share()).homeOverrides.nePtcQualifiedPaid, 259);
@@ -659,7 +660,7 @@ async function exercise(page) {
   await topic("Home");
   await level("Advanced");
   await fill("annualMortgageInterest", 40000);
-  assert.equal(await total(), "$24,756");
+  assert.equal(await total(), "$24,354");
   await select("tenure", "renter");
   const switchedTotal = await total();
   assert.equal(await field("annualMortgageInterest").count(), 0);
@@ -668,7 +669,7 @@ async function exercise(page) {
   freshRenter.tenure = "renter";
   delete freshRenter.household.annualMortgageInterest;
   await open(link(freshRenter));
-  assert.equal(await total(), "$29,263");
+  assert.equal(await total(), "$29,354");
   assert.equal(switchedTotal, await total());
 
   // Defaults follow the home even when the destination has different housing, spending and driving data.
@@ -704,8 +705,8 @@ async function exercise(page) {
   assert.equal(await origin("combinedSalesPercent"), "Default");
   await field("combinedSalesPercent").fill("101");
   assert.match(await page.locator("#us-form-error").textContent(), /0 to 100/);
-  assert.equal(await page.locator("#copy-link").isDisabled(), true);
-  assert.equal(await page.locator(".us-total").count(), 0);
+  assert.equal(await page.locator("#us-unfinished").count(), 1);
+  assert.equal(await page.locator("#us-estimate .us-total").count(), 1);
   await fill("combinedSalesPercent", 100);
   assert.equal(draft().homeOverrides.combinedSalesPercent, 100);
   await fill("combinedSalesPercent", 5);
@@ -721,6 +722,7 @@ async function exercise(page) {
   await level("Advanced");
   await field("annualPropertyBill").fill("");
   await field("annualPropertyBill").pressSequentially("2999.50");
+  await field("annualPropertyBill").blur();
   await settled();
   assert.equal(draft().homeOverrides.annualPropertyBill, 3000);
   await select("relief", "false");
@@ -758,10 +760,27 @@ async function exercise(page) {
   assert.deepEqual(await lines("comparison"), basicAway);
   assert.equal(await total(), basicTotal);
 
-  // NY's nonzero weighted city prefill returns to the exact Basic value after an explicit zero.
+  // The NY estimate is a bill. Clearing a zero override restores that bill and an empty input.
   await page.selectOption("#us-home", "US-NY");
   await settled();
   await topic("Household");
+  await level("Basic");
+  const nyCity = field("cityEffectivePercentOfGross");
+  const bill = await nyCity.textContent();
+  assert.match(bill, /^Estimated tax \$[1-9]/);
+  await level("Advanced");
+  assert.equal(await nyCity.inputValue(), "");
+  assert.equal(await nyCity.getAttribute("placeholder"), bill);
+  await fill("cityEffectivePercentOfGross", 0);
+  assert.equal(await origin("cityEffectivePercentOfGross"), "User-entered");
+  await clear("city effective % of gross wages");
+  assert.equal(await nyCity.inputValue(), "");
+  assert.equal(await nyCity.getAttribute("placeholder"), bill);
+  assert.equal(await origin("cityEffectivePercentOfGross"), "Default");
+
+  // Missouri still uses a nonzero weighted city percentage as its prefill.
+  await page.selectOption("#us-home", "US-MO");
+  await settled();
   await level("Basic");
   const cityBasic = await field("cityEffectivePercentOfGross").textContent();
   const countyBasic = await field("countyEffectivePercentOfGross").textContent();
@@ -816,6 +835,7 @@ async function exercise(page) {
   const bristolCityRate = field("cityEffectivePercentOfGross");
   await bristolCityRate.press("ControlOrMeta+a");
   await bristolCityRate.pressSequentially("0.052");
+  await bristolCityRate.blur();
   await settled();
   assert.equal(await total(), "$22,671");
   assert.match(await page.locator('#us-estimate [data-line="city-income"]').textContent(), /^\$52 at /);
@@ -1185,10 +1205,14 @@ async function exercise(page) {
   assert.match(await paBar.getAttribute("aria-label"), /Coverage gap/);
   await select("permanentlyDisabledUnableToWork", "false");
   assert.match(await paBar.getAttribute("aria-label"), /Estimated yearly tax \$1,856/);
-  // Keep an invalid entry when PA remains visible via the new home's default region.
+  // A move and a new region wait for an invalid entry, so it can't be lost or applied elsewhere.
   await field("householdIncomeLine13").fill("invalid");
-  await page.selectOption("#us-home", "US-NJ");
+  assert.equal(await page.locator("#us-home").isDisabled(), true);
+  assert.equal(await page.getByRole("radio", { name: "West", exact: true }).isDisabled(), true);
   assert.equal(await field("householdIncomeLine13").inputValue(), "invalid");
+  await page.click("#us-undo");
+  assert.equal(await field("householdIncomeLine13").inputValue(), "");
+  await page.selectOption("#us-home", "US-NJ");
   await region("West");
   assert.equal(await field("householdIncomeLine13").count(), 0);
   await region("Northeast");
@@ -1251,6 +1275,7 @@ async function exercise(page) {
   const okBill = "okComparisonPropertyBill";
   await field(okBill).fill("invalid");
   assert.equal(await field(okBill).getAttribute("aria-invalid"), "true");
+  await page.click("#us-undo");
   await region("West");
   assert.equal(await field(okBill).count(), 0);
   await region("South Central");
@@ -1292,6 +1317,7 @@ async function exercise(page) {
   assert.match(await nmBar.getAttribute("aria-label"), /Coverage gap/);
   await field(nmBill).fill("invalid");
   assert.equal(await field(nmBill).getAttribute("aria-invalid"), "true");
+  await page.click("#us-undo");
   await region("South Central");
   assert.equal(await field(nmBill).count(), 0);
   await region("West");
@@ -1413,6 +1439,7 @@ try {
   for (const { width, colorScheme } of contexts) {
     const context = await browser.newContext({ viewport: { width, height: 850 }, colorScheme, offline: true });
     const page = await context.newPage();
+    finishEdits(page);
     const errors = [];
     page.on("pageerror", e => errors.push(e.message));
     await exercise(page);

@@ -1,6 +1,6 @@
 import type { UsScenario } from "../../us/contracts/household.ts";
 import { pairView } from "../../us/ui/pair/view.ts";
-import { linkedDraft, savedDraft, wageHash } from "../../us/ui/wages/draft.ts";
+import { acceptDraft, linkedDraft, savedDraft } from "../../us/ui/wages/draft.ts";
 import { wageEditor } from "../../us/ui/wages/editor.ts";
 import { $, qs } from "../dom.ts";
 import { hideTip } from "../tooltips.ts";
@@ -32,7 +32,11 @@ export function countrySwitcher(linkedUs: UsScenario | null) {
     get showingUs() {
       return showingUs;
     },
-    shareHash: () => (showingUs && draft ? wageHash(draft) : null),
+    shareHash: () => (showingUs && draft ? acceptDraft(draft).hash : null),
+    /** Copying shares the last finished household, so say when something else is on the page. */
+    get shareNote() {
+      return showingUs && editor?.unfinished ? " without the unfinished entry" : "";
+    },
     mount(renderCanada: () => void, suspendCanada: () => void) {
       const button = $("switch-country");
       const year = $<HTMLSelectElement>("tax-year");
@@ -54,14 +58,18 @@ export function countrySwitcher(linkedUs: UsScenario | null) {
           document.body.dataset.calculating = "false";
           draft ??= savedDraft();
           document.title = `US Tax Compare ${draft.scenario.year}`;
-          editor ??= wageEditor(usPanel, (edited, hash) => {
-            draft = edited;
-            try {
-              localStorage.setItem("taxcmp-us", JSON.stringify(edited));
-            } catch {}
-            updateAddress(hash);
-            pair?.update(edited.scenario);
-          });
+          editor ??= wageEditor(
+            usPanel,
+            (edited, hash) => {
+              draft = edited;
+              try {
+                localStorage.setItem("taxcmp-us", JSON.stringify(edited));
+              } catch {}
+              updateAddress(hash);
+              pair?.update(edited.scenario);
+            },
+            () => pair?.stale(),
+          );
           if (!pair) {
             // P12: the California–province card follows the editor's committed household.
             const card = document.createElement("section");
@@ -69,13 +77,7 @@ export function countrySwitcher(linkedUs: UsScenario | null) {
             card.id = "us-pair";
             card.setAttribute("aria-labelledby", "us-pair-title");
             qs(usPanel, ".us-workspace").append(card);
-            pair = pairView(card);
-            // The editor commits only valid households; after its own handlers run, an error means none was.
-            for (const type of ["input", "change", "focusout"])
-              usPanel.addEventListener(type, event => {
-                if (!card.contains(event.target as Node) && document.getElementById("us-form-error")?.isConnected)
-                  pair?.stale();
-              });
+            pair = pairView(card, editor.landed);
           }
           editor.restore(draft);
         } else {

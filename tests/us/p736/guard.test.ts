@@ -96,7 +96,7 @@ test("NC rejects refund substitution, target against itself, computed keys and a
 
 test("Maine withholding and Rhode Island municipal credit use the run and private evidence", () => {
   for (const [state, id, field, expected, shift] of [
-    ["ME", "ME/mfj-child-care/owner", "state_withheld_income_tax", 1779, 0.0001],
+    ["ME", "ME/mfj-child-care/owner", "state_withheld_income_tax", 3539, 0.0001],
     ["RI", "RI/single-senior-working-pension/owner", "ri-municipal-credit", 229.2, 0.00004],
   ] as const) {
     const { check, result } = guardedPreview(state, ctx);

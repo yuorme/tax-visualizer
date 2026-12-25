@@ -1,0 +1,13 @@
+Title: Kentucky · Metcalfe ordinance occupational tax
+URL: https://web.sos.ky.gov/occupationaltaxes/115-326.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: 16dd1f39019fdf6666f56a3138880b3eb28f268ccc14177994135e7a5bd54192
+Publication date modified: 2012-12-10
+PDF pages: 5 of 15
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 5 of 15 ---
+
+Reading of the scanned source, pages 5.
+The levy applies to employee compensation for work in the county.

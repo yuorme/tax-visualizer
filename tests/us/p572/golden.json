@@ -4,12 +4,12 @@
     { "selfSupport": false, "kids": 1050, "state": -1421, "yearly": -4159.28 }
   ],
   "kentucky": [
-    { "selfSupport": true, "familyCredit": 175, "state": 407, "yearly": 2659.13 },
-    { "selfSupport": false, "familyCredit": 582, "state": 0, "yearly": 2252.13 }
+    { "selfSupport": true, "familyCredit": 175, "state": 407, "yearly": 2652.92 },
+    { "selfSupport": false, "familyCredit": 582, "state": 0, "yearly": 2245.92 }
   ],
   "newYork": [
-    { "selfSupport": true, "empire": 0, "state": 3931, "yearly": 21478.66 },
-    { "selfSupport": false, "empire": 500, "state": 3431, "yearly": 20978.66 }
+    { "selfSupport": true, "empire": 0, "state": 3931, "yearly": 21261.45 },
+    { "selfSupport": false, "empire": 500, "state": 3431, "yearly": 20760.57 }
   ],
   "illinois": [
     { "selfSupport": true, "eitc": 885, "childCredit": 0, "net": -835 },

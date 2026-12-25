@@ -20,14 +20,13 @@ import {
   southCentralRetirement,
 } from "../state/base/regions/sc/retirement.ts";
 import { westPensionType } from "../state/base/regions/w/retirement.ts";
-import { priceNySchoolCredit } from "../state/credits/regions/ne/new-york-local.ts";
 import { contribution, decimal, housingAward } from "../state/credits/regions/sa/maryland-housing.ts";
 import { dcIncomeBounds } from "../state/dc/income.ts";
 import { possibleSvrClaim } from "../state/ks/refunds.ts";
 import { claimBounds } from "../state/mi-oh-claims.ts";
 import { compareClaims, neHomesteadAge, smallBill, wisconsinClaims } from "../state/midwest-claims.ts";
 import { priceMissouriElection } from "../state/mo/retirement.ts";
-import { ctRelief, nyDisabilityScenario, priceNortheast } from "../state/northeast.ts";
+import { ctRelief, priceNortheast } from "../state/northeast.ts";
 import { priceWestReturn } from "../state/west/bounds.ts";
 import { decimalSum } from "../wage-arithmetic.ts";
 import type { ScoredElection } from "./elections.ts";
@@ -489,41 +488,17 @@ export function priceSeniorElection(
     const program = data.incomeTax.base.programs.find(p => p.program === "nj-resident-base-v2");
     if (program) return priceNj(scenario.filingUnit, program.params, inputs, price, v => v.score, true);
   }
-  if (["US-ME", "US-MA", "US-VT", "US-NY", "US-PA", "US-CT", "US-RI"].includes(data.jurisdiction)) {
-    const set = data.incomeTax.base;
-    const ny =
-      data.jurisdiction === "US-NY" &&
-      set.status === "available" &&
-      set.programs.find(p => p.program === "ny-resident-base-v2");
-    const age =
-      ny &&
-      covered(() => ({
-        pension: number(ny.params, "pension-age", "years"),
-        disability: number(ny.params, "disability-age-under", "years"),
-      }));
-    if (age && age.status === "incomplete") return age;
-    // priceNortheast visits the displayed (ordinary pension) election first.
-    let shownScore: number | undefined;
+  if (["US-ME", "US-MA", "US-VT", "US-PA", "US-CT", "US-RI"].includes(data.jurisdiction))
     return priceNortheast(
       data,
       scenario.filingUnit,
       scenario.tenure,
       scenario.housingSubsidyStatus,
       inputs,
-      facts => {
-        if (!age) return price(facts);
-        const variant =
-          facts.northeastPensionBound === "exempt" ? nyDisabilityScenario(scenario, age.value.disability) : undefined;
-        const result = priceNySchoolCredit(facts, trial => price(trial, variant), shownScore);
-        if (result.status === "complete") shownScore ??= result.value.score;
-        return result;
-      },
+      price,
       v => v.score,
       scenario,
-      age ? age.value.pension : undefined,
-      age ? age.value.disability : undefined,
     );
-  }
   // Only wage-only launch owners can reach this point with a Wisconsin
   // gross bill above the ordinary small-bill limit. Price all assessment
   // dollars together with Schedule H alternatives, including the property
@@ -804,6 +779,10 @@ export function priceSeniorElection(
   return baseline;
 }
 
+function pensionMinimum(trial: ScoredElection) {
+  return trial.careMinimum ?? trial.score;
+}
+
 // DE and VA can switch filing methods. MD and WV cap individual exclusions. Search by
 // recipient dollars so a switch cannot change the search coordinates. Hold other
 // unknowns (including a small RTC payment) fixed while bracketing each federal step.
@@ -833,7 +812,7 @@ function mixedPensionRange(
       if (left.status === "incomplete") return left;
       const right = trial(hi);
       if (right.status === "incomplete") return right;
-      min = Math.min(min, left.value.score, right.value.score);
+      min = Math.min(min, pensionMinimum(left.value), pensionMinimum(right.value));
       max = Math.max(max, left.value.score, right.value.score);
       if (max - min > materiality.annualTaxUsd) return { status: "incomplete", gaps: [retirement] };
       if (left.value.federal.netIncomeTax === right.value.federal.netIncomeTax) continue;
@@ -893,7 +872,10 @@ function priceSouthAtlantic(
       if (midAtlantic) {
         const least = price({ ...facts, saRetirementBound: "minimum" });
         if (least.status === "incomplete") return least;
-        min = Math.min(min, least.value.score, last.value.score);
+        // Each trial's score already includes its highest care total. Compare actual endpoints
+        // across trials so a table step shared by the two unanswered facts counts only once.
+        const minimum = retirement.path === "annualQualifyingPension" ? pensionMinimum : (t: ScoredElection) => t.score;
+        min = Math.min(minimum(first.value), minimum(least.value), minimum(last.value));
         max = Math.max(max, least.value.score, last.value.score);
         if (max - min > materiality.annualTaxUsd) return { status: "incomplete", gaps: [retirement] };
         if (

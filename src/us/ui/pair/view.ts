@@ -106,7 +106,8 @@ function healthTable(model: PairModel) {
 }
 
 /** Mounts after the editor's result card and follows its committed household. */
-export function pairView(root: HTMLElement) {
+/** `landed` resolves once no press or tap on the page is under way. */
+export function pairView(root: HTMLElement, landed: () => Promise<void>) {
   root.innerHTML = `<style>${css}</style><div class="lbl-row"><h2 id="us-pair-title">California and a province</h2></div>
     <div class="cp-controls">
       <label>Province <select id="us-pair-province"></select></label>
@@ -181,6 +182,7 @@ export function pairView(root: HTMLElement) {
         otherDependentCreditEligible: d.otherDependentCreditEligible,
       }));
       const answer = await calculator.calculate({ pair: profile.scenario, canada, childCredits });
+      await landed();
       if (answer && current === generation) {
         if (answer.status === "outside") outside(answer.reasons);
         else {

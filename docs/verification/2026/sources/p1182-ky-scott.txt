@@ -1,0 +1,7 @@
+Title: Scott County occupational tax
+URL: https://www.gscrevenueky.gov/assets/files/uploads/_20260309110734767_0143597592b54310ad802fa8fa6c562b.pdf
+Fetched: 2026-12-24
+Capture: official text checked in the web reader. fetch-source returned HTTP 403. No binary hash available.
+================================================================================
+
+PR100 line 5 deducts $10,000 from gross wages for each employee age 65 or older in columns A and B only. The school column C has no deduction.

@@ -6,7 +6,7 @@ from math import floor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from west_worksheet import west_rows
+from west_worksheet import or_local_shares, or_metro_multnomah, west_rows
 
 
 # 2026 IRS tax table, selected $50 bands by filing status. Only the two
@@ -104,18 +104,36 @@ def calculate(row, quantities, cells):
     itemizes = row["profile"] in ("single-high-itemizing", "mfj-high-itemizing")
     assert itemizes == bool(gifts)
     plans = result["or-paid-family-medical-leave"] + result["or-statewide-transit"] if itemizes else 0
+    or_shares = or_local_shares()
+    pensions = sum(a.get("annualQualifyingPension", 0) for a in adults)
     for prefix in ("", "default-"):
-        local = result[prefix + "city-income"] + result[prefix + "county-income"]
-        base = income - max(standard, itemized + whole(local))
-        preliminary = max(0, chart(base, single) - exemption - refunds)
+        city = result[prefix + "city-income"]
+        prelim_base = income - max(standard, itemized + whole(city))
+        prelim_county = (
+            or_metro_multnomah(max(0, prelim_base - pensions), single, or_shares)
+            if prefix and sum(wages) > 0
+            else 0
+        )
+        local_paid = city + prelim_county
+        base = income - max(standard, itemized + whole(local_paid))
+        preliminary = max(0, chart(prelim_base, single) - exemption)
         tax = chart(base - federal, single)
+        final_county = (
+            or_metro_multnomah(max(0, base - federal - pensions), single, or_shares)
+            if prefix and sum(wages) > 0
+            else 0
+        )
+        if prefix:
+            result["default-county-income"] = final_county
+            if itemizes:
+                result["default-local-payment"] = local_paid
         result[prefix + "or-exemption"] = min(tax, exemption)
         result[prefix + "or-net"] = max(0, tax - exemption) - refunds
         result[prefix + "state-payment"] = preliminary + plans
         if itemizes:
             # Schedule A retains cents, unlike OR-A. Reprice both payment
             # splits even where the legacy West remittance differs by $1.
-            salt = min(40_400, preliminary + plans + local + result["property"])
+            salt = min(40_400, preliminary + plans + local_paid + result["property"])
             taxable = agi - salt - row["mortgageInterest"] - (row["charity"] - .005 * agi)
             if joint:
                 assert 211_400 < taxable <= 403_550

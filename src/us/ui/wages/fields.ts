@@ -1,12 +1,12 @@
 import { $, must } from "../../../ui/dom.ts";
-import { type FilingUnit, filingUnitSchema } from "../../contracts/household.ts";
+import { type FilingUnit, filingUnitSchema, type UsScenario } from "../../contracts/household.ts";
+import { type Roster, setFilingStatus } from "../people.ts";
 import { syncDependentCareWithFilingUnit } from "../topics/care.ts";
 
-type Adult = FilingUnit["adults"][number];
-type Dependent = FilingUnit["dependents"][number];
 export const maxDependents = 6; // Editor capacity, independent of tax eligibility.
 const maximumEditorAge = 120;
 const dependentSchema = filingUnitSchema.shape.dependents.element.shape;
+const maximumMonths = dependentSchema.monthsInHome.maxValue ?? 12;
 const creditFacts = {
   eitcQualifyingChild: "Qualifying child for the earned income credit",
   childTaxCreditQualifyingChild: "Qualifying child for the child tax credit",
@@ -52,30 +52,67 @@ export function wageDollars(text: string) {
     : NaN;
 }
 
-function readNumber(key: string, name: string) {
-  const control = input(key);
-  const rounded = control.hasAttribute("data-money") ? wageDollars(control.value) : control.valueAsNumber;
-  if (!control.validity.valid || !Number.isSafeInteger(rounded)) {
-    control.setAttribute("aria-invalid", "true");
-    const range = control.max ? ` from 0 to ${control.max}` : " of zero or more";
-    throw new Error(`Enter ${name}${range}.`);
+/** What one control of the form holds. Text that isn't a number is NaN, and a new person's blank box is undefined. */
+export type Entry = string | number | boolean | undefined;
+/** Looks up an entry by its control's name. */
+export type Entries = (name: string) => Entry;
+
+const newPerson: Record<string, Entry> = {
+  ssn: true,
+  eligibleSsn: true,
+  relationship: "child",
+  months: 12,
+  eitcQualifyingChild: false,
+  childTaxCreditQualifyingChild: false,
+  otherDependentCreditEligible: false,
+  fullTimeStudent: false,
+  permanentlyDisabled: false,
+};
+/** What a control starts with for a person who isn't in the household yet. */
+export const newEntry: Entries = name => newPerson[name.replace(/-\d+$/, "")];
+type Fact = keyof typeof creditFacts | keyof typeof otherFacts;
+const facts = [...Object.keys(creditFacts), ...Object.keys(otherFacts)] as Fact[];
+
+/** The accepted household as the form's controls hold it. */
+export function savedEntries({ home, filingUnit: unit }: UsScenario) {
+  const saved: Record<string, Entry> = { home, filing: unit.filingStatus, count: unit.dependents.length };
+  for (const [i, adult] of unit.adults.entries()) {
+    saved[`wages-${i + 1}`] = Math.round(adult.grossAnnualWages);
+    saved[`age-${i + 1}`] = adult.age;
+    saved[`ssn-${i + 1}`] = adult.eligibleSsn;
   }
-  return rounded;
+  for (const [i, dep] of unit.dependents.entries()) {
+    saved[`dependent-age-${i + 1}`] = dep.age;
+    saved[`relationship-${i + 1}`] = dep.relationship;
+    saved[`months-${i + 1}`] = dep.monthsInHome;
+    for (const key of facts) saved[`${key}-${i + 1}`] = dep[key];
+  }
+  return saved;
 }
 
-function adultRow(row: HTMLElement, n: number, adult?: Adult) {
+/** What the visitor has just finished entering in a control. */
+export function enteredIn(control: HTMLInputElement | HTMLSelectElement): Entry {
+  if (control instanceof HTMLSelectElement) return control.value;
+  if (control.type === "checkbox") return control.checked;
+  if (!control.validity.valid) return Number.NaN;
+  return control.hasAttribute("data-money") ? wageDollars(control.value) : control.valueAsNumber;
+}
+
+/** An entry as its text box shows it, or undefined to leave the visitor's unreadable text there. */
+export function entryText(box: HTMLInputElement, entry: Entry) {
+  if (entry === undefined) return "";
+  if (!Number.isSafeInteger(entry)) return;
+  return box.hasAttribute("data-money") ? Number(entry).toLocaleString("en-US") : String(entry);
+}
+
+function adultRow(row: HTMLElement, n: number) {
   row.innerHTML = `<legend>Earner ${n}</legend><div class="us-pair">
     ${numberField(`wages-${n}`, "Annual gross wages (USD)", null, true)}
     ${numberField(`age-${n}`, "Age at year end", maximumEditorAge)}</div>
     ${check(`ssn-${n}`, "Eligible Social Security number")}`;
-  if (adult) {
-    input(`wages-${n}`).value = adult.grossAnnualWages.toLocaleString("en-US");
-    input(`age-${n}`).value = String(adult.age);
-  }
-  input(`ssn-${n}`).checked = adult?.eligibleSsn ?? true;
 }
 
-function dependentRow(row: HTMLElement, n: number, dep?: Dependent) {
+function dependentRow(row: HTMLElement, n: number) {
   const options = dependentSchema.relationship.options.map(
     type => new Option(type.replaceAll("-", " "), type).outerHTML,
   );
@@ -90,113 +127,69 @@ function dependentRow(row: HTMLElement, n: number, dep?: Dependent) {
     ${checks(creditFacts)}
     <details><summary>Relationship and eligibility details</summary><div class="us-pair">
       ${field(`relationship-${n}`, "Relationship", `<select CONTROL>${options.join("")}</select>`)}
-      ${numberField(`months-${n}`, "Months in your home", dependentSchema.monthsInHome.maxValue)}
+      ${numberField(`months-${n}`, "Months in your home", maximumMonths)}
     </div>${checks(otherFacts)}</details>`;
-  if (dep) input(`dependent-age-${n}`).value = String(dep.age);
-  input(`months-${n}`).value = String(dep?.monthsInHome ?? 12);
-  $<HTMLSelectElement>(`us-relationship-${n}`).value = dep?.relationship ?? "child";
-  for (const key of [...Object.keys(creditFacts), ...Object.keys(otherFacts)] as (
-    | keyof typeof creditFacts
-    | keyof typeof otherFacts
-  )[])
-    input(`${key}-${n}`).checked = dep?.[key] ?? key === "eligibleSsn";
 }
 
-function resizeRows(
-  container: HTMLElement,
-  length: number,
-  defaults: Set<string>,
-  add: (row: HTMLElement, index: number) => boolean,
-) {
-  while (container.children.length > length) {
-    const last = must(container.lastElementChild, "last household row");
-    for (const el of last.querySelectorAll<HTMLInputElement>("[name]")) defaults.delete(el.name);
-    last.remove();
-  }
+function resizeRows(container: HTMLElement, length: number, add: (row: HTMLElement, n: number) => void) {
+  while (container.children.length > length) must(container.lastElementChild, "last household row").remove();
   while (container.children.length < length) {
-    const index = container.children.length;
     const row = document.createElement("fieldset");
     container.append(row);
-    const isNew = add(row, index);
-    if (isNew) {
-      for (const el of row.querySelectorAll<HTMLInputElement | HTMLSelectElement>("[name]"))
-        if (el.value !== "") defaults.add(el.name);
-    }
+    add(row, container.children.length);
   }
 }
 
-export function showPeople(unit: FilingUnit, defaults: Set<string>) {
-  const joint = $<HTMLSelectElement>("us-filing").value === "married-filing-jointly";
-  resizeRows($("us-adults"), joint ? 2 : 1, defaults, (row, i) => {
-    adultRow(row, i + 1, unit.adults[i]);
-    return !unit.adults[i];
-  });
-  const count = input("count").valueAsNumber;
-  // Leave the current rows editable while the count is invalid; never allocate unbounded rows from a link.
-  if (Number.isInteger(count) && count >= 0 && count <= maxDependents) {
-    resizeRows($("us-dependents"), count, defaults, (row, i) => {
-      dependentRow(row, i + 1, unit.dependents[i]);
-      return !unit.dependents[i];
-    });
-  }
+const isCount = (entry: Entry): entry is number =>
+  typeof entry === "number" && Number.isInteger(entry) && entry >= 0 && entry <= maxDependents;
+
+/** How many people the entries ask for. While the count is invalid the current rows stay, however many a link asks for. */
+export function peopleAskedFor(entries: Entries) {
+  const count = entries("count");
+  return {
+    adults: entries("filing") === "married-filing-jointly" ? 2 : 1,
+    ...(isCount(count) && { dependents: count }),
+  };
+}
+/** Show a row for each person. */
+export function showPeople({ adults, dependents }: Roster) {
+  resizeRows($("us-adults"), adults.length, adultRow);
+  resizeRows($("us-dependents"), dependents.length, dependentRow);
 }
 
-export function readFilingUnit(base: FilingUnit): FilingUnit {
-  const filingStatus = filingUnitSchema.shape.filingStatus.parse($<HTMLSelectElement>("us-filing").value);
-  const count = readNumber("count", "a whole number of dependents");
-  const ids = new Set([...base.adults, ...base.dependents].map(p => p.id));
-  function newId(prefix: string, n: number) {
-    while (ids.has(`${prefix}-${n}`)) n++;
-    const id = `${prefix}-${n}`;
-    ids.add(id);
-    return id;
+/** Read the form over `base`, which no longer has anyone who has left. What the form doesn't show stays as it was. */
+export function readFilingUnit(base: FilingUnit, entries: Entries, roster: Roster): FilingUnit {
+  function readNumber(key: string, name: string, max = Number.MAX_SAFE_INTEGER) {
+    const entry = entries(key);
+    if (typeof entry === "number" && Number.isSafeInteger(entry) && entry >= 0 && entry <= max) return entry;
+    input(key).setAttribute("aria-invalid", "true");
+    throw new Error(`Enter ${name}${max === Number.MAX_SAFE_INTEGER ? " of zero or more" : ` from 0 to ${max}`}.`);
   }
-  const adults = Array.from({ length: filingStatus === "married-filing-jointly" ? 2 : 1 }, (_, i) => {
+  const filingStatus = filingUnitSchema.shape.filingStatus.parse(entries("filing"));
+  readNumber("count", "a whole number of dependents", maxDependents);
+  const adults = roster.adults.map((id, i) => {
     const n = i + 1;
     return {
-      ...base.adults[i],
-      id: base.adults[i]?.id ?? newId("adult", n),
+      ...base.adults.find(adult => adult.id === id),
+      id,
       grossAnnualWages: readNumber(`wages-${n}`, `annual wages for earner ${n}`),
-      age: readNumber(`age-${n}`, `a whole-number age for earner ${n}`),
-      eligibleSsn: input(`ssn-${n}`).checked,
+      age: readNumber(`age-${n}`, `a whole-number age for earner ${n}`, maximumEditorAge),
+      eligibleSsn: entries(`ssn-${n}`) === true,
     };
   });
-  const dependents = Array.from({ length: count }, (_, i) => {
+  const dependents = roster.dependents.map((id, i) => {
     const n = i + 1;
     return {
-      id: base.dependents[i]?.id ?? newId("dependent", n),
-      age: readNumber(`dependent-age-${n}`, `a whole-number age for dependent ${n}`),
-      monthsInHome: readNumber(`months-${n}`, `whole months at home for dependent ${n}`),
-      relationship: dependentSchema.relationship.parse($<HTMLSelectElement>(`us-relationship-${n}`).value),
-      eligibleSsn: input(`eligibleSsn-${n}`).checked,
-      fullTimeStudent: input(`fullTimeStudent-${n}`).checked,
-      permanentlyDisabled: input(`permanentlyDisabled-${n}`).checked,
-      eitcQualifyingChild: input(`eitcQualifyingChild-${n}`).checked,
-      childTaxCreditQualifyingChild: input(`childTaxCreditQualifyingChild-${n}`).checked,
-      otherDependentCreditEligible: input(`otherDependentCreditEligible-${n}`).checked,
-      ...(base.dependents[i]?.okSalesResident !== undefined && {
-        okSalesResident: base.dependents[i].okSalesResident,
-      }),
-      ...(base.dependents[i]?.neParentOrLegalGuardian !== undefined && {
-        neParentOrLegalGuardian: base.dependents[i].neParentOrLegalGuardian,
-      }),
-      ...(base.dependents[i]?.neQualifyingCareProgram !== undefined && {
-        neQualifyingCareProgram: base.dependents[i].neQualifyingCareProgram,
-      }),
-      ...(base.dependents[i]?.dcChildCare && { dcChildCare: base.dependents[i].dcChildCare }),
+      ...base.dependents.find(dependent => dependent.id === id),
+      id,
+      age: readNumber(`dependent-age-${n}`, `a whole-number age for dependent ${n}`, maximumEditorAge),
+      monthsInHome: readNumber(`months-${n}`, `whole months at home for dependent ${n}`, maximumMonths),
+      relationship: dependentSchema.relationship.parse(entries(`relationship-${n}`)),
+      ...(Object.fromEntries(facts.map(key => [key, entries(`${key}-${n}`) === true])) as Record<Fact, boolean>),
     };
   });
-  const unit = { ...base, filingStatus, adults, dependents };
-  if (filingStatus !== "married-filing-jointly" && unit.caRenterEligible === "one-spouse") delete unit.caRenterEligible;
-  // A distribution claimed solely by the departing spouse is not the remaining earner's history.
-  if (adults.length === 1 && base.adults[1]?.ohPriorDistributionRecipient && !adults[0].ohPriorDistributionRecipient)
-    delete unit.ohPriorLumpSumDistributionCredit;
-  if (!adults.some(a => a.id === unit.defaultPremiumPayerId)) delete unit.defaultPremiumPayerId;
-  if (count < base.dependents.length && unit.nmPitRc?.qualifyingCare) {
-    const qualifyingCare = { ...unit.nmPitRc.qualifyingCare };
-    for (const child of base.dependents.slice(count)) delete qualifyingCare[child.id];
-    unit.nmPitRc = { ...unit.nmPitRc, qualifyingCare };
-  }
+  const unit = { ...base, adults, dependents };
+  setFilingStatus(unit, filingStatus);
   syncDependentCareWithFilingUnit(base, unit);
   return unit;
 }

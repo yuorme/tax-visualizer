@@ -1,6 +1,7 @@
 import materiality from "../../../../data/us/materiality.json" with { type: "json" };
 import { displayDistance, displayEfficiency, metricDistance, metricEfficiency } from "../../../ui/driving-units.ts";
 import {
+  careDaysProblem,
   clearSouthAtlanticPension,
   comparisonBills,
   nmCounties,
@@ -308,6 +309,58 @@ function pitCgRecipients(unit: UsScenario["filingUnit"]) {
     }));
 }
 
+/** The id of the person whose New Mexico care a field holds. */
+export function pitCgPerson(id: string, unit: UsScenario["filingUnit"]) {
+  const n = /^nm(?:Days|Fee|Age)-(\d+)/.exec(id)?.[1];
+  return n && pitCgRecipients(unit).find(person => person.n === Number(n))?.id;
+}
+
+/** The same person's field after the roster changes. Undefined once that person has left. */
+export function pitCgFieldId(id: string, from: UsScenario["filingUnit"], to: UsScenario["filingUnit"]) {
+  const [, kind, n, row] = /^(nm(?:Days|Fee|Age)-)(\d+)(.*)$/.exec(id) ?? [];
+  if (!kind) return id;
+  const person = pitCgRecipients(from).find(p => p.n === Number(n));
+  const now = person && pitCgRecipients(to).find(p => p.id === person.id);
+  return now && `${kind}${now.n}${row}`;
+}
+
+/** The same care statement's field once the accepted edits have closed up the blank rows above it. */
+export function pitCgMovedId(
+  id: string,
+  from: UsScenario["filingUnit"],
+  to: UsScenario["filingUnit"],
+  pending: ReadonlyMap<string, string>,
+) {
+  const [, kind, n, row] = /^(nm(?:Days|Fee)-)(\d+)-(\d+)$/.exec(id) ?? [];
+  const moved = pitCgFieldId(id, from, to);
+  if (!kind || !moved) return moved;
+  const saved = pitCgRecipients(from).find(p => p.n === Number(n))?.rows ?? [];
+  const answered = Array.from({ length: saved.length + 1 }, (_, i) =>
+    [
+      pending.get(`nmDays-${n}-${i + 1}`) ?? saved[i]?.days ?? "",
+      pending.get(`nmFee-${n}-${i + 1}`) ?? saved[i]?.dailyFee ?? "",
+    ].some(text => text !== ""),
+  );
+  const index = Number(row) - 1;
+  // A blank row becomes the one blank row at the end.
+  const above = (answered[index] ? answered.slice(0, index) : answered).filter(Boolean).length;
+  return moved.replace(/\d+$/, String(above + 1));
+}
+
+/** Unaccepted text is filed by the number shown on the page. Keep it with its person when someone above leaves. */
+export function pitCgEdits(
+  pending: ReadonlyMap<string, string>,
+  from: UsScenario["filingUnit"],
+  to: UsScenario["filingUnit"],
+) {
+  const edits = new Map<string, string>();
+  for (const [id, text] of pending) {
+    const now = pitCgFieldId(id, from, to);
+    if (now) edits.set(now, text);
+  }
+  return edits;
+}
+
 // Validate the pair together so the first edit never commits a made-up daily fee or day count.
 function applyPitCg(s: UsScenario, pending: ReadonlyMap<string, string>) {
   const unit = s.filingUnit;
@@ -331,15 +384,18 @@ function applyPitCg(s: UsScenario, pending: ReadonlyMap<string, string>) {
         throw new FieldError(feeId, "Enter the net daily fee in dollars and cents or clear both fields.");
       next.push({ days: Number(days), dailyFee: parseCents(fee, "daily fee", feeId) });
     }
-    if (!changed) continue;
-    const yearDays = (Date.UTC(s.year + 1, 0) - Date.UTC(s.year, 0)) / 86400000;
-    if (next.reduce((sum, r) => sum + r.days, 0) > yearDays)
-      throw new FieldError(`nmDays-${n}-${next.length}`, "Count each qualifying day only once per child.");
+    // Text typed into a blank row and erased again answers nothing.
+    if (!changed || JSON.stringify(next) === JSON.stringify(rows)) continue;
+    const problem = careDaysProblem(next, s.year);
+    const edited = [...pending.keys()].findLast(key => key.startsWith(`nmDays-${n}-`));
+    if (problem) throw new FieldError(edited ?? `nmDays-${n}-1`, problem);
     unit.nmPitRc ??= {};
     unit.nmPitRc.qualifyingCare ??= {};
     const claim = unit.nmPitRc.qualifyingCare;
     if (next.length) claim[id] = next;
     else delete claim[id];
+    // An empty record means "No qualifying days", which only that choice may say.
+    if (!Object.keys(claim).length) delete unit.nmPitRc.qualifyingCare;
   }
 }
 
@@ -353,7 +409,7 @@ export function showsState(home: UsScenario["home"], view: TopicView, state: UsS
   return chart?.some(code => code === state) ?? false;
 }
 
-export function showsComparisonBill(s: UsScenario, view: TopicView, state: UsScenario["home"]) {
+function showsComparisonBill(s: UsScenario, view: TopicView, state: UsScenario["home"]) {
   return s.tenure === "owner" && s.home !== state && showsState(s.home, view, state);
 }
 
@@ -869,6 +925,16 @@ export function fieldsFor(
           ? "Leave blank to use the municipal service fee based on covered worker-weeks. Enter a percentage of household gross wages to replace the fee."
           : localHelp,
       );
+      for (const kind of ["county", "city"]) {
+        const bill = home?.tax.lines.find(line => line.id === `${kind}-income` && line.householdLocal);
+        if (!bill) continue;
+        const field = fields.find(f => f.id === `${kind}EffectivePercentOfGross`);
+        if (!field) continue;
+        field.entry = "";
+        field.effective = bill.amount === undefined ? "Unavailable" : `Estimated tax ${usd(bill.amount)}`;
+        const explanation = bill.amount === undefined ? bill.reason : bill.assumption;
+        field.hint = `${explanation} Enter a percentage of household gross wages to replace this estimate.`;
+      }
       if (useFee) {
         // Show the actual fee in Basic and as the Advanced placeholder. The
         // benchmark percentage would change the charge if entered as an override.
@@ -1587,7 +1653,7 @@ export function fieldsFor(
         "dcIncomeTaxPaid",
         "DC income tax paid during the year (USD)",
         undefined,
-        "Schedule A line 5a. Enter actual withholding and eligible payments, including zero. Otherwise the comparison estimates payment from preliminary DC income tax.",
+        "Schedule A line 5a. We count income tax paid before refundable credits, as with ordinary withholding. Enter your actual DC payment, including zero, to change it.",
       );
     }
     if (s.tenure === "owner") {
@@ -1666,7 +1732,7 @@ export function fieldsFor(
         "nePtcQualifiedPaid",
         "Qualifying community college property tax paid (USD)",
         inputs?.nePtcQualifiedPaid,
-        "Enter Form PTC line 2a, or zero if none. Include payments from a former home even if you now rent. Sum the rounded eligible payments received by the county treasurer during the calendar year. Exclude school-district tax, bond and voter-override levies, credits on the bill, and taxes at least five years delinquent when paid. For itemizers, the estimate assumes the credit reduces state income tax paid during the year on Schedule A line 5a. With unchanged withholding and a refund received after year-end, the current-year deduction stays higher.",
+        "Enter Form PTC line 2a, or zero if none. Include payments from a former home even if you now rent. Sum the rounded eligible payments received by the county treasurer during the calendar year. Exclude school-district tax, bond and voter-override levies, credits on the bill, and taxes at least five years delinquent when paid. On Schedule A line 5a we count state income tax paid before refundable credits, as with ordinary withholding.",
       );
     }
     const formerOwner = s.home === "US-DC" && s.tenure === "renter" && s.homeOverrides?.dcScheduleH?.priorDcOwnerMonths;
@@ -1769,7 +1835,7 @@ export function fieldsFor(
               )
                 setOptional(o, "njEmbeddedRelief", value);
             },
-            "Enter only the ANCHOR and Stay NJ benefits already subtracted from your bill, or zero for none. Include them in any total prior payments you enter. We restore the levy for deductions and count the payment once. A taxable recovery can change the spending estimate for NJ alone. Blank assumes zero only when the effect is immaterial.",
+            "Enter only the ANCHOR and Stay NJ benefits already subtracted from your bill, or zero for none. Include them in any total prior payments you enter. We restore the levy for deductions and count the payment once. Itemizing does not change estimated spending. Blank assumes zero only when the effect is immaterial.",
           );
         if (s.home === "US-KS") {
           const claim = () => {
@@ -3657,6 +3723,16 @@ export function applyTopicPending(
     }
     if (ssTouched) validateCombinedSocialSecurity(s.filingUnit.adults, pending, limits?.socialSecurityMaxTaxableRate);
   }
+  const apply = ({ id, set }: TopicField, text: string) => {
+    try {
+      set?.(text);
+    } catch (error) {
+      if (error instanceof FieldError) throw error;
+      throw new FieldError(id, error instanceof Error ? error.message : "Check the household entries.");
+    }
+  };
+  /** Linked boxes can limit each other, so a refused one is tried again once the others are in. */
+  const again: [TopicField, string][] = [];
   for (const field of fields) {
     if (ssFieldIds.has(field.id)) continue;
     if (field.id.startsWith("annualQualifyingPension-") && pending.has(field.id)) {
@@ -3708,12 +3784,12 @@ export function applyTopicPending(
     )
       continue;
     try {
-      field.set?.(text);
-    } catch (error) {
-      if (error instanceof FieldError) throw error;
-      throw new FieldError(field.id, error instanceof Error ? error.message : "Check the household entries.");
+      apply(field, text);
+    } catch {
+      again.push([field, text]);
     }
   }
+  for (const [field, text] of again) apply(field, text);
   if (
     topic === "Home" &&
     s.homeOverrides?.dcScheduleH &&

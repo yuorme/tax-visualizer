@@ -1,0 +1,56 @@
+Title: Kentucky · Pulaski wages occupational tax
+URL: https://tax.pulaskigov.com/wp-content/uploads/2025/08/PC-Quarterly-Tax-Form-2025.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: 985f29456273921ef5a3a9f530b95defc30db7144b25e5c9ddf1338e5d460683
+Publication date modified: 2025-08-22
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+PULASKI COUNTY, KENTUCKY QUARTERLY LICENSE FEE RETURN
+Tax Payer Account NO: __________ Number of Employees: _________
+1. TOTAL WAGES & COMPENSATION ____________
+2. LESS WAGES EARNED OUTSIDE COUNTY ____________
+3. TAXABLE WAGES ____________
+(Line 1 minus Line 2)
+4. TAX DUE Inside Somerset City Limits ____________
+(Line 3 X .8%)
+TAX DUE County Only ____________
+(Line 3 X 1%)
+5. ADD (+) DEBIT OR SUBTRACT (-) CREDIT ____________
+6. PENALTY ____________
+= 5% of tax due PER MONTH OR THEREOF
+(25% Max -$25 Min. Late Fee) If quarterly license fee
+is not paid by due date penalty and interest apply.
+PLEASE CHECK APPLICABLE BOXES 7. INTEREST = 12% per annum ____________
+8. TOTAL DUE (Line 4 (-LINE 5) + LINES 6 and 7) ____________
+ID # CHANGE ________________
+NO ACTIVITY (This form must be returned even if there was no activity this quarter)
+FINAL RETURN (Indicates all taxes have been paid)
+ADDRESS CHANGE
+________________________________________
+________________________________________
+FEDERAL ID NUMBER OR SOCIAL SECURITY NUMBER : __________________________
+FOR _____ QUARTER ENDING ____________________
+DUE ON OR BEFORE END OF THE FOLLOWING MONTH
+QUARTER ENDED MARCH 31 _______________________________________
+QUARTER ENDED JUNE 30 _______________________________________
+QUARTER ENDED SEPTEMBER 30 _______________________________________
+QUARTER ENDED DECEMBER 31 _______________________________________
+TOTAL REMITTED FOR YEAR _______________________________________
+**FOURTH QUARTER INSTRUCTIONS:
+**By February 28TH you must remit a reconciliation statement with name, social security #, and gross
+wages for each employee and a copy of your federal w-3. W-2s may be used in lieu of reconciliation.
+Federal employees must remit W-2 and pay all taxes due for the preceding year by February 28th.
+All 1099 forms are due by February 28th.
+I hereby certify the statements made herein and any supporting documents are true, correct, and complete.
+__________________________________________FORM MUST BE SIGNED_______________________________________________________
+Signature of Preparer Date Signature of Taxpayer Date
+TITLE: __________________ CONTACT #: _______________ TITLE: ________________ CONTACT #: _______________
+MAKE CHECK PAYABLE TO AND REMIT TO: TAX ADMINISTRATOR
+PO BOX 658
+SOMERSET, KY 42502-0658
+For information call 606-679-2393
+ PLEASE MAKE COPY FOR YOUR RECORDS DO NOT STAPLE CHECK TO THIS RETURN

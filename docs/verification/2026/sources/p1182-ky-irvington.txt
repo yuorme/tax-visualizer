@@ -1,0 +1,13 @@
+Title: Irvington occupational license tax §2(e)
+URL: https://web.sos.ky.gov/occupationaltaxes/242-1317.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: ebae85592b27d1b3f5b697cb2577fad0f57b25f00bb2ec07df61881c351d68f2
+Publication date modified: 2025-12-10
+PDF pages: 4 of 13
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 4 of 13 ---
+
+Supplemental reading of the scanned page, original hash above.
+Section 2(e) exempts all earnings below $25,000 per employee. The 2026 amendment retains the 0.25% payroll rate.

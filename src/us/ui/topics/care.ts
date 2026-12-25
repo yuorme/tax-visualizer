@@ -1,4 +1,5 @@
 import type { FilingUnit } from "../../contracts/household.ts";
+import { newPersonId } from "../people.ts";
 import { FieldError } from "./fields.ts";
 
 export const maxCarePersons = 8;
@@ -14,7 +15,8 @@ export interface CareDraftRow {
   personId: string;
   ageAtCare: string;
   netExpenses: string;
-  incapableOfSelfCare: boolean;
+  /** Undefined until answered, which isn't a No. */
+  incapableOfSelfCare?: boolean;
   extra?: Omit<CarePerson, "personId" | "ageAtCare" | "netExpenses" | "incapableOfSelfCare">;
   itemizedExpenses?: CarePaymentList;
   itemizedSumText?: string;
@@ -61,34 +63,26 @@ export function carePersonOptions(unit: FilingUnit, currentId: string): [string,
   return options;
 }
 
-export function uniqueCarePersonId(unit: FilingUnit, used: ReadonlySet<string>) {
-  const taken = new Set([...unit.adults.map(a => a.id), ...unit.dependents.map(d => d.id), ...used]);
-  let n = 1;
-  while (taken.has(`care-person-${n}`)) n++;
-  return `care-person-${n}`;
-}
-
 export function nextCarePerson(
   unit: FilingUnit,
   existing: readonly CareDraftRow[],
   blankExpenses = false,
+  newId = (used: string[]) => newPersonId("care-person", unit, { used }),
 ): CareDraftRow {
-  const used = new Set(existing.map(r => r.personId));
-  const unusedDependent = unit.dependents.find(d => !used.has(d.id));
+  const used = existing.map(r => r.personId);
+  const unusedDependent = unit.dependents.find(d => !used.includes(d.id));
   const netExpenses = blankExpenses ? "" : "0";
   if (unusedDependent) {
     return {
       personId: unusedDependent.id,
       ageAtCare: String(unusedDependent.age),
       netExpenses,
-      incapableOfSelfCare: false,
     };
   }
   return {
-    personId: uniqueCarePersonId(unit, used),
+    personId: newId(used),
     ageAtCare: "",
     netExpenses,
-    incapableOfSelfCare: false,
   };
 }
 
@@ -98,6 +92,7 @@ export function reassignCareDraftRow(
   rows: readonly CareDraftRow[],
   index: number,
   chosen: string,
+  newId = (used: string[]) => newPersonId("care-person", unit, { used }),
 ): CareDraftRow[] {
   const next = rows.map(row => ({ ...row }));
   const row = next[index];
@@ -106,10 +101,9 @@ export function reassignCareDraftRow(
   delete row.extra;
   delete row.itemizedExpenses;
   delete row.itemizedSumText;
-  row.incapableOfSelfCare = false;
+  delete row.incapableOfSelfCare;
   if (isOtherSentinel(chosen)) {
-    const used = new Set(next.filter((_, j) => j !== index).map(r => r.personId));
-    row.personId = uniqueCarePersonId(unit, used);
+    row.personId = newId(next.filter((_, j) => j !== index).map(r => r.personId));
     row.ageAtCare = "";
   } else {
     row.personId = chosen;
@@ -141,7 +135,7 @@ export function careDraftsFromScenario(unit: FilingUnit): CareDraftRow[] {
         personId,
         ageAtCare: String(ageAtCare),
         netExpenses: sumText,
-        incapableOfSelfCare: Boolean(incapableOfSelfCare),
+        incapableOfSelfCare,
         ...(extra && { extra }),
         itemizedExpenses: structuredClone(netExpenses),
         itemizedSumText: sumText,
@@ -151,7 +145,7 @@ export function careDraftsFromScenario(unit: FilingUnit): CareDraftRow[] {
       personId,
       ageAtCare: String(ageAtCare),
       netExpenses: String(Math.round(netExpenses)),
-      incapableOfSelfCare: Boolean(incapableOfSelfCare),
+      incapableOfSelfCare,
       ...(extra && { extra }),
     };
   });
@@ -177,7 +171,7 @@ function parseCarePersons(unit: FilingUnit, rows: readonly CareDraftRow[]): Care
   const persons: CarePerson[] = [];
   for (const [index, row] of rows.entries()) {
     const n = index + 1;
-    const personId = row.personId.trim();
+    const { personId } = row;
     if (!personId || isOtherSentinel(personId)) {
       throw new FieldError(`care-person-${n}`, `Choose care person ${n}.`);
     }
@@ -234,7 +228,7 @@ function parseCarePersons(unit: FilingUnit, rows: readonly CareDraftRow[]): Care
       ...row.extra,
       personId,
       ageAtCare,
-      ...(row.incapableOfSelfCare && { incapableOfSelfCare: true }),
+      ...(row.incapableOfSelfCare !== undefined && { incapableOfSelfCare: row.incapableOfSelfCare }),
       netExpenses,
     });
   }
@@ -328,34 +322,37 @@ export function applyCareDrafts(unit: FilingUnit, rows: readonly CareDraftRow[],
   );
 }
 
-/** Keep saved dependent care entries valid when household members are removed or their year-end ages change. */
+/** What to ask when a care person's age during care no longer fits their year-end age. Only the visitor may change either. */
+export function careAgeProblem(unit: FilingUnit) {
+  for (const { personId, ageAtCare } of unit.dependentCare?.persons ?? []) {
+    const age = memberById(unit, personId)?.member.age;
+    if (age === undefined || ageAtCare === age || ageAtCare === age - 1) continue;
+    const name = carePersonLabel(unit, personId);
+    return `${name}’s age during care is ${ageAtCare}, which doesn’t fit age ${age} at year end. Change either one.`;
+  }
+}
+
+/** Whose care counts: nobody who has left, and the spouses only on a joint return. */
+function claimable(previous: FilingUnit, next: FilingUnit) {
+  const ids = (unit: FilingUnit) => [...unit.adults, ...unit.dependents].map(({ id }) => id);
+  const removed = ids(previous).filter(id => !ids(next).includes(id));
+  if (next.adults.length !== 2) removed.push(...next.adults.map(({ id }) => id));
+  return ({ personId }: { personId: string }) => !removed.includes(personId);
+}
+
+/** Remove the care entries of household members who have left. */
 export function syncDependentCareWithFilingUnit(previous: FilingUnit, next: FilingUnit) {
   const care = next.dependentCare;
   if (!care) return;
-  const previousMemberIds = new Set([...previous.adults.map(a => a.id), ...previous.dependents.map(d => d.id)]);
-  const nextMemberIds = new Set([...next.adults.map(a => a.id), ...next.dependents.map(d => d.id)]);
-  const removedIds = new Set([...previousMemberIds].filter(id => !nextMemberIds.has(id)));
-  const disallowedAdultIds = next.adults.length !== 2 ? new Set(next.adults.map(a => a.id)) : new Set<string>();
-  const updatedPersons: CarePerson[] = [];
-  for (const person of care.persons) {
-    if (removedIds.has(person.personId) || disallowedAdultIds.has(person.personId)) continue;
-    const found = memberById(next, person.personId);
-    if (found && (person.ageAtCare > found.member.age || person.ageAtCare < found.member.age - 1)) {
-      updatedPersons.push({ ...person, ageAtCare: found.member.age });
-    } else {
-      updatedPersons.push(person);
-    }
-  }
-  const updated: CareClaim = { ...care, persons: updatedPersons };
+  const updated: CareClaim = { ...care, persons: care.persons.filter(claimable(previous, next)) };
   if (
     next.meCareProviderExpenses &&
-    (updatedPersons.length !== care.persons.length ||
-      updatedPersons.some((person, i) => {
+    (updated.persons.length !== care.persons.length ||
+      updated.persons.some(person => {
         const before = previous.dependents.find(d => d.id === person.personId);
         const after = next.dependents.find(d => d.id === person.personId);
         // Form 2441 residence can change at the first birthday even with the same service age.
         return (
-          person !== care.persons[i] ||
           before?.monthsInHome !== after?.monthsInHome ||
           (person.residenceTestMet === undefined && (before?.age === 0) !== (after?.age === 0))
         );
@@ -368,14 +365,5 @@ export function syncDependentCareWithFilingUnit(previous: FilingUnit, next: Fili
 }
 
 /** Synchronize in-progress care draft rows when household dependents or filing status change in the top form. */
-export function syncCareDraftRows(
-  previous: FilingUnit,
-  next: FilingUnit,
-  rows: readonly CareDraftRow[],
-): CareDraftRow[] {
-  const previousMemberIds = new Set([...previous.adults.map(a => a.id), ...previous.dependents.map(d => d.id)]);
-  const nextMemberIds = new Set([...next.adults.map(a => a.id), ...next.dependents.map(d => d.id)]);
-  const removedIds = new Set([...previousMemberIds].filter(id => !nextMemberIds.has(id)));
-  const disallowedAdultIds = next.adults.length !== 2 ? new Set(next.adults.map(a => a.id)) : new Set<string>();
-  return rows.filter(row => !removedIds.has(row.personId) && !disallowedAdultIds.has(row.personId));
-}
+export const syncCareDraftRows = (previous: FilingUnit, next: FilingUnit, rows: readonly CareDraftRow[]) =>
+  rows.filter(claimable(previous, next));

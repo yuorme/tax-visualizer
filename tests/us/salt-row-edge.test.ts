@@ -11,7 +11,7 @@ import { calculateHousehold, type HouseholdJurisdictionResult } from "../../src/
 import { stateBaseCandidates } from "../../src/us/engine/state/base/index.ts";
 import references from "./p4-mw/reference-values.json" with { type: "json" };
 import { child, household, year } from "./p414-midwest/production.ts";
-import { iowaFiledSurtax, localIncomePayment } from "./salt-local-payment.ts";
+import { iowaFiledSurtax, localIncomePayment, newYorkPayment } from "./salt-local-payment.ts";
 import { incomeTaxCredits } from "./salt-return-credits.ts";
 import { amount, residentScheduleTax, rows } from "./salt-return-method.ts";
 
@@ -20,6 +20,7 @@ interface Owner {
   property: number;
   countyPercent?: number;
   filedCountyPayment?: number;
+  idFoodMonths?: number;
 }
 
 const singleOwner: Owner = { wages: [80013], property: 2000 };
@@ -70,6 +71,7 @@ function priceOwner(column: JurisdictionData, interest: number, owner: Owner) {
         : { countyEffectivePercentOfGross: owner.countyPercent, cityEffectivePercentOfGross: 0 }),
     },
   });
+  if (owner.idFoodMonths !== undefined) scenario.filingUnit.adults[0].idFoodMonths = owner.idFoodMonths;
   if (column.jurisdiction === "US-VA") for (const a of scenario.filingUnit.adults) a.vaDisabilityIncome = 0;
   if (column.jurisdiction === "US-WV")
     for (const a of scenario.filingUnit.adults) Object.assign(a, { wvDisabled: false, wvSurvivor: "none" });
@@ -148,7 +150,9 @@ function priceOwner(column: JurisdictionData, interest: number, owner: Owner) {
     statePayment +
     (data.jurisdiction === "US-IA" && owner.countyPercent === undefined
       ? iowaFiledSurtax(data, statePayment)
-      : localPayment);
+      : data.jurisdiction === "US-NY"
+        ? newYorkPayment(base.taxableIncome, statePayment)
+        : localPayment);
   return {
     income,
     expectedPayment,
@@ -215,6 +219,10 @@ assert.ok(year.jurisdictions.length > 0, "No production jurisdictions loaded");
 for (const column of year.jurisdictions) {
   test(`${column.jurisdiction} resident payment reaches Schedule A at the federal table edge`, () => {
     let owner = singleOwner;
+    if (column.jurisdiction === "US-MD") {
+      // Both sides give the same 24 whole-dollar bills at $56,156 and $56,157 (p1181.md).
+      owner = { ...singleOwner, filedCountyPayment: 10_901_728_601 / 6_265_347 };
+    }
     if (column.jurisdiction === "US-IN") {
       // $80,013 less $1,000 personal and $2,000 paid property tax. Weight the 92 filed CT-40 amounts on $77,013.
       owner = { ...singleOwner, filedCountyPayment: 9_418_095_790 / 6_973_333 };
@@ -230,6 +238,13 @@ for (const column of year.jurisdictions) {
     }
     const gap = paymentGaps[column.jurisdiction];
     for (const [side, result] of straddle(column, owner, edge).entries()) {
+      if (column.jurisdiction === "US-MD") {
+        assert.equal(result.stateTaxable, 56156 + side);
+        near(result.expectedPayment, 2616 + 10_901_728_601 / 6_265_347, "MD income tax payment");
+      }
+      if (column.jurisdiction !== "US-ID") {
+        assert.ok(result.income.stateTaxes.every(unit => unit.refundableCredits.every(c => c.amount === 0)));
+      }
       // PA-40 rounds to $2,456. Add the weighted EIT and Wage Tax and exclude the $39.28 of weekly LST.
       if (column.jurisdiction === "US-PA") near(result.expectedPayment, 3686.0923103687683, "PA income tax payment");
       assertReturn(result, owner, side === 0 ? lowerTax : upperTax, gap?.payment[side], gap?.federalTax[side]);
@@ -242,6 +257,30 @@ function jurisdiction(home: JurisdictionData["jurisdiction"]) {
   assert.ok(column, home);
   return column;
 }
+
+// The other 50 jurisdictions already have no refundable award in the row-edge pair above.
+test("ID full-year and zero food credit months have the same payment at both original interest amounts", () => {
+  for (const interest of [20364, 20365]) {
+    for (const months of [0, 12]) {
+      const owner = { ...singleOwner, idFoodMonths: months };
+      const result = priceOwner(jurisdiction("US-ID"), interest, owner);
+      assert.equal(result.income.stateTaxes[0].netIncomeTax, months ? 2649 : 2804);
+      assert.equal(result.expectedPayment, 2804);
+      assertReturn(result, owner, 6774);
+    }
+  }
+});
+
+test("MD original interest amounts now put both homeowners in the $55,500 federal row", () => {
+  const owner = { ...singleOwner, filedCountyPayment: 11_010_479_426 / 6_265_347 };
+  for (const interest of [18107, 18108]) {
+    const result = priceOwner(jurisdiction("US-MD"), interest, owner);
+    assert.equal(result.stateTaxable, 80013 - 2000 - interest - 3200);
+    near(result.expectedPayment, 2642 + owner.filedCountyPayment, "MD income tax payment");
+    assert.ok(result.income.stateTaxes.every(unit => unit.refundableCredits.every(c => c.amount === 0)));
+    assertReturn(result, owner, 6928);
+  }
+});
 
 test("PA rounds each EIT return before weighting and preserves the homeowner's federal row", () => {
   const scenario = household("US-PA", {

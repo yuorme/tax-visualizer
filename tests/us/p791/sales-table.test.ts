@@ -121,7 +121,7 @@ test("check interior cells and the inclusive threshold when credits change the a
   assert.equal(materialSalesRange(cells, { ...prices, 110: null }, 0.05, 5), true);
 });
 
-test("a taxable NJ recovery can introduce two spending cells after the first lookup", () => {
+test("the NJ proxy cannot introduce a second spending cell for Alaska", () => {
   const s = scenario([43500]);
   s.home = "US-NJ";
   s.filingUnit.adults[0].njPriorDisability = false;

@@ -1,0 +1,13 @@
+Title: Kentucky · Whitley occupational tax
+URL: https://www.whitleycountyfiscalcourt.com/pdf/2024WHITLEYRECON.pdf#page=1
+Fetched: 2026-12-24
+SHA-256 of the original: 03ec4fdb5490ea9fc2013b356340148789817bba434c2bcea9577947f03de759
+Publication date modified: 2025-01-08
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+Reading of the scanned source, pages 1.
+Reconcile the tax withheld to 1% of Whitley County wages in column B.

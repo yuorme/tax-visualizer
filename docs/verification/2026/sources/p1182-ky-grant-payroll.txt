@@ -1,0 +1,133 @@
+Title: Kentucky · Grant occupational tax
+URL: https://grantcounty.ky.gov/business-license/
+Fetched: 2026-12-24
+SHA-256 of the original: 7202531663aac1ef3cca43a159a0dd18aa9d79457bc4ca08a8fbffaaa6d382cf
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+[image: Grant County Fiscal Court]
+Select Page
+
+# Business License
+
+## Renewals and Applications
+
+Phone: (859) 823-7561
+
+Email: gctax@grantco.org
+
+## Necessary Forms & Applications
+
+
+"New" Business License Application
+
+Business License Renewal Form
+
+## More Info?
+
+For additional information, please see the Occupational Tax Ordinance, and the Business License Ordinance.
+
+Ordinances
+
+##### Who must register with the Grant County Fiscal Court?
+
+Every person or business who provides services to another person or business for compensation is required to complete a Business License Application for the Grant County Fiscal Court. The completed application will provide information needed for a Business License as well as for the Occupational Tax. The Business License Application can be found above.
+
+##### What is the fee for a Business License?
+
+The fee for a Business License will be paid pursuant to a tiered Fee Schedule based on the number of Employees working within Grant County. Grant County Business Licenses expire on December 31st of each year, and must be renewed by January 31st of each year.
+
+Tier Number 1: If your business has 0 to 5 employees, the annual license fee shall be $50.
+
+Tier Number 2: If a business has 6-10 employees, the annual license fee shall be $100.00.
+
+Tier Number 3: If a business has 11-25 employees, the annual license fee shall be $250.
+
+Tier Number 4: If a business has more than 25 employees, the annual license fee shall be $500.
+
+* If applying for a license after March 31st and no prior work has been conducted, the fee can be prorated 25%. If applying for a license after June 30th, the fee can be prorated 50%. Furthermore, the fee can be prorated depending on the amount of time a license is desired.
+
+##### What is the Occupational/Payroll Tax Rate?
+
+The Rate for the Grant County Occupational Tax is 2.0% of an employee’s gross wages.
+
+##### Where do I renew my vehicle registration?
+
+Please visit or contact the Grant County Clerk’s office at (859) 824-3321 or visit their website at grant.countyclerk.us.
+
+##### Where can I find my delinquent tax bill?
+
+Please contact the Grant County Clerk’s Office at (859) 824-3321 or visit their website at grant.countyclerk.us.
+
+##### Where do I pay?
+
+All checks must be made payable to the Grant County Fiscal Court.
+
+Address: 101 N Main Street, Suite #3, Williamstown Ky, 41097
+
+##### When do I pay?
+
+The Grant County Occupational Tax will be paid Quarterly.
+
+Quarter-End: March 31st Return Due: April 30th
+
+Quarter-End: June 30th Return Due: July 31st
+
+Quarter-End: Sept. 30th Return Due: Oct. 31st
+
+Quarter-End: Dec. 31st Return Due: Jan 31st
+
+##### What if I have overpaid this tax?
+
+If you have overpaid, a written request for a refund must be presented to the Office of the Tax Administrator within 2 years of the over-payment.
+
+# CONNECT WITH US!
+
+### Grant County Fiscal Court
+
+#### Site Links
+
+Agencies
+Bid Invitation
+Boards & Commissions
+Budget Summary
+Community News
+County Ordinances
+
+#### Site Links
+
+Elected Officials
+History
+Occupational Info
+Open Records
+Transparency
+Visit Grant County
+
+#### Address
+
+101 N. Main Street
+Williamstown, KY 41097
+
+#### Telephone
+
+(859) 823-7561
+
+#### Office Hours
+
+M-F, 8:00 AM-4:00 PM
+
+#### Follow Us
+
+Contact Us
+
+Employment
+
+Fiscal Court
+
+Privacy Policy
+
+Terms & Conditions
+
+Copyright ©2026 Grant County Fiscal Court. All rights reserved.
+
+The owner of this website has made a commitment to accessibility and inclusion, please report any problems that you encounter using the contact form on this website. This site uses the WP ADA Compliance Check plugin to enhance accessibility.

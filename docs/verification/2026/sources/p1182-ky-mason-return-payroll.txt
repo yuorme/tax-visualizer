@@ -1,0 +1,61 @@
+Title: Kentucky · Mason return occupational tax
+URL: https://cms3.revize.com/revize/masoncountyky/Reconcilliation%20Form%281%29.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: 35731eadf56a3a7a7503ce76f50291ff428dbe465c37bf5a84e0249a47845266
+Publication date modified: 2025-01-21
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+MASON COUNTY FISCAL COURT
+DURING YEAR ENDED
+1st Quarter ended Mar. 31...................
+2nd Quarter ended June 30..................
+3rd Quarter ended Sept. 30..................
+4th Quarter ended Dec. 31...................
+TOTAL ALL QUARTERS.....................
+Actual withholding payments made quarterly on Occupational Tax Form.................................................................................................
+Difference between lines 5 and 6 (if any, check applicable block below).................................................................................................
+Number of employees SignatureTitle
+Date
+CCQ2A
+RECONCILIATION OF OCCUPATIONAL TAX WITHHELD
+1.
+2.
+3.
+4.
+5.
+6.
+7.
+8.
+$
+$
+$
+$
+$
+Account Number
+Federal ID No.
+Phone Number
+*PLEASE MAKE A COPY OF THIS FORM FOR YOUR RECORDS*
+TOTAL PAYROLL SUBJECT PAYROLL
+$
+$
+$
+$
+$
+X 1%=
+X 1%=
+X 1%=
+X 1%=
+$
+$
+$
+$
+$
+TOTAL PAYROLL
+Any balance due is to be paid and sent in with
+this form. Any overpayment will be refunded once
+approved through Fiscal Court.
+To Be Filed With The 4th Quarter's Return By January 31

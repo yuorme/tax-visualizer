@@ -1,0 +1,9 @@
+Title: Kentucky · Pendleton occupational tax
+URL: https://pendletoncounty.ky.gov/Government/Pages/Small-Business.aspx
+Fetched: 2026-12-24
+SHA-256 of the original: 8d94bb0ea99a5961a95a14b224ae6c636ab53ea16b418e8ddc04dcc62e5c5fcd
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Supplemental extract from the page form.
+In 2006, an Occupational License Tax was established in Pendleton County and is now 1.0% of Gross Wages.  The Occupational Tax is a payroll tax accessed on those employees receiving a W-2, which is withheld from employees’ gross wages through the employer and remitted on a Quarterly basis.  (For Annual filing, an Administrative burden must be proven and the status then approved by the Tax Administrator.)  An Account Number and tax returns will be provided by the Tax Administrator.

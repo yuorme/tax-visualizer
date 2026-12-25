@@ -62,10 +62,11 @@ def edited_total(scenario, cities, population, table_tax, m1):
     gifts = hh.get("annualCharitableGifts", 0)
     medical = hh.get("annualUnreimbursedMedical", 0) + after_tax
     interest = hh.get("annualMortgageInterest", 0)
+    credit = 0
     if state == "MI":
         city = michigan_local(unit, agi, cities, population)
         credit = homestead(agi - after_tax, value / 2, bill, rent)
-        state_tax = whole((agi - 5_900 * (len(workers) + children)) * 425 / 10_000) - credit
+        state_tax = whole((agi - 5_900 * (len(workers) + children)) * 425 / 10_000)
         leave = 0
     else:
         city = 0
@@ -92,7 +93,7 @@ def edited_total(scenario, cities, population, table_tax, m1):
     unused = max(0, 2_200 * children - (basic - saver))
     federal = max(0, basic - saver - 2_200 * children) - min(unused, 1_700 * children, .15 * (agi - 2_500))
     fica = sum((g - h) * .0765 for g, _, h, _ in workers)
-    return federal + state_tax + fica + leave + local + sales + bill + fuel
+    return federal + state_tax - credit + fica + leave + local + sales + bill + fuel
 
 
 def column_change(row, home, mn):

@@ -33,8 +33,13 @@ function coverageReason(reason: string) {
 
 function disclosure(root: HTMLElement, title: string, key: string, initiallyOpen = false) {
   const details = element("details");
-  details.append(element("summary", title));
+  const summary = element("summary", title);
+  details.append(summary);
   details.open = root.dataset[key] === undefined ? initiallyOpen : root.dataset[key] === "true";
+  // The click may also finish a box, which replaces the results before they report the toggle.
+  summary.onclick = () => {
+    root.dataset[key] = String(!details.open);
+  };
   details.ontoggle = () => {
     if (details.isConnected) root.dataset[key] = String(details.open);
   };
@@ -75,8 +80,7 @@ export function showEstimate(root: HTMLElement, estimate: WageEstimate, home: st
   amount.className = "us-total";
   root.append(amount);
   if (tax.status === "incomplete") {
-    const gaps = element("details");
-    gaps.append(element("summary", "Coverage gaps"));
+    const gaps = disclosure(root, "Coverage gaps", "showGaps");
     const list = element("ul");
     for (const gap of tax.gaps) {
       const item = element("li");
@@ -113,6 +117,7 @@ export function showEstimate(root: HTMLElement, estimate: WageEstimate, home: st
       line.jurisdiction === "US-WV" &&
       input.status === "available" &&
       input.origin === "Default";
+    const occupationalFee = id === "city-income" && line.jurisdiction === "US-CO" && line.householdLocal;
     const override = miCity?.wageOverride;
     const split =
       override &&
@@ -121,7 +126,7 @@ export function showEstimate(root: HTMLElement, estimate: WageEstimate, home: st
       ? `${miCity.effectivePercentOfGross !== undefined ? ` at ${quantity.format(miCity.effectivePercentOfGross)}%` : ""} · City returns`
       : ct40
         ? " · CT-40"
-        : !serviceFee && input.status === "available" && input.unit === "percent"
+        : !serviceFee && !line.householdLocal && input.status === "available" && input.unit === "percent"
           ? ` at ${id === "city-income" && input.origin === "User-entered" ? input.value : quantity.format(input.value)}%`
           : "";
     const origin = input.status === "available" ? ` · ${input.origin}` : "";
@@ -131,7 +136,7 @@ export function showEstimate(root: HTMLElement, estimate: WageEstimate, home: st
       amount.textContent = split
         ? `${cents.format(line.amount)} · ${split}`
         : `${dollars.format(line.amount)}${rate}${origin}`;
-      if (line.assumption) amount.append(` · ${line.assumption}`);
+      if (line.assumption && !occupationalFee) amount.append(` · ${line.assumption}`);
     }
     amount.dataset.line = id;
     const income = id === "property" && tax.lines.find(item => item.id === "state-income");
@@ -141,13 +146,21 @@ export function showEstimate(root: HTMLElement, estimate: WageEstimate, home: st
         : undefined;
     const calculation = split
       ? `${split}. City returns use exemptions left after wages. The extra tax on retirement is weighted by residents, including untaxed areas.`
-      : (miCity?.evidence.derivation ?? advance);
+      : line.householdLocal
+        ? line.amount === undefined
+          ? line.reason
+          : line.assumption
+        : (miCity?.evidence.derivation ?? advance);
+    const localSources =
+      line.householdLocal && line.amount !== undefined
+        ? [...new Set(line.evidence.flatMap(e => e.sources))].map(id => sources[id] ?? id).join(" ")
+        : undefined;
     lines.append(
       termWithSource(
-        serviceFee ? "Municipal service fee" : label,
-        "evidence" in input ? input.evidence : miCity?.evidence,
+        serviceFee ? "Municipal service fee" : occupationalFee ? "City occupational fees" : label,
+        localSources ? undefined : "evidence" in input ? input.evidence : miCity?.evidence,
         sources,
-        calculation,
+        localSources ? `${calculation} ${localSources}` : calculation,
       ),
       amount,
     );

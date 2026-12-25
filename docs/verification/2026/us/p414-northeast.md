@@ -53,7 +53,7 @@ AMT and local wage tax are zero for these cases. [IRS 2026 table instructions][i
   Yearly tax is **$28,532.42**.
 - **Renter.** $95,000 less $31,400 and two $5,300 exemptions yields $53,000 taxable. This is below
   $54,850, so the tax is 5.8% × $53,000 = $3,074. The age-eight dependent qualifies for $315, giving
-  $2,759 tax and preliminary payment. Income exceeds both fairness credit limits. Sales are $660 and
+  $2,759 net tax. The preliminary payment stays $3,074. Income exceeds both fairness credit limits. Sales are $660 and
   PFML is $500, making yearly tax **$16,412.00**. [MRS schedules][me-rates] · [Dependent statute][me-child]
 
 ### New Hampshire
@@ -190,7 +190,7 @@ payment and the bill, plus the $18,000 mortgage interest. There is no local inco
   $93.733304. Yearly tax is **$28,755.68**.
 - **Renter.** Subtract $4,000 FICA, $4,000 rent, $8,800 joint exemption and $1,000 dependent
   exemption from $95,000. Tax on $77,200 is $3,860. The age-eight child qualifies for the refundable
-  $440 credit, leaving $3,420 of state tax and preliminary payment. PFML on $104,000 gross is
+  $440 credit, leaving $3,420 net tax. The preliminary payment stays $3,860. PFML on $104,000 gross is
   $187.20 family and $291.20 medical. Sales tax is $750. Yearly tax is **$17,141.40**.
   [MA taxable base][ma-base] · [MA exemptions][ma-exemptions] · [MA rent][ma-rent] ·
   [MA rates][ma-rates] · [MA PFML][ma-pfml] · [MA child and family credit][ma-child]
@@ -658,13 +658,14 @@ The prior [#696](https://github.com/yuorme/tax-visualizer/issues/696) guard supp
 SR and JR are the single and joint retirees. SW and JW are the working single and joint households.
 The [#696](https://github.com/yuorme/tax-visualizer/issues/696) guard previously withheld both tenures.
 All 16 signed annual USD totals agree to the cent, including Pennsylvania's $380 retired household rebates.
+New York's rows include the [household's own city tax and school credits](p1180.md).
 
 | State | Profile | Before both | Owner | Renter |
 | --- | --- | --- | ---: | ---: |
-| NY | SR | #696 gap | 3,801.12 | 1,051.12 |
-| NY | JR | #696 gap | 4,265.12 | 1,515.12 |
-| NY | SW | #696 gap | 39,977.00 | 37,227.00 |
-| NY | JW | #696 gap | 15,652.18 | 12,902.18 |
+| NY | SR | #696 gap | 3,774.08 | 1,024.08 |
+| NY | JR | #696 gap | 4,211.47 | 1,461.47 |
+| NY | SW | #696 gap | 40,080.82 | 37,330.82 |
+| NY | JW | #696 gap | 15,437.18 | 12,687.18 |
 | PA | SR | #696 gap | 3,508.45 | 508.45 |
 | PA | JR | #696 gap | 3,995.38 | 995.38 |
 | PA | SW | #696 gap | 38,029.42 | 35,029.42 |

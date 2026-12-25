@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
+import { finishEdits } from "../../e2e/helpers/finish-edits.mjs";
 
 const file = new URL("../../../dist/index.html", import.meta.url).href;
 const [owner, family] = JSON.parse(readFileSync(new URL("../p8b/households.json", import.meta.url), "utf8"));
@@ -156,8 +157,12 @@ async function exercise(page, width, theme) {
   await page.click("#switch-country");
   await checkGroup("West");
   await page.fill("#us-wages-1", "invalid");
-  assert.equal(await plot.getByRole("button").count(), 0);
-  assert.match(await page.locator("#us-chart-status").textContent(), /Complete the household/);
+  // The last finished chart stays, and the region waits.
+  await page.locator("#us-unfinished").waitFor();
+  assert.equal(await plot.getByRole("button").count(), 13);
+  assert.ok(await page.getByRole("radio", { name: "Northeast" }).isDisabled());
+  await page.click("#us-undo");
+  await checkGroup("West");
 
   // P9b's low-wage single adult in Texas gets a small net refund. Net tax must extend below zero.
   const low = structuredClone(family.scenario);
@@ -322,6 +327,7 @@ try {
         hasTouch: true,
       });
       const page = await context.newPage();
+      finishEdits(page);
       const errors = [];
       page.on("pageerror", e => errors.push(e.message));
       page.on("request", r => {

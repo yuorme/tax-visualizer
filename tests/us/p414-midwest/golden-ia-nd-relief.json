@@ -261,7 +261,7 @@
       "line18": 68,
       "city": 2.21179093172002,
       "county": 0.008124723820840438,
-      "payment": 0
+      "payment": 70.21991565554086
     },
     {
       "wages": 18468,
@@ -276,18 +276,18 @@
     {
       "wages": 35500,
       "stateEitc": 385,
-      "payment": 0,
-      "federalTaxable": 11300,
-      "regularTax": 1133,
-      "yearly": 5214.919007595448
+      "payment": 319.16900759544797,
+      "federalTaxable": 10980.830992404553,
+      "regularTax": 1098,
+      "yearly": 5167.669200206769
     },
     {
       "wages": 36000,
       "stateEitc": 373,
-      "payment": 0.13362115151771545,
-      "federalTaxable": 11799.866378848483,
-      "regularTax": 1178,
-      "yearly": 5409.837839949334
+      "payment": 338.8378399493328,
+      "federalTaxable": 11461.162160050666,
+      "regularTax": 1148,
+      "yearly": 5367.4520386229315
     }
   ],
   "iowaTaxTable": [

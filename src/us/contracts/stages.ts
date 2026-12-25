@@ -107,6 +107,8 @@ export interface JurisdictionInputs {
   combinedSalesPercent: ResolvedInput<"percent">;
   countyEffectivePercentOfGross: ResolvedInput<"percent">;
   cityEffectivePercentOfGross: ResolvedInput<"percent">;
+  /** Default bills that require the household return, even when that return cannot be completed. */
+  localAssumptions?: Partial<Record<"county-income" | "city-income", string>>;
   paCityIncomeTaxPercentOfGross?: number;
   annualOwnerTax: ResolvedInput<"USD/year">;
   nePtcQualifiedPaid?: ResolvedInput<"USD/year">;
@@ -136,6 +138,9 @@ export interface JurisdictionInputs {
   northeastClaimBound?: "common" | "minimum" | "maximum";
   paExcludeLocalPension?: boolean;
   northeastBenefitBound?: "low" | "high";
+  /** IT-201 pension comparison, including the common return and interior whole-dollar subtractions. */
+  nyPensionTrial?: true;
+  nyTrialSubtraction?: number;
   northeastPensionBound?: "taxable" | "exempt";
   /** Schedule 1S class by recipient. */
   mainePensions?: readonly ("ordinary" | "ineligible" | "military")[];
@@ -271,6 +276,8 @@ export type StateBaseInput = StateContext &
 
 /** A state can split a federal joint unit into state return units. P6b and P6c run for each returned unit. */
 export interface StateTaxBase {
+  /** Filed NY comparison already included the local credits for this base. */
+  nyRetirementCompared?: true;
   unitId: string;
   adultIds: readonly string[];
   filingStatus: StateFilingStatus;
@@ -314,6 +321,10 @@ export interface StateIncomeTax {
   refundableCredits: readonly AppliedCredit[];
   /** Separately funded local payment, excluded from state liability and deductible local tax. */
   localSupplement?: AppliedCredit;
+  /** When present, replace only the local lines estimated on this return. */
+  localEstimates?: Partial<
+    Record<"county-income" | "city-income", { assumption: string; evidence: readonly Evidence[] }>
+  >;
   netIncomeTax: number; // signed annual USD, with credits already reconciled
   returnLines: Readonly<Record<string, number>>;
 }
@@ -378,6 +389,10 @@ export type EmployeePayrollCalculator = (input: {
 
 export interface TaxLineIdentity {
   kind: "tax";
+  /** The return determines this bill independently of the example wage rate. */
+  householdLocal?: true;
+  /** Nothing the income return needs can change this bill, so an incomplete return keeps it. */
+  independentOfReturn?: true;
   id: string;
   category: "income" | "employee-payroll" | "local-income" | "sales" | "property" | "gasoline" | "refundable-credit";
   jurisdiction: Jurisdiction | "US";

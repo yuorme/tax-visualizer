@@ -240,6 +240,8 @@ export function topicEstimate({ scenario, destination, chartMembers = [] }: Esti
   function column(result?: HouseholdJurisdictionResult) {
     if (!result) return { status: "missing" } as const;
     for (const input of Object.values(result.inputs)) if (typeof input === "object") collect(input);
+    for (const line of result.tax.lines)
+      if (line.householdLocal && line.amount !== undefined) line.evidence.forEach(collectEvidence);
     if (result.inputs.miCityTax) collectEvidence(result.inputs.miCityTax.evidence);
     const wbf = wbfDisclosure(result.tax);
     if (wbf?.evidence) collectEvidence(wbf.evidence);

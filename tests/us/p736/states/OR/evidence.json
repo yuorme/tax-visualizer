@@ -161,14 +161,15 @@
         "city-income",
         "default-county-income",
         "default-city-income",
-        "default-local-refund"
+        "default-local-refund",
+        "default-local-payment"
       ],
       "file": "p4-w-or-local.txt",
       "line": "2026 | $128,000 | $205,000",
       "estimate": {
         "estimated": true,
-        "derivation": "Baker residence and worksite lie outside the covered districts. The $75,000 benchmark is below Metro and Multnomah thresholds. No local refundable award in the West inventory.",
-        "issue": 736
+        "derivation": "Baker residence and worksite lie outside the covered districts. Statewide high-income wages add resident-weighted Metro SHS and Multnomah County Preschool for All on Oregon taxable income. No local refundable award in the West inventory.",
+        "issue": 1172
       }
     },
     {
@@ -177,10 +178,36 @@
         "city-income",
         "default-county-income",
         "default-city-income",
-        "default-local-refund"
+        "default-local-refund",
+        "default-local-payment"
       ],
       "file": "p4-w-or-local.txt",
       "line": "1.5% on Multnomah County taxable income over $125,000"
+    },
+    {
+      "fields": ["default-county-income", "default-local-payment"],
+      "file": "p1157-or-met40.txt",
+      "line": "Line 1. Oregon Taxable Income. Enter your Oregon Taxable Income from Form OR-40, line 19."
+    },
+    {
+      "fields": ["default-county-income", "default-local-payment"],
+      "file": "p1157-or-mc40.txt",
+      "line": "Line 5b. Tier 2 Taxable Income."
+    },
+    {
+      "fields": ["default-county-income", "default-local-payment"],
+      "file": "p1157-or-metro-population.txt",
+      "line": "identifies the Metro population as 1,670,601",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Apply the 2020 Census Metro share of Clackamas, Multnomah and Washington counties (1,670,601 / 1,837,201) to the 2025 three-county resident total (1,833,379) for an estimated 39.0100% of Oregon's 4,273,586 residents.",
+        "issue": 1172
+      }
+    },
+    {
+      "fields": ["default-county-income", "default-local-payment"],
+      "file": "p1157-or-counties-2020.txt",
+      "line": "100.0% 421,401"
     },
     {
       "fields": ["default-city-income"],
@@ -928,5 +955,5 @@
       "review": "https://github.com/yuorme/tax-visualizer/pull/947#issuecomment-7793208905"
     }
   ],
-  "digest": "da79f624102695df19a5e48854fc84b7b772b57af48bf34914715c621461ba8d"
+  "digest": "8f5acc71c8025a9a0105292dd26dab90a202288c7f047cf37533a9de515863e5"
 }

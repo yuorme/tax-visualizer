@@ -20,6 +20,7 @@ import { type ScoredElection, selectElection } from "./household/elections.ts";
 import { pricePensionBounds } from "./household/indiana.ts";
 import { iowaResidentProgram } from "./household/iowa-surtax.ts";
 import { neMedicalWorkers } from "./household/midwest-seniors.ts";
+import { priceNyRetirement } from "./household/ny-retirement.ts";
 import { ohioRange, priceOhioBounds } from "./household/ohio.ts";
 import {
   checkSeniorRebates,
@@ -147,7 +148,10 @@ function calculateBar(
   quantities: SharedHouseholdQuantities,
   actual?: number,
   ksHomestead?: KansasClaim,
-  ohio?: { range?: ReturnType<typeof ohioRange>; trial?: JurisdictionInputs },
+  trialContext?: {
+    range?: ReturnType<typeof ohioRange>;
+    trial?: JurisdictionInputs;
+  },
 ): Omit<HouseholdJurisdictionResult, "healthCost"> {
   const { filingUnit } = scenario;
   const { jurisdiction } = data;
@@ -155,7 +159,8 @@ function calculateBar(
   const uncertainDisability = filingUnit.adults.some(
     a => missingDisabilityWages(a) || (a.disabilityLine1h && !a.disabilityPayrollExempt),
   );
-  if ((jurisdiction === "US-IN" || uncertainDisability) && quantities.workers.status === "complete") {
+  function pensionBounds() {
+    if (quantities.workers.status !== "complete") return;
     const range = jurisdiction === "US-OH" ? ohioRange() : undefined;
     const priced = pricePensionBounds(
       scenario,
@@ -174,6 +179,10 @@ function calculateBar(
         ),
     );
     if (priced && !range?.material) return priced;
+  }
+  if (jurisdiction === "US-IN" || (jurisdiction !== "US-NY" && uncertainDisability)) {
+    const priced = pensionBounds();
+    if (priced) return priced;
   }
   const explicitGrossBill =
     ["US-WI", "US-KY", "US-LA", "US-OK", "US-CT"].includes(jurisdiction) &&
@@ -264,7 +273,7 @@ function calculateBar(
         annualOwnerTax: { status: "missing", unit: "USD/year", ...gap },
       };
   }
-  if (ohio?.trial) resolved = ohio.trial;
+  if (trialContext?.trial) resolved = trialContext.trial;
   else if (jurisdiction === "US-OH" && !uncertainDisability) {
     const example = assumedSeniorResidence(scenario, jurisdiction);
     if (filingUnit.ohPriorLumpSumRetirementCredit === undefined && example?.ohPriorRetirementElection !== undefined)
@@ -277,8 +286,35 @@ function calculateBar(
       quantities,
       resolved,
       (variant, facts) => calculateBar(variant, federalData, data, quantities, actual, undefined, { trial: facts }),
-      ohio?.range,
+      trialContext?.range,
     );
+    if (priced) return priced;
+  }
+  const ny =
+    jurisdiction === "US-NY" && !trialContext && quantities.workers.status === "complete"
+      ? priceNyRetirement(
+          scenario,
+          data,
+          federalData,
+          resolved,
+          quantities.workers.value,
+          () => !!pensionBounds(),
+          (variant, trial, workers) =>
+            calculateBar(
+              variant,
+              federalData,
+              data,
+              { ...quantities, workers: { status: "complete", value: workers } },
+              actual,
+              undefined,
+              { trial },
+            ),
+        )
+      : undefined;
+  if (ny?.status === "complete") return ny.value;
+  // Fall back to the federal comparison for an unknown payroll-taxable amount.
+  if (jurisdiction === "US-NY" && !trialContext && !ny && uncertainDisability) {
+    const priced = pensionBounds();
     if (priced) return priced;
   }
   const lines = [...calculateDefaultTaxes({ scenario, quantities, inputs: resolved, federal: federalData, data })];
@@ -292,6 +328,7 @@ function calculateBar(
   const incomeGaps = iaProgram
     ? []
     : local.flatMap(line => (line.status === "missing" ? [{ path: line.id, reason: line.reason }] : []));
+  if (ny?.status === "incomplete") incomeGaps.push(...ny.gaps);
   // Preserve independent property and payroll lines when a destination cannot price the full return.
   const householdCoverage = covered(() => {
     const bill = inputs.annualOwnerTax;
@@ -447,15 +484,23 @@ function calculateBar(
         ["county-income", localReturn.countyIncomeTax],
         ["city-income", localReturn.cityIncomeTax],
       ] as const) {
+        const estimates = best.stateTaxes[0].localEstimates;
+        const estimate = estimates?.[id];
+        if (estimates && !estimate) continue;
         const index = lines.findIndex(line => line.id === id);
+        const assumption = estimate?.assumption ?? inputs.localAssumptions?.[id];
+        const rate = id === "county-income" ? inputs.countyEffectivePercentOfGross : inputs.cityEffectivePercentOfGross;
+        const evidence =
+          estimate?.evidence ?? (assumption && "evidence" in rate ? [...stateEvidence, rate.evidence] : stateEvidence);
         lines[index] = {
           kind: "tax",
           category: "local-income",
           id,
           jurisdiction,
           amount,
-          status: stateEvidence.some(e => e.estimated) ? "estimated" : "calculated",
-          evidence: stateEvidence,
+          status: evidence.some(e => e.estimated) ? "estimated" : "calculated",
+          evidence,
+          ...(assumption && { assumption, householdLocal: true }),
         };
       }
     }
@@ -486,6 +531,21 @@ function calculateBar(
       ),
     );
   } else {
+    // These defaults depend on the failed election. Entered rates are independent wage payments.
+    for (const [index, line] of lines.entries()) {
+      const { id } = line;
+      if (line.independentOfReturn) continue;
+      if (line.householdLocal || ((id === "county-income" || id === "city-income") && inputs.localAssumptions?.[id]))
+        lines[index] = {
+          kind: "tax",
+          category: "local-income",
+          id,
+          jurisdiction,
+          householdLocal: true,
+          status: "missing",
+          reason: "Unavailable until the income tax return is complete.",
+        };
+    }
     // A failed Wisconsin assessment comparison leaves the entered gross bill
     // available to Home, but its net charge is unknown for the ledger.
     if (jurisdiction === "US-WI" && explicitGrossBill && inputs.annualOwnerTax.status === "available") {

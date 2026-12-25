@@ -17,6 +17,9 @@ Before you start:
 - In the first round follow AGENTS.md's Validation and run `check:auto` against the PR base once before pushing.
   Reviewers rely on CI for that head. Reserve a [host slot](dispatch.md#local-validation) for full local suites.
 - Local US checks skip browser specs. CI runs them. Run `npm run e2e:country-links` pre-push only if UI changes need it.
+- Before coding a rule that depends on a visitor's answer, list every household that could truthfully give
+  that answer and the correct tax total for each, then use the list as your test cases ("widowed this year"
+  on a joint return can mean remarried or filing with the spouse who died, #1185).
 - For US engine changes, follow the [US engine checklist](us-engine.md) before opening the pull request.
 - For #736 sign-off, combine each editor propagation check with an independent calculation or bound for the
   edited signed annual total in each applicable tenure. Hold the state if the error could exceed $15.
@@ -34,6 +37,8 @@ While working:
   were computed independently of the engine. Commit a verification note with reasoning, sources and calculations;
   never commit a cell-by-cell list anywhere. Keep commit messages short.
 - Add or update tests for what you change: reference tests for new data, unit tests for new engine programs.
+- Derive worksheets, check scripts and random-test models from the law, the page or the plan. Never take figures,
+  field lists or clearing rules from the code they check ([M12](../retros/milestone-12-part-7.md)).
 - For test-infrastructure PRs, report [comparable CI medians](retros.md#recording-ci-times) in the PR.
 - For UI work, check the page at 375 px, 430 px and desktop width, in light and dark mode
   (`npm run compare -- origin/main` shows what changed in text and control state).

@@ -46,6 +46,33 @@ md-eitc-reconciliation:
       wicomico: { status: available, value: 3.2, unit: percent, evidence: *rates }
       worcester: { status: available, value: 2.25, unit: percent, evidence: *rates }
       baltimore-city: { status: available, value: 3.2, unit: percent, evidence: *rates }
+  # Census FIPS areas in the resident-weighted localIncome population.
+  local-areas:
+    fields:
+      allegany: md-001
+      anne-arundel: md-003
+      baltimore-county: md-005
+      calvert: md-009
+      caroline: md-011
+      carroll: md-013
+      cecil: md-015
+      charles: md-017
+      dorchester: md-019
+      frederick: md-021
+      garrett: md-023
+      harford: md-025
+      howard: md-027
+      kent: md-029
+      montgomery: md-031
+      prince-georges: md-033
+      queen-annes: md-035
+      st-marys: md-037
+      somerset: md-039
+      talbot: md-041
+      washington: md-043
+      wicomico: md-045
+      worcester: md-047
+      baltimore-city: md-510
   # Anne Arundel uses marginal bands, Frederick a single rate on the whole taxable income.
   anne-arundel-single:
     - fields:

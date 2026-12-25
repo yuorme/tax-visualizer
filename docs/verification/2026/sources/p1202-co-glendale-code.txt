@@ -1,0 +1,14 @@
+Title: Glendale Municipal Code, chapter 3.21, Occupational Privilege Tax (section 3.21.010(D))
+URL: https://ecode360.com/47868045
+Fetched: 2026-12-24
+Direct npm run fetch-source returned HTTP 403. Paraphrased from the web search index of the official code (chapter
+page https://ecode360.com/47868031) and the independent reading of section 3.21.010(D) at
+https://github.com/yuorme/tax-visualizer/pull/1209#issuecomment-8058605213. No original response hash is claimed.
+================================================================================
+
+Section 3.21.010(D) (paraphrased): an employee is a natural person who performs sufficient services for wages or other
+remuneration in a calendar month to receive at least $750, with some of the services performed in the city.
+The tax is $5 per month on each employee and $5 per month on the employer.
+
+Pay of exactly $750 in a month owes the fee, as on the city's return (p1202-co-glendale-return). The city's web
+summary says "more than $750".
