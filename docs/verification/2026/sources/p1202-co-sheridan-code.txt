@@ -1,0 +1,12 @@
+Title: Sheridan Code of Ordinances, chapter 62, article VI, Occupation Privilege Tax (sections 62-231 and 62-238)
+URL: https://library.municode.com/co/sheridan/codes/code_of_ordinances?nodeId=PTIICOOR_CH62REFI_ARTVIOCPRTA
+Fetched: 2026-12-24
+Direct npm run fetch-source returned HTTP 403. The passage comes from search index excerpts of the official code,
+as quoted at https://paycheckstats.com/sources, and agrees with the independent reading of sections 62-231 and 62-238
+at https://github.com/yuorme/tax-visualizer/pull/1209#issuecomment-8058605213. No original response hash is claimed.
+================================================================================
+
+"Employee means any natural person who performs sufficient services for any period of time in a calendar month"
+"to receive as compensation more than $500.00."
+
+Section 62-238 (paraphrased): the employee tax is $3 per calendar month. Pay of exactly $500 in a month owes nothing.

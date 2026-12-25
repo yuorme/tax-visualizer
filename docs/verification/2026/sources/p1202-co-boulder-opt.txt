@@ -1,0 +1,163 @@
+Title: City of Boulder 2015 Occupational Privilege Tax Information Packet (pages 2-4)
+URL: https://documents.bouldercolorado.gov/WebLink/edoc/129158/2B%20%20Occupational%20Privilege%20Tax%20%28OPT%29%20aka%20Head%20Tax.pdf?dbid=0&repo=LF8PROD2
+Fetched: 2026-12-24
+SHA-256 of the original: 2fef4236fa1d08d9c1f655fe15c8819cecb467aca6799dc7442bc84dd82f250a
+Publication date modified: 2015-06-10
+PDF pages: 2-4 of 9
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 2 of 9 ---
+
+BACKGROUND AND ANALYSIS
+A. The Occupation Privilege Tax in Colorado
+Municipalities in Colorado are not permitted to collect an income tax. That right is
+reserved for the state. Cities may impose an occupational privilege tax (OPT). This is
+often referred to as a head tax because of the way it is imposed. Specifically, the OPT, in
+its pure form, imposes a flat dollar amount on each employee working within the
+boundaries of the municipality. In other words, it is a tax per head rather than a percent of
+income.
+An OPT is currently in place in Denver, Aurora, Greenwood Village, Sheridan and
+Glendale. Table 1 illustrates the OPT rates paid by employees in their corresponding
+municipalities.
+Table 1
+Rate Paid by Employee
+City/County
+Denver
+City of
+Aurora
+Greenwood
+Village Sheridan Glendale
+OPT Rate per
+Employee per
+Month $5.75 $2.00 $2.00 $3.00 $5.00
+In addition, the employer pays an equivalent tax for each employee they employ. For
+example, if an employer had a 100 employees and the OPT rate was $2 per month, the
+employer would deduct $2 per month from each employee’s pay and match it with an
+employer contribution of $2 per employee, for a total OPT of $400 each month.
+The OPT applies to anyone who works within the city. The OPT applies to all employees
+who are employed by the employer including contract employees.
+None of the five entities have any type of mechanism that adjusts the rate up or down in
+future years. That is the rate does not change based on index of any kind.
+Table 2 illustrates the total OPT that would be collected based on the tax rates in various
+cities. For illustrative purposes no exemptions are used.Information Item2B Page 2
+
+--- PDF page 3 of 9 ---
+
+Table 2
+Example of Total Paid/ Month by Employee and Employer Based on Current Rates
+City/County
+Denver
+City of
+Aurora
+Greenwood
+Village
+Sheridan Glendale
+# of Employees
+(for illustration
+only)
+100 100 100 100 100
+OPT Rate/Month $5.75 $2.00 $2.00 $3.00 $5.00
+Employee
+OPT/Month
+$575 $200 $200 $300 $500
+Employer OPT
+Match
+$575 $200 $200 $300 $500
+Total OPT Paid
+to City/Month $1,150 $400 $400 $600 $1,000
+The tax cannot be a disguised income tax therefore; the tax cannot vary based upon
+income level. However, a minimum income threshold can be imposed where no employee
+making less than a certain amount is charged the OPT (neither the employer nor
+employee would pay the tax).
+Table 3 provides the minimum monthly income threshold in each municipality that has
+the OPT:
+Table 3
+Income Threshold per Month Below Which No OPT is Collected
+City/County
+Denver
+City of
+Aurora
+Greenwood
+Village Sheridan Glendale
+Threshold
+Amount per
+Month $500 $250 $250 $500 $750
+Several of the aforementioned municipalities have exemptions in place for governmental
+employers. This is due to a previous Colorado Supreme Court case. Therefore, in the
+charts below the amount paid is the employee amount only and there is no governmental
+employers match.
+Table 4 provides a matrix of these exemptions:Information Item2B Page 3
+
+--- PDF page 4 of 9 ---
+
+Table 4
+Exemptions in Cities that Currently have an OPT
+Entity
+Religious
+Exemption
+Governmental
+Exemption
+Charitable
+Organizations
+Exemption*
+City/County
+Denver
+Employee pays OPT
+Employer does not
+pay OPT
+Employee pays OPT
+Employer does not
+pay OPT
+Employee pays OPT
+Employer does not
+pay OPT
+City of Aurora
+Employee pays OPT
+Employer does not
+pay OPT
+No exemption**
+Employee pays OPT
+Employer does not
+pay OPT
+Greenwood
+Village
+Employee pays OPT
+Employer does not
+pay OPT
+No exemption**
+Employee pays OPT
+Employer does not
+pay OPT
+Sheridan
+No exemption
+Employee pays OPT
+Employer does not
+pay OPT
+Employee pays OPT
+Employer does not
+pay OPT
+Glendale No exemption No exemption** No exemption
+*If a non-profit organization is qualified by the United States Internal Revenue Service as
+a tax exempt organization under section 501(c)(3) of the United States Internal Revenue
+Code then it would be considered a Charitable Organization under the City’s municipal
+code.
+** In checking with the three cities that say they do not exempt government it was found
+that the federal government never pays the employer match. For state and other local
+governments there is no clear line of what entity pays it and which do not. It seems to be
+more based on what the entity decides to do. City of Boulder staff feel the city should
+pay the employer match if an OPT is placed on the ballot and was approved by the voters.
+B. Implementation of Occupation Privilege Tax in Boulder
+While updated information has not been garnered from local businesses, the Blue Ribbon
+Commission I report stated that previous examinations of this tax in the City of Boulder
+identified three significant concerns that have been voiced:
+1. It would place Boulder businesses at a competitive disadvantage to those in the
+region.
+2. Governments do not have to pay the employer portion and Boulder has a
+significant government employment base.
+3. There would be a negative impact on non-profit organizations.
+Staff has also received some input that the stronger the correlation between the tax and
+what it pays for makes the tax more palatable.
+If the City Council decides to place some form of this item on the ballot in November of
+2015 there will be various opportunities to obtain updated input (council correspondence,
+letters, public hearings, etc.). Staff will also ensure that this memo is distributed andInformation Item2B Page 4

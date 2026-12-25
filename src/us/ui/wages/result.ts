@@ -109,6 +109,7 @@ export function showEstimate(root: HTMLElement, estimate: WageEstimate, home: st
       line.jurisdiction === "US-WV" &&
       input.status === "available" &&
       input.origin === "Default";
+    const occupationalFee = id === "city-income" && line.jurisdiction === "US-CO" && line.householdLocal;
     const override = miCity?.wageOverride;
     const split =
       override &&
@@ -127,7 +128,7 @@ export function showEstimate(root: HTMLElement, estimate: WageEstimate, home: st
       amount.textContent = split
         ? `${cents.format(line.amount)} · ${split}`
         : `${dollars.format(line.amount)}${rate}${origin}`;
-      if (line.assumption) amount.append(` · ${line.assumption}`);
+      if (line.assumption && !occupationalFee) amount.append(` · ${line.assumption}`);
     }
     amount.dataset.line = id;
     const income = id === "property" && tax.lines.find(item => item.id === "state-income");
@@ -148,7 +149,7 @@ export function showEstimate(root: HTMLElement, estimate: WageEstimate, home: st
         : undefined;
     lines.append(
       termWithSource(
-        serviceFee ? "Municipal service fee" : label,
+        serviceFee ? "Municipal service fee" : occupationalFee ? "City occupational fees" : label,
         localSources ? undefined : "evidence" in input ? input.evidence : miCity?.evidence,
         sources,
         localSources ? `${calculation} ${localSources}` : calculation,

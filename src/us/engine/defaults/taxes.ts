@@ -14,6 +14,7 @@ import { ohioLocalReturn } from "../state/base/regions/mw/ohio.ts";
 import { oregonEugeneCityTax } from "../state/credits/regions/w/oregon-local.ts";
 import { paCareSetAside, paLocalWages, paRetirementEit } from "../state/local-income.ts";
 import { decimalSum, totalIncomeWages } from "../wage-arithmetic.ts";
+import { coCityOccupationalFees } from "./colorado.ts";
 import { michiganCityTax } from "./michigan-city.ts";
 import { product, spendingAtRate } from "./resolve.ts";
 import { wvServiceFees } from "./west-virginia.ts";
@@ -180,6 +181,7 @@ export function calculateDefaultTaxes({
     "county",
   );
   const cityFee = workerOccupationalTax(data, scenario.filingUnit.adults, inputs.cityEffectivePercentOfGross, "city");
+  const coFee = coCityOccupationalFees(data, scenario.filingUnit.adults, inputs.cityEffectivePercentOfGross);
   const pa = paCityTax({ data, quantities, scenario, inputs });
   const orCityDefault = (() => {
     const rate = inputs.cityEffectivePercentOfGross;
@@ -264,13 +266,18 @@ export function calculateDefaultTaxes({
         ),
     ),
     line(
-      { ...identity("city-income", "local-income"), ...((cityFee || orCityDefault) && { householdLocal: true }) },
+      {
+        ...identity("city-income", "local-income"),
+        ...((cityFee || coFee || orCityDefault) && { householdLocal: true }),
+        ...(coFee && { independentOfReturn: true }),
+      },
       inputs.miCityTax?.tax ??
         michiganCityTax({ scenario, data, quantities, inputs })?.tax ??
         ohioLocalReturn(scenario, data, quantities, "municipal", undefined, inputs.ohExemptPensionIds) ??
         pa?.tax ??
         orCityDefault?.tax ??
         cityFee ??
+        coFee ??
         cityTax(),
     ),
     ...(pa?.refund ? [pa.refund] : []),

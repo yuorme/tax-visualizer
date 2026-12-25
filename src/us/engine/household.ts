@@ -525,6 +525,7 @@ function calculateBar(
     // These defaults depend on the failed election. Entered rates are independent wage payments.
     for (const [index, line] of lines.entries()) {
       const { id } = line;
+      if (line.independentOfReturn) continue;
       if (line.householdLocal || ((id === "county-income" || id === "city-income") && inputs.localAssumptions?.[id])) {
         if (jurisdiction === "US-OR" && id === "city-income" && quantities.workers.status === "complete") {
           const preserved = oregonIncompleteCityTax({

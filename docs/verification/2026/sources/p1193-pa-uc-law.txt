@@ -1,0 +1,394 @@
+Title: PA Unemployment Compensation Law, §§ 4(x) and 301.4 (43 P.S. §§ 753(x), 781.4)
+URL: https://www.legis.state.pa.us/WU01/LI/LI/US/PDF/1936/2/0001..PDF
+Fetched: 2026-12-24
+SHA-256 of the original: 1101e8dde57509196b055a54c432d80ec2aba5fe45fac62e166546856137d3c8
+Publication date modified: 2025-12-30
+PDF pages: 18-21,44-45 of 154
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 18 of 154 ---
+
+department shall also consider among other factors the length
+of time he has been unemployed and the reasons therefor, the
+prospect of obtaining local work in his customary occupation,
+his previous earnings, the prevailing condition of the labor
+market generally and particularly in his usual trade or
+occupation, prevailing wage rates in his usual trade or
+occupation, and the permanency of his residence. However,
+notwithstanding any other provisions of this subsection no work
+shall be deemed suitable in which (1) the position offered is
+vacant, due directly to a strike, lockout, or other labor
+dispute, or (2) the remuneration, hours or other conditions of
+the work offered are substantially less favorable to the employe
+than those prevailing for similar work in the locality, or (3)
+as a condition of being employed, the employe would be required
+to join a company union, or to resign from, or refrain from
+joining, any bona fide labor organization. ((t) amended May 23,
+1949, P.L.1738, No.530)
+(u) "Unemployed."--An individual shall be deemed unemployed
+(I) with respect to any week (i) during which he performs no
+services for which remuneration is paid or payable to him and
+(ii) with respect to which no remuneration is paid or payable
+to him, or (II) with respect to any week of less than his
+full-time work if the remuneration paid or payable to him with
+respect to such week is less than his weekly benefit rate plus
+his partial benefit credit.
+Notwithstanding any other provisions of this act, an employe
+who is unemployed during a plant shutdown for vacation purposes
+shall not be deemed ineligible for compensation merely by reason
+of the fact that he or his collective bargaining agents agreed
+to the vacation.
+No employe shall be deemed eligible for compensation during
+a plant shutdown for vacation who receives directly or
+indirectly any funds from the employer as vacation allowance.
+((u) amended Mar. 24, 1964, Sp.Sess., P.L.53, No.1)
+(v) "Unemployment Trust Fund" means the Unemployment Trust
+Fund established by the Social Security Act. ((v) amended May
+23, 1949, P.L.1738, No.530)
+(w) (1) A "Valid Application for Benefits" means an
+application for benefits on a form prescribed by the department,
+which is filed by an individual, as of a day not included in
+the benefit year previously established by such individual, who
+(1) has been separated from his work or who during the week
+commencing on the Sunday previous to such day has worked less
+than his full time due to lack of work and (2) is qualified
+under the provisions of section four hundred and one (a), (b)
+and (d).
+(2) An application for benefits filed after the termination
+of a preceding benefit year by an individual shall not be
+considered a Valid Application for Benefits within the meaning
+of this subsection, unless such individual has, subsequent to
+the beginning of such preceding benefit year and prior to the
+filing of such application, worked and earned wages in
+"employment" as defined in this act in an amount equal to or
+in excess of six (6) times his weekly benefit rate in effect
+during such preceding benefit year.
+((w) amended June 12, 2012, P.L.577, No.60)
+(x) "Wages" means all remuneration, (including the cash
+value of mediums of payment other than cash, except that only
+cash wages shall be used to determine the coverage of
+agricultural labor as defined in section 4(l)(3)(G) and domestic
+service as defined in section 4(l)(3)(H)), paid by an employer
+to an individual with respect to his employment except that the
+
+--- PDF page 19 of 154 ---
+
+term "wages" shall not include: (intro. par. amended June 12,
+2012, P.L.577, No.60)
+(1) For purposes of paying employer contributions, that
+part of the remuneration paid to an individual by each of his
+employers during a calendar year that exceeds eight thousand
+five hundred dollars ($8,500) for calendar year 2013, eight
+thousand seven hundred fifty dollars ($8,750) for calendar year
+2014, nine thousand dollars ($9,000) for calendar year 2015,
+nine thousand five hundred dollars ($9,500) for calendar year
+2016, nine thousand seven hundred fifty dollars ($9,750) for
+calendar year 2017 and ten thousand dollars ($10,000) for
+calendar year 2018 and thereafter: Provided, That an employer
+may take credit under this subsection for remuneration which
+his predecessor-in-interest has paid to an individual during
+the same calendar year with respect to employment; and provided
+also, that an employer may take credit under this subsection
+for remuneration which he or his predecessor-in-interest has
+paid to an individual in the same calendar year on which
+contributions have been required and paid by such employer under
+an unemployment compensation law of another state, but no such
+credit may be taken for remuneration which has been paid by
+another employer to such individual, whether or not
+contributions have been paid thereon by such other employer
+under this act or under any state unemployment compensation
+law. ((1) amended June 12, 2012, P.L.577, No.60)
+(2) The amount of any payment made after December
+thirty-first, one thousand nine hundred fifty, (including any
+amount paid by an employing unit for insurance or annuities or
+into a fund to provide for any such payment), to or on behalf
+of an individual or any of his dependents under a plan or system
+established by an employer who makes provision generally for
+individuals performing service for it (or for such individuals
+generally and their dependents), or for a class or classes of
+such individuals (or for a class or classes of such individuals
+and their dependents), on account of (i) retirement, or (ii)
+sickness or accident disability, or (iii) medical or
+hospitalization expenses in connection with sickness or accident
+disability, or (iv) death. ((2) amended Sept. 29, 1951,
+P.L.1580, No.408)
+(3) The payment by an employer (without deduction from
+remuneration of the employe) of the tax imposed upon an employe
+under section three thousand one hundred one of the Federal
+Internal Revenue Code of 1954, as amended. ((3) amended June
+22, 1964, Sp.Sess., P.L.112, No.7)
+(4) Dismissal payments before the first day of January, one
+thousand nine hundred fifty-two, which the employer is not
+legally required to make. ((4) amended Sept. 29, 1951, P.L.1580,
+No.408)
+(5) Payments made by an employer to employes while in the
+military or naval service of the United States and performing
+no services for the employer. ((5) amended Sept. 29, 1951,
+P.L.1580, No.408)
+(6) Notwithstanding any other provisions of this subsection,
+wages shall include all remuneration for services with respect
+to which a tax is required to be paid under any Federal law
+imposing a tax against which credit may be taken for
+contributions to be paid into a state unemployment fund or which
+as a condition for full tax credit against the tax imposed by
+the Federal Unemployment Tax Act are required to be included
+under this act. ((6) amended Sept. 27, 1971, P.L.460, No.108)
+(7) The amount of any payment made after December
+thirty-first, one thousand nine hundred fifty, by an employer
+
+--- PDF page 20 of 154 ---
+
+to or on behalf of an individual performing services for him,
+(including any amount paid by an employer for insurance or
+annuities or into a fund to provide for any such payment), on
+account of retirement. ((7) added Sept. 29, 1951, P.L.1580,
+No.408)
+(8) The amount of any payment on account of sickness or
+accident disability or medical or hospitalization expenses in
+connection with sickness or accident disability made after the
+thirty-first day of December, one thousand nine hundred fifty,
+by an employer to or on behalf of an individual performing
+services for it after the expiration of six calendar months
+following the last calendar month in which the individual
+performed services for such employer. ((8) added Sept. 29, 1951,
+P.L.1580, No.408)
+(9) The amount of any payment made after the thirty-first
+day of December, one thousand nine hundred fifty, by an employer
+to or on behalf of an individual performing services for it,
+or his beneficiary, (i) from or to a trust exempt from tax under
+section 401(a) of the Federal Internal Revenue Code of 1954,
+as amended, at the time of such payment, unless such payment
+is made to an individual performing services for the trust as
+remuneration for such services and not as a beneficiary of the
+trust, or (ii) under or to an annuity plan which at the time
+of such payments is a plan described in section 403(a) of said
+code, or (iii) under or to a bond purchase plan which at the
+time of such payment is a qualified bond purchase plan described
+in section 405(a) of said code. ((9) amended June 22, 1964,
+Sp.Sess., P.L.112, No.7)
+(10) ((10) repealed Sept. 27, 1971, P.L.460, No.108)
+(11) The amount of any remuneration paid in any medium other
+than cash to an individual for service not in the course of the
+employer's trade or business. ((11) added June 22, 1964,
+Sp.Sess., P.L.112, No.7)
+(y) ((y) repealed June 22, 1964, Sp.Sess., P.L.112, No.7)
+(z) "Week" means any calendar week ending at midnight
+Saturday, or the equivalent thereof, as determined in accordance
+with general rules adopted by the department: Provided, however,
+That for the purposes of computation of the partial benefit
+credit if the workday of an individual includes parts of two
+calendar days, all the work performed by such individual during
+such workdays shall be deemed to have been performed during the
+day in which the preponderance of the work was performed. If
+the work performed is equally divided over two calendar days
+the work shall be deemed to have been performed in the day in
+which the shift began. ((z) amended Mar. 17, 1978, P.L.14, No.8)
+(z.1) "American Vessel" means any vessel documented and
+numbered under the laws of the United States, including any
+vessel which is neither documented or numbered under the laws
+of the United States nor documented under the laws of any
+foreign country, if its crew is employed solely by one or more
+citizens or residents of the United States or corporations
+organized under the laws of the United States or of any state
+and the term "American aircraft" means an aircraft registered
+under the laws of the United States. ((z.1) amended June 22,
+1964, Sp.Sess., P.L.112, No.7)
+(z.2) "Shipping Articles" means "Articles of Agreement"
+purporting to comply with section five hundred sixty-four of
+Title forty-six of the United States Code, or any other
+agreement under which officers or members of the crew are
+employed on the high seas and under which they are not entitled
+to a final settlement of wages until the termination of the
+
+--- PDF page 21 of 154 ---
+
+period of the employment. ((z.2) amended May 23, 1949, P.L.1738,
+No.530)
+(z.3) "Computation Date" means June thirtieth of the year
+preceding the effective date of new rates of contribution, which
+date shall be January first of the succeeding year. ((z.3) added
+May 26, 1949, P.L.1854, No.551)
+(z.4) "Annual Payroll" means the total amount of "wages,"
+as herein defined, paid by any employer during the twelve
+consecutive calendar month period ending on June thirtieth of
+any year, including such wages paid by any other employer
+appertaining to that balance of the reserve account of such
+other employer which may have been transferred to such employer.
+((z.4) added May 26, 1949, P.L.1854, No.551)
+(z.5) "Average Annual Payroll" means the average of the
+last three consecutive "annual payrolls" of any employer:
+Provided, That for any employer in Groups 1 and 2 as defined
+in section 301.1(b) who has not paid wages for three "annual
+payrolls," the "average annual payroll" means the average of
+such fewer "annual payrolls." ((z.5) amended Dec. 17, 1959,
+P.L.1893, No.693)
+(z.6) "Annual Benefits" means the total amount of benefits
+charged to an employer's account during the twelve consecutive
+calendar month period ending on June thirty of any year. ((z.6)
+added Dec. 17, 1959, P.L.1893, No.693)
+(z.7) "Average Annual Benefits" means the average of the
+last three consecutive "annual benefits" of any employer:
+Provided, That for any employer in Groups 1 and 2 as defined
+in section 301.1(b) who has not paid wages for three "annual
+payrolls," the "average annual benefits" means the average of
+such fewer "annual benefits." ((z.7) added Dec. 17, 1959,
+P.L.1893, No.693)
+Compiler's Note: The Department of Public Welfare, referred
+to in this section, was redesignated as the Department
+of Human Services by Act 132 of 2014.
+Compiler's Note: Section 6(1) of Act 75 of 2013, which added
+subsec. (l)(4)(21), provided that subsec. (l)(4)(21)
+shall apply to services performed on or after the
+effective date of section 6. Section 7 of Act 75 provided
+that section 6 shall take effect immediately.
+Compiler's Note: Section 18(7)(i) of Act 60 of 2012, which
+amended subsecs. (f), (m.3), (w) and (x), provided that
+the amendment of subsecs. (m.3) and (w) shall apply to
+benefit years which begin after December 31, 2012.
+Compiler's Note: Section 9(6) of Act 6 of 2011, which
+amended subsec. (g.1), provided that the amendment shall
+apply to benefit years that begin on or after January
+1, 2013.
+Section 5. Constitutional Construction.--The provisions of
+this act are severable, and if any provisions hereof are held
+unconstitutional, such decision shall not be construed to impair
+any other provision of this act. It is hereby declared as the
+legislative intent that this act would have been adopted had
+such unconstitutional provision not been included herein.
+ARTICLE II
+ADMINISTRATION OF ACT
+Section 201. General Powers and Duties of
+Department.--(a) It shall be the duty of the department to
+administer and enforce this act through such employment service
+and public employment offices as have been or may be constituted
+
+--- PDF page 44 of 154 ---
+
+Section 301.2. Additional Contributions.--Notwithstanding
+any other provision of this act, all employers required to pay
+contributions under section 301 or 301.1, except those subject
+to the provisions of section 301(a)(3) and (4) or 301.1(g),
+shall pay additional contributions at a rate of zero per centum
+(0.0%) for calendar year 1989 and at a rate as set forth in
+section 301.7 for each calendar year thereafter on wages paid
+with regard to the limitation specified under section 4(x)(1)
+of this act.
+(301.2 amended Oct. 19, 1988, P.L.818, No.109)
+Section 301.3. Additional Contributions.--(301.3 repealed
+July 21, 1983, P.L.68, No.30)
+Section 301.4. Contributions by Employes.--(a)
+Notwithstanding any other provision of this act, each employe
+shall pay contributions at a rate of zero per centum (0.0%) for
+calendar year 1989 and at a rate as set forth in section 301.7
+for each calendar year thereafter of all wages paid for
+"employment" as defined by the act without regard to the
+limitation specified in section 4(x)(1) of this act.
+(b) Each employer subject to this act shall be responsible
+for withholding and shall withhold, in trust, such contributions
+from the wages of his employes at the time such wages are paid
+and shall report and transmit such deductions to the department
+for deposit into the Unemployment Compensation Fund, the
+Reemployment Fund and the Service and Infrastructure Improvement
+Fund pursuant to the allocation prescribed in subsection (e),
+in accordance with rules and procedures established by the
+department.
+(c) Any employer who is an individual, or any officer or
+agent of any employer, who violates the trust provision of this
+section, fails to withhold, hold in trust or fails to transmit
+to the department all contributions withheld from the wages of
+his employes in accordance with the rules and procedure
+established by the department shall be subject to the provisions
+of clause (2) of subsection (a) of section 301 and sections
+308, 308.1, 308.2, 308.3 and 309 of this act.
+(d) This section shall not be deemed to affect or impair
+the operation of any State statute or ordinance or resolution
+of a political subdivision which levies or collects any wage
+tax or similar tax. Contributions made pursuant to this section
+are not intended to reduce or otherwise affect any tax on wages
+or similar tax.
+(e) Contributions paid under this section shall be allocated
+by the department among the Unemployment Compensation Fund, the
+Reemployment Fund and the Service and Infrastructure Improvement
+Fund as follows:
+(1) Five per centum (5%) of the contributions on wages paid
+from January 1, 2013, through September 30, 2017, shall be
+deposited into the Reemployment Fund to the extent the
+contributions are paid on or before December 31, 2017.
+(2) During each calendar year from 2013 through 2021, an
+amount determined by the secretary with the approval of the
+Governor shall be deposited into the Service and Infrastructure
+Improvement Fund. For calendar year 2013, the amount determined
+under this clause may not exceed forty million dollars
+($40,000,000). For calendar year 2014, the amount determined
+under this clause may not exceed thirty million dollars
+($30,000,000). For calendar years 2015 and 2016, the amount
+determined under this clause for each calendar year may not
+exceed one hundred ninety million dollars ($190,000,000)
+adjusted by the increase in the Bureau of Labor Statistics
+Consumer Price Index for the period from May 2013 through
+
+--- PDF page 45 of 154 ---
+
+January of the calendar year less the amount of Federal
+administrative funding for the preceding Federal fiscal year.
+For calendar year 2017, the amount determined under this clause
+may not exceed fifteen million dollars ($15,000,000). For
+calendar year 2018, the amount determined under this clause may
+not exceed thirty million dollars ($30,000,000). For calendar
+year 2019, the amount determined under this clause may not
+exceed twenty-five million dollars ($25,000,000). For calendar
+year 2020, the amount determined under this clause may not
+exceed twenty million dollars ($20,000,000). For calendar year
+2021, the amount determined under this clause may not exceed
+ten million dollars ($10,000,000). ((2) amended April 24, 2017,
+P.L.1, No.1 and Dec. 20, 2017, P.L.1191, No.60)
+(3) The remaining contributions shall be deposited into the
+Unemployment Compensation Fund.
+(4) The department may deposit contributions in accordance
+with clause (2) before depositing contributions in accordance
+with clauses (1) and (3).
+(f) During calendar year 2017, the following shall apply
+to funding transferred to the Service and Infrastructure
+Improvement Fund and related matters regarding the fund:
+(1) The department shall temporarily improve the operations
+of the unemployment compensation system pending the General
+Assembly's review of the information required by section
+301.9(h) and (i) and a special performance audit conducted by
+the Auditor General. Funding under this clause shall be
+allocated as follows:
+(i) Ten million eight hundred thousand dollars ($10,800,000)
+shall be allocated for personnel costs related to claims
+processing and service to claimants.
+(ii) Two million three hundred thousand dollars ($2,300,000)
+shall be allocated for personnel costs related to tax services.
+(iii) One million four hundred thousand dollars ($1,400,000)
+shall be allocated for personnel costs related to appeals under
+Article V.
+(iv) Five hundred thousand dollars ($500,000) may be
+allocated for the purposes authorized under subclauses (i),
+(ii) and (iii) or for personnel costs related to program
+integrity and the detection and prevention of overpayments to
+claimants.
+(2) Funding shall be expended in a manner that will result
+in the operations of the unemployment compensation system
+remaining at consistent levels for at least nine (9) calendar
+months following the effective date of this clause.
+(3) The department shall maintain a separate accounting for
+the Service and Infrastructure Improvement Fund. The secretary
+shall provide a report to the chair of the Labor and Industry
+Committee of the Senate and the chair of the Labor and Industry
+Committee of the House of Representatives before the fifteenth
+day of each month during the period specified in clause (2).
+The report shall include all of the following:
+(i) An accounting of the Service and Infrastructure
+Improvement Fund for the prior calendar month.
+(ii) An update on operations of the unemployment
+compensation system.
+(iii) An accounting of total funds spent on the
+administration of the unemployment compensation system for the
+prior calendar month.
+(iv) An update on the progress of the procurement of
+technological upgrades to the delivery system for unemployment
+compensation benefits.
+((f) added April 24, 2017, P.L.1, No.1)
