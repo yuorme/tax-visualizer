@@ -579,6 +579,32 @@ test("a bill between two that owe Eugene alone can still owe Portland's tax", ()
   assert.equal(homeColumn(seniors("married-filing-jointly", [48_000, 0], undefined, 2_000)).city.status, "missing");
 });
 
+test("a working-age couple's unanswered disability can open the bill, and an unanswered pension type cannot move the tax", () => {
+  // Only a severely disabled owner under 65 can still have the $15,000 bill reduced. "No" fixes it there and owes
+  // Eugene alone. "Yes" allows any lower bill, and with none Portland's $100 is due too.
+  const { portlandShare, eugeneShare } = golden.weights;
+  const eugene = 55_000 * 0.0044 * eugeneShare;
+  const couple = (disabled: boolean | undefined, bill: number, reduced: boolean) => {
+    const s = seniors("married-filing-jointly", [55_000, 0], bill);
+    for (const a of s.filingUnit.adults) a.age = 40;
+    if (disabled === undefined) delete s.filingUnit.adults[0].orSevereDisability;
+    else s.filingUnit.adults[0].orSevereDisability = disabled;
+    s.homeOverrides = { home: "US-OR", year: 2026, annualPropertyBill: bill, propertyReliefAlreadyIncluded: reduced };
+    return homeColumn(s).city;
+  };
+  assert.equal(couple(undefined, 15_000, false).status, "missing");
+  cents(couple(false, 15_000, false).amount, eugene, "not disabled");
+  cents(couple(true, 15_000, true).amount, eugene, "disabled, no relief");
+  cents(couple(true, 0, true).amount, 100 * portlandShare + eugene, "disabled, full relief");
+
+  // Portland leaves taxable pensions out, so $60,000 of wages passes $20,000 whatever pays the $10,000 pension.
+  const retiree = seniors("single", [60_000], 3_000);
+  retiree.filingUnit.adults[0].annualQualifyingPension = 10_000;
+  const { incomeTax, city } = homeColumn(retiree);
+  assert.equal(incomeTax.status, "incomplete");
+  cents(city.amount, 50 * portlandShare + 60_000 * 0.0044 * eugeneShare, "open pension");
+});
+
 test("all 50 non-Oregon jurisdictions are byte-identical to baseline", () => {
   const fullBaseline = withoutOregonCity(data);
   const high = scenario("US-CA", "single", [300_000], { tenure: "owner" });
