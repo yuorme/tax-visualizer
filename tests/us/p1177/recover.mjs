@@ -410,6 +410,7 @@ cases["reload: the note keeps naming the calculated default"] = async t => {
   await holdReplies();
   await enter(wage("wages-1"), "40001");
   await enter(box("annualTaxableSpending"), "x");
+  assert.match(await bar.textContent(), /^\s*Annual taxable spending isn’t finished\. Finish/, "no totals, no value");
   await page.evaluate(() => window.calculate());
   await settled();
   assert.match(await bar.textContent(), /The totals still use \$9,70\d\./);
