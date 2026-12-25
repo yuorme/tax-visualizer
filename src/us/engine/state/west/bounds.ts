@@ -1,7 +1,7 @@
 import materiality from "../../../../../data/us/materiality.json" with { type: "json" };
 import { type FilingUnit, outsideWorkingAgeCoverage } from "../../../contracts/household.ts";
 import type { JurisdictionInputs } from "../../../contracts/stages.ts";
-import type { CoverageGap, Covered } from "../../../contracts/values.ts";
+import type { CoverageGap, Covered, Jurisdiction } from "../../../contracts/values.ts";
 import type { JurisdictionData } from "../../../data/schema.ts";
 import { number } from "../../federal/parameters.ts";
 import { westPensionType } from "../base/regions/w/retirement.ts";
@@ -47,6 +47,24 @@ export function westGrossBill(data: JurisdictionData, unit: FilingUnit, inputs: 
   if (program && unit.adults.some(a => a.age >= number(program.params, "transfer-age", "years"))) return bill;
 }
 
+/** Pensions without a classification, and Oregon federal pensions without their pre-October 1991 service. */
+export function openWestPensions(jurisdiction: Jurisdiction, adults: FilingUnit["adults"], inputs: JurisdictionInputs) {
+  return {
+    pension:
+      !inputs.ordinaryPrivatePension &&
+      adults.some(a => a.annualQualifyingPension && !westPensionType(a, jurisdiction)),
+    service:
+      jurisdiction === "US-OR" &&
+      adults.some(
+        a =>
+          a.orPension === "federal" &&
+          a.annualQualifyingPension &&
+          a.orPriorService !== 0 &&
+          (a.orPriorService === undefined || !a.orTotalService),
+      ),
+  };
+}
+
 // A filed election holds federal lines fixed. Household pricing also recomputes preliminary
 // withholding, Schedule A and the winning deduction. Both must compare signed results after credits.
 export function priceWestReturn<T>(
@@ -59,17 +77,7 @@ export function priceWestReturn<T>(
 ): Covered<T> {
   const { jurisdiction } = data;
   const { adults } = unit;
-  const pension =
-    !inputs.ordinaryPrivatePension && adults.some(a => a.annualQualifyingPension && !westPensionType(a, jurisdiction));
-  const service =
-    jurisdiction === "US-OR" &&
-    adults.some(
-      a =>
-        a.orPension === "federal" &&
-        a.annualQualifyingPension &&
-        a.orPriorService !== 0 &&
-        (a.orPriorService === undefined || !a.orTotalService),
-    );
+  const { pension, service } = openWestPensions(jurisdiction, adults, inputs);
   const bill = westGrossBill(data, unit, inputs);
   const common: JurisdictionInputs = {
     ...inputs,

@@ -354,6 +354,7 @@ function calculateBar(
   const workers = quantities.workers;
   const stateEvidence = programEvidence([...Object.values(data.incomeTax), data.housingCredits]);
   let incomeTax: Covered<ScoredElection>;
+  let orCity: TaxLine | undefined;
   if (workers.status === "incomplete") {
     incomeTax =
       householdCoverage.status === "incomplete"
@@ -440,6 +441,15 @@ function calculateBar(
         status: "incomplete",
         gaps: [...incomeGaps, ...(incomeTax.status === "incomplete" ? incomeTax.gaps : [])],
       };
+    if (jurisdiction === "US-OR" && incomeTax.status === "incomplete")
+      orCity = oregonIncompleteCityTax({
+        data,
+        federalData,
+        filingUnit,
+        workers: workers.value,
+        inputs,
+        price: (candidate, unit) => runElection(candidate, { ...scenario, filingUnit: unit }),
+      });
   }
   if (incomeTax.status === "complete") {
     const best = incomeTax.value;
@@ -527,30 +537,9 @@ function calculateBar(
       const { id } = line;
       if (line.independentOfReturn) continue;
       if (line.householdLocal || ((id === "county-income" || id === "city-income") && inputs.localAssumptions?.[id])) {
-        if (jurisdiction === "US-OR" && id === "city-income" && quantities.workers.status === "complete") {
-          const preserved = oregonIncompleteCityTax({
-            data,
-            filingUnit,
-            workers: quantities.workers.value,
-            inputs,
-            gaps: incomeTax.gaps,
-            price: candidate =>
-              selectElection({
-                scenario,
-                workers: quantities.workers.status === "complete" ? quantities.workers.value : [],
-                quantities,
-                jurisdictionInputs: candidate,
-                data,
-                federalData,
-                eligibleGeneralSalesTax,
-                localIncomeTax: decimalSum(...local.map(l => l.amount ?? 0)),
-                paymentEvidence: [...stateEvidence, ...local.flatMap(l => (l.status === "missing" ? [] : l.evidence))],
-              }),
-          });
-          if (preserved) {
-            lines[index] = preserved;
-            continue;
-          }
+        if (orCity && id === "city-income") {
+          lines[index] = orCity;
+          continue;
         }
         lines[index] = {
           kind: "tax",
