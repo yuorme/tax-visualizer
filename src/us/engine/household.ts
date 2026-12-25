@@ -537,7 +537,7 @@ function calculateBar(
       const { id } = line;
       if (line.independentOfReturn) continue;
       if (jurisdiction === "US-OR" && id === "city-income" && line.householdLocal && line.amount !== undefined) {
-        lines[index] = oregonUnfinishedCityLine(line, { data, federalData, filingUnit, quantities });
+        lines[index] = oregonUnfinishedCityLine(line, data);
         continue;
       }
       if (line.householdLocal || ((id === "county-income" || id === "city-income") && inputs.localAssumptions?.[id]))

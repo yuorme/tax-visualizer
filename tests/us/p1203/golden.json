@@ -336,9 +336,8 @@
       "status": "single",
       "ages": [68],
       "wages": [100000],
-      "city": 25.820791,
-      "subtotal": 8394.540791,
-      "note": false,
+      "city": 18.390158,
+      "subtotal": 8387.110158,
       "answers": [
         { "bill": 0, "city": 25.820791, "total": 27172.540791 },
         { "bill": 100000, "city": 25.820791, "total": 119269.540791 }
@@ -354,7 +353,6 @@
       "blankDisability": true,
       "city": 10.114587,
       "subtotal": 19621.334587,
-      "note": true,
       "answers": [
         { "bill": 0, "city": 24.975853, "total": 8287.195853 },
         { "bill": 15000, "city": 10.114587, "total": 22643.334587 }
@@ -371,12 +369,20 @@
       "blankDisability": true,
       "city": 10.114587,
       "subtotal": 17842.334587,
-      "note": true,
       "answers": [
         { "bill": 13221, "shares": [1000, 0], "disabled": false, "city": 24.975853, "total": 20946.195853 },
         { "bill": 13221, "shares": [500, 500], "disabled": false, "city": 24.975853, "total": 20946.195853 },
         { "bill": 13221, "shares": [0, 1000], "disabled": true, "city": 24.975853, "total": 20683.195853 }
       ]
+    },
+    {
+      "id": "single-24k-blank-bill",
+      "status": "single",
+      "ages": [68],
+      "wages": [24000],
+      "city": 0,
+      "subtotal": 2022.72,
+      "answers": [{ "bill": 0, "city": 0, "total": 3181.72 }]
     }
   ],
   "payments": [
@@ -419,5 +425,18 @@
       "city": 29.498822,
       "total": 36671.218822
     }
-  ]
+  ],
+  "openShares": {
+    "status": "married-filing-jointly",
+    "ages": [70, 67],
+    "wages": [96000, 0],
+    "bill": 40400,
+    "premium": 3000,
+    "city": 17.654551,
+    "subtotal": 48452.374551,
+    "answers": [
+      { "shares": [1500, 1500], "oregonTaxable": 48061, "city": 32.515818, "total": 56247.235818 },
+      { "shares": [15000, 15000], "oregonTaxable": 27917, "city": 17.654551, "total": 51814.374551 }
+    ]
+  }
 }

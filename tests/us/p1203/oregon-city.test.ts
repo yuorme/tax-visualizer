@@ -10,8 +10,8 @@ import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { calculateStateCredits } from "../../../src/us/engine/state/credits/index.ts";
 import { oregonLocal } from "../../../src/us/engine/state/credits/regions/w/oregon-local.ts";
 import { topicEstimate } from "../../../src/us/ui/topics/estimate.ts";
-import { fieldsFor } from "../../../src/us/ui/topics/fields.ts";
-import { viewSchema } from "../../../src/us/ui/topics/view.ts";
+import { applyTopicPending, fieldsFor } from "../../../src/us/ui/topics/fields.ts";
+import { type Topic, viewSchema } from "../../../src/us/ui/topics/view.ts";
 import { wageComparison } from "../../../src/us/ui/wages/estimate.ts";
 import golden from "./golden.json" with { type: "json" };
 
@@ -385,7 +385,7 @@ const cents = (actual: number | undefined, expected: number, label: string) =>
   assert.ok(actual !== undefined && Math.abs(actual - expected) < 1e-6, `${label}: ${actual} != ${expected}`);
 
 type Status = "single" | "head-of-household" | "married-filing-jointly";
-const cityNote = /Portland’s Arts Tax isn’t included yet/;
+const cityNote = /Portland’s Arts Tax, if owed, is added once the open questions are answered\./;
 
 /** Owners aged 68 with no premiums, spending or driving. A bill entered here is after relief. */
 function seniors(status: Status, wages: readonly number[], bill?: number, gifts = 0, ages = wages.map(() => 68)) {
@@ -398,8 +398,6 @@ function seniors(status: Status, wages: readonly number[], bill?: number, gifts 
   });
 }
 
-const oregonCity = (s: UsScenario) => homeColumn(s).city.amount ?? Number.NaN;
-
 function homeColumn(s: UsScenario) {
   const result = calculateHousehold(s, orCa).results.find(r => r.jurisdiction === "US-OR");
   assert.ok(result);
@@ -408,78 +406,66 @@ function homeColumn(s: UsScenario) {
   return { ...result, city };
 }
 
-test("an unfinished Oregon return keeps Eugene's tax, and Portland's only when no answer can avoid it", () => {
-  const { portlandShare, eugeneShare } = golden.weights;
-  const shown = (s: UsScenario, eugene: number, portland: number, note: boolean) => {
+test("an unfinished Oregon return holds Eugene's tax, never Portland's, and says so", () => {
+  const shown = (s: UsScenario, eugene: number) => {
     const { tax, city } = homeColumn(s);
     assert.ok(tax.status === "incomplete");
     assert.ok(!tax.gaps.some(g => g.path === "city-income"));
     assert.equal(city.status, "estimated");
     assert.equal(city.householdLocal, true);
-    cents(city.amount, portland * portlandShare + eugene * 0.0044 * eugeneShare, "city");
-    assert.equal(cityNote.test(lineAssumption(city) ?? ""), note);
+    cents(city.amount, eugene * 0.0044 * golden.weights.eugeneShare, "city");
+    assert.match(lineAssumption(city) ?? "", cityNote);
+    assert.match(lineAssumption(city) ?? "", /14\.86% of Oregon residents/);
+    assert.ok(city.evidence.some(e => e.sources.includes("p1203-or-pcc-6-10")));
   };
-  const disability = scenario("US-OR", "single", [60_000], { tenure: "owner" });
-  delete disability.filingUnit.adults[0].orSevereDisability;
-  shown(disability, 58_328, 0, true);
   const retired = scenario("US-OR", "single", [0], { tenure: "owner", ages: [68], pension: 30_000 });
-  shown(retired, 0, 0, false);
-  // Wages alone settle these: $20,000 single is at the limit, not above it.
-  shown(seniors("single", [20_000]), 0, 0, false);
-  shown(seniors("single", [20_001]), 0, 0, true);
+  shown(retired, 0);
+  for (const wages of [24_000, 60_000, 100_000, 1_000_000])
+    shown(seniors("single", [wages]), wages > 32_344 ? wages : 0);
+  shown(seniors("married-filing-jointly", [500_000, 500_000]), 1_000_000);
 
-  // A single owner's lowest income is wages less $40,400 of property and local tax and $8,750 of federal tax.
-  const single = (wages: number, change?: (s: UsScenario) => void) => {
-    const s = seniors("single", [wages]);
-    change?.(s);
-    return s;
-  };
-  shown(single(69_150), 69_150, 0, true);
-  shown(single(69_151), 69_151, 50, false);
-  shown(
-    single(69_151, s => (s.household.annualMortgageInterest = 1)),
-    69_151,
-    0,
-    true,
-  );
-  shown(
-    single(69_151, s => (s.household.annualCharitableGifts = 1)),
-    69_151,
-    0,
-    true,
-  );
-  // Medical costs count twice: on Schedule OR-A and in the older adults' subtraction.
-  const medical = (wages: number) => single(wages, s => (s.household.annualUnreimbursedMedical = 1_000));
-  shown(medical(71_150), 71_150, 0, true);
-  shown(medical(71_151), 71_151, 50, false);
-  const premium = (wages: number) =>
-    single(wages, s =>
-      Object.assign(s.filingUnit.adults[0], { annualHealthPremium: 1_000, healthPremiumTreatment: "after-tax" }),
-    );
-  shown(premium(71_150), 71_150, 0, true);
-  shown(premium(71_151), 71_151, 50, false);
-  const share = (wages: number) => single(wages, s => (s.filingUnit.adults[0].orMedical = 1_000));
-  shown(share(71_150), 71_150, 0, true);
-  shown(share(71_151), 71_151, 50, false);
-  const repaid = single(100_000, s => {
-    s.filingUnit.adults[0].socialSecurityBenefits = { gross: 0, taxable: 0, nontaxable: -5_000 };
-    s.filingUnit.excessBenefitRepayment = { includedInPriorIncome: 5_000 };
-  });
-  shown(repaid, 100_000, 0, true);
-  // $40,000 plus $2,840 for one dependent.
-  const parent = (wages: number) =>
-    scenario("US-OR", "head-of-household", [wages], {
-      tenure: "owner",
-      children: 1,
-      ages: [68],
-      healthPremium: [0],
-      household: { annualTaxableSpending: 0, annualMiles: 0 },
-    });
-  shown(parent(91_990), 91_990, 0, true);
-  shown(parent(91_991), 91_991, 50, false);
+  // A finished return, blank disability included (#1164 assumes No), never carries the note.
+  const single = seniors("single", [60_000], 0);
+  delete single.filingUnit.adults[0].orSevereDisability;
+  const finished = homeColumn(single);
+  assert.equal(finished.tax.status, "complete");
+  assert.doesNotMatch(lineAssumption(finished.city) ?? "", cityNote);
+  const { portlandShare, eugeneShare } = golden.weights;
+  cents(finished.city.amount, 50 * portlandShare + 60_000 * 0.0044 * eugeneShare, "finished");
+
+  // An entered rate is the visitor's own answer. It stays, without the note.
+  const entered = seniors("single", [60_000]);
+  entered.homeOverrides = { home: "US-OR", year: 2026, cityEffectivePercentOfGross: 1 };
+  const own = homeColumn(entered);
+  assert.equal(own.tax.status, "incomplete");
+  assert.equal(own.city.amount, 600);
+  assert.equal(lineAssumption(own.city), undefined);
 });
 
-test("golden: an unfinished return never shows more city tax than its answers allow", () => {
+test("golden: medical shares left open in the editor can't lower the city line", () => {
+  // With no household total, the shares set it: $3,000 of premiums alone, or $27,000 on top of them.
+  const row = golden.openShares;
+  const s = seniors(row.status as Status, row.wages, row.bill, 0, row.ages);
+  Object.assign(s.filingUnit.adults[0], { annualHealthPremium: row.premium, healthPremiumTreatment: "after-tax" });
+  const set = (topic: Topic, answers: Record<string, string>) =>
+    applyTopicPending(topic, s, viewSchema.parse({}), new Map(Object.entries(answers)));
+  assert.equal(s.household.annualUnreimbursedMedical, undefined);
+  const open = homeColumn(s);
+  assert.equal(open.tax.status, "incomplete");
+  cents(open.city.amount, row.city, "open city");
+  cents(open.tax.knownTaxSubtotal, row.subtotal, "open subtotal");
+  assert.match(lineAssumption(open.city) ?? "", cityNote);
+  for (const answer of row.answers) {
+    set("Household", { "orMedical-1": `${answer.shares[0]}`, "orMedical-2": `${answer.shares[1]}` });
+    const { city, tax } = homeColumn(s);
+    assert.equal(tax.status, "complete");
+    assert.equal(oregonResult(s).incomeTax.value.stateReturn.bases[0].taxableIncome, answer.oregonTaxable);
+    cents(city.amount, answer.city, `city at ${answer.shares}`);
+    cents(tax.knownTaxSubtotal, answer.total, `total at ${answer.shares}`);
+  }
+});
+
+test("golden: an unfinished return holds Eugene's tax and its answers give the exact total", () => {
   for (const row of golden.unanswered) {
     const build = (bill?: number, relief = true) => {
       const s = seniors(row.status as Status, row.wages, bill, 0, row.ages);
@@ -493,7 +479,7 @@ test("golden: an unfinished return never shows more city tax than its answers al
     assert.equal(tax.status, "incomplete", row.id);
     cents(tax.knownTaxSubtotal, row.subtotal, `${row.id} subtotal`);
     cents(city.amount, row.city, row.id);
-    assert.equal(cityNote.test(lineAssumption(city) ?? ""), row.note, row.id);
+    assert.match(lineAssumption(city) ?? "", cityNote, row.id);
     assert.equal(incomeTax.status, "incomplete");
     if (row.bill === undefined) assert.ok(incomeTax.gaps.some(g => g.path === "annualPropertyBill"));
     for (const answer of row.answers) {
@@ -531,26 +517,97 @@ test("golden: Eugene is withheld before the Oregon return and Portland's payment
   }
 });
 
-test("the known part never exceeds the smallest city tax over 41 bills", () => {
-  let below = 0;
-  let equal = 0;
-  for (const status of ["single", "married-filing-jointly"] as const)
-    for (let wages = 24_000; wages <= 108_000; wages += 6_000) {
-      const pay = status === "single" ? [wages] : [wages, 0];
-      const known = homeColumn(seniors(status, pay)).city.amount ?? Number.POSITIVE_INFINITY;
-      const answers = Array.from(
-        { length: 41 },
-        (_, i) => homeColumn(seniors(status, pay, i * 1_010)).city.amount ?? Number.NaN,
+test("300 random unfinished households show Eugene's tax, at most $14.86 below the smallest finished one", () => {
+  let state = 1203;
+  const random = () => {
+    state = (Math.imul(state, 1_664_525) + 1_013_904_223) >>> 0;
+    return state / 2 ** 32;
+  };
+  const pick = <T>(options: readonly T[]) => options[Math.floor(random() * options.length)];
+  const oregon = { ...data, jurisdictions: [orData] };
+  const city = (s: UsScenario) => {
+    const { tax } = calculateHousehold(s, oregon).results[0];
+    const amount = tax.lines.find(l => l.id === "city-income")?.amount;
+    assert.ok(amount !== undefined);
+    return { amount, complete: tax.status === "complete" };
+  };
+  const { portlandShare, eugeneShare } = golden.weights;
+  const seen = { equal: 0, single: 0, couple: 0 };
+  for (let checked = 0, tries = 0; checked < 300; tries++) {
+    assert.ok(tries < 600, "too few unfinished households");
+    const status = pick(["single", "married-filing-jointly", "head-of-household"] as const);
+    const joint = status === "married-filing-jointly";
+    const wage = () => (random() < 0.1 ? 0 : Math.round(20_000 + random() ** 2 * 130_000));
+    const wages = joint ? [wage(), pick([0, wage()])] : [wage()];
+    const pension = pick([0, 0, 1, 20_000]);
+    const premium = pick([0, 0, 3_000]);
+    const treatment = pick(["section125", "after-tax"] as const);
+    const deferral = pick([0, 0, 4_000]);
+    const blank = { bill: random() < 0.6, medical: random() < 0.5, pension: random() < 0.5 };
+    const household = {
+      annualTaxableSpending: 0,
+      annualMiles: 0,
+      annualCharitableGifts: pick([0, 0, 2_000, 10_000]),
+      annualMortgageInterest: pick([0, 0, 8_000]),
+      annualUnreimbursedMedical: pick([undefined, 0, 1_000, 12_000]),
+    };
+    const ages = wages.map(() => pick([66, 68, 75]));
+    const children = status === "head-of-household" ? 1 : 0;
+    const build = (answer?: { bill: number; shares: number; pension: "ordinary" | "federal" | "railroad" }) => {
+      const bill = answer?.bill ?? (blank.bill ? undefined : 6_000);
+      const s = seniors(status, wages, bill, 0, ages);
+      s.household = { ...s.household, ...household };
+      if (children) s.filingUnit.dependents = scenario("US-OR", status, wages, { children }).filingUnit.dependents;
+      const total = (household.annualUnreimbursedMedical ?? 0) + (treatment === "after-tax" ? premium : 0);
+      s.filingUnit.adults.forEach((a, i) => {
+        a.annualHealthPremium = i === 0 && a.grossAnnualWages ? premium : 0;
+        a.healthPremiumTreatment = treatment;
+        if (a.grossAnnualWages) a.traditional401kAnnual = deferral;
+        // Shares may leave a remainder but can't pass an entered total. With no total they set it.
+        const known = household.annualUnreimbursedMedical !== undefined;
+        if (answer) a.orMedical = known ? Math.floor((total * answer.shares) / wages.length) : answer.shares * 15_000;
+        else if (!blank.medical) a.orMedical = 0;
+        if (i === 0 && pension) {
+          a.annualQualifyingPension = pension;
+          if (answer || !blank.pension) a.orPension = answer?.pension ?? "ordinary";
+          if (a.orPension === "federal") Object.assign(a, { orPriorService: 120, orTotalService: 360 });
+        }
+      });
+      return s;
+    };
+    const known = city(build());
+    if (known.complete) continue;
+    let eugene = 0;
+    wages.forEach((gross, i) => {
+      const subject = gross && gross - deferral - (i === 0 && treatment === "section125" ? premium : 0);
+      eugene += subject * 0.0044 * eugeneShare * ((gross > 31_304 ? 0.5 : 0) + (gross > 32_344 ? 0.5 : 0));
+    });
+    const label = JSON.stringify({ status, wages, ages, pension, premium, treatment, deferral, blank, household });
+    cents(known.amount, eugene, label);
+    const portland = (joint ? 100 : 50) * portlandShare;
+    let least = Number.POSITIVE_INFINITY;
+    for (let i = 0; i < 6; i++) {
+      const bill = blank.bill ? pick([0, 3_000, 6_000, 15_000, 40_400]) : 6_000;
+      const answer = city(
+        build({ bill, shares: pick([0, 0.4, 1]), pension: pick(["ordinary", "federal", "railroad"]) }),
       );
-      const least = Math.min(...answers);
-      assert.ok(known <= least + 1e-9, `${status} ${wages}: ${known} > ${least}`);
-      if (known < least - 1e-9) below++;
-      else equal++;
+      if (!answer.complete) continue;
+      // Portland's tax is all or nothing, so a finished line is one of two amounts.
+      const added = answer.amount - eugene;
+      assert.ok(Math.abs(added) < 1e-6 || Math.abs(added - portland) < 1e-6, `${label}: ${added}`);
+      least = Math.min(least, answer.amount);
     }
-  assert.ok(below && equal);
+    if (least === Number.POSITIVE_INFINITY) continue;
+    checked++;
+    assert.ok(known.amount <= least + 1e-9, `${label}: ${known.amount} > ${least}`);
+    assert.ok(least - known.amount <= 14.8613, `${label}: ${least - known.amount} low`);
+    if (least - known.amount < 1e-6) seen.equal++;
+    else seen[joint ? "couple" : "single"]++;
+  }
+  assert.ok(seen.equal && seen.single && seen.couple, JSON.stringify(seen));
 });
 
-test("sales tax elected between two bills cannot put Portland's tax in the known part", () => {
+test("a bill that elects sales tax can owe Portland's tax between two that don't", () => {
   // Net bills of $0, $3,000 and $13,000 elect standard, sales and income tax federally: city $6.07, $13.50, $6.07.
   for (const spending of [245_000, 243_000]) {
     const build = (bill: number, relief: boolean) =>
@@ -567,10 +624,15 @@ test("sales tax elected between two bills cannot put Portland's tax in the known
           countyEffectivePercentOfGross: 37,
         },
       });
-    const least = Math.min(...[0, 3_000, 13_000].map(bill => oregonCity(build(bill, true))));
     const eugene = 33_000 * 0.0044 * golden.weights.eugeneShare;
-    cents(least, eugene, `${spending}`);
-    cents(homeColumn(build(13_000, false)).city.amount, eugene, `${spending} open`);
+    const portland = 50 * golden.weights.portlandShare;
+    [0, portland, 0].forEach((added, i) => {
+      cents(homeColumn(build([0, 3_000, 13_000][i], true)).city.amount, eugene + added, `${spending} bill ${i}`);
+    });
+    const open = homeColumn(build(13_000, false));
+    assert.equal(open.tax.status, "incomplete");
+    cents(open.city.amount, eugene, `${spending} open`);
+    assert.match(lineAssumption(open.city) ?? "", cityNote);
   }
 });
 
