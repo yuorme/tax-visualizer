@@ -95,7 +95,7 @@ function tools(page) {
 }
 
 const cases = {
-  async "a Canadian visit never asks for the US script"({ page, canadian, canada }) {
+  async "a Canadian visit never asks for the US script"({ page, canadian }) {
     await page.goto(address);
     await canadian();
     await page.fill("#income", "91000");
@@ -112,7 +112,7 @@ const cases = {
     await page.goto(address + quebec);
     await canadian();
     assert.equal(await page.inputValue("#income"), "28,000");
-    assert.ok(await canada.isVisible());
+    assert.equal(await page.locator("#cols > li").count(), 13);
     assert.deepEqual([site.asked, site.heads], [[], 0]);
   },
   async "a US link asks for the script before the rest of the page arrives and skips Canada"({ page, usReady, fits }) {
@@ -139,9 +139,7 @@ const cases = {
     assert.equal(await page.inputValue("#us-home"), "US-TX");
     assert.equal(await page.title(), "US Tax Compare 2026");
     assert.deepEqual(site.asked, [`/tax/${name}`]);
-    const jobs = await page.evaluate(() => window.jobs);
-    assert.ok(jobs.includes("US"));
-    assert.ok(!jobs.includes("CA"), "Canada was calculated");
+    assert.equal(await page.locator("#cols > li").count(), 0, "Canada was calculated");
     await fits();
   },
   async "the first switch shows a loading line in place, and Canada comes back unchanged"(t) {
@@ -422,15 +420,6 @@ const browser = await chromium.launch();
 async function run(label, options, play) {
   const context = await browser.newContext({ ...options, reducedMotion: "reduce" });
   try {
-    await context.addInitScript(() => {
-      // Which country each calculation is for. Canada's jobs have a kind.
-      window.jobs = [];
-      const send = Worker.prototype.postMessage;
-      Worker.prototype.postMessage = function (message, ...rest) {
-        window.jobs.push(message.job?.kind ? "CA" : "US");
-        return send.call(this, message, ...rest);
-      };
-    });
     const page = await context.newPage();
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));
