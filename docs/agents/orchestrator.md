@@ -41,11 +41,12 @@ Dispatching:
   Link the [US engine checklist](us-engine.md) in every US engine coder brief. Give each review its own scratch
   directory outside the worktree. Take counts and ranges from the repo or issue ([M8](../retros/milestone-8.md)).
 - Reserve `rev-codex` for one Codex review here. Other sessions and concurrent reviews use temporary detached worktrees.
-- Give reviewers the diff, issue, sources and prior findings for delta reviews. Omit the author's fix narrative.
-  Ask them to assume the change is wrong and find a counterexample, such as a household with a wrong result.
-  Paired and experiment briefs differ only in one line naming model, effort and whether merge requires the verdict,
-  plus the prompt under test in an A/B. Give tool-independent advice on avoiding timeouts, reading only summaries,
-  keeping scratch files outside the worktree and leaving tracked files untouched.
+- Before each review, fetch and run `git merge-tree --write-tree origin/<PR base> <head>`. Resolve any conflict first
+  ([M12](../retros/milestone-12-part-7.md)). Give reviewers the diff, issue, sources and prior findings for delta
+  reviews. Omit the author's fix narrative. Ask them to assume the change is wrong and find a counterexample, such
+  as a household with a wrong result. Paired and experiment briefs differ only in one line naming model, effort and
+  whether merge requires the verdict, plus the prompt under test in an A/B. Give tool-independent advice on avoiding
+  timeouts, reading only summaries, keeping scratch files outside the worktree and leaving tracked files untouched.
   Leave validation to the [CI rule in reviewer.md](reviewer.md) and omit `npm ci` and full `check:auto` instructions.
   Coders follow [coder.md](coder.md) for first-round and fix-round checks.
   Tag every arm of every paired review at dispatch ([tags](experimenter.md#reconcile-and-record)), under the open
