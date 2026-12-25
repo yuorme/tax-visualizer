@@ -309,6 +309,12 @@ function pitCgRecipients(unit: UsScenario["filingUnit"]) {
     }));
 }
 
+/** The id of the person whose New Mexico care a field holds. */
+export function pitCgPerson(id: string, unit: UsScenario["filingUnit"]) {
+  const n = /^nm(?:Days|Fee|Age)-(\d+)/.exec(id)?.[1];
+  return n && pitCgRecipients(unit).find(person => person.n === Number(n))?.id;
+}
+
 /** The same person's field after the roster changes. Undefined once that person has left. */
 export function pitCgFieldId(id: string, from: UsScenario["filingUnit"], to: UsScenario["filingUnit"]) {
   const [, kind, n, row] = /^(nm(?:Days|Fee|Age)-)(\d+)(.*)$/.exec(id) ?? [];
@@ -403,7 +409,7 @@ export function showsState(home: UsScenario["home"], view: TopicView, state: UsS
   return chart?.some(code => code === state) ?? false;
 }
 
-export function showsComparisonBill(s: UsScenario, view: TopicView, state: UsScenario["home"]) {
+function showsComparisonBill(s: UsScenario, view: TopicView, state: UsScenario["home"]) {
   return s.tenure === "owner" && s.home !== state && showsState(s.home, view, state);
 }
 
@@ -3708,6 +3714,16 @@ export function applyTopicPending(
     }
     if (ssTouched) validateCombinedSocialSecurity(s.filingUnit.adults, pending, limits?.socialSecurityMaxTaxableRate);
   }
+  const apply = ({ id, set }: TopicField, text: string) => {
+    try {
+      set?.(text);
+    } catch (error) {
+      if (error instanceof FieldError) throw error;
+      throw new FieldError(id, error instanceof Error ? error.message : "Check the household entries.");
+    }
+  };
+  /** Linked boxes can limit each other, so a refused one is tried again once the others are in. */
+  const again: [TopicField, string][] = [];
   for (const field of fields) {
     if (ssFieldIds.has(field.id)) continue;
     if (field.id.startsWith("annualQualifyingPension-") && pending.has(field.id)) {
@@ -3759,12 +3775,12 @@ export function applyTopicPending(
     )
       continue;
     try {
-      field.set?.(text);
-    } catch (error) {
-      if (error instanceof FieldError) throw error;
-      throw new FieldError(field.id, error instanceof Error ? error.message : "Check the household entries.");
+      apply(field, text);
+    } catch {
+      again.push([field, text]);
     }
   }
+  for (const [field, text] of again) apply(field, text);
   if (
     topic === "Home" &&
     s.homeOverrides?.dcScheduleH &&

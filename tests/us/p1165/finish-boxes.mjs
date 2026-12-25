@@ -80,6 +80,8 @@ function tools(page) {
       return /\$[\d,]+/.exec(await column.getAttribute("aria-label"))[0];
     },
     async open(scenario, view) {
+      // Unfinished work comes back with the household it belongs to.
+      if (await page.locator("#us-undo").count()) await page.click("#us-undo");
       await page.goto("about:blank");
       await page.goto(address(scenario, view));
       await page.locator("#us-region-plot .us-bar-code").first().waitFor();
@@ -95,7 +97,7 @@ function tools(page) {
         }),
         "the reason is at the box",
       );
-      assert.ok(await page.locator("#copy-link").isDisabled(), "a refused household can't be copied");
+      assert.match(await page.locator("#us-unfinished").textContent(), /isn’t finished/);
     },
   };
 }
@@ -225,8 +227,9 @@ const cases = {
       const session = await context.newCDPSession(page);
       await session.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [point] });
       await page.evaluate(() => window.calculate());
-      await Promise.all([settled(page), page.waitForTimeout(300)]);
+      await page.waitForTimeout(300);
       await session.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+      await settled(page);
       for (const read of [draft, saved]) {
         const { adults, dependents } = (await read()).filingUnit;
         assert.deepEqual([adults[0].grossAnnualWages, adults[0].age], [31000, 36]);
@@ -270,7 +273,7 @@ const cases = {
     assert.equal((await draft()).filingUnit.adults[0].grossAnnualWages, 52001);
     assert.equal(await page.evaluate(() => document.activeElement.id), "us-age-1");
   },
-  async "a region switch rejects 2,300 instead of saving 2"({ box, open, region, draft, bar }) {
+  async "a region switch rejects 2,300 instead of saving 2"({ page, box, open, region, draft, bar }) {
     await open(nevada, west("Home"));
     assert.equal(await bar("NM"), "$8,691");
     const bill = box("nmComparisonPropertyBill");
@@ -278,8 +281,14 @@ const cases = {
     await bill.press("ControlOrMeta+a");
     await bill.pressSequentially("2,300");
     await region("Northeast").click();
-    assert.ok(await region("Northeast").isChecked());
+    // The region is locked until the bill is finished or undone, and the last finished totals stay.
+    assert.ok(await region("Northeast").isDisabled());
+    assert.ok(await region("West").isChecked());
     assert.equal((await draft()).nmComparisonPropertyBill, 3300);
+    assert.equal(await bar("NM"), "$8,691");
+    assert.equal(await bill.inputValue(), "2,300");
+    await page.click("#us-undo");
+    await region("Northeast").click();
     await region("West").click();
     assert.equal(await bar("NM"), "$8,691");
     assert.equal(await bill.inputValue(), "3300");
@@ -323,7 +332,12 @@ const cases = {
     const [adult] = (await draft()).filingUnit.adults;
     assert.deepEqual([adult.grossAnnualWages, adult.eligibleSsn], [41000, false]);
   },
-  async "Copy counts the open box first, and does nothing when it is refused"({ page, wages, open, refusedAt }) {
+  async "Copy counts the open box first, and shares the last finished household when it is refused"({
+    page,
+    wages,
+    open,
+    refusedAt,
+  }) {
     await open(nevada);
     await page.evaluate(() => {
       navigator.clipboard.writeText = async copied => {
@@ -347,7 +361,8 @@ const cases = {
     });
     await retype("42,00");
     await refusedAt(wages, /Enter/);
-    assert.equal(await page.evaluate(() => window.copied), undefined);
+    await page.waitForFunction(() => window.copied);
+    assert.equal(await page.evaluate(() => window.copied), link.href);
   },
   async "typing in an empty box and erasing it answers nothing"({ box, open, draft }) {
     const unanswered = structuredClone(parent);
@@ -397,7 +412,9 @@ const cases = {
     await box("nmDays-2-1").fill("360");
     await box("nmDays-2-1").blur();
     assert.equal(await box("nmDays-2-1").getAttribute("aria-invalid"), "true");
-    // Removing the second dependent moves the other child up from row 3 to row 2.
+    // Removing the second dependent moves the other child up from row 3 to row 2. It is locked while the days are refused.
+    assert.ok(await page.locator("#us-count").isDisabled());
+    await page.click("#us-undo");
     await page.locator("#us-count").fill("1");
     await page.locator("#us-count").blur();
     assert.equal(await error.count(), 0);
@@ -457,7 +474,7 @@ const cases = {
     assert.equal(await page.evaluate(() => location.hash), before);
     assert.equal((await draft()).filingUnit.nmPitRc.qualifyingCare["dependent-2"], undefined);
   },
-  async "reload keeps the last finished household"({ page, wages, open, draft }) {
+  async "a reload counts nothing that was still being typed"({ page, wages, open, draft }) {
     await open(nevada);
     await wages.fill("45000");
     await wages.blur();
@@ -466,9 +483,10 @@ const cases = {
     await page.reload();
     await page.locator("#us-region-plot .us-bar-code").first().waitFor();
     assert.equal((await draft()).filingUnit.adults[0].grossAnnualWages, 45000);
-    assert.equal(await wages.inputValue(), "45,000");
+    assert.equal(await wages.inputValue(), "45,0009");
     await page.locator("#us-ssn-1").click();
     assert.equal((await draft()).filingUnit.adults[0].grossAnnualWages, 45000);
+    assert.equal(await wages.getAttribute("aria-invalid"), "true");
   },
   async "Back opens the earlier household and copying opens the same one"({ page, wages, open, draft, total }) {
     await open(nevada);
@@ -650,7 +668,7 @@ const cases = {
     await press(page, page.getByRole("button", { name: "Show care person 3", exact: true }));
     assert.equal(await page.evaluate(() => document.activeElement.value), "800");
   },
-  async "the reason moves to the earner who is still wrong"({ page, box, wages, open, error, refusedAt, draft }) {
+  async "the reason stays with the earner who is wrong"({ page, box, wages, open, error, refusedAt, draft }) {
     const couple = structuredClone(nevada);
     couple.home = "US-IN";
     delete couple.nmComparisonPropertyBill;
@@ -674,16 +692,15 @@ const cases = {
       await open(couple, { topic: "Retirement", advanced: ["Retirement"], units: "us" });
       await enter(military(one), "12000");
       await refusedAt(military(one), reason);
-      // Another valid entry for the same earner isn't the reason.
-      await enter(page.locator(`#us-age-${one}`), "71");
+      // Nothing else can be the reason, because the other earner's boxes and the wage form are locked.
+      for (const other of [page.locator(`#us-age-${one}`), military(two), wages]) assert.ok(await other.isDisabled());
+      await enter(military(one), String(one === 1 ? 1000 : 5000));
+      assert.equal(await error.count(), 0);
+      assert.equal(await military(one).getAttribute("aria-invalid"), null);
+      assert.doesNotMatch(await military(one).getAttribute("aria-describedby"), /error/);
       await enter(military(two), "13000");
-      await enter(wages, "41000");
-      await refusedAt(military(1), reason);
-      await enter(military(1), "1000");
-      await refusedAt(military(2), reason);
-      assert.equal(await military(1).getAttribute("aria-invalid"), null);
-      assert.doesNotMatch(await military(1).getAttribute("aria-describedby"), /error/);
-      await enter(military(2), "5000");
+      await refusedAt(military(two), reason);
+      await enter(military(two), String(two === 1 ? 1000 : 5000));
       assert.equal(await error.count(), 0);
       assert.deepEqual(
         (await draft()).filingUnit.adults.map(a => a.inPension.military),
@@ -913,16 +930,15 @@ const cases = {
     await page.reload();
     assert.equal(await total(), amount);
   },
-  async "a move that is refused drops nothing"({ page, box, wages, open, draft }) {
+  async "a move waits for a refused box and drops nothing"({ page, box, wages, open, draft }) {
     const owner = structuredClone(nevada);
     owner.homeOverrides = { home: "US-NV", year: 2026, annualPropertyBill: 4000 };
     await open(owner, west("Home"));
     const before = await draft();
     await retype(wages, "42,00");
     await page.keyboard.press("Tab");
-    await page.selectOption("#us-home", "US-TX");
+    assert.ok(await page.locator("#us-home").isDisabled());
     assert.deepEqual(await draft(), before);
-    await page.selectOption("#us-home", "US-NV");
     await retype(wages, "40000");
     await page.keyboard.press("Tab");
     assert.deepEqual(await draft(), before);
@@ -1023,9 +1039,10 @@ const cases = {
     await open(family, view);
     await retype(page.locator("#us-count"), "2");
     await press(page, box("care-incapable-2"), 2);
-    assert.deepEqual(await people(), persons.slice(1));
-    // Once the wages are right, their reason goes and this box moves up between the clicks. A page that fits its window
-    // can't scroll to keep it in place.
+    // Both clicks reach the same person's box. Ticking and unticking it says No.
+    assert.deepEqual(await people(), [{ ...persons[1], incapableOfSelfCare: false }, persons[2]]);
+    // Once the wages are right, their reason goes and this locked box moves up. A page that fits its window can't scroll
+    // to keep it in place. The first click unlocks and focuses the box, and its arrow works from the second.
     const size = page.viewportSize();
     for (const height of [size.height, 9000]) {
       await page.setViewportSize({ ...size, height });
@@ -1036,7 +1053,8 @@ const cases = {
       await retype(page.locator("#us-wages-1"), "31000");
       const { x, y } = await arrowAt(page.locator("#us-count"), true);
       await page.mouse.click(x, y, { clickCount: 2 });
-      assert.equal(await page.locator("#us-count").inputValue(), "5");
+      assert.equal(await page.locator("#us-count").inputValue(), "4", `${height} px tall`);
+      assert.equal((await draft()).filingUnit.adults[0].grossAnnualWages, 31000);
     }
     await page.setViewportSize(size);
   },

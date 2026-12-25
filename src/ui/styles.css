@@ -2689,6 +2689,7 @@ body[data-calculating="true"] :is(.benchmarks strong, #pin-scores, #credit-notic
   }
   .mast-actions {
     flex: none;
+    max-width: 100%;
     flex-wrap: nowrap;
     justify-content: flex-start;
     gap: 4px;
