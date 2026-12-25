@@ -56,18 +56,9 @@ export const ordinaryOwnerBill = Symbol("ordinary owner bill");
 export type OwnerScenario = UsScenario & { [ordinaryOwnerBill]?: true };
 
 export function typicalSeniorHome(scenario: UsScenario, jurisdiction: Jurisdiction): UsScenario | undefined {
-  const { adults } = scenario.filingUnit;
-  const oldest = Math.max(...adults.map(a => a.age));
-  const { from, through } = residences.ownerAgeAtYearEnd;
-  if (
-    oldest < from ||
-    oldest > through ||
-    adults.some(a => a.legallyBlind) ||
-    scenario.household.homeValue !== undefined ||
-    !parcels[jurisdiction]
-  )
-    return;
-  return { ...scenario, seniorResidence: "launch-2026" };
+  if (scenario.household.homeValue !== undefined) return;
+  const example: UsScenario = { ...scenario, seniorResidence: "launch-2026" };
+  return assumedOwnerResidence(example, jurisdiction, true) ? example : undefined;
 }
 
 // The pinned Kansas worksheet describes its household's zero receipt alongside the parcel.
@@ -88,15 +79,16 @@ export function assumedSeniorResidence(scenario: ExampleScenario, jurisdiction: 
 
 // The assumed rolls require a senior who could have qualified in 2025 and use Manchester's 65–74 band.
 // Blind claimants need their own exemption facts, including the Nevada allocation.
-export function assumedOwnerResidence(scenario: UsScenario, jurisdiction: Jurisdiction) {
+export function assumedOwnerResidence(scenario: UsScenario, jurisdiction: Jurisdiction, typical = false) {
   const { adults } = scenario.filingUnit;
   const oldest = Math.max(...adults.map(a => a.age));
   const { from, through } = residences.ownerAgeAtYearEnd;
-  // Delaware's current-year school credit is tested separately from the parcel.
+  // Only an explicit example can claim an exception below the typical age band.
   const eligible =
-    jurisdiction === "US-DE" ||
     oldest >= from ||
-    (jurisdiction === "US-WV" && adults.some(a => a.wvDisabled || a.januaryFirstBirthday));
+    (!typical &&
+      (jurisdiction === "US-DE" ||
+        (jurisdiction === "US-WV" && adults.some(a => a.wvDisabled || a.januaryFirstBirthday))));
   return eligible && oldest <= through && !adults.some(a => a.legallyBlind)
     ? assumedSeniorResidence(scenario, jurisdiction)
     : undefined;
