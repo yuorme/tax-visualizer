@@ -69,7 +69,8 @@ function once<T>(answer: (box: Box) => T) {
 }
 export const ownerOf = once(box => box.split("/").find(isName));
 const rowOf = once(box => /^.*?\/r\d+(?=\/|$)/.exec(box)?.[0]);
-const isIn = (box: Box, section: Box) => box === section || box.startsWith(`${section}/`);
+const isIn = (box: Box, section: Box) =>
+  box.startsWith(section) && (box.length === section.length || box[section.length] === "/");
 const above = (box: Box) => box.slice(0, box.lastIndexOf("/"));
 const nameOf = (box: Box) => box.slice(box.lastIndexOf("/") + 1);
 
@@ -241,6 +242,8 @@ const isWithin =
 /** Takes answers out of the household, and everything that ends with them. What was typed together stays. */
 class Ending {
   causes: Cause[] = [];
+  /** Everybody who left. A filed form still names them, but nothing unfinished does. */
+  gone = new Set<string>();
   constructor(
     readonly saved: Saved,
     readonly seen: Set<string>,
@@ -276,7 +279,7 @@ const heirs: Record<Box, Box> = {
 };
 
 /** Forget what was typed about something that has gone. */
-function forget(model: Model, causes: Cause[], gone: (box: Box) => boolean = () => false) {
+function forget(model: Model, causes: Cause[], gone: (box: Box) => boolean) {
   for (const [group, { text, typed }] of model.open) {
     const row = group.startsWith("row ") ? group.slice("row ".length) : undefined;
     const isGone = (box: Box, words: string) => gone(box) || causes.some(cause => cause(box, words).length);
@@ -304,9 +307,9 @@ function put(saved: Saved, box: Box, value: Value | undefined) {
     else if (!others.includes(nameOf(box))) answers.set(list, [...others, nameOf(box)]);
     return;
   }
-  // A whole section replaces its parts, and a part replaces an answer for the whole.
+  // A whole section replaces its parts, and an answer inside it replaces one for the whole.
   for (const other of [...answers.keys()])
-    if (other !== box && (isIn(other, box) || isIn(box, other))) answers.delete(other);
+    if (other !== box && (isIn(other, box) || (value !== undefined && isIn(box, other)))) answers.delete(other);
   if (value === undefined) answers.delete(box);
   else answers.set(box, value);
 }
@@ -420,8 +423,13 @@ function accepted(model: Model, group: string, { text, typed }: Open): { saved: 
   }
   return model.holds(saved) ? { saved, ending } : undefined;
 }
-/** A row without answers is no row. */
-function closeUp({ rows, answers }: Saved) {
+/** A row without answers is no row, and an unknown share of nothing is no answer. */
+function closeUp({ rows, answers, adults }: Saved) {
+  for (const person of adults) {
+    const pay = ["annualQualifyingPension", "njGrossPension"].some(name => answers.get(`${adult(person)}/${name}`));
+    const taxable = `${adult(person)}/njTaxablePension`;
+    if (!pay && answers.get(taxable) === "unclassified") answers.delete(taxable);
+  }
   for (const [list, names] of rows) {
     const isKept = (name: string) => [...answers.keys()].some(box => isIn(box, `${list}/${name}`));
     rows.set(list, names.filter(isKept));
@@ -557,7 +565,7 @@ function change(model: Model, edit: (saved: Saved, ending: Ending) => void, gone
   closeUp(model.saved);
   model.version++;
   count(model, before);
-  forget(model, ending.causes, gone);
+  forget(model, ending.causes, box => ending.gone.has(ownerOf(box) ?? "") || (gone?.(box) ?? false));
   for (const person of new Set([...claimed, ...before.care]))
     if (!isClaimed(model, person)) model.since[`care ${person}`] = (model.since[`care ${person}`] ?? 0) + 1;
   settle(model);
@@ -569,6 +577,7 @@ function takeCare(saved: Saved, ending: Ending, person: string) {
   if (wasClaimed) ending.now(happened("statement"));
 }
 function takeOut(saved: Saved, ending: Ending, person: string) {
+  ending.gone.add(person);
   const [wasAdult, wasChild] = [saved.adults.includes(person), saved.children.includes(person)];
   if (saved.care.includes(person)) takeCare(saved, ending, person);
   saved.adults = without(saved.adults, person);

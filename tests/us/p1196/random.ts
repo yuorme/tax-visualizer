@@ -131,7 +131,8 @@ class Pair {
   loads = 0;
   openedRows = 0;
   checked = -1;
-  compared?: Answers.State;
+  /** Every box is read after each accepted change, and now and then in between. */
+  until = 1;
   constructor(
     readonly store: Store,
     readonly card: Card | undefined,
@@ -171,7 +172,8 @@ class Pair {
   type(name: string, text: string) {
     const box = this.box(name);
     const identity = m.identity(this.model, name) ?? "";
-    this.shown = [...this.shown.filter(old => old.name !== name || old.identity !== identity), { name, box, identity }];
+    const others = this.shown.filter(old => old.name !== name || old.identity !== identity);
+    this.shown = [...others.slice(-20), { name, box, identity }];
     const { snapshot } = this.state;
     const words = this.text(name, text);
     for (let end = Math.min(1, words.length); end <= words.length; end++) {
@@ -365,10 +367,11 @@ class Pair {
       Object.entries(entry.text),
       entry.error !== "",
     ]);
+    if (this.until < 1) this.until = 5;
     const shownIn = (box: string) => store.read(state, this.field(box)).replace(/^[{[].*/, m.parts);
-    const isNew = this.compared !== state;
-    this.compared = state;
-    const different = (isNew ? this.boxes() : []).filter(box => shownIn(box) !== this.text(box, m.read(model, box)));
+    const different = (opened || !--this.until ? this.boxes() : []).filter(
+      box => shownIn(box) !== this.text(box, m.read(model, box)),
+    );
     return (
       show("household", snapshot.household, this.household()) ??
       show("unfinished", unfinished, open) ??
@@ -455,7 +458,7 @@ function textsFor(pair: Pair, box: string): string[] {
 
 const pairOf = (box: string, reason: string) => `${m.placeOf(box).replace(/\/#$/, "")} ${reason}`;
 /** Every answer on a card with everything that ends it, which a full run has to try. */
-export function endings(): Set<string> {
+function endings(cards: readonly Card[]): Set<string> {
   const found = new Set<string>();
   for (const card of cards) {
     if (card.unasked || card.refused) continue;
@@ -571,7 +574,7 @@ function choose(pair: Pair, random: () => number, count: number, isLikely: (name
     return needed.has(wanted) && !model.seen.has(wanted);
   };
   // Go for something on this card that hasn't ended for one of its reasons yet.
-  if (card && random() < 0.4) {
+  if (card && random() < 0.5) {
     const candidates = pair.boxesFor(names, false);
     const isFresh = (name: string) => reasonsFor(name).some(reason => isMissing(name, reason));
     const missing = candidates.filter(isFresh);
@@ -600,11 +603,10 @@ function choose(pair: Pair, random: () => number, count: number, isLikely: (name
     .filter(box => /<r>\//.test(box))
     .map(box => box.split("/<r>")[0]);
   const rows = lists.flatMap(list => pair.rows(list).map(row => `${list}/${row}`));
-  const boxes = [
-    ...pair.boxesFor(names),
-    ...pair.boxesFor(names),
-    ...pair.boxesFor(basics.filter(name => isLikely(name))),
-  ].filter(box => textsFor(pair, box).length);
+  const own = pair.boxesFor(names);
+  const boxes = [...own, ...own, ...pair.boxesFor(basics.filter(name => isLikely(name)))].filter(
+    box => textsFor(pair, box).length,
+  );
   // In some tabs a new person's age comes last, so that their other entries wait for it.
   const isWaiting = (box: string) =>
     box.endsWith("/age") && isLikely("age last") && random() < 0.8 && pending.includes(m.ownerOf(box) ?? "");
@@ -660,7 +662,8 @@ function choose(pair: Pair, random: () => number, count: number, isLikely: (name
   }
   return [{ do: "reload" }];
 }
-const needed = endings();
+const needed = endings(cards);
+const missing = (seen: ReadonlySet<string>) => [...needed].filter(ending => !seen.has(ending));
 
 const always = /^(?:enter|addPerson|back)$|(?:Wages|\/age|monthsInHome|ageAtCare|netExpenses|\/days|dailyFee)$/;
 /** Each tab leaves out some of the optional boxes and steps, so that the others meet more often. */
@@ -711,6 +714,16 @@ function shorten(store: Store, card: Card | undefined, failing: Step[]) {
 }
 
 const stepsInTab = 150;
+const asking = cards.filter(card => !card.unasked);
+/** The first visit now and then. Otherwise each card once, and then the one that misses the most endings. */
+function nextCard(tab: number, seen: ReadonlySet<string>) {
+  const turn = tab - Math.ceil(tab / 4);
+  if (tab % 4 === 0) return;
+  if (turn < asking.length) return asking[turn];
+  const missing = asking.map(card => [...endings([card])].filter(ending => !seen.has(ending)).length);
+  const most = Math.max(...missing);
+  return asking[most ? missing.indexOf(most) : turn % asking.length];
+}
 /**
  * Take this many random steps, with another card of the page in each tab. Returns how often each step was taken, what
  * ended and why, and a shorter sequence that fails in the same store if there is one.
@@ -721,8 +734,7 @@ export function run(store: Store, seed: number, steps: number) {
   for (let done = 0; done < steps; done += stepsInTab) {
     const random = numbers(seed + done);
     const isLikely = habits(random);
-    const tab = done / stepsInTab;
-    const card = tab % 4 ? cards.filter(card => !card.unasked)[(tab - Math.ceil(tab / 4)) % asking] : undefined;
+    const card = nextCard(done / stepsInTab, seen);
     const pair = new Pair(store, card, seen);
     const sequence: Step[] = [];
     let next: Step[] = [];
@@ -737,11 +749,15 @@ export function run(store: Store, seed: number, steps: number) {
       const lines = short.map((one, i) => `  ${i + 1}. ${JSON.stringify(one)}`);
       const where = card ? `${card.home ?? "US-NV"}: ${asked(card)[0]}` : "the first visit";
       const problem = replay(store, card, short)?.problem;
-      return { taken, seen, failure: `Card ${where}\n${lines.join("\n")}\n  ${problem}`, length: short.length };
+      return {
+        taken,
+        missing: missing(seen),
+        failure: `Card ${where}\n${lines.join("\n")}\n  ${problem}`,
+        length: short.length,
+      };
     }
   }
-  return { taken, seen };
+  return { taken, missing: missing(seen) };
 }
-const asking = cards.filter(card => !card.unasked).length;
 
 export { accepts };

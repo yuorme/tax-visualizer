@@ -267,6 +267,8 @@ function commit(state: State, next: Proposal, edit: Edit): State {
     accept(state, next),
     (field, text) =>
       owners.isEnded(change, field, text) ||
+      // A form that has been filed can still name somebody who left, but a new entry can't.
+      change.left.has(personOf(field) ?? "") ||
       removed.some(start => within(field, start)) ||
       // An answer about a whole section, such as "No qualifying days", replaces what was typed inside it.
       typed.some(whole => field !== whole && within(field, whole)),
