@@ -4,6 +4,7 @@ import { defaultUsScenario } from "../../../src/ui/country/us-scenario.ts";
 import type { UsScenario } from "../../../src/us/contracts/household.ts";
 import type { TaxLine } from "../../../src/us/contracts/stages.ts";
 import { validateYear } from "../../../src/us/data/load.ts";
+import type { JurisdictionData } from "../../../src/us/data/schema.ts";
 import { coCityOccupationalFees, workerCityOccupationalFee } from "../../../src/us/engine/defaults/colorado.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { fieldsFor } from "../../../src/us/ui/topics/fields.ts";
@@ -12,15 +13,17 @@ import { wageComparison } from "../../../src/us/ui/wages/estimate.ts";
 import { near, year } from "../p414-west/production.ts";
 import golden from "./golden.json" with { type: "json" };
 
+type Available = Extract<JurisdictionData["localIncome"], { status: "available" }>;
+type Local = Available & Required<Pick<Available, "fixedMonthlyCityFees" | "population">>;
+
 const co = year.jurisdictions.find(j => j.jurisdiction === "US-CO");
 assert.ok(co);
 const coData = { ...year, jurisdictions: [co] };
 
 const expectedAssumption =
-  "We estimate Colorado city occupational privilege taxes per worker, weighted by residents. " +
-  "Assumes full-year work (12 months; worth up to $63.25/worker in Denver, or $7.92/worker statewide, for fewer months), " +
-  "working in the city of residence ($0 outside Denver, Glendale, Greenwood Village and Sheridan, or up to $69.00/worker in Denver vs $8.64/worker statewide), " +
-  "and even monthly pay (worth up to $63.25/worker in Denver, or $7.92/worker statewide, if pay falls in fewer months).";
+  "Fixed monthly fees that Denver, Glendale, Greenwood Village and Sheridan charge each worker, weighted by where residents live. " +
+  "Assumes 12 months of even pay, worked in the city of residence. " +
+  "Fewer or uneven months could change the total by up to $8.64 for one worker or $17.28 for two.";
 
 function makeScenario(
   wages: readonly number[],
@@ -84,18 +87,20 @@ test("CO city schedules price each city's threshold (one dollar below, at, above
   const { cities, monthsPerYear } = local.fixedMonthlyCityFees;
   assert.equal(monthsPerYear.status, "available");
   assert.equal(monthsPerYear.value, 12);
-  const cases: Array<[string, number, number]> = [
-    ["greenwood", 3000, 24],
-    ["denver", 6000, 69],
-    ["sheridan", 6000, 36],
-    ["glendale", 9000, 60],
+  // Sheridan charges pay of more than $500. The other cities include pay of exactly their minimum.
+  const cases: Array<[string, number, number, number]> = [
+    ["greenwood", 3000, 24, 24],
+    ["denver", 6000, 69, 69],
+    ["sheridan", 6000, 0, 36],
+    ["glendale", 9000, 60, 60],
   ];
-  for (const [id, annualMin, annualFee] of cases) {
+  assert.deepEqual(Object.keys(cities).sort(), cases.map(([id]) => id).sort());
+  for (const [id, annualMin, atMinimum, annualFee] of cases) {
     const city = cities[id];
     assert.ok(city, id);
     assert.equal(workerCityOccupationalFee({ grossAnnualWages: 0 }, city, 12), 0, `${id} zero`);
     assert.equal(workerCityOccupationalFee({ grossAnnualWages: annualMin - 1 }, city, 12), 0, `${id} below`);
-    assert.equal(workerCityOccupationalFee({ grossAnnualWages: annualMin }, city, 12), annualFee, `${id} at`);
+    assert.equal(workerCityOccupationalFee({ grossAnnualWages: annualMin }, city, 12), atMinimum, `${id} at`);
     assert.equal(workerCityOccupationalFee({ grossAnnualWages: annualMin + 1 }, city, 12), annualFee, `${id} above`);
   }
   const zeroFloor = {
@@ -135,23 +140,58 @@ test("CO entered local percentage replaces the fixed-fee default, including expl
   }
 });
 
-test("CO keeps unpriced default city fee out of incomplete subtotal while retaining entered rate", () => {
-  // Blank seniorResidence leaves CO disability assistance unresolved below $20,500 AGI.
-  const incomplete = makeScenario([15000]);
-  const [bar] = calculateHousehold(incomplete, coData).results;
-  assert.equal(bar.tax.status, "incomplete");
-  const city = bar.tax.lines.find(l => l.id === "city-income");
-  assert.equal(city?.status, "missing");
-  assert.equal(city?.householdLocal, true);
-  assert.equal(city?.amount, undefined);
+test("CO keeps the fee in an incomplete return's subtotal because no unanswered question can change it", () => {
+  // Two renters aged 23 who leave the disability question blank. FICA $19,000 × 7.65%, FAMLI $19,000 × 0.44%.
+  const payroll = 1453.5 + 83.6;
+  const fees = 2 * 8.640833914200621;
+  for (const home of ["US-CO", "US-TX"] as const) {
+    const s = makeScenario([9500, 9500], { home, age: 23 });
+    s.household = { annualTaxableSpending: 0, annualMiles: 0 };
+    for (const adult of s.filingUnit.adults) adult.annualHealthPremium = 0;
+    const view = wageComparison({ scenario: s, destination: home === "US-CO" ? undefined : "US-CO" }, year);
+    const column = home === "US-CO" ? view.home : view.destination;
+    assert.equal(column.status, "available");
+    const { tax } = column;
+    assert.equal(tax.status, "incomplete");
+    assert.equal(tax.netYearlyTax, null);
+    assert.match(JSON.stringify(tax.gaps), /coDisabilityAssistance/);
+    assert.ok(!JSON.stringify(tax.gaps).includes("city-income"));
+    const city = tax.lines.find(l => l.id === "city-income");
+    near(city?.amount ?? Number.NaN, fees, home);
+    near(tax.knownTaxSubtotal, payroll + fees, `${home} subtotal`);
+    assert.equal(tax.knownTaxSubtotal.toFixed(2), "1554.38");
+  }
 
-  // Entering an explicit percentage prices city-income even when the income return is incomplete.
+  // An entered percentage still replaces the fee.
   const entered = makeScenario([15000], { overrides: { cityEffectivePercentOfGross: 1 } });
   const [overridden] = calculateHousehold(entered, coData).results;
   assert.equal(overridden.tax.status, "incomplete");
   const enteredCity = overridden.tax.lines.find(l => l.id === "city-income");
   assert.equal(enteredCity?.amount, 150);
   assert.equal(enteredCity?.householdLocal, undefined);
+  assert.equal(enteredCity?.independentOfReturn, undefined);
+});
+
+test("CO fee line and tooltip cite every city's sources and the resident counts", () => {
+  const estimate = wageComparison({ scenario: makeScenario([75000]) }, coData);
+  assert.equal(estimate.home.status, "available");
+  const line = estimate.home.tax.lines.find(l => l.id === "city-income");
+  assert.ok(line?.amount !== undefined);
+  const cited = new Set(line.evidence.flatMap(e => e.sources));
+  for (const id of [
+    "p1202-co-denver-topic61",
+    "p1202-co-glendale-code",
+    "p1202-co-glendale-return",
+    "p1202-co-greenwood-opt",
+    "p1202-co-sheridan-code",
+    "p1202-co-sheridan-opt",
+    "p4-w-co-aurora-repeal",
+    "p4-w-co-places",
+    "p4-w-population-west",
+  ]) {
+    assert.ok(cited.has(id), id);
+    assert.ok(estimate.sources[id], `${id} has no tooltip text`);
+  }
 });
 
 test("CO topic field shows estimated household dollar tax rather than misleading benchmark percent", () => {
@@ -166,43 +206,62 @@ test("CO topic field shows estimated household dollar tax rather than misleading
   assert.match(cityField.hint, /Enter a percentage of household gross wages to replace this estimate\./);
 });
 
-test("CO schema and engine fail cleanly when fixed-fee data is missing or mismatched", () => {
+test("CO reports each missing fact instead of pricing the fee without it", () => {
   const broken = structuredClone(year);
   const brokenCo = broken.jurisdictions.find(j => j.jurisdiction === "US-CO");
   assert.ok(brokenCo && brokenCo.localIncome.status === "available" && brokenCo.localIncome.fixedMonthlyCityFees);
   delete brokenCo.localIncome.fixedMonthlyCityFees.cities.glendale;
   assert.throws(() => validateYear(broken), /fixed monthly city fee schedules must match/);
 
-  const missingFee = structuredClone(co);
-  assert.ok(missingFee.localIncome.status === "available" && missingFee.localIncome.fixedMonthlyCityFees);
-  missingFee.localIncome.fixedMonthlyCityFees.cities.denver.monthlyFee = {
-    status: "missing",
-    unit: "USD/month",
-    reason: "Missing Denver fee",
+  const price = (change: (local: Local) => void) => {
+    const data = structuredClone(co);
+    assert.ok(data.localIncome.status === "available" && data.localIncome.cityEffectivePercentOfGross);
+    const { cityEffectivePercentOfGross: percent } = data.localIncome;
+    assert.equal(percent.status, "available");
+    change(data.localIncome as Local);
+    return coCityOccupationalFees(data, [{ grossAnnualWages: 75000 }], { ...percent, origin: "Default" });
   };
-  const rate = {
-    status: "available" as const,
-    origin: "Default" as const,
-    unit: "percent" as const,
-    value: 0.011521111885600828,
-    evidence: missingFee.localIncome.fixedMonthlyCityFees.evidence,
-  };
-  const result = coCityOccupationalFees(missingFee, [{ grossAnnualWages: 75000 }], rate);
-  assert.equal(result?.status, "missing");
-
-  const missingMonths = structuredClone(co);
-  assert.ok(missingMonths.localIncome.status === "available" && missingMonths.localIncome.fixedMonthlyCityFees);
-  missingMonths.localIncome.fixedMonthlyCityFees.monthsPerYear = {
-    status: "missing",
-    unit: "months",
-    reason: "Missing months",
-  };
-  assert.equal(coCityOccupationalFees(missingMonths, [{ grossAnnualWages: 75000 }], rate)?.status, "missing");
-
-  const missingResidents = structuredClone(co);
-  assert.ok(missingResidents.localIncome.status === "available" && missingResidents.localIncome.population);
-  const denverArea = missingResidents.localIncome.population.areas.find(a => a.id === "denver");
-  assert.ok(denverArea);
-  denverArea.residents = { status: "missing", unit: "count", reason: "Missing residents" };
-  assert.equal(coCityOccupationalFees(missingResidents, [{ grossAnnualWages: 75000 }], rate)?.status, "missing");
+  const gone = <U extends string>(unit: U) => ({ status: "missing", unit, reason: "Removed" }) as const;
+  const denver = (local: Local) => local.fixedMonthlyCityFees.cities.denver;
+  assert.equal(price(() => {})?.status, "available");
+  const cases: Array<[string, (local: Local) => void]> = [
+    ["Missing Colorado occupational fee schedule for denver", l => delete l.fixedMonthlyCityFees.cities.denver],
+    [
+      "Missing Colorado occupational fee or minimum for denver",
+      l => {
+        denver(l).monthlyFee = gone("USD/month");
+      },
+    ],
+    [
+      "Missing Colorado occupational fee or minimum for denver",
+      l => {
+        denver(l).monthlyEarningsMinimum = gone("USD/month");
+      },
+    ],
+    [
+      "Missing Colorado occupational fee calendar months",
+      l => {
+        l.fixedMonthlyCityFees.monthsPerYear = gone("months");
+      },
+    ],
+    [
+      "Missing Colorado population",
+      l => {
+        l.population.stateTotal = gone("count");
+      },
+    ],
+    [
+      "Missing Colorado resident count for denver",
+      l => {
+        const area = l.population.areas.find(a => a.id === "denver");
+        assert.ok(area);
+        area.residents = gone("count");
+      },
+    ],
+  ];
+  for (const [reason, change] of cases) {
+    const result = price(change);
+    assert.ok(result?.status === "missing", reason);
+    assert.equal(result.reason, reason);
+  }
 });

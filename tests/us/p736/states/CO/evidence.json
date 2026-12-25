@@ -138,6 +138,11 @@
     },
     {
       "fields": ["default-city-income"],
+      "file": "p1202-co-glendale-code.txt",
+      "line": "Pay of exactly $750 in a month owes the fee"
+    },
+    {
+      "fields": ["default-city-income"],
       "file": "p1202-co-greenwood-opt.txt",
       "line": "Both portions are $2 per month for a total of $4 per month, and both apply when $250 or more is earned in a calendar month."
     },
@@ -145,6 +150,11 @@
       "fields": ["default-city-income"],
       "file": "p1202-co-sheridan-opt.txt",
       "line": "A $3 per month occupational privilege tax is due from each employee through payroll withholding."
+    },
+    {
+      "fields": ["default-city-income"],
+      "file": "p1202-co-sheridan-code.txt",
+      "line": "\"to receive as compensation more than $500.00.\""
     },
     {
       "fields": ["default-city-income"],
@@ -163,7 +173,7 @@
       "estimate": {
         "estimated": true,
         "derivation": "Price each worker separately against the four active cities' monthly employee occupational privilege tax fees and monthly earnings minimums assuming 12 evenly paid months worked in the city of residence, then weight by 2025 Census resident counts over 6,012,561 Colorado residents.",
-        "issue": 1202
+        "issue": 736
       }
     },
     {
@@ -273,5 +283,5 @@
       "signedUSD": 12571.9117
     }
   ],
-  "digest": "81dfce7111b77494e4f528ee0efc8f0c65843039812ed2e255c9b9c9a4dd9945"
+  "digest": "ba45b6ae511884799e0e6ee28b00260950a44f404a8e5ffaef70a8501932e8cf"
 }

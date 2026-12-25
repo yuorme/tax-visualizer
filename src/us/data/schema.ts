@@ -289,6 +289,8 @@ export const localIncomeSchema = z.discriminatedUnion("status", [
               evidence: evidenceSchema,
               monthlyFee: datumSchema("USD/month"),
               monthlyEarningsMinimum: datumSchema("USD/month"),
+              /** Whether pay of exactly the minimum already owes the fee. */
+              minimumTest: z.enum(["at-least", "above"]),
             }),
           ),
         })

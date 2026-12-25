@@ -12,10 +12,12 @@ type Worker = Pick<UsScenario["filingUnit"]["adults"][number], "grossAnnualWages
 /** Price one worker's annual municipal occupational fee assuming even monthly pay. */
 export function workerCityOccupationalFee(worker: Worker, city: CityFee, monthsPerYear: number): number | undefined {
   if (city.monthlyFee.status !== "available" || city.monthlyEarningsMinimum.status !== "available") return undefined;
-  if (worker.grossAnnualWages <= 0) return 0;
+  const { grossAnnualWages } = worker;
+  if (grossAnnualWages <= 0) return 0;
   // Compare annual wages against monthly minimum × months so exact boundaries avoid /12 float error.
-  if (worker.grossAnnualWages < decimalProduct(city.monthlyEarningsMinimum.value, monthsPerYear)) return 0;
-  return decimalProduct(city.monthlyFee.value, monthsPerYear);
+  const minimum = decimalProduct(city.monthlyEarningsMinimum.value, monthsPerYear);
+  const covered = city.minimumTest === "above" ? grossAnnualWages > minimum : grossAnnualWages >= minimum;
+  return covered ? decimalProduct(city.monthlyFee.value, monthsPerYear) : 0;
 }
 
 /** Price each worker separately against Colorado's municipal OPT schedules, weighted by residents. */
@@ -39,9 +41,7 @@ export function coCityOccupationalFees(
   }
   const months = schedule.monthsPerYear.value;
   let weighted = 0;
-  let maxAnnualFee = 0;
-  let maxMonthlyFee = 0;
-  let maxWeightedAnnualNumerator = 0;
+  let weightedMaximum = 0;
   for (const area of population.areas) {
     if (area.residents.status !== "available") {
       return missing(`Missing Colorado resident count for ${area.id}`);
@@ -55,24 +55,13 @@ export function coCityOccupationalFees(
       if (city.monthlyFee.status !== "available" || city.monthlyEarningsMinimum.status !== "available") {
         return missing(`Missing Colorado occupational fee or minimum for ${levy.id}`);
       }
-      const annualFee = decimalProduct(city.monthlyFee.value, months);
-      if (annualFee > maxAnnualFee) {
-        maxAnnualFee = annualFee;
-        maxMonthlyFee = city.monthlyFee.value;
-      }
-      maxWeightedAnnualNumerator += residents * annualFee;
-      for (const worker of adults) {
-        const fee = workerCityOccupationalFee(worker, city, months);
-        if (fee === undefined) return missing(`Missing Colorado occupational fee or minimum for ${levy.id}`);
-        weighted += residents * fee;
-      }
+      weightedMaximum += residents * decimalProduct(city.monthlyFee.value, months);
+      for (const worker of adults) weighted += residents * (workerCityOccupationalFee(worker, city, months) ?? NaN);
     }
   }
   const stateTotal = population.stateTotal.value;
-  const maxWeightedAnnual = maxWeightedAnnualNumerator / stateTotal;
-  const maxLessOneMonth = decimalProduct(maxMonthlyFee, months - 1);
-  const maxWeightedLessOneMonth = (maxWeightedAnnual * (months - 1)) / months;
   const usd = (n: number) => `$${n.toFixed(2)}`;
+  const maximum = weightedMaximum / stateTotal;
   return {
     status: "available",
     origin: "Default",
@@ -83,9 +72,8 @@ export function coCityOccupationalFees(
       "Price each worker separately against each city's monthly occupational privilege tax fee and earnings minimum across full-year months, then weight by residents.",
     ),
     assumption:
-      `We estimate Colorado city occupational privilege taxes per worker, weighted by residents. ` +
-      `Assumes full-year work (${months} months; worth up to ${usd(maxLessOneMonth)}/worker in Denver, or ${usd(maxWeightedLessOneMonth)}/worker statewide, for fewer months), ` +
-      `working in the city of residence ($0 outside Denver, Glendale, Greenwood Village and Sheridan, or up to ${usd(maxAnnualFee)}/worker in Denver vs ${usd(maxWeightedAnnual)}/worker statewide), ` +
-      `and even monthly pay (worth up to ${usd(maxLessOneMonth)}/worker in Denver, or ${usd(maxWeightedLessOneMonth)}/worker statewide, if pay falls in fewer months).`,
+      "Fixed monthly fees that Denver, Glendale, Greenwood Village and Sheridan charge each worker, weighted by where residents live. " +
+      `Assumes ${months} months of even pay, worked in the city of residence. ` +
+      `Fewer or uneven months could change the total by up to ${usd(maximum)} for one worker or ${usd(2 * maximum)} for two.`,
   };
 }

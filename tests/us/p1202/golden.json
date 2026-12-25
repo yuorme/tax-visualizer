@@ -14,14 +14,19 @@
     "launch": true
   },
   {
-    "label": "single $5,999 (below Denver/Sheridan minimum)",
+    "label": "single $5,999 (below Denver minimum)",
     "wages": [5999],
     "city": 0.061163953263842145,
     "launch": true
   },
-  { "label": "single $6,000 (at Denver/Sheridan minimum)", "wages": [6000], "city": 8.596177402607641, "launch": true },
   {
-    "label": "single $6,001 (above Denver/Sheridan minimum)",
+    "label": "single $6,000 (at Denver minimum, not above Sheridan)",
+    "wages": [6000],
+    "city": 8.560420260185301,
+    "launch": true
+  },
+  {
+    "label": "single $6,001 (above Sheridan minimum)",
     "wages": [6001],
     "city": 8.596177402607641,
     "launch": true

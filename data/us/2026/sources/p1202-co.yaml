@@ -20,6 +20,13 @@ p1202-co-glendale-return:
   url: https://www.glendale.co.us/DocumentCenter/View/81
   retrievedOn: "2026-12-24"
   publicationStatus: final
+p1202-co-glendale-code:
+  label: Glendale Municipal Code §3.21.010(D), Occupational Privilege Tax
+  publisher: City of Glendale
+  vintage: "2026"
+  url: https://ecode360.com/47868045
+  retrievedOn: "2026-12-24"
+  publicationStatus: final
 p1202-co-greenwood-opt:
   label: City of Greenwood Village Occupational Privilege Tax (OPT)
   publisher: City of Greenwood Village
@@ -32,6 +39,13 @@ p1202-co-sheridan-opt:
   publisher: City of Sheridan Finance Department
   vintage: "2026"
   url: https://ci.sheridan.co.us/288/Occupational-Privilege-Tax
+  retrievedOn: "2026-12-24"
+  publicationStatus: final
+p1202-co-sheridan-code:
+  label: Sheridan Code of Ordinances §§62-231 and 62-238, Occupation Privilege Tax
+  publisher: City of Sheridan
+  vintage: "2026"
+  url: https://library.municode.com/co/sheridan/codes/code_of_ordinances?nodeId=PTIICOOR_CH62REFI_ARTVIOCPRTA
   retrievedOn: "2026-12-24"
   publicationStatus: final
 p1202-co-boulder-opt:

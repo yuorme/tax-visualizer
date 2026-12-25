@@ -869,8 +869,10 @@ localIncome:
         - p1202-co-denver-topic61
         - p1202-co-glendale-opt
         - p1202-co-glendale-return
+        - p1202-co-glendale-code
         - p1202-co-greenwood-opt
         - p1202-co-sheridan-opt
+        - p1202-co-sheridan-code
         - p1202-co-boulder-opt
         - p4-w-co-aurora-repeal
         - p4-w-co-places
@@ -910,6 +912,7 @@ localIncome:
           value: 5.75
           unit: USD/month
           evidence: *co-opt-denver
+        minimumTest: at-least
         monthlyEarningsMinimum:
           status: available
           value: 500
@@ -920,8 +923,8 @@ localIncome:
           sources:
             - p1202-co-glendale-opt
             - p1202-co-glendale-return
-            - p1202-co-boulder-opt
-          vintage: 2015; 2026
+            - p1202-co-glendale-code
+          vintage: "2026"
           basis: published
           estimated: false
         monthlyFee:
@@ -929,6 +932,7 @@ localIncome:
           value: 5
           unit: USD/month
           evidence: *co-opt-glendale
+        minimumTest: at-least
         monthlyEarningsMinimum:
           status: available
           value: 750
@@ -946,6 +950,7 @@ localIncome:
           value: 2
           unit: USD/month
           evidence: *co-opt-greenwood
+        minimumTest: at-least
         monthlyEarningsMinimum:
           status: available
           value: 250
@@ -955,6 +960,7 @@ localIncome:
         evidence: &co-opt-sheridan
           sources:
             - p1202-co-sheridan-opt
+            - p1202-co-sheridan-code
           vintage: "2026"
           basis: published
           estimated: false
@@ -963,19 +969,13 @@ localIncome:
           value: 3
           unit: USD/month
           evidence: *co-opt-sheridan
+        # The ordinance covers pay of more than $500, unlike the other three cities.
+        minimumTest: above
         monthlyEarningsMinimum:
           status: available
           value: 500
           unit: USD/month
-          evidence:
-            sources:
-              - p1202-co-sheridan-opt
-              - p1202-co-boulder-opt
-            vintage: 2015; 2026
-            basis: carry-forward
-            estimated: true
-            derivation: Monthly $500 earnings minimum carried forward from City of Boulder's 2015 comparative
-              OPT inventory (Table 3); Sheridan's 2026 webpage confirms the unchanged $3/month employee rate.
+          evidence: *co-opt-sheridan
   population:
     areas:
       - cityAnnualTaxAtBenchmark:

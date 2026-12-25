@@ -391,6 +391,8 @@ export interface TaxLineIdentity {
   kind: "tax";
   /** The return determines this bill independently of the example wage rate. */
   householdLocal?: true;
+  /** Nothing the income return needs can change this bill, so an incomplete return keeps it. */
+  independentOfReturn?: true;
   id: string;
   category: "income" | "employee-payroll" | "local-income" | "sales" | "property" | "gasoline" | "refundable-credit";
   jurisdiction: Jurisdiction | "US";

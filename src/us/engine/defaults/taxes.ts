@@ -179,9 +179,8 @@ export function calculateDefaultTaxes({
     inputs.countyEffectivePercentOfGross,
     "county",
   );
-  const cityFee =
-    workerOccupationalTax(data, scenario.filingUnit.adults, inputs.cityEffectivePercentOfGross, "city") ??
-    coCityOccupationalFees(data, scenario.filingUnit.adults, inputs.cityEffectivePercentOfGross);
+  const cityFee = workerOccupationalTax(data, scenario.filingUnit.adults, inputs.cityEffectivePercentOfGross, "city");
+  const coFee = coCityOccupationalFees(data, scenario.filingUnit.adults, inputs.cityEffectivePercentOfGross);
   const pa = paCityTax({ data, quantities, scenario, inputs });
   const cityTax = (): ResolvedInput<"USD/year"> => {
     const rate = inputs.cityEffectivePercentOfGross;
@@ -240,12 +239,17 @@ export function calculateDefaultTaxes({
         ),
     ),
     line(
-      { ...identity("city-income", "local-income"), ...(cityFee && { householdLocal: true }) },
+      {
+        ...identity("city-income", "local-income"),
+        ...((cityFee || coFee) && { householdLocal: true }),
+        ...(coFee && { independentOfReturn: true }),
+      },
       inputs.miCityTax?.tax ??
         michiganCityTax({ scenario, data, quantities, inputs })?.tax ??
         ohioLocalReturn(scenario, data, quantities, "municipal", undefined, inputs.ohExemptPensionIds) ??
         pa?.tax ??
         cityFee ??
+        coFee ??
         cityTax(),
     ),
     ...(pa?.refund ? [pa.refund] : []),

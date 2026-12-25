@@ -1218,13 +1218,13 @@ test("R2 B1 CO binds both remittances and the occupational charge to the raw cap
   const tables = structuredClone(selected(ctx.base, new Set(["CO"])));
   const id = "CO/single/owner";
   const sheet = required(tables.hand.get(id));
-  sheet["default-local-payment"] = "6.9127";
-  sheet["default-state-payment"] = "1851.0873";
+  sheet["default-local-payment"] = "8.6408";
+  sheet["default-state-payment"] = "1849.3592";
   const pe: Row = {
     ...required(tables.oracle.get(id)),
-    local_income_tax: "6.9127",
-    local_occupational_tax: "6.9127",
-    state_withheld_income_tax: "1851.0873",
+    local_income_tax: "8.6408",
+    local_occupational_tax: "8.6408",
+    state_withheld_income_tax: "1849.3592",
     tax_unit_itemizes: "0.0000",
     taxable_income_deductions: "16100.0000",
     additional_senior_deduction: "0.0000",
@@ -1240,13 +1240,13 @@ test("R2 B1 CO binds both remittances and the occupational charge to the raw cap
     assert.throws(compare, /payment/);
     pe[field] = original;
   }
-  pe.local_income_tax_before_refundable_credits = "6.9127";
+  pe.local_income_tax_before_refundable_credits = "8.6408";
   pe.local_occupational_tax = "0.0000";
   assert.throws(compare, /local charge/);
   pe.local_income_tax_before_refundable_credits = "0.0000";
-  pe.local_occupational_tax = "6.9127";
-  sheet["default-local-payment"] = "5.9127";
-  sheet["default-state-payment"] = "1852.0873";
+  pe.local_occupational_tax = "8.6408";
+  sheet["default-local-payment"] = "7.6408";
+  sheet["default-state-payment"] = "1850.3592";
   signStatewideInputs(pe, sheet);
   assert.throws(compare, /payment split/);
 });
