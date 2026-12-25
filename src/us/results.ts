@@ -170,18 +170,30 @@ export function stateResult(scenario: UsScenario, result: HouseholdJurisdictionR
     if (line.category === "refundable-credit") add(line.id, 0 - line.amount, "benefits");
   }
 
+  const waits = new Set<UsLine>();
+  if (incomeTax.status === "incomplete") {
+    // Until the return is finished, an amount that rests on a guess counts only up to the part that is known.
+    for (const line of tax.lines)
+      if ("guessed" in line && line.guessed !== undefined) {
+        waits.add("local");
+        parts.local.push(-line.guessed);
+      }
+    // West Virginia lowers a disabled owner's bill. Only an entered bill already shows it.
+    const disability = incomeTax.gaps.some(gap => gap.path === "wvDisabled");
+    if (disability && tax.lines.some(l => l.category === "property" && l.status === "estimated")) {
+      waits.add("property");
+      parts.property = [];
+    }
+  }
+
   const ledger = Object.fromEntries(
     usLines.map(key => {
       const lines = tax.lines.filter(line => linesOf(line).includes(key));
-      const coverage = coverageOf(lines);
-      if (coverage !== "missing") return [key, { amount: decimalSum(...parts[key]), coverage }];
+      const coverage = waits.has(key) ? "missing" : coverageOf(lines);
+      const amount = decimalSum(...parts[key]);
+      if (coverage !== "missing") return [key, { amount, coverage }];
       // Zeros beside an unknown line say nothing about the type, so only a real amount counts as a known part.
-      return [
-        key,
-        parts[key].some(amount => amount)
-          ? { amount: decimalSum(...parts[key]), coverage, incomplete: true }
-          : { amount: null, coverage },
-      ];
+      return [key, amount ? { amount, coverage, incomplete: true } : { amount: null, coverage }];
     }),
   ) as Record<UsLine, UsLedgerEntry>;
   const shared = {

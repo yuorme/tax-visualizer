@@ -21,6 +21,29 @@ export function price(scenario: UsScenario, columns: readonly Jurisdiction[] = [
   return calculateHousehold(scenario, { ...data, jurisdictions }).results.filter(r => columns.includes(r.jurisdiction));
 }
 
+/** What the visible subtotal counts on a guess while the return waits for an answer, by the type of tax it moves. */
+function guesses(scenario: UsScenario, { jurisdiction, tax, incomeTax }: HouseholdJurisdictionResult) {
+  const none = { local: 0, property: 0 };
+  if (incomeTax.status !== "incomplete") return none;
+  const amount = (lines: typeof tax.lines, id: string) => lines.find(l => l.id === id)?.amount ?? 0;
+  if (jurisdiction === "US-WV" && incomeTax.gaps.some(g => g.path === "wvDisabled")) {
+    const entered = scenario.home === jurisdiction && scenario.homeOverrides?.annualPropertyBill !== undefined;
+    return { ...none, property: entered ? 0 : amount(tax.lines, "property") };
+  }
+  if (jurisdiction !== "US-PA") return none;
+  // With no pension of an unknown kind, the city taxes only what is known.
+  const known = structuredClone(scenario);
+  for (const adult of known.filingUnit.adults)
+    if (adult.paLocalTaxablePension === undefined) {
+      adult.paPension = "ordinary";
+      delete adult.paTaxablePension;
+    }
+  return {
+    ...none,
+    local: amount(tax.lines, "city-income") - amount(price(known, [jurisdiction])[0].tax.lines, "city-income"),
+  };
+}
+
 /**
  * Checks one column against the tax lines and the filed returns. The income types come from tax after nonrefundable
  * credits. The code under test adds refundable credits back to the net line instead.
@@ -29,9 +52,11 @@ export function check(scenario: UsScenario, result: HouseholdJurisdictionResult,
   const row = stateResult(scenario, result, withheld);
   const { tax, incomeTax } = result;
   const got = amounts(row);
-  cent(sum(Object.values(got).map(a => a ?? 0)), tax.knownTaxSubtotal, `${label} parts`);
+  const guess = guesses(scenario, result);
+  const settled = tax.knownTaxSubtotal - guess.local - guess.property;
+  cent(sum(Object.values(got).map(a => a ?? 0)), settled, `${label} parts`);
   cent(row.subtotal, tax.knownTaxSubtotal, `${label} subtotal`);
-  cent(row.grossTax + (got.benefits ?? 0), tax.knownTaxSubtotal, `${label} gross tax less benefits`);
+  cent(row.grossTax + (got.benefits ?? 0), settled, `${label} gross tax less benefits`);
   for (const line of usLines)
     if (line === "benefits") assert.ok((got[line] ?? 0) < 1e-6, `${label} benefits are negative`);
     else assert.ok((got[line] ?? 0) > -1e-6, `${label} ${line} is a charge`);
@@ -52,10 +77,14 @@ export function check(scenario: UsScenario, result: HouseholdJurisdictionResult,
         )
       : [];
   cent(got.payroll ?? 0, from("employee-payroll"), `${label} payroll`);
-  cent(got.local ?? 0, sum([from("local-income"), ...back("local-income"), ...worksheets]), `${label} local`);
+  cent(
+    got.local ?? 0,
+    sum([from("local-income"), ...back("local-income"), ...worksheets, -guess.local]),
+    `${label} local`,
+  );
   cent(got.sales ?? 0, from("sales"), `${label} sales`);
   cent(got.fuel ?? 0, from("gasoline"), `${label} fuel`);
-  cent(got.property ?? 0, sum([bill, ...back("property")]), `${label} property`);
+  cent(got.property ?? 0, sum([bill, ...back("property"), -guess.property]), `${label} property`);
 
   const credits = (line: string) => sum(row.credits.filter(c => c.line === line).map(c => c.amount));
   for (const credit of row.credits) assert.ok(credit.amount > 0, `${label} ${credit.id}`);
