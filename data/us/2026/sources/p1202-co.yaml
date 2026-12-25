@@ -1,0 +1,44 @@
+p1202-co-denver-topic61:
+  label: Denver Tax Guide Topic 61, Occupational Privilege Taxes (OPT or Head Tax)
+  publisher: City and County of Denver Department of Finance, Treasury Division
+  vintage: "2026"
+  publishedOn: "2026-04-21"
+  url: https://www.denvergov.org/files/assets/public/v/4/finance/documents/treasury/tax-guides/2026/taxguidetopic61_occupationalprivilegetaxes.pdf
+  retrievedOn: "2026-12-24"
+  publicationStatus: final
+p1202-co-glendale-opt:
+  label: City of Glendale Occupational Privilege Tax
+  publisher: City of Glendale
+  vintage: "2026"
+  url: https://www.glendale.co.us/355/Occupational-Privilege-Tax
+  retrievedOn: "2026-12-24"
+  publicationStatus: final
+p1202-co-glendale-return:
+  label: City of Glendale Monthly Occupational Privilege Tax Return
+  publisher: City of Glendale Tax Department
+  vintage: "2026"
+  url: https://www.glendale.co.us/DocumentCenter/View/81
+  retrievedOn: "2026-12-24"
+  publicationStatus: final
+p1202-co-greenwood-opt:
+  label: City of Greenwood Village Occupational Privilege Tax (OPT)
+  publisher: City of Greenwood Village
+  vintage: "2026"
+  url: https://www.greenwoodvillage.com/1220/Occupational-Privilege-Tax-OPT
+  retrievedOn: "2026-12-24"
+  publicationStatus: final
+p1202-co-sheridan-opt:
+  label: City of Sheridan Occupational Privilege Tax
+  publisher: City of Sheridan Finance Department
+  vintage: "2026"
+  url: https://ci.sheridan.co.us/288/Occupational-Privilege-Tax
+  retrievedOn: "2026-12-24"
+  publicationStatus: final
+p1202-co-boulder-opt:
+  label: City of Boulder 2015 Occupational Privilege Tax Information Packet (pages 2–4)
+  publisher: City of Boulder
+  vintage: "2015"
+  publishedOn: "2015-06-16"
+  url: https://documents.bouldercolorado.gov/WebLink/edoc/129158/2B%20%20Occupational%20Privilege%20Tax%20%28OPT%29%20aka%20Head%20Tax.pdf?dbid=0&repo=LF8PROD2
+  retrievedOn: "2026-12-24"
+  publicationStatus: final

@@ -13,6 +13,7 @@ import { northDakotaPropertyTax } from "../household/north-dakota.ts";
 import { ohioLocalReturn } from "../state/base/regions/mw/ohio.ts";
 import { paCareSetAside, paLocalWages, paRetirementEit } from "../state/local-income.ts";
 import { decimalSum, totalIncomeWages } from "../wage-arithmetic.ts";
+import { coCityOccupationalFees } from "./colorado.ts";
 import { michiganCityTax } from "./michigan-city.ts";
 import { product, spendingAtRate } from "./resolve.ts";
 import { wvServiceFees } from "./west-virginia.ts";
@@ -178,7 +179,9 @@ export function calculateDefaultTaxes({
     inputs.countyEffectivePercentOfGross,
     "county",
   );
-  const cityFee = workerOccupationalTax(data, scenario.filingUnit.adults, inputs.cityEffectivePercentOfGross, "city");
+  const cityFee =
+    workerOccupationalTax(data, scenario.filingUnit.adults, inputs.cityEffectivePercentOfGross, "city") ??
+    coCityOccupationalFees(data, scenario.filingUnit.adults, inputs.cityEffectivePercentOfGross);
   const pa = paCityTax({ data, quantities, scenario, inputs });
   const cityTax = (): ResolvedInput<"USD/year"> => {
     const rate = inputs.cityEffectivePercentOfGross;

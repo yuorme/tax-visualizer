@@ -37,7 +37,7 @@
   "colorado": [
     {
       "interest": 18000,
-      "cityTax": 11.636323004456836,
+      "cityTax": 8.640833914200621,
       "countyTax": 0,
       "payment": 3959.4,
       "federalTaxable": 75934.2080543602,
@@ -45,11 +45,11 @@
       "addback": 3960,
       "stateTaxable": 79894,
       "stateTax": 3515,
-      "yearly": 26884.68
+      "yearly": 26881.69
     },
     {
       "interest": 17980,
-      "cityTax": 11.636323004456836,
+      "cityTax": 8.640833914200621,
       "countyTax": 0,
       "payment": 3960.4,
       "federalTaxable": 75953.2080543602,
@@ -57,7 +57,7 @@
       "addback": 3961,
       "stateTaxable": 79914,
       "stateTax": 3516,
-      "yearly": 26896.68
+      "yearly": 26893.69
     },
     {
       "interest": 17980,

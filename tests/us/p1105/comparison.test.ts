@@ -450,7 +450,6 @@ const publishedKnownGaps = [
     states: [
       "US-AK",
       "US-AZ",
-      "US-CO",
       "US-CT",
       "US-HI",
       "US-IL",
@@ -474,16 +473,29 @@ const publishedKnownGaps = [
     inputs: ["annualPropertyBill"],
   },
   { states: ["US-AK"], cases: seniorRenters, inputs: ["akSeniorSalesTax"] },
-  { states: ["US-CO"], cases: bothTenures(eitc), inputs: ["coDisabilityAssistance"] },
+  {
+    states: ["US-CO"],
+    cases: seniorOwners,
+    inputs: ["annualPropertyBill", "city-income: Unavailable until the income tax return is complete."],
+  },
+  {
+    states: ["US-CO"],
+    cases: bothTenures(eitc),
+    inputs: ["coDisabilityAssistance", "city-income: Unavailable until the income tax return is complete."],
+  },
   {
     states: ["US-CO"],
     cases: ["single-senior-retired/renter", "mfj-senior-retired/renter", "mfj-senior-working/renter"],
-    inputs: ["coPropertyRentHeat"],
+    inputs: ["coPropertyRentHeat", "city-income: Unavailable until the income tax return is complete."],
   },
   {
     states: ["US-CO"],
     cases: ["single-senior-working-pension/renter"],
-    inputs: ["coPropertyRentHeat", "annualQualifyingPension"],
+    inputs: [
+      "coPropertyRentHeat",
+      "annualQualifyingPension",
+      "city-income: Unavailable until the income tax return is complete.",
+    ],
   },
   { states: ["US-HI"], cases: workingOwners, inputs: ["annualPropertyBill"] },
   { states: ["US-IA"], cases: seniorOwners, inputs: ["annualPropertyBill", ...iowaSurtax] },

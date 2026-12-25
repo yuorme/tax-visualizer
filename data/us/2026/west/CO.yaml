@@ -862,6 +862,120 @@ localIncome:
     status: available
     unit: percent
     value: 0
+  fixedMonthlyCityFees:
+    program: co-city-occupational-fees-v1
+    evidence:
+      sources:
+        - p1202-co-denver-topic61
+        - p1202-co-glendale-opt
+        - p1202-co-glendale-return
+        - p1202-co-greenwood-opt
+        - p1202-co-sheridan-opt
+        - p1202-co-boulder-opt
+        - p4-w-co-aurora-repeal
+        - p4-w-co-places
+        - p4-w-population-west
+      vintage: 2015; 2025; 2026
+      basis: derived
+      estimated: true
+      derivation: Price each worker separately against the four active Colorado municipal employee occupational
+        privilege taxes (Denver, Glendale, Greenwood Village, Sheridan; Aurora repealed Jan 1, 2025), assuming
+        12 evenly paid months worked in the city of residence, then weight by 2025 Census resident counts over
+        6,012,561 Colorado residents.
+    monthsPerYear:
+      status: available
+      value: 12
+      unit: months
+      evidence:
+        sources:
+          - p1202-co-denver-topic61
+          - p1202-co-glendale-opt
+          - p1202-co-greenwood-opt
+          - p1202-co-sheridan-opt
+        vintage: "2026"
+        basis: derived
+        estimated: true
+        derivation: Full-year employment spans 12 calendar months.
+    cities:
+      denver:
+        evidence: &co-opt-denver
+          sources:
+            - p1202-co-denver-topic61
+            - p4-w-co-denver-2026
+          vintage: "2026"
+          basis: published
+          estimated: false
+        monthlyFee:
+          status: available
+          value: 5.75
+          unit: USD/month
+          evidence: *co-opt-denver
+        monthlyEarningsMinimum:
+          status: available
+          value: 500
+          unit: USD/month
+          evidence: *co-opt-denver
+      glendale:
+        evidence: &co-opt-glendale
+          sources:
+            - p1202-co-glendale-opt
+            - p1202-co-glendale-return
+            - p1202-co-boulder-opt
+          vintage: 2015; 2026
+          basis: published
+          estimated: false
+        monthlyFee:
+          status: available
+          value: 5
+          unit: USD/month
+          evidence: *co-opt-glendale
+        monthlyEarningsMinimum:
+          status: available
+          value: 750
+          unit: USD/month
+          evidence: *co-opt-glendale
+      greenwood:
+        evidence: &co-opt-greenwood
+          sources:
+            - p1202-co-greenwood-opt
+          vintage: "2026"
+          basis: published
+          estimated: false
+        monthlyFee:
+          status: available
+          value: 2
+          unit: USD/month
+          evidence: *co-opt-greenwood
+        monthlyEarningsMinimum:
+          status: available
+          value: 250
+          unit: USD/month
+          evidence: *co-opt-greenwood
+      sheridan:
+        evidence: &co-opt-sheridan
+          sources:
+            - p1202-co-sheridan-opt
+          vintage: "2026"
+          basis: published
+          estimated: false
+        monthlyFee:
+          status: available
+          value: 3
+          unit: USD/month
+          evidence: *co-opt-sheridan
+        monthlyEarningsMinimum:
+          status: available
+          value: 500
+          unit: USD/month
+          evidence:
+            sources:
+              - p1202-co-sheridan-opt
+              - p1202-co-boulder-opt
+            vintage: 2015; 2026
+            basis: carry-forward
+            estimated: true
+            derivation: Monthly $500 earnings minimum carried forward from City of Boulder's 2015 comparative
+              OPT inventory (Table 3); Sheridan's 2026 webpage confirms the unchanged $3/month employee rate.
   population:
     areas:
       - cityAnnualTaxAtBenchmark:

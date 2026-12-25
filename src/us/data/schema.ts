@@ -278,6 +278,21 @@ export const localIncomeSchema = z.discriminatedUnion("status", [
           ),
         })
         .optional(),
+      fixedMonthlyCityFees: z
+        .strictObject({
+          program: z.literal("co-city-occupational-fees-v1"),
+          evidence: evidenceSchema,
+          monthsPerYear: datumSchema("months"),
+          cities: z.record(
+            identifierSchema,
+            z.strictObject({
+              evidence: evidenceSchema,
+              monthlyFee: datumSchema("USD/month"),
+              monthlyEarningsMinimum: datumSchema("USD/month"),
+            }),
+          ),
+        })
+        .optional(),
       benchmark: z
         .strictObject({
           filingStatus: z.literal("single"),
@@ -389,6 +404,18 @@ export const localIncomeSchema = z.discriminatedUnion("status", [
           ctx.addIssue({
             code: "custom",
             message: "worker occupational schedules must match existing population levy IDs and benchmark",
+          });
+        }
+      }
+      if (local.fixedMonthlyCityFees) {
+        const levyIds = new Set(
+          local.population?.areas.flatMap(a => a.levies.filter(l => l.component === "city").map(l => l.id)),
+        );
+        const schedules = Object.keys(local.fixedMonthlyCityFees.cities);
+        if (!levyIds.size || levyIds.size !== schedules.length || schedules.some(id => !levyIds.has(id))) {
+          ctx.addIssue({
+            code: "custom",
+            message: "fixed monthly city fee schedules must match the population city levy IDs",
           });
         }
       }
