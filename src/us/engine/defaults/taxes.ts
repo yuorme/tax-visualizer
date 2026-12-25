@@ -205,7 +205,12 @@ export function calculateDefaultTaxes({
     const { workers } = quantities;
     if (workers.status === "incomplete")
       return {
-        tax: { status: "missing", unit: "USD/year", reason: workers.gaps.map(g => g.reason).join("; ") } as const,
+        tax: {
+          status: "missing",
+          unit: "USD/year",
+          reason: workers.gaps.map(g => g.reason).join("; "),
+          gaps: workers.gaps,
+        } as const,
       };
     const eugene = oregonEugeneCityTax(data, workers.value);
     if (!eugene) return;
