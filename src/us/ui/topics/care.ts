@@ -15,7 +15,8 @@ export interface CareDraftRow {
   personId: string;
   ageAtCare: string;
   netExpenses: string;
-  incapableOfSelfCare: boolean;
+  /** Undefined until answered, which isn't a No. */
+  incapableOfSelfCare?: boolean;
   extra?: Omit<CarePerson, "personId" | "ageAtCare" | "netExpenses" | "incapableOfSelfCare">;
   itemizedExpenses?: CarePaymentList;
   itemizedSumText?: string;
@@ -76,14 +77,12 @@ export function nextCarePerson(
       personId: unusedDependent.id,
       ageAtCare: String(unusedDependent.age),
       netExpenses,
-      incapableOfSelfCare: false,
     };
   }
   return {
     personId: newId(used),
     ageAtCare: "",
     netExpenses,
-    incapableOfSelfCare: false,
   };
 }
 
@@ -102,7 +101,7 @@ export function reassignCareDraftRow(
   delete row.extra;
   delete row.itemizedExpenses;
   delete row.itemizedSumText;
-  row.incapableOfSelfCare = false;
+  delete row.incapableOfSelfCare;
   if (isOtherSentinel(chosen)) {
     row.personId = newId(next.filter((_, j) => j !== index).map(r => r.personId));
     row.ageAtCare = "";
@@ -136,7 +135,7 @@ export function careDraftsFromScenario(unit: FilingUnit): CareDraftRow[] {
         personId,
         ageAtCare: String(ageAtCare),
         netExpenses: sumText,
-        incapableOfSelfCare: Boolean(incapableOfSelfCare),
+        incapableOfSelfCare,
         ...(extra && { extra }),
         itemizedExpenses: structuredClone(netExpenses),
         itemizedSumText: sumText,
@@ -146,7 +145,7 @@ export function careDraftsFromScenario(unit: FilingUnit): CareDraftRow[] {
       personId,
       ageAtCare: String(ageAtCare),
       netExpenses: String(Math.round(netExpenses)),
-      incapableOfSelfCare: Boolean(incapableOfSelfCare),
+      incapableOfSelfCare,
       ...(extra && { extra }),
     };
   });
@@ -229,7 +228,7 @@ function parseCarePersons(unit: FilingUnit, rows: readonly CareDraftRow[]): Care
       ...row.extra,
       personId,
       ageAtCare,
-      ...(row.incapableOfSelfCare && { incapableOfSelfCare: true }),
+      ...(row.incapableOfSelfCare !== undefined && { incapableOfSelfCare: row.incapableOfSelfCare }),
       netExpenses,
     });
   }

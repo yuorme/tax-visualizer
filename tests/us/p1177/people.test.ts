@@ -17,7 +17,13 @@ import {
   resizeRoster,
   rosterOf,
 } from "../../../src/us/ui/people.ts";
-import { applyCareDrafts, careDraftFromScenario } from "../../../src/us/ui/topics/care.ts";
+import {
+  applyCareDraft,
+  applyCareDrafts,
+  careDraftFromScenario,
+  nextCarePerson,
+  reassignCareDraftRow,
+} from "../../../src/us/ui/topics/care.ts";
 import { topicEstimate } from "../../../src/us/ui/topics/estimate.ts";
 import { acceptDraft, linkedDraft, openedScenario, wageHash } from "../../../src/us/ui/wages/draft.ts";
 import { newEntry, readFilingUnit, savedEntries } from "../../../src/us/ui/wages/fields.ts";
@@ -262,7 +268,7 @@ function crowded([a1, a2, c1, c2, k]: string[]): Plain {
           personId,
           ageAtCare: [40, 40, 5, 8, 9][i],
           netExpenses: 100,
-          incapableOfSelfCare: true,
+          incapableOfSelfCare: [true, false, undefined, false, true][i],
         })),
         deemedEarningsMonths: [{ month: 3, workerId: a2 }],
         excludedDependentCareBenefits: 7,
@@ -330,6 +336,41 @@ test("removing anyone does what each place's rule says, and nothing else", () =>
     assert.deepEqual(before, crowded(ids), "the accepted household isn't touched");
   }
   assert.equal(removals, 63);
+});
+
+test("a care person's Yes, No and blank stay apart until the visitor answers", () => {
+  const facts = ["incapableOfSelfCare", "residenceTestMet"] as const;
+  const answers = [true, false, undefined];
+  const payments = [{ serviceMonth: 4, qualifiedDcFacility: false, amountPaid: 900 }];
+  for (const netExpenses of [900, payments])
+    for (const fact of facts) {
+      const persons = answers.map((answer, i) => ({
+        personId: `care-person-${i + 1}`,
+        ageAtCare: 9,
+        netExpenses,
+        ...(answer !== undefined && { [fact]: answer }),
+      }));
+      const { filingUnit: unit } = family({ dependents: [], dependentCare: { persons } });
+      // Unfinished rows wait in the tab as text.
+      applyCareDraft(unit, plain(careDraftFromScenario(unit)));
+      assert.deepEqual(unit.dependentCare, { persons });
+      for (const gone of [0, 1, 2]) {
+        const after = structuredClone(unit);
+        const { rows } = careDraftFromScenario(after);
+        applyCareDrafts(after, rows.toSpliced(gone, 1));
+        assert.deepEqual(after.dependentCare, { persons: persons.toSpliced(gone, 1) });
+      }
+    }
+  // Nobody has answered for someone new or for another person on the same row.
+  const { filingUnit: unit } = family({
+    dependentCare: { persons: [{ personId: "dependent-1", ageAtCare: 5, incapableOfSelfCare: false, netExpenses: 0 }] },
+  });
+  const { rows } = careDraftFromScenario(unit);
+  applyCareDrafts(unit, [...reassignCareDraftRow(unit, rows, 0, "dependent-2"), nextCarePerson(unit, [])]);
+  assert.deepEqual(unit.dependentCare?.persons, [
+    { personId: "dependent-2", ageAtCare: 8, netExpenses: 0 },
+    { personId: "dependent-1", ageAtCare: 5, netExpenses: 0 },
+  ]);
 });
 
 test("answers of nobody and none survive when someone else leaves", () => {

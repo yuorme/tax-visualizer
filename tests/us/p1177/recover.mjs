@@ -1065,6 +1065,94 @@ cases["identity: a child who stays keeps every answer when another leaves ($155)
 };
 
 // 3. A press that closes its own control changes nothing.
+// Massachusetts gives $440 for each person on its care lines. A child of 15 counts only when incapable of self-care, so
+// it asks when nobody has said. Taking the child of 5 off the claim adds that person's $440 to the tax and nothing else.
+for (const [answer, amount] of [
+  [false, "$15,372"],
+  [undefined, "$10,880"],
+])
+  for (const from of ["link", "save"])
+    cases[`identity: ${answer === false ? "a No" : "no answer"} from a ${from} stays when a care person leaves`] =
+      async t => {
+        const { page, open, enter, wage, box, undo, reload, unit, saved, settled, total } = t;
+        const rows = [
+          {
+            personId: "dependent-1",
+            ageAtCare: 15,
+            residenceTestMet: true,
+            ...(answer === false && { incapableOfSelfCare: false }),
+            netExpenses: 0,
+          },
+          { personId: "care-person-2", ageAtCare: 5, netExpenses: 0 },
+        ];
+        const before = household("US-MA", head, [adult(1, 39, 61382)], [child("dependent-1", 15)], {
+          unit: {
+            dependentCare: { persons: rows },
+            maForm1: {
+              filedCarePersonIds: ["dependent-1", "care-person-2"],
+              people: { "care-person-2": { dependency: "dependent", ageAtYearEnd: 5, memberAtYearEnd: true } },
+            },
+          },
+        });
+        if (from === "link") await open(before, "Dependent care");
+        else {
+          await page.goto("about:blank");
+          await page.goto(PAGE_URL);
+          await page.evaluate(scenario => localStorage.setItem("taxcmp-us", JSON.stringify(scenario)), {
+            country: "US",
+            year: 2026,
+            ...before,
+          });
+          await page.goto("about:blank");
+          await page.goto(PAGE_URL);
+          if (!(await wage("count").isVisible())) await page.click("#switch-country");
+          await settled();
+          await page.selectOption("#us-topic", "Dependent care");
+          await page.selectOption("#us-level", "Advanced");
+          await settled();
+        }
+        if (answer === false) assert.equal(await total(), "$14,932");
+        const incapable = box("care-incapable-1");
+        const kept = async () => {
+          assert.equal(await total(), amount);
+          assert.equal(await incapable.isChecked(), false);
+          for (const { filingUnit } of [{ filingUnit: await unit() }, await saved()]) {
+            assert.deepEqual(filingUnit.dependentCare.persons, rows.slice(0, 1));
+            assert.deepEqual(filingUnit.maForm1.filedCarePersonIds, ["dependent-1"]);
+          }
+        };
+        await page.getByRole("button", { name: "Remove care person 2", exact: true }).click();
+        await kept();
+        await enter(wage("wages-1"), "x");
+        await undo.click();
+        await kept();
+        // The card's own unfinished work holds the answer too, also while it waits in the tab.
+        await enter(box("care-expenses-1"), "x");
+        await reload();
+        await kept();
+        await enter(box("care-expenses-1"), "0");
+        await kept();
+        await enter(box("care-expenses-1"), "x");
+        await reload();
+        await undo.click();
+        await kept();
+        await page.click("#copy-link");
+        await page.getByText("Link copied", { exact: true }).waitFor();
+        const copied = await page.evaluate(() => window.copied);
+        await page.goto("about:blank");
+        await page.goto(copied);
+        await settled();
+        await kept();
+        // Ticking and unticking the box is an answer.
+        await incapable.check();
+        await settled();
+        assert.equal((await unit()).dependentCare.persons[0].incapableOfSelfCare, true);
+        await incapable.uncheck();
+        assert.equal(await total(), "$15,372");
+        for (const { filingUnit } of [{ filingUnit: await unit() }, await saved()])
+          assert.equal(filingUnit.dependentCare.persons[0].incapableOfSelfCare, false);
+      };
+
 cases["lock: the number arrows of a control that the press locks ($966)"] = async t => {
   const { page, open, wage, arrow, draft, enter, total, reload, bar } = t;
   const type = async text => {

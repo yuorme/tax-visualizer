@@ -426,7 +426,7 @@ export function topicEditor(
         person.value = entry.personId;
         boxes.show(age, entry.ageAtCare);
         boxes.show(expenses, entry.netExpenses);
-        incapable.checked = entry.incapableOfSelfCare;
+        incapable.checked = entry.incapableOfSelfCare === true;
       },
     });
   }
