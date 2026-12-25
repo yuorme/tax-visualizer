@@ -446,7 +446,8 @@ cases["reload: nothing can be changed until the unfinished work is back"] = asyn
     const work = await page.evaluate(() => sessionStorage.getItem("taxcmp-us-unfinished"));
     await slow.goto(PAGE_URL);
     await slow.evaluate(text => sessionStorage.setItem("taxcmp-us-unfinished", text), work);
-    await slow.goto(page.url());
+    // A new fragment makes the page reload itself. Let that finish, or the next reload cuts it off.
+    await Promise.all([slow.waitForEvent("load"), slow.goto(page.url())]);
     await slow.reload();
     const t2 = tools(slow);
     await slow.waitForFunction(() => window.calculate);
