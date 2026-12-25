@@ -104,14 +104,18 @@ for (const [ids, zeros] of [
   }
 }
 
-/** Flat lines that an open issue covers: [line, issue]. Remove the entry when its fix merges; the test then fails. */
-type Finding = readonly [line: string, issue: number];
+/**
+ * Flat lines that an open issue covers: [line, issue, percent of wages priced today]. These shares are records of the
+ * shortcut, not legal rates. Remove the entry when its fix merges; the test then fails.
+ */
+type Finding = readonly [line: string, issue: number, currentPercent: number];
 const OPEN_FINDINGS: readonly Finding[] = [
-  ["US-AL local-income/city-income", 1006], // Wage bases; #1024 covers the city weights.
-  ["US-AL local-income/county-income", 1024], // Macon County's weight.
-  ["US-CO local-income/city-income", 1202], // Fixed monthly fees priced as a percentage.
-  ["US-DE local-income/city-income", 1183], // Wilmington's wage base.
-  ["US-OR local-income/city-income", 1203], // Portland Arts Tax and Eugene payroll tax. The fix adds low-income zeros.
+  ["US-AL local-income/city-income", 1006, 0.10738523976485667], // Wage bases; #1024 covers the city weights.
+  ["US-AL local-income/county-income", 1024, 0.001599818836114466], // Macon County's weight.
+  ["US-CO local-income/city-income", 1202, 0.01152111188560083], // Fixed monthly fees priced as a percentage.
+  ["US-DE local-income/city-income", 1183, 0.0866926049481486], // Wilmington's wage base.
+  // Portland Arts Tax and Eugene payroll tax. The fix adds low-income zeros.
+  ["US-OR local-income/city-income", 1203, 0.02829766851538731],
 ];
 
 const flatWageLinesSchema = z.object({
@@ -270,9 +274,15 @@ function audit(runs: readonly Run[], flatRates = FLAT_RATES, findings = OPEN_FIN
     const share = flatShare(seen);
     if (share !== null && !listed.includes(key))
       problems.push(`Flat share of wages: ${key} is ${(share * 100).toFixed(4)}% at every income`);
-    const finding = findings.find(([line]) => line === key);
-    if (finding && share === null)
-      problems.push(`No longer flat: ${key}. Remove #${finding[1]} from OPEN_FINDINGS if it's fixed`);
+  }
+  // Compared unrounded, like the legal rates: the rounding allowance above is only for finding unlisted lines.
+  for (const [key, issue, percent] of findings) {
+    for (const [slot, amount] of amounts.get(key) ?? []) {
+      if (!(Math.abs(amount - (wageOf(slot) * percent) / 100) < 1e-6))
+        problems.push(
+          `Not the recorded share: ${key} at ${slot} is ${amount}. If #${issue} is fixed, remove its entry`,
+        );
+    }
   }
   return problems;
 }
@@ -428,14 +438,16 @@ for (const [name, runs, expected] of MUTATIONS) {
   });
 }
 
-test("open findings excuse only a line that exists, is still flat and isn't listed twice", () => {
-  const michigan: Finding = ["US-MI local-income/city-income", 1];
-  const flat = city(w => w * 0.002)();
-  assert.deepEqual(audit(flat, FLAT_RATES, [...OPEN_FINDINGS, michigan]), []);
-  assert.match(audit(baseRuns, FLAT_RATES, [...OPEN_FINDINGS, michigan]).join("\n"), /^No longer flat: US-MI .*#1 /);
-  assert.match(
-    audit(baseRuns, FLAT_RATES, [...OPEN_FINDINGS, ["US-MI local-income/old", 1]]).join("\n"),
-    /^Listed line doesn't exist: US-MI/,
-  );
+test("open findings excuse only a line that exists, keeps its recorded share and isn't listed twice", () => {
+  const withFinding = (runs: Run[], percent: number, line = "city-income"): string =>
+    audit(runs, FLAT_RATES, [...OPEN_FINDINGS, [`US-MI local-income/${line}`, 1, percent]]).join("\n");
+  const changed = /^Not the recorded share: US-MI .* If #1 is fixed/;
+  assert.equal(withFinding(city(w => w * 0.0008)(), 0.08), "");
+  assert.match(withFinding(baseRuns, 0.08), changed);
+  assert.match(withFinding(city(w => w * 0.0016)(), 0.08), changed, "doubled rate");
+  // Both are within a cent of flat at every household.
+  assert.match(withFinding(city(w => Math.min(w, 999_985) * 0.0008)(), 0.08), changed, "$999,985 cap");
+  assert.match(withFinding(city(w => (w - 500) * 0.000016)(), 0.0016), changed, "$500 exemption");
+  assert.match(withFinding(baseRuns, 0.08, "old"), /^Listed line doesn't exist: US-MI/);
   assert.match(audit(baseRuns, [...FLAT_RATES, FLAT_RATES[0]]).join("\n"), /^Listed twice: US-PA/);
 });
