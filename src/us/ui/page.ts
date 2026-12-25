@@ -12,7 +12,9 @@ export function openUs(panel: HTMLElement, shell: Shell, link: string | null) {
   const linked = link === null ? null : readUsDraft(new URLSearchParams(link.slice(1)));
   let draft: WageDraft | null = linked && link !== null ? linkedDraft(linked, link) : null;
   let editor: ReturnType<typeof wageEditor> | undefined;
+  /** The California–province tab. It has a worker of its own, so it starts when it is first opened. */
   let pair: ReturnType<typeof pairView> | undefined;
+  let pairOpen = false;
 
   return {
     /** False when the link's household can't be used. */
@@ -27,19 +29,16 @@ export function openUs(panel: HTMLElement, shell: Shell, link: string | null) {
             localStorage.setItem("taxcmp-us", JSON.stringify(edited));
           } catch {}
           shell.updateAddress(hash);
-          pair?.update(edited.scenario);
+          if (pairOpen) pair?.update(edited.scenario);
         },
         () => pair?.stale(),
+        open => {
+          pairOpen = open;
+          if (!open || !editor || !draft) return;
+          pair ??= pairView(qs(panel, "#us-pair"), editor.landed);
+          pair.update(draft.scenario);
+        },
       );
-      if (!pair) {
-        // P12: the California–province card follows the editor's committed household.
-        const card = document.createElement("section");
-        card.className = "us-card";
-        card.id = "us-pair";
-        card.setAttribute("aria-labelledby", "us-pair-title");
-        qs(panel, ".us-workspace").append(card);
-        pair = pairView(card, editor.landed);
-      }
       editor.restore(draft);
     },
     suspend() {

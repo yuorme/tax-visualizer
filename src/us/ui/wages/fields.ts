@@ -8,12 +8,12 @@ const maximumEditorAge = 120;
 const dependentSchema = filingUnitSchema.shape.dependents.element.shape;
 const maximumMonths = dependentSchema.monthsInHome.maxValue ?? 12;
 const creditFacts = {
-  eitcQualifyingChild: "Qualifying child for the earned income credit",
-  childTaxCreditQualifyingChild: "Qualifying child for the child tax credit",
-  otherDependentCreditEligible: "Eligible for the other dependent credit",
+  childTaxCreditQualifyingChild: "Child tax credit",
+  eitcQualifyingChild: "Earned income credit",
+  otherDependentCreditEligible: "Credit for other dependents",
 } as const;
 const otherFacts = {
-  eligibleSsn: "Eligible Social Security number",
+  eligibleSsn: "Has a Social Security number",
   fullTimeStudent: "Full-time student",
   permanentlyDisabled: "Permanently disabled",
 } as const;
@@ -24,21 +24,22 @@ function origin(key: string) {
 
 export function field(key: string, label: string, control: string) {
   return `<div class="us-field"><div class="us-label"><label for="us-${key}">${label}</label>${origin(key)}</div>
-    ${control.replace("CONTROL", `id="us-${key}" name="${key}" aria-describedby="us-origin-${key}"`)}</div>`;
+    ${control.replace("CONTROL", `id="us-${key}" name="${key}" form="us-form" aria-describedby="us-origin-${key}"`)}</div>`;
 }
 
 export function numberField(key: string, label: string, max: number | null = null, money = false) {
   const limit = max === null ? "" : `max="${max}"`;
+  const box = `<input CONTROL type="${money ? "text" : "number"}" min="0" ${limit} required autocomplete="off"
+    inputmode="${money ? "decimal" : "numeric"}" step="${money ? "any" : "1"}" ${money ? "data-money" : ""}>`;
   return field(
     key,
     label,
-    `<input CONTROL type="${money ? "text" : "number"}" min="0" ${limit} required
-    inputmode="${money ? "decimal" : "numeric"}" step="${money ? "any" : "1"}" ${money ? "data-money" : ""}>`,
+    money ? `<div class="money"><span aria-hidden="true">$</span>${box}<span class="per">a year</span></div>` : box,
   );
 }
 
 function check(key: string, label: string) {
-  return `<div class="us-check"><label><input type="checkbox" id="us-${key}" name="${key}"
+  return `<div class="us-check"><label><input type="checkbox" id="us-${key}" name="${key}" form="us-form"
     aria-describedby="us-origin-${key}"> ${label}</label>${origin(key)}</div>`;
 }
 
@@ -105,39 +106,64 @@ export function entryText(box: HTMLInputElement, entry: Entry) {
   return box.hasAttribute("data-money") ? Number(entry).toLocaleString("en-US") : String(entry);
 }
 
-function adultRow(row: HTMLElement, n: number) {
-  row.innerHTML = `<legend>Earner ${n}</legend><div class="us-pair">
-    ${numberField(`wages-${n}`, "Annual gross wages (USD)", null, true)}
-    ${numberField(`age-${n}`, "Age at year end", maximumEditorAge)}</div>
-    ${check(`ssn-${n}`, "Eligible Social Security number")}`;
+function payRow(row: HTMLElement, n: number) {
+  row.innerHTML = numberField(`wages-${n}`, n === 1 ? "Your pay before tax" : "Your spouse’s pay before tax", null, true);
 }
 
+function adultRow(row: HTMLElement, n: number) {
+  row.innerHTML = `<legend>${n === 1 ? "You" : "Your spouse"}</legend>
+    ${numberField(`age-${n}`, "Age on December 31", maximumEditorAge)}
+    ${check(`ssn-${n}`, otherFacts.eligibleSsn)}`;
+}
+
+const relationships: Record<(typeof dependentSchema.relationship.options)[number], string> = {
+  child: "My child",
+  stepchild: "Stepchild",
+  "foster-child": "Foster child",
+  sibling: "Brother or sister",
+  descendant: "Grandchild, niece or nephew",
+  other: "Someone else I support",
+};
+
 function dependentRow(row: HTMLElement, n: number) {
-  const options = dependentSchema.relationship.options.map(
-    type => new Option(type.replaceAll("-", " "), type).outerHTML,
-  );
+  const options = dependentSchema.relationship.options.map(type => new Option(relationships[type], type).outerHTML);
   const checks = (facts: typeof creditFacts | typeof otherFacts) =>
     Object.entries(facts)
       .map(([key, name]) => check(`${key}-${n}`, name))
       .join("");
-  row.innerHTML = `<legend>Dependent ${n}</legend>
-    ${numberField(`dependent-age-${n}`, "Age at year end", maximumEditorAge)}
-    <div class="lbl-row">Credit eligibility <button type="button" class="info" aria-label="About dependent credit eligibility"
-      data-tip="Check each credit this dependent qualifies for. Age alone does not establish eligibility, so new dependents start with these boxes unchecked.">i</button></div>
-    ${checks(creditFacts)}
-    <details><summary>Relationship and eligibility details</summary><div class="us-pair">
-      ${field(`relationship-${n}`, "Relationship", `<select CONTROL>${options.join("")}</select>`)}
-      ${numberField(`months-${n}`, "Months in your home", maximumMonths)}
-    </div>${checks(otherFacts)}</details>`;
+  row.innerHTML = `<legend>Child ${n}</legend><div class="us-pair">
+    ${numberField(`dependent-age-${n}`, "Age on December 31", maximumEditorAge)}
+    ${field(`relationship-${n}`, "Who they are", `<select CONTROL>${options.join("")}</select>`)}</div>
+    <p class="us-note" id="us-counts-${n}"></p>
+    <details><summary>Credits and other details</summary>
+      <div class="lbl-row">Counts for <button type="button" class="info" aria-label="About the credits for child ${n}"
+        data-tip="We tick these from the age and who they are. Untick one that doesn’t apply, for example if the other parent claims this child.">i</button></div>
+      ${checks(creditFacts)}
+      ${numberField(`months-${n}`, "Months they lived with you", maximumMonths)}
+      ${checks(otherFacts)}</details>`;
 }
 
-function resizeRows(container: HTMLElement, length: number, add: (row: HTMLElement, n: number) => void) {
+function resizeRows(
+  container: HTMLElement,
+  length: number,
+  add: (row: HTMLElement, n: number) => void,
+  tag: "fieldset" | "div" = "fieldset",
+) {
   while (container.children.length > length) must(container.lastElementChild, "last household row").remove();
   while (container.children.length < length) {
-    const row = document.createElement("fieldset");
+    const row = document.createElement(tag);
     container.append(row);
     add(row, container.children.length);
   }
+}
+
+/** Which credits a child counts for, in a line under their age. */
+export function creditsLine(n: number) {
+  const names = Object.entries(creditFacts).flatMap(([key, name]) =>
+    input(`${key}-${n}`).checked ? [name.charAt(0).toLowerCase() + name.slice(1)] : [],
+  );
+  if (input(`dependent-age-${n}`).value === "") return "Enter their age to see which credits they count for.";
+  return names.length ? `Counts for the ${new Intl.ListFormat("en-US").format(names)}.` : "Counts for no credits.";
 }
 
 const isCount = (entry: Entry): entry is number =>
@@ -153,6 +179,7 @@ export function peopleAskedFor(entries: Entries) {
 }
 /** Show a row for each person. */
 export function showPeople({ adults, dependents }: Roster) {
+  resizeRows($("us-pay"), adults.length, payRow, "div");
   resizeRows($("us-adults"), adults.length, adultRow);
   resizeRows($("us-dependents"), dependents.length, dependentRow);
 }
@@ -166,14 +193,14 @@ export function readFilingUnit(base: FilingUnit, entries: Entries, roster: Roste
     throw new Error(`Enter ${name}${max === Number.MAX_SAFE_INTEGER ? " of zero or more" : ` from 0 to ${max}`}.`);
   }
   const filingStatus = filingUnitSchema.shape.filingStatus.parse(entries("filing"));
-  readNumber("count", "a whole number of dependents", maxDependents);
+  readNumber("count", "a whole number of children and other dependents", maxDependents);
   const adults = roster.adults.map((id, i) => {
     const n = i + 1;
     return {
       ...base.adults.find(adult => adult.id === id),
       id,
-      grossAnnualWages: readNumber(`wages-${n}`, `annual wages for earner ${n}`),
-      age: readNumber(`age-${n}`, `a whole-number age for earner ${n}`, maximumEditorAge),
+      grossAnnualWages: readNumber(`wages-${n}`, n === 1 ? "your pay for the year, a number" : "your spouse’s pay for the year, a number"),
+      age: readNumber(`age-${n}`, n === 1 ? "your age" : "your spouse’s age", maximumEditorAge),
       eligibleSsn: entries(`ssn-${n}`) === true,
     };
   });
@@ -182,8 +209,8 @@ export function readFilingUnit(base: FilingUnit, entries: Entries, roster: Roste
     return {
       ...base.dependents.find(dependent => dependent.id === id),
       id,
-      age: readNumber(`dependent-age-${n}`, `a whole-number age for dependent ${n}`, maximumEditorAge),
-      monthsInHome: readNumber(`months-${n}`, `whole months at home for dependent ${n}`, maximumMonths),
+      age: readNumber(`dependent-age-${n}`, `an age for child ${n}`, maximumEditorAge),
+      monthsInHome: readNumber(`months-${n}`, `the months child ${n} lived with you`, maximumMonths),
       relationship: dependentSchema.relationship.parse(entries(`relationship-${n}`)),
       ...(Object.fromEntries(facts.map(key => [key, entries(`${key}-${n}`) === true])) as Record<Fact, boolean>),
     };

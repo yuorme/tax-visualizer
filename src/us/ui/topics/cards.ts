@@ -1,0 +1,293 @@
+// Which card of the page each question sits on, in the words the visitor reads. The questions themselves, and what they
+// write, come from fields.ts.
+import { jurisdictionNames } from "../../../ui/country/jurisdiction-names.ts";
+import type { UsScenario } from "../../contracts/household.ts";
+import type { Topic } from "./view.ts";
+
+export const cardNames = ["household", "children", "home", "retirement", "spending", "deductions"] as const;
+export type Card = (typeof cardNames)[number];
+
+export const cards: Record<Card, { title: string; topics: readonly Topic[]; tip: string }> = {
+  household: {
+    title: "Household",
+    topics: ["Household"],
+    tip: "The estimate assumes that you live and work in one state all year, with one ordinary job for each person who works. It leaves out investment income and self-employment.",
+  },
+  children: {
+    title: "Children and care",
+    topics: ["Dependent care"],
+    tip: "Children and other people you support can lower your tax. So can what you pay for their care while you work.",
+  },
+  home: {
+    title: "Home",
+    topics: ["Home", "Household"],
+    tip: "The same home is priced in every state: its value at that state's usual property tax rate. Renters have no property tax of their own, but some states give them a credit.",
+  },
+  retirement: {
+    title: "Retirement",
+    topics: ["Retirement"],
+    tip: "Pensions, IRA withdrawals and Social Security. States tax them very differently.",
+  },
+  spending: {
+    title: "Spending and driving",
+    topics: ["Household", "Driving"],
+    tip: "These set your sales tax and gas tax. We fill in amounts that are usual for your pay and the size of your household.",
+  },
+  deductions: {
+    title: "Deductions",
+    topics: ["Retirement", "Household", "Home"],
+    tip: "Amounts that can lower the income you pay tax on.",
+  },
+};
+
+/** Where a visitor who opened an older link was working. */
+export const cardOfTopic: Record<Topic, Card> = {
+  Household: "household",
+  Home: "home",
+  Driving: "spending",
+  Retirement: "retirement",
+  "Dependent care": "children",
+};
+
+interface Wording {
+  card: Card;
+  label: string;
+  tip?: string;
+  /** What to call the choices, in place of the calculator's names for them. */
+  choices?: Record<string, string>;
+}
+
+const upToZero = "We assume $0.";
+/** The ordinary questions, in the order that each card shows them. `Your` becomes the person's. */
+const ordinary: Record<string, Wording> = {
+  tenure: {
+    card: "home",
+    label: "Own or rent",
+    choices: { owner: "Own", renter: "Rent" },
+  },
+  homeValue: {
+    card: "home",
+    label: "Home value",
+    tip: "We fill in the typical value in your state (US Census Bureau, 2025). It sets the property tax in every state.",
+  },
+  annualPropertyBill: {
+    card: "home",
+    label: "Property tax bill",
+    tip: "We fill in your home's value times the usual rate in your state (US Census Bureau, 2025). Enter your own bill if you know it. If you are 65 or over, enter the amount after any senior discount, because each state gives its own.",
+  },
+  monthlyQualifyingRent: {
+    card: "home",
+    label: "Rent",
+    tip: "We fill in the typical rent in your state (US Census Bureau, 2025). Rent isn't a tax, but some states give renters a credit for it.",
+  },
+  annualQualifyingPension: {
+    card: "retirement",
+    label: "Your pension and IRA income",
+    tip: "The taxable amount for the year from pensions, 401(k)s and IRAs. Leave out early withdrawals and Roth accounts.",
+  },
+  socialSecurityGross: {
+    card: "retirement",
+    label: "Your Social Security",
+    tip: "Benefits for the year before Medicare premiums are taken off. It is Box 5 of Form SSA-1099.",
+  },
+  socialSecurityTaxable: {
+    card: "retirement",
+    label: "Taxable part of your Social Security",
+    tip: "Line 6b of your federal return. For a couple, split it between you. We can't work this out for you yet, so it is needed whenever you enter benefits.",
+  },
+  annualTaxableSpending: {
+    card: "spending",
+    label: "Spending with sales tax",
+    tip: "What you spend in a year on things that are charged sales tax, before the tax. We fill in the IRS's usual amount for your income and household. Rent and most groceries don't count.",
+  },
+  annualMiles: {
+    card: "spending",
+    label: "Miles driven",
+    tip: "We fill in the average for one driver per adult in your state (Federal Highway Administration, 2024).",
+  },
+  litresPer100Km: {
+    card: "spending",
+    label: "Gas mileage",
+    tip: "We fill in an average for cars and light trucks. Enter 0 if you don't buy gas.",
+  },
+  traditional401kAnnual: {
+    card: "deductions",
+    label: "Your 401(k) savings",
+    tip: `What you put into a traditional 401(k) from your pay this year, before tax. ${upToZero}`,
+  },
+  premium: {
+    card: "deductions",
+    label: "Your health premiums",
+    tip: "What comes out of your pay for health insurance at work, not your employer's share. We fill in the national average (KFF, 2026). It usually comes out before tax.",
+  },
+  annualMortgageInterest: {
+    card: "deductions",
+    label: "Mortgage interest",
+    tip: `Interest you paid on your home loan this year. ${upToZero}`,
+  },
+  annualCharitableGifts: {
+    card: "deductions",
+    label: "Gifts to charity",
+    tip: `Cash gifts to charities this year. ${upToZero}`,
+  },
+  annualUnreimbursedMedical: {
+    card: "deductions",
+    label: "Medical bills you paid",
+    tip: `Medical and dental costs that insurance didn't cover. ${upToZero}`,
+  },
+};
+
+const rareWording: Record<string, Partial<Wording>> = {
+  combinedSalesPercent: { card: "spending", label: "Sales tax rate where you live" },
+  gallons: { card: "spending", label: "Gas used" },
+  countyEffectivePercentOfGross: {
+    card: "home",
+    label: "County income tax, as a share of pay",
+    tip: "We fill in the average for people in your state. Your county's income tax for the year divided by your pay.",
+  },
+  cityEffectivePercentOfGross: {
+    card: "home",
+    label: "City income tax, as a share of pay",
+    tip: "We fill in the average for people in your state. Your city's income tax for the year divided by your pay.",
+  },
+  qualifyingRentMonths: { card: "home", label: "Months you paid rent" },
+  subsidy: {
+    card: "home",
+    label: "Help with your rent",
+    choices: { subsidized: "Yes, a housing subsidy", unsubsidized: "No subsidy" },
+  },
+  caRenterEligible: { card: "home", label: "Meets California's rules for the renter's credit" },
+  roth401kAnnual: { card: "deductions", label: "Your Roth 401(k) savings" },
+  payer: { card: "deductions", label: "Who pays the health premiums" },
+  "premium-tier": { card: "deductions", label: "Health plan" },
+  treatment: {
+    card: "deductions",
+    label: "How your premiums are paid",
+    tip: "Most employers take premiums out of your pay before tax. If yours come out after tax, they don't lower your tax.",
+    choices: { "Pre-tax (Section 125)": "Before tax", "After tax": "After tax" },
+  },
+  nmMedical: { card: "deductions", label: "New Mexico medical costs" },
+  orMedical: { card: "deductions", label: "Your medical costs for Oregon" },
+  socialSecurityNontaxable: {
+    label: "Tax-free part of your Social Security",
+    tip: "Box 5 of Form SSA-1099 less the taxable part. We work it out from the two amounts above unless you repaid benefits.",
+  },
+};
+
+export const baseOf = (id: string) => id.replace(/(?:-\d+)+$/, "");
+const personIn = (id: string) => Number(/-(\d+)$/.exec(id)?.[1] ?? 0);
+const isPensionKind = (base: string) => /^[a-z]{2}Pension$/.test(base);
+
+/** The card, and whether the question is an ordinary one. Everything else is folded away. */
+export function placeOf(topic: Topic, id: string, renter: boolean): { card: Card; order: number } {
+  const base = baseOf(id);
+  const order = Object.keys(ordinary).indexOf(base);
+  // An owner is only asked for the rent of the land under a mobile home.
+  const common = order >= 0 && !(base === "monthlyQualifyingRent" && !renter);
+  const card =
+    ordinary[base]?.card ?? rareWording[base]?.card ?? (isPensionKind(base) ? "retirement" : cardOfTopic[topic]);
+  return { card, order: common ? order : isPensionKind(base) ? Object.keys(ordinary).length : -1 };
+}
+
+const stateCodes = new Map(Object.entries(jurisdictionNames).map(([id, name]) => [id.slice(3), name]));
+const whose = (n: number) => (n === 2 ? "Your spouse’s" : "Your");
+const sentence = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+
+/** Name the people as the page does, and the states in full. */
+export function plainNames(text: string) {
+  return text
+    .replace(/\b(?:earner|Earner) 1\b(?! and)/g, "you")
+    .replace(/\b(?:earner|Earner) 2\b/g, "your spouse")
+    .replace(/\bDependent (\d)/g, "Child $1")
+    .replace(/\b([A-Z]{2})\b(?=[ -])/g, code => (code === "DC" ? code : (stateCodes.get(code) ?? code)));
+}
+
+/** A question's label. `calculator` is the one that fields.ts gives it. */
+export function labelOf(id: string, calculator: string, joint: boolean) {
+  const base = baseOf(id);
+  const n = personIn(id);
+  if (isPensionKind(base)) {
+    const state = stateCodes.get(base.slice(0, 2).toUpperCase()) ?? "";
+    return `Kind of pension for ${state}${joint ? (n === 2 ? " (your spouse)" : " (you)") : ""}`;
+  }
+  const bill = /^([a-z]{2})ComparisonPropertyBill$/.exec(base);
+  if (bill) return `Property tax bill in ${stateCodes.get(bill[1].toUpperCase())}`;
+  const known = base === "monthlyQualifyingRent" && /pad/.test(calculator) ? undefined : (ordinary[base] ?? rareWording[base])?.label;
+  if (known)
+    return known.replace(/\b(Y|y)our\b/, (_, y) => (n === 2 ? (y === "Y" ? whose(2) : "your spouse’s") : `${y}our`));
+  const person = /^(?:Earner|Dependent) \d(?: · | )/.exec(calculator);
+  const rest = calculator.replace(/\s*\((?:USD|US mpg|%|miles)\)/g, "").slice(person?.[0].length ?? 0);
+  const who = !person ? "" : person[0].startsWith("D") ? `Child ${n || person[0][10]}: ` : joint ? (n === 2 ? "Your spouse: " : "You: ") : "";
+  return who + sentence(plainNames(person ? sentence(rest) : rest));
+}
+
+export function tipOf(id: string, hint: string | undefined) {
+  const base = baseOf(id);
+  const known = ordinary[base]?.tip ?? rareWording[base]?.tip;
+  if (known) return known;
+  if (isPensionKind(base))
+    return "Some states don't tax military, railroad or government pensions. Leave it unanswered if your pension is a mix.";
+  // After this the hint names the calculator's own sources and how they were combined.
+  const help = plain((hint ?? "").split(/(?:^|\s)Estimated\. /)[0]);
+  return plainNames(help) || (hint ? "We fill in a published average. Enter your own amount if you know it." : "");
+}
+
+export function choiceOf(id: string, text: string, value = text) {
+  const base = baseOf(id);
+  const choices = (ordinary[base] ?? rareWording[base])?.choices;
+  return choices?.[value] ?? choices?.[text] ?? plainNames(text);
+}
+
+const internal = /https?:|#\d|\bp\d+-|[a-z]{2,}[A-Z][a-z]|\w\.\w+[A-Z]|materiality|launch|pinned|packet/;
+/** A reason without its issue numbers, links and the calculator's own names. Sentences that are only about those go. */
+export function plain(text: string) {
+  return text
+    .replace(/\s*Launch example.*$/s, "")
+    .replace(/\s*\((?:https?:\S+|#\d+)\)/g, "")
+    .replace(/\s*(?:See )?https?:\S+?(?=\.?(?:\s|$))\.?/g, "")
+    .replace(/\s*(?:→|->) (?:Advanced|Basic)/g, "")
+    .split(/(?<=[.!?])\s+/)
+    .filter(part => part && !internal.test(part))
+    .join(" ")
+    .trim();
+}
+
+/** What a state still needs, for the ones that visitors meet most. */
+const needs: Record<string, string> = {
+  annualPropertyBill: "your property tax bill there, after any discount for homeowners or seniors",
+  iaRentReceipts: "details of an earlier rent refund, which this page can’t ask about yet",
+  utRenterRefund: "details of an earlier renter refund, which this page can’t ask about yet",
+  nePtcQualifiedPaid: "the property tax you paid to a community college",
+  "me-child-dependent-care": "how much of your care was with a top-rated provider",
+  laCertifiedCareStars: "the quality rating of your child care",
+  "nm-child-day-care": "the days and fees of your child care",
+  dcChildCare: "your child’s birth month and care details",
+  meDisabledVeteran: "whether you are a disabled veteran",
+  permanentlyDisabledUnableToWork: "whether anyone is permanently disabled",
+  hiAdultPresenceMonths: "how many months you spent in the state",
+  inPension: "what kind of pension you have",
+  annualQualifyingRent: "your full rent for the year",
+};
+export function needOf(path: string, reason: string) {
+  const name = path.split(".").at(-1) ?? path;
+  const known = needs[path] ?? needs[name];
+  if (known) return known;
+  if (/^[a-z]{2}Pension/.test(name)) return "what kind of pension you have";
+  const text = plainNames(plain(reason)).replace(/\.$/, "");
+  return text ? text.charAt(0).toLowerCase() + text.slice(1) : "one more answer";
+}
+
+/** The box that answers what a state needs. The home and the compared state can have boxes of their own. */
+export function boxesFor(path: string, state: UsScenario["home"], home: UsScenario["home"]) {
+  const code = state.slice(3).toLowerCase();
+  const [, person] = /^(?:adult|dependent)-(\d+)\./.exec(path) ?? [];
+  const name = path.split(".").at(-1) ?? path;
+  const aliases: Record<string, string> = {
+    housingSubsidyStatus: "subsidy",
+    annualQualifyingRent: "monthlyQualifyingRent",
+    "me-child-dependent-care": "meStar5",
+    "nm-child-day-care": "nmCareClaim",
+  };
+  if (name === "annualPropertyBill") return state === home ? [name] : [`${code}ComparisonPropertyBill`];
+  return [person ? `${name}-${person}` : name, aliases[name] ?? name];
+}

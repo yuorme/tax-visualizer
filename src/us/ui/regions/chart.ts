@@ -1,98 +1,223 @@
+// All 51 places at once: grouped by region, lowest total first. On a phone each region is a row. A wide screen fits two
+// or three regions side by side and splits each column by type of tax.
 import regions from "virtual:us/regions";
 import { bindChartKeys } from "../../../ui/chart-keys.ts";
 import { jurisdictionNames } from "../../../ui/country/jurisdiction-names.ts";
 import { $, must, qs } from "../../../ui/dom.ts";
 import type { Jurisdiction } from "../../contracts/values.ts";
+import type { StateResult, UsLine } from "../../results.ts";
 import { shell } from "../shell.ts";
-import type { TopicEstimate } from "../topics/estimate.ts";
+import { needOf } from "../topics/cards.ts";
 import { type Region, regionSchema } from "../topics/view.ts";
 import css from "./regions.css" with { type: "text" };
 
 const dollars = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
-const compact = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 0 });
+export const usd = (n: number) => dollars.format(Math.round(n) || 0).replace("-", "−");
+const compact = (n: number) => `${Math.round(n / 1000) || 0}k`.replace("-", "−");
 
-export const regionLabel = (region: Region) =>
-  region
-    .split("-")
-    .map(word => word[0].toUpperCase() + word.slice(1))
-    .join(" ");
+/** The types of tax in the order of the Canadian chart, with its colours. */
+export const taxTypes: readonly { line: UsLine; label: string; colour: string }[] = [
+  { line: "fed", label: "Federal income tax", colour: "f" },
+  { line: "state", label: "State income tax", colour: "p" },
+  { line: "local", label: "City and county income tax", colour: "c" },
+  { line: "payroll", label: "Social Security and other payroll tax", colour: "y" },
+  { line: "sales", label: "Sales tax", colour: "s" },
+  { line: "property", label: "Property tax", colour: "h" },
+  { line: "fuel", label: "Gas tax", colour: "g" },
+];
+
+const regionNames: Record<Region, string> = {
+  northeast: "Northeast",
+  "south-atlantic": "South Atlantic",
+  "south-central": "South Central",
+  midwest: "Midwest",
+  west: "West",
+};
 export const regionOf = (home: Jurisdiction) =>
   must(
     regionSchema.options.find(region => regions[region].some(code => code === home)),
     "US region",
   );
+const order: readonly Region[] = ["northeast", "south-atlantic", "south-central", "midwest", "west"];
+export const everyState = order.flatMap(region => [...regions[region]]);
 
-export function regionChart(root: HTMLElement, select: (region: Region) => void) {
+/** Why a state has no total, in a sentence. */
+export function whyNone(state: StateResult) {
+  const name = jurisdictionNames[state.jurisdiction];
+  if (state.status === "withheld") return `We’re still checking our ${name === "District of Columbia" ? "DC" : name} numbers, so there’s no total yet.`;
+  if (state.status === "complete") return "";
+  const [first, ...more] = state.questions;
+  const need = first ? needOf(first.path, first.reason) : "one more answer";
+  return `${name} needs ${need}${more.length ? `, and ${more.length} more ${more.length === 1 ? "answer" : "answers"}` : ""}.`;
+}
+
+export function stateChart(root: HTMLElement, pin: HTMLElement, choose: (state: Jurisdiction) => void) {
   root.innerHTML = `<style>${css}</style>
-    <div class="us-chart-header"><h2 id="us-chart-title">Yearly tax by jurisdiction</h2><span id="us-chart-unit"></span></div>
-    <fieldset id="us-region-picker"><legend>Region</legend></fieldset>
-    <div id="us-region-plot" role="group" aria-labelledby="us-chart-title"></div>
-    <div id="us-chart-status" role="status"></div>`;
-  const picker = $<HTMLFieldSetElement>("us-region-picker");
+    <div id="us-region-plot" role="group" aria-label="Yearly tax in every state, by region, lowest first"></div>
+    <p id="us-chart-status" role="status"></p>
+    <div class="legend us-types">${taxTypes
+      .map(t => `<span><i class="sw us-${t.colour}"></i>${t.label.replace("Social Security and other payroll tax", "Payroll taxes")}</span>`)
+      .join("")}<span><i class="sw sw-ben"></i>Credits paid back to you</span></div>
+    <div class="legend"><span><i class="sw us-home-colour"></i>Home</span><span><i class="sw us-away-colour"></i>Compared</span>
+      <span><i class="sw us-none"></i>No total yet</span><span>Tap a state to compare it</span></div>`;
+  pin.innerHTML = `<span class="us-pin-totals"></span><span class="us-pin-bars" aria-hidden="true"></span>`;
   const plot = $("us-region-plot");
   const status = $("us-chart-status");
-  for (const region of regionSchema.options) {
-    const label = document.createElement("label");
-    const radio = document.createElement("input");
-    radio.type = "radio";
-    radio.name = "us-chart-region";
-    radio.value = region;
-    radio.onchange = () => select(region);
-    label.append(radio, regionLabel(region));
-    picker.append(label);
+  const pinBars = qs(pin, ".us-pin-bars");
+  const columns = new Map<Jurisdiction, HTMLButtonElement>();
+  const slivers = new Map<Jurisdiction, HTMLElement>();
+  const groups = new Map<Region, { row: HTMLElement; pinned: HTMLElement }>();
+  for (const region of order) {
+    const row = document.createElement("div");
+    row.className = "us-region";
+    row.dataset.region = region;
+    row.style.setProperty("--states", String(regions[region].length));
+    const name = document.createElement("span");
+    name.className = "us-region-name";
+    name.textContent = regionNames[region];
+    row.append(name);
+    const pinned = document.createElement("span");
+    pinned.style.setProperty("--states", String(regions[region].length));
+    for (const state of regions[region]) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "code us-col";
+      button.dataset.state = state;
+      button.innerHTML = `<span class="us-col-plot"><span class="us-stack">${taxTypes
+        .map(t => `<i class="us-${t.colour}"></i>`)
+        .join("")}</span><i class="us-ben"></i><i class="us-net"></i><span class="us-col-value"></span></span><span class="us-col-code">${state.slice(3)}</span>`;
+      button.onclick = () => {
+        choose(state);
+        // A finger covers the chart, and the total has just appeared above it.
+        if (matchMedia("(hover: none)").matches && !button.classList.contains("is-none")) shell().hideTip();
+      };
+      columns.set(state, button);
+      const sliver = document.createElement("i");
+      slivers.set(state, sliver);
+      row.append(button);
+      pinned.append(sliver);
+    }
+    plot.append(row);
+    pinBars.append(pinned);
+    groups.set(region, { row, pinned });
   }
   bindChartKeys(plot);
 
   function clear(message: string) {
     if (plot.querySelector('[aria-describedby="tip"]')) shell().hideTip();
-    plot.replaceChildren();
+    root.classList.add("is-empty");
     status.textContent = message;
   }
+
+  /** Lowest total first. The states without one follow, in the order of their names. */
+  function sort(states: ReadonlyMap<Jurisdiction, StateResult>) {
+    const active = document.activeElement;
+    const total = (state: Jurisdiction) => states.get(state)?.netTax ?? Number.POSITIVE_INFINITY;
+    for (const [region, { row, pinned }] of groups) {
+      const sorted = [...regions[region]].sort((a, b) => {
+        const [x, y] = [total(a), total(b)];
+        return x === y ? a.localeCompare(b) : x - y;
+      });
+      const now = Array.from(row.querySelectorAll<HTMLElement>(".us-col"), el => el.dataset.state);
+      if (now.join() === sorted.join()) continue;
+      row.append(...sorted.map(state => must(columns.get(state), "chart column")));
+      pinned.append(...sorted.map(state => must(slivers.get(state), "pinned bar")));
+    }
+    if (active instanceof HTMLElement && active !== document.activeElement && plot.contains(active))
+      active.focus({ preventScroll: true });
+  }
+
   return {
-    select(region: Region, year: number) {
-      for (const radio of picker.querySelectorAll("input")) radio.checked = radio.value === region;
-      $("us-chart-unit").textContent = `${year} · USD`;
-    },
     clear,
-    render(columns: TopicEstimate["chart"], home: Jurisdiction, destination?: Jurisdiction) {
-      const amounts = columns.map(c => c.total ?? 0);
-      const low = Math.min(0, ...amounts);
-      const span = Math.max(0, ...amounts) - low || 1;
-      plot.style.setProperty("--zero", `${(-low / span) * 100}%`);
-      const entry = columns.find(c => c.jurisdiction === home) ?? columns[0];
-      for (const column of columns) {
-        const { jurisdiction, total, subtotal } = column;
-        const name = jurisdictionNames[jurisdiction];
-        const role = jurisdiction === home ? " (home)" : jurisdiction === destination ? " (destination)" : "";
-        const detail =
-          total !== null
-            ? `Estimated yearly tax ${dollars.format(total)}`
-            : subtotal !== null
-              ? `Coverage gap · Known yearly tax subtotal ${dollars.format(subtotal)}`
-              : "No jurisdiction data";
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "code us-chart-column";
-        button.tabIndex = column === entry ? 0 : -1;
-        button.dataset.tip = [`${name}${role}`, detail, column.assumption].filter(Boolean).join(" · ");
-        const code = jurisdiction.slice(3);
-        button.setAttribute("aria-label", `${code} · ${button.dataset.tip}`);
-        button.innerHTML =
-          '<span class="us-bar-track"><span class="us-bar-value"></span></span><span class="us-bar-code"></span>';
-        const track = qs(button, ".us-bar-track");
-        const value = qs(track, ".us-bar-value");
-        value.textContent = total === null ? "—" : compact.format(total).replace("-", "−");
-        track.style.setProperty("--value", `${(((total ?? 0) - low) / span) * 100}%`);
-        if (total !== null) {
-          const bar = document.createElement("i");
-          bar.className = "us-tax-bar";
-          track.append(bar);
-          button.classList.toggle("negative", total < 0);
+    render(results: readonly StateResult[], home: Jurisdiction, away?: Jurisdiction) {
+      root.classList.remove("is-empty");
+      const states = new Map(results.map(state => [state.jurisdiction, state]));
+      sort(states);
+      const done = results.filter(state => state.status === "complete");
+      const low = Math.min(0, ...done.map(state => state.netTax));
+      const high = Math.max(1, ...done.map(state => state.grossTax));
+      const highNet = Math.max(1, ...done.map(state => state.netTax));
+      const entry = columns.has(home) ? home : everyState[0];
+      for (const [code, button] of columns) {
+        const state = states.get(code);
+        const sliver = must(slivers.get(code), "pinned bar");
+        const name = jurisdictionNames[code];
+        const role = code === home ? " (home)" : code === away ? " (compared)" : "";
+        const focused = document.activeElement?.classList.contains("us-col") && plot.contains(document.activeElement);
+        if (!focused) button.tabIndex = code === entry ? 0 : -1;
+        for (const el of [button, sliver]) {
+          el.classList.toggle("is-home", code === home);
+          el.classList.toggle("is-dest", code === away);
+          el.classList.toggle("is-none", state?.status !== "complete");
         }
-        qs(button, ".us-bar-code").textContent = code;
-        plot.append(button);
+        const value = qs(button, ".us-col-value");
+        if (state?.status !== "complete") {
+          value.textContent = "";
+          button.dataset.tip = state ? whyNone(state) : `${name} has no data.`;
+          button.setAttribute("aria-label", `${name}${role}: no total yet. ${button.dataset.tip}`);
+          sliver.removeAttribute("style");
+          continue;
+        }
+        const set = (el: HTMLElement, from: number, to: number, top: number) => {
+          const span = top - low;
+          el.style.bottom = `${((Math.min(from, to) - low) / span) * 100}%`;
+          el.style.height = `${(Math.abs(to - from) / span) * 100}%`;
+        };
+        const { netTax, grossTax, ledger } = state;
+        // The stack is built from the bottom up, and refunds are the band that comes off its top.
+        const stack = qs(button, ".us-stack");
+        set(stack, 0, grossTax, high);
+        for (const { line, colour } of taxTypes)
+          qs<HTMLElement>(stack, `.us-${colour}`).style.flexGrow = String(Math.max(0, ledger[line].amount));
+        const band = qs(button, ".us-ben");
+        set(band, netTax, grossTax, high);
+        band.hidden = grossTax - netTax < 1;
+        set(qs(button, ".us-net"), 0, netTax, highNet);
+        button.classList.toggle("is-negative", netTax < 0);
+        button.style.setProperty("--top", `${((grossTax - low) / (high - low)) * 100}%`);
+        button.style.setProperty("--top-net", `${((Math.max(0, netTax) - low) / (highNet - low)) * 100}%`);
+        value.textContent = compact(netTax);
+        set(sliver, 0, netTax, highNet);
+        const parts = taxTypes.filter(t => Math.abs(ledger[t.line].amount) >= 1).map(t => `${t.label} ${usd(ledger[t.line].amount)}`);
+        if (Math.abs(ledger.benefits.amount) >= 1) parts.push(`Credits paid back to you ${usd(ledger.benefits.amount)}`);
+        button.dataset.tip = [`${name}${role}: ${usd(netTax)} a year`, ...parts].join("\n");
+        button.setAttribute("aria-label", `${name}${role}: ${usd(netTax)} a year`);
       }
-      status.textContent = columns.some(c => c.total === null) ? "— Coverage gap" : "";
+      const ranked = [...done].sort((a, b) => a.netTax - b.netTax);
+      const [first, last] = [ranked[0], ranked.at(-1)];
+      const none = results.filter(state => state.status === "blank").length;
+      const text = [];
+      if (first && last && first !== last)
+        text.push(
+          `Lowest: ${jurisdictionNames[first.jurisdiction]}, ${usd(first.netTax)}. Highest: ${jurisdictionNames[last.jurisdiction]}, ${usd(last.netTax)}.`,
+        );
+      const waiting = results.filter(state => state.status === "withheld").map(whyNone);
+      if (none)
+        text.push(
+          none > 6
+            ? `${none} states need an answer first. Tap one to see what it needs.`
+            : `${new Intl.ListFormat("en-US").format(results.filter(s => s.status === "blank").map(s => jurisdictionNames[s.jurisdiction]))} ${none === 1 ? "needs" : "need"} an answer first.`,
+        );
+      status.textContent = [...text, ...waiting].join(" ");
+    },
+    /** What the bar at the top of a phone says once the chart has scrolled away. */
+    pinned(totals: readonly { name: string; total: string; role: "home" | "away" }[], difference: string) {
+      const line = qs(pin, ".us-pin-totals");
+      line.replaceChildren(
+        ...totals.map(({ name, total, role }) => {
+          const part = document.createElement("span");
+          part.innerHTML = `<i class="sw us-${role}-colour"></i>`;
+          const amount = document.createElement("b");
+          amount.textContent = total;
+          part.append(`${name} `, amount);
+          return part;
+        }),
+      );
+      if (difference) {
+        const part = document.createElement("span");
+        part.textContent = difference;
+        line.append(part);
+      }
     },
   };
 }

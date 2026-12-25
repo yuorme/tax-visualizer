@@ -1,97 +1,399 @@
-body:has(.us-card dl .info[aria-describedby="tip"]) #tip {
-  width: max-content;
-  max-width: min(420px, calc(100vw - 24px));
-  line-height: 1.3;
-}
+/* The US page uses the Canadian page's parts: .workspace, .results, .control, .benchmarks, .tabbar, .money and .seg.
+   Pay and the cards share the left column. The results stay in view on the right. */
 .us-workspace {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  gap: clamp(12px, 2vw, 28px);
-  align-items: start;
-  max-width: 70rem;
+  grid-template-areas: "pay results" "editor results";
+  grid-template-rows: auto 1fr;
 }
-.us-card {
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-radius: 12px;
-  padding: clamp(16px, 2.5vw, 32px);
-  min-width: 0;
+.us-pay-card {
+  grid-area: pay;
 }
-.us-card h2 {
-  margin: 0;
-  font: 500 1.6rem / 1.2 var(--font-display);
+.us-editor {
+  grid-area: editor;
 }
-.us-card form,
-.us-card fieldset {
-  margin-top: 1.25rem;
+#us-form {
+  display: none;
 }
-.us-card fieldset {
-  border: 0;
-  border-top: 1px solid var(--rule);
-  padding: 0.75rem 0 0;
-  margin-inline: 0;
-  min-width: 0;
+@media (min-width: 860px) and (min-height: 461px) {
+  .us-results {
+    /* A pane that is taller than the window scrolls until its last line is in view. */
+    top: min(12px, calc(100dvh - var(--results-height, 0px) - 12px));
+  }
 }
-.us-card legend {
-  padding: 0 0.6rem 0 0;
+.us-workspace [hidden] {
+  display: none;
+}
+.us-pill {
+  padding: 1px 9px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--accent);
+  font-size: 12px;
   font-weight: 600;
+}
+.us-note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* The form */
+#us-pay {
+  display: grid;
+  gap: 10px;
+}
+.us-field,
+.us-topic-row {
+  min-width: 0;
+}
+.us-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 7px;
+  margin-bottom: 4px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.us-origin {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+.us-editor .linkbtn {
+  padding: 0;
+}
+.us-workspace .control :is(select, input[type="number"]) {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 6px 9px;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px / 1.3 var(--font-body);
+}
+.us-workspace .control .money.sm {
+  padding: 3px 9px;
+}
+.us-workspace .control .money.sm input {
+  font-size: 17px;
+}
+.us-workspace .control .money.sm > span:not(.per) {
+  font-size: 15px;
+}
+#us-pay .money input {
+  width: 9ch;
+  padding: 2px 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font: 600 28px / 1.3 var(--font-num);
+  font-variant-numeric: tabular-nums;
+}
+.us-workspace .control :is(input, select)[aria-invalid="true"],
+.us-workspace .control .money:has([aria-invalid="true"]) {
+  border-color: var(--loss);
+}
+.us-workspace .control .money input[aria-invalid="true"] {
+  outline: none;
 }
 .us-pair {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px 14px;
 }
-.us-field label,
-.us-check {
-  font-size: 0.9rem;
+.us-editor fieldset:not(.tabbar) {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
-.us-label,
+.us-editor legend {
+  padding: 0;
+  font-size: 14px;
+  font-weight: 650;
+}
+#us-adults,
+#us-dependents {
+  display: grid;
+  gap: 14px;
+}
+#us-adults {
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+#us-dependents fieldset {
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+}
+#us-dependents:not(:empty) {
+  margin-top: 14px;
+}
 .us-check {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25em 0.6em;
   align-items: baseline;
+  gap: 2px 8px;
+  margin: 10px 0 0;
+  font-size: 13.5px;
 }
-.us-origin,
-#us-region {
+.us-check input,
+.us-care-check input {
+  width: 17px;
+  height: 17px;
+  margin: 0 5px 0 0;
+  accent-color: var(--prov);
+  vertical-align: -3px;
+}
+.us-editor .us-note {
+  margin-top: 8px;
+}
+.us-editor details {
+  margin-top: 10px;
+}
+.us-editor summary {
+  padding-block: 6px;
+  color: var(--focus);
+  font-size: 13.5px;
+  cursor: pointer;
+}
+.us-editor details .us-field {
+  margin-top: 10px;
+}
+#us-cards button {
+  grid-column: span 2;
+}
+#us-cards b {
+  font-size: 13.5px;
+  line-height: 1.25;
+}
+#us-panel {
+  display: grid;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+}
+#us-panel h3 {
+  margin: 0;
+  font: 500 23px / 1.15 var(--font-display);
+  letter-spacing: -0.03em;
+}
+
+/* The results */
+.us-results .chart-heading h2 {
+  font-size: clamp(26px, 2.7vw, 38px);
+}
+#us-basis {
+  margin: 4px 0 0;
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: 14px;
 }
-.us-field input,
-.us-field select {
-  width: 100%;
-  min-width: 0;
-  padding: 0.55rem 0.45rem;
-  margin-top: 0.2rem;
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  color: var(--ink);
+.us-results .benchmarks {
+  margin: 12px 0 8px;
+}
+.us-results .benchmarks > div {
+  padding: 9px 14px;
+}
+.us-results .prov-select {
+  width: min(100%, 220px);
+  min-height: 30px;
+  padding: 3px 6px;
   border-radius: 4px;
-  font: inherit;
+  font-size: 14px;
 }
-.us-field input[aria-invalid] {
-  border-color: var(--loss);
+.us-results .benchmarks strong {
+  font-size: clamp(27px, 3vw, 42px);
+  font-variant-numeric: lining-nums;
 }
-#us-form-error {
-  margin: 0.25rem 0;
+.us-results .benchmarks strong.is-none {
+  font-size: 20px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.us-destination strong {
+  color: var(--ink);
+}
+#us-difference {
+  margin: 0;
+  font-size: 15px;
+}
+.us-less {
+  color: var(--gain);
+}
+.us-more {
   color: var(--loss);
-  font-size: 0.9rem;
+}
+#us-needs p {
+  margin: 6px 0 0;
+  padding: 7px 10px;
+  border-left: 3px solid var(--prov);
+  background: var(--prov-soft);
+  font-size: 13.5px;
+}
+#us-needs .linkbtn {
+  padding: 0;
+  font-weight: 600;
+}
+#us-assumed {
+  margin-top: 2px;
+  font-size: 13.5px;
+}
+#us-assumed summary {
+  width: fit-content;
+  padding-block: 5px;
+  color: var(--focus);
+  cursor: pointer;
+}
+#us-assumed-list {
+  max-height: 46vh;
+  margin-bottom: 8px;
+  padding: 8px 12px 10px;
+  overflow-y: auto;
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+}
+#us-assumed h3 {
+  margin: 8px 0 2px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+#us-assumed h3:first-child {
+  margin-top: 0;
+}
+#us-assumed ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#us-assumed li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  border-bottom: 1px solid var(--rule);
+}
+#us-assumed .linkbtn {
+  flex: none;
+  max-width: 60%;
+  padding: 6px 0;
+  text-align: end;
+}
+#us-assumed p {
+  margin: 6px 0 0;
+}
+#us-assumed p .linkbtn {
+  max-width: none;
+}
+#us-states-view {
+  margin-top: 8px;
+}
+/* The next totals are on their way. A quick answer never shows this. */
+.us-results[data-busy] :is(strong, #us-difference, #us-states-view, #us-breakdown-view) {
+  opacity: 0.45;
+  transition: opacity 0.1s 0.25s;
+}
+
+/* Where the tax goes */
+#us-breakdown-view {
+  margin-top: 14px;
+}
+#us-breakdown-view h2 {
+  font-size: 24px;
+}
+.us-split {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  gap: 6px 10px;
+  margin: 10px 0 12px;
+  font-size: 13px;
+}
+.us-split-bar {
+  display: flex;
+  height: 20px;
+}
+.us-split-bar i:first-child {
+  border-radius: 3px 0 0 3px;
+}
+table.us-breakdown {
+  min-width: 0;
+  font-size: 13.5px;
+}
+table.us-breakdown thead th {
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+table.us-breakdown tbody th {
+  padding: 7px 4px 7px 0;
+  font-size: inherit;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: normal;
+  color: var(--ink);
+}
+table.us-breakdown .us-same {
+  color: var(--muted);
+}
+table.us-breakdown td {
+  padding-inline: 5px 0;
+}
+table.us-breakdown .sum :is(th, td) {
+  font-weight: 700;
+  border-top: 1px solid var(--ink);
+}
+#us-breakdown-view .us-note {
+  margin-top: 8px;
+}
+.us-sources {
+  margin-top: 8px;
+  font-size: 13px;
+}
+.us-sources summary {
+  color: var(--focus);
+  cursor: pointer;
+}
+.us-sources dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 5px 12px;
+  margin: 8px 0;
+}
+.us-sources dt {
+  font-weight: 600;
+}
+.us-sources dd {
+  margin: 0;
+}
+.us-sources small {
+  display: block;
+  color: var(--muted);
+}
+
+/* What isn't finished */
+#us-form-error {
+  margin: 4px 0;
+  color: var(--loss);
+  font-size: 14px;
 }
 /* Pinned over the page, so it moves nothing when it comes and goes. */
 #us-unfinished {
   position: fixed;
   inset: auto 0 0;
-  z-index: 5;
+  z-index: 7;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1rem;
+  gap: 4px 16px;
   align-items: center;
   justify-content: center;
-  padding: 0.6rem 1rem calc(0.6rem + env(safe-area-inset-bottom));
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
   background: var(--surface);
   border-top: 2px solid var(--accent);
   color: var(--ink);
-  font-size: 0.9rem;
+  font-size: 14px;
 }
 #us-unfinished p {
   margin: 0;
@@ -101,7 +403,7 @@ body:has(.us-card dl .info[aria-describedby="tip"]) #tip {
   min-height: 44px;
 }
 #us-undo {
-  padding: 0 1.1rem;
+  padding: 0 18px;
   border: 1px solid var(--accent);
   border-radius: 5px;
   background: transparent;
@@ -127,57 +429,42 @@ body:has(#us-unfinished) {
 html:has(#us-unfinished) {
   scroll-padding-bottom: 9rem;
 }
-#us-adults,
-.us-check,
-.us-card details {
-  margin-bottom: 0.75rem;
-}
-.us-check,
-.us-card details {
-  margin-top: 0.75rem;
-}
-.us-card summary {
-  cursor: pointer;
-}
-.us-card details .us-pair {
-  margin-top: 0.5rem;
-}
-#us-region {
-  margin: 0 0 0.4rem;
-}
-.us-result {
-  border-top: 3px solid var(--accent);
-  overflow-wrap: anywhere;
-}
-.us-result h3 {
-  font-size: 1rem;
-  font-weight: 500;
-  margin: 1rem 0 0;
-}
-.us-total {
-  margin: 0.15rem 0 1rem;
-  font: 500 2.2rem / 1.2 var(--font-display);
-}
-.us-result dt {
-  font-weight: 500;
-}
-.us-result dd {
-  margin: 0 0 0.65em;
-  color: var(--muted);
-}
-#us-estimate {
-  margin-top: 1rem;
-}
-@media (max-width: 700px) {
-  .us-workspace {
-    grid-template-columns: minmax(0, 1fr);
+
+@media (max-width: 859px) {
+  /* Pay, then the results, then the rest of the household. */
+  .us-workspace .us-results {
+    position: static;
+    margin-block: 10px;
+    padding-bottom: 12px;
   }
-  .us-pair {
-    gap: 0.65rem;
+  .us-results .chart-heading h2 {
+    font-size: 24px;
   }
-}
-@media (max-width: 430px) {
-  #us-form > .us-pair {
-    grid-template-columns: minmax(0, 1fr);
+  .us-results .result-tools {
+    margin-bottom: 10px;
+  }
+  .us-results .comparison-view button {
+    min-height: 36px;
+  }
+  #us-basis {
+    font-size: 13px;
+  }
+  .us-results .benchmarks {
+    margin: 9px 0 6px;
+  }
+  .us-results .benchmarks > div {
+    padding: 7px 9px;
+  }
+  .us-results .prov-select {
+    width: 100%;
+  }
+  .us-pay-card .scenario-head {
+    margin-bottom: -4px;
+  }
+  .us-pay-card .scenario-head h2 {
+    font-size: 21px;
+  }
+  .us-pay-card {
+    gap: 10px;
   }
 }

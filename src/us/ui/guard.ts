@@ -14,7 +14,7 @@ export function putAfter(place: Element, el: Element) {
 export function editGuard(roots: readonly HTMLElement[], undo: () => void, show: (group: string) => void) {
   const bar = document.createElement("div");
   bar.id = "us-unfinished";
-  bar.innerHTML = `<p></p><button type="button" class="linkbtn" id="us-unfinished-show">Show age during care</button>
+  bar.innerHTML = `<p></p><button type="button" class="linkbtn" id="us-unfinished-show">Show age when cared for</button>
     <button type="button" id="us-undo" data-undo>Undo</button>`;
   const [text, showButton, undoButton] = bar.children as unknown as [HTMLElement, HTMLButtonElement, HTMLButtonElement];
   undoButton.onclick = undo;
@@ -54,6 +54,10 @@ export function editGuard(roots: readonly HTMLElement[], undo: () => void, show:
   }
 
   return {
+    /** Something is refused, so nothing else may change the household. */
+    get locked() {
+      return locked;
+    },
     sweep,
     follow,
     /** Everything unlocks. Call it before drawing the accepted household. */

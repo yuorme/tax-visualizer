@@ -13,10 +13,15 @@ export interface WageDraft {
   retired?: number;
 }
 
+/** The first visit shows an example, so that the page starts with a result. It says so until the pay is changed. */
+const examplePay = 75_000;
 export function startingDraft(): WageDraft {
+  const scenario = defaultUsScenario();
+  scenario.filingUnit.adults[0].grossAnnualWages = examplePay;
   return {
-    scenario: defaultUsScenario(),
+    scenario,
     defaults: ["home", "filing", "wages-1", "age-1", "ssn-1", "count", "tenure"],
+    view: viewSchema.parse({ destination: "US-TX" }),
   };
 }
 
