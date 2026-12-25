@@ -6,8 +6,8 @@
     {
       "path": "data/us/2026/south-atlantic/DE.yaml",
       "sha256": "9dcd81abfaeedb20c2fb499b81c61ed03b0404557a2350534fa467700331cafb",
-      "productionSha256": "cf2c59eaad89153b751386dc014ce80fc9992b8b7942b533b7454b9bb8459e65",
-      "change": "#586 review; #587 election wording; #765 dependent care; #856 seniors"
+      "productionSha256": "4b618d44a84a0f22eb3158f558919fabcf613b2a2f53288ad70fe794c5dca332",
+      "change": "#586 review; #587 election wording; #765 dependent care; #856 seniors; #1183 Wilmington wage base"
     },
     {
       "path": "data/us/2026/south-atlantic/FL.yaml",

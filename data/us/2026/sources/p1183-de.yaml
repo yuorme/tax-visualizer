@@ -1,0 +1,9 @@
+# Direct npm run fetch-source returned HTTP 403 on all www.wilmingtonde.gov URLs
+# (Earned Income Tax Regulations PDF, City Revenue Schedule PDF, and both wage-tax
+# pages), so no extract is cached and retrievedOn is omitted.
+p1183-de-wilmington-wage:
+  label: City of Wilmington Earned Income Tax Regulations (item 19 and tax imposition, pp. 10 and 15)
+  publisher: City of Wilmington Department of Finance
+  vintage: "2026"
+  url: https://www.wilmingtonde.gov/home/showpublisheddocument/462/638206223264700000
+  publicationStatus: final

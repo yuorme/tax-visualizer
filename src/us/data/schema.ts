@@ -21,7 +21,7 @@ export const sourceSchema = z.strictObject({
   url: z.url(),
   vintage: z.string().min(1),
   publishedOn: z.iso.date().optional(),
-  retrievedOn: z.iso.date(),
+  retrievedOn: z.iso.date().optional(),
   publicationStatus: z.enum(["final", "draft"]),
 });
 export const sourceFileSchema = z.record(identifierSchema, sourceSchema);

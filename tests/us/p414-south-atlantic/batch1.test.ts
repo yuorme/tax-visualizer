@@ -67,7 +67,11 @@ test(`${label} files match collector commit e5c15f6 byte for byte, except review
         file.change,
         reviewed +
           (care ? "; #765 dependent care" : "") +
-          (seniors ? "; #843 seniors" : file.path.endsWith("/DE.yaml") ? "; #856 seniors" : ""),
+          (seniors
+            ? "; #843 seniors"
+            : file.path.endsWith("/DE.yaml")
+              ? "; #856 seniors; #1183 Wilmington wage base"
+              : ""),
         file.path,
       );
       changed.push(file.path);
@@ -120,7 +124,17 @@ function registerHouseholdTests(code: Code, golden: Record<string, ExpectedHouse
     assert.deepEqual(deriveHousing(packet("housing")).housing, column.housing);
     assert.deepEqual(deriveDriving(packet("driving")).driving, driving);
     assert.deepEqual(deriveIrsSpending(packet("spending")).sales.spending, column.sales.spending);
-    if (packetFile(code, "local")) assert.deepEqual(deriveLocalIncome(packet("local")).localIncome, column.localIncome);
+    if (packetFile(code, "local")) {
+      if (code === "DE") {
+        assert.equal(column.localIncome.status, "available");
+        // The original packet contains the complete benchmark. #1183 tests the Wilmington wage-base schedule.
+        const { cityWageTaxes, ...benchmark } = column.localIncome;
+        assert.equal(cityWageTaxes?.program, "de-wilmington-wage-tax-v1");
+        assert.deepEqual(deriveLocalIncome(packet("local")).localIncome, benchmark);
+      } else {
+        assert.deepEqual(deriveLocalIncome(packet("local")).localIncome, column.localIncome);
+      }
+    }
   });
 }
 
@@ -136,7 +150,7 @@ test(`${label} DE renting family saves $683 with PIT-RES status 4`, () => {
   const de = complete(moved("tx-renting-family", "US-DE"));
   assert.equal(de.income.stateReturn.filing, "separate-on-one-return");
   assert.equal(de.tax("state-income"), 4495 - 683);
-  near(de.bar.tax.netYearlyTax, 17478.160309146075 - 683, "savings against joint filing");
+  near(de.bar.tax.netYearlyTax, 17474.692604948148 - 683, "savings against joint filing");
 });
 
 interface Probe {

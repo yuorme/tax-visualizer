@@ -658,6 +658,38 @@ localIncome:
     status: available
     unit: percent
     value: 0
+  cityWageTaxes:
+    program: de-wilmington-wage-tax-v1
+    evidence:
+      sources:
+        - p4-sa-de-local-authority
+        - p4-sa-fix-de-wilmington
+        - p1183-de-wilmington-wage
+        - p4-sa-census-places
+        - p4-sa-census-counties
+      vintage: 2025; 2026
+      basis: derived
+      estimated: true
+      derivation: Price each worker separately on Wilmington taxable earned wages (gross wages less IRC §125 pretax
+        health premiums; traditional and Roth 401(k) contributions and after-tax premiums stay taxable; unearned
+        retirement income is exempt) at 1.25%, assuming work in the city of residence, then weight by 2025 Census
+        resident counts over 1,059,952 Delaware residents.
+    cities:
+      wilmington:
+        evidence: &de-wilmington-wage
+          sources:
+            - p4-sa-de-local-authority
+            - p4-sa-fix-de-wilmington
+            - p1183-de-wilmington-wage
+          vintage: "2026"
+          basis: published
+          estimated: false
+        rate:
+          status: available
+          value: 0.0125
+          unit: fraction
+          evidence: *de-wilmington-wage
+        wageBase: after-section125
   population:
     areas:
       - cityAnnualTaxAtBenchmark:

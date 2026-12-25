@@ -37,7 +37,7 @@
       }
     },
     {
-      "fields": ["federal-income", "default-federal-income"],
+      "fields": ["federal-income", "default-federal-income", "default-city-income"],
       "file": "p4-fed-irs-fringe.txt",
       "line": "cafeteria plan"
     },
@@ -293,7 +293,7 @@
       "line": "162,10,000,77580,Wilmington city,73512",
       "estimate": {
         "estimated": true,
-        "derivation": "Weight Wilmington gross wage tax by Census population share.",
+        "derivation": "Weight Wilmington 1.25% wage tax (excluding federally excluded Section 125 health premiums per #1183 citation; www.wilmingtonde.gov returned HTTP 403) by Census population share.",
         "issue": 736
       }
     },
