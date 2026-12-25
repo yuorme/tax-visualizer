@@ -32,7 +32,7 @@ const isPart = (value: unknown): value is Part => typeof value === "object" && v
 function build(saved: m.Saved, id: (name: string) => string): UsScenario {
   const root: Part = {};
   const inside = (path: string[], start: Part = root) =>
-    path.reduce((part, key) => {
+    path.reduce<Part>((part, key) => {
       part[key] ??= {};
       return part[key] as Part;
     }, start);
@@ -51,7 +51,7 @@ function build(saved: m.Saved, id: (name: string) => string): UsScenario {
   }
   const unit = inside(["filingUnit"]);
   const byId = (from: unknown, names: string[], key: string) =>
-    names.map(name => ({ [key]: id(name), ...((from as Part)?.[name] as Part) }));
+    names.map(name => ({ [key]: id(name), ...((from as Record<string, Part> | undefined)?.[name] ?? {}) }));
   unit.adults = byId(unit.adults, saved.adults, "id");
   unit.dependents = byId(unit.dependents, saved.children, "id");
   if (saved.care.length || unit.dependentCare) {
@@ -76,7 +76,7 @@ function build(saved: m.Saved, id: (name: string) => string): UsScenario {
     tenure: saved.tenure,
     household: {},
     ...root,
-    ...(home && { homeOverrides: home }),
+    ...(home ? { homeOverrides: home } : {}),
     filingUnit: { filingStatus: saved.status, eligibleForFilingStatus: true, ...unit },
   }) as UsScenario;
 }
@@ -139,7 +139,8 @@ class Pair {
     this.model.seen = seen;
     if (!card) this.state = store.start({}, "load");
     else {
-      this.ids.set("a2", "adult-2").set("c1", "dependent-1");
+      if (card.couple) this.ids.set("a2", "adult-2");
+      if (card.child) this.ids.set("c1", "dependent-1");
       for (const id of this.ids.values()) this.seen.add(id);
       this.model.saved = m.household(card);
       this.state = store.start({ hash: usScenarioHash(this.household()) }, "load");
@@ -358,15 +359,16 @@ class Pair {
       Object.entries(entry.text),
       entry.error !== "",
     ]);
-    const boxes = this.boxes();
+    const shownIn = (box: string) => store.read(state, this.field(box)).replace(/^[{[].*/, m.parts);
+    const different = this.boxes().filter(box => shownIn(box) !== this.text(box, m.read(model, box)));
     return (
       show("household", snapshot.household, this.household()) ??
       show("unfinished", unfinished, open) ??
       show("assumed", snapshot.assumed.toSorted(), assumed.toSorted()) ??
       show(
         "boxes",
-        boxes.map(box => [box, store.read(state, this.field(box))]),
-        boxes.map(box => [box, this.text(box, m.read(model, box))]),
+        different.map(box => [box, shownIn(box)]),
+        different.map(box => [box, this.text(box, m.read(model, box))]),
       ) ??
       (opened && show("link", opened.household, snapshot.household)) ??
       (opened && show("link's starting values", opened.assumed.toSorted(), snapshot.assumed.toSorted())) ??
@@ -527,7 +529,7 @@ function fill(pair: Pair, name: string, pick: <T>(list: readonly T[]) => T, coun
     return choices.length ? [{ do: "type", box, text: pick(choices) }] : [];
   });
   const last = typed.at(-1);
-  if (!last || last.do !== "type") return [];
+  if (last?.do !== "type") return [];
   return [
     ...(name.includes("/<r>") ? [{ do: "addRow", name: added } as Step] : []),
     ...typed.slice(0, -1),

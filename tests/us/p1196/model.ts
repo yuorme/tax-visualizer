@@ -137,7 +137,8 @@ function meaning(box: Box, text: string): Value | undefined {
   if (text === "") return undefined;
   if (listOf(box)) return text === "yes" ? true : text === "no" ? false : "?";
   const place = placeOf(box);
-  if (text === "none") return box.endsWith("inPension") || box.endsWith("qualifyingCare") ? {} : [];
+  if (text === "none" && !accepts(place, text))
+    return box.endsWith("inPension") || box.endsWith("qualifyingCare") ? {} : [];
   if ((text === "yes" || text === "no") && accepts(place, text === "yes")) return text === "yes";
   const digits = box.endsWith("/grossAnnualWages") ? text.replace(/,(\d{3})$/, "$1") : text;
   if (/^\d+(\.\d*)?$/.test(digits)) {
@@ -147,8 +148,20 @@ function meaning(box: Box, text: string): Value | undefined {
   }
   return !namesSomebody(box) && accepts(place, text) ? text : namesSomebody(box) && isName(text) ? text : "?";
 }
+/** What a box for a whole section shows while there are answers inside it. */
+export const parts = "(its parts)";
 const say = (value: Value | undefined) =>
-  value === undefined ? "" : value === true ? "yes" : value === false ? "no" : String(value);
+  value === undefined
+    ? ""
+    : value === true
+      ? "yes"
+      : value === false
+        ? "no"
+        : typeof value === "object"
+          ? Object.keys(value).length
+            ? parts
+            : "none"
+          : String(value);
 
 /** The text a box shows. */
 export function read(model: Model, box: Box): string {
@@ -157,7 +170,7 @@ export function read(model: Model, box: Box): string {
   if (typed) return typed === box ? (text.get(box) ?? "") : "";
   const list = listOf(box);
   const { answers } = model.saved;
-  if (!list) return say(answers.get(box));
+  if (!list) return [...answers.keys()].some(part => part !== box && isIn(part, box)) ? parts : say(answers.get(box));
   const names = answers.get(list);
   return Array.isArray(names) ? say(names.includes(nameOf(box))) : "";
 }
@@ -209,8 +222,10 @@ const happened =
   box => {
     const { why } = fact(box);
     if (why.has(event)) return event;
-    const bill = event === "tenure" ? "" : event.startsWith("moved:") ? event.slice("moved:".length) : "none";
-    return [...why].find(reason => /^(?:no)?bill:/.test(reason) && reason.endsWith(bill) && !reason.endsWith("home"));
+    const state = event.startsWith("moved:") ? event.slice("moved:".length) : undefined;
+    return [...why].find(
+      reason => /^(?:no)?bill:/.test(reason) && (event === "tenure" || (state && reason.endsWith(`:${state}`))),
+    );
   };
 const left =
   (person: string): Cause =>
@@ -369,17 +384,14 @@ function accepted(model: Model, group: string, { text, typed }: Open): { saved: 
   }
   if (group.startsWith("row ")) {
     const box = group.slice("row ".length);
+    // A payment can't come before the rest of its care statement.
+    if (box.startsWith(`${people}/`) && !saved.care.includes(ownerOf(box) ?? "")) return;
     const list = above(box);
     const old = rows.get(list) ?? [];
     const isBlank = ![...answers.keys()].some(other => isIn(other, box));
     if (isBlank) rows.set(list, without(old, nameOf(box)));
     else if (!old.includes(nameOf(box))) rows.set(list, [...old, nameOf(box)]);
   }
-  for (const [list, names] of rows)
-    rows.set(
-      list,
-      names.filter(name => [...answers.keys()].some(box => isIn(box, `${list}/${name}`))),
-    );
 
   const ending = new Ending(saved, model.seen, new Set(counted));
   for (const event of events) ending.now(happened(event));
@@ -389,6 +401,7 @@ function accepted(model: Model, group: string, { text, typed }: Open): { saved: 
       ending.now(changed(saved.home, box, was, now));
   }
   settleAssumed(saved, events);
+  closeUp(saved);
   for (const person of everybody(saved)) {
     const days = daysOf(saved, person);
     const total = days.reduce((sum, [count]) => sum + Number(count), 0);
@@ -401,6 +414,13 @@ function accepted(model: Model, group: string, { text, typed }: Open): { saved: 
     if (typed.has(box) && value !== undefined && !isReplaced && !isSame(get(saved, box), value)) return;
   }
   return model.holds(saved) ? { saved, ending } : undefined;
+}
+/** A row without answers is no row. */
+function closeUp({ rows, answers }: Saved) {
+  for (const [list, names] of rows) {
+    const isKept = (name: string) => [...answers.keys()].some(box => isIn(box, `${list}/${name}`));
+    rows.set(list, names.filter(isKept));
+  }
 }
 function settleAssumed({ assumed, answers }: Saved, events: string[]) {
   if (events.includes("children")) assumed.delete("children");
@@ -529,12 +549,7 @@ function change(model: Model, edit: (saved: Saved, ending: Ending) => void, gone
   const ending = new Ending(model.saved, model.seen);
   edit(model.saved, ending);
   settleAssumed(model.saved, before.children.length === model.saved.children.length ? [] : ["children"]);
-  const { answers, rows } = model.saved;
-  for (const [list, names] of rows)
-    rows.set(
-      list,
-      names.filter(name => [...answers.keys()].some(box => isIn(box, `${list}/${name}`))),
-    );
+  closeUp(model.saved);
   model.version++;
   count(model, before);
   forget(model, ending.causes, gone);
