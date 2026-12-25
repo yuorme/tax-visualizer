@@ -78,7 +78,7 @@ year or more with unused credit. [Decision and limits](verification/2026/us/p664
 **Usual answers for ten blanks, 2026-12-23.** The [owner approved these exceptions to $15](https://github.com/yuorme/tax-visualizer/issues/1153#issuecomment-8019266947)
 only where a blank would otherwise stop the total. Show the assumption and where to correct it at home and away.
 Keep existing narrower resolutions, example facts and explicit answers. Never infer a bill, payment or amount on
-a known approval. The largest observed annual errors below include stress cases and are not universal bounds.
+a known approval. The annual errors below are observed examples, stress cases included. They aren't bounds.
 
 | Question | Assumed answer | Tax if wrong |
 | --- | --- | --- |
@@ -89,8 +89,8 @@ a known approval. The largest observed annual errors below include stress cases 
 | OR severe disability | No | $526 high |
 | MN renter disability | No | $1,250 high |
 | NE Form 7203 | No reservation | $4,000 high for two children |
-| NJ rental subject to property tax | Yes | $712 low |
-| CA renter’s credit after income and rent tests | Eligible | $120 low joint, $60 low single |
+| NJ rental subject to property tax | Yes | $2,095 low with six young children |
+| CA renter’s credit after income and rent tests | Eligible | $120 low joint or head of household, $60 low single |
 | OH prior lump sum **distribution** credit | No claim if neither adult elects a lump sum this year | $50 low per return |
 
 If either adult elects Ohio line 3, line 5 or both, keep the existing gap for unresolved distribution history.
