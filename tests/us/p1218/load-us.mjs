@@ -395,7 +395,11 @@ const cases = {
     release = hold();
     await toggle.click();
     await waiting();
-    await toggle.click();
+    const note = await page.evaluate(() => {
+      document.getElementById("switch-country").click();
+      return history.state;
+    });
+    assert.equal(note, null);
     await canadian();
     await page.reload();
     assert.deepEqual(await canadian(), before);

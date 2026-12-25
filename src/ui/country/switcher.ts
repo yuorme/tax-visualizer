@@ -60,9 +60,10 @@ export function countrySwitcher(usLink: string | null) {
         // A link from the other view, and what was said about it.
         clearShare();
         visit++;
-        // Until the US view opens, the address still has the Canadian link. Note where a reload should go.
+        // Until the US view opens, the address still has the Canadian link. Note where a reload should go. The next
+        // updateAddress, from either view, removes the note.
         try {
-          history.replaceState(showingUs && !page ? "US" : null, "");
+          if (showingUs && !page) history.replaceState("US", "");
         } catch {}
         $("canada-view").style.display = showingUs ? "none" : "";
         $("skip-salary").hidden = showingUs;

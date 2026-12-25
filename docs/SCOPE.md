@@ -113,8 +113,8 @@ needed and break this into two files" ([#1218](https://github.com/yuorme/tax-vis
 - The two files work from any one folder, also offline from disk. The script's name follows its contents and is
   written in the script too. The page checks that name, so it only runs the script it was built with. With another
   build's script, or in a tab left open across a new version, it asks for a reload.
-- The build fails if `index.html` or the worker inside it picks up US code or a library. CI limits the compressed size of each file
-  (`scripts/check-size.mjs`).
+- The build fails if `index.html` or the worker inside it picks up US code or a library. CI limits the compressed
+  size of each file and checks the script against its name (`scripts/check-size.mjs`).
 - Canada stays in `index.html`, and the US data isn't split by region.
 
 ## Included
