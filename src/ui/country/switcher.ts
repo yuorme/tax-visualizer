@@ -29,8 +29,7 @@ const canadaYear = (year: number) => structuredClone(years[year]);
 
 /** `usLink` is the fragment of the US link that was opened. Only the US script can tell whether its household is valid. */
 export function countrySwitcher(usLink: string | null) {
-  // The page was reloaded while the US view was still on its way: see show().
-  let showingUs = usLink !== null || history.state === "US";
+  let showingUs = usLink !== null;
   let page: UsPage | undefined;
   /** Counts the switches, so that a script that arrives late can't change what is on screen. */
   let visit = 0;
@@ -60,11 +59,6 @@ export function countrySwitcher(usLink: string | null) {
         // A link from the other view, and what was said about it.
         clearShare();
         visit++;
-        // Until the US view opens, the address still has the Canadian link. Note where a reload should go. The next
-        // updateAddress, from either view, removes the note.
-        try {
-          if (showingUs && !page) history.replaceState("US", "");
-        } catch {}
         $("canada-view").style.display = showingUs ? "none" : "";
         $("skip-salary").hidden = showingUs;
         year.hidden = showingUs;

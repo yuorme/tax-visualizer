@@ -336,12 +336,11 @@ const cases = {
     await fits();
     site.html = html;
     site.answer = ok;
-    // The reload goes on to the US view, and Canada is still there behind it.
     await Promise.all([page.waitForEvent("load"), reload.click()]);
+    assert.deepEqual(await canadian(), before);
+    await toggle.click();
     await usReady();
     assert.equal(site.asked.at(-1), `/tax/${name}`);
-    await toggle.click();
-    assert.deepEqual(await canadian(), before);
   },
   async "a script from another build is refused until the page is reloaded"(t) {
     const { page, toggle, reload, canadian, usReady, refused } = t;
@@ -366,57 +365,72 @@ const cases = {
       assert.equal(await page.inputValue("#us-home"), "US-TX", what);
     }
   },
-  async "reloading while the US view loads goes on to it with the saved household"(t) {
+  async "Back and Forward around a switch keep the newer Canadian household and the US one"(t) {
     const { page, toggle, canadian, waiting, usReady } = t;
+    const income = amount => quebec.replace("28000", amount);
+    /** Runs what opens another history entry, and waits for the reload that follows. */
+    const travel = go => Promise.all([page.waitForEvent("load"), go()]);
+    const saves = () =>
+      page.evaluate(() => [
+        JSON.parse(localStorage.getItem("taxcmp")).people[0].ord,
+        JSON.parse(localStorage.getItem("taxcmp-us")).scenario.filingUnit.adults[0].grossAnnualWages,
+      ]);
+    const canada = async amount => {
+      await canadian();
+      assert.equal((await page.inputValue("#income")).replace(",", ""), amount);
+      assert.deepEqual(await saves(), [Number(amount), 82346]);
+    };
+    const us = async () => {
+      await usReady();
+      assert.equal(await page.inputValue("#us-wages-1"), "82,346");
+      assert.equal((await saves())[1], 82346);
+    };
     await page.goto(address + usLink(draft));
     await usReady();
-    await page.fill("#us-wages-1", "82000");
+    await page.fill("#us-wages-1", "82346");
     await page.keyboard.press("Enter");
-    await page.waitForFunction(() => location.hash.includes("82000"));
-    const saved = await page.evaluate(() => localStorage.getItem("taxcmp-us"));
-    await page.goto("about:blank");
-    await page.goto(address + quebec);
-    const before = await canadian();
-    let release = hold();
-    await toggle.click();
-    await waiting();
-    await page.reload({ waitUntil: "commit" });
-    await waiting();
-    release();
-    await usReady();
-    assert.equal(await page.inputValue("#us-home"), "US-TX");
-    assert.equal(await page.inputValue("#us-wages-1"), "82,000");
-    assert.equal(await page.evaluate(() => localStorage.getItem("taxcmp-us")), saved);
-    await toggle.click();
-    assert.deepEqual(await canadian(), before);
-    // Neither going back to Canada nor opening another link leaves the note behind.
-    await page.reload();
-    assert.deepEqual(await canadian(), before);
-    release = hold();
-    await toggle.click();
-    await waiting();
-    const note = await page.evaluate(() => {
-      document.getElementById("switch-country").click();
-      return history.state;
-    });
-    assert.equal(note, null);
-    await canadian();
-    await page.reload();
-    assert.deepEqual(await canadian(), before);
-    await toggle.click();
-    await waiting();
-    await Promise.all([
-      page.waitForEvent("load"),
-      page.evaluate(
-        hash => {
+    await page.waitForFunction(() => location.hash.includes("82346"));
+    for (const finished of [false, true]) {
+      await page.goto("about:blank");
+      await page.goto(address + income("87123"));
+      await canada("87123");
+      const release = finished ? undefined : hold();
+      await toggle.click();
+      if (finished) await us();
+      else await waiting();
+      await travel(() =>
+        page.evaluate(hash => {
           location.hash = hash;
-        },
-        quebec.replace("28000", "87123"),
-      ),
-    ]);
-    await canadian();
-    assert.equal(await page.inputValue("#income"), "87,123");
-    release();
+        }, income("76543")),
+      );
+      await canada("76543");
+      await page.fill("#income", "69421");
+      await canada("69421");
+      release?.();
+      site.answer = ok;
+      await travel(() => page.goBack());
+      if (finished) {
+        // The finished switch put the US household in the address, so nothing older can replace the Canadian save.
+        await us();
+        await toggle.click();
+        await canada("69421");
+        await toggle.click();
+        await us();
+      } else {
+        // The address still has the first Canadian link, so that link opens, as Back between two Canadian links does.
+        await canada("87123");
+        await toggle.click();
+        await us();
+        await toggle.click();
+        await canada("87123");
+      }
+      await travel(() => page.goForward());
+      await canada("69421");
+      await toggle.click();
+      await us();
+      await toggle.click();
+      await canada("69421");
+    }
   },
   async "a switch puts away the link to copy, and the page doesn't jump"(t) {
     const { page, toggle, again, copy, canadian, waiting, usReady, top } = t;
