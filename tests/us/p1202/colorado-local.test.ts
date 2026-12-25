@@ -143,7 +143,7 @@ test("CO entered local percentage replaces the fixed-fee default, including expl
 test("CO keeps the fee in an incomplete return's subtotal because no unanswered question can change it", () => {
   // Two renters aged 23 who leave the disability question blank. FICA $19,000 × 7.65%, FAMLI $19,000 × 0.44%.
   const payroll = 1453.5 + 83.6;
-  const fees = 2 * 8.640833914200621;
+  const fees = (2 * 51_953_541) / 6_012_561;
   for (const home of ["US-CO", "US-TX"] as const) {
     const s = makeScenario([9500, 9500], { home, age: 23 });
     s.household = { annualTaxableSpending: 0, annualMiles: 0 };
