@@ -194,16 +194,16 @@ const faults: Fault[] = [
     "owners",
     'name.startsWith("^") ? typed.includes(on)',
     'name.startsWith("^") ? typed.includes(on) && get(after, on) !== undefined',
-    "ksHomestead/federalEitcReceived",
+    "filingUnit/vtVeteran",
   ],
 ];
 
-/** Try one of the two halves of the list, so that each file takes well under a minute in CI. */
-export async function check(t: TestContext, half: 0 | 1) {
+/** Try one of the three parts of the list, so that each file takes well under a minute in CI. */
+export async function check(t: TestContext, part: 1 | 2 | 3) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "answers-"));
   t.after(() => fs.rmSync(dir, { recursive: true }));
   for (const [i, [name, file, original, faulty, about]] of faults.entries()) {
-    if (i % 2 !== half) continue;
+    if (i % 3 !== part - 1) continue;
     await t.test(name, async t => {
       const outfile = path.join(dir, `${i}.mjs`);
       await build({
