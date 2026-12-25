@@ -189,7 +189,7 @@ const isSame = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(
 type Cause = (box: Box, value: Value | string) => string[];
 
 /** The full name of the other answer in a reason such as `nyPension=ordinary`, for the same person. */
-function otherIn(reason: string, box: Box) {
+export function otherIn(reason: string, box: Box) {
   const [, name = "", mark = "", values = ""] = /^([^!?=]*?[^!?=0]|[^!?=]*)(!|\?|0|=)(.*)$/.exec(reason) ?? [];
   if (!mark) return;
   const other = name.startsWith("/") ? name.slice(1) : `${above(box)}/${name}`;

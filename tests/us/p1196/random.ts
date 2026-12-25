@@ -461,7 +461,9 @@ export function endings(): Set<string> {
     if (card.unasked || card.refused) continue;
     for (const name of asked(card)) {
       const list = m.listOf(name);
-      for (const reason of m.reasonsAt(m.placeOf(name))) found.add(pairOf(list ?? name, reason));
+      // A renter has no bill to lose.
+      for (const reason of m.reasonsAt(m.placeOf(name)))
+        if (!card.rents || !reason.startsWith("nobill:home")) found.add(pairOf(list ?? name, reason));
       // A statement goes before its person does.
       const isClaim = name.includes("dependentCare/persons/<p>");
       if (/<[acp]>/.test(name)) found.add(pairOf(name, isClaim ? "care" : "person"));
@@ -504,7 +506,7 @@ function plan(pair: Pair, box: string, reason: string, pick: <T>(list: readonly 
     tenure: () => [{ do: "tenure", to: saved.tenure === "owner" ? "renter" : "owner" }],
     status: () => (saved.adults.length > 1 ? [single] : [{ do: "status", to: "head-of-household", spouse: "" }]),
     couple: () => (saved.adults.length > 1 ? [single] : joins),
-    newcomer: () => (saved.adults.length > 1 ? [single] : joins),
+    newcomer: () => (saved.adults.length > 1 ? [single, ...joins] : joins),
     children: () => [{ do: "remove", name: pick(saved.children) ?? "c1" }],
     statement: () => [{ do: "removeCare", name: pick(saved.care) ?? "c1" }],
     care: () => [{ do: "removeCare", name: person ?? "c1" }],
@@ -539,9 +541,16 @@ function fill(pair: Pair, name: string, pick: <T>(list: readonly T[]) => T, coun
     const choices = textsFor(pair, box).filter(text => !/,|abc|130/.test(text));
     return choices.length ? [{ do: "type", box, text: pick(choices) }] : [];
   });
+  // What else has to be said first, for the same person or household.
+  const needs = [...m.reasonsAt(m.placeOf(name))].flatMap((reason): Step[] => {
+    const { other = "", values = [] } = m.otherIn(reason, name) ?? {};
+    const isSaid = values.includes(m.read(pair.model, other)) || !values.some(Boolean);
+    return isSaid || !pair.shows(other) ? [] : [{ do: "enter", box: other, text: values[0] }];
+  });
   const last = typed.at(-1);
   if (last?.do !== "type") return [];
   return [
+    ...needs,
     ...(name.includes("/<r>") ? [{ do: "addRow", name: added } as Step] : []),
     ...typed.slice(0, -1),
     { do: "enter", box: last.box, text: last.text },
@@ -556,18 +565,25 @@ function choose(pair: Pair, random: () => number, count: number, isLikely: (name
   const { people } = pair;
   const names = card ? asked(card) : [];
 
+  const reasonsFor = (name: string) => [...m.reasonsAt(m.placeOf(name)), "home", "person", "care"];
+  const isMissing = (name: string, reason: string) => {
+    const wanted = pairOf(m.listOf(name) ?? name, reason);
+    return needed.has(wanted) && !model.seen.has(wanted);
+  };
   // Go for something on this card that hasn't ended for one of its reasons yet.
   if (card && random() < 0.4) {
     const candidates = pair.boxesFor(names, false);
-    const name = pick(candidates);
+    const isFresh = (name: string) => reasonsFor(name).some(reason => isMissing(name, reason));
+    const missing = candidates.filter(isFresh);
+    const name = pick(missing.length && random() < 0.8 ? missing : candidates);
     if (name) {
       const rows = name.includes("/<r>") ? pair.rows(name.split("/<r>")[0]) : [];
       const box = rows.length ? name.replace("<r>", rows[0]) : name;
       const list = m.listOf(box);
       const isHeld = amountList(name) || saved.answers.has(list ?? box);
       if (!isHeld && !rows.length) return fill(pair, name, pick, count);
-      const reasons = [...m.reasonsAt(m.placeOf(name)), "home", "person", "care"];
-      const fresh = reasons.filter(reason => needed.has(pairOf(name, reason)) && !model.seen.has(pairOf(name, reason)));
+      const reasons = reasonsFor(name);
+      const fresh = reasons.filter(reason => isMissing(name, reason));
       if (isHeld && (fresh.length || random() < 0.3)) {
         const reason = pick(fresh.length ? fresh : reasons);
         return [

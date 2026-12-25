@@ -44,7 +44,7 @@ const adult = "filingUnit/adults/<a>/";
 const child = "filingUnit/dependents/<c>/";
 const claim = "filingUnit/dependentCare/persons/<p>/";
 const everyone = (names: string, why = "") => Object.fromEntries(names.split(/\s+/).map(name => [name, why]));
-const portions = ["500", "2300", "12000"];
+const portions = ["500", "1500", "2300", "12000"];
 
 /** One card for a pension's class in each state, which stands for this payment or for as long as there is one. */
 const classes = (why: string, homes: Record<string, string>) =>
@@ -285,7 +285,12 @@ export const cards: Card[] = [
     given: pension,
     at: `${adult}inPension`,
     asks: everyone("  /military /railroad /railroadExtra /civil /survivor /disability", "payment"),
-    texts: { inPension: ["none", "unclassified"], military: portions, civil: portions },
+    texts: {
+      inPension: ["none", "unclassified"],
+      ...Object.fromEntries(
+        ["military", "railroad", "railroadExtra", "civil", "survivor", "disability"].map(name => [name, portions]),
+      ),
+    },
   },
   {
     home: "US-NJ",
