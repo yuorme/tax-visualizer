@@ -229,3 +229,49 @@ test("a state's own answers stop being assumed once they are given", () => {
   });
   assert.deepEqual(sent(jersey), []);
 });
+
+test("boxes that the list of assumed answers still leaves out change the total by the rule's own amount", () => {
+  const view = viewSchema.parse({ advanced: [...topicNames] });
+  type Setup = Omit<Parameters<typeof household>[1], "wages">;
+  const row = (home: Jurisdiction, wages: number[], rent: number, setup: Setup = {}) => {
+    const s = household(home, { ...setup, wages });
+    if (!setup.overrides) delete s.homeOverrides;
+    Object.assign(s.household, { monthlyQualifyingRent: rent, annualTaxableSpending: 0, annualMiles: 0 });
+    return s;
+  };
+  const change = (s: UsScenario, topic: "Home" | "Household" | "Retirement", control: string, value: string) => {
+    const filled = structuredClone(s);
+    assert.ok(
+      fieldsFor(topic, s, view).some(f => f.id === control),
+      `${control} is on the page`,
+    );
+    applyTopicPending(topic, filled, view, new Map([[control, value]]));
+    const [before, after] = [s, filled].map(each => priced(each));
+    assert.deepEqual([before.status, after.status], ["complete", "complete"], control);
+    return Number(((after.netTax ?? NaN) - (before.netTax ?? NaN)).toFixed(2));
+  };
+  // Nebraska refunds the credit for school tax paid on a former home.
+  assert.equal(change(row("US-NE", [53000], 950), "Home", "nePtcQualifiedPaid", "600"), -600);
+  // Wisconsin credits 12% of at most $2,500 of property tax. No payment in the year means no credit.
+  const wisconsin = row("US-WI", [76000], 0, {
+    tenure: "owner",
+    overrides: { annualPropertyBill: 4800, propertyReliefAlreadyIncluded: true },
+  });
+  assert.equal(change(wisconsin, "Home", "wiPropertyTaxPaid", "0"), 300);
+  // Michigan counts 3.2% of resources against the rent, credits 60% of the rest, and premiums lower the resources.
+  const michigan = row("US-MI", [32000], 950);
+  assert.equal(change(michigan, "Retirement", "miAdditionalPremiums", "3600"), -Math.round(3600 * 0.032 * 0.6));
+  // Oregon subtracts up to $1,000 of medical costs above $50,000 of income, taxed at 8.75% in whole dollars.
+  const oregon = row("US-OR", [62000], 950, { adultAge: 69 });
+  oregon.filingUnit.adults[0].orSevereDisability = false;
+  assert.equal(change(oregon, "Household", "orMedical-1", "3800"), -Math.round(1000 * 0.0875));
+  // Pennsylvania's rebate on $22,000 of income is $380 for a claimant widowed by the end of the year.
+  const pennsylvania = row("US-PA", [13000, 9000], 950, { status: "married-filing-jointly", adultAge: 54 });
+  pennsylvania.pa1000 = {
+    householdIncomeLine13: 22000,
+    qualifyingRentPaid: 11400,
+    landlordPaidTaxOrPilt: true,
+    permanentlyDisabledUnableToWork: false,
+  };
+  assert.equal(change(pennsylvania, "Home", "widowedDuringYear", "true"), -380);
+});
