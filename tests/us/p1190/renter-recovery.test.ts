@@ -174,6 +174,20 @@ test("a renter with two blanks is asked exactly where Worksheet 2-2 reaches both
   assert.equal(asked.size, 2);
 });
 
+test("the least spending income in the upper benefit tier can need little of the payment", () => {
+  // Line 6b is $4,500 + 85% × ($30,960 + $4,500 − $34,000) = $5,741. With none of the payment taxable,
+  // spending income is $39,960. Taking all $1,500 as taxable lowers net benefits by less than that.
+  const s = renter(30960, 1500);
+  benefits(s, 9000, 5741);
+  assert.ok(asks(run(s).indiana, "taxable part of NJ prior"));
+  const totals = [0, 1500].map(recovery => {
+    edit(s, "njTaxableRecovery", recovery);
+    benefits(s, 9000, 5741, 3259);
+    return run(s).indiana.tax.netYearlyTax;
+  });
+  assert.ok(totals[0] !== null && totals[1] !== null && totals[1] - totals[0] > 15);
+});
+
 test("seeded renters never get a total more than $15 from a possible answer", () => {
   let seed = 1190;
   const draw = (limit: number) => {
