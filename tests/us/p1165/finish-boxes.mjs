@@ -1039,7 +1039,8 @@ const cases = {
     await open(family, view);
     await retype(page.locator("#us-count"), "2");
     await press(page, box("care-incapable-2"), 2);
-    assert.deepEqual(await people(), persons.slice(1));
+    // Both clicks reach the same person's box. Ticking and unticking it says No.
+    assert.deepEqual(await people(), [{ ...persons[1], incapableOfSelfCare: false }, persons[2]]);
     // Once the wages are right, their reason goes and this locked box moves up. A page that fits its window can't scroll
     // to keep it in place. The first click unlocks and focuses the box, and its arrow works from the second.
     const size = page.viewportSize();
