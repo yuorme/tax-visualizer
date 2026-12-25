@@ -441,7 +441,8 @@ export function priceNortheast<T>(
   function* alternatives(): Generator<JurisdictionInputs> {
     yield* variants.slice(1);
     if (nyTrial && endpoints.length === 2) {
-      const limit = nyBoundedTiming(data, u, endpoints[0].adjustedGrossIncome) ? maxNyInteriorSteps : Infinity;
+      const fagi = decimalSum(endpoints[0].adjustedGrossIncome, endpoints[0].subtractions);
+      const limit = nyBoundedTiming(data, u, fagi) ? maxNyInteriorSteps : Infinity;
       const steps = nyInteriorWithin(data, endpoints[0], endpoints[1], !!u.dependentCare, limit);
       if (!steps) {
         stepOverflow = true;
