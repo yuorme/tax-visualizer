@@ -147,7 +147,8 @@ function causesOf(end: string, field: Field, { household: { home, filingUnit } }
   };
   // No pension and a pension of zero are the same payment.
   const ends = (was: unknown, now: unknown) =>
-    !isSame(isPension ? (was ?? 0) : was, isPension ? (now ?? 0) : now) && (mark === "~" || rulesOut(now));
+    !isSame(isPension ? (was ?? 0) : was, isPension ? (now ?? 0) : now) &&
+    (mark === "~" || (rulesOut(now) && !rulesOut(was)));
   const person = personOf(field);
   // A fact about the household can depend on any adult's pension.
   const ids = person === undefined && key.includes("*") ? filingUnit.adults.map(({ id }) => id) : [person ?? ""];

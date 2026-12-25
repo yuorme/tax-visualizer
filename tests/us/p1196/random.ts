@@ -476,7 +476,7 @@ function endings(cards: readonly Card[]): Set<string> {
     for (const name of asked(card)) {
       const list = m.listOf(name);
       // A renter has no bill to lose.
-      for (const reason of m.reasonsAt(m.placeOf(name)))
+      for (const reason of reasonsOf(name))
         if (!card.rents || !reason.startsWith("nobill:home")) found.add(pairOf(list ?? name, reason));
       // A statement goes before its person does.
       const isClaim = name.includes("dependentCare/persons/<p>");

@@ -213,8 +213,10 @@ export const twoWays = /^(?:payment|bill:\w+)$/;
 /** Another answer changed from `was` to `now`. */
 const changed =
   (home: string, other: Box, was: Value | undefined, now: Value | undefined): Cause =>
-  box =>
-    [...fact(box).why]
+  box => {
+    // An entry that already waited because of this goes on waiting.
+    const turnsWrong = (mark: string, values: string[]) => isWrong(mark, values, now) && !isWrong(mark, values, was);
+    return [...fact(box).why]
       .filter(reason => {
         if (reason === "payment" || reason === "pension")
           return isPension(other, box) && (was ?? 0) !== (now ?? 0) && (reason === "payment" || !now);
@@ -224,9 +226,10 @@ const changed =
         if (reason === "payers") return other === `${above(above(box))}/eligibleClaimantIds`;
         if (reason === "relief") return home === "US-WI" && other === relief && was === false && now === undefined;
         const cause = otherIn(reason, box);
-        return cause?.other === other && (cause.mark === "!" || isWrong(cause.mark, cause.values, now));
+        return cause?.other === other && (cause.mark === "!" || turnsWrong(cause.mark, cause.values));
       })
       .map(reason => (now && twoWays.test(reason) ? `${reason}, replaced` : reason));
+  };
 /** The household itself changed: `tenure`, `status`, `couple`, `newcomer`, `children`, `statement` or `moved:MA`. */
 const happened =
   (event: string): Cause =>
