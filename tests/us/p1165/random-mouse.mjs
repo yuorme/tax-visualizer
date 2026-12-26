@@ -152,10 +152,28 @@ function modelOf(s, kind) {
     }),
   };
 }
+// Schedule 8812 lines 4 and 6 and Publication 596 Rule 8. This model adds only
+// children, siblings and descendants. Linked and clicked answers take priority.
+function expectedCredits(kid, adults) {
+  const covered =
+    Number.isInteger(kid.age) &&
+    kid.relationship === "child" &&
+    kid.eligibleSsn &&
+    !kid.permanentlyDisabled &&
+    (kid.age === 0 || kid.months >= 7);
+  const young = kid.age <= 18 || (kid.fullTimeStudent && kid.age <= 23);
+  return {
+    childTaxCreditQualifyingChild: covered && kid.age <= 16,
+    otherDependentCreditEligible: covered && kid.age >= 17,
+    eitcQualifyingChild: covered && young && adults.some(a => a.age > kid.age),
+    ...kid,
+  };
+}
+
 const plain = ({ filing, adults, kids, care, days, fields }, kind) => ({
   filing,
   adults,
-  kids: kids.map(kid => ({ ...kid, ...Object.fromEntries(flags.map(flag => [flag, kid[flag]])) })),
+  kids: kids.map(kid => expectedCredits(kid, adults)),
   care,
   days: kids.map(({ id }) => (days[id] ?? []).map(r => [r.days, r.fee])),
   fields: fieldIds[kind].map(id => fields[id]),
@@ -236,7 +254,9 @@ function setCount(h, count) {
       age: undefined,
       months: 12,
       relationship: "child",
-      ...Object.fromEntries(flags.map(flag => [flag, flag === "eligibleSsn"])),
+      eligibleSsn: true,
+      fullTimeStudent: false,
+      permanentlyDisabled: false,
     });
   }
 }
@@ -302,7 +322,7 @@ function everyControl(m, locked) {
       adult.age,
       value => h => h.adults[i] && Object.assign(h.adults[i], { age: number(value) }),
       there,
-      ["33", "58"],
+      ["21", "25", "33", "58"],
       120,
     );
     list.push({
@@ -323,19 +343,25 @@ function everyControl(m, locked) {
       kid.age,
       value => h => setKidAge(h, kid.id, number(value)),
       there,
-      ["4", "9", "12"],
+      ["0", "3", "4", "9", "12", "23"],
       120,
     );
-    text(`us-months-${n}`, kid.months, value => set("months")(number(value)), there, ["7", "11"], 12);
+    text(`us-months-${n}`, kid.months, value => set("months")(number(value)), there, ["5", "6", "7", "11"], 12);
     for (const flag of flags)
-      list.push({ kind: "check", id: `us-${flag}-${n}`, now: kid[flag], change: set(flag), there });
+      list.push({
+        kind: "check",
+        id: `us-${flag}-${n}`,
+        now: expectedCredits(kid, shown.adults)[flag],
+        change: set(flag),
+        there,
+      });
     list.push({
       kind: "list",
       id: `us-relationship-${n}`,
       now: kid.relationship,
       change: set("relationship"),
       there,
-      options: () => ["child", "sibling"],
+      options: () => ["child", "sibling", "descendant"],
     });
   });
   list.push({
@@ -614,7 +640,8 @@ async function play(page, seed, log) {
     await page.mouse.click(...middle(box), { clickCount: times });
     const there = land(control);
     if (control.kind === "check") {
-      if (there && times === 1) m.apply(control.change(!control.now), control.group);
+      // Even a double click that leaves the original value makes a credit answer explicit.
+      if (there) m.apply(control.change(times === 1 ? !control.now : control.now), control.group);
     } else if (there) m.apply(control.change, control.group);
     if (!m.refused) m.blanks++;
     if (writes) await check(log.at(-1), writes);
