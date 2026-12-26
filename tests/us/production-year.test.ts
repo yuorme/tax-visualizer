@@ -1,7 +1,11 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import test from "node:test";
 import { productionYear } from "../../scripts/us/test-fixtures/production-year.ts";
+import { packedCopies } from "../../scripts/us/test-fixtures/year-copies.ts";
+import { openSnapshot, readSnapshot, writeSnapshot } from "../../scripts/us/test-fixtures/year-snapshot.ts";
 import { loadYear } from "../../src/us/data/load.ts";
 import { trackEvidence } from "../../src/us/engine/state/credits/evidence.ts";
 import { federal, year as parameters } from "./p4-fed/parameters.ts";
@@ -30,6 +34,20 @@ test("regional and federal helpers match a cold production load and own separate
     pilotColumn("NY"),
     parameters.jurisdictions.find(column => column.jurisdiction === "US-NY"),
   );
+});
+
+test("the snapshot a test run shares equals a cold load of the whole year", async t => {
+  // Check the run's own snapshot. A file run directly has none, so make one.
+  let shared = readSnapshot(2026);
+  if (!shared) {
+    assert.equal(process.env.US_YEAR_SNAPSHOT, undefined);
+    const folder = fs.mkdtempSync(path.join(os.tmpdir(), "tax-us-year-"));
+    t.after(() => fs.rmSync(folder, { recursive: true, force: true }));
+    const reference = await writeSnapshot(path.join(folder, "year.v8"), 2026);
+    shared = openSnapshot(2026, reference);
+  }
+  assert.ok(shared);
+  assert.deepEqual(packedCopies(shared)(), cold);
 });
 
 test("P8b preserves cold pilot order and shares its own NY and TX columns", () => {

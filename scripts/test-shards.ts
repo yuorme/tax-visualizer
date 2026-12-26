@@ -1,13 +1,14 @@
-import type { ChildProcess } from "node:child_process";
+import { type ChildProcess, execFile } from "node:child_process";
 import { channel } from "node:diagnostics_channel";
-import { globSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
-import { availableParallelism } from "node:os";
+import { globSync, mkdtempSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { availableParallelism, tmpdir } from "node:os";
 import { basename, dirname, join, relative, resolve, sep } from "node:path";
 import type { Readable } from "node:stream";
 import { finished } from "node:stream/promises";
 import { run } from "node:test";
 import { spec } from "node:test/reporters";
 import { fileURLToPath } from "node:url";
+import { promisify } from "node:util";
 import { type BuildResult, buildSync } from "esbuild";
 
 // CI runs one job per name; .github/workflows/ci.yml and the `check` job's needs must list the same names.
@@ -199,12 +200,96 @@ export async function measureTimings(
   }
 }
 
+// Publication, evidence/acceptance, mutation and loader/source tests always read the real files.
+const snapshotExcluded = /^tests\/us\/(?:p10|p3|p3a|p589|p736|p956)\/|(?:publication|acceptance|evidence|mutation)/;
+// Mixed files that alter cloned production columns or federal parameters also need a cold load.
+const clonedData = new Set(
+  `flat-wage-share salt-row-edge p4-pa/households p8b/core p8b/pilot p555/elections p624/resident-tax
+   p628/credits p633/ohio p669-ne-ks-nm/care p669-northeast/care p683/schedule-h p703/north-dakota p771/senior-returns
+   p781/premium p798/wyoming-refund p826/returns p849/returns p852/returns p870/returns p882/returns p887/property-bill
+   p888/dc-renter p944/mo-earnings p961/local p962/mo-earnings-followups p974/levy p1017/housing
+   p1050/ohio-local p1172/oregon-local p1202/colorado-local p1203/oregon-city`
+    .split(/\s+/)
+    .map(name => `tests/us/${name}.test.ts`),
+);
+export const canShareUsYear = (file: string) =>
+  !snapshotExcluded.test(file) && !file.startsWith("tests/us/p414-") && !clonedData.has(file);
+
+function relativeTestPath(base: string, target: string) {
+  if (!target) return "";
+  try {
+    return relative(base, realpathSync(resolve(base, target)))
+      .split(sep)
+      .join("/");
+  } catch {
+    return relative(base, target).split(sep).join("/");
+  }
+}
+
+// Parsing the US year takes every test process longer than most of the tests that use it. Load it once with the real
+// loader, in a separate process that hands its memory back, and serve the reference over a live parent channel that
+// only authorizes eligible test workers spawned by this run. Without a live parent reply, they load the files directly.
+async function shareUsYear(files: readonly string[], cwd: string) {
+  delete process.env.US_YEAR_SNAPSHOT;
+  const eligible = new Set(files.filter(canShareUsYear));
+  if (![...eligible].some(file => file.startsWith("tests/us/") || file.startsWith("tests/reference/us/"))) return;
+  const base = realpathSync(cwd);
+  let folder = "";
+  let load: ChildProcess | undefined;
+  let server: { env: string; close: () => void } | undefined;
+  const children = new Set<ChildProcess>();
+  const onChildProcess = (message: unknown) => {
+    const child = (message as { process: ChildProcess }).process;
+    children.add(child);
+    child.once("exit", () => children.delete(child));
+    child.once("error", () => children.delete(child));
+  };
+  const cleanUp = () => {
+    channel("child_process").unsubscribe(onChildProcess);
+    server?.close();
+    load?.kill();
+    if (folder) rmSync(folder, { recursive: true, force: true });
+  };
+  // Listen before creating anything, so that no signal can end the process in between.
+  process.once("exit", cleanUp);
+  for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"] as const) {
+    process.once(signal, () => {
+      cleanUp();
+      process.kill(process.pid, signal);
+    });
+  }
+  folder = mkdtempSync(join(tmpdir(), "tax-us-year-"));
+  const script = fileURLToPath(new URL("./us/test-fixtures/year-snapshot.ts", import.meta.url));
+  const loaded = promisify(execFile)(process.execPath, [script, join(folder, "year.v8")]);
+  load = loaded.child;
+  const start = performance.now();
+  try {
+    const reference = (await loaded).stdout;
+    const { serveSnapshot } = await import("./snapshot-channel.ts");
+    channel("child_process").subscribe(onChildProcess);
+    server = serveSnapshot(folder, reference, (pid, argv1) => {
+      for (const child of children) {
+        if (child.pid !== pid || child.exitCode !== null || child.signalCode !== null) continue;
+        const file = relativeTestPath(base, child.spawnargs?.at(-1) ?? "");
+        return files.includes(file) && relativeTestPath(base, argv1) === file && eligible.has(file);
+      }
+      return false;
+    });
+    process.env.US_YEAR_SNAPSHOT = server.env;
+    console.log(`Loaded the US test data in ${((performance.now() - start) / 1000).toFixed(1)}s`);
+  } catch (error) {
+    console.warn("Could not share the US test data. Each test file loads it.", error);
+  }
+}
+
 if (import.meta.main) {
   const [name, scope = "shared", ...extra] = process.argv.slice(2);
   if (name === "timings" && process.argv.length === 3) {
     // Measure the repository's tests wherever this runs from, since the timings file sits beside this script.
     const root = fileURLToPath(new URL("..", import.meta.url));
-    await measureTimings(discoverTests(root), { cwd: root });
+    const files = discoverTests(root);
+    await shareUsYear(files, root);
+    await measureTimings(files, { cwd: root });
     process.exit();
   }
   if ((name !== "all" && !shardNames.includes(name)) || extra.length) {
@@ -234,6 +319,7 @@ if (import.meta.main) {
       });
     });
   }
+  await shareUsYear(files, process.cwd());
   const stream = run({ files, execArgv: ["--import", "tsx"], concurrency: true });
   stream.on("test:summary", summary => {
     if (!summary.file && !summary.success) process.exitCode = 1;
