@@ -696,6 +696,49 @@ export function answerVisitorGaps(
             "Current-year California care with Form 3506 Part IV expenses capped at federal Form 2441 line 31",
           );
         break;
+      case "nyDisabilityPay":
+        // Ineligible for IT-201 line 29 does not establish an IT-221 claim.
+        adult(
+          "nyDisabilityPay",
+          0,
+          "NY disability pay, IT-221 line 1 (USD)",
+          "$0",
+          "Retirement",
+          a =>
+            a.nyPension === "ineligible" && !!a.annualQualifyingPension && !a.nyDisabilityLine5 && !a.disabilityLine1h,
+        );
+        break;
+      case "nyDisabilityLine5":
+        adult(
+          "nyDisabilityLine5",
+          0,
+          "NY excludable disability pay, IT-221 line 5 (USD)",
+          "$0",
+          "Retirement",
+          a =>
+            !!(a.nyDisabilityPay || a.disabilityLine1h) && (a.nyPension === "ordinary" || a.nyPension === "ineligible"),
+        );
+        break;
+      case "disabilityLine1h":
+        adult(
+          "disabilityLine1h",
+          0,
+          "Federal disability pay on Form 1040 line 1h (USD)",
+          "$0 (past minimum retirement age)",
+          "Retirement",
+          a => !!(a.nyDisabilityPay || a.nyDisabilityLine5),
+        );
+        break;
+      case "disabilityPayrollExempt":
+        adult(
+          "disabilityPayrollExempt",
+          true,
+          "Disability pay exempt from payroll taxes",
+          "Yes (after six full months away from work)",
+          "Retirement",
+          a => !!a.disabilityLine1h,
+        );
+        break;
       case "nyc-dependent-care-inventory":
       case "ny-dependent-care-2026":
         if (u.dependentCare) {

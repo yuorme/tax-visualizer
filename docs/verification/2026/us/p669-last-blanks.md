@@ -124,6 +124,14 @@ remain available to the filed calculation. For the dollar checks below, hold eac
   With $60,000 wages and two $15,000 pensions, repeating a distribution election at 66 gives $0 on
   line 5. Naming the 65-year-old as prior recipient allows the older spouse $50 × 19.2 = $960.
   [Schedule of Credits, Tables 1 and 2](../sources/p870-oh-lump.txt) · [Prior claims](p664-oh.md)
+- **New York disability.** At 59 with $14,000 pension ineligible for IT-201 line 29 and no wages,
+  assume no unreported IT-221 disability claim. The $8,000 standard deduction leaves $6,000 taxable.
+  A reported $5,200 on IT-221 lines 1 and 5 is below the $15,000 income threshold, leaving $800 taxable.
+  Assume payments after minimum retirement age unless Form 1040 line 1h is given. Entering $5,200 there
+  raises earned income from zero to $5,200 without adding it again to AGI. Assume those payments followed
+  six full calendar months away from work. An explicit No still needs the payroll details under
+  [#669](https://github.com/yuorme/tax-visualizer/issues/669).
+  [IT-221, Pub. 596 and Pub. 15-A](p858.md)
 - **Mixed pensions.** Retain the mixed selection and disclose [ordinary private treatment](p1227-answers.md)
   of the unallocated amount only if the existing classification bounds leave a gap. At age 40 with no
   special status, $60,000 wages + $10,000 pension gives $70,000 adjusted income in

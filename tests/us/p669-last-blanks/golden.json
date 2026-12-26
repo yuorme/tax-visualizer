@@ -14,7 +14,14 @@
   "WI": { "higher": 210, "lower": 285, "one": 2000, "two": 4000, "noPrior": 396, "repaid": 412 },
   "PA": { "forgiveness": 0, "rebate": 1000, "taxPaid": 333.34, "rentPaid": 422.22 },
   "RI": { "alone": 300, "shared": 450, "bill": 15000, "credit": 715 },
-  "NY": { "underThirteen": 619, "birthday": 1238 },
+  "NY": {
+    "noClaim": 6000,
+    "certified": 800,
+    "afterRetirement": 0,
+    "earned": 5200,
+    "underThirteen": 619,
+    "birthday": 1238
+  },
   "VA": { "family": 1000 },
   "NE": {
     "onePremium": 41500,

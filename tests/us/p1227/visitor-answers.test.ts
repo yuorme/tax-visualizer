@@ -683,6 +683,8 @@ test("seeded wage comparisons combine care, relatives, pensions and partly answe
     const a = u.adults[0];
     if (i === 0) a.grossAnnualWages = 21640;
     if (i === 1) a.grossAnnualWages = 1_000_000_000;
+    if (i === 2)
+      Object.assign(a, { age: 59, grossAnnualWages: 2124, annualQualifyingPension: 79334, nyPension: "ineligible" });
     if (i % 2) a.annualHealthPremium = 0;
     if (i % 3 === 1) s.household.annualUnreimbursedMedical = 18000;
     if (i % 3 === 2) a.unfiledSocialSecurity = { gross: 12000 };

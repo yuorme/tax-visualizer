@@ -536,3 +536,31 @@ test("NE tries Schedule I before estimating a younger spouse's federal premium",
     assert.equal(q.income.stateReturn.bases[0].subtractions, g.NE.line39);
   }
 });
+
+test("NY a pension outside line 29 does not establish a disability claim or wage split", () => {
+  const s = caseFor("US-NY", [0], []);
+  const a = s.filingUnit.adults[0];
+  Object.assign(a, { age: 59, annualQualifyingPension: 14000, nyPension: "ineligible" });
+  const p = price(s);
+  assert.ok(p.answers.some(v => v.control === "nyDisabilityPay-1"));
+  assert.equal(p.income.stateReturn.bases[0].taxableIncome, g.NY.noClaim);
+  a.nyDisabilityPay = 0;
+  assert.ok(!price(s).answers.some(v => v.control === "nyDisabilityPay-1"));
+  a.nyDisabilityPay = 5200;
+  const split = price(s);
+  assert.ok(split.answers.some(v => v.control === "nyDisabilityLine5-1"));
+  assert.ok(split.answers.some(v => v.control === "disabilityLine1h-1"));
+  assert.equal(split.income.federal.additionalLines.earnedIncome, g.NY.afterRetirement);
+  assert.equal(split.income.stateReturn.bases[0].taxableIncome, g.NY.noClaim);
+  a.nyDisabilityLine5 = 5200;
+  assert.equal(price(s).income.stateReturn.bases[0].taxableIncome, g.NY.certified);
+  a.disabilityLine1h = 5200;
+  const wages = price(s);
+  assert.ok(wages.answers.some(v => v.control === "disabilityPayrollExempt-1"));
+  assert.equal(wages.income.federal.additionalLines.earnedIncome, g.NY.earned);
+  assert.equal(wages.income.stateReturn.bases[0].taxableIncome, g.NY.certified);
+  a.disabilityPayrollExempt = true;
+  assert.equal(price(s).result.tax.netYearlyTax, wages.result.tax.netYearlyTax);
+  a.disabilityPayrollExempt = false;
+  assert.equal(run(s).results[0].tax.status, "incomplete");
+});
