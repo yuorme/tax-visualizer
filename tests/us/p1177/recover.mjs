@@ -1112,11 +1112,8 @@ cases["identity: a child who stays keeps every answer when another leaves ($155)
 
 // 3. A press that closes its own control changes nothing.
 // Massachusetts gives $440 for each person on its care lines. A child of 15 counts only when incapable of self-care, so
-// it asks when nobody has said. Taking the child of 5 off the claim adds that person's $440 to the tax and nothing else.
-for (const [answer, amount] of [
-  [false, "$15,372"],
-  [undefined, "$10,880"],
-])
+// a blank assumes No. Taking the five-year-old off the claim adds $440 to $14,932 and nothing else.
+for (const answer of [false, undefined])
   for (const from of ["link", "save"])
     cases[`identity: ${answer === false ? "a No" : "no answer"} from a ${from} stays when a care person leaves`] =
       async t => {
@@ -1157,16 +1154,22 @@ for (const [answer, amount] of [
           await more(page);
           await settled();
         }
-        if (answer === false) assert.equal(await total(), "$14,932");
+        assert.equal(await total(), "$14,932");
+        // Match every rendered ordinary care control to the two rows and the shared benefit in the edit sweep.
+        assert.deepEqual(
+          await page
+            .locator(".us-care-editor :is(input,select):not(#us-dc-care-forms *)")
+            .evaluateAll(els => els.map(el => el.id).sort()),
+          [
+            "us-topic-care-excluded",
+            ...[1, 2].flatMap(n => ["person", "age", "expenses", "incapable"].map(key => `us-topic-care-${key}-${n}`)),
+          ].sort(),
+        );
         const incapable = box("care-incapable-1");
         const kept = async () => {
-          if (answer === undefined) {
-            assert.equal(await total(), "No total yet");
-            assert.equal(
-              await page.locator("#us-local-home p").first().textContent(),
-              `Known yearly tax subtotal: ${amount}`,
-            );
-          } else assert.equal(await total(), amount);
+          assert.equal(await total(), "$15,372");
+          const assumptions = await page.locator("#us-assumed-list").textContent();
+          assert.equal(assumptions.includes("no year-end incapacity"), answer === undefined);
           assert.equal(await incapable.isChecked(), false);
           for (const { filingUnit } of [{ filingUnit: await unit() }, await saved()]) {
             assert.deepEqual(filingUnit.dependentCare.persons, rows.slice(0, 1));

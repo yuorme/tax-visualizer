@@ -30,7 +30,30 @@ test("ordinary edits and 40 common pairs keep 50 published totals and the visito
       }
       assert.equal(row.status, "complete", `${at} ${"questions" in row ? JSON.stringify(row.questions) : ""}`);
       assert.ok(Number.isFinite(row.netTax), at);
-      for (const answer of row.assumedAnswers) assert.ok(!controls.includes(answer.control), `${at} ${answer.note}`);
+      for (const answer of row.assumedAnswers) {
+        assert.ok(
+          result.chart.find(bar => bar.jurisdiction === row.jurisdiction)?.assumption?.includes(answer.note),
+          at,
+        );
+        // Maine links the utility allowance to the actual gross rent box (#1239).
+        // The entered rent is displayed unchanged, only the utilities are assumed.
+        const rent = scenario.household.monthlyQualifyingRent;
+        if (row.jurisdiction === "US-ME" && answer.control === "monthlyQualifyingRent" && rent !== undefined) {
+          const monthly = result.quantities.monthlyQualifyingRent;
+          assert.equal(monthly.status, "available", at);
+          assert.equal(monthly.origin, "User-entered", at);
+          assert.equal(monthly.value, rent, at);
+          assert.equal(answer.effective, `$${rent.toLocaleString("en-US")}`, at);
+          const gross = rent * (scenario.household.qualifyingRentMonths ?? 12);
+          const utilities = Math.round((gross * 15) / 100);
+          assert.ok(
+            answer.note.includes(
+              `$${utilities.toLocaleString("en-US")} for utilities (assumed 15%), $${(gross - utilities).toLocaleString("en-US")} qualifies`,
+            ),
+            at,
+          );
+        } else assert.ok(!controls.includes(answer.control), `${at} ${answer.note}`);
+      }
     }
   }
   t.diagnostic(`${probes.length} edits × 50 states, ${excluded} out-of-scope questions`);

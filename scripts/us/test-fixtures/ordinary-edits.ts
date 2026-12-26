@@ -14,11 +14,11 @@ import { topicNames, viewSchema } from "../../../src/us/ui/topics/view.ts";
 import {
   type Entry,
   newEntry,
-  peopleAskedFor,
   readFilingUnit,
   savedEntries,
   withCreditDefaults,
 } from "../../../src/us/ui/wages/fields.ts";
+import { paySlider } from "../../../src/us/ui/wages/pay-slider.ts";
 import { child, examples } from "./ordinary-households.ts";
 
 type Edit = (s: UsScenario) => void;
@@ -242,13 +242,13 @@ export function* ordinary(full: boolean): Generator<Probe> {
 }
 
 const credits = ["childTaxCreditQualifyingChild", "otherDependentCreditEligible", "eitcQualifyingChild"];
-export function wageEdit(s: UsScenario, changes: Record<string, Entry>) {
+export function wageEdit(s: UsScenario, changes: Record<string, Entry>, children = s.filingUnit.dependents.length) {
   const scenario = structuredClone(s);
   const u = scenario.filingUnit,
     roster = rosterOf(u);
   const entries = { ...savedEntries(s), ...changes };
   const read = (k: string) => entries[k] ?? newEntry(k);
-  resizeRoster(roster, peopleAskedFor(read), scenario);
+  resizeRoster(roster, { adults: read("filing") === "married-filing-jointly" ? 2 : 1, dependents: children }, scenario);
   const ids = [...roster.adults, ...roster.dependents];
   removePeople(
     scenario,
@@ -264,7 +264,6 @@ export function wageEdit(s: UsScenario, changes: Record<string, Entry>) {
 function* rosterEdits(name: string, s: UsScenario): Generator<Probe> {
   const options: Record<string, Entry[]> = {
     filing: ["single", "head-of-household", "married-filing-jointly"],
-    count: [0, 2],
     age: [35, 65],
     wages: [0, 65000],
     ssn: [false, true],
@@ -276,14 +275,41 @@ function* rosterEdits(name: string, s: UsScenario): Generator<Probe> {
     permanentlyDisabled: [false, true],
     ...Object.fromEntries(credits.map(k => [k, [false, true]])),
   };
+  // Both pay sliders submit the wage box. Exercise an arrow step on each,
+  // as well as typing pay directly below. The browser checks the link and save.
+  for (const [i, adult] of s.filingUnit.adults.entries()) {
+    const id = `slider-${i + 1}`;
+    const slider = paySlider(i + 1);
+    assert.ok(slider.includes(`id="us-${id}"`));
+    assert.match(slider, /step="1000"/);
+    const wages = adult.grossAnnualWages + 1000;
+    const scenario = wageEdit(s, { [`wages-${i + 1}`]: wages });
+    assert.equal(scenario.filingUnit.adults[i].grossAnnualWages, wages);
+    yield { name: `${name} ${id}`, scenario, controls: [id, `wages-${i + 1}`] };
+  }
+  const n = s.filingUnit.dependents.length;
+  const added = wageEdit(s, { [`dependent-age-${n + 1}`]: 4 }, n + 1);
+  assert.equal(added.filingUnit.dependents[n].age, 4);
+  yield { name: `${name} add child`, scenario: added, controls: [`dependent-age-${n + 1}`] };
+  if (n) {
+    const removed = wageEdit(s, {}, n - 1);
+    assert.equal(removed.filingUnit.dependents.length, n - 1);
+    yield { name: `${name} remove child`, scenario: removed, controls: [] };
+  }
+  // The old count box could also go straight to zero or two children.
+  for (const size of [0, 2]) {
+    const entries: Record<string, Entry> = {};
+    for (let i = n + 1; i <= size; i++) entries[`dependent-age-${i}`] = 4;
+    const scenario = wageEdit(s, entries, size);
+    assert.equal(scenario.filingUnit.dependents.length, size);
+    yield { name: `${name} ${size} children`, scenario, controls: Object.keys(entries) };
+  }
   for (const id of Object.keys(savedEntries(s))) {
     if (id === "home") continue; // Each published home is exercised below.
     const key = id.replace(/-\d+$/, "");
     assert.ok(options[key], `Missing wage edit for ${id}`);
     for (const v of options[key]) {
       const changes: Record<string, Entry> = { [id]: v };
-      if (key === "count")
-        for (let i = s.filingUnit.dependents.length + 1; i <= Number(v); i++) changes[`dependent-age-${i}`] = 4;
       if (key === "filing" && v === "married-filing-jointly" && s.filingUnit.adults.length === 1)
         Object.assign(changes, { "age-2": 38, "wages-2": 42000 });
       if (key === "otherDependentCreditEligible" && v) changes[`childTaxCreditQualifyingChild-${id.at(-1)}`] = false;
