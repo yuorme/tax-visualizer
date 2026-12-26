@@ -44,6 +44,17 @@ const separateRelief: Partial<Record<UsScenario["home"], string>> = {
   "US-WY": "Wyoming property tax refund",
 };
 
+// Only these refunds can be included in the entered amount instead of calculated
+// on the return. The Home tests compare gross and net bills for every program.
+function reliefHint(home: UsScenario["home"], payment: string) {
+  const assessor = "On the bill only means the assessor’s reductions are included. ";
+  if (["US-MN", "US-NJ", "US-NM", "US-WY"].includes(home))
+    return `${assessor}We calculate the separately paid ${payment}. Choose Yes if you already took that off too. Choose No for a bill before any reductions.`;
+  const before = `Enter the bill before the ${payment}. We calculate it separately. If you subtracted it, add it back.`;
+  if (home === "US-WI") return `${assessor}${before}`;
+  return `${assessor}${before} Choose No for a bill before assessor reductions.`;
+}
+
 export class FieldError extends Error {
   readonly fieldId: string;
   constructor(fieldId: string, message: string) {
@@ -1846,7 +1857,7 @@ export function fieldsFor(
             ? "Your saved bill is before assessor credits. We assume $0 in additional credits. Enter the Net Property Tax from your December bill. "
             : "") +
             (separate
-              ? `On the bill only means the assessor’s reductions are included. We calculate the separately paid ${separate}. Choose Yes if you already took that off too. Choose No for a bill before any reductions.`
+              ? reliefHint(s.home, separate)
               : "Choose Yes if your bill already includes the assessor’s exemptions and credits. Choose No for a bill before those reductions.") +
             (s.home === "US-CT"
               ? " Use the final bill after all local relief, including the Circuit Breaker, freezes and personal exemptions or abatements."

@@ -90,6 +90,8 @@ async function homeEstimates(page, fits) {
     await tooltip("About Gross rent", /gross rent of \$1,329.*\$2,392 for utilities.*15%.*\$13,556 qualifies/);
   }
   for (const [state, expected] of [
+    ["US-IL", /Enter the bill before the Schedule ICR property tax credit.*calculate it separately.*add it back/],
+    ["US-MT", /Enter the bill before the Form 2EC elderly homeowner credit.*calculate it separately.*add it back/],
     ["US-MN", /assessor.*separately paid M1PR homestead refund.*Choose Yes.*Choose No/],
     ["US-NJ", /assessor.*separately paid ANCHOR, Senior Freeze or Stay NJ.*Choose Yes.*Choose No/],
   ]) {

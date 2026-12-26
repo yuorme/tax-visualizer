@@ -258,11 +258,7 @@ test("Home names separate payments and reselecting the displayed assumption leav
     assert.equal(relief.effective, separate ? "On the bill only" : "Yes");
     const before = price(s);
     if (separate) {
-      assert.match(
-        relief.hint ?? "",
-        /separately paid .+Choose Yes if you already took that off too.*Choose No/,
-        s.home,
-      );
+      assert.match(relief.hint ?? "", /On the bill only means the assessor’s reductions are included/, s.home);
       assert.ok(before.result.assumedAnswers?.some(a => a.control === "relief" && a.effective === relief.effective));
     }
     relief.set("");
@@ -278,6 +274,87 @@ test("Home names separate payments and reselecting the displayed assumption leav
 function lines(result: ReturnType<typeof price>["result"]) {
   return ["property", "state-income"].map(id => result.tax.lines.find(l => l.id === id)?.amount);
 }
+
+test("following the Home tooltip counts each nonzero separate credit exactly once", () => {
+  // Same owner and same levy either way. Start with the property line after
+  // assessor reductions (notably MT PTAP and NY STAR), then take off only
+  // the named payment. MA needs a large enough levy to leave a second credit.
+  const cases = [
+    ["AZ", "az-property-refund", 70, 3000, 4000],
+    ["CT", "ct-property-tax-credit", 35, 40000, 4000],
+    ["IL", "il-property-credit", 35, 40000, 4000],
+    ["KS", "ks-homestead-deferred", 70, 30000, 3000],
+    ["MA", "ma-senior-circuit-breaker", 70, 20000, 6500],
+    ["ME", "me-property-fairness", 70, 20000, 4000],
+    ["MI", "mi-homestead-credit", 70, 20000, 4000],
+    ["MN", "mn-homeowner-refund", 70, 42000, 4000],
+    ["MO", "mo-property-relief-deferred", 70, 20000, 4000],
+    ["MT", "mt-elderly-homeowner-renter-credit", 70, 28000, 20267],
+    ["NE", "ne-community-college-credit", 35, 40000, 4000],
+    ["NH", "nh-low-moderate-property-relief", 70, 20000, 4000],
+    ["NJ", "nj-anchor-prior-year-proxy", 35, 40000, 4000],
+    ["NM", "nm-county-low-income-property-rebate", 35, 16000, 1550],
+    ["NY", "ny-real-property-credit", 70, 12000, 4000],
+    ["OK", "ok-property-refund", 70, 10000, 4000],
+    ["PA", "pa-property-tax-rent-rebate", 70, 20000, 4000],
+    ["RI", "ri-elderly-disabled-property", 70, 20000, 4000],
+    ["WI", "wi-school-property-credit", 35, 40000, 4000],
+    ["WV", "wv-homestead-excess-property-tax-credit", 70, 20000, 4000],
+    ["WY", "wy-property-tax-refund", 35, 40000, 304],
+  ] as const;
+  assert.deepEqual(
+    cases.map(([code]) => `US-${code}`),
+    separateStates.toSorted(),
+  );
+  for (const [code, program, age, wages, gross] of cases) {
+    const s = household(code, age, wages);
+    s.household = { annualTaxableSpending: 0, annualMiles: 0 };
+    s.filingUnit.adults[0].annualHealthPremium = 0;
+    if (code === "NM") s.filingUnit.nmRebateCounty = "Bernalillo";
+    if (code === "NY") s.household.homeValue = 65000;
+    // Keep the DP-8 claim fixed even when Yes no longer supplies the example parcel.
+    if (code === "NH")
+      s.nhHomesteadRelief = {
+        town: "manchester",
+        assessedValueAfterExemptions: 160000,
+        qualifyingHomesteadPercent: 100,
+        equalizationRatio: 0.648,
+        stateEducationTaxPerThousand: 0.99,
+      };
+    // Wisconsin only offers No on a saved gross bill.
+    s.homeOverrides = { home: s.home, year: s.year, annualPropertyBill: gross, propertyReliefAlreadyIncluded: false };
+    if (code === "NE") s.homeOverrides.nePtcQualifiedPaid = 200;
+    const hint = fieldsFor("Home", s, viewSchema.parse({}), topicEstimate({ scenario: s }, year, [])).find(
+      f => f.id === "relief",
+    )?.hint;
+    assert.ok(hint, code);
+    const before = price(s);
+    const [assessed] = lines(before.result);
+    const income = before.result.incomeTax;
+    assert.equal(income.status, "complete", code);
+    const credit = income.value.stateTaxes[0].returnLines[`credit:${program}:applied`];
+    assert.ok(assessed !== undefined && credit > 0 && assessed > credit, code);
+    const net = Math.round(assessed - credit);
+    s.homeOverrides.propertyReliefAlreadyIncluded = true;
+    s.homeOverrides.annualPropertyBill = net;
+    if (code === "NJ") s.homeOverrides.njEmbeddedRelief = credit;
+    const netTotal = price(s).total;
+    const matches = Math.abs(netTotal - before.total) <= 1;
+    assert.equal(hint.includes("Choose Yes"), matches, `${code}: gross/No ${before.total}, net/Yes ${netTotal}`);
+    if (matches) {
+      assert.match(hint, /separately paid .+Choose Yes if you already took that off too.*Choose No/, code);
+    } else {
+      assert.match(
+        hint,
+        /Enter the bill before the .+\. We calculate it separately\. If you subtracted it, add it back\./,
+        code,
+      );
+      if (code !== "WI") assert.match(hint, /Choose No for a bill before assessor reductions/, code);
+      s.homeOverrides.annualPropertyBill = Math.round(net + credit);
+      assert.ok(Math.abs(price(s).total - before.total) <= 1, `${code} after adding the credit back`);
+    }
+  }
+});
 
 test("saved gross and net bills count each separate refund once on the tax lines and total", () => {
   for (const [state, age, wages, gross, net, stateTax, total] of [
@@ -646,6 +723,29 @@ test("WV saved SCTC-A still applies beyond the senior example age range", () => 
     assert.equal(result.inputs.wvSctcTax, wvSctcTax);
     assert.ok(!result.assumedAnswers?.some(a => a.control === "wvSctcTax"));
   }
+});
+
+test("NE omits the bill assumption beside the total when both payments are explicitly zero", () => {
+  const s = household("NE", 70, 30000);
+  s.homeOverrides = { home: s.home, year: s.year, annualPropertyBill: 0, nePtcQualifiedPaid: 0 };
+  const estimate = () => topicEstimate({ scenario: s, chartMembers: [s.home] }, year, []);
+  const { home, chart } = estimate();
+  assert.equal(home.status, "available");
+  assert.equal(home.tax.netYearlyTax?.toFixed(2), "3835.22");
+  assert.ok(!home.assumedAnswers.some(a => a.control === "relief"));
+  assert.doesNotMatch(chart[0].assumption ?? "", /Property relief included in bill/);
+  const line = home.tax.lines.find(l => l.id === "state-income");
+  assert.ok(line?.amount !== undefined);
+  assert.doesNotMatch(line.assumption ?? "", /Property relief included in bill/);
+  for (const choice of [true, false]) {
+    s.homeOverrides.propertyReliefAlreadyIncluded = choice;
+    assert.equal(price(s).total, home.tax.netYearlyTax);
+  }
+  delete s.homeOverrides.propertyReliefAlreadyIncluded;
+  s.homeOverrides.annualPropertyBill = 3520;
+  const paid = estimate().home;
+  assert.equal(paid.status, "available");
+  assert.ok(paid.assumedAnswers.some(a => a.control === "relief"));
 });
 
 test("NE caps only assumed line 2a at the net tax paid", () => {

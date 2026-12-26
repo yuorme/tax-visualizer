@@ -185,6 +185,21 @@ export function topicEstimate(
   const results = original.map(r => {
     if (me?.replacement && r.jurisdiction === "US-ME") return me.replacement;
     if (nh?.replacement && r.jurisdiction === "US-NH") return nh.replacement;
+    // No assessor reduction or Form PTC credit can change two explicit zeros.
+    if (
+      r.jurisdiction === "US-NE" &&
+      bill?.home === r.jurisdiction &&
+      bill.annualPropertyBill === 0 &&
+      bill.nePtcQualifiedPaid === 0
+    ) {
+      const relief = r.assumedAnswers?.find(a => a.control === "relief");
+      if (relief) {
+        const line = r.tax.lines.find(l => l.id === "state-income");
+        if (line?.amount !== undefined && line.assumption)
+          line.assumption = line.assumption.replace(relief.note, "").trim();
+        return { ...r, assumedAnswers: r.assumedAnswers?.filter(a => a !== relief) };
+      }
+    }
     return r;
   });
   // The owner editor shows one rent box, with Hawaii's label in either direction.
