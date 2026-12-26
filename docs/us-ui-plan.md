@@ -6,10 +6,11 @@ with three additions from Astra. Add “+ Spouse” and “+ Child” buttons, a
 51 places where available. Keep DC visible without a number at launch. This decision supersedes the earlier
 layout below.
 
-Steps 14–16 ship together in one Complex PR for #1211. Until launch, US page PRs merge automatically after
-independent review and green CI, subject to the [owner merge rules](../AGENTS.md#merging).
-
 ## Launch
+
+Steps 14–16 ship together in one Complex PR for #1211. On 25 December 2026 the owner decided that until the
+US launch, US page PRs, including Complex ones, merge automatically after independent review and green CI.
+[Owner merge conditions](../AGENTS.md#merging) always take precedence.
 
 1. Split the page. Done in [#1223](https://github.com/yuorme/tax-visualizer/pull/1223).
 2. Always show a total ([#1227](https://github.com/yuorme/tax-visualizer/issues/1227)). Fill missing senior bills

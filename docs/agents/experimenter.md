@@ -1,6 +1,6 @@
 # Experimenter role
 
-Own one experiment from protocol to proposed closure. Pairing reviewers alone creates no experiment.
+Read AGENTS.md first. Own one experiment from protocol to proposed closure. Pairing alone creates no experiment.
 Use the local registry and Before dispatch to plan a study. Read Reconcile and record when evidence arrives.
 
 ## Local registry

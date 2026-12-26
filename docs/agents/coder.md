@@ -1,6 +1,6 @@
 # Coder role
 
-Start with your assigned issue and the steps below. Read **While working** before editing and **Before review**
+Read AGENTS.md first, then your issue and the steps below. Read **While working** before editing and **Before review**
 before requesting review. Use **Final checks** and **When done** to finish.
 
 ## Before you start
@@ -19,6 +19,9 @@ before requesting review. Use **Final checks** and **When done** to finish.
 - In the first round follow AGENTS.md's Validation and run `check:auto` against the PR base once before pushing.
   Reviewers rely on CI for that head. Reserve a [host slot](dispatch.md#local-validation) for full local suites.
 - Local US checks skip browser specs. CI runs them. Run `npm run e2e:country-links` pre-push only if UI changes need it.
+- Before coding, record an independently expected total for each covered answer case and turn it into a test.
+  Include explicit and assumed answers in both countries. List [rare US exclusions](../SCOPE.md#not-covered-in-the-us)
+  without adding questions or blocking US PRs.
 - For US engine changes, read the [US engine checklist](us-engine.md) before coding. Apply it before opening
   the pull request and after each fix.
 - For #736 sign-off, pair each editor propagation check with an independent calculation or bound on the edited
@@ -30,8 +33,8 @@ before requesting review. Use **Final checks** and **When done** to finish.
 - Apply the [statute precedence rule](#statute-precedence) when checking published guidance.
 - Keep amounts, rates and thresholds in `data/years/` for Canada or `data/us/` for the US. Cite every value.
 - Link real gaps, estimates and pins in docs, test comments and the PR body to open issues. US-only PRs need
-  no separate approval or issue for usual answers or typical bills. Mark them beside the total and let entries win.
-  Never hide tax. Explain any uncomputable state income tax under the [US rules](us-engine.md#pre-launch-us-until-640).
+  no separate approval or issue for usual answers or typical bills disclosed under the
+  [US launch rules](../../AGENTS.md#us-launch).
 - Follow AGENTS.md's golden-baseline policy: diagnose failures, preserve existing cases and add separate fixtures.
 - For golden changes, the PR body gives changed cell and case counts by year and jurisdiction, reasons, a few
   before/after examples and rule-to-golden mapping. Identify cells combining two changes and explain how they
@@ -48,12 +51,12 @@ before requesting review. Use **Final checks** and **When done** to finish.
 
 ## Before review
 
-If the PR assumes answers, run random ordinary households through all 50 states before review. Vary every
-ordinary input, including each adult’s wages, pension and Social Security, rent or home ownership and bills,
-children, each child’s care costs and everyone’s birthdays. Include joint benefits, explicit zeros and partially blank
-forms. Check that totals appear, assumptions are visible and entered answers win. Report each exception in
-the PR with the household, state, expected result and actual result. Keep independent correctness tests.
-List [rare exclusions](../SCOPE.md#not-covered-in-the-us) without adding questions or blocking the PR.
+For US assumptions, also run random ordinary households through all 50 states. Vary every ordinary input,
+including each adult’s wages, pension and Social Security, rent or home ownership and bills, children,
+care costs per child and everyone’s birthdays. Include explicit zeros and partially blank forms. Test joint
+benefits in both earner orders with only one spouse’s split partially entered, including just the nontaxable
+amount. Check that totals appear, assumptions are visible and entered answers win. Report each exception
+in the PR with the household, state, expected result and actual result.
 
 ## Final checks
 

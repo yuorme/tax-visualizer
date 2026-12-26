@@ -5,20 +5,28 @@ Keep tool output out of context to limit cost. Prefer effort `high` for multi-ag
 
 ## Startup
 
-- At startup and after a restart or compaction, run `git fetch origin` and `git pull --ff-only` on the main
-  checkout. Stop and report if it can't fast-forward. Reload changed rules and your role. Check the handoff
-  against live heads and verdicts under [Worktree lifecycle](dispatch.md#worktree-lifecycle).
+- Sync the main checkout with `git fetch origin` and `git pull --ff-only`. Stop and report if it can't fast-forward.
+- Reread **Roles** and **Merging** in AGENTS.md, [Usage limits](../../CLAUDE.md#usage-limits),
+  **Dispatching Codex** and [Session length](../../CLAUDE.md#session-length) in CLAUDE.md, **Startup**,
+  **Dispatching** and **Running agents** here, and the sections for the current task in each applicable role guide.
+  Check the handoff against live heads and verdicts under [Worktree lifecycle](dispatch.md#worktree-lifecycle).
 - Before first dispatch, check `gh auth status`, `git ls-remote origin` and each CLI's login (`codex login status`).
-- Plan pending work and schedule check-ins under [Usage limits](../../CLAUDE.md#usage-limits).
-- For an active experiment or pending tags, have the experimenter reconcile the log and update local records
-  at startup and check-ins. Include the absolute [registry path](experimenter.md#local-registry) in each
-  experimenter brief and give Codex write access. Only append tags yourself. Never commit results.
-- For permission denials, failed access checks or unavailable tools (`gh`, git, `npm`, network, browser or model),
-  stop orchestrating. Keep the blocked steps with their assigned agent.
+- At startup and check-ins have the experimenter reconcile the registry, including late rulings and corrections.
+  Give each experimenter the absolute [registry path](experimenter.md#local-registry) and Codex write access.
+  Only append tags yourself. Never commit results.
+- Stop on access denials, failed access checks or unavailable tools such as git, `gh`, npm, network or browser.
+  Keep blocked steps with their assigned agent.
   Tell the user what is blocked, the exact error and the fix, then wait for their go-ahead.
-- For outages and limits use [Planning and waits](dispatch.md#planning-and-waits). At a Codex limit, Claude
-  takes over only in-flight issues, fix rounds and reviews. Hand off only once the running round has pushed.
+- Replan for model outages and limits under [Planning and waits](dispatch.md#planning-and-waits).
+  At a Codex limit, Claude takes over only in-flight issues, fix rounds and reviews after the running round pushes.
   When waiting, tell the user when the next check-in is scheduled.
+- Before each dispatch round, check the [fourth-window handoff](../../CLAUDE.md#session-length) and count merges.
+  At 25, hold new issues until the [retro PR](retros.md#milestone-retros) opens. Check the
+  [last five full CI runs and shard times](retros.md#recording-ci-times) before assigning coder slots.
+- Plan pending work and schedule check-ins. Delegate checks, replays and tests to a planned `checker`.
+- Log repo, issue, PR when open, agent/provider, role, class, model ID, effort, round and per-job tokens without
+  cache reads under [job logging](dispatch.md#planning-and-waits). Log each merge, split or decision in the retro
+  draft and dispatch log. Refresh handoff notes after each major state change and dispatch round.
 
 ## Dispatching
 
@@ -34,9 +42,9 @@ Keep tool output out of context to limit cost. Prefer effort `high` for multi-ag
   Before filing or dispatching a US engine fix, search `src/us/ui` for a page control or a page-generated link
   that supplies the triggering inputs. If neither exists, defer the fix, link it to the issue for the form question
   that would expose it and fix it before that control ships. Acceptance and review standards stay unchanged.
-  Apply [Usage limits](../../CLAUDE.md#usage-limits) before each dispatch.
 - Give each brief the issue number, role file, class, model ID, effort and base. List owned files, including
-  registries, fixtures and any expectations a fix changes. Specify the checks, PR and year-diff for data.
+  registries, fixtures and any expectations a fix changes. Specify checks, PR and the
+  [country’s year comparison](data-collector.md#when-done) for data.
   Keep briefs self-contained without pasting issues. For agy see [launch guidance](dispatch.md#dispatching-agy).
   Link the [US engine checklist](us-engine.md) in every US engine coder brief. Give each review its own scratch
   directory outside the worktree. Take counts and ranges from the repo or issue ([M8](../retros/milestone-8.md)).
@@ -80,14 +88,8 @@ Keep tool output out of context to limit cost. Prefer effort `high` for multi-ag
   for final fixes and automatic US page merges.
 - Stop fixing if a fix adds a blocking wrong result absent on `main` or a second fix fails on the same field.
   Rebuild the sound part as a smaller PR on `main` or get a [written design](../retros/milestone-12-part-5.md) first.
-- Delegate checks, replays and tests to `checker`. You decide approval under the [final fix rule](merge.md#merge-queue).
-  Any tax logic change needs a fresh reviewer, even after the second round.
+- Decide approval under the [final fix rule](merge.md#merge-queue). Tax logic changes always need fresh review.
 - Watch fix-round CI using `gh run watch <id> --exit-status` with `timeout` in background. Send failures to the coder.
-- Log repo, issue, PR when open, job ID, agent/provider, role, class, model ID, effort, round and per-job tokens without
-  cache reads ([resumes](dispatch.md)). Log each merge, split or decision in the retro draft and dispatch log.
-  Refresh handoff notes after each major state change and dispatch round.
-- Before each dispatch round, count merges against the 25-merge cap and watch for the fourth-window handoff reminder.
-  Check the [last five full CI runs and shard times](retros.md#recording-ci-times) before assigning coder slots.
 - Batch approved research PRs that conflict only in `sources/INDEX.md`. Once the batch includes each reviewed head
   with its own files unchanged and every added index row, follow the [merge procedure](merge.md#merge-queue).
 

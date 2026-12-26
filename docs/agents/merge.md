@@ -40,14 +40,15 @@ reviewed head or a tests-only change that weakens no case, assertion, tolerance 
 and final SHAs, what changed, the replay results and the decision on the PR. A checker supplies evidence only.
 All other fixes need a fresh review of the changes. No exception waives initial reviews, blockers, CI or owner merge.
 
-A PR is final when the required approvals are posted, no commits are planned and no blockers or required
-should-fixes remain. Apply the [pre-launch US rule](us-engine.md#pre-launch-us-until-640) for deferred findings.
+A final PR has all required approvals posted and no planned commits. No blockers or open should-fixes
+remain except should-fixes deferred under the [pre-launch US-only rule](us-engine.md#pre-launch-us-until-640).
 Check [owner merge conditions](../../AGENTS.md#merging) first.
 
 1. For owner merges, CI labels process paths. The opener adds `--label needs-human` for labelled issues and
    significant layouts requiring owner merge. Confirm the label when opening the draft and add it if missing.
    When final, confirm it again, run `gh pr ready N` and notify the owner.
-2. Until launch, queue all other US page PRs for automatic merge, including Complex ones.
+2. Under the [25 December 2026 decision](../us-ui-plan.md#launch), queue all other US page PRs for automatic
+   merge until the US launch, including Complex ones.
 3. For other Complex PRs, the orchestrator merges after green CI. Never use `--auto` or `update-branch` for them.
 4. Queue all remaining PRs for automatic merge.
 

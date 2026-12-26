@@ -6,11 +6,11 @@ Workers can go straight to [Local validation](#local-validation).
 
 ## Planning and waits
 
-Follow [Usage limits](../../CLAUDE.md#usage-limits) for every dispatch. Outside the repo pass
-`--project ~/.quota-router.toml`. Until [strict tiers](https://github.com/yuorme/quota-router/issues/23) land,
-first exclude Claude Code with `--exclude opus --exclude sonnet`. Use exact configured IDs. Try eligible Claude
-fallbacks only if the first pass gives no `run` and the work cannot wait. Keep usage and review restrictions
-on both passes. Use Astra for Codex work. Never use Claude Haiku.
+Use the [planner call](../../CLAUDE.md#usage-limits) with exact IDs from the active table. Outside the repo
+pass `--project ~/.quota-router.toml`. Exclude every non-Astra Codex model on every pass, including for checkers.
+Never use Claude Haiku. While the table lacks strict tiers, exclude Claude Code on pass one with
+`--exclude opus --exclude sonnet`. Try eligible Claude fallbacks only if the first pass gives no `run` and
+the work cannot wait. Keep all role, review and usage restrictions on both passes.
 
 Before accepting a plan or adding candidates, check pairing and availability. Wait for a usage-paused review
 slot or when no reviewer qualifies. If a reset is only a few hours away and nothing depends on the work, wait.
@@ -19,23 +19,26 @@ outlast the deadline. Preserve the paired slots. Record the wait or fallback.
 
 For `wait`, `hold` or `veto`, report the reasons. Inspect eligible candidates in `considered` across passes.
 Keep paused slots open. Schedule the earliest applicable `wait_until` (the paused candidate’s for a reserved
-slot). Reuse a matching `CronList` entry or call `CronCreate` in local time with `recurring: false`.
+slot). On Codex use a one-shot scheduler. On Claude Code reuse a matching `CronList` entry or call
+`CronCreate` in local time with `recurring: false`.
 For a concurrency wait with null `wait_until`, replan when a running job ends. Use whichever trigger comes first.
 At check-ins run `quota-router advise` and replan suggested reroutes under the same restrictions.
 
-Log the ID from `quota-router log-job start --provider P --model M --role R`, cumulative totals and cache reads.
+Run `quota-router log-job start --provider P --model M --role R`. Record the ID, cumulative usage and cache
+reads in the dispatch log.
 Close completed, failed and cancelled jobs with `quota-router log-job end <id>`. Add `--tokens N` only for
 this job’s known increment.
 
 ## Launching Codex
 
 Create and lock the worktree (`git worktree add .claude/worktrees/<name> -b <branch> <base>`, `origin/main` or the
-stack parent), write the brief to `<scratchpad>/<name>.md`, and start Codex in a `run_in_background` Bash call so
-you're notified on exit, never polling:
+stack parent) and write the brief to `<scratchpad>/<name>.md`. For agents and merge watchers use background
+process completion notifications on Codex or Bash with `run_in_background` on Claude Code. Never poll.
+Launch Codex with the planned model and effort.
 `fnm exec --using=26 codex exec --approve-for-me -m <id> -c model_reasoning_effort='"<level>"'
 -c model_auto_compact_token_limit=350000 -c sandbox_workspace_write.network_access=true -C <worktree>
--o <scratchpad>/<name>.out - < <scratchpad>/<name>.md > <scratchpad>/<name>.log 2>&1`, with the model and effort
-from the plan. Codex runs `npm ci`, `gh`, `git push` and `fetch-source` and escalates commits and browser commands.
+-o <scratchpad>/<name>.out - < <scratchpad>/<name>.md > <scratchpad>/<name>.log 2>&1`.
+Codex runs `npm ci`, `gh`, `git push` and `fetch-source` and escalates commits and browser commands.
 Assign it the git, pull request and verdict steps. Read only `<name>.out`;
 `grep -m1 'session id'` and `grep -A1 'tokens used'` on `<name>.log` give the rest. That total runs across resumes:
 close each resumed job with `--tokens` set to the new total minus that same session's total at its last close. If
@@ -48,7 +51,7 @@ and `-C`). Codex reviews start a fresh session with `docs/agents/reviewer.md` in
 worktree; Claude reviews use the harness's. A UI review runs the browser steps itself. Don't use the plugin's `task`
 command for issue work or reviews; `/codex:rescue` is for an ad-hoc second opinion in the current checkout.
 
-When PRs await merge, start `npm run watch:prs` with a `run_in_background` Bash call so its exit wakes the session.
+When PRs await merge, start `npm run watch:prs` in the background.
 
 ## Naming background jobs
 
@@ -84,7 +87,8 @@ Lock each worktree you create while its agent is active (`git worktree lock <pat
 and process exit, unlock it and run `npm run worktree:cleanup -- --apply <path>` from outside it, including reviewer
 checkouts (except `rev-codex`) and PRs awaiting `needs-human` merge. Keep unfinished work; recreate a checkout for
 follow-ups. At session start, inspect leftover worktrees and clean only confirmed finished ones (except `rev-codex`),
-and check `gh pr list --json number,isDraft,headRefOid,updatedAt,comments` for pull requests missing any required
-current-head verdict (both in a pair) or allowed [final fix approval](merge.md#merge-queue).
+and run `gh pr list --json number,isDraft,headRefOid,updatedAt,comments`. Check the initial verdict (both on
+the same reviewed head for a pair). After fixes check the required delta verdict or permitted
+[final approval](merge.md#merge-queue) on the current head.
 Act on or report each missing decision and each draft untouched for a day.
 See [Worktree lifecycle](../../README.md#worktree-lifecycle). Follow AGENTS.md and [merge procedures](merge.md).

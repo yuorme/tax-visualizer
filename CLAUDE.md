@@ -24,15 +24,17 @@ Follow the [US page plan](docs/us-ui-plan.md) where it specifies joint ownership
 Pair round one for every Complex PR. Also pair Normal engine PRs that change four or more independent rule
 paths or add a household input shared across jurisdictions. Use two blind, fresh Astra high sessions on the same head.
 Wait for both posted verdicts and settle ranking disagreements in the combined fix brief. Other reviews,
-including every later round, use one reviewer. A fresh reviewer may use the author’s model.
+including every later round, use one reviewer.
 
 Plan `reviewer-simple` (Astra medium) for single Simple reviews and narrow follow-ups without tax-rule changes.
 Otherwise use `reviewer-r1` for round one and `reviewer-r2` after that, both at high effort.
 A `checker` replay supplies evidence and never counts as a review.
 
-Plan each job, fix and paired slot separately with `quota-router plan --role <role> [--exclude <id>]... --json`.
-Follow [planning, waits and logging](docs/agents/dispatch.md#planning-and-waits) before dispatch.
-Only a `run` decision permits dispatch. Use the selected provider, model and effort subject to an
+Plan each job, fix and paired slot separately. Apply role, review and provider exclusions under
+[Planning and waits](docs/agents/dispatch.md#planning-and-waits) before running
+`quota-router plan --role <role> --exclude gpt-6.2-sol [--exclude <id>]... --json`.
+Dispatch only an eligible `run`. Otherwise preserve the slot and schedule the earliest recheck.
+Use the selected provider, model and effort subject to an
 [approved experiment](docs/agents/experimenter.md#before-dispatch). If the planner is missing or exits 2,
 pause, run `quota-router doctor`, report its output or the exact error and ask the owner how to proceed.
 

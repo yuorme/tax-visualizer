@@ -6,11 +6,11 @@ See [README](README.md) for layout, [commands](docs/agents/commands.md) for task
 
 ## Roles
 
-Read each part of your guide when you reach that step.
+Read each section as you reach it. For this repo, fresh reviewers may share an author’s model.
+Model switches need owner approval. Codex uses Astra only.
 
-- The [orchestrator](docs/agents/orchestrator.md#startup) starts with the startup and
-  [worktree checks](docs/agents/dispatch.md#worktree-lifecycle). Delegate even small jobs and checks. Read
-  **Dispatching**, **Running agents** and [Usage limits](CLAUDE.md#usage-limits) before assigning work.
+- At startup, restart or compaction, [orchestrators](docs/agents/orchestrator.md#startup) sync main first,
+  then reread the sections named in **Startup** even if unchanged. Delegate even small jobs.
   Use **Reading results** when agents finish and [retros.md](docs/agents/retros.md) for timing and handoff.
 - [Coders](docs/agents/coder.md#before-you-start) confirm ownership first. For a year’s or program’s figures,
   [collectors](docs/agents/data-collector.md) read through **Sources and years** first.
@@ -50,9 +50,10 @@ apply its US-only path test and blockers. US-only PRs allow the greater of $15 a
 income. Combine errors in signed annual tax for identical inputs, jurisdiction and year before taking the
 absolute value. Shared, mixed and Canadian PRs keep reviewer step 7, including the $2 rounding test.
 
-Entered answers win, including zero. Show assumptions beside totals and link the controls. Keep guesses out of
-saves and links. Never silently omit tax. Only uncomputable state income tax may leave a state blank. Explain why.
-DC has no number. List rare exclusions without adding questions or blocking US PRs.
+Entered answers win, including zero. A blank answer never stops a total. Use and disclose the usual answer or
+typical bill beside the total. Link its control or mark the limitation there if none exists. Keep guesses out of
+saves and links. Never silently omit tax. Only an inherently uncomputable state income tax may leave a state
+blank. Explain why. DC has no number. List rare exclusions without adding questions or blocking US PRs.
 
 ## UI conventions
 

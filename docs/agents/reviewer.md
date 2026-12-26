@@ -48,7 +48,8 @@ Steps:
      (Milestone 10 retro).
 4. Flag any uncached cited source as a should-fix. Spot-check new or changed figures against their sources where you
    can, using `docs/verification/<year>/sources/` first. Follow the statute over a conflicting worksheet or form cap.
-   If silent, check the [ruling](../published-vs-law.md) or flag it to the orchestrator. Verify each year-diff value.
+   If silent, check the [ruling](../published-vs-law.md) or flag it to the orchestrator.
+   Verify each value in the [country’s year comparison](data-collector.md#when-done).
 5. For UI changes, run `npm run compare -- origin/<base>` first. It compares visible text and control state at
    375 px, 430 px and desktop width in light and dark. Take Playwright screenshots only for what text can't
    show (layout, colour), opening the page with `openPage` and `settle` from `tests/e2e/page.mjs`, which wait
