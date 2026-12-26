@@ -924,7 +924,7 @@ export function topicEditor(
         const text =
           isMoney(f) || f.id === "annualMiles"
             ? grouped(raw)
-            : /^\d+\.\d{3,}$/.test(raw)
+            : f.id === "litresPer100Km" && /^\d+\.\d{3,}$/.test(raw)
               ? String(Math.round(Number(raw) * 10) / 10)
               : raw;
         if (estimate && !f.entered && !pending.has(f.id)) prefills.set(el, text);

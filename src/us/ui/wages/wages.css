@@ -681,6 +681,13 @@ table.us-breakdown .sum :is(th, td) {
   margin-top: 8px;
   font-size: 13px;
 }
+/* A city source can list a dozen returns. Give it the available width above a short phone keyboard. */
+@media (max-height: 600px) {
+  body:has(.us-sources [aria-describedby="tip"]) #tip {
+    max-width: min(32rem, calc(100vw - 24px));
+    line-height: 1.3;
+  }
+}
 .us-sources dl {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);

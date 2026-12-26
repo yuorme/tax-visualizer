@@ -553,6 +553,9 @@ export function wageEditor(
     try {
       // A refused edit may have been partly written, so it only ever touches a copy.
       const next = structuredClone(from);
+      // Older links can carry more people than the editor can add. Keep them all until the visitor removes one.
+      if (roster.dependents.length > maxDependents)
+        throw new Error(`Enter a number of dependents from 0 to ${maxDependents}. Remove a person to continue.`);
       const joining = joiners();
       if (joining.adults.length) checkJoiningSpouse(answers);
       const counted: Roster = {

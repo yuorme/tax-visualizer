@@ -99,6 +99,6 @@ export async function breakdown(page) {
 export async function assumptions(page) {
   await settled(page);
   await expand(page, "#us-assumed");
-  for (const summary of await page.locator("#us-assumed-list details:not([open]) > summary").all())
-    await summary.click();
+  for (const fold of await page.locator("#us-assumed-list details").all())
+    if (!(await fold.evaluate(el => el.open))) await fold.locator(":scope > summary").click();
 }

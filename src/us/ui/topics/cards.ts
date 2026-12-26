@@ -325,11 +325,20 @@ export function labelOf(id: string, calculator: string, joint: boolean, home: Us
 export function tipOf(id: string, hint: string | undefined) {
   const base = baseOf(id);
   const known = ordinary[base]?.tip ?? rareWording[base]?.tip;
+  if (base === "premium" && hint) {
+    const detail = plain(
+      hint.replace("annual health premium field under Household → Advanced", "health premium box under Deductions"),
+    );
+    return [known, detail].filter(Boolean).join(" ");
+  }
+  // Keep the state-specific bill, credit and rent examples with the assumption they explain.
+  if (hint && /^(annualPropertyBill|monthlyQualifyingRent|nePtcQualifiedPaid|relief)$/.test(base))
+    return [known, hint].filter(Boolean).join(" ");
   if (known) {
     const detail = plainNames(plain((hint ?? "").split(/(?:^|\s)Estimated\. /)[0]));
     if (detail && /^(?:county|city)EffectivePercentOfGross$/.test(base)) return `${detail} ${known}`;
     return detail &&
-      /^(annualPropertyBill|orWbfHours|orWbfMethod|countyEffectivePercentOfGross|cityEffectivePercentOfGross|premium|socialSecurity|annualQualifyingPension)/.test(
+      /^(orWbfHours|orWbfMethod|countyEffectivePercentOfGross|cityEffectivePercentOfGross|premium|socialSecurity|annualQualifyingPension)/.test(
         base,
       )
       ? `${known} ${detail}`
