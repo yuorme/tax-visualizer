@@ -12,6 +12,7 @@ import {
   countryLinkSpecs,
   discoverCountryLinkFiles,
   e2eFeatureShardNames,
+  householdContextsFor,
   measureE2eTimings,
   planBrowserJobs,
   planE2eShards,
@@ -38,12 +39,13 @@ test("the original standalone browser specs remain in the disk inventory", () =>
 });
 
 const topicSpec = "tests/us/p9c/edit-topics.mjs";
+const householdSpec = "tests/us/p9b/edit-household.mjs";
 
 // Expand the original standalone invocation independently of the scheduler and its timing data.
 function expectedCommands(files: readonly string[]) {
   return files
     .flatMap(file =>
-      file === topicSpec
+      file === topicSpec || file === householdSpec
         ? ["375", "430", "1280"].flatMap(width => ["light", "dark"].map(theme => [file, width, theme]))
         : [[file]],
     )
@@ -72,6 +74,42 @@ test("every standalone spec, topic width and theme is registered and assigned to
   }
   // Deterministic regardless of input order.
   assert.deepEqual(plan, planE2eShards([...countryLinkSpecs].toReversed()));
+});
+
+test("household arguments select the original cases exactly once across six jobs", () => {
+  const whole = [375, 430, 1280].flatMap(width => ["light", "dark"].map(colorScheme => ({ width, colorScheme })));
+  assert.deepEqual(householdContextsFor([]), whole);
+  for (const flag of ["--screenshots", "--maine-screenshots", "--nh-screenshots"]) {
+    assert.deepEqual(householdContextsFor([flag]), whole);
+    assert.deepEqual(householdContextsFor(["430", flag]), whole.slice(2, 4));
+  }
+  for (const args of [["320"], ["375", "blue"], ["430", "light", "dark"], ["--unknown"]])
+    assert.throws(() => householdContextsFor(args));
+  for (const scope of ["us", "shared", "ca"]) {
+    const plan = planBrowserJobs(scope);
+    const parts = plan.flatMap(job => job.commands.filter(([spec]) => spec === householdSpec));
+    assert.equal(plan.filter(job => job.commands.some(([spec]) => spec === householdSpec)).length, 6);
+    assert.deepEqual(parts.sort(), expectedCommands([householdSpec]));
+    const cases = parts.flatMap(([, ...args]) => householdContextsFor(args));
+    const labels = (contexts: typeof whole) =>
+      contexts.map(({ width, colorScheme }) => `${width} ${colorScheme}`).sort();
+    assert.deepEqual(labels(cases), labels(whole));
+  }
+});
+
+test("each browser estimate includes setup once and all commands including smoke", () => {
+  const times = new Map(readE2eTimings());
+  times.set("tests/e2e/smoke.mjs --shard desktop", 300.6);
+  times.set("tests/e2e/smoke.mjs --shard features", 38.9);
+  times.set("tests/e2e/smoke.mjs --shard responsive", 183);
+  for (const scope of ["us", "shared", "ca"]) {
+    const jobs = planBrowserJobs(scope);
+    assert.ok(jobs.length + shardNames.length + 1 <= 20);
+    for (const job of jobs) {
+      const total = job.commands.reduce((sum, command) => sum + (times.get(command.join(" ")) ?? NaN), 40);
+      assert.ok(Math.abs(job.estimatedSeconds - total) < 1e-6, job.name);
+    }
+  }
 });
 
 type Env = Record<string, string>;
