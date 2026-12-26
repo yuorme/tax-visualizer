@@ -107,6 +107,12 @@ function tools(page) {
     /** What a Canadian visitor sees and shares. */
     async canadian() {
       await page.locator("#canada-view").waitFor({ state: "visible" });
+      // The hidden chart uses compact labels until its ResizeObserver measures the visible pane again.
+      await page.waitForFunction(() => {
+        const results = document.getElementById("results");
+        const height = results.offsetHeight;
+        return height > 0 && results.style.getPropertyValue("--results-height") === `${height}px`;
+      });
       await settle(page);
       return page.evaluate(() => ({
         // biome-ignore lint/performance/useDomNodeTextContent: hidden text must not count
