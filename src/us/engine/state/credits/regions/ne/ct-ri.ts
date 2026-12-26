@@ -1,11 +1,12 @@
 import { outsideWorkingAgeCoverage } from "../../../../../contracts/household.ts";
 import { seniorResidenceExample } from "../../../../../data/senior-residences.ts";
+import type { Fields } from "../../../../federal/parameters.ts";
 import { hasBenefitStatements, taxableBenefitTotal } from "../../../../federal/seniors.ts";
 import { decimalSum } from "../../../../wage-arithmetic.ts";
 import { netBenefits } from "../../../base/regions/ne/retirement.ts";
 import { ctRelief, riLandEquivalent, riMultipleResidents } from "../../../northeast.ts";
 import { amount, CoverageError, federalLines, number, rows } from "../../shared.ts";
-import type { CreditComponentDefinition } from "../../types.ts";
+import type { CreditComponentDefinition, CreditInput } from "../../types.ts";
 import { roundedPercentOf } from "./common.ts";
 
 export const ctRenter: CreditComponentDefinition = {
@@ -45,6 +46,14 @@ export const ctRenter: CreditComponentDefinition = {
   },
 };
 
+export function riPropertyIncome(u: CreditInput["filingUnit"], agi: number, benefits: number, p: Fields) {
+  const income = Math.max(
+    0,
+    Math.round(decimalSum(agi, -taxableBenefitTotal(u), Math.max(0, benefits), u.riAdditionalIncome ?? 0)),
+  );
+  return income > number(p, "income-limit", "USD/year") ? undefined : income;
+}
+
 export const riProperty: CreditComponentDefinition = {
   order: 130,
   scope: "filing-unit",
@@ -64,18 +73,13 @@ export const riProperty: CreditComponentDefinition = {
     if (!launch && (!claim || u.riAdditionalIncome === undefined) && j.northeastClaimBound === "minimum")
       return { amount: 0 };
     const benefits = netBenefits(input, federalData);
-    const income = Math.max(
-      0,
-      Math.round(
-        decimalSum(
-          federalLines(input).adjustedGrossIncome,
-          -taxableBenefitTotal(u),
-          Math.max(0, best ? benefits.minimum : benefits.maximum),
-          u.riAdditionalIncome ?? 0,
-        ),
-      ),
+    const income = riPropertyIncome(
+      u,
+      federalLines(input).adjustedGrossIncome,
+      best ? benefits.minimum : benefits.maximum,
+      p,
     );
-    if (income > number(p, "income-limit", "USD/year")) return { amount: 0 };
+    if (income === undefined) return { amount: 0 };
     const band = rows(p["income-share-through"], "income-share-through").find(
       r => income <= number(r, "income-through", "USD/year"),
     );

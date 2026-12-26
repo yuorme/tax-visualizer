@@ -226,17 +226,25 @@ export function withUsualAnswers(
     }
     result = price(scenario);
   }
-  if (
-    visitorQuantities &&
-    (usedHome || result.inputs.seniorLaunchParcel) &&
-    result.inputs.annualOwnerTax.status === "available"
-  ) {
-    const answer = homeAnswer(scenario, result);
-    const claims = seniorAnswers(scenario, data, result);
-    if (result.inputs.seniorLaunchParcel) {
-      answer.note += " Includes the example’s parcel, relief, prior income and claim history where needed.";
-      if (claims.some(a => a.effective === "Ordinary private pension"))
-        answer.note += " Unspecified pensions are treated as ordinary private pensions. Change them under Retirement.";
+  const parcel = result.inputs.seniorLaunchParcel;
+  // Replacing the bill on a saved example can leave its claim defaults active.
+  const saved =
+    scenario.seniorResidence &&
+    (scenario.filingUnit.adults.some(outsideWorkingAgeCoverage) ||
+      (result.jurisdiction === "US-HI" && scenario.filingUnit.dependents.length > 0));
+  if (visitorQuantities && (usedHome || parcel || saved)) {
+    const claims = seniorAnswers(scenario, data, result, visitorQuantities);
+    if ((usedHome || parcel) && result.inputs.annualOwnerTax.status === "available") {
+      const answer = homeAnswer(scenario, result);
+      if (parcel) {
+        answer.note += " Includes the example’s parcel, relief, prior income and claim history where needed.";
+        if (claims.some(a => a.effective === "Ordinary private pension"))
+          answer.note +=
+            " Unspecified pensions are treated as ordinary private pensions. Change them under Retirement.";
+      }
+      answers.push(answer);
+    }
+    if (result.inputs.vaLaunchClaims || result.inputs.wvLaunchClaims) {
       // These usual answers can also be supplied directly by the example,
       // before a missing pension or bill has exposed the underlying question.
       for (const q of questions) {
@@ -249,7 +257,7 @@ export function withUsualAnswers(
           q.supply(scenario, claims, data);
       }
     }
-    answers.push(answer, ...claims);
+    answers.push(...claims);
   }
   if (!answers.length) return result;
   const line = result.tax.lines.find(l => l.id === "state-income");

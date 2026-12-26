@@ -1,9 +1,21 @@
-import { type FilingUnit, outsideWorkingAgeCoverage, type UsScenario } from "../../contracts/household.ts";
+import {
+  type FilingUnit,
+  federallyClaimable,
+  outsideWorkingAgeCoverage,
+  type UsScenario,
+} from "../../contracts/household.ts";
+import type { SharedHouseholdQuantities } from "../../contracts/stages.ts";
 import type { Jurisdiction } from "../../contracts/values.ts";
 import type { JurisdictionData } from "../../data/schema.ts";
 import { seniorResidenceExample } from "../../data/senior-residences.ts";
 import { number } from "../federal/parameters.ts";
 import type { HouseholdJurisdictionResult } from "../household.ts";
+import { netBenefits } from "../state/base/regions/ne/retirement.ts";
+import { nyPropertyIncome } from "../state/credits/ny.ts";
+import { riPropertyIncome } from "../state/credits/regions/ne/ct-ri.ts";
+import { roundedFederalAgi } from "../state/credits/regions/w/common.ts";
+import { hawaiiFoodRate } from "../state/credits/regions/w/income.ts";
+import { oregonEligiblePension } from "../state/credits/regions/w/oregon.ts";
 import { section24Dependent } from "../state/credits/shared.ts";
 
 export interface AssumedAnswer {
@@ -51,7 +63,12 @@ const dollars = (value: number) => `$${value.toLocaleString("en-US", { maximumFr
 
 // The parcel can settle questions before they become gaps. Name those defaults
 // separately, using the same controls as a personal return. Never write them back.
-export function seniorAnswers(s: UsScenario, data: JurisdictionData, result: Result): AssumedAnswer[] {
+export function seniorAnswers(
+  s: UsScenario,
+  data: JurisdictionData,
+  result: Result,
+  quantities: SharedHouseholdQuantities,
+): AssumedAnswer[] {
   const { inputs: j, jurisdiction: state, incomeTax } = result;
   const u = s.filingUnit;
   const { adults, dependents } = u;
@@ -75,11 +92,12 @@ export function seniorAnswers(s: UsScenario, data: JurisdictionData, result: Res
   const applied = (id: string) =>
     incomeTax.status === "complete" && incomeTax.value.stateTaxes.some(t => t.returnLines[`credit:${id}:applied`] > 0);
   const bill = j.annualOwnerTax;
-  if (bill.status !== "available") return answers;
-  const payment = dollars(bill.value);
-  if (state === "US-PA" && j.pa1000?.qualifyingPropertyTaxPaid === undefined)
+  const owner = s.tenure === "owner";
+  if (!owner && state !== "US-ID" && state !== "US-HI") return answers;
+  const payment = bill.status === "available" ? dollars(bill.value) : undefined;
+  if (state === "US-PA" && payment && j.pa1000?.qualifyingPropertyTaxPaid === undefined)
     add("qualifyingPropertyTaxPaid", "PA-1000 eligible tax, line 14 (USD)", `${payment} from the home bill`);
-  if (!j.seniorLaunchParcel) return answers;
+  if (!s.seniorResidence) return answers;
   if (j.ordinaryPrivatePension)
     adults.forEach((a, i) => {
       if (!a.annualQualifyingPension) return;
@@ -116,10 +134,13 @@ export function seniorAnswers(s: UsScenario, data: JurisdictionData, result: Res
       if (["US-MT", "US-CO", "US-UT"].includes(state) || (state === "US-MO" && !j.moPensions?.[a.id]))
         unavailable(`${who} special pension types`, "Ordinary private pension");
     });
-  const parcel = seniorResidenceExample(state);
+  const parcel = j.seniorLaunchParcel ? seniorResidenceExample(state) : undefined;
+  const filed = incomeTax.status === "complete" ? incomeTax.value : undefined;
   const credits = data.incomeTax.credits;
+  const housing = data.housingCredits;
   const params = (id: string) =>
-    credits.status === "available" ? credits.programs.find(p => p.id === id)?.params : undefined;
+    (credits.status === "available" ? credits.programs.find(p => p.id === id)?.params : undefined) ??
+    (housing.status === "available" ? housing.programs.find(p => p.id === id)?.params : undefined);
   switch (state) {
     case "US-ID": {
       const p = params("id-food-credit");
@@ -137,15 +158,23 @@ export function seniorAnswers(s: UsScenario, data: JurisdictionData, result: Res
       break;
     }
     case "US-HI": {
-      if (s.household.monthlyQualifyingRent === undefined)
+      if (owner && s.household.monthlyQualifyingRent === undefined)
         add("monthlyQualifyingRent", "Monthly qualifying rent before purchase (USD)", "No prior rent");
       adults.forEach((a, i) => {
         if (a.hiDisability === undefined)
           add(`hiDisability-${i + 1}`, `Earner ${i + 1} Hawaii disability certification`, "No", "Household");
       });
       const p = params("hi-refundable-food-excise");
-      const food = applied("hi-refundable-food-excise");
-      if (!p || !(food || applied("hi-low-income-renter-credit"))) break;
+      if (!p || !filed || !j.westLaunchClaims || adults.some(federallyClaimable)) break;
+      // N-311 checks presence after the income band, even if nobody qualifies.
+      const food =
+        quantities.workers.status === "complete" &&
+        hawaiiFoodRate(
+          p,
+          filed.stateReturn.bases[0].filingStatus,
+          roundedFederalAgi({ workers: quantities.workers.value }, filed.federal.adjustedGrossIncome),
+        ) > 0;
+      if (!food && !applied("hi-low-income-renter-credit")) break;
       adults.forEach((a, i) => {
         if (a.hiPresenceMonths === undefined)
           add(`hiAdultPresenceMonths-${i + 1}`, `Earner ${i + 1} months in Hawaii`, "Full year", "Household");
@@ -193,12 +222,13 @@ export function seniorAnswers(s: UsScenario, data: JurisdictionData, result: Res
       );
       blank("azLotForm201", "Arizona Form 201 lot tax (USD)");
       break;
-    case "US-OR":
+    case "US-OR": {
       adults.forEach((a, i) => {
         if (a.orSevereDisability === undefined)
           add(`orSevereDisability-${i + 1}`, `Earner ${i + 1} Oregon severe disability`, "No", "Household");
       });
-      if (adults.some(a => a.annualQualifyingPension))
+      const p = params("or-retirement-income-credit-v1");
+      if (p && filed?.stateReturn.bases.some(base => oregonEligiblePension(adults, base, p)))
         blank(
           "orRetirementHouseholdIncome",
           "Oregon retirement credit household income (USD)",
@@ -206,6 +236,7 @@ export function seniorAnswers(s: UsScenario, data: JurisdictionData, result: Res
           "Retirement",
         );
       break;
+    }
     case "US-OK": {
       const sales = applied("ok-sales-relief");
       const property = applied("ok-property-refund");
@@ -227,7 +258,7 @@ export function seniorAnswers(s: UsScenario, data: JurisdictionData, result: Res
       break;
     }
     case "US-PA":
-      if (j.northeastLaunchClaims) {
+      if (parcel && j.northeastLaunchClaims) {
         add(
           "householdIncomeLine13",
           "PA-1000 household income, line 13 (USD)",
@@ -237,26 +268,33 @@ export function seniorAnswers(s: UsScenario, data: JurisdictionData, result: Res
       }
       break;
     case "US-CT":
-      blank("ctRenterGrant", "Connecticut renter grant received (USD)");
+      if (j.northeastLaunchClaims) blank("ctRenterGrant", "Connecticut renter grant received (USD)");
       break;
     case "US-MA":
-      blank("maAdditionalIncome", "Other Massachusetts Schedule CB income (USD)");
-      blank("maEligiblePropertyTax", "Massachusetts Schedule CB eligible tax (USD)", payment);
+      if (j.northeastLaunchClaims) blank("maAdditionalIncome", "Other Massachusetts Schedule CB income (USD)");
+      if (payment && j.northeastLaunchClaims)
+        blank("maEligiblePropertyTax", "Massachusetts Schedule CB eligible tax (USD)", payment);
       if (parcel?.maAssessedValue !== undefined)
         blank("maAssessedValue", "Massachusetts qualifying assessed value (USD)", dollars(parcel.maAssessedValue));
       if (parcel?.maWaterSewer !== undefined)
         blank("maWaterSewer", "Massachusetts water and sewer charges (USD)", dollars(parcel.maWaterSewer));
       break;
     case "US-ME":
+      if (!j.northeastLaunchClaims) break;
       blank("meDisabledVeteran", "Maine permanent and total VA disability rating", "No");
       blank("meDeferredTax", "Maine property tax paid by the state (USD)");
-      if (u.meEligiblePropertyTax === undefined)
+      if (payment && u.meEligiblePropertyTax === undefined)
         unavailable("Maine partial qualifying payments", `${payment} eligible`);
       break;
-    case "US-RI":
-      if (u.riPropertyClaim === "ineligible") break;
+    case "US-RI": {
+      if (!j.northeastLaunchClaims || u.riPropertyClaim === "ineligible") break;
       blank("riPropertyClaim", "Rhode Island property relief", "Eligible home, use age test");
       blank("riAdditionalIncome", "Other RI-1040H household income (USD)");
+      const p = params("ri-elderly-disabled-property");
+      if (filed && p) {
+        const benefits = netBenefits({ filingUnit: u, data }).maximum;
+        if (riPropertyIncome(u, filed.federal.adjustedGrossIncome, benefits, p) === undefined) break;
+      }
       if (
         adults.length === 1 &&
         !dependents.some(d => d.monthsInHome) &&
@@ -270,11 +308,20 @@ export function seniorAnswers(s: UsScenario, data: JurisdictionData, result: Res
         "Full bill plus qualifying land rent equivalent",
       );
       break;
-    case "US-NY":
+    }
+    case "US-NY": {
+      const p = params("ny-real-property-credit");
+      if (
+        !j.northeastLaunchClaims ||
+        (p && filed && nyPropertyIncome(filed.federal.adjustedGrossIncome, p) === undefined)
+      )
+        break;
       blank("nyResidenceMonths", "NY months in one residence", "Residence requirement met");
       blank("nyRealPropertyValue", "NY claim, total real property value (USD)", "Shared home value only");
       break;
+    }
     case "US-NJ":
+      if (!parcel && u.njPropertyPayments === undefined) break;
       blank(
         "njPropertyPayments",
         "New Jersey prior property payments (USD)",
@@ -292,7 +339,7 @@ export function seniorAnswers(s: UsScenario, data: JurisdictionData, result: Res
       break;
     case "US-NH": {
       const dp8 = j.nhHomesteadRelief;
-      if (dp8) {
+      if (parcel && dp8) {
         add("nhDp8Town", "New Hampshire DP-8 town", "Manchester");
         if (dp8.assessedValueAfterExemptions !== undefined)
           add("nhDp8Assessment", "NH DP-8 net assessed value (USD)", dollars(dp8.assessedValueAfterExemptions));
@@ -308,12 +355,13 @@ export function seniorAnswers(s: UsScenario, data: JurisdictionData, result: Res
       });
       break;
     case "US-WI":
-      if (j.wiPropertyTaxPaid === undefined)
+      if (!parcel && !j.wiLaunchClaims) break;
+      if (payment && j.wiPropertyTaxPaid === undefined)
         local("wiPropertyTaxPaid", "Wisconsin property tax paid during the year (USD)", payment);
       blank("wiAdditionalHomesteadIncome", "Additional Wisconsin Schedule H receipts (USD)");
       break;
     case "US-MI":
-      if (j.miHomesteadTaxableValueExcludingFarmland !== undefined)
+      if (parcel && j.miHomesteadTaxableValueExcludingFarmland !== undefined)
         local(
           "miHomesteadTaxableValueExcludingFarmland",
           "Michigan homestead taxable value (USD)",
@@ -354,15 +402,17 @@ export function seniorAnswers(s: UsScenario, data: JurisdictionData, result: Res
       break;
     case "US-IN":
       if (j.inLakeResidentialCreditClaimed === undefined)
-        local("inLakeResidentialCreditClaimed", "Indiana tax paid on a Lake County home", "No", true);
+        local("inLakeResidentialCreditClaimed", "Indiana tax paid on a Lake County home", "No", !!parcel);
       break;
     case "US-KS":
+      if (!parcel || !payment) break;
       local("ksRefundAdvance", "Kansas refund advance (USD)", "$0", true);
       local("eligibleGeneralPropertyTax", "Kansas general property tax (USD)", payment, true);
       unavailable("Kansas base-year history", "Example base year and timely payment");
       break;
     case "US-WV":
-      if (j.wvSctcTax !== undefined) local("wvSctcTax", "West Virginia SCTC-A tax (USD)", dollars(j.wvSctcTax), true);
+      if (parcel && j.wvSctcTax !== undefined)
+        local("wvSctcTax", "West Virginia SCTC-A tax (USD)", dollars(j.wvSctcTax), true);
       blank("wvHeptcOtherIncome", "West Virginia other household receipts (USD)", "$0", "Retirement");
       break;
     case "US-MD":
@@ -377,7 +427,7 @@ export function seniorAnswers(s: UsScenario, data: JurisdictionData, result: Res
         blank("nmRebateCounty", "New Mexico county of residence", "Statewide average");
       break;
     case "US-IL":
-      if (u.ilEligiblePropertyTax === undefined)
+      if (payment && u.ilEligiblePropertyTax === undefined)
         unavailable("Illinois partial Schedule ICR payments", `${payment} eligible`);
       break;
     case "US-MO":

@@ -2,6 +2,7 @@ import type { UsScenario } from "../../contracts/household.ts";
 import type { Evidence, Jurisdiction, ResolvedInput } from "../../contracts/values.ts";
 import type { NhDp8Town, UsYearData } from "../../data/schema.ts";
 import { socialSecurityMaxTaxableRate } from "../../engine/federal/seniors.ts";
+import { disclosure } from "../../engine/household/senior-answers.ts";
 import { calculateHousehold, type HouseholdJurisdictionResult, type HouseholdOptions } from "../../engine/household.ts";
 import { maineProviderLimits } from "../../engine/state/credits/regions/ne/maine-care.ts";
 import { nmCountyEligible } from "../../engine/state/credits/regions/w/housing.ts";
@@ -168,6 +169,19 @@ export function topicEstimate(
     if (nh?.replacement && r.jurisdiction === "US-NH") return nh.replacement;
     return r;
   });
+  // The owner editor shows one rent box, with Hawaii's label in either direction.
+  if (scenario.home === "US-HI" || destination === "US-HI") {
+    const ca = results.find(r => r.jurisdiction === "US-CA");
+    const rent = ca?.assumedAnswers?.find(a => a.control === "monthlyQualifyingRent");
+    if (rent) {
+      const shared = disclosure(rent.control, "Monthly qualifying rent before purchase (USD)", rent.effective, "Home");
+      shared.note += " California uses this same entry for mobile-home pad rent.";
+      const line = ca?.tax.lines.find(l => l.id === "state-income");
+      if (line?.amount !== undefined && line.assumption)
+        line.assumption = line.assumption.replace(rent.note, shared.note);
+      Object.assign(rent, shared);
+    }
+  }
   const home = results.find(r => r.jurisdiction === scenario.home);
   const away = results.find(r => r.jurisdiction === destination);
   const nm = results.find(r => r.jurisdiction === "US-NM");

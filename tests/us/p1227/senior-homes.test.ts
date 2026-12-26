@@ -1,7 +1,12 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { productionYear } from "../../../scripts/us/test-fixtures/production-year.ts";
-import { defaultUsScenario, readUsDraft, usScenarioHash } from "../../../src/ui/country/us-scenario.ts";
+import {
+  defaultUsScenario,
+  readUsDraft,
+  restoreUsScenario,
+  usScenarioHash,
+} from "../../../src/ui/country/us-scenario.ts";
 import type { UsScenario } from "../../../src/us/contracts/household.ts";
 import { type Jurisdiction, jurisdictionSchema } from "../../../src/us/contracts/values.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
@@ -368,6 +373,140 @@ test("ID and HI mark each blank credit control on both routes and respect entere
         assert.ok(!after.states.find(r => r.jurisdiction === state)?.assumedAnswers.some(a => a.control === id));
       }
     }
+  }
+});
+
+test("Hawaii discloses dependent months even when nobody clears nine months", () => {
+  const child = loadProfiles(2026).profiles.find(p => p.id === "mfj-two-children")?.filingUnit.dependents[0];
+  assert.ok(child);
+  for (const home of ["US-HI", "US-FL"] as const) {
+    const s = owner(home, 70);
+    Object.assign(s.filingUnit.adults[0], { grossAnnualWages: 20000, hiPresenceMonths: 9 });
+    const d = { ...child, monthsInHome: 8 };
+    s.filingUnit.dependents = [d];
+    const read = () =>
+      topicEstimate(
+        { scenario: s, destination: home === "US-FL" ? "US-HI" : undefined, chartMembers: ["US-HI"] },
+        data,
+        withheld,
+      ).chart[0];
+    const before = read();
+    assert.match(before.assumption ?? "", /8 months assumed.*Dependent 1 months in Hawaii/);
+    assert.ok(before.total !== null);
+    for (const months of [8, 9, 10]) {
+      d.hiPresenceMonths = months;
+      const entered = read();
+      assert.doesNotMatch(entered.assumption ?? "", /Dependent 1 months in Hawaii/);
+      // N-311 line 7, under $15,000 AGI. Only the child can earn the $220.
+      assert.equal(entered.total?.toFixed(2), (before.total - (months === 10 ? 220 : 0)).toFixed(2));
+      delete d.hiPresenceMonths;
+      d.monthsInHome = months;
+      const blank = read();
+      assert.equal(blank.total, entered.total);
+      assert.match(blank.assumption ?? "", new RegExp(`${months} months assumed.*Dependent 1 months in Hawaii`));
+    }
+    s.seniorResidence = "launch-2026";
+    s.filingUnit.adults[0].age = 40;
+    d.monthsInHome = 9;
+    assert.match(read().assumption ?? "", /9 months assumed.*Dependent 1 months in Hawaii/);
+    s.filingUnit.adults[0].grossAnnualWages = 90000;
+    assert.doesNotMatch(read().assumption ?? "", /Dependent 1 months in Hawaii/);
+  }
+});
+
+test("saved senior claims survive typed, restored and shared bills without a bill assumption", () => {
+  for (const [home, destination, bill, id, delta] of [
+    ["US-ID", undefined, "annualPropertyBill", "idFoodMonths-1", claims.idFoodCredit],
+    ["US-FL", "US-ID", "idComparisonPropertyBill", "idFoodMonths-1", claims.idFoodCredit],
+    ["US-HI", undefined, "annualPropertyBill", "hiAdultPresenceMonths-1", claims.hiFoodCredit],
+  ] as const) {
+    const s = owner(home, 70);
+    s.seniorResidence = "launch-2026";
+    s.filingUnit.adults[0].grossAnnualWages = 20000;
+    for (const amount of [4000, 0]) {
+      const field = page(s, destination).fields.find(f => f.id === bill);
+      assert.ok(field?.set);
+      field.set(String(amount));
+      const linked = readUsDraft(new URLSearchParams(usScenarioHash(s).slice(1)));
+      assert.ok(linked);
+      for (const scenario of [s, restoreUsScenario(JSON.parse(JSON.stringify(s))), linked]) {
+        const result = page(scenario, destination);
+        const column = destination ? result.away : result.home;
+        assert.equal(column.status, "available");
+        assert.equal(column.inputs.annualOwnerTax.status, "available");
+        assert.equal(column.inputs.annualOwnerTax.value, amount);
+        assert.ok(!column.assumedAnswers.some(a => a.control === bill));
+        const note = column.assumedAnswers.find(a => a.control === id);
+        const bar = result.chart.at(-1);
+        assert.ok(bar && note && bar.assumption?.includes(note.note));
+        assert.ok(bar.total !== null);
+        const explicit = structuredClone(scenario);
+        const adult = explicit.filingUnit.adults[0];
+        const key = home === "US-HI" ? "hiPresenceMonths" : "idFoodMonths";
+        for (const months of [12, 0]) {
+          adult[key] = months;
+          const after = page(explicit, destination).chart.at(-1);
+          assert.equal(after?.total, bar.total + (months ? 0 : delta));
+          assert.ok(!after?.assumption?.includes(note.note));
+        }
+      }
+    }
+  }
+});
+
+test("mixed spouses keep a Hawaii zero and Oregon No separate from a blank", () => {
+  const s = owner("US-HI", 70, 68);
+  Object.assign(s.filingUnit.adults[0], { hiPresenceMonths: 0, orSevereDisability: false });
+  const { home, away } = page(s, "US-OR");
+  assert.equal(away.status, "available");
+  for (const [column, key] of [
+    [home, "hiAdultPresenceMonths"],
+    [away, "orSevereDisability"],
+  ] as const)
+    assert.deepEqual(
+      column.assumedAnswers.filter(a => a.control.startsWith(key)).map(a => a.control),
+      [`${key}-2`],
+    );
+});
+
+test("NJ discloses the blank taxable recovery on example payments but not on zero payments", () => {
+  const s = owner("US-NJ", 70);
+  const recovery = () => page(s).home.assumedAnswers.find(a => a.control === "njTaxableRecovery");
+  assert.equal(recovery()?.effective, "$0");
+  s.filingUnit.njPropertyPayments = 0;
+  assert.equal(recovery(), undefined);
+});
+
+test("claim notes stop at the income and pension tests", () => {
+  for (const [state, pattern] of [
+    ["US-NY", /^ny(Residence|RealProperty)/],
+    ["US-RI", /^ri(AdditionalMember|LandRent|EligibleTax)/],
+  ] as const) {
+    const s = owner(state, 70);
+    s.filingUnit.adults[0].grossAnnualWages = 90000;
+    assert.ok(!page(s).home.assumedAnswers.some(a => pattern.test(a.control)));
+  }
+  const s = owner("US-OR", 60, 71);
+  s.filingUnit.adults[0].annualQualifyingPension = 18000;
+  s.filingUnit.adults[1].grossAnnualWages = 15000;
+  const assumed = () => page(s).home.assumedAnswers.some(a => a.control === "orRetirementHouseholdIncome");
+  assert.equal(assumed(), false);
+  s.filingUnit.adults[0].age = 70;
+  assert.equal(assumed(), true);
+});
+
+test("the shared CA and HI rent note names the rendered box both ways", () => {
+  for (const home of ["US-CA", "US-HI"] as const) {
+    const result = page(owner(home, 70), home === "US-HI" ? "US-CA" : "US-HI");
+    const rent = result.fields.find(f => f.id === "monthlyQualifyingRent");
+    assert.ok(rent?.set);
+    assert.equal(result.away.status, "available");
+    for (const column of [result.home, result.away]) {
+      const answer = column.assumedAnswers.find(a => a.control === "monthlyQualifyingRent");
+      assert.equal(answer?.label, rent.label);
+      assert.ok(answer && rent.hint?.includes(answer.note));
+    }
+    assert.match(rent.hint ?? "", /California uses this same entry/);
   }
 });
 
