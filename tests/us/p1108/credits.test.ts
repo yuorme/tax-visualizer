@@ -30,7 +30,8 @@ function owner(code: "MA" | "RI", age: number, credit: string, label: RegExp, ba
   assert.match(field.hint ?? "", basis);
   const edit = (values: Record<string, string>) => applyTopicPending("Home", s, view, new Map(Object.entries(values)));
   const estimate = () => topicEstimate({ scenario: s, destination, chartMembers: [destination] }, data);
-  function check(bill: number, applied: number, total: number) {
+  function check(bill: number, applied: number, total: number, parcel: Record<string, string> = {}) {
+    edit(parcel);
     const blank = estimate();
     edit({ [id]: String(bill) });
     const saved = readUsDraft(new URLSearchParams(usScenarioHash(s).slice(1)));
@@ -50,6 +51,9 @@ function owner(code: "MA" | "RI", age: number, credit: string, label: RegExp, ba
     assert.equal(income.value.stateTaxes[0].returnLines[`credit:${credit}:applied`], applied);
     assert.ok(!(id in changeHome(s, destination)));
     edit({ [id]: "" });
+    for (const key of Object.keys(parcel)) assert.ok(!(key in s.filingUnit), key);
+    // A fresh answer against the estimate still reproduces the pre-bill calculation.
+    edit(parcel);
     assert.deepEqual(estimate(), blank);
   }
   return { edit, check };
@@ -73,11 +77,17 @@ test("MA personal bills replace only the example claim and clearing restores it"
   assert.equal(small.status, "available");
   assert.equal(small.tax.netYearlyTax, 0);
   edit({ maComparisonPropertyBill: "16" });
+  assert.equal(s.filingUnit.maAssessedValue, undefined);
+  assert.equal(s.filingUnit.maWaterSewer, undefined);
+  edit({ maAssessedValue: "300000", maWaterSewer: "0" });
   const missing = estimate();
   assert.equal(missing.status, "available");
   assert.equal(missing.tax.status, "incomplete");
   assert.match(JSON.stringify(missing.tax.gaps), /maAdditionalIncome/);
   edit({ maComparisonPropertyBill: "" });
+  assert.equal(s.filingUnit.maAssessedValue, undefined);
+  assert.equal(s.filingUnit.maWaterSewer, undefined);
+  edit({ maAssessedValue: "300000", maWaterSewer: "0" });
   assert.deepEqual(estimate(), blank);
   // A zero cash payment still leaves a credit on water charges.
   edit({ maComparisonPropertyBill: "0", maWaterSewer: "2400" });
@@ -86,6 +96,18 @@ test("MA personal bills replace only the example claim and clearing restores it"
   assert.equal(zero.tax.status, "incomplete");
   assert.match(JSON.stringify(zero.tax.gaps), /maAdditionalIncome/);
   const home = changeHome(s, destination);
+  assert.equal(home.filingUnit.maWaterSewer, undefined);
+  assert.equal(home.filingUnit.maAssessedValue, undefined);
+  // The new home has the same charges. Half of $2,400 is still a $1,200 credit.
+  applyTopicPending(
+    "Home",
+    home,
+    viewSchema.parse({}),
+    new Map([
+      ["maAssessedValue", "300000"],
+      ["maWaterSewer", "2400"],
+    ]),
+  );
   home.homeOverrides = {
     home: destination,
     year: home.year,
@@ -110,6 +132,7 @@ test("MA personal bills replace only the example claim and clearing restores it"
   edit({ maWaterSewer: "0" });
   edit({ maAdditionalIncome: "10700" });
   edit({ maComparisonPropertyBill: "2400" });
+  edit({ maAssessedValue: "300000", maWaterSewer: "0" });
   const answered = estimate();
   assert.equal(answered.status, "available");
   assert.equal(answered.tax.netYearlyTax, 1000);
@@ -140,14 +163,14 @@ for (const age of [35, 70]) {
   const senior = age === 70;
   test(`MA Schedule CB uses net local tax and separate water charges at ${age}`, () => {
     const { edit, check } = owner("MA", age, "ma-senior-circuit-breaker", /before Circuit Breaker/, /abatements/);
-    if (senior) edit({ maAdditionalIncome: "10700", maAssessedValue: "300000", maWaterSewer: "1001" });
-    check(0, 0, 0);
-    check(2000, senior ? 1501 : 0, senior ? 499 : 2000);
+    const parcel = senior ? { maAssessedValue: "300000", maWaterSewer: "1001" } : undefined;
+    if (senior) edit({ maAdditionalIncome: "10700" });
+    check(0, 0, 0, parcel);
+    check(2000, senior ? 1501 : 0, senior ? 499 : 2000, parcel);
     if (senior) {
-      edit({ maEligiblePropertyTax: "1500" });
-      check(2000, 1001, 999);
-      edit({ maAssessedValue: "1371001" });
-      check(2000, 0, 2000);
+      const adjusted = { ...parcel, maEligiblePropertyTax: "1500" };
+      check(2000, 1001, 999, adjusted);
+      check(2000, 0, 2000, { ...adjusted, maAssessedValue: "1371001" });
     }
   });
 
@@ -158,7 +181,6 @@ for (const age of [35, 70]) {
     check(1000, senior ? 600 : 0, senior ? 400 : 1000);
     if (!senior) edit({ riPropertyClaim: "disabled" });
     check(1200, 715, 485);
-    edit({ riEligibleTax: "850" });
-    check(1200, 450, 750);
+    check(1200, 450, 750, { riEligibleTax: "850" });
   });
 }

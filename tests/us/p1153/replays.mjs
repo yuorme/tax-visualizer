@@ -318,6 +318,11 @@ cases["a new child has no Nebraska reservation ($737)"] = async t => {
   await open(nebraska, "Dependent care");
   assert.equal(await total(), -5930);
   await removeChild(page, 1).click();
+  assert.match(await page.textContent("#us-cleared"), /NE Form 7203 reservation/);
+  await page.click("#us-undo-cleared");
+  assert.equal(await total(), -5930);
+  assert.equal((await unit()).neForm7203ReservedAmount, 737);
+  await removeChild(page, 1).click();
   await reload();
   await addChild(page).click();
   await enter(wage("dependent-age-1"), "2");
@@ -326,7 +331,12 @@ cases["a new child has no Nebraska reservation ($737)"] = async t => {
   await page.check("#us-childTaxCreditQualifyingChild-1");
   assert.equal((await unit()).dependents[0].id, "dependent-2");
   assert.equal(await box("neCertified-1").inputValue(), "");
-  // The $737 stays, but nobody has said that it is for this child. The total waits for that instead of assuming.
+  assert.equal((await unit()).neForm7203ReservedAmount, undefined);
+  assert.equal(await box("neReservation").inputValue(), "");
+  assert.equal(await total(), -5193);
+  assert.deepEqual(await assumed(), [["us-topic-neReservation", "Change Child care credit reserved for you $0"]]);
+  // A newly entered reservation still needs a certificate answer for the new child.
+  await enter(box("neReservation"), "737");
   assert.equal(await total(), undefined);
   assert.deepEqual(await assumed(), []);
   await enter(box("neReservation"), "");
