@@ -59,6 +59,8 @@ function headOfFamilyStatus(input: StateBaseInput) {
   const unclaimedChild = resident.some(
     person => !person.childTaxCreditQualifyingChild && !person.otherDependentCreditEligible,
   );
+  if (unclaimedChild && input.jurisdictionInputs.visitorDefaults?.has("filingUnit.alabamaHeadOfFamilyEligibility"))
+    return unit.filingStatus;
   if (unit.filingStatus === "single") {
     if (unclaimedChild) {
       throw new CoverageError(

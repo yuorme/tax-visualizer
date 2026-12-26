@@ -8,6 +8,7 @@ import { number } from "../federal/parameters.ts";
 import { benefitStatements } from "../federal/seniors.ts";
 import type { HouseholdJurisdictionResult } from "../household.ts";
 import { section24Dependent } from "../state/credits/shared.ts";
+import { paRetirementCompensation } from "../state/local-income.ts";
 import { missingNyDisability, missingNyPayments } from "../state/northeast.ts";
 import { decimalSum, totalIncomeWages } from "../wage-arithmetic.ts";
 import { homeAnswers } from "./dependent-answers.ts";
@@ -54,6 +55,27 @@ function visitorCare(
   answers: AssumedAnswer[],
 ) {
   const care = unit.dependentCare;
+  const excluded = (care ?? unit.paScheduleDC)?.excludedDependentCareBenefits;
+  // New Jersey needs both the state add-back and the W-2 allocation.
+  // The payroll cap alone can require the latter, even with no net care bill.
+  if (state === "US-NJ" && excluded) {
+    if (unit.njTaxableCareBenefits === undefined) {
+      unit.njTaxableCareBenefits = excluded;
+      answers.push(
+        unavailable(
+          "New Jersey employer-funded care exclusions",
+          "All excluded care benefits are taxable salary reductions",
+        ),
+      );
+    }
+    if (unit.adults.length === 2 && unit.njFirstWorkerExcludedCareBenefits === undefined) {
+      const first = unit.adults[0].grossAnnualWages >= unit.adults[1].grossAnnualWages;
+      unit.njFirstWorkerExcludedCareBenefits = first ? excluded : 0;
+      answers.push(
+        unavailable("New Jersey care benefit allocation", `Earner ${first ? 1 : 2} received all excluded benefits`),
+      );
+    }
+  }
   if (!care?.persons.length && !unit.paScheduleDC) return;
   switch (state) {
     case "US-ME":
@@ -368,8 +390,30 @@ export function answerVisitorGaps(
       continue;
     }
     switch (path) {
+      case "filingUnit.alabamaHeadOfFamilyEligibility":
+        add(
+          "",
+          "Alabama special Head of Family eligibility",
+          u.filingStatus === "single" ? "Single, as on the federal return" : "Unmarried child in the shared home",
+        );
+        break;
       case "filingUnit.arkansasHomeMaintenance":
-        add("", "Arkansas home upkeep above half the cost", "Single, as on the federal return");
+        add("", "Arkansas home upkeep arrangements", "Single, paying at most half the cost of the home");
+        break;
+      case "filingUnit.adults":
+        if (state === "US-WY" && u.adults.some(a => a.eligibleSsn) && u.adults.some(a => !a.eligibleSsn))
+          add("", "Wyoming property refund applicant selection", "The spouse with an eligible SSN applies");
+        break;
+      case "ohDependentExemption":
+        u.dependents = u.dependents.map((d, i) => {
+          if (d.ohDependentExemption !== undefined || section24Dependent(d)) return d;
+          add(
+            "",
+            `Ohio exemption for dependent ${i + 1} outside the federal child and other dependent credits`,
+            "No exemption",
+          );
+          return { ...d, ohDependentExemption: false };
+        });
         break;
       case "ohMedicalPremiums":
         if (state === "US-OH" && u.ohMedicalPremiums === undefined) {
@@ -389,6 +433,74 @@ export function answerVisitorGaps(
           unit("nmMedical", expenses, "New Mexico qualifying medical expenses (USD)", dollars(expenses), "Household");
         }
         break;
+      case "orMedical": {
+        const base = data.incomeTax.base;
+        const rule = base.status === "available" && base.programs.find(p => p.program === "or-resident-base-v2");
+        if (!rule || q.workers.status !== "complete" || q.annualUnreimbursedMedical.status !== "available") break;
+        const minimum = number(rule.params, "medical-age", "years");
+        // OR-ASC 351 allocates whole dollars. Reserve explicit shares before
+        // splitting the balance among everyone else, including dependents.
+        const total = Math.round(
+          decimalSum(
+            q.annualUnreimbursedMedical.value,
+            ...q.workers.value.map(w =>
+              w.healthPremiumTreatment === "after-tax" && w.healthPremium.status === "available"
+                ? w.healthPremium.value
+                : 0,
+            ),
+          ),
+        );
+        let remaining = total - u.adults.reduce((n, a) => n + Math.round(a.orMedical ?? 0), 0);
+        if (remaining <= 0) break;
+        let people = u.dependents.length + u.adults.filter(a => a.orMedical === undefined).length;
+        u.adults = u.adults.map((a, i) => {
+          if (a.orMedical !== undefined || a.age < minimum) return a;
+          const share = Math.round(remaining / people);
+          remaining -= share;
+          people--;
+          add(
+            `orMedical-${i + 1}`,
+            `Earner ${i + 1} Oregon medical expenses (USD)`,
+            `${dollars(share)} (equal share of unassigned costs including after-tax premiums)`,
+            "Household",
+          );
+          return { ...a, orMedical: share };
+        });
+        break;
+      }
+      case "neRetiredPublicSafety":
+      case "neEligibleHealthPremium": {
+        const base = data.incomeTax.base;
+        const rule = base.status === "available" && base.programs.find(p => p.program === "ne-resident-income-v2");
+        if (!rule || q.workers.status !== "complete") break;
+        const age = number(rule.params, "retired-public-safety-age", "years");
+        const workers = q.workers.value;
+        u.adults = u.adults.map((a, i) => {
+          const w = workers.find(w => w.workerId === a.id);
+          if (a.age < age || w?.healthPremiumTreatment !== "after-tax" || w.healthPremium.status !== "available")
+            return a;
+          const paid = a.annualHealthPremium ?? w.healthPremium.value;
+          if (!paid) return a;
+          if (a.neRetiredPublicSafety === undefined) {
+            add(
+              `neRetiredPublicSafety-${i + 1}`,
+              `Earner ${i + 1} retired Nebraska public safety eligibility`,
+              "No",
+              "Retirement",
+            );
+            return { ...a, neRetiredPublicSafety: false };
+          }
+          if (!a.neRetiredPublicSafety || a.neEligibleHealthPremium !== undefined) return a;
+          add(
+            `neEligibleHealthPremium-${i + 1}`,
+            `Earner ${i + 1} Nebraska Schedule I line 39 premiums (USD)`,
+            `${dollars(paid)} (full after-tax premium)`,
+            "Retirement",
+          );
+          return { ...a, neEligibleHealthPremium: paid };
+        });
+        break;
+      }
       case "moFullYearSsdi":
         inputs.moFullYearSsdi = Object.fromEntries(u.adults.map(a => [a.id, j.moFullYearSsdi?.[a.id] ?? false]));
         add("", "Missouri full-year Social Security disability", "No");
@@ -503,6 +615,9 @@ export function answerVisitorGaps(
         if (!j.seniorLaunchParcel) inputs.ksHomestead = k;
         break;
       }
+      case "miPublicAssistance":
+        unit("miPublicAssistance", 0, "Michigan public assistance included in receipts (USD)", "$0", "Retirement");
+        break;
       case "miCityQualifiedPension":
         adult(
           "miCityQualifiedPension",
@@ -510,7 +625,7 @@ export function answerVisitorGaps(
           "Michigan city pension classification",
           "Ordinary employer retirement benefit",
           "Retirement",
-          a => !!a.annualQualifyingPension && a.miPension !== "taxable",
+          a => !!a.annualQualifyingPension,
         );
         break;
       case "caSeniorHead":
@@ -583,6 +698,19 @@ export function answerVisitorGaps(
       case "riEligibleRent":
         unit("riEligibleRent", rent, "RI-1040H eligible annual rent (USD)", "Full qualifying rent");
         break;
+      case "paLocalTaxablePension":
+        u.adults = u.adults.map((a, i) => {
+          const pay = paRetirementCompensation(a, j);
+          if (!pay || a.paLocalTaxablePension !== undefined) return a;
+          add(
+            `paLocalTaxablePension-${i + 1}`,
+            `Earner ${i + 1} PA locally taxable retirement pay (USD)`,
+            dollars(pay),
+            "Retirement",
+          );
+          return { ...a, paLocalTaxablePension: pay };
+        });
+        break;
       case "pa1000.permanentlyDisabledUnableToWork":
         pa("permanentlyDisabledUnableToWork", false, "PA-1000 qualifying disability", "No");
         break;
@@ -620,6 +748,7 @@ export function answerVisitorGaps(
       }
       case "quantities.housingSubsidyStatus":
       case "housingSubsidyStatus":
+      case "jurisdictionInputs.vtAnnualUnitNetRent":
       case "jurisdictionInputs.annualQualifyingRent":
         if (
           ["US-WI", "US-MN", "US-MI", "US-MO"].includes(state) &&
@@ -651,9 +780,11 @@ export function answerVisitorGaps(
         } else if (state === "US-VT" && q.housingSubsidyStatus !== "subsidized") {
           s.housingSubsidyStatus = quantities.housingSubsidyStatus = "unsubsidized";
           add("subsidy", "Housing subsidy", "Unsubsidized");
-        } else if (state === "US-VT" && j.vtAnnualUnitNetRent === undefined) {
+        } else if (state === "US-VT" && j.vtAnnualUnitNetRent === undefined && rent !== undefined) {
           inputs.vtAnnualUnitNetRent = rent;
-          add("monthlyQualifyingRent", "Monthly qualifying rent (USD)", "Full rent after subsidy");
+          if (s.household.monthlyQualifyingRent === undefined)
+            add("monthlyQualifyingRent", "Monthly qualifying rent (USD)", "Full rent after subsidy");
+          else add("", "Vermont rent paid by other occupants", "Entered rent covers the whole apartment after subsidy");
         }
         break;
       case "mdRtcIncome":

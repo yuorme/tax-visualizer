@@ -414,14 +414,15 @@ export const housingCredits: CreditRegistry = {
     const maximum = refund(floor);
     const mixed = adults.some(a => !a.eligibleSsn);
     const amount = refund(Math.round(decimalSum(taxableIncome, assumed)));
-    const least = mixed ? 0 : amount;
+    const uncertainApplicant = mixed && !input.jurisdictionInputs.visitorDefaults?.has("filingUnit.adults");
+    const least = uncertainApplicant ? 0 : amount;
     // Household credits follow the deduction pass, which already priced the combined annual effect.
     if (
       maximum > least &&
       (!filed || input.federalCareSource !== "household") &&
       wyomingTaxSpread(input, maximum, least) > materiality.annualTaxUsd
     ) {
-      if (mixed)
+      if (uncertainApplicant)
         throw new CoverageError(
           "filingUnit.adults",
           "Wyoming requires the property refund applicant's SSN; the applicant is unidentified on this mixed-ID return",
