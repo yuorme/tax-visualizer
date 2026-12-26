@@ -1,5 +1,5 @@
 {
-  "tests/e2e/us/730/retirement-care.mjs": 388,
+  "tests/e2e/us/730/retirement-care.mjs": 281.5,
   "tests/e2e/us/p12/pair-view.mjs": 106.3,
   "tests/us/p1153/replays.mjs": 162.9,
   "tests/us/p1165/finish-boxes.mjs": 159.2,
@@ -13,7 +13,7 @@
   "tests/us/p826/editor.mjs": 251.4,
   "tests/us/p838/editor.mjs": 36,
   "tests/us/p9a/switch-country.mjs": 44.8,
-  "tests/us/p9b/edit-household.mjs": 948.4,
-  "tests/us/p9c/edit-topics.mjs": 1980.2,
-  "tests/us/p9d/select-region.mjs": 418.1
+  "tests/us/p9b/edit-household.mjs": 697.1,
+  "tests/us/p9c/edit-topics.mjs": 1504.7,
+  "tests/us/p9d/select-region.mjs": 368.4
 }

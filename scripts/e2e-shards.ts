@@ -65,8 +65,8 @@ export const countryLinkSpecs = [
   "tests/e2e/us/p12/pair-view.mjs",
 ] as const;
 
-// Each spec's measured wall time in seconds (initially seeded from CI medians; refreshed by
-// `npm run e2e:country-links -- timings`). For shard planning, unmeasured specs weigh the mean measured spec.
+// Whole-spec seconds. For #946, scale #1242's CI medians by the after/before ratio at 375 light
+// for household, topics, retirement-care and region. Refresh with `npm run e2e:country-links -- timings`.
 const timingsPath = new URL("./e2e-shard-timings.json", import.meta.url);
 
 export function readE2eTimings(path: string | URL = timingsPath): ReadonlyMap<string, number> {
