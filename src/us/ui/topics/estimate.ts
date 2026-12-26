@@ -65,7 +65,7 @@ function maineCareQuestion(
     if (providerGap(me) && without?.incomeTax.status === "complete") return { replacement: without };
     me = without;
   }
-  if (!providerGap(me)) return;
+  if (!providerGap(me) && !me?.assumedAnswers?.some(a => a.control === "meStar5")) return;
   const credits = data.jurisdictions.find(j => j.jurisdiction === "US-ME")?.incomeTax.credits;
   const federal = data.federal.incomeTax;
   if (credits?.status !== "available" || federal.status !== "available") return;
@@ -131,7 +131,7 @@ function nhDp8Question(
     return { state: { towns, incomplete: dp8Gap(nh) } as NhDp8TopicState };
   }
   if (dp8Gap(nh)) return { state: { towns, incomplete: true } as NhDp8TopicState };
-  if (nh.assumedAnswers?.some(a => a.control === "nhDp8Town"))
+  if (nh.assumedAnswers?.some(a => a.control.startsWith("nhDp8")))
     return { state: { towns, incomplete: false } as NhDp8TopicState };
 }
 
@@ -188,10 +188,14 @@ export function topicEstimate(
   const nmHousing = nm && jurisdictions.find(j => j.jurisdiction === "US-NM")?.housingCredits;
   // Ask for the next unresolved fact. Keep a granted claim editable, including
   // when a launch example supplied the answers implicitly.
-  const ok = results.find(r => r.jurisdiction === "US-OK")?.incomeTax;
+  const okRow = results.find(r => r.jurisdiction === "US-OK");
+  const ok = okRow?.incomeTax;
   const returns = ok?.status === "complete" ? ok.value.stateTaxes : [];
   const okRelief = {
-    gaps: ok?.status === "incomplete" ? ok.gaps.map(g => g.path) : [],
+    gaps: [
+      ...(ok?.status === "incomplete" ? ok.gaps.map(g => g.path) : []),
+      ...(okRow?.assumedAnswers ?? []).map(a => (a.control.startsWith("okReceived-") ? "okEitcReceived" : a.control)),
+    ],
     sales: returns.some(r => r.returnLines["credit:ok-sales-relief:applied"]),
     property: returns.some(r => r.returnLines["credit:ok-property-refund:applied"]),
   };

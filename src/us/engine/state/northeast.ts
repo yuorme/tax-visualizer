@@ -35,7 +35,11 @@ export function nyPaymentWindow(a: FilingUnit["adults"][number], age: number) {
   if (a.age > Math.ceil(age) || (a.age === Math.ceil(age) && a.januaryFirstBirthday)) return "all";
   return "partial";
 }
-export function missingNyPayments(u: FilingUnit, inputs: JurisdictionInputs, age?: number) {
+export function missingNyPayments(
+  u: FilingUnit,
+  inputs: Pick<JurisdictionInputs, "ordinaryPrivatePension">,
+  age?: number,
+) {
   return (
     age !== undefined &&
     u.adults.some(

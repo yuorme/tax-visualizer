@@ -346,12 +346,18 @@ async function exercise(page) {
   await topic("Home");
   await level("Advanced");
   const ksTip = page.locator("#us-estimate").getByRole("button", { name: "Source for owner property tax" });
-  const ksGap = page.locator("#us-estimate").getByText(/ksHomestead.refundAdvance/);
+  const assumed = async (where, amount, label, answer) => {
+    assert.equal(await page.textContent(`#us-${where} h3`), "Estimated yearly tax");
+    assert.equal(await total(where), amount);
+    const term = page.locator(`#us-${where} dt`, { hasText: label });
+    assert.equal(await term.evaluate(el => el.nextElementSibling.textContent), `${answer} assumed`, label);
+  };
+  const noAdvance = () => assumed("estimate", "$15,823", "Kansas refund advance (USD)", "$0");
   await fill("annualPropertyBill", 15);
   await ksTip.focus();
   assert.match(await page.locator("#tip").textContent(), /\$0 Kansas advance.*at most \$15/);
   await fill("annualPropertyBill", 2800);
-  await ksGap.waitFor({ state: "attached" });
+  await noAdvance();
   const awardQuestion = page.getByRole("button", { name: /About was a 2025 Kansas property tax refund awarded/i });
   await awardQuestion.focus();
   assert.match(await page.locator("#tip").textContent(), /applied to an earlier advance.*no check/);
@@ -359,9 +365,10 @@ async function exercise(page) {
   await ksTip.focus();
   assert.match(await page.locator("#tip").textContent(), /\$0 Kansas advance.*no 2025 refund was awarded/);
   const zero = await total();
+  assert.equal(zero, "$15,823");
   assert.equal((await share()).homeOverrides.ksPriorYearRefundAwarded, false);
   await select("ksPriorYearRefundAwarded", "true");
-  await ksGap.waitFor({ state: "attached" });
+  await noAdvance();
   await fill("ksRefundAdvance", 0);
   assert.equal(await total(), zero);
   assert.equal(await ksTip.count(), 0);
@@ -402,20 +409,21 @@ async function exercise(page) {
   await topic("Home");
   await level("Advanced");
   const receipt = "ksFederalEitcReceived";
-  const missing = page.locator("#us-comparison").getByText(/ksHomestead.federalEitcReceived/);
-  await missing.waitFor({ state: "attached" });
+  const ksReceipt = "Federal EITC received for Kansas K-40H (USD)";
+  await assumed("comparison", "$12,411", ksReceipt, "$0");
   const indiana = await total();
   await fill(receipt, 0);
   await field(receipt).blur();
   assert.equal((await share()).filingUnit.ksFederalEitcReceived, 0);
   const atLimit = dollars(await total("comparison"));
+  assert.equal(atLimit, 12411);
   await fill(receipt, 1);
   await field(receipt).blur();
   assert.equal(dollars(await total("comparison")) - atLimit, 35);
   assert.equal(await total(), indiana);
   await fits();
   await fill(receipt, "");
-  await missing.waitFor({ state: "attached" });
+  await assumed("comparison", "$12,411", ksReceipt, "$0");
   assert.equal((await share()).filingUnit.ksFederalEitcReceived, undefined);
 
   const legacy = structuredClone(kansas);
@@ -428,10 +436,7 @@ async function exercise(page) {
   assert.equal(await total(), "$10,671");
   for (const received of [0, 3002]) {
     await fill(receipt, "");
-    await page
-      .locator("#us-estimate")
-      .getByText(/EITC receipts/)
-      .waitFor({ state: "attached" });
+    await assumed("estimate", "$10,636", ksReceipt, "$0");
     await fill(receipt, received);
     await field(receipt).blur();
     const saved = await share();
@@ -1133,13 +1138,20 @@ async function exercise(page) {
   michigan.home = "US-MI";
   Object.assign(michigan.filingUnit.adults[0], { age: 50, grossAnnualWages: 0, annualQualifyingPension: 75000 });
   await open(link(michigan));
+  await assumed("estimate", "$12,883", "Michigan city pension classification", "Ordinary employer retirement benefit");
+  await assumed("estimate", "$12,883", "Michigan state pension", "Ordinary private pension");
+  assert.equal(await cityLine.textContent(), "$0 · City returns · Default");
+  // An ineligible distribution still leaves city treatment unresolved until classified.
+  await topic("Retirement");
+  await select("miPension-1", "taxable");
   const cityGap = "https://github.com/yuorme/tax-visualizer/issues/821";
   assert.equal(await cityLine.locator("a").getAttribute("href"), cityGap);
   assert.match(await cityLine.textContent(), /IRA or pension/);
   assert.match(await cityTip.getAttribute("data-tip"), /resident schedules/i);
-  await topic("Retirement");
   await select("miCityQualifiedPension-1", "qualified");
   assert.equal(await cityLine.textContent(), "$0 · City returns · Default");
+  await select("miPension-1", "ordinary");
+  assert.equal(await total(), "$12,883");
   await topic("Household");
   await select("miCityOtherIncome", "investment");
   assert.match(await cityLine.textContent(), /interest, dividends/);
@@ -1162,8 +1174,8 @@ async function exercise(page) {
   await topic("Home");
   assert.equal(await field("permanentlyDisabledUnableToWork").count(), 0);
   await away("US-PA");
-  await page.locator("#us-comparison h3", { hasText: "Known yearly tax subtotal" }).waitFor();
-  assert.match(await page.textContent("#us-comparison"), /pa1000\.permanentlyDisabledUnableToWork/);
+  await page.locator("#us-comparison h3", { hasText: "Estimated yearly tax" }).waitFor();
+  await assumed("comparison", "$1,856", "PA-1000 qualifying disability", "No");
   await fill("householdIncomeLine13", 15000);
   await field("householdIncomeLine13").blur();
   await fill("qualifyingRentPaid", 15948);
@@ -1172,6 +1184,7 @@ async function exercise(page) {
   await select("permanentlyDisabledUnableToWork", "false");
   await page.locator("#us-comparison h3", { hasText: "Estimated yearly tax" }).waitFor();
   const paWithoutRebate = await total("comparison");
+  assert.equal(paWithoutRebate, "$1,856");
   await select("permanentlyDisabledUnableToWork", "true");
   await page.locator("#us-comparison h3", { hasText: "Estimated yearly tax" }).waitFor();
   assert.notEqual(await total("comparison"), paWithoutRebate);
@@ -1202,7 +1215,10 @@ async function exercise(page) {
   await topic("Home");
   await region("Northeast");
   assert.equal(await page.inputValue("#us-destination"), "");
-  assert.match(await paBar.getAttribute("aria-label"), /Coverage gap/);
+  assert.match(
+    await paBar.getAttribute("aria-label"),
+    /Estimated yearly tax \$1,856 · No assumed\. Change “PA-1000 qualifying disability” under Home/,
+  );
   await select("permanentlyDisabledUnableToWork", "false");
   assert.match(await paBar.getAttribute("aria-label"), /Estimated yearly tax \$1,856/);
   // A move and a new region wait for an invalid entry, so it can't be lost or applied elsewhere.
@@ -1254,12 +1270,16 @@ async function exercise(page) {
   assert.equal(await field("okSalesClaim").count(), 0);
   await region("South Central");
   assert.equal(await page.inputValue("#us-destination"), "");
-  assert.match(await okBar.getAttribute("aria-label"), /Coverage gap/);
+  const okLabel = await okBar.getAttribute("aria-label");
+  assert.match(okLabel, /Estimated yearly tax \$1,224/);
+  assert.match(okLabel, /Ordinary claim assumed\. Change “Oklahoma 538-S eligibility” under Household/);
+  for (const label of ["Federal EITC received", "Oklahoma EITC received", "Oklahoma other receipts"])
+    assert.ok(okLabel.includes(`$0 assumed. Change “${label} (USD)” under Household`), okLabel);
   await select("okSalesClaim", "ordinary");
   await fill("okOtherReceipts", 0);
   await fill("okReceived-federal", 0);
   await fill("okReceived-oklahoma", 0);
-  assert.match(await okBar.getAttribute("aria-label"), /Estimated yearly tax/);
+  assert.match(await okBar.getAttribute("aria-label"), /Estimated yearly tax \$1,224/);
   await fits();
 
   const okOwner = defaultUsScenario();

@@ -95,6 +95,7 @@ Your total may be off by more than the usual limit if any of these apply to you.
 
 - You married, separated, moved or had a death in the household during the year.
 - You were widowed and remarried in the same year.
+- Social Security repayments that a visitor's entries only imply.
 - Your tax depends on a special certificate, a past-year election or a similar unusual circumstance.
 
 List these limits beside affected totals. Rare cases never block a US PR or get a new question.

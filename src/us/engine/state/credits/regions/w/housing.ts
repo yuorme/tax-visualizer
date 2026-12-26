@@ -281,7 +281,7 @@ export const housingCredits: CreditRegistry = {
     const rate = bandRate(
       p,
       input.filingStatus === "single" ? "single-income-bands" : "joint-hoh-income-bands",
-      roundedFederalAgi(input, input.adjustedGrossIncome),
+      roundedFederalAgi(input, input.jurisdictionInputs.visitorPropertyIncome ?? input.adjustedGrossIncome),
     );
     const evidence = payrollEvidence(input);
     if (!rate || zeroPropertyBase(input)) return { amount: 0, evidence };
@@ -311,7 +311,10 @@ export const housingCredits: CreditRegistry = {
     )
       return { amount: 0 };
     // Form 63-0036 starts with federal AGI; unrepresented additions/deductions are assumed absent.
-    const income = roundedFederalAgi(input, input.adjustedGrossIncome);
+    const income = roundedFederalAgi(
+      input,
+      input.jurisdictionInputs.visitorPropertyIncome ?? input.adjustedGrossIncome,
+    );
     const evidence = payrollEvidence(input);
     const counties = rows(p["county-weights-and-limits"], "county-weights-and-limits").filter(
       county => income <= arrayNumber(county, "income-thresholds", 2, "USD/year"),
