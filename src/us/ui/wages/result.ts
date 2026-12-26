@@ -538,7 +538,11 @@ function ratesAndSources(state: Jurisdiction, estimate: Column, sources: Record<
   const { tax, assumedAnswers: answers } = estimate;
   if (tax.status === "incomplete") {
     details.append(element("p", `Known yearly tax subtotal: ${usd(tax.knownTaxSubtotal)}`));
-    for (const gap of tax.gaps) details.append(element("p", plain(gap.reason)));
+    for (const gap of tax.gaps) {
+      const reason = element("p", plain(gap.reason) || `Still needed: ${needOf(gap.path, gap.reason)}.`);
+      reason.dataset.gap = gap.path;
+      details.append(reason);
+    }
   }
   const lines = element("dl");
   for (const [id, label, key] of [

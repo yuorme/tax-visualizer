@@ -670,7 +670,8 @@ export function wageEditor(
     if (!control) return { name: "This change" };
     // A new person is unfinished as a whole.
     const [, kind, n] = /^us-(.+)-(\d+)$/.exec(control.id) ?? [];
-    if (n && isNew(`${kind}-${n}`)) return { name: /^(wages|age|ssn)$/.test(kind) ? "Your spouse" : `Child ${n}` };
+    if (n && control.matches("[form=us-form]") && isNew(`${kind}-${n}`))
+      return { name: /^(wages|age|ssn)$/.test(kind) ? "Your spouse" : `Child ${n}` };
     const legend = (control.closest("fieldset") ?? control).querySelector("legend")?.textContent;
     const label = root.querySelector(`label[for="${CSS.escape(control.id)}"]`) ?? control.closest("label");
     const text = label?.textContent?.trim();

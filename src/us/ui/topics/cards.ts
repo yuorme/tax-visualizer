@@ -145,6 +145,7 @@ const rareWording: Record<string, Partial<Wording>> = {
     label: "County income tax, as a share of pay",
     tip: "We fill in the average for people in your state. Your county's income tax for the year divided by your pay.",
   },
+  paCityIncomeTaxPercentOfGross: { card: "home", label: "City income tax only, as a share of pay" },
   cityEffectivePercentOfGross: {
     card: "home",
     label: "City income tax, as a share of pay",
@@ -326,6 +327,7 @@ export function tipOf(id: string, hint: string | undefined) {
   const known = ordinary[base]?.tip ?? rareWording[base]?.tip;
   if (known) {
     const detail = plainNames(plain((hint ?? "").split(/(?:^|\s)Estimated\. /)[0]));
+    if (detail && /^(?:county|city)EffectivePercentOfGross$/.test(base)) return `${detail} ${known}`;
     return detail &&
       /^(annualPropertyBill|orWbfHours|orWbfMethod|countyEffectivePercentOfGross|cityEffectivePercentOfGross|premium|socialSecurity|annualQualifyingPension)/.test(
         base,
@@ -506,6 +508,7 @@ export function boxesFor(path: string, state: UsScenario["home"], home: UsScenar
     housingSubsidyStatus: "subsidy",
     annualQualifyingRent: "monthlyQualifyingRent",
     "me-child-dependent-care": "meStar5",
+    "nh-low-moderate-property-relief": "nhDp8Town",
     "nm-child-day-care": "nmCareClaim",
   };
   if (name === "annualPropertyBill") return state === home ? [name] : [`${code}ComparisonPropertyBill`];

@@ -288,6 +288,12 @@ export function textBoxes(
       return;
     }
     const control = controlAt(event.target);
+    // The first press on a locked number finishes the preceding edit. Chromium can also step the now
+    // enabled spinner on that same press if the box hasn't moved, depending on the viewport.
+    if (unlocking && control instanceof HTMLInputElement && control.type === "number" && !control.disabled) {
+      event.preventDefault();
+      control.focus({ preventScroll: true });
+    }
     const from = control instanceof HTMLInputElement ? control.valueAsNumber : Number.NaN;
     pressed = { control, top: topOf(control), from, step: 0 };
     const list = within(event.target, "select");
@@ -325,8 +331,8 @@ export function textBoxes(
       open = left = null;
       return;
     }
-    // Buttons act on the finished household. Those with a tooltip only show it, and a form's own button submits next.
-    const button = within(event.target, "button:not([data-tip])");
+    // A bar both shows a tooltip and changes the comparison. Only info buttons act without changing anything.
+    const button = within(event.target, "button:not(.info)");
     if (!(button instanceof HTMLButtonElement) || (button.form && button.type === "submit")) return;
     finishUnder(button);
     if (button.disabled || !button.isConnected) stop(event);
