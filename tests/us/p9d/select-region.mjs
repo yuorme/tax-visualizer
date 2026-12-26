@@ -87,11 +87,19 @@ async function firstVisit(page, width) {
   const plot = page.locator("#us-region-plot");
   const bars = plot.getByRole("button");
   assert.equal(await bars.count(), 51);
+  // All ordinary states have totals. DC alone is held back pending publication.
+  assert.deepEqual(await plot.locator(".is-none").evaluateAll(els => els.map(el => el.dataset.state)), ["US-DC"]);
   const names = await bars.evaluateAll(els => els.map(el => el.getAttribute("aria-label")));
   for (const name of names)
     assert.match(name, /^(?:[−\d]+k? )?[A-Z]{2} · [A-Z].*: (?:−?\$[\d,]+ a year|no total yet\..+)/);
   await fits();
   await axe();
+  for (const [id, label] of [
+    ["us-age-1", "Age 35"],
+    ["us-ssn-1", "Has SSN"],
+    ["us-topic-treatment-1", "Premiums before tax"],
+  ])
+    assert.equal(await page.locator(`#us-assumed-list button[data-control="${id}"]`).textContent(), label);
   const slider = page.getByRole("slider", { name: "Your pay slider" });
   // Reach the pay card and the slider from the top of the page using Tab alone.
   const tabTo = async locator => {
@@ -186,6 +194,7 @@ async function firstVisit(page, width) {
   await page.fill("#us-dependent-age-1", "300");
   assert.match(await page.textContent("#us-stale"), /^Not updated yet\./);
   assert.equal(await page.textContent("#us-home-total"), prior);
+  await axe();
   assert.ok(await add("Remove child 1").isDisabled());
   await keyboard(page.locator("#us-undo"));
   assert.equal(await page.inputValue("#us-dependent-age-1"), "8");
@@ -231,6 +240,10 @@ async function firstVisit(page, width) {
       await pin.locator("b").allTextContents(),
       await page.locator("#us-home-total,#us-away-total").allTextContents(),
     );
+    await keyboard(add("California and Canada"));
+    await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+    assert.ok(await pin.isHidden());
+    await keyboard(add("All states"));
     await page.setViewportSize({ width, height: 450 });
     assert.ok(await pin.isHidden());
     await fits();
@@ -238,7 +251,154 @@ async function firstVisit(page, width) {
     await keyboard(pin);
     await pin.waitFor({ state: "hidden" });
   }
+  await keyboard(add("Start over"));
+  await ready();
+  assert.deepEqual(await page.locator("#us-home-total,#us-away-total").allTextContents(), ["$23,185", "$23,608"]);
+  await keyboard(add("Undo start over"));
+  await ready();
+  assert.equal(await page.inputValue("#us-destination"), await lines.nth(1).getAttribute("data-state"));
+  if (width === 375) {
+    for (const amount of ["1000000", "10000000"]) {
+      await page.fill("#us-wages-1", amount);
+      await ready();
+      assert.ok(await page.locator("#us-wages-1").evaluate(el => el.scrollWidth <= el.clientWidth));
+      assert.ok(
+        await plot.locator(".us-col-value").evaluateAll(els =>
+          els.every(el => {
+            const rect = el.getBoundingClientRect(),
+              col = el.closest("button").getBoundingClientRect();
+            return rect.left >= col.left && rect.right <= col.right;
+          }),
+        ),
+        "Long chart amounts fit",
+      );
+      await fits();
+      await keyboard(add("Breakdown"));
+      await fits();
+      await keyboard(add("All states"));
+    }
+    await page.locator("#us-wages-1").typeOnly("5,");
+    await axe();
+    await page.keyboard.press("Tab");
+    await axe();
+    await keyboard(page.locator("#us-undo"));
+    await ready();
+    for (let n = 1; n <= 5; n++) {
+      await page.setViewportSize({ width, height: n <= 2 ? 450 : 812 });
+      await keyboard(add("+ Child"));
+      assert.equal(await focus(), `us-dependent-age-${n}`);
+      assert.ok(
+        await page.evaluate(() => {
+          const rect = document.activeElement.getBoundingClientRect();
+          return (
+            rect.top >= document.getElementById("us-pin").getBoundingClientRect().bottom && rect.bottom <= innerHeight
+          );
+        }),
+        `Child ${n} age in view`,
+      );
+      await page.fill(`#us-dependent-age-${n}`, String(n));
+      await ready();
+    }
+    await page.setViewportSize({ width, height: 850 });
+  }
   await page.goto("about:blank");
+}
+
+// A burst can outrun a worker reply. Compare against the actions, never against the last rendered box.
+// End every tenth burst with a real reload, without waiting for the slider's timer or a calculation.
+async function randomPay(page, seed) {
+  const pick = n => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return Math.floor((seed / 2 ** 32) * n);
+  };
+  await page.addInitScript(() => {
+    window.payReplies = new Map();
+    const send = Worker.prototype.postMessage;
+    Worker.prototype.postMessage = function (message, ...args) {
+      const adults = message.job?.scenario?.filingUnit.adults;
+      if (adults)
+        this.addEventListener(
+          "message",
+          ({ data }) => {
+            const tax = data.answer.home.tax;
+            window.payReplies.set(adults.map(a => a.grossAnnualWages).join(), Math.round(tax.netYearlyTax));
+          },
+          { once: true },
+        );
+      return send.call(this, message, ...args);
+    };
+  });
+  const ready = () => page.locator("#us-results:not([data-busy]) #us-home-total:not(:empty)").waitFor();
+  await page.goto(file + "#s=1&country=US&year=2026");
+  await ready();
+  const pay = [75000];
+  const add = page.getByRole("button", { name: "+ Spouse", exact: true });
+  const remove = page.getByRole("button", { name: "Remove spouse", exact: true });
+  const slider = n => page.locator(`#us-slider-${n}`);
+  const box = n => page.locator(`#us-wages-${n}`);
+  const check = async (sequence, totals) => {
+    const actual = await page.evaluate(() => {
+      const amounts = s => s.filingUnit.adults.map(a => a.grossAnnualWages);
+      const link = amounts(JSON.parse(new URLSearchParams(location.hash.slice(1)).get("draft")));
+      const read = selector =>
+        Array.from(document.querySelectorAll(selector), el => Number(el.value.replaceAll(",", "")));
+      return {
+        link,
+        saved: amounts(JSON.parse(localStorage.getItem("taxcmp-us")).scenario),
+        boxes: read("#us-pay input[data-money]"),
+        sliders: read("#us-pay input[type=range]"),
+        calculated: window.payReplies.get(link.join()),
+        total: Number(document.getElementById("us-home-total").textContent.replace(/[$,]/g, "")),
+      };
+    });
+    const { calculated, total, ...shown } = actual;
+    assert.deepEqual(
+      shown,
+      { link: pay, saved: pay, boxes: pay, sliders: pay.map(v => Math.min(250000, v)) },
+      `Pay sequence ${sequence}`,
+    );
+    if (totals) assert.equal(total, calculated, `Total for ${pay}`);
+  };
+  for (let i = 1; i <= 100; i++) {
+    if (pay.length === 1) {
+      await add.evaluate(el => el.click());
+      await page.locator("#us-age-2").typeOnly("38");
+      await page.keyboard.press("Tab");
+      await box(2).typeOnly("50000");
+      await page.keyboard.press("Tab");
+      pay.push(50000);
+    }
+    const n = 1 + pick(2),
+      other = 3 - n;
+    const entry = 30000 + 1000 * pick(300);
+    await box(n).typeOnly(String(entry));
+    await page.keyboard.press("Tab");
+    pay[n - 1] = entry;
+    await check(i, false);
+    for (const j of [other, n]) {
+      const key = pick(2) ? "End" : "Home";
+      await slider(j).press(key);
+      // End is a no-op when an exact amount already puts the thumb at the upper stop.
+      pay[j - 1] = key === "End" ? Math.max(pay[j - 1], 250000) : 0;
+    }
+    if (i % 10 === 0) {
+      await slider(n).press(pay[n - 1] ? "ArrowLeft" : "ArrowRight");
+      pay[n - 1] = pay[n - 1] ? 249000 : 1000;
+      await page.reload();
+      await ready();
+    } else {
+      if (pick(3) === 0) {
+        await box(n).typeOnly("5,");
+        await page.keyboard.press("Tab");
+        await page.locator("#us-undo").evaluate(el => el.click());
+      }
+      if (pick(3) === 0) {
+        await remove.evaluate(el => el.click());
+        pay.pop();
+      }
+    }
+    await check(i, i % 10 === 0);
+  }
 }
 
 async function seniorAssumptions(page) {
@@ -263,7 +423,7 @@ async function seniorAssumptions(page) {
   await title.press("Enter");
   const list = page.locator("#us-assumed-list");
   assert.deepEqual(await list.locator("h3").allTextContents(), ["New Jersey", "Oklahoma", "Every state"]);
-  const all = list.locator("li, .us-zero > *");
+  const all = list.locator("li, .us-zero > *, .us-facts button");
   assert.equal(await all.count(), count);
   assert.ok((await list.locator("details:not([open])").count()) > 0);
   for (const section of await list.locator("section").all()) {
@@ -281,6 +441,12 @@ async function seniorAssumptions(page) {
     (await new AxeBuilder({ page }).analyze()).violations.map(v => [v.id, v.nodes.map(n => n.target)]),
     [],
   );
+  await page.selectOption("#us-home", "US-TX");
+  await page.selectOption("#us-destination", "US-CA");
+  await page.fill("#us-topic-annualPropertyBill", "1234");
+  assert.match(await page.textContent("#us-basis"), /Typical senior’s home in California\./);
+  assert.match(await list.textContent(), /In California, the bill is for a typical senior’s home/);
+  assert.doesNotMatch(await list.textContent(), /in each state|in Texas and California/i);
 }
 
 async function exercise(page, width, theme) {
@@ -373,6 +539,9 @@ async function exercise(page, width, theme) {
   await ready();
   assert.equal(await away.inputValue(), "US-DC");
   assert.match(await page.textContent("#us-needs"), /checking our DC numbers/);
+  assert.match(await dc.getAttribute("data-tip"), /checking our DC numbers/);
+  assert.equal(await away.locator("option:checked").textContent(), "Washington, DC");
+  assert.ok(await page.locator("#tip").isHidden());
   assert.equal(await dc.locator(".us-stack").isVisible(), false);
   assert.equal(await dc.locator(".us-col-value").textContent(), "");
   assert.match(
@@ -382,6 +551,9 @@ async function exercise(page, width, theme) {
   const ca = plot.getByRole("button", { name: /California.*\$28,446/ });
   await ca.tap();
   await ready();
+  assert.equal(await away.inputValue(), "US-CA");
+  assert.match(await ca.getAttribute("data-tip"), /California.*\$28,446 a year/);
+  assert.ok(await page.locator("#tip").isHidden());
   assert.match(await ca.getAttribute("aria-label"), /California.*compared.*\$28,446/);
   assert.deepEqual(await totals(), ["$29,660", "$28,446"]);
   await page.keyboard.press("Escape");
@@ -416,6 +588,27 @@ async function exercise(page, width, theme) {
   await checkGroup("South Central");
   const tx = plot.getByRole("button", { name: /Texas.*−\$2 a year$/ });
   assert.equal(await tx.locator(".us-col-value").textContent(), "−2");
+  assert.equal(await page.locator('#us-amounts [data-state="US-TX"] b').textContent(), "−$2");
+  if (width < 860) {
+    // The bottom of any positive net bar is zero. A refund must start there and extend downwards.
+    await tx.evaluate(el =>
+      Promise.all(
+        el
+          .closest("#us-region-plot")
+          .getAnimations({ subtree: true })
+          .map(a => a.finished),
+      ),
+    );
+    const zero = await plot
+      .locator('[data-region="south-central"] .us-col:not(.is-negative,.is-none) .us-net')
+      .first()
+      .evaluate(el => el.getBoundingClientRect().bottom);
+    const bar = await tx.locator(".us-net").boundingBox();
+    assert.ok(
+      bar && Math.abs(bar.y - zero) < 1 && bar.y + bar.height > zero,
+      `Refund ${JSON.stringify(bar)} below zero at ${zero}`,
+    );
+  }
   assert.ok(
     await tx.evaluate(button => {
       const bar = button.querySelector(".us-net");
@@ -594,6 +787,12 @@ try {
       await exercise(page, width, theme);
       await checkWestSeniorDrafts(page);
       await seniorAssumptions(page);
+      if (width === 375 && theme === "light") {
+        for (const seed of [1211, 1212, 1213]) {
+          await page.goto("about:blank");
+          await randomPay(page, seed);
+        }
+      }
       assert.deepEqual(errors, []);
       await context.close();
     }

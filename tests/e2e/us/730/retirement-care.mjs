@@ -123,6 +123,8 @@ async function exercise(page, width, theme) {
   const row = id => page.locator(".us-topic-row", { has: field(id) });
   const reset = id => row(id).locator(".linkbtn:visible");
   const checkTip = async (buttonName, pattern) => {
+    // Keep a previous click from hovering a second icon when keyboard focus scrolls the form.
+    await page.mouse.move(0, 0);
     await (buttonName.startsWith("About")
       ? page.getByRole("button", { name: buttonName, exact: true })
       : row(buttonName).locator(".info")
@@ -182,6 +184,13 @@ async function exercise(page, width, theme) {
   assert.match(await page.locator("#us-assumed-list").textContent(), /federal worksheet/i);
   assert.match(await page.locator("#us-assumed-list").textContent(), /no repayments/i);
 
+  // Changing gross alone reruns the worksheet. At $48,000 provisional income it taxes $4,500 + 85% of $14,000.
+  await fill("socialSecurityGross-1", "36000");
+  const worksheet = page.locator('#us-assumed-list [data-control="us-topic-socialSecurityTaxable-1"]').first();
+  assert.match(await worksheet.textContent(), /\$16,400 .*federal worksheet/i);
+  assert.match(await page.textContent('[data-card="retirement"]'), /\$36,000 Social Security/);
+  await fill("socialSecurityGross-1", "24000");
+  assert.match(await worksheet.textContent(), /\$11,300 .*federal worksheet/i);
   await fill("socialSecurityTaxable-1", "11300");
   // The page now fills the difference until a repayment is entered.
   assert.deepEqual(draft().filingUnit.adults[0].socialSecurityBenefits, {
@@ -338,6 +347,19 @@ async function exercise(page, width, theme) {
   await open(ndSeniorCouple);
   await topic("Retirement");
   await level("Advanced");
+  // Taxable-only entries are held outside the link. Both the amount and the set of people can change.
+  await fill("socialSecurityTaxable-1", "1000");
+  await fill("socialSecurityTaxable-1", "2000");
+  await fill("socialSecurityTaxable-2", "3000");
+  const notices = page.locator("#us-needs .us-half");
+  assert.equal(await notices.count(), 2);
+  assert.match(await notices.nth(0).textContent(), /Your Social Security.*\$2,000/);
+  assert.match(await notices.nth(1).textContent(), /spouse’s Social Security.*\$3,000/);
+  await fill("socialSecurityTaxable-1", "");
+  assert.equal(await notices.count(), 1);
+  assert.match(await notices.textContent(), /spouse’s Social Security.*\$3,000/);
+  await fill("socialSecurityTaxable-2", "");
+  assert.equal(await notices.count(), 0);
   await fill("annualQualifyingPension-1", "25000");
   await fill("annualQualifyingPension-2", "15000");
   await field("socialSecurityGross-1").fill("30000");
