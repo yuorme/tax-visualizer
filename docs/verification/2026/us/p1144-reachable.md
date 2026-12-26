@@ -18,8 +18,8 @@ changes. Total $60,044 + $309.340162 = **$60,353.34**.
 
 The pinned #736 worksheet is historical. Its wage-only shortcut gives the same
 answers for the four retirement profiles. Single $20,000 and joint $30,000
-pensions are below the Arts thresholds. Single $100,000 wages plus $20,000
-pension and joint $55,000 wages already owe Arts tax and stay below both
+pensions are below the Arts thresholds. The single launch profile ($100,000 wages plus
+$20,000 pension) and joint profile ($55,000 wages) already owe Arts tax and stay below both
 county thresholds. See [launch inputs](../../../../data/us/2026/publication/profiles.yaml).
 Use the new pension cases below for households outside that sample.
 
@@ -65,6 +65,14 @@ and the same weighting as above. Round each county tier before weighting.
   Federal taxable income $165,000 − $8,000 − $13,787 − $209.896221 gives
   $26,918.744907 federal tax. Add property, state and final local tax for $48,893.30.
 
+The [mixed-income test](../../../../tests/us/p1203/oregon-city.test.ts) reverses the single
+launch profile’s wages and pension. At age 66, $20,000 wages less $1,672 premiums
+plus $100,000 private pension gives $118,328 AGI. Subtract the Oregon standard
+deduction ($2,910 + $1,200 for age) and the [maximum federal subtraction](p736-or.md)
+to get $118,328 − $4,110 − $8,750 = $105,468. That exceeds Portland’s $20,000
+threshold. Eugene wages of $18,328 fall below both annualized minimums ($31,304
+and $32,344), so city tax is Portland alone, $50 × 635,109 / 4,273,586 = **$7.43**.
+
 The earlier mixed-wage cases have $300,000 combined income less $1,672 premiums
 and $4,110 standard deduction. On $294,218 Metro is $1,662 and Multnomah is
 $2,538 + $663. Joint wages of $325,000 less $7,471 and $7,820 give $309,709.
@@ -80,8 +88,8 @@ $1,500 per month, no premiums, taxable spending or miles. [N.J.S.A. 54A:3-1.1](h
 and [Division of Taxation](../sources/p4-ne-nj-exemptions.txt) include payment of
 exactly half the tuition and maintenance. Each qualifying dependent adds $1,000.
 $90,000 − $1,000 − 2 × $1,500 − 2 × $1,000 − 18% × $18,000 = $80,760.
-The [NJ table, column 2/4/5](../sources/p601-nj-tax-table.txt) changes from $1,798 to $1,688. After $450 renter relief, state tax
-is $1,238. Federal $6,551, FICA $6,885 and state payroll $568.40 make
+The [NJ table, column 2/4/5](../sources/p601-nj-tax-table.txt) changes from $1,798 to $1,688.
+After $450 renter relief, state tax is $1,238. Federal $6,551, FICA $6,885 and state payroll $568.40 make
 **$15,242.40**, down from $15,352.40.
 
 For [#1152](https://github.com/yuorme/tax-visualizer/issues/1152), use the student's
