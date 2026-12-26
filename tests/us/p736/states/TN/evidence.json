@@ -88,7 +88,7 @@
     {
       "fields": ["county-income", "city-income"],
       "file": "p4-sc-tn-constitution.txt",
-      "line": "Article II, Section 28, prohibition on state and local levies on salaries and wages"
+      "line": "SJR 1 (PDF p. 2), proposed Article II, Section 28 amendment prohibiting state and local levies on payroll or earned personal income, with exception for taxes in effect January 1, 2011"
     },
     {
       "fields": ["state_income_tax"],
@@ -142,5 +142,5 @@
       "signedUSD": 3117.888
     }
   ],
-  "digest": "3a7bd19d7034775dab61a4879d1e98ddf369c5cc7d380f9983f56e4caf94a6fd"
+  "digest": "96bc7d63c8d79330112ec0e86e2c9a2fd976297316f1d691cca7e52661d465b2"
 }

@@ -56,7 +56,7 @@ const submittedDigests: Record<string, string> = {
   // https://github.com/yuorme/tax-visualizer/pull/1215#issuecomment-8070904143
   OR: "f5661e4babb63b77723e936730758975848cda0403683bbaadf89f2e8272f54a",
   SD: "983d10cbb6cb6b6fd687c25d628a4af93a45b94c7486cef6da05bff69266b728",
-  TN: "3a7bd19d7034775dab61a4879d1e98ddf369c5cc7d380f9983f56e4caf94a6fd",
+  TN: "96bc7d63c8d79330112ec0e86e2c9a2fd976297316f1d691cca7e52661d465b2",
   TX: "5056e597b5cf25a7ef1fedf149290129ad3ad8e1f212129926d4f7dbf18ad184",
   UT: "66082daffbda538145d136c77fac9497cacecf4fd4d897fc6e032216e7df40d2",
   WA: "4bf12422adbbb4ebdea27358ca992de77bac12a456ab80fc8e8a0d44810754ae",
