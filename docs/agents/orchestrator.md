@@ -45,7 +45,7 @@ Keep tool output out of context to limit cost.
 - Give each brief the issue number, role file, class, model ID, effort and base. List owned files, including
   registries, fixtures and any expectations a fix changes. Specify checks, PR and the
   [country’s year comparison](data-collector.md#when-done) for data.
-  Keep briefs self-contained without pasting issues. For agy see [launch guidance](dispatch.md#dispatching-agy).
+  Keep briefs self-contained without pasting issues. For agy see [launch guidance](dispatch.md#launching-agy).
   Link the [US engine checklist](us-engine.md) in every US engine coder brief. Give each review its own scratch
   directory outside the worktree. Take counts and ranges from the repo or issue ([M8](../retros/milestone-8.md)).
 - Reserve `rev-codex` for one Codex review here. Other sessions and concurrent reviews use temporary detached worktrees.
