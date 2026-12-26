@@ -7,6 +7,7 @@ import {
   nmCounties,
   outsideWorkingAgeCoverage,
   retainKansasReceipt,
+  savedComparisonBills,
   type UsScenario,
 } from "../../contracts/household.ts";
 import { clearPropertyAmounts } from "../../contracts/property-amounts.ts";
@@ -607,7 +608,10 @@ export function fieldsFor(
           // Kansas accepts the same bill before or after the advance. A change of presentation keeps the letter.
           const advance = o.ksRefundAdvance ?? o.ksHomestead?.refundAdvance;
           const converted =
-            advance && n !== undefined && n - old === (o.propertyReliefAlreadyIncluded ? -advance : advance);
+            advance &&
+            o.propertyReliefAlreadyIncluded !== undefined &&
+            n !== undefined &&
+            n - old === (o.propertyReliefAlreadyIncluded ? -advance : advance);
           if (!converted) clearPropertyAmounts(s, s.home);
           delete o.inLakeResidentialCreditClaimed;
           if (n === undefined) {
@@ -1241,7 +1245,7 @@ export function fieldsFor(
           delete s.filingUnit.nyTaxableRental;
           delete s.filingUnit.nyResidenceMonths;
           delete s.filingUnit.nyRealPropertyValue;
-          for (const { key } of comparisonBills) delete s[key];
+          for (const { key } of savedComparisonBills) delete s[key];
           for (const pa of [s.pa1000, s.homeOverrides?.pa1000]) {
             if (!pa) continue;
             delete pa.qualifyingRentPaid;
@@ -3779,7 +3783,20 @@ export function applyTopicPending(
   meCare?: TopicEstimate["meCare"],
   nhDp8?: TopicEstimate["nhDp8"],
 ) {
-  const fields = fieldsFor(topic, s, view, undefined, defaultTenure, undefined, meCare, nhDp8);
+  const questions = () => fieldsFor(topic, s, view, undefined, defaultTenure, undefined, meCare, nhDp8);
+  const fields = questions();
+  // Finish the bill before applying fresh adjustments in the same edit, regardless of their display order.
+  if (topic === "Home" && pending.size > 1) {
+    const order = ({ id }: TopicField) => {
+      if (id === "tenure") return 0;
+      // A Kansas net/gross correction may include both the presentation and the corresponding bill.
+      if (id === "relief" && s.home === "US-KS") return 1;
+      return id.endsWith("PropertyBill") ? 2 : 3;
+    };
+    fields.sort((a, b) => order(a) - order(b));
+  }
+  const previousTenure = s.tenure;
+  let remaining: Set<string> | undefined;
   if (topic === "Dependent care" && showsState(s.home, view, "US-NM")) applyPitCg(s, pending);
   const ssFieldIds = new Set<string>();
   if (topic === "Retirement") {
@@ -3821,6 +3838,10 @@ export function applyTopicPending(
     const text = pending.get(field.id);
     if (text === undefined) continue;
     // Switching tenure can hide an owner field while its invalid entry is still pending.
+    if (s.tenure !== previousTenure) {
+      remaining ??= new Set(questions().map(f => f.id));
+      if (!remaining.has(field.id)) continue;
+    }
     if (
       s.tenure === "renter" &&
       (comparisonBills.some(({ key }) => key === field.id) ||

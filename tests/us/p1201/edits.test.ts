@@ -1,0 +1,223 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { defaultUsScenario, readUsDraft, usScenarioHash } from "../../../src/ui/country/us-scenario.ts";
+import { changeHome, parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
+import { loadYear } from "../../../src/us/data/load.ts";
+import { clearedAnswers } from "../../../src/us/ui/cleared.ts";
+import { removePeople } from "../../../src/us/ui/people.ts";
+import { topicEstimate } from "../../../src/us/ui/topics/estimate.ts";
+import { applyTopicPending } from "../../../src/us/ui/topics/fields.ts";
+import { viewSchema } from "../../../src/us/ui/topics/view.ts";
+
+const data = loadYear(2026);
+type State = UsScenario["home"];
+function owner(home: State, bill = 3300, wages = 0, age = 70) {
+  const s = defaultUsScenario();
+  s.home = home;
+  s.household = { annualMiles: 0, annualTaxableSpending: 0 };
+  s.homeOverrides = { home, year: s.year, annualPropertyBill: bill };
+  Object.assign(s.filingUnit.adults[0], { age, grossAnnualWages: wages, annualHealthPremium: 0 });
+  return s;
+}
+function edit(s: UsScenario, id: string, value: string, destination?: State) {
+  applyTopicPending("Home", s, viewSchema.parse({ destination }), new Map([[id, value]]));
+}
+function total(s: UsScenario, state = s.home) {
+  const scenario = readUsDraft(new URLSearchParams(usScenarioHash(s).slice(1)));
+  assert.ok(scenario);
+  const { chart } = topicEstimate({ scenario, chartMembers: [state] }, data, ["US-DC"]);
+  assert.notEqual(chart[0].total, null);
+  return Number(chart[0].total?.toFixed(2));
+}
+
+// Signed annual totals and credit arithmetic in docs/verification/2026/us/p1201.md.
+for (const [state, wages, bill, details, personal, start, wrong, right, fallback] of [
+  [
+    "US-MA",
+    0,
+    4000,
+    { maEligiblePropertyTax: 0, maAssessedValue: 300000, maWaterSewer: 0 },
+    { maAdditionalIncome: 10700 },
+    3300,
+    4000,
+    1110,
+    2110,
+  ],
+  [
+    "US-RI",
+    0,
+    1200,
+    { riEligibleTax: 0, riLandRent: 0 },
+    { riPropertyClaim: "eligible", riAdditionalIncome: 10000, riAdditionalMember: false },
+    3300,
+    1200,
+    485,
+    3055.8,
+  ],
+  ["US-ME", 40000, 1600, { meDeferredTax: 2000 }, { meDisabledVeteran: false }, 7200, 5500, 7500, 7500],
+  [
+    "US-PA",
+    0,
+    4000,
+    { qualifyingPropertyTaxPaid: 0 },
+    { householdIncomeLine13: 10000, permanentlyDisabledUnableToWork: false },
+    3300,
+    4000,
+    2845,
+    1845,
+  ],
+] as const) {
+  test(`${state} bill, estimate, move and ownership round trip keep the person's answers`, () => {
+    const base = owner(state, 3300, wages);
+    if (state === "US-PA") base.pa1000 = { ...personal, ...details };
+    else Object.assign(base.filingUnit, personal, details);
+    assert.equal(total(base), start);
+    const stale = structuredClone(base);
+    assert.ok(stale.homeOverrides);
+    stale.homeOverrides.annualPropertyBill = bill;
+    assert.equal(total(stale), wrong);
+    for (const action of ["same", "replace", "clear", "move", "rent"]) {
+      let s = structuredClone(base);
+      if (action === "move") s = changeHome(changeHome(s, "US-NV"), state);
+      else if (action === "rent") {
+        edit(s, "tenure", "renter");
+        edit(s, "tenure", "owner");
+      } else edit(s, "annualPropertyBill", action === "same" ? "3300" : action === "clear" ? "" : String(bill));
+      if (action === "same") {
+        assert.deepEqual(s, base);
+        assert.deepEqual(clearedAnswers(base, s), []);
+        continue;
+      }
+      const holder = s.pa1000 ?? s.filingUnit;
+      for (const key of Object.keys(details)) assert.ok(!(key in holder), key);
+      for (const [key, value] of Object.entries(personal)) assert.equal(Reflect.get(holder, key), value, key);
+      assert.equal(total(s), action === "replace" ? right : fallback, action);
+      assert.ok(clearedAnswers(base, s).length >= Object.keys(details).length);
+    }
+  });
+}
+
+test("hidden MA share, a different state's bill, and a new adjustment entered before its bill", () => {
+  const s = owner("US-NV");
+  const destination = "US-MA";
+  s.maComparisonPropertyBill = 3300;
+  s.riComparisonPropertyBill = 1000;
+  Object.assign(s.filingUnit, { maAdditionalIncome: 10700, maEligiblePropertyTax: 0, riEligibleTax: 750 });
+  assert.equal(total(s, destination), 3300);
+  s.filingUnit.adults[0].age = 35;
+  edit(s, "maComparisonPropertyBill", "4000", destination);
+  s.filingUnit.adults[0].age = 70;
+  assert.equal(total(s, destination), 1110);
+  assert.equal(s.filingUnit.riEligibleTax, 750);
+  assert.equal(s.riComparisonPropertyBill, 1000);
+  edit(s, "maComparisonPropertyBill", "", destination);
+  edit(s, "maEligiblePropertyTax", "500", destination);
+  edit(s, "maComparisonPropertyBill", "5000", destination);
+  assert.equal(s.filingUnit.maEligiblePropertyTax, 500);
+  assert.equal(total(s, destination), 5000);
+  const moved = changeHome(s, destination);
+  assert.equal(moved.filingUnit.maEligiblePropertyTax, undefined);
+  assert.equal(moved.filingUnit.riEligibleTax, 750);
+  assert.equal(total(moved), 2110);
+});
+
+test("Ohio only removes the sole leaver's election and annual carryforward", () => {
+  const fresh = owner("US-OH", 0, 20000, 67);
+  fresh.filingUnit.adults[0].annualQualifyingPension = 20000;
+  assert.equal(total(fresh), 3897.33);
+  for (const carry of [0, 75]) {
+    const stale = structuredClone(fresh);
+    stale.filingUnit.ohPriorLumpSumRetirementCredit = true;
+    stale.filingUnit.ohAnnualLumpSumCarryforward = carry;
+    assert.equal(total(stale), 4097.34 - carry);
+    for (const recipient of ["staying", "leaving", "both", "unknown"]) {
+      const s = structuredClone(stale);
+      const u = s.filingUnit;
+      u.filingStatus = "married-filing-jointly";
+      u.adults.push({ id: "spouse", age: 67, grossAnnualWages: 0, annualHealthPremium: 0, eligibleSsn: true });
+      if (recipient === "staying" || recipient === "both") u.adults[0].ohPriorRetirementRecipient = true;
+      if (recipient === "leaving" || recipient === "both") u.adults[1].ohPriorRetirementRecipient = true;
+      const before = structuredClone(s);
+      if (recipient === "leaving") assert.equal(total(s), 2371.45 - carry);
+      removePeople(s, ["spouse"]);
+      if (recipient === "leaving") {
+        assert.deepEqual(parseScenario(s), parseScenario(fresh));
+        assert.equal(total(s), total(fresh));
+        assert.equal(clearedAnswers(before, s).length, 2);
+      } else {
+        assert.equal(u.ohPriorLumpSumRetirementCredit, true);
+        assert.equal(u.ohAnnualLumpSumCarryforward, carry);
+        assert.equal(total(s), total(stale));
+      }
+    }
+  }
+});
+
+test("PA-1000 ages cannot keep a former spouse's senior rebate in either role", () => {
+  const fresh = owner("US-PA", 4000, 10000, 35);
+  fresh.pa1000 = { householdIncomeLine13: 10000 };
+  assert.equal(total(fresh), 4503.55);
+  for (const roles of [{ coResidentSpouseAge: 70 }, { claimantAge: 70, coResidentSpouseAge: 35 }]) {
+    const s = structuredClone(fresh);
+    s.pa1000 = { ...s.pa1000, ...roles };
+    assert.equal(total(s), 3348.55);
+    s.filingUnit.filingStatus = "married-filing-jointly";
+    s.filingUnit.adults.push({ id: "spouse", age: 70, grossAnnualWages: 0, annualHealthPremium: 0, eligibleSsn: true });
+    assert.equal(total(s), 3014.58);
+    removePeople(s, ["spouse"]);
+    assert.deepEqual(s, fresh);
+    assert.equal(total(s), 4503.55);
+  }
+});
+
+function child(id: string, monthsInHome: number) {
+  return {
+    id,
+    monthsInHome,
+    age: 3,
+    relationship: "child" as const,
+    eligibleSsn: true,
+    eitcQualifyingChild: true,
+    childTaxCreditQualifyingChild: true,
+    otherDependentCreditEligible: false,
+    permanentlyDisabled: false,
+    fullTimeStudent: false,
+    neQualifyingCareProgram: true,
+  };
+}
+
+test("an NE reservation cannot attach to a later child after the only certified child leaves", () => {
+  const fresh = owner("US-NE", 0, 18000);
+  fresh.filingUnit.filingStatus = "head-of-household";
+  const s = structuredClone(fresh);
+  const u = s.filingUnit;
+  u.dependents.push(child("old", 12));
+  u.neForm7203CertifiedChildIds = ["old"];
+  u.neForm7203ReservedAmount = 737;
+  assert.equal(total(s), -5930);
+  removePeople(s, ["old"]);
+  assert.deepEqual(s, fresh);
+  u.dependents.push(child("new", 12));
+  fresh.filingUnit.dependents.push(child("new", 12));
+  assert.equal(total(s), total(fresh));
+  assert.equal(total(s), -5193);
+  u.neForm7203CertifiedChildIds = ["new"];
+  assert.equal(u.neForm7203ReservedAmount, undefined);
+});
+
+test("a new RI dependent with zero whole months cannot inherit a partial month", () => {
+  const fresh = owner("US-RI", 950, 15000);
+  Object.assign(fresh.filingUnit, { riPropertyClaim: "eligible", riAdditionalMember: false, riAdditionalIncome: 0 });
+  const s = structuredClone(fresh);
+  const u = s.filingUnit;
+  u.dependents.push(child("old", 0));
+  u.riPartialMonthMember = true;
+  assert.equal(total(s), -4772.82);
+  removePeople(s, ["old"]);
+  assert.deepEqual(s, fresh);
+  assert.equal(total(s), total(fresh));
+  u.dependents.push(child("new", 0));
+  assert.equal(u.riPartialMonthMember, undefined);
+  u.riPartialMonthMember = false;
+  assert.equal(total(s), -4622.82);
+});

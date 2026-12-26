@@ -1,4 +1,4 @@
-import { comparisonBills, type UsScenario } from "../contracts/household.ts";
+import { savedComparisonBills, type UsScenario } from "../contracts/household.ts";
 import { propertyAmounts } from "../contracts/property-amounts.ts";
 
 /** Name only saved answers that actually disappeared. A zero payment is an answer too. */
@@ -28,12 +28,12 @@ export function clearedAnswers(before: UsScenario, after: UsScenario) {
   const newBill = after.homeOverrides?.annualPropertyBill;
   if (moved || switched) {
     if (oldBill !== undefined) names.push(`${before.home.slice(3)} property tax bill`);
-    for (const { state, key } of comparisonBills)
+    for (const { state, key } of savedComparisonBills)
       if (before[key] !== undefined && after[key] === undefined) names.push(`${state.slice(3)} comparison bill`);
     if (before.household.annualMortgageInterest !== undefined && after.household.annualMortgageInterest === undefined)
       names.push("mortgage interest");
   }
-  if (moved || switched || oldBill !== newBill || comparisonBills.some(({ key }) => before[key] !== after[key])) {
+  if (moved || switched || oldBill !== newBill || savedComparisonBills.some(({ key }) => before[key] !== after[key])) {
     const kept = new Set(propertyAmounts(after).map(entry => entry.name));
     for (const { name } of propertyAmounts(before)) if (!kept.has(name)) names.push(name);
   }

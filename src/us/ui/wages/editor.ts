@@ -3,7 +3,7 @@ import { ZodError } from "zod";
 import { CalculationClient } from "../../../ui/calculation-client.ts";
 import { jurisdictionNames } from "../../../ui/country/jurisdiction-names.ts";
 import { $, qs } from "../../../ui/dom.ts";
-import { changeHome, type UsScenario } from "../../contracts/household.ts";
+import { changeHome, comparisonBills, propertyBill, type UsScenario } from "../../contracts/household.ts";
 import { propertyAmounts } from "../../contracts/property-amounts.ts";
 import { jurisdictionSchema } from "../../contracts/values.ts";
 import { textBoxes } from "../boxes.ts";
@@ -321,9 +321,17 @@ export function wageEditor(
   }
 
   /** Care statements, benefits and premiums count with the answers that go with them, even after a pause. */
-  const follows = (box: HTMLInputElement) =>
-    /^us-wages-/.test(box.id) ||
-    (!!box.closest(".us-topic-row") && !/socialSecurity|care-|nmDays-|nmFee-|premium-/.test(box.id));
+  const follows = (box: HTMLInputElement) => {
+    // Pausing partway through retyping the same bill must not retire the answers for it.
+    if (box.id.endsWith("PropertyBill")) {
+      const state = comparisonBills.find(b => box.id.endsWith(b.key))?.state ?? base.home;
+      if (propertyBill(base, state) !== undefined && propertyAmounts(base).some(a => a.state === state)) return false;
+    }
+    return (
+      /^us-wages-/.test(box.id) ||
+      (!!box.closest(".us-topic-row") && !/socialSecurity|care-|nmDays-|nmFee-|premium-/.test(box.id))
+    );
+  };
   let typing = 0;
   /** The typing has paused, but the last totals are still being calculated. */
   let paused = false;
@@ -341,8 +349,6 @@ export function wageEditor(
     }
     const box = boxes.typed();
     if (!box?.value.trim() || !follows(box) || unfinished || waiting || !finished || guard.noted) return;
-    // Pausing partway through retyping the same bill must not retire the answers for it.
-    if (/PropertyBill$/.test(box.id) && propertyAmounts(base).length) return;
     boxes.tryTyped(() => {
       trying = true;
       try {

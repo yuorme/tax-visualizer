@@ -1312,7 +1312,7 @@ export const comparisonBills = [
 
 // Saved comparisons can include the cash payments before the editor can collect
 // the corresponding qualifying amounts. Keep the form's list unchanged (#1113).
-const savedComparisonBills = [
+export const savedComparisonBills = [
   ...comparisonBills,
   comparisonKey("IL", "Illinois"),
   comparisonKey("ME", "Maine"),
@@ -1585,6 +1585,12 @@ export function changeHome(scenario: UsScenario, home: UsScenario["home"]): UsSc
   if (valid.home === home) return valid;
   retainKansasReceipt(valid);
   clearPropertyAmounts(valid, valid.home);
+  // Old PA links store personal answers beside the parcel. Carry them over as the editor does on a PA edit.
+  if (!valid.pa1000 && valid.homeOverrides?.pa1000) {
+    const { qualifyingRentPaid, landlordPaidTaxOrPilt, supplementalCityResident, ...person } =
+      valid.homeOverrides.pa1000;
+    if (Object.keys(person).length) valid.pa1000 = person;
+  }
   clearPropertyAmounts(valid, home);
   for (const { state, key } of savedComparisonBills) if (home === state) delete valid[key];
   const { homeOverrides: _discarded, ...rest } = valid;

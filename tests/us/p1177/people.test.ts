@@ -162,7 +162,10 @@ const leaving: Record<string, (s: Plain, id: string) => void> = {
     const had = u.dependents.length;
     u.dependents = without(u.dependents, id, (d: Plain) => d.id);
     // Nobody is left who was asked about the certificate.
-    if (had && !u.dependents.length) delete u.neForm7203CertifiedChildIds;
+    if (had && !u.dependents.length) {
+      if (u.neForm7203CertifiedChildIds?.length) delete u.neForm7203ReservedAmount;
+      delete u.neForm7203CertifiedChildIds;
+    }
   },
   "filingUnit.dependentCare.persons[].personId": ({ filingUnit: u }, id) => {
     if (!u.dependentCare?.persons.some((p: Plain) => p.personId === id)) return;
