@@ -307,17 +307,18 @@ test("joint one-earner and two-earner, HoH, zero wages, and retired pension hous
   assert.equal(zeroCity?.amount, 0);
   assert.equal(zeroCity?.householdLocal, true);
 
-  // Retired senior with $300k pension and $0 wages -> $0 city tax, identical to baseline (#1176).
+  // Private pension alone triggers Portland. The itemizer recovers 35% federally.
   const retired = scenario("US-OR", "single", [0], { ages: [66], pension: 300_000, socialSecurity: 40_000 });
   const rAfter = oregonResult(retired, orCa);
   const rBefore = oregonResult(retired, baseline);
-  assert.equal(rAfter.tax.lines.find(l => l.id === "city-income")?.amount, 0);
-  assert.equal(rAfter.tax.netYearlyTax, rBefore.tax.netYearlyTax);
+  const arts = 50 * golden.weights.portlandShare;
+  assert.equal(rAfter.tax.lines.find(l => l.id === "city-income")?.amount, arts);
+  assert.ok(Math.abs(rAfter.tax.netYearlyTax - rBefore.tax.netYearlyTax - arts * 0.65) < 1e-9);
 
-  // Mixed $20k wages + $100k ordinary pension: wageTaxable excludes pension (<= $20k) -> $0 Portland and $0 Eugene (#1176).
+  // Mixed income crosses the Arts threshold. Wages alone stay below Eugene’s minimum.
   const mixed = oregonResult(scenario("US-OR", "single", [20_000], { ages: [66], pension: 100_000 }));
   assert.ok(mixed.incomeTax.value.stateReturn.bases[0].taxableIncome > 100_000);
-  assert.equal(mixed.tax.lines.find(l => l.id === "city-income")?.amount, 0);
+  assert.equal(mixed.tax.lines.find(l => l.id === "city-income")?.amount, arts);
 });
 
 test("high-income itemizer deducts both city taxes on Schedule A and OR-A; sales tax election zeroes OR-A line 5; entered % overrides", () => {
@@ -607,8 +608,8 @@ test("300 random unfinished households show Eugene's tax, at most $14.86 below t
   assert.ok(seen.equal && seen.single && seen.couple, JSON.stringify(seen));
 });
 
-test("a bill that elects sales tax can owe Portland's tax between two that don't", () => {
-  // Net bills of $0, $3,000 and $13,000 elect standard, sales and income tax federally: city $6.07, $13.50, $6.07.
+test("ordinary pension keeps Portland taxable across all three federal elections", () => {
+  // Net bills of $0, $3,000 and $13,000 elect standard, sales and income tax federally: city $13.50 each.
   for (const spending of [245_000, 243_000]) {
     const build = (bill: number, relief: boolean) =>
       scenario("US-OR", "single", [33_000], {
@@ -626,7 +627,7 @@ test("a bill that elects sales tax can owe Portland's tax between two that don't
       });
     const eugene = 33_000 * 0.0044 * golden.weights.eugeneShare;
     const portland = 50 * golden.weights.portlandShare;
-    [0, portland, 0].forEach((added, i) => {
+    [portland, portland, portland].forEach((added, i) => {
       cents(homeColumn(build([0, 3_000, 13_000][i], true)).city.amount, eugene + added, `${spending} bill ${i}`);
     });
     const open = homeColumn(build(13_000, false));

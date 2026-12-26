@@ -1,0 +1,90 @@
+{
+  "oregon": [
+    {
+      "id": "arts threshold",
+      "age": 70,
+      "pensions": [24110],
+      "taxable": 20000,
+      "metro": 0,
+      "pfa": 0,
+      "arts": 0,
+      "total": 1169
+    },
+    {
+      "id": "arts above",
+      "age": 70,
+      "pensions": [24111],
+      "taxable": 20001,
+      "metro": 0,
+      "pfa": 0,
+      "arts": 50,
+      "total": 1176.43
+    },
+    {
+      "id": "private",
+      "age": 60,
+      "pensions": [165000],
+      "taxable": 162090,
+      "metro": 341,
+      "pfa": 556,
+      "arts": 50,
+      "total": 42868.94
+    },
+    {
+      "id": "federal",
+      "age": 60,
+      "pensions": [165000],
+      "service": 0,
+      "taxable": 162090,
+      "metro": 0,
+      "pfa": 0,
+      "arts": 0,
+      "total": 42625
+    },
+    {
+      "id": "second spouse",
+      "age": 70,
+      "pensions": [0, 260000],
+      "taxable": 246930,
+      "metro": 419,
+      "pfa": 704,
+      "arts": 100,
+      "total": 60353.34
+    },
+    {
+      "id": "half federal service",
+      "age": 70,
+      "pensions": [30000, 260000],
+      "service": 60,
+      "taxable": 267180,
+      "metro": 472,
+      "pfa": 783,
+      "arts": 100,
+      "total": 69558.72
+    },
+    {
+      "id": "federal itemizer",
+      "age": 70,
+      "pensions": [300000],
+      "taxable": 295890,
+      "metro": 1679,
+      "pfa": 3251,
+      "arts": 50,
+      "total": 92492.16
+    }
+  ],
+  "owner": {
+    "pension": 165000,
+    "bill": 8000,
+    "preliminaryLocal": 209.89622052183134,
+    "taxable": 156790,
+    "finalLocal": 208.5576668648339,
+    "total": 48893.3
+  },
+  "jersey": [
+    { "id": "two students", "ages": [19, 21], "students": [true, true], "extra": 2000, "total": 15242.4 },
+    { "id": "school boundary", "ages": [17, 18], "students": [true, true], "extra": 1000, "total": 15297.4 },
+    { "id": "year end", "ages": [21, 22], "students": [true, true], "extra": 1000, "total": 15297.4 },
+    { "id": "no attendance", "ages": [19, 21], "students": [false, false], "extra": 0, "total": 15352.4 }
+  ]
+}
