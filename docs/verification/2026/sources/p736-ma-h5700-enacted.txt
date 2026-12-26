@@ -1,0 +1,49 @@
+Title: Massachusetts 194th General Court H.5700 (FY2026 closeout supplemental budget, enacted history)
+URL: https://malegislature.gov/Bills/194/H5700
+Fetched: 2026-12-26
+SHA-256 of the original: f9d78d828271d1c165840d67400a22b43c31a410cb7db8adb27a31902f66c578
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Bill H.5700 194th (Current)
+
+## An Act making appropriations for the fiscal year 2026 to provide for supplementing certain existing appropriations and for certain other activities and projects
+
+House bill No. 5699, as amended and passed to be engrossed by the House. October 21, 2026.
+
+View Text Print Preview Download PDF
+
+### Bill Information
+
+### Bill Information
+
+### Emergency Preamble
+
+Whereas, The deferred operation of this act would tend to defeat its purposes, which are to make supplemental appropriations for fiscal year 2026 and to make certain changes in law, each of which is immediately necessary to carry out those appropriations or to accomplish other important public purposes, therefore it is hereby declared to be an emergency law, necessary for the immediate preservation of the public convenience.
+
+### Bill History
+
+Displaying 18 actions for Bill H.5700
+
+Bill History
+| Branch | Action
+10/21/2026 | House | H5699, published as amended
+10/21/2026 | House | Passed to be engrossed - 152 YEAS to 0 NAYS (See YEA and NAY No. 275 )
+10/26/2026 | Senate | Read; and referred to the committee on Senate Ways and Means
+10/29/2026 | Senate | Committee recommended ought to pass with an amendment striking out all after the enacting clause and inserting in place thereof the text of S3290
+10/29/2026 | Senate | Order relative to subject matter adopted
+10/29/2026 | Senate | To be considered on Thursday, November 5, 2026
+11/5/2026 | Senate | Read second
+11/5/2026 | Senate | Amended by striking out all after the enacting clause and inserting in place thereof the text of S3290
+11/5/2026 | Senate | Reprinted, as amended, see S3299
+11/5/2026 | Senate | Ordered to a third reading
+11/5/2026 | Senate | Read third
+11/5/2026 | Senate | Passed to be engrossed -see Roll Call #241 (Yeas 35 to Nays 4)
+11/16/2026 | House | Rules suspended
+11/16/2026 | House | House NON-concurred in the Senate amendment
+11/16/2026 | House | Committee of conference appointed - (Michlewitz-Diggs-Smola)
+11/16/2026 | Senate | Rules suspended
+11/16/2026 | Senate | Senate insisted on its amendment
+11/16/2026 | Senate | Committee of conference appointed (Rodrigues-Comerford-O'Connor), in concurrence
+
+The information contained in this website is for general information purposes only. The General Court provides this information as a public service and while we endeavor to keep the data accurate and current to the best of our ability, we make no representations or warranties of any kind, express or implied, about the completeness, accuracy, reliability, suitability or availability with respect to the website or the information contained on the website for any purpose. Any reliance you place on such information is therefore strictly at your own risk.

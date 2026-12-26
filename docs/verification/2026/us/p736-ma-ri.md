@@ -39,13 +39,20 @@ columns and 58 offered editor entries. Both states publish in [wave 1](p736.md).
   DL-201 licensed drivers, gives 11,620.8465 miles per MA adult and 9,270.7667 per RI adult. Convert
   to gallons at the NRCan distance-weighted 9.0 L/100 km proxy. Both dated EIA gasoline snapshots
   give $0.184 federal, $0.275593 MA ($0.24 plus fees), and $0.4112 RI ($0.40 plus fees) per gallon.
-  The MA 2026 delivery fee of $343.93 per 10,000 gallons rises in January 2027. The September MA
-  suspension proposal did not enter the enacted schedule. RI's next indexing date is July 2027.
+  The MA 2026 delivery fee of $343.93 per 10,000 gallons rises in January 2027. Governor Healey's
+  September 2026 two-month gas tax suspension proposal (H.5679) was reported only in part as H.5699
+  on October 21, 2026; the House rejected Amendments 160 (30–122, RC #271) and 183 (25–127, RC #272),
+  and the amended closeout bill (H.5700) went to conference without enacting any suspension, leaving
+  the $0.24/gal excise unchanged. RI's next indexing date is July 2027.
   [VM-2](../sources/p4-mw-fhwa-vm2-2024.txt), [VM-4](../sources/p4-mw-fhwa-vm4-2024.txt),
   [DL-201](../sources/p4-mw-fhwa-drivers-2024.txt), [NRCan](../sources/nrcan-passenger-transportation-variables.txt),
   [EIA columns D and E](../sources/p4-sa-eia-fuel.txt), [MA DOR](../sources/p736-ma-ri-ma-fuel-ui.txt),
   [RI Division of Taxation](../sources/p736-ma-ri-ri-resident-fuel.txt),
-  [MA DOR Motor Fuel Excise](../sources/p736-ma-dor-motor-fuel-excise.txt).
+  [MA DOR Motor Fuel Excise](../sources/p736-ma-dor-motor-fuel-excise.txt),
+  [MA H.5679 filing letter](../sources/p736-ma-h5679-letter.txt),
+  [MA H.5679 history](../sources/p736-ma-h5679-gas-tax.txt),
+  [MA H.5699 House votes](../sources/p736-ma-h5699-gas-tax.txt),
+  [MA H.5700 history](../sources/p736-ma-h5700-enacted.txt).
 - **Local income.** County and city income are explicit zeros. MA uses Methuen's statement on taxing
   authority and a zero 2024 Census reconciliation, carried into 2026. RI's House Fiscal report
   states that municipalities have no income tax authority. [MA FY2027 report](../sources/p4-ne-fix-ma-local-report.txt),

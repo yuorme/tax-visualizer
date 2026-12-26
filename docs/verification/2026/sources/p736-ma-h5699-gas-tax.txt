@@ -1,0 +1,46 @@
+Title: Massachusetts 194th General Court H.5699 (FY2026 closeout supplemental budget, gas tax suspension amendments rejected)
+URL: https://malegislature.gov/Bills/194/H5699
+Fetched: 2026-12-26
+SHA-256 of the original: dcf70a212135769c9945294ee6c5f88743eed9b5010570af17f8ee3c4b34fadc
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Bill H.5699 194th (Current)
+
+## An Act making appropriations for the fiscal year 2026 to provide for supplementing certain existing appropriations and for certain other activities and projects.
+
+View Text Print Preview Download PDF
+
+### Bill Information
+
+### Bill Information
+
+Sponsor:
+House Committee on Ways and Means
+
+### Emergency Preamble
+
+Whereas, The deferred operation of this act would tend to defeat its purposes, which are to make supplemental appropriations for fiscal year 2026 and to make certain changes in law, each of which is immediately necessary to carry out those appropriations or to accomplish other important public purposes, therefore it is hereby declared to be an emergency law, necessary for the immediate preservation of the public convenience.
+
+### Bill History
+
+Displaying 14 actions for Bill H.5699
+
+Bill History
+| Branch | Action
+10/21/2026 | House | Reported by the committee on House Ways and Means
+10/21/2026 | House | Reported on a part of H5679
+10/21/2026 | House | Committee recommended ought to pass and referred to the committee on House Steering, Policy and Scheduling
+10/21/2026 | House | Committee reported that the matter be placed in the Orders of the Day for the next sitting
+10/21/2026 | House | Rules suspended
+10/21/2026 | House | Read second and ordered to a third reading
+10/21/2026 | House | Rules suspended
+10/21/2026 | House | Read third
+10/21/2026 | House | Amendment 160 rejected - 30 YEAS to 122 NAYS (See YEA and NAY No. 271 )
+10/21/2026 | House | Amendment 182 rejected
+10/21/2026 | House | Amendment 183 rejected - 25 YEAS to 127 NAYS (See YEA and NAY No. 272 )
+10/21/2026 | House | Consolidated amendment A adopted - 132 YEAS to 19 NAYS (See YEA and NAY No. 273 )
+10/21/2026 | House | Consolidated amendment B adopted - 143 YEAS to 8 NAYS (See YEA and NAY No. 274 )
+10/21/2026 | House | Published as amended, see H5700
+
+The information contained in this website is for general information purposes only. The General Court provides this information as a public service and while we endeavor to keep the data accurate and current to the best of our ability, we make no representations or warranties of any kind, express or implied, about the completeness, accuracy, reliability, suitability or availability with respect to the website or the information contained on the website for any purpose. Any reliance you place on such information is therefore strictly at your own risk.
