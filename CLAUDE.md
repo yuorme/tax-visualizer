@@ -10,8 +10,7 @@ Run `quota-router status` at startup, after restarts and at check-ins for usage 
 The router enforces `stop_at`, the orchestrator floor and concurrency in `~/.config/quota-router/config.toml`.
 Check `harness-update status` at startup. Tell the owner about pending models and switch only with approval.
 
-Use the active `.quota-router.toml` for candidates and effort. Choose the higher class when unsure.
-Record the class, exact model ID and effort in the brief and retro.
+Choose the higher class when unsure. Record the class, exact model ID and effort in the brief and retro.
 
 - Use `coder-simple` for Simple work such as Markdown, mechanical edits, one-area fixes and small UI tweaks.
 - For Normal work use `coder-normal` for schema, scripts, tests and ordinary UI, or `coder-engine` for engine rules.
@@ -22,17 +21,15 @@ For mixed UI and engine issues, stack the engine first or assign both parts to w
 Follow the [US page plan](docs/us-ui-plan.md) where it specifies joint ownership, order or paired reviews.
 
 Pair round one for every Complex PR. Also pair Normal engine PRs that change four or more independent rule
-paths or add a household input shared across jurisdictions. Use two blind, fresh Astra high sessions on the same head.
+paths or add a household input shared across jurisdictions. Use two blind, fresh sessions on the same head.
 Wait for both posted verdicts and settle ranking disagreements in the combined fix brief. Other reviews,
 including every later round, use one reviewer.
 
-Plan `reviewer-simple` (Astra medium) for single Simple reviews and narrow follow-ups without tax-rule changes.
-Otherwise use `reviewer-r1` for round one and `reviewer-r2` after that, both at high effort.
+Plan `reviewer-simple` for single Simple reviews and narrow follow-ups without tax-rule changes.
+Otherwise use `reviewer-r1` for round one and `reviewer-r2` after that.
 A `checker` replay supplies evidence and never counts as a review.
 
-Plan each job, fix and paired slot separately. Apply role, review and provider exclusions under
-[Planning and waits](docs/agents/dispatch.md#planning-and-waits) before running
-`quota-router plan --role <role> --exclude gpt-6.2-sol [--exclude <id>]... --json`.
+Plan each job, fix and paired slot separately under [Planning and waits](docs/agents/dispatch.md#planning-and-waits).
 Dispatch only an eligible `run`. Otherwise preserve the slot and schedule the earliest recheck.
 Use the selected provider, model and effort subject to an
 [approved experiment](docs/agents/experimenter.md#before-dispatch). If the planner is missing or exits 2,
@@ -41,8 +38,9 @@ pause, run `quota-router doctor`, report its output or the exact error and ask t
 ## Dispatching Codex
 
 Follow [dispatch.md](docs/agents/dispatch.md) for the selected provider, worktrees, resumes and merge watchers.
-For Claude Code use the role subagent with the planned model and effort on every Agent call. Name the base
-in the brief. The harness creates the worktree. Keep role rules in `docs/agents/`.
+For Claude Code pass the planned model alias and effort on every Agent call to the role subagent.
+If the harness cannot honor either, wait and replan. Name the base in the brief. The harness creates
+the worktree. Keep role rules in `docs/agents/`.
 
 If Claude Code denies a merge, report it and wait. Never bypass a denial or edit your own permissions.
 

@@ -9,7 +9,7 @@ If session end is the only trigger and the session had fewer than five counted m
 forward to the next retro. Record the work in the handoff.
 Write `docs/retros/<milestone>.md` or the next part for an in-progress milestone, such as `milestone-13-part-2.md`.
 
-Per issue, record the agent, model, effort, tokens, rounds to approval and what extra rounds fixed, plus
+Per issue, record the agent, task class, model ID, effort, tokens, rounds to approval and what extra rounds fixed, plus
 post-merge defects and time lost to blockers or interruptions. For non-docs PRs, report median and slowest
 required `check` times, the change from the last retro's median when available, and the slowest job by median.
 
