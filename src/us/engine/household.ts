@@ -19,6 +19,7 @@ import { missingDisabilityWages } from "./federal/seniors.ts";
 import { type ScoredElection, selectElection } from "./household/elections.ts";
 import { pricePensionBounds } from "./household/indiana.ts";
 import { iowaResidentProgram } from "./household/iowa-surtax.ts";
+import { oregonPensionLocals, payrollLocals } from "./household/known-local.ts";
 import { neMedicalWorkers } from "./household/midwest-seniors.ts";
 import { priceNyRetirement } from "./household/ny-retirement.ts";
 import { ohioRange, priceOhioBounds } from "./household/ohio.ts";
@@ -34,7 +35,7 @@ import { visitorBenefits } from "./household/visitor-benefits.ts";
 import { calculateEmployeePayroll } from "./payroll/index.ts";
 import { lakeGap, pensionGap, unknownIndianaPension } from "./state/base/regions/mw/indiana.ts";
 import { newYorkLocalAssumptions } from "./state/credits/regions/ne/new-york-local.ts";
-import { oregonUnfinishedCityLine } from "./state/credits/regions/w/oregon-local.ts";
+import { oregonCountyMayApply, oregonUnfinishedCityLine } from "./state/credits/regions/w/oregon-local.ts";
 import { type KansasClaim, ksClaimSchema } from "./state/ks/homestead.ts";
 import { kansasPaymentGap } from "./state/ks/refunds.ts";
 import { ohioHistoryNote } from "./state/mi-oh-claims.ts";
@@ -165,7 +166,12 @@ function calculateBar(
   const uncertainDisability = filingUnit.adults.some(
     a => missingDisabilityWages(a) || (a.disabilityLine1h && !a.disabilityPayrollExempt),
   );
-  function pensionBounds() {
+  const payroll = uncertainDisability && !trialContext ? payrollLocals(scenario, data) : undefined;
+  function recordTrial(result: Omit<HouseholdJurisdictionResult, "healthCost">) {
+    payroll?.record(result);
+    return result;
+  }
+  function pensionBounds(record = recordTrial) {
     if (quantities.workers.status !== "complete") return;
     const range = jurisdiction === "US-OH" ? ohioRange() : undefined;
     const priced = pricePensionBounds(
@@ -174,14 +180,16 @@ function calculateBar(
       quantities.workers.value,
       seniorHouseholdProgram(data, filingUnit),
       (variant, workers) =>
-        calculateBar(
-          variant,
-          federalData,
-          data,
-          workers ? { ...quantities, workers: { status: "complete", value: workers } } : quantities,
-          actual,
-          ksHomestead,
-          { range },
+        record(
+          calculateBar(
+            variant,
+            federalData,
+            data,
+            workers ? { ...quantities, workers: { status: "complete", value: workers } } : quantities,
+            actual,
+            ksHomestead,
+            { range },
+          ),
         ),
     );
     if (priced && !range?.material) return priced;
@@ -313,16 +321,20 @@ function calculateBar(
           federalData,
           resolved,
           quantities.workers.value,
-          () => !!pensionBounds(),
+          // This preliminary payroll check leaves IT-221 line 5 open. Only
+          // collect local bills from the full New York comparison below.
+          () => !!pensionBounds(result => result),
           (variant, trial, workers) =>
-            calculateBar(
-              variant,
-              federalData,
-              data,
-              { ...quantities, workers: { status: "complete", value: workers } },
-              actual,
-              undefined,
-              { trial },
+            recordTrial(
+              calculateBar(
+                variant,
+                federalData,
+                data,
+                { ...quantities, workers: { status: "complete", value: workers } },
+                actual,
+                undefined,
+                { trial },
+              ),
             ),
         )
       : undefined;
@@ -337,6 +349,7 @@ function calculateBar(
   if (!sales) throw new Error("Default tax ledger must include the sales line");
   const eligibleGeneralSalesTax = salesDeduction(sales, data.year, actual);
   const inputs = { ...resolved, eligibleGeneralSalesTax };
+  const oregon = oregonPensionLocals(scenario, data, inputs);
   const local = lines.filter(line => line.category === "local-income");
   // Iowa's default school and EMS lines are priced for each candidate once line 18 is known.
   const iaProgram = iowaResidentProgram(data);
@@ -416,6 +429,7 @@ function calculateBar(
               return { status: "incomplete", gaps: [{ path: missing.id, reason: missing.reason }] };
           }
           const election = selectElection({
+            observeRoute: oregon?.observeRoute,
             scenario: variant,
             workers:
               jurisdiction === "US-NE" ? neMedicalWorkers(scenario, workers.value, jurisdictionInputs) : workers.value,
@@ -465,6 +479,38 @@ function calculateBar(
         gaps: [...incomeGaps, ...(incomeTax.status === "incomplete" ? incomeTax.gaps : [])],
       };
   }
+  function postLocal(
+    tax: ScoredElection["stateTaxes"][number],
+    include: (id: "county-income" | "city-income") => boolean,
+  ) {
+    const localReturn = tax.returnLines;
+    if (localReturn.countyIncomeTax !== undefined) {
+      for (const [id, amount] of [
+        ["county-income", localReturn.countyIncomeTax],
+        ["city-income", localReturn.cityIncomeTax],
+      ] as const) {
+        if (!include(id)) continue;
+        const estimates = tax.localEstimates;
+        const estimate = estimates?.[id];
+        if (estimates && !estimate) continue;
+        const index = lines.findIndex(line => line.id === id);
+        const assumption = estimate?.assumption ?? inputs.localAssumptions?.[id];
+        const rate = id === "county-income" ? inputs.countyEffectivePercentOfGross : inputs.cityEffectivePercentOfGross;
+        const evidence =
+          estimate?.evidence ?? (assumption && "evidence" in rate ? [...stateEvidence, rate.evidence] : stateEvidence);
+        lines[index] = {
+          kind: "tax",
+          category: "local-income",
+          id,
+          jurisdiction,
+          amount,
+          status: evidence.some(e => e.estimated) ? "estimated" : "calculated",
+          evidence,
+          ...(assumption && { assumption, householdLocal: true }),
+        };
+      }
+    }
+  }
   if (incomeTax.status === "complete") {
     const best = incomeTax.value;
     const surtax = best.iowaLocalTax;
@@ -493,32 +539,7 @@ function calculateBar(
         amount: -supplement.amount || 0,
         evidence: [supplement.evidence],
       });
-    const localReturn = best.stateTaxes[0].returnLines;
-    if (localReturn.countyIncomeTax !== undefined) {
-      for (const [id, amount] of [
-        ["county-income", localReturn.countyIncomeTax],
-        ["city-income", localReturn.cityIncomeTax],
-      ] as const) {
-        const estimates = best.stateTaxes[0].localEstimates;
-        const estimate = estimates?.[id];
-        if (estimates && !estimate) continue;
-        const index = lines.findIndex(line => line.id === id);
-        const assumption = estimate?.assumption ?? inputs.localAssumptions?.[id];
-        const rate = id === "county-income" ? inputs.countyEffectivePercentOfGross : inputs.cityEffectivePercentOfGross;
-        const evidence =
-          estimate?.evidence ?? (assumption && "evidence" in rate ? [...stateEvidence, rate.evidence] : stateEvidence);
-        lines[index] = {
-          kind: "tax",
-          category: "local-income",
-          id,
-          jurisdiction,
-          amount,
-          status: evidence.some(e => e.estimated) ? "estimated" : "calculated",
-          evidence,
-          ...(assumption && { assumption, householdLocal: true }),
-        };
-      }
-    }
+    postLocal(best.stateTaxes[0], () => true);
     const federalEvidence = programEvidence([federalData.incomeTax]);
     const salesEstimated =
       eligibleGeneralSalesTax.status === "available" && eligibleGeneralSalesTax.origin === "Default";
@@ -546,15 +567,55 @@ function calculateBar(
       ),
     );
   } else {
+    // A payroll trial can expose a separate visitor default (e.g. Iowa rent
+    // receipts). Let the usual-answer loop resolve and disclose it as normal.
+    if (defaults && payroll?.missing.length && incomeTax.gaps.every(g => g.path === "disabilityPayrollExempt"))
+      incomeTax = { status: "incomplete", gaps: [...incomeTax.gaps, ...payroll.missing] };
+    const fixed = payroll?.lines(incomeTax.gaps);
+    // No establishes that some sick pay was taxable. It leaves the amount
+    // unknown, so repeating the exemption question cannot settle the return.
+    if (
+      defaults &&
+      filingUnit.adults.some(a => a.disabilityLine1h && a.disabilityPayrollExempt === false) &&
+      !filingUnit.adults.some(a => a.disabilityLine1h && a.disabilityPayrollExempt === undefined)
+    )
+      incomeTax = {
+        status: "incomplete",
+        gaps: incomeTax.gaps.map(g =>
+          g.path === "disabilityPayrollExempt"
+            ? {
+                path: "taxableSickPay",
+                reason: "The amount of disability pay subject to payroll taxes is unknown (#696).",
+              }
+            : g,
+        ),
+      };
+    const known = oregon?.known(incomeTax.gaps);
+    const county = inputs.countyEffectivePercentOfGross;
+    const missingCounty =
+      jurisdiction === "US-OR" &&
+      county.status === "available" &&
+      county.origin === "Default" &&
+      !known?.county &&
+      oregonCountyMayApply(data, filingUnit);
     // These defaults depend on the failed election. Entered rates are independent wage payments.
     for (const [index, line] of lines.entries()) {
       const { id } = line;
       if (line.independentOfReturn) continue;
+      const priced = fixed?.find(l => l.id === id);
+      if (priced) {
+        lines[index] = priced;
+        continue;
+      }
       if (jurisdiction === "US-OR" && id === "city-income" && line.householdLocal && line.amount !== undefined) {
         lines[index] = oregonUnfinishedCityLine(line, data);
         continue;
       }
-      if (line.householdLocal || ((id === "county-income" || id === "city-income") && inputs.localAssumptions?.[id]))
+      if (
+        (missingCounty && id === "county-income") ||
+        line.householdLocal ||
+        ((id === "county-income" || id === "city-income") && inputs.localAssumptions?.[id])
+      )
         lines[index] = {
           kind: "tax",
           category: "local-income",
@@ -565,6 +626,8 @@ function calculateBar(
           reason: "Unavailable until the income tax return is complete.",
         };
     }
+    if (known) postLocal(known.tax, id => (id === "county-income" ? known.county : known.city));
+    if (fixed) lines.push(...fixed.filter(l => l.category === "refundable-credit"));
     // A failed Wisconsin assessment comparison leaves the entered gross bill
     // available to Home, but its net charge is unknown for the ledger.
     if (jurisdiction === "US-WI" && explicitGrossBill && inputs.annualOwnerTax.status === "available") {

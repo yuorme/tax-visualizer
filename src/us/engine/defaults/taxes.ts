@@ -277,7 +277,10 @@ export function calculateDefaultTaxes({
       ),
     ),
     line(
-      { ...identity("county-income", "local-income"), ...(countyFee && { householdLocal: true }) },
+      {
+        ...identity("county-income", "local-income"),
+        ...(countyFee && { householdLocal: true, independentOfReturn: true }),
+      },
       inputs.inCountyTax?.tax ??
         ohioLocalReturn(scenario, data, quantities, "district", undefined, inputs.ohExemptPensionIds) ??
         countyFee ??
@@ -290,7 +293,7 @@ export function calculateDefaultTaxes({
       {
         ...identity("city-income", "local-income"),
         ...((cityFee || coFee || orCityDefault) && { householdLocal: true }),
-        ...(coFee && { independentOfReturn: true }),
+        ...((cityFee || coFee) && { independentOfReturn: true }),
       },
       inputs.miCityTax?.tax ??
         michiganCityTax({ scenario, data, quantities, inputs })?.tax ??

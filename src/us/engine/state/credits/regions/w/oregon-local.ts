@@ -2,7 +2,7 @@ import type { FilingUnit } from "../../../../../contracts/household.ts";
 import type { StateIncomeTax, StateTaxBase, TaxLine, WorkerWageBases } from "../../../../../contracts/stages.ts";
 import type { Evidence } from "../../../../../contracts/values.ts";
 import type { JurisdictionData } from "../../../../../data/schema.ts";
-import type { Fields } from "../../../../federal/parameters.ts";
+import { covered, type Fields } from "../../../../federal/parameters.ts";
 import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
 import { calculateFederalSubtraction } from "../../../federal-deduction/index.ts";
 import { roundShare } from "../../../federal-deduction/rounding.ts";
@@ -41,6 +41,22 @@ function collectEvidence(entries: readonly unknown[]): Evidence[] {
 function oregonBaseRule(data: JurisdictionData) {
   const set = data.incomeTax.base;
   return set.status === "available" ? set.programs.find(p => p.program === "or-resident-base-v2") : undefined;
+}
+
+/** Even a missing deduction cannot push taxable wages above gross pay.
+ * Oregon removes the taxable benefits and both parts of each pension. */
+export function oregonCountyMayApply(data: JurisdictionData, unit: FilingUnit) {
+  const params = oregonBaseRule(data)?.params["or-resident-local-v1"];
+  if (!params) return false;
+  const wages = decimalSum(...unit.adults.map(a => a.grossAnnualWages));
+  const status = unit.filingStatus === "single" ? "single" : "joint";
+  const possible = covered(() => {
+    const rule = group(params, "or-resident-local-v1");
+    return ["metro-threshold", "preschool-threshold"].some(
+      key => wages > number(group(rule[key], key), status, "USD/year"),
+    );
+  });
+  return possible.status === "incomplete" || possible.value;
 }
 
 function eugenePayroll(

@@ -47,6 +47,15 @@ export function westGrossBill(data: JurisdictionData, unit: FilingUnit, inputs: 
   if (program && unit.adults.some(a => a.age >= number(program.params, "transfer-age", "years"))) return bill;
 }
 
+export function missingOregonService(a: FilingUnit["adults"][number]) {
+  return (
+    a.orPension === "federal" &&
+    a.annualQualifyingPension &&
+    a.orPriorService !== 0 &&
+    (a.orPriorService === undefined || !a.orTotalService)
+  );
+}
+
 // A filed election holds federal lines fixed. Household pricing also recomputes preliminary
 // withholding, Schedule A and the winning deduction. Both must compare signed results after credits.
 export function priceWestReturn<T>(
@@ -61,15 +70,7 @@ export function priceWestReturn<T>(
   const { adults } = unit;
   const pension =
     !inputs.ordinaryPrivatePension && adults.some(a => a.annualQualifyingPension && !westPensionType(a, jurisdiction));
-  const service =
-    jurisdiction === "US-OR" &&
-    adults.some(
-      a =>
-        a.orPension === "federal" &&
-        a.annualQualifyingPension &&
-        a.orPriorService !== 0 &&
-        (a.orPriorService === undefined || !a.orTotalService),
-    );
+  const service = jurisdiction === "US-OR" && adults.find(missingOregonService);
   const bill = westGrossBill(data, unit, inputs);
   const common: JurisdictionInputs = {
     ...inputs,
@@ -97,7 +98,10 @@ export function priceWestReturn<T>(
     if (high - low > materiality.annualTaxUsd + 1e-8) return { status: "incomplete", gaps };
   }
   const classification = { path: "annualQualifyingPension", reason: "Identify the pension classification (#696)" };
-  const prior = { path: "orPriorService", reason: "Enter pre-October 1991 and total service for Oregon (#696)" };
+  const prior =
+    service && service.orPriorService !== undefined
+      ? { path: "orTotalService", reason: "Enter total federal service for Oregon (#696)" }
+      : { path: "orPriorService", reason: "Enter pre-October 1991 service for Oregon (#696)" };
   if (pension) variants.push({ ...minimum, pensionFullyExempt: true });
   if (gap || pension || service)
     variants.push(...variants.map(v => ({ ...v, westRetirementBound: "maximum" as const })));
@@ -183,11 +187,12 @@ export function priceWestReturn<T>(
       split("orMedicalFraction", middle.value, last.value)
     );
   }
-  const uncertainty = pension ? classification : service ? prior : gap;
+  const other = gap?.path === "orPriorService" ? prior : gap;
+  const uncertainty = pension ? classification : service ? prior : other;
   for (const v of variants.slice(1)) {
     const result = compare(
       v,
-      v.pensionFullyExempt || v.orPensionCase ? (pension ? classification : prior) : (gap ?? prior),
+      v.pensionFullyExempt || v.orPensionCase ? (pension ? classification : prior) : (other ?? prior),
     );
     if (result) return result;
   }

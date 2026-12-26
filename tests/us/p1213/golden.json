@@ -1,0 +1,15 @@
+{
+  "KY": { "county": 3314.535783902, "city": 1461.943973824, "subtotal": 28176.48, "cityOverride": 29714.54 },
+  "OR": { "county": 1271.43, "city": 62.6, "subtotal": 19448.75 },
+  "oregonRounding": [
+    { "wages": 127943, "county": 0, "city": 30.96, "subtotal": 10732.92 },
+    { "wages": 127944, "county": 0.19, "city": 30.96, "subtotal": 10733.19 },
+    { "wages": 130960, "county": 8.95, "city": 31.51, "subtotal": 10994.35 }
+  ],
+  "nyRefund": { "county": 0, "city": 0, "subtotal": 843.82 },
+  "payroll": [
+    { "state": "US-IA", "wages": 74000, "county": 0.43, "city": 72.36, "subtotal": 5733.79 },
+    { "state": "US-MD", "wages": 29000, "county": 648.41, "city": 68.14, "subtotal": 2935.05 },
+    { "state": "US-NY", "wages": 57328, "county": 0, "city": 714.84, "subtotal": 5379.29 }
+  ]
+}

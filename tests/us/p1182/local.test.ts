@@ -6,6 +6,7 @@ import { workerLevyTax, workerOccupationalTax } from "../../../src/us/engine/def
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { wageComparison } from "../../../src/us/ui/wages/estimate.ts";
 import { child, household, near, year } from "../p414-south-central/production.ts";
+import known from "../p1213/golden.json" with { type: "json" };
 import golden from "./golden.json" with { type: "json" };
 
 const ky = year.jurisdictions.find(j => j.jurisdiction === "US-KY");
@@ -277,17 +278,18 @@ test("KY combines both blank pension exemptions before applying the $15 annual l
       assert.match(JSON.stringify(tax.gaps), /pension/i);
       // Two workers below the Social Security ceiling. Joint wages trigger Additional Medicare Tax.
       assert.equal(tax.lines.find(l => l.id === "federal-additional-medicare")?.amount, 50000 * 0.009);
-      assert.equal(tax.knownTaxSubtotal, 23400);
+      near(tax.knownTaxSubtotal, 23400 + known.KY.county + known.KY.city, "known default bills");
       for (const id of ["county-income", "city-income"]) {
         const bill: TaxLine | undefined = tax.lines.find(l => l.id === id);
-        assert.equal(bill?.status, "missing");
+        assert.equal(bill?.status, "estimated");
         assert.equal(bill?.householdLocal, true);
-        assert.equal(bill?.amount, undefined);
+        assert.equal(bill?.independentOfReturn, true);
+        near(bill?.amount, id === "county-income" ? known.KY.county : known.KY.city, id);
       }
       s.homeOverrides = { home: "US-KY", year: 2026, cityEffectivePercentOfGross: 1 };
       const mixed = price(s).tax;
       assert.equal(mixed.status, "incomplete");
-      assert.equal(mixed.knownTaxSubtotal, 26400);
+      near(mixed.knownTaxSubtotal, 26400 + known.KY.county, "known county and entered city");
       assert.equal(mixed.lines.find(l => l.id === "city-income")?.amount, 3000);
     } else {
       assert.equal(tax.status, "complete");

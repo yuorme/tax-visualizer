@@ -55,6 +55,8 @@ import { isSplitCandidates, type SplitCandidates } from "./split-candidates.ts";
 import { columnScheduleTax, SplitRecord } from "./split-scan.ts";
 
 interface Inputs extends Omit<StateContext, "elections" | "filingUnit"> {
+  /** Include losing routes when checking whether a missing answer can change local taxes. */
+  observeRoute?: (election: ScoredElection) => void;
   scenario: UsScenario;
   federalData: FederalData;
   eligibleGeneralSalesTax: ResolvedInput<"USD/year">;
@@ -743,6 +745,7 @@ function bestElection(inputs: ElectionInputs, stateRoutes?: ScoredElection[]) {
       if (result.status === "incomplete") {
         for (const gap of result.gaps) if (gap.path !== "elections.state") gaps.set(JSON.stringify(gap), gap);
       } else {
+        inputs.observeRoute?.(result.value);
         inputs.jurisdictionInputs.moAudit?.routes?.push(result.value);
         if (federal === "standard") stateRoutes?.push(result.value);
         const current = byFederal[federal];
