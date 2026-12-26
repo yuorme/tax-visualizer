@@ -1251,6 +1251,10 @@ export function fieldsFor(
         s.nhHomesteadRelief ??= {};
         return s.nhHomesteadRelief;
       };
+      const clearEmptyParcel = () => {
+        if (s.nhHomesteadRelief && Object.values(s.nhHomesteadRelief).every(v => v === undefined))
+          delete s.nhHomesteadRelief;
+      };
       const emptyOrigin = nhDp8.incomplete ? "Required" : "Optional";
       const matchedTown =
         parcel?.equalizationRatio !== undefined && parcel?.stateEducationTaxPerThousand !== undefined
@@ -1283,6 +1287,7 @@ export function fieldsFor(
             delete target.town;
             delete target.equalizationRatio;
             delete target.stateEducationTaxPerThousand;
+            clearEmptyParcel();
             return;
           }
           if (raw === "custom") return;
@@ -1322,6 +1327,7 @@ export function fieldsFor(
           if (!raw) {
             if (s.nhHomesteadRelief || (s.home === "US-NH" && s.homeOverrides?.nhHomesteadRelief))
               delete editParcel().assessedValueAfterExemptions;
+            clearEmptyParcel();
             return;
           }
           const value = parseCents(raw, "NH DP-8 net assessed value", "nhDp8Assessment");
@@ -1341,6 +1347,7 @@ export function fieldsFor(
           if (!raw) {
             if (s.nhHomesteadRelief || (s.home === "US-NH" && s.homeOverrides?.nhHomesteadRelief))
               delete editParcel().qualifyingHomesteadPercent;
+            clearEmptyParcel();
             return;
           }
           const value = Number(raw);

@@ -29,6 +29,7 @@ import {
   seniorHouseholdProgram,
 } from "./household/senior-property.ts";
 import { type AssumedAnswer, withUsualAnswers } from "./household/usual-answers.ts";
+import { type VisitorScenario, visitor } from "./household/visitor-answers.ts";
 import { calculateEmployeePayroll } from "./payroll/index.ts";
 import { lakeGap, pensionGap, unknownIndianaPension } from "./state/base/regions/mw/indiana.ts";
 import { oregonUnfinishedCityLine } from "./state/credits/regions/w/oregon-local.ts";
@@ -229,6 +230,11 @@ function calculateBar(
           filingUnit.adults.some(a => a.age >= number(seniorProgram.params, "transfer-age", "years")))
       : filingUnit.adults.some(a => a.age > freezeAge);
   const raw = resolveJurisdictionInputs({ scenario, quantities, data });
+  const defaults = (scenario as VisitorScenario)[visitor];
+  if (defaults) {
+    Object.assign(raw, defaults.inputs, { visitorDefaults: defaults.paths });
+    if (jurisdiction === "US-OK") raw.observedClaims = new Set();
+  }
   // Receipt and refund history alone leave the example household's other assumptions intact.
   const {
     federalEitcReceived = filingUnit.ksFederalEitcReceived,
@@ -237,7 +243,10 @@ function calculateBar(
     ...ksFacts
   } = ksHomestead ?? {};
   if (ksHomestead && Object.values(ksFacts).some(value => value !== undefined)) {
-    raw.ksHomestead = Object.fromEntries(Object.entries(ksFacts).filter(([, value]) => value !== undefined));
+    raw.ksHomestead = {
+      ...raw.ksHomestead,
+      ...Object.fromEntries(Object.entries(ksFacts).filter(([, value]) => value !== undefined)),
+    };
     const advance = ksFacts.refundAdvance;
     const bill = raw.annualOwnerTax;
     if (advance && scenario.tenure === "owner" && !raw.propertyReliefAlreadyIncluded && bill.status === "available") {
@@ -348,7 +357,7 @@ function calculateBar(
       )
         throw lakeGap();
     }
-    if (seniorProgram) return checkSeniorRebates(scenario, data, seniorProgram);
+    if (seniorProgram) return checkSeniorRebates(scenario, data, seniorProgram, defaults?.paths);
     if (!senior || jurisdiction === "US-ND") return;
     if (jurisdiction === "US-IN" && !filingUnit.adults.some(a => a.annualQualifyingPension)) return;
     throw new CoverageError(
@@ -676,19 +685,19 @@ export function calculateHousehold(
     home: scenario.home,
     quantities,
     results: data.jurisdictions.map(column => {
-      const price = (variant: UsScenario) =>
+      const price = (variant: VisitorScenario) =>
         calculateBar(
           variant,
           data.federal,
           column,
-          quantities,
+          variant[visitor] ? { ...quantities, ...variant[visitor].quantities } : quantities,
           column.jurisdiction === scenario.home ? actual : undefined,
           column.jurisdiction === "US-KS" ? ksClaim : undefined,
         );
-      const visitor = options.typicalSeniorHomes?.includes(column.jurisdiction);
+      const published = options.typicalSeniorHomes?.includes(column.jurisdiction);
       const result = options.requireExplicitAnswers
         ? price(scenario)
-        : withUsualAnswers(scenario, column, price, visitor ? quantities : undefined);
+        : withUsualAnswers(scenario, column, price, published ? quantities : undefined);
       return { ...result, healthCost };
     }),
   };

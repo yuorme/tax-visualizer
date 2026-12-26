@@ -31,7 +31,7 @@ export function disclosure(control: string, label: string, effective: string, to
 
 type Result = Omit<HouseholdJurisdictionResult, "healthCost">;
 type Adult = FilingUnit["adults"][number];
-const pensionTypes: Partial<Record<Jurisdiction, keyof Adult>> = {
+export const pensionTypes: Partial<Record<Jurisdiction, keyof Adult>> = {
   "US-AL": "alPension",
   "US-AR": "arPension",
   "US-AZ": "azPension",
@@ -93,6 +93,25 @@ export function seniorAnswers(
     incomeTax.status === "complete" && incomeTax.value.stateTaxes.some(t => t.returnLines[`credit:${id}:applied`] > 0);
   const bill = j.annualOwnerTax;
   const owner = s.tenure === "owner";
+  if (j.observedClaims) {
+    const sales = j.observedClaims.has("538-S");
+    const property = j.observedClaims.has("538-H");
+    if (sales) {
+      blank("okSalesClaim", "Oklahoma 538-S eligibility", "Ordinary claim", "Household");
+      dependents.forEach((d, i) => {
+        if (d.eligibleSsn && section24Dependent(d) && d.okSalesResident === undefined)
+          add(`okSalesResident-${i + 1}`, `Dependent ${i + 1} Oklahoma full-year residence`, "Yes", "Household");
+      });
+    }
+    if (property) blank("okPropertyClaim", "Oklahoma 538-H eligibility", "Qualifying owner", "Household");
+    if (sales || property) {
+      blank("okOtherReceipts", "Oklahoma other receipts (USD)", "$0", "Household");
+      if (u.okEitcReceived?.federal === undefined)
+        add("okReceived-federal", "Federal EITC received (USD)", "$0", "Household");
+      if (u.okEitcReceived?.oklahoma === undefined)
+        add("okReceived-oklahoma", "Oklahoma EITC received (USD)", "$0", "Household");
+    }
+  }
   if (!owner && state !== "US-ID" && state !== "US-HI") return answers;
   const payment = bill.status === "available" ? dollars(bill.value) : undefined;
   if (state === "US-PA" && payment && j.pa1000?.qualifyingPropertyTaxPaid === undefined)
@@ -235,26 +254,6 @@ export function seniorAnswers(
           "Federal adjusted gross income less taxable benefits",
           "Retirement",
         );
-      break;
-    }
-    case "US-OK": {
-      const sales = applied("ok-sales-relief");
-      const property = applied("ok-property-refund");
-      if (sales) {
-        blank("okSalesClaim", "Oklahoma 538-S eligibility", "Ordinary claim", "Household");
-        dependents.forEach((d, i) => {
-          if (d.eligibleSsn && section24Dependent(d) && d.okSalesResident === undefined)
-            add(`okSalesResident-${i + 1}`, `Dependent ${i + 1} Oklahoma full-year residence`, "Yes", "Household");
-        });
-      }
-      if (property) blank("okPropertyClaim", "Oklahoma 538-H eligibility", "Qualifying owner", "Household");
-      if (sales || property) {
-        blank("okOtherReceipts", "Oklahoma other receipts (USD)", "$0", "Household");
-        if (u.okEitcReceived?.federal === undefined)
-          add("okReceived-federal", "Federal EITC received (USD)", "$0", "Household");
-        if (u.okEitcReceived?.oklahoma === undefined)
-          add("okReceived-oklahoma", "Oklahoma EITC received (USD)", "$0", "Household");
-      }
       break;
     }
     case "US-PA":

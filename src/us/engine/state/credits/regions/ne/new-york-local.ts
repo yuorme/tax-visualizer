@@ -72,7 +72,8 @@ function cityBill(input: CreditInput, params: Fields, care: number) {
   const unknown = eligible && agi > limit && agi - Math.round(possibleDistributions(input.filingUnit.adults)) <= limit;
   // Line 69 never changes withholding or an election. Even the smaller
   // weighted fixed credit alone exceeds the annual materiality limit.
-  if (unknown) throw new CoverageError(schoolGap.path, schoolGap.reason);
+  if (unknown && !input.jurisdictionInputs.visitorDefaults?.has("annualQualifyingPension"))
+    throw new CoverageError(schoolGap.path, schoolGap.reason);
   const fixed = eligible && agi <= limit ? number(schedule, "fixed", "USD/year") : 0;
   const band = brackets.findLast(row => income > number(row, "from", "USD/year"));
   const tax =

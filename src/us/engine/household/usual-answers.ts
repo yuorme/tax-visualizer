@@ -14,6 +14,7 @@ import { number } from "../federal/parameters.ts";
 import type { HouseholdJurisdictionResult } from "../household.ts";
 import { type AssumedAnswer, disclosure, seniorAnswers } from "./senior-answers.ts";
 import { resolveSeniorProperty, seniorHouseholdProgram } from "./senior-property.ts";
+import { answerVisitorGaps, type VisitorScenario, visitorPensions } from "./visitor-answers.ts";
 
 export type { AssumedAnswer } from "./senior-answers.ts";
 
@@ -201,13 +202,14 @@ function homeAnswer(scenario: UsScenario, result: Result): AssumedAnswer {
 /** Retry only a blocked column. Each pass fills a new blank, including a second
  * question exposed by the first (WV). Never change the saved or shared unit. */
 export function withUsualAnswers(
-  scenario: OwnerScenario,
+  scenario: VisitorScenario,
   data: JurisdictionData,
   price: (s: OwnerScenario) => Result,
   visitorQuantities?: SharedHouseholdQuantities,
 ): Result {
-  let result = price(scenario);
   const answers: AssumedAnswer[] = [];
+  if (visitorQuantities) scenario = visitorPensions(scenario, data.jurisdiction, answers);
+  let result = price(scenario);
   let usedHome = false;
   while (result.incomeTax.status === "incomplete") {
     const { gaps } = result.incomeTax;
@@ -218,11 +220,16 @@ export function withUsualAnswers(
       scenario = { ...scenario, filingUnit };
     }
     if (answers.length === before) {
-      if (!visitorQuantities || usedHome) break;
-      const estimate = ownerEstimate(scenario, data, visitorQuantities, result);
-      if (!estimate) break;
-      scenario = estimate;
-      usedHome = true;
+      if (!visitorQuantities) break;
+      const estimate = !usedHome && ownerEstimate(scenario, data, visitorQuantities, result);
+      if (estimate) {
+        scenario = estimate;
+        usedHome = true;
+      } else {
+        const next = answerVisitorGaps(scenario, result, visitorQuantities, answers);
+        if (!next) break;
+        scenario = next;
+      }
     }
     result = price(scenario);
   }
@@ -232,7 +239,7 @@ export function withUsualAnswers(
     scenario.seniorResidence &&
     (scenario.filingUnit.adults.some(outsideWorkingAgeCoverage) ||
       (result.jurisdiction === "US-HI" && scenario.filingUnit.dependents.length > 0));
-  if (visitorQuantities && (usedHome || parcel || saved)) {
+  if (visitorQuantities && (usedHome || parcel || saved || result.inputs.observedClaims?.size)) {
     const claims = seniorAnswers(scenario, data, result, visitorQuantities);
     if ((usedHome || parcel) && result.inputs.annualOwnerTax.status === "available") {
       const answer = homeAnswer(scenario, result);
@@ -257,7 +264,16 @@ export function withUsualAnswers(
           q.supply(scenario, claims, data);
       }
     }
-    answers.push(...claims);
+    for (const a of claims) {
+      if (a.control && answers.some(previous => previous.control === a.control)) continue;
+      if (
+        result.jurisdiction === "US-MO" &&
+        a.effective === "Ordinary private pension" &&
+        answers.some(previous => previous.effective === a.effective)
+      )
+        continue;
+      answers.push(a);
+    }
   }
   if (!answers.length) return result;
   const line = result.tax.lines.find(l => l.id === "state-income");
