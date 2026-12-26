@@ -3,7 +3,7 @@ import { loadYear } from "../../../src/us/data/load.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { profileScenario } from "../../../src/us/publication/check.ts";
 import { loadProfiles } from "../../../src/us/publication/load.ts";
-import { dcTotal } from "./finish-edits.mjs";
+import { dcTotal, visibleTotal } from "./finish-edits.mjs";
 
 const file = new URL("../../../dist/index.html", import.meta.url).href;
 const year = loadYear(2026);
@@ -27,7 +27,7 @@ export async function exerciseDcCare(page) {
   const result = page.locator("#us-local-home");
   const amount = page.locator("#us-results:not([data-busy]) #us-home-total:not(:empty)");
   const group = n => page.getByRole("group", { name: `DC’s child care credit: child ${n}` });
-  const settled = () => amount.waitFor();
+  const settled = () => visibleTotal(page);
   async function open(url) {
     await page.goto("about:blank");
     await page.goto(url);

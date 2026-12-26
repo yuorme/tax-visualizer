@@ -12,6 +12,7 @@ import {
   countryLinkSpecs,
   discoverCountryLinkFiles,
   e2eFeatureShardNames,
+  householdContextsFor,
   measureE2eTimings,
   planBrowserJobs,
   planE2eShards,
@@ -39,19 +40,20 @@ test("the original standalone browser specs remain in the disk inventory", () =>
 });
 
 const topicSpec = "tests/us/p9c/edit-topics.mjs";
+const householdSpec = "tests/us/p9b/edit-household.mjs";
 
 // Expand the original standalone invocation independently of the scheduler and its timing data.
 function expectedCommands(files: readonly string[]) {
   return files
     .flatMap(file =>
-      file === topicSpec
+      file === topicSpec || file === householdSpec
         ? ["375", "430", "1280"].flatMap(width => ["light", "dark"].map(theme => [file, width, theme]))
         : [[file]],
     )
     .sort();
 }
 
-test("every standalone spec, topic width and theme is registered and assigned to exactly one shard", () => {
+test("every standalone spec, editor width and theme is registered and assigned to exactly one shard", () => {
   assertCountryLinkInventory();
   const plan = planE2eShards();
   assert.deepEqual(
@@ -75,6 +77,32 @@ test("every standalone spec, topic width and theme is registered and assigned to
   assert.deepEqual(plan, planE2eShards([...countryLinkSpecs].toReversed()));
 });
 
+test("household commands cover the original six contexts exactly once and still accept screenshot flags", () => {
+  const originals = [375, 430, 1280].flatMap(width => ["light", "dark"].map(colorScheme => ({ width, colorScheme })));
+  assert.deepEqual(householdContextsFor([]), originals);
+  for (const width of [375, 430, 1280]) {
+    assert.deepEqual(
+      householdContextsFor([String(width)]),
+      originals.filter(context => context.width === width),
+    );
+  }
+  for (const flag of ["--screenshots", "--maine-screenshots", "--nh-screenshots"]) {
+    assert.deepEqual(householdContextsFor([flag]), originals);
+    assert.deepEqual(householdContextsFor(["375", flag, "dark"]), [originals[1]]);
+  }
+  for (const args of [["--unknown"], ["375", ""], ["320"], ["430", "light", "dark"]])
+    assert.throws(() => householdContextsFor(args), /Expected/);
+  for (const scope of ["us", "ca", "shared"]) {
+    const parts = planBrowserJobs(scope).flatMap(job => job.commands.filter(([spec]) => spec === householdSpec));
+    assert.equal(parts.length, 6);
+    for (const { width, colorScheme } of originals) {
+      const matching = parts.filter(([, w, theme]) => w === String(width) && theme === colorScheme);
+      assert.equal(matching.length, 1, `${scope} ${width} ${colorScheme}`);
+      assert.deepEqual(householdContextsFor(matching[0].slice(1)), [{ width, colorScheme }]);
+    }
+  }
+});
+
 type Env = Record<string, string>;
 interface Step {
   if?: string;
@@ -96,7 +124,7 @@ const workflow = parse(readFileSync(new URL("../.github/workflows/ci.yml", impor
 
 // YAML parsing expands the shared step aliases. Count every reference, even when the
 // parsed objects are identical. Reject unsupported execution paths instead of ignoring them.
-const browserJobs = [...e2eFeatureShardNames, "e2e-desktop", "e2e-responsive"];
+const browserJobs = [...e2eFeatureShardNames];
 const stepCounts = new Map([
   ["scope", 4],
   ["docs", 3],
@@ -222,13 +250,7 @@ function assertWorkflow({ jobs, env }: typeof workflow, npmScripts = scripts, wo
         assert.equal(run, `npm run e2e:country-links -- "${id}" "shared"`, id);
         assert.equal(resolved, `node scripts/e2e-shards.ts "${id}" "shared"`, id);
         assert.ok(browserJobs.includes(id), `unexpected browser job ${id}`);
-        assert.equal(
-          job.if,
-          id.startsWith("e2e-features-")
-            ? "needs.scope.outputs.scope != 'docs'"
-            : "needs.scope.outputs.scope == 'ca' || needs.scope.outputs.scope == 'shared'",
-          id,
-        );
+        assert.equal(job.if, "needs.scope.outputs.scope != 'docs'", id);
         invocations.push({ id, condition: job.if });
       }
     }
@@ -245,7 +267,7 @@ function assertWorkflow({ jobs, env }: typeof workflow, npmScripts = scripts, wo
       .map(({ id }) => id)
       .sort();
     const full = scope === "ca" || scope === "shared";
-    assert.deepEqual(active, scope === "docs" ? [] : (full ? browserJobs : e2eFeatureShardNames).toSorted(), scope);
+    assert.deepEqual(active, scope === "docs" ? [] : browserJobs.toSorted(), scope);
     const plan = scope === "docs" ? [] : planBrowserJobs(scope);
     assert.deepEqual(plan.map(job => job.name).sort(), active, scope);
     const smoke = full
@@ -517,18 +539,22 @@ test("measureE2eTimings writes atomically on success and preserves previous timi
   assert.deepEqual(readdirSync(root), ["timings.json"]);
 });
 
-test("all application scopes keep the original job assignments and command order", () => {
-  const original = planE2eShards();
-  assert.deepEqual(planBrowserJobs("us"), original);
+test("all ten jobs take features and reserve smoke time in the original jobs and order for full runs", () => {
+  assert.deepEqual(planBrowserJobs("us"), planE2eShards());
+  const timings = readE2eTimings();
+  const total = [...timings.values()].reduce((sum, seconds) => sum + seconds, 0);
+  const smoke = "tests/e2e/smoke.mjs";
   for (const scope of ["ca", "shared"]) {
-    assert.deepEqual(planBrowserJobs(scope), [
-      ...original,
-      { name: "e2e-desktop", commands: [["tests/e2e/smoke.mjs", "--shard", "desktop"]] },
-      {
-        name: "e2e-responsive",
-        commands: ["features", "responsive"].map(name => ["tests/e2e/smoke.mjs", "--shard", name]),
-      },
-    ]);
+    const jobs = planBrowserJobs(scope);
+    assert.equal(jobs.length, 10);
+    assert.deepEqual(jobs.find(job => job.name === "e2e-desktop")?.commands[0], [smoke, "--shard", "desktop"]);
+    assert.deepEqual(
+      jobs.find(job => job.name === "e2e-responsive")?.commands.slice(0, 2),
+      ["features", "responsive"].map(name => [smoke, "--shard", name]),
+    );
+    assert.ok(jobs.every(job => job.commands.some(([spec]) => spec !== smoke)));
+    const seconds = jobs.reduce((sum, job) => sum + job.estimatedSeconds, 0);
+    assert.ok(Math.abs(seconds - total - 262 - 44.9 - 211.1) < 1e-6);
   }
 });
 

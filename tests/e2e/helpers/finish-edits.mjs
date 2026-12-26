@@ -27,6 +27,7 @@ export function observeDc(page) {
 }
 
 export async function dcTotal(page) {
+  await waitForResult(page, homeTotal);
   assert.equal(await page.textContent(homeTotal), "No total yet");
   const draft = JSON.parse(new URLSearchParams(new URL(page.url()).hash.slice(1)).get("draft"));
   assert.equal(draft.home, "US-DC");
@@ -49,7 +50,9 @@ export function finishEdits(page) {
     locator.fill = async function (...args) {
       await this.typeOnly(...args);
       await this.blur();
-      await this.page().locator("#us-results[data-busy]").waitFor({ state: "detached" });
+      const page = this.page();
+      await page.waitForFunction(() => !document.querySelector("#us-results[data-busy]"));
+      await page.locator("#us-results[data-busy]").waitFor({ state: "detached" });
     };
   }
   page.fill = (selector, ...args) => page.locator(selector).fill(...args);
@@ -58,7 +61,16 @@ export function finishEdits(page) {
 /** A finished calculation keeps the preceding totals on screen until the worker replies. */
 export const homeTotal = "#us-results:not([data-busy]) #us-home-total:not(:empty)";
 export const awayTotal = "#us-results:not([data-busy]) #us-away-total:not(:empty)";
-export const settled = page => page.locator(homeTotal).waitFor({ state: "attached" });
+
+// Locator retries can sleep for half a second after the worker finishes. Poll the DOM on animation
+// frames first, then keep Playwright's strict locator check with the original state.
+export const waitForResult = (page, selector) => page.waitForFunction(css => !!document.querySelector(css), selector);
+async function waitForTotal(page, selector, state) {
+  await waitForResult(page, selector);
+  await page.locator(selector).waitFor({ state });
+}
+export const settled = page => waitForTotal(page, homeTotal, "attached");
+export const visibleTotal = (page, selector = homeTotal) => waitForTotal(page, selector, "visible");
 
 export async function more(page, open = true) {
   const fold = page.locator("#us-rare");

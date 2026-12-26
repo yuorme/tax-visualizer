@@ -336,3 +336,19 @@ test("the coverage guard rejects files outside the test suite and empty shards",
   assert.throws(() => assertShardCoverage(["a"], [["a", "b"]]), /Unexpected or duplicate Node test file: b/);
   assert.throws(() => assertShardCoverage(["a", "b"], [["a", "b"], []]), /Empty Node test shard/);
 });
+
+test("committed timings are sorted and keep each scope balanced across all shards", () => {
+  const timings = readTimings();
+  const keys = [...timings.keys()];
+  assert.deepEqual(keys, keys.toSorted(), "scripts/test-shard-timings.json keys should be sorted");
+  const unmeasured = [...timings.values()].reduce((sum, s) => sum + s, 0) / timings.size;
+  for (const scope of ["shared", "us", "ca"]) {
+    const files = discoverTests(process.cwd(), scope);
+    const plan = planShards(files, timings);
+    assert.equal(plan.length, shardNames.length, scope);
+    const estimates = plan.map(shard => shard.estimatedSeconds);
+    const spread = Math.max(...estimates) - Math.min(...estimates);
+    // LPT greedy scheduling keeps the spread within the mean unmeasured weight (and < 1s when all files are timed).
+    assert.ok(spread <= unmeasured, `${scope} shard spread ${spread.toFixed(1)}s exceeded ${unmeasured.toFixed(1)}s`);
+  }
+});
