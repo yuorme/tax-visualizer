@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { globSync, mkdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
+import { householdContextsFor } from "../../../scripts/e2e-shards.ts";
 import {
   addChild,
   assumptions,
@@ -551,10 +552,11 @@ async function householdLocalRows(page, open, fits) {
   assert.equal(await page.locator("#us-local-home p").first().textContent(), "Known yearly tax subtotal: $6,885");
 }
 
+const contexts = householdContextsFor(process.argv.slice(2));
 const browser = await chromium.launch();
 try {
-  for (const width of [375, 430, 1280]) {
-    for (const colorScheme of ["light", "dark"]) {
+  for (const [width, themes] of Map.groupBy(contexts, context => context.width)) {
+    for (const { colorScheme } of themes) {
       const context = await browser.newContext({ viewport: { width, height: 850 }, colorScheme, offline: true });
       const page = await context.newPage();
       page.setDefaultTimeout(5000);
@@ -1235,7 +1237,7 @@ try {
     }
   }
   console.log(
-    "US wage edits, worker totals, coverage, validation and share links passed offline at three widths in both themes.",
+    `US wage edits, worker totals, coverage, validation and share links passed offline in ${contexts.length} contexts.`,
   );
 } finally {
   await browser.close();
