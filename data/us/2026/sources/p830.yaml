@@ -1,0 +1,14 @@
+p830-id-credit:
+  label: Idaho Code 63-3025D, resident payments for older family members
+  publisher: Idaho Legislature
+  url: https://legislature.idaho.gov/statutesrules/idstat/Title63/T63CH30/SECT63-3025D/
+  vintage: "2026"
+  retrievedOn: "2026-12-26"
+  publicationStatus: final
+p830-id-deduction:
+  label: Idaho Code 63-3022E, alternative household deduction
+  publisher: Idaho Legislature
+  url: https://legislature.idaho.gov/statutesrules/idstat/Title63/T63CH30/SECT63-3022E/
+  vintage: "2026"
+  retrievedOn: "2026-12-26"
+  publicationStatus: final
