@@ -98,6 +98,7 @@ const isMoney = (f: TopicField) => /\(USD\)/.test(f.label);
 const grouped = (text: string) => (/^\d{4,}$/.test(text) ? Number(text).toLocaleString("en-US") : text);
 const ungrouped = (text: string) => (/^\d{1,3}(?:,\d{3})+(?:\.\d*)?$/.test(text) ? text.replaceAll(",", "") : text);
 function unitOf(f: TopicField) {
+  if (f.id.startsWith("nmFee-")) return "a day";
   if (f.id === "litresPer100Km") return "mpg";
   if (f.id === "annualMiles") return "a year";
   if (f.id === "gallons") return "gallons a year";
@@ -261,6 +262,7 @@ export function topicEditor(
         if (box instanceof HTMLInputElement || box instanceof HTMLSelectElement) box.value = "";
       }
       update(control);
+      (document.getElementById(`us-topic-${id}`) ?? control).focus();
     };
     if (control instanceof HTMLInputElement) {
       control.type = "text";
@@ -302,7 +304,7 @@ export function topicEditor(
     // Keep the blank option so that an explicit answer matching an assumption can still be given or reset.
     const blank = /^(?:|Unknown|Unclassified|Unconfirmed)$/.test(f.emptyChoice ?? f.effective)
       ? "Not answered"
-      : `${f.id.startsWith("orWbfMethod") ? "" : "Assumed: "}${choiceOf(f.id, (f.emptyChoice ?? f.effective).replace(/ assumed$/, ""))}`;
+      : `${f.id === "tenure" || f.id.startsWith("orWbfMethod") ? "" : "Assumed: "}${choiceOf(f.id, (f.emptyChoice ?? f.effective).replace(/ assumed$/, ""))}`;
     syncOptions(control, [["", blank], ...choices]);
   }
 
@@ -757,10 +759,7 @@ export function topicEditor(
     return half ? { text: part === "Gross" ? half.gross : half.taxable } : undefined;
   }
 
-  /**
-   * The calculator takes a benefit only with its taxed part. Until it has both, set aside what there is instead of
-   * refusing it, because most visitors know only the benefit. The page says that it isn't counted.
-   */
+  /** Only a taxable amount without a gross benefit needs to wait. Gross alone uses the federal worksheet. */
   function setBenefitsAside(edits: ReadonlyMap<string, string>, s: UsScenario) {
     const rest = new Map(edits);
     nextBenefits = {};
@@ -770,8 +769,9 @@ export function topicEditor(
       );
       const half = halfBenefits[adult.id];
       const saved = adult.socialSecurityBenefits;
+      const unfiled = adult.unfiledSocialSecurity;
       const now = (id: string, held?: string, amount?: number) => rest.get(id) ?? held ?? amount?.toString() ?? "";
-      const gross = now(grossId, half?.gross, saved?.gross);
+      const gross = now(grossId, half?.gross, saved?.gross ?? unfiled?.gross);
       let taxable = now(taxableId, half?.taxable, saved?.taxable);
       const readable = [gross, taxable].every(text => !text || /^\d+(?:\.\d*)?$/.test(text));
       if ((!half && !rest.has(grossId) && !rest.has(taxableId)) || !readable) {
@@ -779,16 +779,18 @@ export function topicEditor(
         continue;
       }
       if (Number(gross) === 0 && gross) taxable ||= "0";
-      const whole = !!gross === !!taxable;
-      if (!whole) nextBenefits[adult.id] = gross ? { gross } : { taxable };
-      rest.set(grossId, whole ? gross : "");
-      rest.set(taxableId, whole ? taxable : "");
-      if (!whole || !gross) rest.set(nontaxableId, "");
-      else if (!rest.has(nontaxableId)) {
+      if (taxable && !gross) nextBenefits[adult.id] = { taxable };
+      rest.set(grossId, gross);
+      rest.set(taxableId, gross ? taxable : "");
+      if (!gross) rest.set(nontaxableId, "");
+      else if (!taxable) {
+        if (saved && !rest.has(nontaxableId) && saved.nontaxable === saved.gross - saved.taxable)
+          rest.set(nontaxableId, "");
+      } else if (!rest.has(nontaxableId)) {
         // What isn't taxed is the rest of the benefit, unless the visitor repaid some and said so.
         const left = Math.round((Number(gross) - Number(taxable)) * 100) / 100;
-        const own = saved?.nontaxable;
-        const repaid = own !== undefined && saved && Math.abs(saved.gross - saved.taxable - own) >= 0.01;
+        const own = saved?.nontaxable ?? unfiled?.nontaxable;
+        const repaid = own !== undefined && (!saved || Math.abs(saved.gross - saved.taxable - own) >= 0.01);
         if (!repaid && left >= 0) rest.set(nontaxableId, String(left));
       }
       topicOf.set(grossId, "Retirement").set(taxableId, "Retirement").set(nontaxableId, "Retirement");

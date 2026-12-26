@@ -50,17 +50,26 @@ const homeNote = (column: WageEstimate) =>
 /** A typical senior's home differs from state to state, so it takes the place of the same home in each. */
 export const seniorHome = (column: WageEstimate) => !!homeNote(column)?.effective.startsWith("Typical home");
 
+function typicalStates({ estimate, scenario, away }: Results) {
+  return [
+    seniorHome(estimate.home) && jurisdictionNames[scenario.home],
+    away && seniorHome(estimate.destination) && jurisdictionNames[away],
+  ]
+    .filter((name): name is string => !!name)
+    .join(" and ");
+}
+
 /** The home that the totals are for, and the way to the visitor's own. The pay is right above. */
-export function showBasis({ estimate, scenario, away }: Results, example: boolean, change: () => void) {
+export function showBasis(results: Results, example: boolean, change: () => void) {
+  const { estimate, scenario, away } = results;
+  const states = typicalStates(results);
   const { homeValue, monthlyQualifyingRent: rent } = estimate.quantities;
   const renter = scenario.tenure === "renter";
   const amount = renter ? rent : homeValue;
   const home = `${amount.status === "available" ? `${usd(amount.value)} ` : ""}${renter ? "rent" : "home"}`;
   $("us-title").textContent = `Tax across the US, ${scenario.year}`;
   $("us-basis").replaceChildren(
-    seniorHome(estimate.home) || seniorHome(estimate.destination)
-      ? "Typical senior’s home in each state. "
-      : `Same ${home} in ${away ? "both states" : "every state"}. `,
+    states ? `Typical senior’s home in ${states}. ` : `Same ${home} in ${away ? "both states" : "every state"}. `,
     link(example ? "Make it yours" : "Change it", change),
   );
 }
@@ -97,7 +106,7 @@ export function showHalfBenefits(benefits: HalfBenefits, { filingUnit }: UsScena
       element("b", `${whose} Social Security isn’t counted yet.`),
       half.gross
         ? ` The totals leave out the ${usd(Number(half.gross))}. To count it we need the part that is taxed: line 6b of your federal return. `
-        : " Enter the yearly benefit too. ",
+        : ` Enter the yearly benefit to count the ${usd(Number(half.taxable))} taxable amount. `,
       link("Enter it", () => go(`us-topic-socialSecurity${half.gross ? "Taxable" : "Gross"}-${i + 1}`)),
     );
     return [line];
@@ -177,7 +186,8 @@ interface Assumed {
 }
 
 /** The calculator's own list, by the box that changes each one. */
-function typicalAmounts({ estimate, scenario, defaults }: Results, name: (id: string) => string) {
+function typicalAmounts(results: Results, name: (id: string) => string) {
+  const { estimate, scenario, defaults } = results;
   const q = estimate.quantities;
   const list: Assumed[] = [];
   const zero: Assumed[] = [];
@@ -195,13 +205,9 @@ function typicalAmounts({ estimate, scenario, defaults }: Results, name: (id: st
     list.push({ id: "us-topic-tenure", label: "Own or rent", value: scenario.tenure === "renter" ? "Rent" : "Own" });
   if (scenario.tenure === "owner") {
     add("homeValue", q.homeValue);
-    const seniors = [estimate.home, estimate.destination].filter(seniorHome).length;
+    const states = typicalStates(results);
     const line = list.at(-1);
-    if (line?.id === "us-topic-homeValue" && seniors) {
-      const all = seniors === (estimate.destination.status === "available" ? 2 : 1);
-      if (all) line.value = "Typical in each state";
-      else line.note = "One of the two states uses a typical senior’s home instead.";
-    }
+    if (line?.id === "us-topic-homeValue" && states) line.value = `Typical in ${states}`;
   } else add("monthlyQualifyingRent", q.monthlyQualifyingRent, " a month");
   add("annualTaxableSpending", q.annualTaxableSpending, " a year");
   add("annualMiles", q.annualMiles);
@@ -209,7 +215,10 @@ function typicalAmounts({ estimate, scenario, defaults }: Results, name: (id: st
   if (q.workers.status === "complete")
     for (const [i, worker] of q.workers.value.entries()) {
       add(`premium-${i + 1}`, worker.healthPremium, " a year");
-      if (scenario.filingUnit.adults[i].grossAnnualWages) add(`traditional401kAnnual-${i + 1}`, worker.traditional401k);
+      if (scenario.filingUnit.adults[i].grossAnnualWages) {
+        add(`traditional401kAnnual-${i + 1}`, worker.traditional401k);
+        add(`roth401kAnnual-${i + 1}`, worker.roth401k);
+      }
     }
   if (scenario.tenure === "owner") add("annualMortgageInterest", q.annualMortgageInterest);
   add("annualCharitableGifts", q.annualCharitableGifts);
@@ -261,7 +270,12 @@ function stateAnswers(
   /** One answer for each person that the calculator's note is about. */
   const each = (earners: string, id: string, label: string, value: string) => {
     for (const i of scenario.filingUnit.adults.keys())
-      if (earners.includes(`earner ${i + 1}`)) answers.push({ id: `us-topic-${id}-${i + 1}`, label, value });
+      if (earners.includes(`earner ${i + 1}`))
+        answers.push({
+          id: `us-topic-${id}-${i + 1}`,
+          label: joint ? `${i ? "Your spouse" : "You"} · ${label}` : label,
+          value,
+        });
   };
   if (column.wbf) each(column.wbf.earners, "orWbfHours", "Hours worked in the year", "Full time");
   for (const { label, input } of column.assumptions)
@@ -315,11 +329,12 @@ export function showAssumed(
     }
     parent.append(element("p", value, "us-note"), line);
   }
-  if (seniorHome(estimate.home) || seniorHome(estimate.destination))
+  const states = typicalStates(results);
+  if (states)
     list.append(
       element(
         "p",
-        "Each state’s bill is for a typical senior’s home there, after senior discounts. We also assume the usual income and claims of earlier years.",
+        `In ${states}, the bill is for a typical senior’s home after senior discounts. We also assume the usual income and claims of earlier years.`,
         "us-note",
       ),
     );
@@ -347,7 +362,64 @@ export function showAssumed(
   }
   const { list: typical, zero } = typicalAmounts(results, nameOf);
 
+  // Keep familiar facts in a single short line per person. Each answer can be changed independently.
+  let facts = 0;
+  function factsFor(who: string, answers: [string, string][]) {
+    if (!answers.length) return;
+    const row = element("p", who && `${who} · `, "us-facts");
+    for (const [id, text] of answers) {
+      if (row.querySelector("button")) row.append(" · ");
+      const button = link(text, () => go(id));
+      button.dataset.control = id;
+      button.setAttribute("aria-label", `Change ${who || "your"} ${text}`);
+      row.append(button);
+      facts++;
+    }
+    list.append(row);
+  }
+  const q = estimate.quantities;
+  const { adults, defaultPremiumPayerId } = scenario.filingUnit;
+  if (defaults.has("filing"))
+    typical.push({
+      id: "us-filing",
+      label: "Filing status",
+      value: $<HTMLSelectElement>("us-filing").selectedOptions[0].text,
+    });
+  for (const [i, adult] of adults.entries()) {
+    const n = i + 1;
+    const answers: [string, string][] = [];
+    if (defaults.has(`age-${n}`)) answers.push([`us-age-${n}`, `Age ${adult.age}`]);
+    if (defaults.has(`ssn-${n}`)) answers.push([`us-ssn-${n}`, adult.eligibleSsn ? "Has SSN" : "No SSN"]);
+    const worker = q.workers.status === "complete" && q.workers.value[i];
+    if (worker && worker.healthPremium.status === "available" && worker.healthPremium.value) {
+      if (!adult.healthPremiumTreatment)
+        answers.push([
+          `us-topic-treatment-${n}`,
+          worker.healthPremiumTreatment === "after-tax" ? "Premiums after tax" : "Premiums before tax",
+        ]);
+      if (
+        joint &&
+        !defaultPremiumPayerId &&
+        q.premiumPayer.workerId === adult.id &&
+        worker.healthPremium.origin === "Default"
+      )
+        typical.push({ id: "us-topic-payer", label: "Who pays the premiums", value: i ? "Your spouse" : "You" });
+    }
+    factsFor(joint ? (i ? "Your spouse" : "You") : "", answers);
+  }
   const people = scenario.filingUnit.dependents.flatMap((child, i): Assumed[] => {
+    const n = i + 1;
+    const common: [string, string][] = [
+      ["relationship", child.relationship === "child" ? "Your child" : child.relationship],
+      ["months", `${child.monthsInHome} months at home`],
+      ["eligibleSsn", child.eligibleSsn ? "Has SSN" : "No SSN"],
+      ["fullTimeStudent", child.fullTimeStudent ? "Full-time student" : "Not a full-time student"],
+      ["permanentlyDisabled", child.permanentlyDisabled ? "Permanently disabled" : "No permanent disability"],
+    ];
+    factsFor(
+      `Child ${n}`,
+      common.filter(([key]) => defaults.has(`${key}-${n}`)).map(([key, text]) => [`us-${key}-${n}`, text]),
+    );
     if (!usesChildDefaults(child)) return [];
     const answers: Assumed[] = [];
     for (const [key, credit] of [
@@ -362,7 +434,7 @@ export function showAssumed(
     return answers;
   });
   groups.push({ name: "Every state", answers: [...people, ...typical, ...zero] });
-  const count = groups.reduce((sum, group) => sum + group.answers.length, 0);
+  const count = facts + groups.reduce((sum, group) => sum + group.answers.length, 0);
   // Show the bills, claims and other positive amounts before the No and zero answers.
   // On long lists each state keeps its own disclosure, including any reason a box isn't available.
   const quiet = ({ value }: Assumed) => value === "No" || /^\$0(?: |$)/.test(value);
@@ -586,7 +658,7 @@ function ratesAndSources(
       amount.append(plain(line.reason) || "Not available");
       const issue = line.reason.match(/https:\/\/github\.com\/yuorme\/tax-visualizer\/issues\/(\d+)$/);
       if (issue) {
-        const source = element("a", `Issue #${issue[1]}`);
+        const source = element("a", `Why ${label.toLowerCase()} is unavailable`);
         source.href = issue[0];
         amount.append(" ", source);
       }

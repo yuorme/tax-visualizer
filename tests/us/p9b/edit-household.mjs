@@ -159,11 +159,17 @@ async function dependentCredits(page, open, draft) {
   await addChild(page).click();
   await age(4);
   await page.locator("#us-results:not([data-busy]) #us-home-total:not(:empty)").waitFor();
-  assert.match(await page.textContent("#us-assumed-list"), /upkeep.*Yes/i);
+  assert.match(
+    await page.textContent('#us-assumed-list section[data-state="Massachusetts"]'),
+    /home upkeep.*not covered.*Yes/,
+  );
   await page.selectOption("#us-home", "US-TX");
   await page.selectOption("#us-destination", "US-MA");
   await page.locator("#us-results:not([data-busy]) #us-away-total:not(:empty)").waitFor();
-  assert.match(await page.textContent("#us-assumed-list"), /upkeep.*Yes/i);
+  assert.match(
+    await page.textContent('#us-assumed-list section[data-state="Massachusetts"]'),
+    /home upkeep.*not covered.*Yes/,
+  );
 
   const own = { ...couple, home: "US-KS", tenure: "owner", household: { homeValue: 200000 } };
   own.filingUnit = { ...couple.filingUnit, adults: wages(12500, 12500) };

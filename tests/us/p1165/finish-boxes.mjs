@@ -576,8 +576,7 @@ const cases = {
       { days: 5, dailyFee: 1 },
     ];
     three.filingUnit.nmPitRc = { additionalHouseholdIncome: 0, qualifyingCare: { "dependent-1": [ten, many, five] } };
-    const clear = n =>
-      box(`nmDays-1-${n}`).locator("xpath=ancestor::div[contains(@class,'us-topic-row')]").locator(".linkbtn");
+    const clear = n => page.getByRole("button", { name: `Reset Child 1: Qualifying days ${n}`, exact: true });
     for (const [n, left] of [
       [2, [five]],
       [3, [many]],
@@ -897,7 +896,7 @@ const cases = {
     // Reset is before the box. Tab reaches the following statement’s information button.
     assert.equal(
       await page.evaluate(() => document.activeElement.getAttribute("aria-label")),
-      "About Child 2: Qualifying days 2",
+      "About Child 1: Qualifying days 2",
     );
     // A first answer adds Reset immediately before the box.
     await open({ ...nevada, nmComparisonPropertyBill: undefined }, west("Home"));

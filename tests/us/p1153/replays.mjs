@@ -153,9 +153,9 @@ function tools(page) {
       const hours = answers.filter(([id]) => id.startsWith("us-topic-orWbfHours-"));
       assert.deepEqual(
         hours,
-        (await draft()).filingUnit.adults.map((_, i) => [
+        (await draft()).filingUnit.adults.map((_, i, adults) => [
           `us-topic-orWbfHours-${i + 1}`,
-          "Change Hours worked in the year Full time",
+          `Change ${adults.length === 1 ? "" : i ? "Your spouse · " : "You · "}Hours worked in the year Full time`,
         ]),
       );
       return answers.filter(([id]) => !id.startsWith("us-topic-orWbfHours-"));

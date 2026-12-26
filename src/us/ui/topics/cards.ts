@@ -93,7 +93,7 @@ const ordinary: Record<string, Wording> = {
   socialSecurityTaxable: {
     card: "retirement",
     label: "Taxed part of your Social Security",
-    tip: "Only part of the benefit is taxed, and often none of it. The amount is on line 6b of your federal tax return (Form 1040). For a couple, split that line between you. We can't work it out for you yet, so your benefit isn't counted until you enter this.",
+    tip: "Only part of the benefit is taxed, and often none of it. The amount is on line 6b of your federal tax return (Form 1040). For a couple, split that line between you. Leave this blank to use the federal worksheet.",
   },
   annualTaxableSpending: {
     card: "spending",
@@ -260,7 +260,7 @@ const rareWording: Record<string, Partial<Wording>> = {
 };
 
 export const baseOf = (id: string) => id.replace(/(?:-\d+)+$/, "");
-const personIn = (id: string) => Number(/-(\d+)$/.exec(id)?.[1] ?? 0);
+const personIn = (id: string) => Number(/-(\d+)(?:-\d+)*$/.exec(id)?.[1] ?? 0);
 const isPensionKind = (base: string) => /^[a-z]{2}Pension$/.test(base);
 /** The property tax bill for the same home in another state. */
 export const billElsewhere = (id: string) => /^([a-z]{2})ComparisonPropertyBill$/.exec(id)?.[1].toUpperCase();
@@ -306,6 +306,8 @@ export function labelOf(id: string, calculator: string, joint: boolean, home: Us
   const known = (ordinary[base] ?? rareWording[base])?.label;
   const child = known && /^Dependent (\d)/.exec(calculator)?.[1];
   if (child) return `Child ${child}: ${known.replace(/^Your /, "")}`;
+  if (known && joint && n && /^Earner /.test(calculator) && !/\byour\b/i.test(known))
+    return `${n === 2 ? "Your spouse" : "You"}: ${known}`;
   if (known)
     return known.replace(/\b(Y|y)our\b/, (_, y) => (n === 2 ? (y === "Y" ? whose(2) : "your spouse’s") : `${y}our`));
   const person = /^(?:Earner|Dependent) \d(?: · | )/.exec(calculator);
@@ -313,7 +315,7 @@ export function labelOf(id: string, calculator: string, joint: boolean, home: Us
   const who = !person
     ? ""
     : person[0].startsWith("D")
-      ? `Child ${n || person[0][10]}: `
+      ? `Child ${person[0][10]}: `
       : joint
         ? n === 2
           ? "Your spouse: "
