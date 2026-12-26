@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { wageEdit } from "../../../scripts/us/test-fixtures/ordinary-edits.ts";
+import { examples, household } from "../../../scripts/us/test-fixtures/ordinary-households.ts";
 import { productionYear } from "../../../scripts/us/test-fixtures/production-year.ts";
 import type { UsScenario } from "../../../src/us/contracts/household.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
@@ -8,7 +10,6 @@ import { topicEstimate } from "../../../src/us/ui/topics/estimate.ts";
 import { fieldsFor } from "../../../src/us/ui/topics/fields.ts";
 import { viewSchema } from "../../../src/us/ui/topics/view.ts";
 import golden from "./golden.json" with { type: "json" };
-import { examples, household } from "./households.ts";
 
 const data = productionYear(2026);
 const withheld = withheldJurisdictions(2026);
@@ -316,3 +317,180 @@ for (const [pension, total] of golden.michiganCity)
     a.miCityQualifiedPension = true;
     read(s, total, label, false);
   });
+
+test("Alabama federal head with an unmarried adult child and no dependency credit", () => {
+  const g = golden.alabamaHead;
+  const s = unclaimed("US-AL", g.pay);
+  s.homeOverrides = { home: s.home, year: s.year, cityEffectivePercentOfGross: 0, countyEffectivePercentOfGross: 0 };
+  s.filingUnit.filingStatus = "head-of-household";
+  s.filingUnit.dependents[0].age = g.age;
+  strict(s, "filingUnit.alabamaHeadOfFamilyEligibility");
+  assert.match(read(s, g.total, /Alabama special/).note?.effective ?? "", /unmarried/);
+});
+
+test("Arkansas newborn lives at home since birth", () => {
+  const g = golden.arkansasNewborn;
+  const s = unclaimed("US-AR", 60000);
+  Object.assign(s.filingUnit.dependents[0], {
+    age: 0,
+    monthsInHome: g.months,
+    childTaxCreditQualifyingChild: true,
+    eitcQualifyingChild: true,
+  });
+  strict(s, "filingUnit.arkansasNewbornResidence");
+  assert.match(read(s, g.total, /Arkansas home/).note?.effective ?? "", /since birth/);
+});
+
+test("A partially taxable Pennsylvania distribution uses only its compensation portion", () => {
+  const g = golden.paPartial;
+  const s = examples().retired;
+  s.home = "US-PA";
+  s.tenure = "renter";
+  s.household = { annualMiles: 0, annualTaxableSpending: 0, monthlyQualifyingRent: 0 };
+  Object.assign(s.filingUnit.adults[0], {
+    annualQualifyingPension: g.gross,
+    paPension: "ordinary",
+    paTaxablePension: g.taxable,
+  });
+  const label = /PA locally taxable/;
+  assert.equal(read(s, g.total, label).note?.effective, "$15,750");
+  s.filingUnit.adults[0].paLocalTaxablePension = 0;
+  read(s, 484, label, false);
+});
+
+test("South Carolina assigns the care addition to the higher earner in either order", () => {
+  const g = golden.southCarolina;
+  const s = examples().family;
+  s.home = "US-SC";
+  s.tenure = "renter";
+  s.household = { annualMiles: 0, annualTaxableSpending: 0, monthlyQualifyingRent: 0 };
+  const u = s.filingUnit;
+  for (const a of u.adults) a.annualHealthPremium = 0;
+  u.dependentCare = {
+    persons: [{ personId: "child-1", ageAtCare: 5, netExpenses: 0 }],
+    excludedDependentCareBenefits: g.excluded,
+  };
+  strict(s, "scFirstSpouseCareWageAddition");
+  const label = /South Carolina care/;
+  assert.match(read(s, g.total, label).note?.effective ?? "", /Earner 1.*2,500/);
+  u.scFirstSpouseCareWageAddition = 0;
+  read(s, g.other, label, false);
+  delete u.scFirstSpouseCareWageAddition;
+  u.adults.reverse();
+  assert.match(read(s, g.total, label).note?.effective ?? "", /Earner 2/);
+  u.scFirstSpouseCareWageAddition = 0;
+  read(s, g.total, label, false);
+});
+
+test("Massachusetts counts an unlisted care child once and respects the December age and release", () => {
+  const s = household([0], [35], []);
+  s.home = "US-MA";
+  s.tenure = "renter";
+  s.household = { annualMiles: 0, annualTaxableSpending: 0, monthlyQualifyingRent: 0 };
+  const u = s.filingUnit;
+  const g = golden.massachusetts;
+  u.dependentCare = { persons: [{ personId: "other", ageAtCare: g.age, netExpenses: 1100 }] };
+  u.nmPitRc = { custodialYearEndAges: { other: g.age } };
+  const label = /Massachusetts child and family/;
+  strict(s, "ma-child-family");
+  read(s, g.total, label);
+  u.dependentCare.persons[0].ageAtCare = 12;
+  u.nmPitRc.custodialYearEndAges = { other: 13 };
+  read(s, 0, label);
+  u.nmPitRc.custodialYearEndAges = { other: 12 };
+  read(s, g.total, label);
+  u.maForm1 = { people: { other: { dependency: "released-to-other-parent" } } };
+  read(s, 0, label, false);
+});
+
+test("No extra Maine adult expenses and no early Oregon service match explicit zero", () => {
+  for (const home of ["US-ME", "US-OR"] as const) {
+    const s = home === "US-ME" ? examples().family : examples().retired;
+    s.home = home;
+    const u = s.filingUnit;
+    if (home === "US-ME")
+      u.dependentCare = {
+        persons: [{ personId: "adult-2", ageAtCare: 38, netExpenses: 1100, incapableOfSelfCare: true }],
+      };
+    else Object.assign(u.adults[1], { annualQualifyingPension: 24000, orPension: "federal" });
+    const label = home === "US-ME" ? /Maine adult/ : /Oregon service/;
+    const assumed = topicEstimate({ scenario: s }, data, withheld).states[0];
+    assert.equal(assumed.status, "complete");
+    assert.ok(
+      assumed.assumedAnswers.some(a => label.test(a.label)),
+      home,
+    );
+    if (home === "US-ME") u.meAdultCareExpenses = [0];
+    else u.adults[1].orPriorService = 0;
+    read(s, assumed.netTax, label, false);
+  }
+});
+
+test("New York applies the December age to an unlisted care recipient", () => {
+  const s = examples().worker;
+  s.home = "US-NY";
+  // Isolate the state award from the weighted Yonkers surcharge.
+  s.homeOverrides = { home: s.home, year: s.year, cityEffectivePercentOfGross: 0 };
+  const u = s.filingUnit;
+  u.adults[0].annualHealthPremium = 0;
+  u.dependentCare = { persons: [{ personId: "other", ageAtCare: 12, netExpenses: 1100 }] };
+  const label = /New York care recipient/;
+  const row = () => topicEstimate({ scenario: s }, data, withheld).states[0];
+  const estimated = row();
+  assert.equal(estimated.status, "complete");
+  assert.equal(estimated.assumedAnswers.find(a => label.test(a.label))?.effective, "12");
+  u.dependentCare.persons[0].nyAgeAtYearEnd = 12;
+  read(s, estimated.netTax, label, false);
+  u.dependentCare.persons[0].nyAgeAtYearEnd = 13;
+  // NY AGI $75,000 gives 55% - 60,000 × 0.00025 percentage points = 40%.
+  read(s, estimated.netTax + golden.newYorkCare, label, false);
+});
+
+test("Wage-form dependents from birth through 18, with and without the credit", () => {
+  const columns = ["US-AL", "US-AR", "US-MA", "US-MS", "US-OH"] as const;
+  for (const filing of ["single", "head-of-household"])
+    for (let age = 0; age <= 18; age++)
+      for (const claimed of [false, true]) {
+        const credit = age < 17 ? "childTaxCreditQualifyingChild-1" : "otherDependentCreditEligible-1";
+        const s = wageEdit(examples().parent, {
+          filing,
+          "dependent-age-1": age,
+          "months-1": age ? 12 : 2,
+          [credit]: claimed,
+        });
+        const estimate = topicEstimate({ scenario: s, chartMembers: columns }, data, withheld);
+        for (const r of estimate.states)
+          assert.equal(r.status, "complete", JSON.stringify({ filing, age, claimed, state: r.jurisdiction }));
+        if (age === 0) {
+          const states = data.jurisdictions.filter(j => j.jurisdiction === "US-AR" || j.jurisdiction === "US-AL");
+          const { results } = calculateHousehold(
+            { ...s, home: "US-AR" },
+            { ...data, jurisdictions: states },
+            { typicalSeniorHomes: columns },
+          );
+          for (const { incomeTax } of results) {
+            assert.equal(incomeTax.status, "complete");
+            assert.equal(incomeTax.value.stateReturn.bases[0].filingStatus, filing);
+          }
+          const ar = estimate.states.find(r => r.jurisdiction === "US-AR");
+          assert.ok(ar?.assumedAnswers.some(a => /since birth/.test(a.note)));
+          if (filing === "head-of-household")
+            assert.ok(
+              estimate.states
+                .find(r => r.jurisdiction === "US-AL")
+                ?.assumedAnswers.some(a => /since birth/.test(a.note)),
+            );
+        }
+      }
+  const s = wageEdit(examples().parent, { "relationship-1": "other", "otherDependentCreditEligible-1": true });
+  for (const home of ["US-AR", "US-AL"] as const) {
+    s.home = home;
+    strict(
+      s,
+      home === "US-AR" ? "filingUnit.arkansasQualifyingPerson" : "filingUnit.alabamaHeadOfFamilyQualifyingPerson",
+    );
+    const r = topicEstimate({ scenario: s }, data, withheld).states[0];
+    assert.equal(r.status, "complete");
+    assert.ok(r.assumedAnswers.some(a => /parent or relative/.test(a.note)));
+  }
+});

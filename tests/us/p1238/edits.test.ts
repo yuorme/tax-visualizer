@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { ordinary, topicEdits } from "../../../scripts/us/test-fixtures/ordinary-edits.ts";
 import { productionYear } from "../../../scripts/us/test-fixtures/production-year.ts";
 import { withheldJurisdictions } from "../../../src/us/publication/load.ts";
 import { topicEstimate } from "../../../src/us/ui/topics/estimate.ts";
-import { ordinary, topicEdits } from "./edits.ts";
 
 test("ordinary edits and 40 common pairs keep 50 published totals and the visitor's answers", t => {
   const data = productionYear(2026);
@@ -11,10 +11,10 @@ test("ordinary edits and 40 common pairs keep 50 published totals and the visito
   const states = data.jurisdictions.map(j => j.jurisdiction).filter(h => !held.includes(h));
   assert.equal(states.length, 50);
   const full = process.env.US_ALL_EDITS === "1";
-  const probes = [
-    ...ordinary(full),
-    ...(full ? topicEdits(states, scenario => topicEstimate({ scenario }, data, held)) : []),
-  ];
+  // Discover and read back every binding even on the short CI run.
+  const topics = [...topicEdits(states, scenario => topicEstimate({ scenario }, data, held))];
+  const roster = [...ordinary(true)];
+  const probes = full ? [...roster, ...topics] : [...ordinary(false)];
   let excluded = 0;
   for (const { name, scenario, controls, exception } of probes) {
     const before = structuredClone(scenario);

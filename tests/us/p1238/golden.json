@@ -17,6 +17,12 @@
     { "pension": 41000, "medical": 27000, "premium": 1000, "bill": 2500, "total": -214.5 }
   ],
   "alabama": [[60000, 12016], [80000, 18039]],
+  "alabamaHead": { "age": 20, "pay": 60000, "total": 10924 },
+  "arkansasNewborn": { "months": 3, "total": 9117 },
+  "paPartial": { "gross": 30000, "taxable": 15750, "total": 726.17 },
+  "southCarolina": { "excluded": 7500, "total": 12921, "other": 12903 },
+  "massachusetts": { "age": 6, "total": -440 },
+  "newYorkCare": 440,
   "vermont": [[1000, -935.57, -750], [1400, -935.57, -1050]],
   "wyoming": [[200, 50], [300, 75]],
   "michigan": [[1000, 2000, 0, 500], [1200, 2400, 0, 600]],

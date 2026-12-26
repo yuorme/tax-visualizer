@@ -7,11 +7,11 @@ import { assumptionInput } from "../defaults/resolve.ts";
 import { number } from "../federal/parameters.ts";
 import { benefitStatements } from "../federal/seniors.ts";
 import type { HouseholdJurisdictionResult } from "../household.ts";
-import { section24Dependent } from "../state/credits/shared.ts";
+import { byStatus, section24Dependent } from "../state/credits/shared.ts";
 import { paRetirementCompensation } from "../state/local-income.ts";
 import { missingNyDisability, missingNyPayments } from "../state/northeast.ts";
 import { decimalSum, totalIncomeWages } from "../wage-arithmetic.ts";
-import { homeAnswers } from "./dependent-answers.ts";
+import { assumeStateFilingStatus, dependentDescription, homeAnswers, ordinaryDependent } from "./dependent-answers.ts";
 import {
   type AssumedAnswer,
   californiaSenior,
@@ -49,13 +49,35 @@ function unavailable(label: string, effective: string): AssumedAnswer {
 
 function visitorCare(
   unit: FilingUnit,
-  state: JurisdictionData["jurisdiction"],
+  data: JurisdictionData,
   cityOverride: boolean,
   paths: Set<string>,
   answers: AssumedAnswer[],
 ) {
+  const state = data.jurisdiction;
   const care = unit.dependentCare;
   const excluded = (care ?? unit.paScheduleDC)?.excludedDependentCareBenefits;
+  // Resolve only a material allocation gap. A known amount or an already
+  // determinate lower-earner credit must keep its original result.
+  if (
+    state === "US-SC" &&
+    excluded &&
+    unit.scFirstSpouseCareWageAddition === undefined &&
+    paths.has("scFirstSpouseCareWageAddition")
+  ) {
+    const base = data.incomeTax.base;
+    const rule = base.status === "available" && base.programs.find(p => p.id === "sc-agi-sciad-base");
+    if (!rule) return;
+    const addition = Math.max(0, excluded - byStatus(rule.params, "care-exclusion-limit", unit.filingStatus));
+    const first = unit.adults[0].grossAnnualWages >= unit.adults[1].grossAnnualWages;
+    unit.scFirstSpouseCareWageAddition = first ? addition : 0;
+    answers.push(
+      unavailable(
+        "South Carolina care benefit allocation",
+        `Earner ${first ? 1 : 2} received the entire ${dollars(addition)} taxable care addition`,
+      ),
+    );
+  }
   // New Jersey needs both the state add-back and the W-2 allocation.
   // The payroll cap alone can require the latter, even with no net care bill.
   if (state === "US-NJ" && excluded) {
@@ -234,7 +256,7 @@ export function visitorColumn(
     return a;
   });
   const filingUnit = { ...unit, adults };
-  visitorCare(filingUnit, state, home?.cityEffectivePercentOfGross !== undefined, paths, answers);
+  visitorCare(filingUnit, data, home?.cityEffectivePercentOfGross !== undefined, paths, answers);
   if (
     state === "US-NJ" &&
     home?.annualPropertyBill !== undefined &&
@@ -390,16 +412,94 @@ export function answerVisitorGaps(
       continue;
     }
     switch (path) {
+      case "ny-dependent-care-2026":
+        if (u.dependentCare) {
+          const persons = u.dependentCare.persons.map((p, i) => {
+            if (p.nyAgeAtYearEnd !== undefined || [...u.dependents, ...u.adults].some(d => d.id === p.personId))
+              return p;
+            const age =
+              u.nmPitRc?.custodialYearEndAges?.[p.personId] ??
+              u.maForm1?.people?.[p.personId]?.ageAtYearEnd ??
+              p.ageAtCare;
+            add("", `New York care recipient ${i + 1} December age`, String(age));
+            return { ...p, nyAgeAtYearEnd: age };
+          });
+          u.dependentCare = { ...u.dependentCare, persons };
+        }
+        break;
+      case "scFirstSpouseCareWageAddition":
+        paths.add(path);
+        visitorCare(u, data, false, paths, answers);
+        break;
       case "filingUnit.alabamaHeadOfFamilyEligibility":
+      case "filingUnit.alabamaHeadOfFamilyResidence":
+      case "filingUnit.alabamaHeadOfFamilyQualifyingPerson":
+      case "filingUnit.arkansasNewbornResidence":
+      case "filingUnit.arkansasQualifyingPerson":
+      case "filingUnit.arkansasHomeMaintenance": {
+        Object.assign(u, { [assumeStateFilingStatus]: true });
+        const upkeep =
+          u.filingStatus === "single"
+            ? "Single, paying at most half the cost of the home"
+            : u.filingStatus === "head-of-household"
+              ? "Paying over half the cost of the home"
+              : "Joint return";
         add(
           "",
-          "Alabama special Head of Family eligibility",
-          u.filingStatus === "single" ? "Single, as on the federal return" : "Unmarried child in the shared home",
+          state === "US-AL"
+            ? "Alabama special Head of Family eligibility and kinship"
+            : "Arkansas home upkeep and kinship",
+          `${upkeep}. ${dependentDescription(u)}`,
         );
         break;
-      case "filingUnit.arkansasHomeMaintenance":
-        add("", "Arkansas home upkeep arrangements", "Single, paying at most half the cost of the home");
+      }
+      case "me-adult-dependent-care":
+        if (u.meAdultCareExpenses === undefined) {
+          u.meAdultCareExpenses = [];
+          add("", "Maine adult day care, hospice or respite", "No separate qualifying expenses outside Form 2441");
+        }
         break;
+      case "ma-child-family": {
+        const people = { ...u.maForm1?.people };
+        const care = u.dependentCare?.persons ?? [];
+        const ids = new Set([...u.dependents.map(d => d.id), ...care.map(p => p.personId)]);
+        for (const id of ids) {
+          const d = u.dependents.find(d => d.id === id);
+          const p = care.find(p => p.personId === id);
+          const spouse = u.adults.some(a => a.id === id);
+          const facts = { ...people[id] };
+          const home = d && ordinaryDependent(d);
+          const assumed: string[] = [];
+          if (!spouse && !facts.dependency) {
+            facts.dependency = !d || section24Dependent(d) || d.ohDependentExemption ? "dependent" : "section-21-only";
+            assumed.push(
+              facts.dependency === "dependent"
+                ? "dependent without a custody release"
+                : "care only, no dependency release",
+            );
+          }
+          if (!d && !spouse && p && facts.ageAtYearEnd === undefined) {
+            facts.ageAtYearEnd = u.nmPitRc?.custodialYearEndAges?.[id] ?? p.nyAgeAtYearEnd ?? p.ageAtCare;
+            assumed.push(`December age ${facts.ageAtYearEnd}`);
+          }
+          if (facts.memberAtYearEnd === undefined) {
+            facts.memberAtYearEnd = home?.member ?? p?.residenceTestMet ?? true;
+            assumed.push(facts.memberAtYearEnd ? "at home at year end" : "away at year end");
+          }
+          if (facts.incapableAtYearEnd === undefined) {
+            facts.incapableAtYearEnd = p?.incapableOfSelfCare ?? false;
+            assumed.push(facts.incapableAtYearEnd ? "still needs care" : "no year-end incapacity");
+          }
+          if (!assumed.length) continue;
+          people[id] = facts;
+          const who = d
+            ? `dependent ${u.dependents.indexOf(d) + 1}`
+            : `care person ${care.findIndex(person => person.personId === id) + 1}`;
+          add("", `Massachusetts child and family credit for ${who}`, assumed.join(", "));
+        }
+        u.maForm1 = { ...u.maForm1, people };
+        break;
+      }
       case "filingUnit.adults":
         if (state === "US-WY" && u.adults.some(a => a.eligibleSsn) && u.adults.some(a => !a.eligibleSsn))
           add("", "Wyoming property refund applicant selection", "The spouse with an eligible SSN applies");
@@ -432,6 +532,16 @@ export function answerVisitorGaps(
           const expenses = q.annualUnreimbursedMedical.value;
           unit("nmMedical", expenses, "New Mexico qualifying medical expenses (USD)", dollars(expenses), "Household");
         }
+        break;
+      case "orPriorService":
+        adult(
+          "orPriorService",
+          0,
+          "Oregon service before October 1991",
+          "No service before October 1991",
+          "Retirement",
+          a => a.orPension === "federal" && !!a.annualQualifyingPension,
+        );
         break;
       case "orMedical": {
         const base = data.incomeTax.base;

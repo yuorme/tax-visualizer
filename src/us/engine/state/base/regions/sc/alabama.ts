@@ -1,6 +1,7 @@
 import type { StateBaseInput } from "../../../../../contracts/stages.ts";
 import type { FederalData } from "../../../../../data/schema.ts";
 import { program as federalProgram, rows, validateWorkerIds } from "../../../../federal/parameters.ts";
+import { assumeStateFilingStatus, ordinaryDependent } from "../../../../household/dependent-answers.ts";
 import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
 import {
   amount,
@@ -40,11 +41,13 @@ function withheldFica({ filingUnit, workers }: StateBaseInput, data: FederalData
 function headOfFamilyStatus(input: StateBaseInput) {
   const unit = input.filingUnit;
   if (unit.filingStatus === "married-filing-jointly") return unit.filingStatus;
+  const assumed = assumeStateFilingStatus in unit;
   const potential = unit.dependents.filter(person => {
     // ALDOR Test 2 accepts an unmarried child or descendant without a dependency claim.
     if (["child", "stepchild", "descendant"].includes(person.relationship)) return true;
     return (
-      person.relationship === "sibling" && (person.childTaxCreditQualifyingChild || person.otherDependentCreditEligible)
+      (person.relationship === "sibling" || (assumed && person.relationship === "other")) &&
+      (person.childTaxCreditQualifyingChild || person.otherDependentCreditEligible)
     );
   });
   // Calendar conversion only. Federal status may be explained by someone Alabama excludes, such as a foster child.
@@ -59,8 +62,7 @@ function headOfFamilyStatus(input: StateBaseInput) {
   const unclaimedChild = resident.some(
     person => !person.childTaxCreditQualifyingChild && !person.otherDependentCreditEligible,
   );
-  if (unclaimedChild && input.jurisdictionInputs.visitorDefaults?.has("filingUnit.alabamaHeadOfFamilyEligibility"))
-    return unit.filingStatus;
+  if (assumed) return potential.some(d => ordinaryDependent(d).resident) ? unit.filingStatus : "single";
   if (unit.filingStatus === "single") {
     if (unclaimedChild) {
       throw new CoverageError(
@@ -103,6 +105,7 @@ export const alabama: StateBaseFormula = context => {
     // Federal dependency can include unrelated housemates; validate before any filing-status or exemption return.
     if (
       person.relationship === "other" &&
+      !(assumeStateFilingStatus in input.filingUnit) &&
       (person.childTaxCreditQualifyingChild || person.otherDependentCreditEligible)
     ) {
       throw new CoverageError(
