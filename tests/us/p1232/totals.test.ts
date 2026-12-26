@@ -155,6 +155,9 @@ for (const away of [false, true]) {
     }
   });
   test(`Alabama line 14 allows a supported relative above the federal income limit, ${side}`, () => {
+    // Federal ODC consumes $383, leaving no federal subtraction. No Alabama foster exemption.
+    const foster = couple(36000, [24], { "relationship-1": "foster-child", "dependent-income-1": 0 });
+    assert.equal(price(foster, "US-AL").state, 1323);
     for (const relationship of ["sibling", "other", "foster-child"]) {
       const s = couple(36000, [24], { "relationship-1": relationship, "dependent-income-1": 6000 });
       if (!away)
