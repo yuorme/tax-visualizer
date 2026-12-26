@@ -282,7 +282,7 @@ cases["reload: unfinished work is found again after other edits were finished"] 
   assert.deepEqual(await draft(), before);
 };
 cases["reload: only typed text stays unfinished until its box is left"] = async t => {
-  const { page, open, wage, box, reload, draft, bar, stillFinished } = t;
+  const { page, open, wage, box, reload, settled, draft, bar, stillFinished } = t;
   // So does text in a box that was empty, even if it is erased again.
   await open(nevada, "Retirement");
   const gross = box("socialSecurityGross-1");
@@ -297,10 +297,20 @@ cases["reload: only typed text stays unfinished until its box is left"] = async 
   await open(nevada);
   const before = await draft();
   const said = await wage("wages-1").inputValue();
-  await wage("wages-1").fill("41000");
-  // Switching to another window and back isn't leaving the box.
-  await wage("wages-1").evaluate(el => el.dispatchEvent(new FocusEvent("focusin", { bubbles: true })));
-  await reload();
+  // Switching windows isn't leaving the box. Reload in the same turn as
+  // typing, before a slow trip to the driver can count as a 300 ms pause.
+  await wage("wages-1").evaluate(el => {
+    window.addEventListener(
+      "input",
+      () => {
+        el.dispatchEvent(new FocusEvent("focusin", { bubbles: true }));
+        location.reload();
+      },
+      { once: true },
+    );
+  });
+  await Promise.all([page.waitForEvent("load"), wage("wages-1").fill("41000")]);
+  await settled();
   assert.equal(await wage("wages-1").inputValue(), "41000");
   assert.deepEqual(await draft(), before);
   assert.match(await bar.textContent(), /The totals still use \$40,000\./);
