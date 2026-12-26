@@ -81,6 +81,11 @@ remain available to the filed calculation. For the dollar checks below, hold eac
 - **Louisiana.** [Schedule E 49E and R.S. 47:59.1](p849.md) limit home adaptations by family income.
   With two $25,000 wages, $5,000 of certified work and no additional receipts, tax rounds to
   3% × ($50,000 − $25,676 − $5,000) = $580. An extra dollar ends eligibility and raises tax to $730.
+- **Michigan.** Keep a reported move and assume the former monthly payment matched the current one.
+  [MI-1040CR Worksheet 5 line B and MCL 206.522](p870.md) limit annual rent to the lesser amount.
+  At 65 with $40,000 wages and $1,500 monthly rent, 60% × (23% × $18,000 − 3.2% × $40,000) = $1,716.
+  Worksheet 5 gives $18,000 − 40% × $40,000 = $2,000, capped at $1,900. With former rent $1,200
+  or zero the alternate amount is zero and $1,716 wins.
 - **New Jersey.** A disabled owner with $1,900 wages and a $5,000 bill has $5,000 payable when municipal
   relief is already reflected. Use the larger of any reported taxable recovery and embedded relief as the
   minimum combined prior payment. For $1,200 embedded and no other known payment the outstanding benefit

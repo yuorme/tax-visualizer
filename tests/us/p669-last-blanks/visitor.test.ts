@@ -459,3 +459,19 @@ test("Children and an incapable spouse share the Form 2441 earnings limit across
   assert.ok(md.has(/Spouse care period/));
   assert.equal(md.income.stateReturn.bases[0].returnLines.dependentCareSubtraction, g.MD.family);
 });
+
+test("MI a reported move keeps the current rent estimate only until former rent is known", () => {
+  const s = household("US-MI", { wages: [40000], entries: { monthlyQualifyingRent: 1500 } });
+  s.filingUnit.adults[0].age = 65;
+  s.filingUnit.miNoMove = false;
+  const p = price(s);
+  assert.ok(p.answers.some(a => a.control === "miPreviousMonthlyRent" && a.effective.includes("$1,500")));
+  assert.ok(!p.answers.some(a => a.control === "miNoMove"));
+  assert.equal(p.credit("mi-homestead-credit"), g.MI.same);
+  for (const amount of [0, 1200, 1500]) {
+    s.filingUnit.miPreviousMonthlyRent = amount;
+    const q = price(s);
+    assert.ok(!q.answers.some(a => a.control === "miPreviousMonthlyRent"));
+    assert.equal(q.credit("mi-homestead-credit"), amount === 1500 ? g.MI.same : g.MI.lower);
+  }
+});

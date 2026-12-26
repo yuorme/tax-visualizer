@@ -1267,7 +1267,16 @@ export function answerVisitorGaps(
         unit("wiHomesteadDisabled", false, "Wisconsin Schedule H disability", "No");
         break;
       case "miPreviousMonthlyRent":
-        unit("miNoMove", true, "Michigan rental history", "No move", "Retirement");
+        if (u.miNoMove === false && rent !== undefined) {
+          const monthly = rent / 12;
+          unit(
+            "miPreviousMonthlyRent",
+            monthly,
+            "Michigan former monthly rent (USD)",
+            `${dollars(monthly)} (same as current rent)`,
+            "Retirement",
+          );
+        } else unit("miNoMove", true, "Michigan rental history", "No move", "Retirement");
         break;
       case "okEitcReceived":
         for (const key of ["federal", "oklahoma"] as const)

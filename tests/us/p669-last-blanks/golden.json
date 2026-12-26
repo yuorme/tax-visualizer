@@ -8,6 +8,7 @@
   "SC": { "spouse": 210, "both": 420 },
   "KS": { "timely": 1502, "none": 70 },
   "LA": { "family": 1500, "atLimit": 580, "over": 730 },
+  "MI": { "same": 1900, "lower": 1716 },
   "MA": { "noRecipient": 0 },
   "AR": { "higher": 1123, "lower": 1080 },
   "WI": { "higher": 210, "lower": 285, "one": 2000, "two": 4000, "noPrior": 396, "repaid": 412 },
