@@ -1,8 +1,8 @@
-# Research for #732 only. No working-age launch household specifies a town or parcel.
+# New Hampshire DP-8 municipal inputs for #732.
 # Source names resolve in docs/verification/2026/sources/. Rates are USD per $1,000.
 # Both years use RSA 198:57 III-V. Keep one production schedule in northeast/NH.yaml.
 program: nh-low-moderate-property-relief
-sources: [p4-ne-nh-property-law, p6c-ne-r1-nh-household, p732-nh-dra]
+sources: [p4-ne-nh-property-law, p6c-ne-r1-nh-household, p732-nh-dra, p732-nh-table-2024, p732-nh-table-2025, p732-nh-unincorporated, p732-nh-rates-2026, p732-nh-concord]
 equalizedCap: 220000
 # DP-8 Tables 1 and 2, indexed by inclusive lower bound through the inclusive cap.
 factors: [1, 0.60, 0.40, 0.20]
@@ -35,3 +35,597 @@ manchester:
     # Line 12(a) sensitivity under RSA 198:57 V. Full residential use, with either
     # one tenth or all of the title held by residents. These are hypothetical interests.
     qualifyingHomesteadPercent: { low: 10, full: 100, estimated: true, sources: [p4-ne-nh-property-law, p732-nh-dra] }
+
+# #732 provisional 2026 entries. Infer all ratios from 2025 DP-8 Table 3 C / $220,000.
+# Use the 2026 DRA state school column as republished Nov 20, or Concord's two
+# district rates. Where marked, carry 2025 Table 3 B as an estimate as well.
+# Exclude unincorporated places and changes over $15 between 2024 and 2025
+# maximum rebates. See docs/verification/2026/us/p732-towns.md for limitations.
+nh-albany:
+  2026:
+    label: Albany
+    stateEducationTaxPerThousand: 1.06
+    estimated: true # Carry 2025 Table 3 B as well as the ratio.
+    equalizationRatio: { value: 0.996, estimated: true }
+nh-allenstown:
+  2026:
+    label: Allenstown
+    stateEducationTaxPerThousand: 1.30
+    equalizationRatio: { value: 0.775, estimated: true }
+nh-alton:
+  2026:
+    label: Alton
+    stateEducationTaxPerThousand: 1.86
+    estimated: true # Carry 2025 Table 3 B as well as the ratio.
+    equalizationRatio: { value: 0.570, estimated: true }
+nh-bartlett:
+  2026:
+    label: Bartlett
+    stateEducationTaxPerThousand: 1.21
+    estimated: true # Carry 2025 Table 3 B as well as the ratio.
+    equalizationRatio: { value: 0.870, estimated: true }
+nh-belmont:
+  2026:
+    label: Belmont
+    stateEducationTaxPerThousand: 1.08
+    equalizationRatio: { value: 0.851, estimated: true }
+nh-bennington:
+  2026:
+    label: Bennington
+    stateEducationTaxPerThousand: 1.06
+    equalizationRatio: { value: 0.858, estimated: true }
+nh-benton:
+  2026:
+    label: Benton
+    stateEducationTaxPerThousand: 0.99
+    equalizationRatio: { value: 0.948, estimated: true }
+nh-berlin:
+  2026:
+    label: Berlin
+    stateEducationTaxPerThousand: 1.24
+    estimated: true # Carry 2025 Table 3 B as well as the ratio.
+    equalizationRatio: { value: 0.790, estimated: true }
+nh-brentwood:
+  2026:
+    label: Brentwood
+    stateEducationTaxPerThousand: 1.04
+    estimated: true # Carry 2025 Table 3 B as well as the ratio.
+    equalizationRatio: { value: 0.947, estimated: true }
+nh-bridgewater:
+  2026:
+    label: Bridgewater
+    stateEducationTaxPerThousand: 1.15
+    estimated: true # Carry 2025 Table 3 B as well as the ratio.
+    equalizationRatio: { value: 0.810, estimated: true }
+nh-bristol:
+  2026:
+    label: Bristol
+    stateEducationTaxPerThousand: 1.09
+    estimated: true # Carry 2025 Table 3 B as well as the ratio.
+    equalizationRatio: { value: 0.976, estimated: true }
+nh-brookfield:
+  2026:
+    label: Brookfield
+    stateEducationTaxPerThousand: 0.97
+    estimated: true # Carry 2025 Table 3 B as well as the ratio.
+    equalizationRatio: { value: 0.955, estimated: true }
+nh-brookline:
+  2026:
+    label: Brookline
+    stateEducationTaxPerThousand: 1.07
+    equalizationRatio: { value: 0.912, estimated: true }
+nh-campton:
+  2026:
+    label: Campton
+    stateEducationTaxPerThousand: 1.08
+    equalizationRatio: { value: 0.869, estimated: true }
+nh-candia:
+  2026:
+    label: Candia
+    stateEducationTaxPerThousand: 1.04
+    equalizationRatio: { value: 0.933, estimated: true }
+nh-canterbury:
+  2026:
+    label: Canterbury
+    stateEducationTaxPerThousand: 1.58
+    estimated: true # Carry 2025 Table 3 B as well as the ratio.
+    equalizationRatio: { value: 0.640, estimated: true }
+nh-center-harbor:
+  2026:
+    label: Center Harbor
+    stateEducationTaxPerThousand: 1.38
+    equalizationRatio: { value: 0.670, estimated: true }
+nh-charlestown:
+  2026:
+    label: Charlestown
+    stateEducationTaxPerThousand: 0.99
+    equalizationRatio: { value: 0.558, estimated: true }
+nh-chatham:
+  2026:
+    label: Chatham
+    stateEducationTaxPerThousand: 1.05
+    equalizationRatio: { value: 1.023, estimated: true }
+nh-chester:
+  2026:
+    label: Chester
+    stateEducationTaxPerThousand: 1.09
+    equalizationRatio: { value: 0.887, estimated: true }
+nh-chesterfield:
+  2026:
+    label: Chesterfield
+    stateEducationTaxPerThousand: 1.57
+    estimated: true # Carry 2025 Table 3 B as well as the ratio.
+    equalizationRatio: { value: 0.613, estimated: true }
+nh-concord-concschdist:
+  2026:
+    label: Concord (ConcSchDist)
+    stateEducationTaxPerThousand: 1.09
+    equalizationRatio: { value: 0.615, estimated: true }
+nh-concord-merrvlyschdist:
+  2026:
+    label: Concord (MerrVlySchDist)
+    stateEducationTaxPerThousand: 1.03
+    equalizationRatio: { value: 0.615, estimated: true }
+nh-conway:
+  2026:
+    label: Conway
+    stateEducationTaxPerThousand: 1.11
+    estimated: true # Carry 2025 Table 3 B as well as the ratio.
+    equalizationRatio: { value: 0.837, estimated: true }
+nh-danville:
+  2026:
+    label: Danville
+    stateEducationTaxPerThousand: 1.05
+    equalizationRatio: { value: 0.618, estimated: true }
+nh-deerfield:
+  2026:
+    label: Deerfield
+    stateEducationTaxPerThousand: 0.99
+    equalizationRatio: { value: 1.001, estimated: true }
+nh-deering:
+  2026:
+    label: Deering
+    stateEducationTaxPerThousand: 1.04
+    equalizationRatio: { value: 0.996, estimated: true }
+nh-derry:
+  2026:
+    label: Derry
+    stateEducationTaxPerThousand: 1.14
+    estimated: true # Carry 2025 Table 3 B as well as the ratio.
+    equalizationRatio: { value: 0.908, estimated: true }
+nh-dover:
+  2026:
+    label: Dover
+    stateEducationTaxPerThousand: 1.16
+    estimated: true # Carry 2025 Table 3 B as well as the ratio.
+    equalizationRatio: { value: 0.882, estimated: true }
+nh-dublin:
+  2026:
+    label: Dublin
+    stateEducationTaxPerThousand: 1.03
+    equalizationRatio: { value: 0.935, estimated: true }
+nh-dunbarton:
+  2026:
+    label: Dunbarton
+    stateEducationTaxPerThousand: 1.03
+    equalizationRatio: { value: 0.957, estimated: true }
+nh-durham:
+  2026:
+    label: Durham
+    stateEducationTaxPerThousand: 1.18
+    equalizationRatio: { value: 0.946, estimated: true }
+nh-eaton:
+  2026:
+    label: Eaton
+    stateEducationTaxPerThousand: 0.96
+    equalizationRatio: { value: 0.639, estimated: true }
+nh-epping:
+  2026:
+    label: Epping
+    stateEducationTaxPerThousand: 1.01
+    equalizationRatio: { value: 0.963, estimated: true }
+nh-francestown:
+  2026:
+    label: Francestown
+    stateEducationTaxPerThousand: 1.01
+    equalizationRatio: { value: 1.004, estimated: true }
+nh-franklin:
+  2026:
+    label: Franklin
+    stateEducationTaxPerThousand: 1.21
+    estimated: true # Carry 2025 Table 3 B as well as the ratio.
+    equalizationRatio: { value: 0.805, estimated: true }
+nh-freedom:
+  2026:
+    label: Freedom
+    stateEducationTaxPerThousand: 1.01
+    equalizationRatio: { value: 0.976, estimated: true }
+nh-gilsum:
+  2026:
+    label: Gilsum
+    stateEducationTaxPerThousand: 1.03
+    equalizationRatio: { value: 0.960, estimated: true }
+nh-grantham:
+  2026:
+    label: Grantham
+    stateEducationTaxPerThousand: 1.39
+    equalizationRatio: { value: 0.696, estimated: true }
+nh-greenville:
+  2026:
+    label: Greenville
+    stateEducationTaxPerThousand: 1.09
+    estimated: true # Carry 2025 Table 3 B as well as the ratio.
+    equalizationRatio: { value: 0.864, estimated: true }
+nh-hampton-falls:
+  2026:
+    label: Hampton Falls
+    stateEducationTaxPerThousand: 1.13
+    equalizationRatio: { value: 0.819, estimated: true }
+nh-hampton:
+  2026:
+    label: Hampton
+    stateEducationTaxPerThousand: 1.12
+    equalizationRatio: { value: 0.897, estimated: true }
+nh-hanover:
+  2026:
+    label: Hanover
+    stateEducationTaxPerThousand: 1.13
+    estimated: true # Carry 2025 Table 3 B as well as the ratio.
+    equalizationRatio: { value: 0.914, estimated: true }
+nh-haverhill:
+  2026:
+    label: Haverhill
+    stateEducationTaxPerThousand: 1.12
+    estimated: true # Carry 2025 Table 3 B as well as the ratio.
+    equalizationRatio: { value: 0.841, estimated: true }
+nh-hill:
+  2026:
+    label: Hill
+    stateEducationTaxPerThousand: 1.01
+    equalizationRatio: { value: 0.978, estimated: true }
+nh-hillsborough:
+  2026:
+    label: Hillsborough
+    stateEducationTaxPerThousand: 1.13
+    equalizationRatio: { value: 0.910, estimated: true }
+nh-hollis:
+  2026:
+    label: Hollis
+    stateEducationTaxPerThousand: 1.24
+    equalizationRatio: { value: 0.800, estimated: true }
+nh-hooksett:
+  2026:
+    label: Hooksett
+    stateEducationTaxPerThousand: 1.15
+    estimated: true # Carry 2025 Table 3 B as well as the ratio.
+    equalizationRatio: { value: 0.851, estimated: true }
+nh-hopkinton:
+  2026:
+    label: Hopkinton
+    stateEducationTaxPerThousand: 1.04
+    estimated: true # Carry 2025 Table 3 B as well as the ratio.
+    equalizationRatio: { value: 0.976, estimated: true }
+nh-hudson:
+  2026:
+    label: Hudson
+    stateEducationTaxPerThousand: 1.23
+    equalizationRatio: { value: 0.761, estimated: true }
+nh-jackson:
+  2026:
+    label: Jackson
+    stateEducationTaxPerThousand: 1.07
+    estimated: true # Carry 2025 Table 3 B as well as the ratio.
+    equalizationRatio: { value: 0.951, estimated: true }
+nh-jaffrey:
+  2026:
+    label: Jaffrey
+    stateEducationTaxPerThousand: 1.09
+    equalizationRatio: { value: 0.984, estimated: true }
+nh-jefferson:
+  2026:
+    label: Jefferson
+    stateEducationTaxPerThousand: 1.66
+    estimated: true # Carry 2025 Table 3 B as well as the ratio.
+    equalizationRatio: { value: 0.568, estimated: true }
+nh-keene:
+  2026:
+    label: Keene
+    stateEducationTaxPerThousand: 1.57
+    estimated: true # Carry 2025 Table 3 B as well as the ratio.
+    equalizationRatio: { value: 0.624, estimated: true }
+nh-kensington:
+  2026:
+    label: Kensington
+    stateEducationTaxPerThousand: 1.05
+    equalizationRatio: { value: 0.933, estimated: true }
+nh-laconia:
+  2026:
+    label: Laconia
+    stateEducationTaxPerThousand: 1.12
+    estimated: true # Carry 2025 Table 3 B as well as the ratio.
+    equalizationRatio: { value: 0.904, estimated: true }
+nh-lancaster:
+  2026:
+    label: Lancaster
+    stateEducationTaxPerThousand: 1.22
+    equalizationRatio: { value: 0.806, estimated: true }
+nh-lebanon:
+  2026:
+    label: Lebanon
+    stateEducationTaxPerThousand: 1.16
+    equalizationRatio: { value: 0.943, estimated: true }
+nh-lee:
+  2026:
+    label: Lee
+    stateEducationTaxPerThousand: 0.97
+    equalizationRatio: { value: 0.666, estimated: true }
+nh-lempster:
+  2026:
+    label: Lempster
+    stateEducationTaxPerThousand: 0.97
+    equalizationRatio: { value: 1.044, estimated: true }
+nh-lincoln:
+  2026:
+    label: Lincoln
+    stateEducationTaxPerThousand: 1.66
+    estimated: true # Carry 2025 Table 3 B as well as the ratio.
+    equalizationRatio: { value: 0.639, estimated: true }
+nh-loudon:
+  2026:
+    label: Loudon
+    stateEducationTaxPerThousand: 1.56
+    estimated: true # Carry 2025 Table 3 B as well as the ratio.
+    equalizationRatio: { value: 0.601, estimated: true }
+nh-madison:
+  2026:
+    label: Madison
+    stateEducationTaxPerThousand: 0.98
+    estimated: true # Carry 2025 Table 3 B as well as the ratio.
+    equalizationRatio: { value: 1.007, estimated: true }
+nh-mason:
+  2026:
+    label: Mason
+    stateEducationTaxPerThousand: 0.99
+    equalizationRatio: { value: 0.590, estimated: true }
+nh-merrimack:
+  2026:
+    label: Merrimack
+    stateEducationTaxPerThousand: 1.00
+    equalizationRatio: { value: 0.670, estimated: true }
+nh-middleton:
+  2026:
+    label: Middleton
+    stateEducationTaxPerThousand: 1.11
+    estimated: true # Carry 2025 Table 3 B as well as the ratio.
+    equalizationRatio: { value: 0.851, estimated: true }
+nh-moultonborough:
+  2026:
+    label: Moultonborough
+    stateEducationTaxPerThousand: 1.02
+    equalizationRatio: { value: 0.898, estimated: true }
+nh-nashua:
+  2026:
+    label: Nashua
+    stateEducationTaxPerThousand: 1.11
+    equalizationRatio: { value: 0.890, estimated: true }
+nh-new-castle:
+  2026:
+    label: New Castle
+    stateEducationTaxPerThousand: 0.93
+    equalizationRatio: { value: 0.639, estimated: true }
+nh-new-london:
+  2026:
+    label: New London
+    stateEducationTaxPerThousand: 1.31
+    equalizationRatio: { value: 0.797, estimated: true }
+nh-newbury:
+  2026:
+    label: Newbury
+    stateEducationTaxPerThousand: 1.04
+    equalizationRatio: { value: 0.893, estimated: true }
+nh-newfields:
+  2026:
+    label: Newfields
+    stateEducationTaxPerThousand: 1.10
+    estimated: true # Carry 2025 Table 3 B as well as the ratio.
+    equalizationRatio: { value: 0.887, estimated: true }
+nh-newton:
+  2026:
+    label: Newton
+    stateEducationTaxPerThousand: 1.04
+    equalizationRatio: { value: 0.951, estimated: true }
+nh-nottingham:
+  2026:
+    label: Nottingham
+    stateEducationTaxPerThousand: 1.00
+    estimated: true # Carry 2025 Table 3 B as well as the ratio.
+    equalizationRatio: { value: 0.982, estimated: true }
+nh-orange:
+  2026:
+    label: Orange
+    stateEducationTaxPerThousand: 0.82
+    equalizationRatio: { value: 1.005, estimated: true }
+nh-orford:
+  2026:
+    label: Orford
+    stateEducationTaxPerThousand: 1.01
+    equalizationRatio: { value: 0.968, estimated: true }
+nh-ossipee:
+  2026:
+    label: Ossipee
+    stateEducationTaxPerThousand: 1.12
+    estimated: true # Carry 2025 Table 3 B as well as the ratio.
+    equalizationRatio: { value: 0.885, estimated: true }
+nh-pittsburg:
+  2026:
+    label: Pittsburg
+    stateEducationTaxPerThousand: 1.10
+    equalizationRatio: { value: 0.885, estimated: true }
+nh-pittsfield:
+  2026:
+    label: Pittsfield
+    stateEducationTaxPerThousand: 0.95
+    estimated: true # Carry 2025 Table 3 B as well as the ratio.
+    equalizationRatio: { value: 0.988, estimated: true }
+nh-plainfield:
+  2026:
+    label: Plainfield
+    stateEducationTaxPerThousand: 1.01
+    equalizationRatio: { value: 0.945, estimated: true }
+nh-randolph:
+  2026:
+    label: Randolph
+    stateEducationTaxPerThousand: 1.03
+    estimated: true # Carry 2025 Table 3 B as well as the ratio.
+    equalizationRatio: { value: 0.980, estimated: true }
+nh-raymond:
+  2026:
+    label: Raymond
+    stateEducationTaxPerThousand: 1.59
+    estimated: true # Carry 2025 Table 3 B as well as the ratio.
+    equalizationRatio: { value: 0.617, estimated: true }
+nh-rindge:
+  2026:
+    label: Rindge
+    stateEducationTaxPerThousand: 0.98
+    estimated: true # Carry 2025 Table 3 B as well as the ratio.
+    equalizationRatio: { value: 0.988, estimated: true }
+nh-rollinsford:
+  2026:
+    label: Rollinsford
+    stateEducationTaxPerThousand: 1.22
+    equalizationRatio: { value: 0.796, estimated: true }
+nh-rye:
+  2026:
+    label: Rye
+    stateEducationTaxPerThousand: 1.66
+    estimated: true # Carry 2025 Table 3 B as well as the ratio.
+    equalizationRatio: { value: 0.633, estimated: true }
+nh-sanbornton:
+  2026:
+    label: Sanbornton
+    stateEducationTaxPerThousand: 1.15
+    estimated: true # Carry 2025 Table 3 B as well as the ratio.
+    equalizationRatio: { value: 0.923, estimated: true }
+nh-sharon:
+  2026:
+    label: Sharon
+    stateEducationTaxPerThousand: 1.05
+    equalizationRatio: { value: 1.009, estimated: true }
+nh-shelburne:
+  2026:
+    label: Shelburne
+    stateEducationTaxPerThousand: 1.07
+    equalizationRatio: { value: 0.628, estimated: true }
+nh-somersworth:
+  2026:
+    label: Somersworth
+    stateEducationTaxPerThousand: 1.24
+    estimated: true # Carry 2025 Table 3 B as well as the ratio.
+    equalizationRatio: { value: 0.888, estimated: true }
+nh-stewartstown:
+  2026:
+    label: Stewartstown
+    stateEducationTaxPerThousand: 1.18
+    equalizationRatio: { value: 0.799, estimated: true }
+nh-strafford:
+  2026:
+    label: Strafford
+    stateEducationTaxPerThousand: 1.02
+    equalizationRatio: { value: 0.621, estimated: true }
+nh-stratham:
+  2026:
+    label: Stratham
+    stateEducationTaxPerThousand: 1.09
+    equalizationRatio: { value: 0.932, estimated: true }
+nh-sugar-hill:
+  2026:
+    label: Sugar Hill
+    stateEducationTaxPerThousand: 1.18
+    estimated: true # Carry 2025 Table 3 B as well as the ratio.
+    equalizationRatio: { value: 0.948, estimated: true }
+nh-sutton:
+  2026:
+    label: Sutton
+    stateEducationTaxPerThousand: 1.05
+    equalizationRatio: { value: 0.962, estimated: true }
+nh-swanzey:
+  2026:
+    label: Swanzey
+    stateEducationTaxPerThousand: 1.12
+    equalizationRatio: { value: 0.841, estimated: true }
+nh-temple:
+  2026:
+    label: Temple
+    stateEducationTaxPerThousand: 1.00
+    equalizationRatio: { value: 0.978, estimated: true }
+nh-tilton:
+  2026:
+    label: Tilton
+    stateEducationTaxPerThousand: 0.99
+    equalizationRatio: { value: 0.915, estimated: true }
+nh-troy:
+  2026:
+    label: Troy
+    stateEducationTaxPerThousand: 1.17
+    estimated: true # Carry 2025 Table 3 B as well as the ratio.
+    equalizationRatio: { value: 0.859, estimated: true }
+nh-wakefield:
+  2026:
+    label: Wakefield
+    stateEducationTaxPerThousand: 1.07
+    equalizationRatio: { value: 0.937, estimated: true }
+nh-warner:
+  2026:
+    label: Warner
+    stateEducationTaxPerThousand: 1.01
+    equalizationRatio: { value: 1.009, estimated: true }
+nh-waterville-valley:
+  2026:
+    label: Waterville Valley
+    stateEducationTaxPerThousand: 1.04
+    estimated: true # Carry 2025 Table 3 B as well as the ratio.
+    equalizationRatio: { value: 0.978, estimated: true }
+nh-weare:
+  2026:
+    label: Weare
+    stateEducationTaxPerThousand: 0.96
+    equalizationRatio: { value: 0.675, estimated: true }
+nh-webster:
+  2026:
+    label: Webster
+    stateEducationTaxPerThousand: 1.20
+    equalizationRatio: { value: 0.841, estimated: true }
+nh-westmoreland:
+  2026:
+    label: Westmoreland
+    stateEducationTaxPerThousand: 0.91
+    equalizationRatio: { value: 0.637, estimated: true }
+nh-wilmot:
+  2026:
+    label: Wilmot
+    stateEducationTaxPerThousand: 0.97
+    equalizationRatio: { value: 1.015, estimated: true }
+nh-wilton:
+  2026:
+    label: Wilton
+    stateEducationTaxPerThousand: 1.48
+    estimated: true # Carry 2025 Table 3 B as well as the ratio.
+    equalizationRatio: { value: 0.702, estimated: true }
+nh-winchester:
+  2026:
+    label: Winchester
+    stateEducationTaxPerThousand: 1.00
+    estimated: true # Carry 2025 Table 3 B as well as the ratio.
+    equalizationRatio: { value: 1.012, estimated: true }
+nh-windsor:
+  2026:
+    label: Windsor
+    stateEducationTaxPerThousand: 0.85
+    equalizationRatio: { value: 0.571, estimated: true }
+nh-wolfeboro:
+  2026:
+    label: Wolfeboro
+    stateEducationTaxPerThousand: 1.07
+    estimated: true # Carry 2025 Table 3 B as well as the ratio.
+    equalizationRatio: { value: 0.960, estimated: true }
