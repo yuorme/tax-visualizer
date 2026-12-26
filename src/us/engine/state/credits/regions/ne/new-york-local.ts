@@ -87,7 +87,7 @@ function cityBill(input: CreditInput, params: Fields, care: number) {
   const line54 = tax - householdCredit;
   const eic = cityEic(params, adjustedGrossIncome, federalLines(input).earnedIncomeCredit);
   // IT-270 lines 6–11 subtract care and EIC, but neither school credit.
-  // Care itself is already paid through the separate IT-216 ledger.
+  // Filed IT-216 amounts are paid separately. Visitor care is deducted below.
   const elimination = roundShare(Math.max(0, line54 - care - eic), remaining, width);
   return { line54, householdCredit, bill: line54 - eic - elimination - reduction - fixed };
 }
@@ -97,6 +97,7 @@ function cityBill(input: CreditInput, params: Fields, care: number) {
 export function newYorkLocal(
   input: CreditInput,
   credits: readonly AppliedCredit[],
+  cityCare = 0,
 ): Pick<StateIncomeTax, "returnLines" | "localSupplement" | "localCredits"> | undefined {
   const { base, data, jurisdictionInputs: facts, filingUnit } = input;
   const city = facts.cityEffectivePercentOfGross;
@@ -136,11 +137,12 @@ export function newYorkLocal(
     if (!count) throw new CoverageError(id, "Missing resident levy");
     return count;
   };
-  const { line54, householdCredit, bill } = cityBill(
-    input,
-    params,
-    credits.find(c => c.programId === nycCare)?.amount ?? 0,
-  );
+  const {
+    line54,
+    householdCredit,
+    bill: beforeCare,
+  } = cityBill(input, params, cityCare + (credits.find(c => c.programId === nycCare)?.amount ?? 0));
+  const bill = beforeCare - cityCare;
   const count = residents("nyc-resident");
   const yonkersCount = residents("yonkers-resident");
   const weighted = (nyc: number) => (nyc * count + yonkers * yonkersCount) / total.value;
@@ -175,8 +177,10 @@ export function newYorkLocal(
 
 export function newYorkLocalAssumptions(facts: CreditInput["jurisdictionInputs"]) {
   if (!defaultLocal(facts.cityEffectivePercentOfGross)) return;
+  const care = facts.visitorDefaults?.has("nycCareResidence")
+    ? "We include the child care credit (IT-216) only in the New York City share."
+    : "We count the full NYC child care credit (IT-216) in state credits.";
   return {
-    "city-income":
-      "We weight New York City tax after credits and the Yonkers surcharge by each city’s share of state residents. Any NYC refund reduces your total separately. We count the full NYC child care credit (IT-216) in state credits.",
+    "city-income": `We weight New York City tax after credits and the Yonkers surcharge by each city’s share of state residents. Any NYC refund reduces your total separately. ${care}`,
   };
 }

@@ -12,6 +12,7 @@ import { type OwnerScenario, ordinaryOwnerBill, typicalSeniorHome } from "../../
 import { resolveJurisdictionInputs } from "../defaults/resolve.ts";
 import { number } from "../federal/parameters.ts";
 import type { HouseholdJurisdictionResult } from "../household.ts";
+import { smallMaineCareCredit } from "../state/credits/regions/ne/maine-care.ts";
 import { dependentQuestions } from "./dependent-answers.ts";
 import { type AssumedAnswer, disclosure, seniorAnswers } from "./senior-answers.ts";
 import { resolveSeniorProperty, seniorHouseholdProgram } from "./senior-property.ts";
@@ -254,6 +255,16 @@ export function withUsualAnswers(
   }
   const parcel = result.inputs.seniorLaunchParcel;
   if (visitorQuantities) {
+    if (data.jurisdiction === "US-ME" && result.incomeTax.status === "complete") {
+      const split = answers.find(a => a.control === "meStar5");
+      const credits = data.incomeTax.credits;
+      const rule = credits.status === "available" && credits.programs.find(p => p.id === "me-child-dependent-care");
+      const federal = result.incomeTax.value.federal.additionalLines.dependentCareCredit;
+      if (split && rule && federal !== undefined && smallMaineCareCredit(federal, rule.params)) {
+        split.control = "";
+        split.note = "Regular Maine care assumed. Not covered: small Star 5 provider adjustments.";
+      }
+    }
     const claims = seniorAnswers(scenario, data, result, visitorQuantities);
     if ((usedHome || parcel) && result.inputs.annualOwnerTax.status === "available") {
       const answer = homeAnswer(scenario, result);

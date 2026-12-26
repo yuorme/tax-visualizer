@@ -89,6 +89,18 @@ function largestAward(
   return maximum;
 }
 
+// A visitor gets the regular award directly. Keep the provider control hidden
+// for tiny bills even after allowing both columns to round up independently.
+export function smallMaineCareCredit(federal: number, params: Fields) {
+  const rate = number(params, "federal-credit-percent", "percent");
+  const qualityRate = rate * number(params, "quality-provider-multiplier", "multiplier");
+  const scale = 10 ** number(params, "expense-share-decimals", "count");
+  // Line 1b shares sum to at most 1 + 1/scale. Allow one dollar across
+  // the two rounded federal columns and another across the two awards.
+  const upper = ((federal * (1 + 1 / scale) + 1) * qualityRate) / 100 + 1;
+  return upper - roundedPercentOf(federal, rate) <= materiality.annualTaxUsd;
+}
+
 export function childCareRange(federal: number, total: number, possibleQuality: number, params: Fields) {
   const scale = 10 ** number(params, "expense-share-decimals", "count");
   const rate = number(params, "federal-credit-percent", "percent");

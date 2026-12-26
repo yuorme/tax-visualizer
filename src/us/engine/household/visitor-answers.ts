@@ -1,4 +1,4 @@
-import type { FilingUnit, UsScenario } from "../../contracts/household.ts";
+import { attainedAge, type FilingUnit, type UsScenario } from "../../contracts/household.ts";
 import type { JurisdictionInputs, SharedHouseholdQuantities } from "../../contracts/stages.ts";
 
 import type { JurisdictionData } from "../../data/schema.ts";
@@ -44,6 +44,71 @@ export type VisitorScenario = OwnerScenario & {
 
 function unavailable(label: string, effective: string): AssumedAnswer {
   return { control: "", label, effective, note: `${effective} assumed. Not covered: ${label}.` };
+}
+
+function visitorCare(
+  unit: FilingUnit,
+  state: JurisdictionData["jurisdiction"],
+  cityOverride: boolean,
+  paths: Set<string>,
+  answers: AssumedAnswer[],
+) {
+  const care = unit.dependentCare;
+  if (!care?.persons.length && !unit.paScheduleDC) return;
+  switch (state) {
+    case "US-ME":
+      if (!unit.meCareProviderExpenses) {
+        paths.add("me-child-dependent-care");
+        answers.push(disclosure("meStar5", "Maine Star 5 care (USD)", "$0", "Dependent care"));
+      }
+      break;
+    case "US-AR":
+      if (!unit.ar2441?.attendance) {
+        // Only the ratio is used. No approved days means no refundable share.
+        unit.ar2441 = { ...unit.ar2441, attendance: { approvedDays: 0, otherDays: 1 } };
+        answers.push(unavailable("Arkansas certified care attendance", "No certificate"));
+      }
+      break;
+    case "US-LA":
+      if (unit.dependents.some(d => d.laCertifiedCareStars === undefined)) {
+        unit.dependents = unit.dependents.map(d => ({ ...d, laCertifiedCareStars: d.laCertifiedCareStars ?? 0 }));
+        answers.push(unavailable("Louisiana certified child care ratings", "No certificate"));
+      }
+      break;
+    case "US-OR":
+      if (care)
+        unit.dependentCare = {
+          ...care,
+          persons: care.persons.map((p, i) => {
+            if (p.orAgeOnJanuary1 !== undefined) return p;
+            const member = [...unit.dependents, ...unit.adults].find(m => m.id === p.personId);
+            const age = Math.max(0, (member?.age ?? p.ageAtCare) - Number(!member?.januaryFirstBirthday));
+            answers.push(unavailable(`Oregon care recipient ${i + 1} January 1 age`, String(age)));
+            return { ...p, orAgeOnJanuary1: age };
+          }),
+        };
+      break;
+    case "US-MD":
+      if (unit.adults.length === 2) {
+        paths.add("mdDependentCarePayer");
+        answers.push(unavailable("Maryland care expense allocation", "Higher earner pays all care expenses"));
+      }
+      break;
+    case "US-NY":
+      if (!unit.nycCareResidence) {
+        unit.nycCareResidence = cityOverride ? "nonresident" : "full-year";
+        if (!cityOverride) paths.add("nycCareResidence");
+        answers.push(
+          unavailable(
+            "NYC child care residency",
+            cityOverride
+              ? "Outside NYC with a custom city rate"
+              : "Full-year resident only in the population-weighted NYC calculation",
+          ),
+        );
+      }
+      break;
+  }
 }
 
 // Resolve the ordinary pension once, before any property, local or election
@@ -147,6 +212,7 @@ export function visitorColumn(
     return a;
   });
   const filingUnit = { ...unit, adults };
+  visitorCare(filingUnit, state, home?.cityEffectivePercentOfGross !== undefined, paths, answers);
   if (
     state === "US-NJ" &&
     home?.annualPropertyBill !== undefined &&
@@ -184,7 +250,7 @@ export function visitorColumn(
       const age = number(rule.params, "pension-age", "years");
       if (missingNyPayments(person, {}, age)) {
         const pay = decimalSum(a.annualQualifyingPension, -(a.nyExemptPension ?? 0), -(a.nyIneligiblePension ?? 0));
-        const amount = a.age >= Math.ceil(age) ? pay / 2 : 0;
+        const amount = attainedAge(a) >= Math.ceil(age) ? pay / 2 : 0;
         next = { ...next, nyAfterBirthday: amount };
         answers.push(
           disclosure(
@@ -641,15 +707,6 @@ export function answerVisitorGaps(
           u.nmPitRc = { ...u.nmPitRc, qualifyingCare: {} };
           add("nmCareClaim", "New Mexico PIT-CG statements", "No qualifying days", "Dependent care");
         }
-        break;
-      case "laCertifiedCareStars":
-        u.dependents = u.dependents.map(d =>
-          d.laCertifiedCareStars === undefined ? { ...d, laCertifiedCareStars: 0 } : d,
-        );
-        add("", "Louisiana certified child care ratings", "No certificate");
-        break;
-      case "me-child-dependent-care":
-        if (!u.meCareProviderExpenses) add("meStar5", "Maine Star 5 care (USD)", "$0", "Dependent care");
         break;
       case "azTitleXvi":
         unit("azTitleXvi", false, "Arizona household received Title XVI SSI", "No");

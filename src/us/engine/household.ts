@@ -33,6 +33,7 @@ import { type VisitorScenario, visitor } from "./household/visitor-answers.ts";
 import { visitorBenefits } from "./household/visitor-benefits.ts";
 import { calculateEmployeePayroll } from "./payroll/index.ts";
 import { lakeGap, pensionGap, unknownIndianaPension } from "./state/base/regions/mw/indiana.ts";
+import { newYorkLocalAssumptions } from "./state/credits/regions/ne/new-york-local.ts";
 import { oregonUnfinishedCityLine } from "./state/credits/regions/w/oregon-local.ts";
 import { type KansasClaim, ksClaimSchema } from "./state/ks/homestead.ts";
 import { kansasPaymentGap } from "./state/ks/refunds.ts";
@@ -234,6 +235,7 @@ function calculateBar(
   const defaults = (scenario as VisitorScenario)[visitor];
   if (defaults) {
     Object.assign(raw, defaults.inputs, { visitorDefaults: defaults.paths });
+    if (defaults.paths.has("nycCareResidence")) raw.localAssumptions = newYorkLocalAssumptions(raw);
     if (jurisdiction === "US-OK") raw.observedClaims = new Set();
   }
   // Receipt and refund history alone leave the example household's other assumptions intact.

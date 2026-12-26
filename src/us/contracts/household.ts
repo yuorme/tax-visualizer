@@ -233,33 +233,22 @@ export function clearSouthAtlanticPension(adult: z.infer<typeof workerSchema>) {
 }
 
 // Older drafts and links could retain a hidden election after a numeric zero.
-const savedWorker = workerSchema
-  .extend({
-    socialSecurityBenefits: z.union([benefitStatement, yearlyBenefit]).optional(),
-  })
-  .transform((raw, ctx) => {
-    if (raw.socialSecurityBenefits && raw.unfiledSocialSecurity) {
-      ctx.addIssue({ code: "custom", message: "Enter one Social Security statement per earner" });
-      return z.NEVER;
-    }
-    const benefits = raw.socialSecurityBenefits;
-    const adult: z.infer<typeof workerSchema> = {
-      ...raw,
-      socialSecurityBenefits: benefits && "taxable" in benefits ? benefits : undefined,
-    };
-    if (!adult.socialSecurityBenefits) delete adult.socialSecurityBenefits;
-    if (benefits && !("taxable" in benefits)) adult.unfiledSocialSecurity = benefits;
-    if (!adult.legallyBlind) delete adult.mdReaderExpenses;
-    if (!adult.annualQualifyingPension) {
-      // A filed NJ amount stands on its own even after federal taxable pay reaches zero.
-      if (!adult.njGrossPension && adult.njTaxablePension === "unclassified") delete adult.njTaxablePension;
-      delete adult.inPension;
-      delete adult.miPension;
-      delete adult.ohLumpSum;
-    }
-    if (!Math.round(adult.annualQualifyingPension ?? 0)) clearSouthAtlanticPension(adult);
-    return adult;
-  });
+const savedWorker = workerSchema.transform((adult, ctx) => {
+  if (adult.socialSecurityBenefits && adult.unfiledSocialSecurity) {
+    ctx.addIssue({ code: "custom", message: "Enter one Social Security statement per earner" });
+    return z.NEVER;
+  }
+  if (!adult.legallyBlind) delete adult.mdReaderExpenses;
+  if (!adult.annualQualifyingPension) {
+    // A filed NJ amount stands on its own even after federal taxable pay reaches zero.
+    if (!adult.njGrossPension && adult.njTaxablePension === "unclassified") delete adult.njTaxablePension;
+    delete adult.inPension;
+    delete adult.miPension;
+    delete adult.ohLumpSum;
+  }
+  if (!Math.round(adult.annualQualifyingPension ?? 0)) clearSouthAtlanticPension(adult);
+  return adult;
+});
 
 export const attainedAge = (adult: { age: number; januaryFirstBirthday?: boolean }) =>
   adult.age + (adult.januaryFirstBirthday ? 1 : 0);

@@ -79,5 +79,56 @@ $4,440. A filed $7,000 leaves $4,100 for the other recipient.
 For property trials with benefits, Montana uses taxable income components from the current federal AGI
 as the PTAP income proxy. [Washington](https://app.leg.wa.gov/RCW/default.aspx?cite=84.36.383) adds back
 excluded benefits. Each estimate uses the same income in the deduction and credit calculations.
-The [seed 1233 generator](../../../../tests/us/p1227/ordinary.ts) spans ages 18–90, zero to three children,
+The [seed 1233 generator](../../../../tests/us/p1227/visitor-answers.test.ts) spans ages 18–90, zero to three children,
 $0–$250,000 and all three housing cases. The quick regression checks eight households in every published state.
+
+## Round two checks
+
+The visitor enters yearly Social Security separately from a filed statement. The latter still requires a
+taxable amount, including an explicit zero. The [joint worksheet](https://www.irs.gov/publications/p915)
+combines both earners before rounding. Keep filed shares, reserve the portion left by each reported
+nontaxable amount, then split any balance by gross benefits. Stable recipient order breaks ties at a cent.
+If reported nontaxable benefits imply repayments, the cap on taxable benefits T with exempt amount E
+is T ≤ 0.85 × (T + E), or T ≤ 0.85 × E / 0.15 before rounding. A fractional filed line gets no whole-dollar
+rounding allowance. For example, on $0.99 combined benefits, the cap is $0.8415, or at most $0.84 in cents.
+
+- Florida joint renters aged 70 and 71 receive $40,000 pension and $22,000 each in benefits.
+  Provisional income is $62,000. Line 6b is $6,000 + 85% × $18,000 = $21,300. Entering $20,000
+  nontaxable for one earner leaves $2,000 taxable for that earner and $19,300 for the other.
+  Taxable income is $61,300 − $35,500 − $12,000 = $13,800. The
+  [joint tax table](https://www.irs.gov/publications/p1040) uses the $13,825 midpoint for **$1,383**.
+- With $80,000 pension and $27,624 + $8,292 benefits, the cap is round(85% × $35,916) = $30,529.
+  Subtracting $1,244 from $8,292 leaves $7,048, so the other spouse gets $23,481. Taxable income
+  is $63,029. The $63,025 midpoint gives $2,480 + 12% × $38,225 = **$7,067**.
+  Both orders are tested against these totals and 500 additional seeded worksheet calculations.
+- For the 63-year-old owner with a $240,000 home, $25,000 pension and $30,000 benefits, taxable
+  benefits are $4,500 + 85% × ($40,000 − $34,000) = $9,600. MT uses $34,600 and WA adds back
+  $20,400 for $55,000. The MD subsidized lease test checks the prior income on the first pass.
+- A January 1 birthday at year-end age 59 makes July through December eligible for
+  [IT-201 line 29](https://www.tax.ny.gov/forms/html-instructions/2026/it/it201i-2026.htm).
+  Six monthly payments of $4,000 exceed the $20,000 cap and reproduce the $4,745.84 example above.
+
+### Care estimates
+
+The following examples use renters with no premiums. Entered care facts take precedence. The first
+four households pay $850 rent per month and $5,000 for one child.
+
+- [New York](p669-northeast-care.md) at $25,000 wages and age two gives $3,000 × 52.5% = $1,575.
+  The NYC credit is round(75% × $1,575) = $1,181. With unknown residence, deduct it within the NYC
+  return, including it in the IT-270 calculation. With no remaining city tax, the difference from a known
+  nonresident is $1,181 × [8,584,629 / 20,002,427](../sources/p4-ne-ny-population-2025.txt) = **$506.86**.
+  A custom city rate replaces the weighted calculation and assumes no NYC claim absent an entry.
+- [Arkansas](p763.md#arkansas) at $11,000 wages and age two gives $3,000 × 35% × 20% = $210.
+  Ordinary care has no refundable share and the parent owes no state income tax. Certifying all days
+  reduces the signed total by **$210**. Louisiana likewise assumes no rating on a missing certificate.
+- [Oregon](p669-west-care.md) at $35,000 wages for two people falls between 160% and 170% of $21,640.
+  A three-year-old is ordinarily two on January 1. The credit is 47% × $5,000 = **$2,350**.
+  An entered January 1 birthday gives 45% × $5,000 = **$2,250**. A newborn's January age is zero.
+- [Maryland](p669-dc-md.md) with $50,000 and $4,000 wages and age five deducts $3,000 on line 9.
+  With the higher earner paying, the smaller column is min($47,000, $4,000) = $4,000.
+  Worksheet 13D therefore allows the **$1,200** cap in either order.
+- [Maine](p1052.md) with $11,375 and $37,508 wages, $650 monthly rent and children aged 11, 5, 2 and 0
+  has $7,623 + $3,543 of care. The $6,000 federal ceiling at 35% gives $2,100 before the tax limit.
+  The $48,883 − $32,200 = $16,683 taxable income row limits the credit to $1,668.
+  Regular care gives **$417** at 25% and all Star 5 gives **$834** at 50%. The visitor uses regular care
+  directly. A filed claim with no provider statement retains the split search.
