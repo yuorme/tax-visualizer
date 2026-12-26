@@ -39,8 +39,9 @@ export function textBoxes(
   let tapping = 0;
   /** This press has finished a box to unlock its control. The write waits, because its click may change more. */
   let unlocking = false;
+  let unlockedNumber: HTMLInputElement | undefined;
   /** The control of the last press, where it was, and how far its arrow moved its number. */
-  let pressed: { control?: HTMLElement; top: number; from: number; step: number } | undefined;
+  let pressed: { control?: HTMLElement; top: number; from: number; step: number; detail: number } | undefined;
   let landing = 0;
   let counting = false;
   /** The event whose handlers are running, and the write that waits for them. */
@@ -223,6 +224,7 @@ export function textBoxes(
   function settle() {
     if (busy()) return;
     root.style.paddingTop = "";
+    root.style.translate = "";
     const waiting = landed;
     landed = [];
     for (const run of waiting) run();
@@ -249,7 +251,9 @@ export function textBoxes(
   // A refused box locks these. If its new text is accepted, the press that left it should already work. A tap sends its
   // mouse events after it ends, to whatever is there by then, so the control has to stay in its place.
   for (const type of ["pointerdown", "pointerup"] as const)
-    on(type, ({ target, pointerType }) => {
+    on(type, event => {
+      const { target, pointerType } = event;
+      if (type === "pointerdown") unlockedNumber = undefined;
       // A locked control under the mouse sends no mouse up.
       if (type === "pointerup" && pointerType === "mouse" && busy()) lift();
       const pressedOn = within(target, "select, button, input, label");
@@ -263,6 +267,10 @@ export function textBoxes(
       else if (type === "pointerup" && !touching) lift();
       // The reason above it is gone. At the top of the page only this keeps the control under the pointer.
       root.style.paddingTop = `${Math.max(0, top - topOf(locked))}px`;
+      // At the bottom of a short page there may be no more room to scroll in the other direction.
+      const shift = top - topOf(locked);
+      if (shift) root.style.translate = `0 ${shift}px`;
+      if (locked instanceof HTMLInputElement && locked.type === "number" && !locked.disabled) unlockedNumber = locked;
     });
   const controlAt = (target: EventTarget | null) => {
     const el = within(target, "input, select, button, summary, label");
@@ -290,12 +298,13 @@ export function textBoxes(
     const control = controlAt(event.target);
     // The first press on a locked number finishes the preceding edit. Chromium can also step the now
     // enabled spinner on that same press if the box hasn't moved, depending on the viewport.
-    if (unlocking && control instanceof HTMLInputElement && control.type === "number" && !control.disabled) {
+    if (control && control === unlockedNumber) {
+      unlockedNumber = undefined;
       event.preventDefault();
       control.focus({ preventScroll: true });
     }
     const from = control instanceof HTMLInputElement ? control.valueAsNumber : Number.NaN;
-    pressed = { control, top: topOf(control), from, step: 0 };
+    pressed = { control, top: topOf(control), from, step: 0, detail: event.detail };
     const list = within(event.target, "select");
     pressing = event.button === 0 && !list && !isSlider(event.target);
     if (!list) return;
@@ -317,7 +326,8 @@ export function textBoxes(
       // An arrow or checkbox moves once more. A button has already done its work, such as removing its row.
       if (!(control instanceof HTMLInputElement) || !control.isConnected) return;
       if (!commitOf(control)) control.click();
-      else if (step) {
+      // If this press reached the spinner and the page moved after input, the browser already took this step.
+      else if (step && pressed?.detail !== event.detail) {
         const to = control.valueAsNumber + step;
         control.valueAsNumber = Math.max(Number(control.min), control.max ? Math.min(Number(control.max), to) : to);
         control.dispatchEvent(new Event("input", { bubbles: true }));

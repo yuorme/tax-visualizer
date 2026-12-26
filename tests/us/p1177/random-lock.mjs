@@ -8,6 +8,7 @@
 // seeds 1-20. After changing the lock, reloads or identities play more by hand: random-lock.mjs 1 320 (12 minutes).
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
+import { addChild, card, removeChild } from "../../e2e/helpers/finish-edits.mjs";
 import { BUILT_HTML, openPage, PAGE_URL, readBuild, serveBuild } from "../../e2e/page.mjs";
 
 const [first = "1", sequences = "20", path, reference] = process.argv.slice(2);
@@ -162,7 +163,11 @@ function address(h) {
         ...(i === 0 && { annualHealthPremium: 0 }),
         ...(disabled && { hiDisability: disabled === "true" }),
         ...(h.benefits && {
-          socialSecurityBenefits: { gross: Number(h.benefits.gross), taxable: Number(h.benefits.taxable) },
+          socialSecurityBenefits: {
+            gross: Number(h.benefits.gross),
+            taxable: Number(h.benefits.taxable),
+            ...(h.benefits.edited && { nontaxable: Number(h.benefits.gross) - Number(h.benefits.taxable) }),
+          },
         }),
       })),
       dependents: answered(h).map(({ id, age, months, ...kid }) => ({
@@ -259,10 +264,15 @@ class Model {
     this.used = new Set([...household.adults, ...household.kids].map(p => p.id));
   }
   valid() {
-    const { adults, kids, benefits, share, care = {}, schedule, counted, split } = this.work;
-    if (schedule || counted !== undefined || split !== undefined) return false;
-    if (!adults.every(a => whole(a.wages) && whole(a.age, 120))) return false;
-    if (!kids.every(k => whole(k.age, 120) && whole(k.months, 12))) return false;
+    const { adults, kids, benefits, share, care = {}, schedule, split } = this.work;
+    if (schedule || split !== undefined) return false;
+    if (
+      !adults.every(
+        a => ((a.wages === "" && !a.id) || whole(a.wages)) && ((a.age === "" && !a.id) || whole(a.age, 120)),
+      )
+    )
+      return false;
+    if (!kids.every(k => ((k.age === "" && !k.id) || whole(k.age, 120)) && whole(k.months, 12))) return false;
     if (benefits) {
       const [gross, taxable] = [benefits.gross, benefits.taxable].map(text =>
         whole(text) ? Number(plain(text)) : NaN,
@@ -294,7 +304,13 @@ class Model {
         for (const part of ["wages", "age", "months"]) if (part in person) person[part] = plain(person[part]);
     if (this.work.benefits)
       for (const part of ["gross", "taxable"]) this.work.benefits[part] = plain(this.work.benefits[part]);
+    const before = this.done;
     this.done = structuredClone(this.work);
+    this.done.kids = this.done.kids.filter(k => k.id || k.age !== "");
+    if (this.done.adults.some(a => !a.id && (a.age === "" || a.wages === ""))) {
+      this.done.adults.pop();
+      this.done.filing = before.filing;
+    }
     this.groups.clear();
   }
   leave() {
@@ -313,7 +329,12 @@ class Model {
     this.typing = undefined;
     this.refused = false;
     this.groups.clear();
+    const joining = this.work;
     this.work = structuredClone(this.done);
+    for (const list of ["kids", "adults"])
+      for (const p of joining[list])
+        if (!p.id && !this.work[list].some(other => !other.id))
+          this.work[list].push(list === "kids" ? newKid() : newAdult());
   }
   locks = control => this.refused && !this.groups.has(control.group);
   resize(list, size, create) {
@@ -359,21 +380,16 @@ function controls(m) {
         v => (adult.disabled = v),
       );
   });
-  const more =
-    work.home === "US-DC" || work.home === "US-NH" || work.home === "US-NV" ? ["0", "1"] : ["0", "1", "2", "3"];
-  add(
-    "count",
-    "number",
-    "people",
-    work.counted ?? String(work.kids.length),
-    [...more, "9"],
-    v => {
-      delete work.counted;
-      if (whole(v, 6)) m.resize("kids", Number(v), newKid);
-      else work.counted = v;
-    },
-    { max: 6 },
-  );
+  // A new child may wait for an age. The form accepts everyone else in the meantime.
+  if (work.kids.length && work.kids.at(-1).id) {
+    add("people-remove", "button", "people", undefined, [], () => m.resize("kids", work.kids.length - 1, newKid));
+  }
+  if (
+    !work.kids.length ||
+    (work.kids.at(-1).id && work.kids.length < 3 && !["US-DC", "US-NH", "US-NV"].includes(work.home))
+  ) {
+    add("people-add", "button", "people", undefined, [], () => m.resize("kids", work.kids.length + 1, newKid));
+  }
   add("filing", "list", "people", work.filing, ["single", "head-of-household", joint], v => {
     work.filing = v;
     m.resize("adults", v === joint ? 2 : 1, newAdult);
@@ -389,7 +405,9 @@ function controls(m) {
     });
     add(`eligibleSsn-${n}`, "check", mine("ssn"), kid.eligibleSsn, [], v => (kid.eligibleSsn = v), { section: n });
     for (const flag of flags)
-      add(`${flag}-${n}`, "check", mine(flag), answers(kid, work.adults)[flag], [], v => (kid[flag] = v));
+      add(`${flag}-${n}`, "check", mine(flag), answers(kid, work.adults)[flag], [], v => (kid[flag] = v), {
+        section: n,
+      });
     if (work.home === "US-NE" && kid.id)
       add(
         `topic-neCertified-${n}`,
@@ -414,7 +432,10 @@ function controls(m) {
         "benefits",
         work.benefits[part],
         values,
-        v => (work.benefits[part] = v),
+        v => {
+          work.benefits[part] = v;
+          work.benefits.edited = true;
+        },
       );
   if (work.share !== undefined)
     add("topic-nhDp8Share", "text", "parcel", work.share, ["180", "656", "50", "75"], v => (work.share = v));
@@ -506,7 +527,8 @@ async function play(page, seed, log, totalOf) {
   const start = address(m.done);
   await page.goto("about:blank");
   await page.goto(start);
-  const settled = () => page.waitForFunction(() => document.querySelector("#us-estimate .us-total"));
+  const settled = () =>
+    page.waitForFunction(() => document.querySelector("#us-results:not([data-busy]) #us-home-total:not(:empty)"));
   await settled();
   /** The household that this device saved last, which another tab can write. */
   let device = m.done;
@@ -545,12 +567,23 @@ async function play(page, seed, log, totalOf) {
         person.id = theirs[i].id;
         m.used.add(person.id);
       });
-    m.work = m.refused ? m.work : structuredClone(m.done);
+    if (!m.refused)
+      for (const list of ["adults", "kids"])
+        m.done[list].forEach((p, i) => {
+          m.work[list][i].id = p.id;
+        });
   }
 
   async function check({ writes = 1 } = {}) {
     const did = log.at(-1);
     await settled();
+    // Adding a child opens Children. Return to the scenario’s card to check the answers there too.
+    if (!m.refused && !m.typing && did?.includes("us-people-add")) {
+      await card(
+        page,
+        { Home: "home", Retirement: "retirement", "Dependent care": "children", Household: "household" }[m.work.topic],
+      );
+    }
     const now = await page.evaluate(() => {
       const { writes } = window;
       window.writes = [0, 0];
@@ -561,14 +594,14 @@ async function play(page, seed, log, totalOf) {
         writes,
         saved: JSON.parse(localStorage.getItem("taxcmp-us")).scenario,
         url: location.href,
-        total: document.querySelector("#us-estimate .us-total").textContent,
+        total: document.querySelector("#us-results:not([data-busy]) #us-home-total:not(:empty)").textContent,
         bar: !!bar,
         seen: seen(bar) && seen(undo),
         says: bar?.textContent.trim(),
         error: document.querySelector("#us-form-error")?.textContent,
         wide: document.documentElement.scrollWidth > innerWidth,
         page: Object.fromEntries(
-          Array.from(document.querySelectorAll("#us-form [name], #us-topic-fields :is(input, select, button)"), el => [
+          Array.from(document.querySelectorAll("[form=us-form][name], #us-topics :is(input, select, button)"), el => [
             el.id || (el.type === "submit" ? `${el.form.id} button[type=submit]` : ""),
             [el.type === "checkbox" ? el.checked : el.value, el.matches(":disabled")],
           ]),
@@ -591,6 +624,12 @@ async function play(page, seed, log, totalOf) {
     assert.equal(now.error !== undefined, m.refused, `${did}: ${now.error}`);
     assert.equal(now.wide, false, `${did}: the page is too wide`);
     for (const c of controls(m)) {
+      if (c.id === "us-people-add" || c.id === "us-people-remove") {
+        const chip = box(c.id);
+        assert.equal(await chip.count(), 1, `${did}: ${c.id} exists`);
+        assert.equal(await chip.isDisabled(), m.locks(c), `${did}: ${c.id} lock`);
+        continue;
+      }
       const [value, locked] = now.page[c.id] ?? assert.fail(`${did}: ${c.id} is missing`);
       const text = m.typing?.control.id === c.id ? m.typing.text : c.now;
       if (text !== undefined) assert.equal(plain(value), plain(text), `${did}: ${c.id}`);
@@ -630,8 +669,13 @@ async function play(page, seed, log, totalOf) {
     m.leave();
     return !control || !m.locks(control);
   }
-  const box = id => page.locator(`#${id}`);
-  const heading = page.locator("#us-form").locator("xpath=preceding-sibling::div").locator("h2");
+  const box = id =>
+    id === "us-people-add"
+      ? addChild(page)
+      : id === "us-people-remove"
+        ? removeChild(page, m.work.kids.length)
+        : page.locator(`#${id}`);
+  const heading = page.locator("#us-pay-card .us-label").first();
   const summary = n =>
     page
       .locator("#us-dependents details")
@@ -747,7 +791,8 @@ async function play(page, seed, log, totalOf) {
       const copied = await page.evaluate(() => window.copied);
       assert.deepEqual(facts(draftIn(copied)), facts(draftIn(address(m.done))), "the copied link");
       const status = await page.locator("#share-status").textContent();
-      assert.equal(status, m.refused ? "Link copied without the unfinished entry" : "Link copied");
+      const joining = m.done.kids.length !== m.work.kids.length || m.done.adults.length !== m.work.adults.length;
+      assert.equal(status, m.refused || joining ? "Link copied without the unfinished entry" : "Link copied");
     },
     async "Back from another household"() {
       const [first] = kinds.spouse().adults;
@@ -774,12 +819,30 @@ async function play(page, seed, log, totalOf) {
       await check({ writes: Infinity });
     },
     async "a second tab"() {
+      // The original page may pause long enough to price a single amount while the other tab opens.
+      // Wait for that pause deliberately so the model can predict exactly which link the other tab gets.
+      if (!m.refused && m.typing?.text && /^us-(wages-|topic-nhDp8Share)/.test(m.typing.control.id)) {
+        const trial = Object.assign(new Model(m.done), {
+          ...m,
+          work: structuredClone(m.work),
+          groups: new Set(m.groups),
+        });
+        trial.leave();
+        await page.waitForTimeout(400);
+        if (!trial.refused) m.leave();
+        await check();
+      }
       const tab = await page.context().newPage();
       try {
         await tab.goto(page.url());
-        await tab.waitForFunction(() => document.querySelector("#us-estimate .us-total"));
+        await tab.waitForFunction(() =>
+          document.querySelector("#us-results:not([data-busy]) #us-home-total:not(:empty)"),
+        );
         assert.equal(await tab.locator("#us-unfinished").count(), 0, "unfinished work stays in its tab");
-        assert.equal(await tab.locator("#us-estimate .us-total").textContent(), await totalOf(address(m.done)));
+        assert.equal(
+          await tab.locator("#us-results:not([data-busy]) #us-home-total:not(:empty)").textContent(),
+          await totalOf(address(m.done)),
+        );
         device = structuredClone(m.done);
         if (r.chance(0.5)) {
           await tab.locator("#us-wages-1").fill("23456");
@@ -819,7 +882,7 @@ async function play(page, seed, log, totalOf) {
       await others[name]();
       continue;
     }
-    const sections = m.work.kids.length;
+    const sections = await page.locator("#us-dependents summary:visible").count();
     if (sections && r.chance(0.15)) {
       const n = r.int(1, sections);
       log.push(`toggle section ${n}`);
@@ -828,12 +891,39 @@ async function play(page, seed, log, totalOf) {
       await check();
       continue;
     }
-    const all = controls(m);
+    if (
+      !m.refused &&
+      !m.typing &&
+      !controls(m).some(c => c.id.startsWith("us-topic-") || c.id.startsWith("us-dc-")) &&
+      r.chance(0.35)
+    ) {
+      await card(
+        page,
+        r.pick([
+          "household",
+          "children",
+          { Home: "home", Retirement: "retirement", "Dependent care": "children", Household: "household" }[
+            m.work.topic
+          ],
+        ]),
+      );
+    }
+    const visible = await page.evaluate(() =>
+      Array.from(document.querySelectorAll("[id]"))
+        .filter(el => el.getClientRects().length)
+        .map(el => el.id),
+    );
+    const all = controls(m).filter(
+      c =>
+        visible.includes(c.id.split(" ")[0]) ||
+        c.id.startsWith("us-people-") ||
+        (c.section && visible.includes("us-dependents")),
+    );
     // Mostly go on with what is unfinished, and sometimes press what is locked.
     const open = all.filter(c => !m.locks(c));
     const some = m.refused && r.chance(0.8) ? open : all;
     // What this household is about, or anything on the page.
-    const about = some.filter(c => /topic-|dc-care|count|filing|dependent-age/.test(c.id));
+    const about = some.filter(c => /topic-|dc-care|people-|filing|dependent-age/.test(c.id));
     const control = r.pick(about.length && r.chance(0.6) ? about : some);
     // What the box said when the visitor came to it. Pressing it again isn't a new visit.
     const came = m.typing?.control.id === control.id ? m.typing.came : await box(control.id).evaluate(el => el.value);
@@ -854,8 +944,8 @@ try {
       const answer = queue.then(async () => {
         await lookup.page.goto("about:blank");
         await lookup.page.goto(url);
-        await lookup.page.locator("#us-estimate .us-total").waitFor();
-        return lookup.page.locator("#us-estimate .us-total").textContent();
+        await lookup.page.locator("#us-results:not([data-busy]) #us-home-total:not(:empty)").waitFor();
+        return lookup.page.locator("#us-results:not([data-busy]) #us-home-total:not(:empty)").textContent();
       });
       queue = answer.catch(() => {});
       totals.set(url, answer);

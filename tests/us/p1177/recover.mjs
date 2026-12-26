@@ -3,6 +3,15 @@
 // An optional path tests another build: recover.mjs old/index.html. A second argument picks cases by name.
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
+import {
+  addChild,
+  card,
+  childDetails,
+  dcTotal,
+  more,
+  observeDc,
+  removeChild,
+} from "../../e2e/helpers/finish-edits.mjs";
 import { BUILT_HTML, openPage, PAGE_URL, readBuild, serveBuild } from "../../e2e/page.mjs";
 
 const [path, only = ""] = process.argv.slice(2);
@@ -103,13 +112,15 @@ function tools(page) {
   const undo = page.locator("#us-undo");
   const settled = () =>
     page.waitForFunction(
-      () => document.querySelector("#us-estimate .us-total") && document.querySelector("#us-region-plot button"),
+      () =>
+        document.querySelector("#us-results:not([data-busy]) #us-home-total:not(:empty)") &&
+        document.querySelector("#us-region-plot button"),
     );
   const draft = () => page.evaluate(() => JSON.parse(new URLSearchParams(location.hash.slice(1)).get("draft")));
   const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem("taxcmp-us")).scenario);
   const total = async () => {
     await settled();
-    return page.locator("#us-estimate .us-total").textContent();
+    return page.locator("#us-results:not([data-busy]) #us-home-total:not(:empty)").textContent();
   };
   return {
     page,
@@ -147,7 +158,7 @@ function tools(page) {
       assert.deepEqual(await saved(), { ...household, country: "US", year: 2026 }, "the device save");
       assert.ok(await bar.isVisible());
       assert.ok(await undo.isVisible());
-      assert.ok(await page.locator("#us-region-picker input").first().isDisabled());
+      assert.ok(await page.locator("#us-region-plot button").first().isDisabled());
       if (!copies) return;
       await page.click("#copy-link");
       await page.getByText("Link copied without the unfinished entry", { exact: true }).waitFor();
@@ -212,14 +223,17 @@ for (const [wages, gross, taxable, refused, amount] of [
     const before = await draft();
     await enter(box("socialSecurityTaxable-1"), refused);
     for (let i = 0; i < 2; i++) {
-      assert.match(await error.textContent(), /cannot exceed 85% of gross benefits/);
+      assert.match(
+        await error.textContent(),
+        new RegExp(`^The taxed part can’t be more than \\$${(gross * 0.85).toLocaleString("en-US")}\\.00\\.$`),
+      );
       await stillFinished(before, amount);
-      assert.equal(await box("socialSecurityTaxable-1").inputValue(), refused);
+      assert.equal(await box("socialSecurityTaxable-1").inputValue(), Number(refused).toLocaleString("en-US"));
       assert.ok(await wage("wages-1").isDisabled());
       await reload();
     }
     await undo.click();
-    assert.equal(await box("socialSecurityTaxable-1").inputValue(), String(taxable));
+    assert.equal(await box("socialSecurityTaxable-1").inputValue(), taxable.toLocaleString("en-US"));
     assert.deepEqual(await draft(), before);
   };
 cases["reload: half-typed wages in a refused box don't count"] = async t => {
@@ -243,7 +257,7 @@ cases["reload: half-typed wages in a refused box don't count"] = async t => {
     assert.equal(await total(), "$7,106");
   }
   await wage("wages-1").click();
-  await page.keyboard.press("End");
+  await page.keyboard.press("ArrowRight");
   await page.keyboard.type("000");
   await page.keyboard.press("Tab");
   assert.equal((await draft()).filingUnit.adults[0].grossAnnualWages, 87000);
@@ -256,16 +270,14 @@ cases["reload: unfinished work is found again after other edits were finished"] 
   await box("hiDisability-1").selectOption("false");
   await enter(wage("age-1"), "36");
   const before = await draft();
-  await wage("count").fill("2");
+  await addChild(t.page).click();
+  await wage("dependent-age-1").fill("300");
   await reload();
-  assert.equal(await wage("count").inputValue(), "2");
-  assert.match(
-    await bar.textContent(),
-    /^\s*Number of dependents isn’t finished\. The totals still use 0 dependents\./,
-  );
-  await wage("count").press("Tab");
+  assert.equal(await wage("dependent-age-1").inputValue(), "300");
+  assert.match(await bar.textContent(), /isn’t finished/);
+  await wage("dependent-age-1").press("Tab");
   await reload();
-  assert.equal(await wage("dependent-age-2").inputValue(), "");
+  assert.equal(await wage("dependent-age-1").inputValue(), "300");
   assert.ok(await wage("wages-1").isDisabled());
   assert.deepEqual(await draft(), before);
 };
@@ -304,6 +316,7 @@ cases["reload: only typed text stays unfinished until its box is left"] = async 
 cases["reload: text that a press has just left stays unfinished"] = async t => {
   const { page, open, wage, reload, draft, bar } = t;
   await open(family);
+  await card(page, "household");
   const before = await draft();
   await wage("wages-1").fill("48279");
   const { x, y } = await wage("ssn-1").boundingBox();
@@ -334,7 +347,7 @@ cases["reload: a Schedule ELC form can still be finished"] = async t => {
   await lists.nth(2).selectOption("false");
   await lists.nth(4).selectOption("5");
   await lists.nth(5).selectOption("true");
-  await page.getByRole("button", { name: "Apply Schedule ELC" }).click();
+  await page.getByRole("button", { name: "Apply" }).click();
   assert.deepEqual((await unit()).dependents[0].dcChildCare, {
     birthMonth: 9,
     receivedDistrictSubsidy: false,
@@ -358,7 +371,7 @@ cases["reload: a Schedule ELC that was refused comes back to be applied again"] 
   await withPayments(most);
   const [before, amount] = [await draft(), await total()];
   assert.equal(before.filingUnit.dependents[0].dcChildCare.payments.length, most);
-  const apply = page.getByRole("button", { name: "Apply Schedule ELC" });
+  const apply = page.getByRole("button", { name: "Apply" });
   const paid = page.locator("#us-dc-care-forms input");
   await page.getByRole("button", { name: "Add payment" }).click();
   const lists = page.locator("#us-dc-care-forms select");
@@ -368,7 +381,7 @@ cases["reload: a Schedule ELC that was refused comes back to be applied again"] 
   await paid.last().fill("750");
   await apply.click();
   await page.getByText("This household is too large for its link.").waitFor();
-  assert.match(await bar.textContent(), /^\s*Schedule ELC · Dependent 1 isn’t finished/);
+  assert.match(await bar.textContent(), /^\s*DC’s child care credit: child 1 isn’t finished/);
   await reload();
   assert.equal(await paid.count(), most + 1);
   assert.equal(await paid.last().inputValue(), "750");
@@ -385,20 +398,22 @@ cases["reload: an answer that was given isn't called a default again"] = async t
   await page.goto(address(nevada, "Household", { defaults: "filing,count" }));
   await settled();
   const defaults = () =>
-    page.evaluate(() => new URLSearchParams(location.hash.slice(1)).get("defaults")?.split(",").sort());
-  assert.deepEqual(await defaults(), ["count", "filing"]);
+    page.evaluate(() => new URLSearchParams(location.hash.slice(1)).get("defaults")?.split(",").sort() ?? []);
+  assert.deepEqual(await defaults(), ["filing"]);
   await wage("filing").selectOption(joint);
   await wage("ssn-2").click();
   await reload();
   assert.equal(await wage("ssn-2").isChecked(), false);
-  assert.deepEqual(await defaults(), ["count", "filing"]);
+  // Explicitly choosing Married answers the filing question even before the spouse counts.
+  assert.deepEqual(await defaults(), []);
+  assert.match(await page.textContent("#us-joining"), /Your spouse counts once/);
   await enter(wage("wages-2"), "1000");
   await enter(wage("age-2"), "60");
-  assert.deepEqual(await defaults(), ["count"]);
+  assert.deepEqual(await defaults(), []);
 };
 cases["reload: the note keeps naming the calculated default"] = async t => {
   const { open, enter, box, reload, bar, holdReplies, wage, page, settled } = t;
-  await open({ ...nevada, household: {} });
+  await open({ ...nevada, household: {} }, "Driving");
   await enter(box("annualTaxableSpending"), "x");
   assert.match(await bar.textContent(), /The totals still use \$9,708\./);
   await reload();
@@ -409,7 +424,7 @@ cases["reload: the note keeps naming the calculated default"] = async t => {
   await holdReplies();
   await enter(wage("wages-1"), "40001");
   await enter(box("annualTaxableSpending"), "x");
-  assert.match(await bar.textContent(), /^\s*Annual taxable spending isn’t finished\. Finish/, "no totals, no value");
+  assert.match(await bar.textContent(), /^\s*Spending with sales tax isn’t finished\. Finish/, "no totals, no value");
   await page.evaluate(() => window.calculate());
   await settled();
   assert.match(await bar.textContent(), /The totals still use \$9,70\d\./);
@@ -501,7 +516,7 @@ async function slowTab({ page }, run) {
       calculator: mode => tab.evaluate(mode => sessionStorage.setItem("calculator", mode), mode),
       held: () => tab.waitForFunction(() => window.held.length),
       reply: () => tab.evaluate(() => window.calculate()),
-      failed: () => tab.locator("#us-estimate", { hasText: "could not be calculated" }).waitFor(),
+      failed: () => tab.locator("#us-chart-status", { hasText: "couldn’t be worked out" }).waitFor(),
     });
     assert.deepEqual(errors, []);
   } finally {
@@ -561,7 +576,7 @@ for (const [what, submitted, typed] of [
           assert.equal(await wage("wages-1").isDisabled(), unfinished);
           assert.equal(await bar.count(), unfinished ? 1 : 0);
           if (unfinished) assert.match(await bar.textContent(), /^\s*Your last entry isn’t finished\./);
-          const lost = await page.locator("#us-estimate", { hasText: "Reload the page to bring back" }).count();
+          const lost = await page.locator("#us-chart-status", { hasText: "Reload the page to bring back" }).count();
           assert.equal(lost, how.includes("failed") && unfinished ? 1 : 0);
           await calculator("");
           if (!finish) {
@@ -577,22 +592,27 @@ for (const [what, submitted, typed] of [
           await settled();
           await counts();
           assert.equal(await total(), "$13,470");
-          assert.equal(await gross.inputValue(), typed && finish ? "3500" : "30000");
-          assert.equal(await taxable.inputValue(), submitted && finish ? "29500" : "25500");
+          assert.equal(await gross.inputValue(), typed && finish ? "3500" : "30,000");
+          assert.equal(await taxable.inputValue(), submitted && finish ? "29,500" : "25,500");
           assert.equal(await wage("wages-1").isDisabled(), submitted && finish);
           assert.equal(await error.count(), submitted && finish ? 1 : 0);
-          if (submitted && finish) assert.match(await error.textContent(), /cannot exceed 85%/);
+          if (submitted && finish)
+            assert.match(await error.textContent(), /^The taxed part can’t be more than \$25,500\.00\.$/);
           assert.equal(await bar.count(), unfinished && finish ? 1 : 0);
           if (!finish || !unfinished) continue;
           // It can still be finished.
           if (typed) {
-            await page.keyboard.press("End");
+            await page.keyboard.press("ArrowRight");
             await page.keyboard.type("0");
             await page.keyboard.press("Tab");
           } else await enter(gross, "35000");
           assert.equal(await bar.count(), 0);
           const [{ socialSecurityBenefits }] = (await draft()).filingUnit.adults;
-          assert.deepEqual(socialSecurityBenefits, { gross: 35000, taxable: submitted ? 29500 : 25500 });
+          assert.deepEqual(socialSecurityBenefits, {
+            gross: 35000,
+            taxable: submitted ? 29500 : 25500,
+            nontaxable: submitted ? 5500 : 9500,
+          });
         }
       });
 cases["reload: an entry that needs a limit isn't accepted while the calculator fails"] = t =>
@@ -613,9 +633,9 @@ cases["reload: an entry that needs a limit isn't accepted while the calculator f
       await calculator("");
       await page.reload();
       await settled();
-      assert.equal(await box("socialSecurityTaxable-1").inputValue(), taxable);
+      assert.equal(await box("socialSecurityTaxable-1").inputValue(), Number(taxable).toLocaleString("en-US"));
       assert.equal(await bar.count(), fits ? 0 : 1);
-      if (!fits) assert.match(await error.textContent(), /cannot exceed 85%/);
+      if (!fits) assert.match(await error.textContent(), /^The taxed part can’t be more than \$25,500\.00\.$/);
       if (!fits) assert.equal(await total(), "$13,470");
       assert.equal((await draft()).filingUnit.adults[0].socialSecurityBenefits.taxable, fits ? 20000 : 25500);
       if (!fits) await undo.click();
@@ -643,13 +663,14 @@ cases["reload: text in a closed section or on another card comes back in sight b
   };
   await open(nevada);
   await wage("filing").selectOption(head);
-  await enter(wage("count"), "1");
+  await addChild(t.page).click();
   await page.locator("#us-dependents summary").click();
   await wage("months-1").fill("9");
   await reload();
   assert.equal(await wage("months-1").inputValue(), "9");
   await seen(wage("months-1"));
-  assert.equal(await error.count(), 1);
+  assert.equal(await error.count(), 0);
+  assert.match(await page.textContent("#us-joining"), /counts once you enter their age/);
   assert.equal((await unit()).dependents.length, 0);
   await page.keyboard.press("Tab");
   await enter(wage("dependent-age-1"), "4");
@@ -660,9 +681,9 @@ cases["reload: text in a closed section or on another card comes back in sight b
   care.home = "US-TX";
   care.filingUnit.dependents[0].age = 13;
   care.filingUnit.dependentCare = { persons: [{ personId: "dependent-1", ageAtCare: 12, netExpenses: 3000 }] };
-  await open(care);
+  await open(care, "Dependent care");
   await enter(wage("dependent-age-1"), "15");
-  await bar.getByRole("button", { name: "Show age during care" }).click();
+  assert.ok(await box("care-age-1").isVisible());
   await box("care-age-1").fill("1");
   await reload();
   assert.equal(await box("care-age-1").inputValue(), "1");
@@ -684,6 +705,7 @@ cases["reload: the note names what the page shows for the finished household ($9
     try {
       await tab.goto(page.url());
       await tools(tab).settled();
+      if (id.includes("Spending")) await card(tab, "spending");
       return [await tab.locator(id).inputValue(), await tools(tab).total()];
     } finally {
       await tab.close();
@@ -694,6 +716,7 @@ cases["reload: the note names what the page shows for the finished household ($9
     [wage("wages-1"), "#us-wages-1", "$17,850"],
   ]) {
     await open(household("US-NV", single, [adult(1, 55, 78654)], [], { household: { annualMiles: 0 } }));
+    if (id.includes("Spending")) await card(page, "spending");
     assert.equal(await total(), amount);
     await control.fill("549");
     for (let i = 0; i < 2; i++) {
@@ -730,7 +753,7 @@ cases["benefits entered before the first reply are checked against its limit"] =
     assert.deepEqual(await t2.draft(), before);
     await early.evaluate(() => window.calculate());
     assert.equal(await t2.total(), "$13,470");
-    assert.match(await t2.error.textContent(), /cannot exceed 85%/);
+    assert.match(await t2.error.textContent(), /^The taxed part can’t be more than \$25,500\.00\.$/);
     assert.deepEqual(await t2.draft(), before);
   } finally {
     await early.close();
@@ -743,9 +766,10 @@ cases["benefits don't wait for a reply that never comes"] = async t => {
   // The form has no such age, so nothing is calculated until it is repaired.
   await page.goto("about:blank");
   await page.goto(address(household("US-NV", single, [adult(1, 130, 40000)]), "Retirement"));
-  await page.locator("#us-form-error").waitFor();
+  await page.locator("#us-form-error").waitFor({ state: "attached" });
   await enter(box("socialSecurityGross-1"), "30000");
   await enter(box("socialSecurityTaxable-1"), "20000");
+  await card(t.page, "household");
   await enter(wage("age-1"), "68");
   assert.ok(await total());
   assert.equal(await bar.count(), 0);
@@ -757,7 +781,8 @@ for (const reloads of [false, true]) {
   const between = async t => {
     if (!reloads) return;
     await t.reload();
-    assert.ok(await t.bar.isVisible());
+    assert.match(await t.page.textContent("#us-joining"), /counts once you enter their/);
+    assert.equal(await t.bar.count(), 0);
   };
   const certified = async ({ unit }) => {
     const { dependents, neForm7203CertifiedChildIds = [] } = await unit();
@@ -767,14 +792,15 @@ for (const reloads of [false, true]) {
     const { open, enter, wage, box, unit, reload, total } = t;
     await open(nebraska(18000, 737), "Dependent care");
     await wage("filing").selectOption(joint);
-    await enter(wage("count"), "0");
+    await removeChild(t.page, 1).click();
     await between(t);
-    await enter(wage("count"), "1");
+    await addChild(t.page).click();
     assert.equal(await wage("dependent-age-1").inputValue(), "", "a new child has no age yet");
     assert.equal(await wage("eitcQualifyingChild-1").isChecked(), false);
     await between(t);
     await enter(wage("wages-2"), "4128");
     await enter(wage("age-2"), "38");
+    await childDetails(t.page);
     await wage("eitcQualifyingChild-1").check();
     await wage("childTaxCreditQualifyingChild-1").check();
     await enter(wage("dependent-age-1"), "2");
@@ -783,16 +809,17 @@ for (const reloads of [false, true]) {
     assert.equal(await certified(t), false);
     assert.equal(await box("neCertified-1").inputValue(), "");
     await box("neCertified-1").selectOption("no");
-    assert.equal(await total(), "-$4,877");
+    assert.equal(await total(), "−$4,877");
   };
   cases[`identity: a child replaced during a joint return that is dropped isn't certified ($681)${when}`] = async t => {
     const { open, enter, wage, unit, reload, total } = t;
     await open(nebraska(19436, 681), "Dependent care");
     await wage("filing").selectOption(joint);
-    await enter(wage("count"), "0");
-    await enter(wage("count"), "1");
+    await removeChild(t.page, 1).click();
+    await addChild(t.page).click();
     await between(t);
     await wage("filing").selectOption(head);
+    await childDetails(t.page);
     await wage("eitcQualifyingChild-1").check();
     await wage("childTaxCreditQualifyingChild-1").check();
     await enter(wage("dependent-age-1"), "2");
@@ -800,23 +827,26 @@ for (const reloads of [false, true]) {
     assert.equal(await certified(t), false);
     assert.equal((await unit()).dependents[0].id, "dependent-2");
     await t.box("neCertified-1").selectOption("no");
-    assert.equal(await total(), "-$5,083");
+    assert.equal(await total(), "−$5,083");
   };
   cases[`identity: a spouse replaced beside an unfinished child starts unanswered ($398)${when}`] = async t => {
     const { open, enter, wage, unit, reload, box } = t;
     for (const keepsChild of [true, false]) {
       await open(hawaii);
-      await enter(wage("count"), "1");
+      await addChild(t.page).click();
       await wage("filing").selectOption(single);
       await between(t);
       await wage("filing").selectOption(joint);
       assert.equal(await wage("wages-2").inputValue(), "", "a new spouse has no wages yet");
       await between(t);
-      if (keepsChild) await enter(wage("dependent-age-1"), "4");
-      else await enter(wage("count"), "0");
+      if (keepsChild) {
+        await card(t.page, "children");
+        await enter(wage("dependent-age-1"), "4");
+      } else await removeChild(t.page, 1).click();
       await enter(wage("age-2"), "42");
       await enter(wage("wages-2"), "40000");
       await reload();
+      await card(t.page, "household");
       const [, spouse] = (await unit()).adults;
       assert.deepEqual([spouse.id, spouse.age, spouse.hiDisability], ["adult-3", 42, undefined]);
       assert.equal(await box("hiDisability-2").inputValue(), "");
@@ -827,18 +857,17 @@ for (const reloads of [false, true]) {
     const { open, enter, wage, draft, undo, total, box } = t;
     await open(nebraska(18000, 737), "Dependent care");
     const [before, amount] = [await draft(), await total()];
-    await wage("filing").selectOption(joint);
-    await enter(wage("count"), "0");
-    await enter(wage("count"), "2");
-    await between(t);
+    await enter(wage("dependent-age-1"), "300");
+    if (reloads) await t.reload();
+    assert.ok(await t.bar.isVisible());
     await undo.click();
     assert.deepEqual(await draft(), before);
     assert.equal(await total(), amount);
     assert.equal(await wage("dependent-age-1").inputValue(), "5");
     assert.equal(await box("neCertified-1").inputValue(), "yes");
     // The next child is new again, and the number of the one who left stays retired.
-    await enter(wage("count"), "0");
-    await enter(wage("count"), "1");
+    await removeChild(t.page, 1).click();
+    await addChild(t.page).click();
     await enter(wage("dependent-age-1"), "2");
     assert.equal((await t.unit()).dependents[0].id, "dependent-2");
   };
@@ -862,13 +891,14 @@ for (const [name, claim] of Object.entries({
   "the claimant": { claimantId: "adult-2" },
 }))
   cases[`identity: DC asks again when ${name} has left ($1,475)`] = async t => {
-    const { page, open, wage, box, reload, draft, total, enter } = t;
-    const result = page.locator("#us-estimate");
+    const { page, open, wage, box, reload, draft, enter } = t;
+    const result = page.locator("#us-local-home");
     const asks = async () => {
       await reload();
-      assert.match(await result.textContent(), /^Known yearly tax subtotal/);
+      assert.match(await result.locator("p").first().textContent(), /^Known yearly tax subtotal/);
       assert.deepEqual((await draft()).homeOverrides.dcScheduleH, claim);
     };
+    await observeDc(page);
     await open(couple(claim), "Home");
     await wage("filing").selectOption(single);
     await asks();
@@ -881,9 +911,9 @@ for (const [name, claim] of Object.entries({
     if (claim.claimantId) await box("dcClaimant").selectOption("");
     // Only an answer settles it, with the amounts that a fresh link has.
     await box("dcEligible").selectOption("none");
-    assert.equal(await total(), "$1,969");
+    assert.equal(await dcTotal(page), "$1,969");
     await box("dcEligible").selectOption("adult:adult-1");
-    assert.equal(await total(), "$494");
+    assert.equal(await dcTotal(page), "$494");
   };
 for (const id of ["annualTaxableSpending", "1", "__proto__", "dependent-9007199254740991"])
   cases[`identity: removing a child called ${id} removes nothing else`] = async t => {
@@ -896,14 +926,16 @@ for (const id of ["annualTaxableSpending", "1", "__proto__", "dependent-90071992
     await open(none);
     const [alone, amount] = [await draft(), await total()];
     await open(one);
-    await enter(wage("count"), "0");
+    await removeChild(t.page, 1).click();
     await reload();
     assert.deepEqual(await draft(), alone);
     assert.equal(await total(), amount);
-    assert.equal(await box("annualTaxableSpending").inputValue(), "43129");
+    await card(page, "spending");
+    assert.equal(await box("annualTaxableSpending").inputValue(), "43,129");
     // New children are two other people.
-    await enter(wage("count"), "2");
+    await addChild(page).click();
     await enter(wage("dependent-age-1"), "3");
+    await addChild(page).click();
     await enter(wage("dependent-age-2"), "4");
     const ids = (await unit()).dependents.map(d => d.id);
     assert.deepEqual([ids.length, new Set([...ids, id]).size], [2, 3]);
@@ -915,12 +947,12 @@ cases["identity: a number stays retired through another removal, Undo and a relo
   const two = structuredClone(family);
   two.filingUnit.dependents.push(child("dependent-2", 6));
   await open(two);
-  await enter(wage("count"), "1");
-  await enter(wage("count"), "0");
+  await removeChild(t.page, 2).click();
+  await removeChild(t.page, 1).click();
   await enter(wage("wages-1"), "x");
   await undo.click();
   await reload();
-  await enter(wage("count"), "1");
+  await addChild(t.page).click();
   await enter(wage("dependent-age-1"), "4");
   assert.equal((await unit()).dependents[0].id, "dependent-3");
 };
@@ -947,25 +979,21 @@ cases["identity: a space in an id joins nobody's groups"] = async t => {
 };
 cases["identity: an age during care is offered only when there is one"] = async t => {
   const { open, enter, wage, bar, undo, box, page } = t;
-  const show = bar.getByRole("button", { name: "Show age during care" });
+  const show = bar.getByRole("button", { name: "Show age when cared for" });
   await open(nevada);
   await enter(wage("age-1"), "125");
   assert.ok(await bar.isVisible());
   assert.equal(await show.isVisible(), false);
   const care = structuredClone(family);
   care.filingUnit.dependentCare = { persons: [{ personId: "dependent-1", ageAtCare: 8, netExpenses: 3000 }] };
-  for (const [topic, offered] of [
-    ["Household", true],
-    ["Dependent care", false],
-  ]) {
-    await open(care, topic);
-    await enter(wage("dependent-age-1"), "125");
-    assert.equal(await show.isVisible(), offered, topic);
-    await undo.click();
-  }
+  // Both ages now share the Children and care card. No extra navigation is needed.
+  await open(care, "Dependent care");
+  await enter(wage("dependent-age-1"), "125");
+  assert.equal(await show.isVisible(), false);
+  assert.ok(await box("care-age-1").isVisible());
+  await undo.click();
   // Without the card there is nothing to show either.
-  await page.getByRole("button", { name: "Remove care person 1" }).click();
-  await page.selectOption("#us-topic", "Household");
+  await page.locator(".us-care-head button").first().click();
   await enter(wage("dependent-age-1"), "125");
   assert.equal(await box("care-age-1").count(), 0);
   assert.equal(await show.isVisible(), false);
@@ -982,12 +1010,15 @@ cases["identity: California asks a single renter again"] = async t => {
   );
   await wage("filing").selectOption(single);
   await reload();
+  await card(page, "home");
   assert.equal((await unit()).caRenterEligible, undefined);
   assert.equal(await box("caRenterEligible").inputValue(), "");
   // The question is open again, so the total takes the usual Yes and says so (#1153). The credit is $60 for one filer.
-  const estimate = await page.locator("#us-estimate").textContent();
-  assert.match(estimate, /^Estimated yearly tax\$4,219/);
-  assert.match(estimate, /California renter’s credit housing requirements met\s*iYes assumed/);
+  assert.equal(await total(), "$4,219");
+  assert.equal(
+    await page.locator("#us-assumed-list [data-control=us-topic-caRenterEligible]").getAttribute("aria-label"),
+    "Change Meets California's rules for the renter's credit Yes",
+  );
   await box("caRenterEligible").selectOption("false");
   assert.equal(await total(), "$4,279");
 };
@@ -1003,12 +1034,16 @@ for (const refusal of [false, true])
       const dollars = text => Number(text.replace(/[$,]/g, ""));
       assert.equal(dollars(expected) - dollars(await total()), 440);
       // Without a refusal the household is accepted between the two spouses.
-      if (refusal) await enter(wage("count"), "1");
+      if (refusal) {
+        await addChild(t.page).click();
+        await enter(wage("dependent-age-1"), "300");
+        assert.ok(await t.bar.isVisible());
+      }
       await wage("filing").selectOption(single);
       assert.equal((await unit()).adults.length, refusal ? 2 : 1);
       if (refusal) await reload();
       await wage("filing").selectOption(joint);
-      if (refusal) await enter(wage("count"), "0");
+      if (refusal) await removeChild(t.page, 1).click();
       await enter(wage("wages-2"), "30000");
       await enter(wage("age-2"), "40");
       await reload();
@@ -1017,7 +1052,7 @@ for (const refusal of [false, true])
       assert.equal(await total(), expected);
     };
 cases["identity: a child who stays keeps every answer when another leaves ($155)"] = async t => {
-  const { page, open, enter, wage, draft, reload, total, saved } = t;
+  const { page, open, wage, draft, reload, total, saved } = t;
   // Everything that the contract can say about a dependent. Idaho's credit is $155 for a full year.
   const facts = {
     januaryFirstBirthday: true,
@@ -1047,7 +1082,7 @@ cases["identity: a child who stays keeps every answer when another leaves ($155)
     await open(idaho({ idFoodMonths }));
     const [stays] = (await draft()).filingUnit.dependents;
     for (const key of Object.keys(facts)) assert.ok(key in stays, key);
-    await enter(wage("count"), "1");
+    await removeChild(page, 2).click();
     await reload();
     totals.push(Number((await total()).replace(/[$,]/g, "")));
     const household = await draft();
@@ -1060,7 +1095,7 @@ cases["identity: a child who stays keeps every answer when another leaves ($155)
     // The device save alone brings the same household back.
     await page.goto("about:blank");
     await page.goto(PAGE_URL);
-    if (!(await wage("count").isVisible())) await page.click("#switch-country");
+    if (!(await wage("filing").isVisible())) await page.click("#switch-country");
     await t.settled();
     assert.deepEqual((await draft()).filingUnit.dependents, [stays]);
   }
@@ -1108,23 +1143,29 @@ for (const [answer, amount] of [
           });
           await page.goto("about:blank");
           await page.goto(PAGE_URL);
-          if (!(await wage("count").isVisible())) await page.click("#switch-country");
+          if (!(await wage("filing").isVisible())) await page.click("#switch-country");
           await settled();
-          await page.selectOption("#us-topic", "Dependent care");
-          await page.selectOption("#us-level", "Advanced");
+          await card(page, "children");
+          await more(page);
           await settled();
         }
         if (answer === false) assert.equal(await total(), "$14,932");
         const incapable = box("care-incapable-1");
         const kept = async () => {
-          assert.equal(await total(), amount);
+          if (answer === undefined) {
+            assert.equal(await total(), "No total yet");
+            assert.equal(
+              await page.locator("#us-local-home p").first().textContent(),
+              `Known yearly tax subtotal: ${amount}`,
+            );
+          } else assert.equal(await total(), amount);
           assert.equal(await incapable.isChecked(), false);
           for (const { filingUnit } of [{ filingUnit: await unit() }, await saved()]) {
             assert.deepEqual(filingUnit.dependentCare.persons, rows.slice(0, 1));
             assert.deepEqual(filingUnit.maForm1.filedCarePersonIds, ["dependent-1"]);
           }
         };
-        await page.getByRole("button", { name: "Remove care person 2", exact: true }).click();
+        await page.locator(".us-care-head button").nth(1).click();
         await kept();
         await enter(wage("wages-1"), "x");
         await undo.click();
@@ -1145,6 +1186,8 @@ for (const [answer, amount] of [
         await page.goto("about:blank");
         await page.goto(copied);
         await settled();
+        await card(page, "children");
+        await more(page);
         await kept();
         // Ticking and unticking the box is an answer.
         await incapable.check();
@@ -1226,6 +1269,7 @@ cases["lock: the number arrows of a control that the press locks ($966)"] = asyn
 cases["lock: every other control that a press closes shows the household again"] = async t => {
   const { page, open, wage, arrow, draft, enter, bar, box } = t;
   await open(paidCare, "Dependent care");
+  await childDetails(page);
   const before = await draft();
   const paid = page.locator("#us-dc-care-forms input[type=number]");
   const month = page.locator("#us-dc-care-1-birth");
@@ -1233,7 +1277,7 @@ cases["lock: every other control that a press closes shows the household again"]
     page.evaluate(() =>
       Array.from(
         document.querySelectorAll(
-          "#us-form :is(input, select), #us-topics :is(input, select), #us-destination, #us-region-picker input",
+          ":is(input, select)[form=us-form], #us-topics :is(input, select), #us-destination, #us-region-plot button",
         ),
         el => `${el.id} ${el.type === "checkbox" || el.type === "radio" ? el.checked : el.value}`,
       ).filter(text => !text.startsWith("us-wages-1")),
@@ -1249,24 +1293,24 @@ cases["lock: every other control that a press closes shows the household again"]
     "a payment's arrow": async () => page.mouse.click(...(await arrow(paid))),
     "a payment's text": () => pick(paid, "950"),
     "a birth month": () => pick(month, "10"),
-    Apply: () => page.getByRole("button", { name: "Apply Schedule ELC" }).click(),
+    Apply: () => page.getByRole("button", { name: "Apply" }).click(),
     "Add payment": () => page.getByRole("button", { name: "Add payment" }).click(),
     "Remove payment": () => page.getByRole("button", { name: "Remove payment" }).click(),
-    "a check box": () => wage("ssn-1").click(),
+    "a check box": () => wage("eligibleSsn-1").click(),
     "a label": () => page.locator("label:has(#us-eitcQualifyingChild-1)").click(),
     "a filing status": () => pick(wage("filing"), joint),
     "a home": () => pick(wage("home"), "US-TX"),
-    "a topic": () => pick(wage("topic"), "Driving"),
-    "a level": () => pick(wage("level"), "Basic"),
+    "a topic": () => page.locator("#us-cards [data-card=spending]").click(),
     "a comparison": () => pick(wage("destination"), "US-TX"),
-    "a region": () => page.getByRole("radio", { name: "Midwest", exact: true }).click(),
-    "a count": async () => page.mouse.click(...(await arrow(wage("count")))),
+    "a region": () => page.locator("#us-region-plot [data-state=US-MI]").click(),
+    "a child": () => addChild(page).click(),
     "an excluded amount": () => pick(box("care-excluded"), "50"),
+    "a different view": () => page.locator("[data-view=breakdown]").click(),
   })) {
     await wage("wages-1").fill("");
     await press();
     await bar.waitFor();
-    assert.match(await bar.textContent(), /^\s*Earner 1 · Annual gross wages isn’t finished/, name);
+    assert.match(await bar.textContent(), /^\s*Yearly pay isn’t finished/, name);
     assert.deepEqual(await state(), all, name);
     assert.ok(await month.isDisabled(), name);
     assert.ok(await wage("wages-1").isEnabled(), name);
@@ -1283,17 +1327,18 @@ cases["save: a press that unlocks its control saves once, when it has landed"] =
     ["a check box", () => wage("ssn-1"), s => s.filingUnit.adults[0].eligibleSsn === false],
     ["its label", () => page.locator("label:has(#us-ssn-1)"), s => s.filingUnit.adults[0].eligibleSsn === false],
     ["another check box", () => wage("eitcQualifyingChild-1"), s => !s.filingUnit.dependents[0].eitcQualifyingChild],
-    ["a region", () => page.getByRole("radio", { name: "Midwest", exact: true }), () => true],
-    ["a region that is already chosen", () => page.locator("#us-region-picker input:checked"), () => true],
-    ["a button", () => page.getByRole("button", { name: "Add care person" }), s => s.filingUnit.dependentCare],
+    ["a region", () => page.locator("#us-region-plot [data-state=US-MI]"), () => true],
+    ["a region that is already chosen", () => page.locator("#us-region-plot .is-home"), () => true],
+    ["a button", () => page.getByRole("button", { name: "Add care costs" }), s => s.filingUnit.dependentCare],
     ["a box", () => wage("age-1"), () => true],
     ["a list", () => wage("filing"), () => true],
   ]) {
-    await open(family, "Dependent care");
+    await open(family, ["another check box", "a button"].includes(name) ? "Dependent care" : "Household");
+    if (name === "another check box") await childDetails(page);
     await enter(wage("wages-1"), "");
     await wage("wages-1").fill("48279");
     const control = find();
-    await control.evaluate(el => el.scrollIntoView({ block: "center" }));
+    await control.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
     const { x, y, width: w, height: h } = await control.boundingBox();
     const written = await countWrites();
     await page.mouse.click(x + w / 2, y + h / 2);
@@ -1304,7 +1349,7 @@ cases["save: a press that unlocks its control saves once, when it has landed"] =
     await settled();
   }
   // Let go somewhere else, and the finished box still counts.
-  await open(family, "Dependent care");
+  await open(family, "Household");
   await enter(wage("wages-1"), "");
   await wage("wages-1").fill("48279");
   const { x, y } = await wage("ssn-1").boundingBox();
@@ -1339,17 +1384,17 @@ cases["save: a press without a click still saves the box it left"] = async t => 
   const saved = () => page.waitForFunction(() => decodeURIComponent(location.hash).includes('Wages":48279'));
   // A locked control sends no mouse up.
   await correct();
-  await page.mouse.move(...(await middle(page.locator("#us-form").locator("xpath=preceding-sibling::div"))));
+  await page.mouse.move(...(await middle(page.locator("#us-pay-card .us-label").first())));
   await page.mouse.down();
   await page.mouse.move(...(await middle(wage("age-1"))));
   assert.ok(await wage("age-1").isDisabled());
-  const old = await page.locator("#us-estimate .us-total").textContent();
+  const old = await page.locator("#us-results:not([data-busy]) #us-home-total:not(:empty)").textContent();
   await page.mouse.up();
   await saved();
   assert.equal(await bar.count(), 0);
   // The press is over, so the new estimate may be drawn.
   await page.waitForFunction(old => {
-    const total = document.querySelector("#us-estimate .us-total")?.textContent;
+    const total = document.querySelector("#us-results:not([data-busy]) #us-home-total:not(:empty)")?.textContent;
     return total && total !== old;
   }, old);
   // An open list can keep the mouse up to itself.
@@ -1378,11 +1423,11 @@ cases["save: a tap that unlocks its control saves once"] = async (_, width) => {
     await serveBuild(context, html);
     const page = await context.newPage();
     const { open, enter, wage, countWrites, draft } = tools(page);
-    await open(family, "Dependent care");
+    await open(family, "Household");
     await enter(wage("wages-1"), "");
     await wage("wages-1").fill("48279");
     const written = await countWrites();
-    await wage("ssn-1").evaluate(el => el.scrollIntoView({ block: "center" }));
+    await wage("ssn-1").evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
     const { x, y, width: w, height: h } = await wage("ssn-1").boundingBox();
     await page.touchscreen.tap(x + w / 2, y + h / 2);
     assert.deepEqual(await written(), [1, 1]);
@@ -1396,7 +1441,7 @@ cases["save: a tap that unlocks its control saves once"] = async (_, width) => {
 // 5. The note and Undo stay in sight.
 cases["collapse: the note and Undo stay when the section around the box is closed"] = async t => {
   const { page, open, enter, wage, bar, undo, error, reload, draft } = t;
-  await open(family);
+  await open(family, "Dependent care");
   const before = await draft();
   const summary = page.locator("#us-dependents summary");
   const details = page.locator("#us-dependents details");
@@ -1449,7 +1494,7 @@ try {
           window.copied = copied;
         };
       });
-      page.setDefaultTimeout(8_000);
+      page.setDefaultTimeout(6_000);
       for (const [name, run] of Object.entries(cases).filter(([name]) => name.includes(only))) {
         const label = `${name} (${width} px)`;
         try {
