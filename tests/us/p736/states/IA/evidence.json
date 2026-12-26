@@ -23,7 +23,7 @@
     {
       "fields": ["sales", "income_tax", "employee_social_security_tax", "employee_medicare_tax"],
       "file": "p4-fed-kff.txt",
-      "line": "2025 Employer Health Benefits Survey, Section 6 worker contributions, $1,672 single and $7,471 family",
+      "line": "2026 Summary of Findings, lines 195–196, worker contributions $1,672 single and $7,471 family",
       "estimate": {
         "estimated": true,
         "derivation": "Use the existing launch premium election and payer. The working senior probe supplies explicit zero premiums.",
@@ -122,6 +122,11 @@
     },
     {
       "fields": ["county-income", "city-income", "default-county-income", "default-city-income"],
+      "file": "p4-mw-r1-ia-boundary-crosswalk.txt",
+      "line": "2026-27 DOE Orient-Macksburg successor crosswalk for former SDUNI 21810, joined to Census block overlaps"
+    },
+    {
+      "fields": ["county-income", "city-income", "default-county-income", "default-city-income"],
       "file": "p4-mw-r1-ia-school-law.txt",
       "line": "Iowa Code §257.21, school budget year and income surtax"
     },
@@ -175,7 +180,7 @@
     {
       "fields": ["property"],
       "file": "p813-ia-assessment.txt",
-      "line": "January 1 assessments and payment installments in September and March",
+      "line": "PDF p. 3, footnote 6 ($6,500 age-65 homestead exemption for assessment year 2024 and succeeding years) and $4,850 homestead credit basis",
       "estimate": {
         "estimated": true,
         "derivation": "Assume $100,000 taxable value before exemptions, 20 mills total on each roll, full-year ownership and first senior approval on the 2025 assessment.",
@@ -185,7 +190,7 @@
     {
       "fields": ["property"],
       "file": "p813-ia-homestead.txt",
-      "line": "2024 and 2025 ordinary $4,850 homestead credit basis and $6,500 age-65 exemption. Assessment-year 2026 changes first reach September 2027 payments."
+      "line": "Ordinary $4,850 homestead credit basis and September/March installment timing (assessment-year 2026 SF2472 changes apply to September 2027 and March 2028 payments)"
     },
     {
       "fields": ["property"],
@@ -213,11 +218,11 @@
       "id": "IA/mfj-senior-working/owner",
       "source": {
         "file": "p4-mw-r1-ia-certified-schools.txt",
-        "line": "FY2027 ProgramData L, P and Z, weighted with Census district overlaps for IA 1040 line 19"
+        "line": "FY2027 ProgramData L, P and Z, weighted with Census district overlaps and p4-mw-r1-ia-boundary-crosswalk.txt for IA 1040 line 19"
       },
-      "calculation": "The working joint owner has $55,000 wages, $30,000 gross Social Security and no premium. Taxable benefits cap at $25,500. Federal taxable income is $80,500 − $33,850 − $6,000 = $40,650. Brackets give $2,480 + 12% × $15,850 = $4,382, and employee FICA is $55,000 × 7.65% = $4,207.50. Iowa excludes Social Security. The comparison state tax is ($55,000 − $33,850 − $6,000) × 3.8% − $100 = $475.70, and filed line 18 rounds to $476. Round line 19 for each school and EMS pair before multiplying by residents. The school-only sum is 50,946,473 and the combined sum is 51,243,227. Dividing by 3,238,387 gives $15.7321 school and ($51,243,227 − $50,946,473) / 3,238,387 = $0.0916 EMS. The owner pays ($100,000 − $4,850) × 0.010 in March and ($100,000 − $4,850 − $6,500) × 0.010 in September, $1,838 total. Sales on $85,000 for two are $1,005 × 6.94 / 6.00 = $1,162.45. From 28,700.5192 million passenger miles and 2,392,612 drivers, two adults at 9.0 L/100 km use 917.964185 gallons. At $0.184 and $0.30 these cost $168.9054 federal and $275.3893 state. Sum the income tax, FICA, school and EMS, bill, sales and fuel once.",
+      "calculation": "The working joint owner has $55,000 wages, $30,000 gross Social Security and no premium. Taxable benefits cap at $25,500. Federal taxable income is $80,500 − $33,850 − $6,000 = $40,650. Brackets give $2,480 + 12% × $15,850 = $4,382, and employee FICA is $55,000 × 7.65% = $4,207.50. Iowa excludes Social Security. The comparison state tax is ($55,000 − $33,850 − $6,000) × 3.8% − $100 = $475.70, and filed line 18 rounds to $476. Round line 19 for each school and EMS pair before multiplying by residents (including Pella's unassigned Mahaska County blocks in the county remainder per iowa_population(control=False)). The school-only sum is 50,946,473 and the combined sum is 51,243,227. Dividing by 3,238,387 gives $15.7321 school and ($51,243,227 − $50,946,473) / 3,238,387 = $0.0916 EMS. The owner pays ($100,000 − $4,850) × 0.010 in March and ($100,000 − $4,850 − $6,500) × 0.010 in September, $1,838 total. Sales on $85,000 for two are $1,005 × 6.94 / 6.00 = $1,162.45. From 28,700.5192 million passenger miles and 2,392,612 drivers, two adults at 9.0 L/100 km use 917.964185 gallons. At $0.184 and $0.30 these cost $168.9054 federal and $275.3893 state. Sum the income tax, FICA, school and EMS, bill, sales and fuel once.",
       "signedUSD": 12525.7684
     }
   ],
-  "digest": "2f145dfaeccd589337528ac2b0d836718231af8b27ba16b2cb9245bb0f050ca9"
+  "digest": "1d46b8c583ba4769deaf3361e6cbfca27bcec662310aba71f1150d2064630f0a"
 }

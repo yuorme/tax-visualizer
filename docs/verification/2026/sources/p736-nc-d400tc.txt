@@ -1,0 +1,126 @@
+Title: NC DOR Form D-400TC (2025)
+URL: https://www.ncdor.gov/2025-d-400tc-web-fill-version/open
+Fetched: 2026-12-26
+SHA-256 of the original: ad5e5572836392707b47afc0d279ef1826f2fe63f60643b48b1c9305df4d10aa
+Publication date modified: 2025-10-02
+PDF pages: all 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+Do Not Include This Page
+Instructions
+for Web
+Fill-In Forms
+Getting
+Started
+Save the PDF to
+your computer
+Use the latest
+version of Adobe
+Acrobat Reader
+to complete the
+form.
+Guidelines
+Do not handwrite
+any information
+Do not use
+commas when
+entering amounts
+Do not use brackets for
+negative numbers. Use
+a minus sign to show
+the amount is negative.
+Printing
+Use the print icon on
+the form to ensure
+you have completed
+all required fields.
+Do not select “print
+on both sides of the
+paper.”
+Set the page scaling
+to “none.” The Auto-
+Rotate and Center
+checkbox should
+be unchecked.
+Before
+Sending...
+Do not mix form
+types
+Do not submit
+photocopies of
+returns. Submit
+original returns only.
+
+--- PDF page 2 of 2 ---
+
+If you claim a tax credit on Form D-400, Line 16, you must attach this form to the return. Otherwise, the tax credit may be disallowed.
+Part 1. Credit for Income Tax Paid to Another State or Country (N.C. Residents Only)
+5. Multiply Line 4 by Line 3
+3. Divide Line 2 by Line 1 and enter the result as a decimal amount
+(Round to four decimal places)
+1. Total income from all sources while a resident of N.C. modified by N.C.
+adjustments to federal gross income
+2. Portion of Line 1 that was taxed by another state or country
+4. Total North Carolina income tax (From Form D-400, Line 15)
+Amount of net tax paid to the other state or country on the income shown on Line 26.
+7a. Credit for Income Tax Paid to Another State or Country
+Enter the lesser of Line 5 or Line 6
+7b. Enter the number of states or countries for which a credit is claimed
+Total Tax Credits to be Taken for Tax Year 2025 (Add Lines 18 and 19. Enter the result here and on
+Form D-400, Line 16.) The amount on Line 20 cannot exceed the tax shown on Form D-400, Line 15.
+20.
+18. Enter the lesser of Line 16 or Line 17
+17. North Carolina income tax (From Form D-400, Line 15)
+16. Add Lines 7a, 8, 9, 10b, 11b, 12, 13, 14, and 15
+19. Business incentive and energy tax credits (Attach Form NC-478 and any required supporting
+schedules to the front of Form D-400)
+2025 Individual Income Tax Credits
+D-400TC
+14. Tax credits carried over from previous years (Do not include any carryover of income tax credits
+taken on Form NC-478 or Form NC-Rehab.)
+Your Social Security NumberLast Name (First 10 Characters)
+If you claim a tax credit for taxes paid to more than one state or country, do not
+complete Lines 1-6. Instead, complete the “Out-of-State Tax Credit Worksheet”
+in the instructions to determine the amount to enter on Line 7a.
+Important: Refer to the Instructions before completing this form.
+DOR
+Use
+Only
+Reserved for Future Use15.
+Part 3. Computation of Total Tax Credits to be Taken for Tax Year 2025
+On Lines 10a and 11a, enter the amount of expenditures or expenses only if tax year 2025 is the first year the credit is taken. On Lines 8, 9, 10b, 11b,
+12, and 13, enter the amount of the tax credit taken.
+Part 2. Credits for Rehabilitating Historic Structures
+5.
+3.
+1.
+2.
+4.
+6.
+7a.
+7b.
+20.
+18.
+17.
+16.
+19.
+14.
+If you take a credit on Lines 12
+or 13, attach Form NC-Rehab to
+the front of Form D-400.
+15.
+Enter Whole U.S. Dollars Only
+Web-Fill
+9-25
+Do not send a photocopy of this form.
+8. An income-producing historic structure (Article 3D) 8.
+9. A nonincome-producing historic structure (Article 3D) 9.
+10. An income-producing historic mill facility (Article 3H) 10a. 10b.
+13. A nonincome-producing historic structure (Article 3L)
+(From Form NC-Rehab, Part 4, Line 26) 13.
+12. An income-producing historic structure (Article 3L)
+(From Form NC-Rehab, Part 4, Line 23) 12.
+11. A nonincome-producing historic mill facility (Article 3H) 11a. 11b.
