@@ -32,7 +32,7 @@ has only $1,038 of Form 1040 tax on $10,379 of taxable income, so the $1,200 ten
 falls to $1,038. The couple receives its full $2,100. Arizona adjustment X and A.R.S.
 §43-1022(34) take net qualifying payments less the credit received. The final
 2026 Form 140 instructions confirm the standard deductions used in the state return.
-[Form 2441 instructions](https://www.irs.gov/instructions/i2441)
+[Form 2441 instructions](../sources/p736-fed-i2441.txt)
 [Form 140 and Schedule A extracts](../sources/p736-az-ga-az140.txt)
 [Arizona subtraction statute](../sources/p4-w-az-subtractions-law.txt)
 [p767 care calculations](p767.md#launch-comparisons)
@@ -48,7 +48,7 @@ the federal credit. Those differences alone add $75 and $150 at 2.5%. The review
 replacement is the whole state tax line computed above. The federal difference stays in
 the signed comparison. Both care households exceed the excise credit ceiling and the 140PTC
 income limit. The state component and total tests still apply after replacement.
-[Pinned wheel](https://pypi.org/project/policyengine-us/2.162.1/)
+[Pinned wheel (`az_dependent_care_expense_subtraction.py`)](../sources/p736-az-pe-care.txt#L31)
 [Excise credit](../sources/p4-w-az-excise-credit.txt)
 [140PTC statute](../sources/p826-az-ptc.txt)
 
@@ -102,7 +102,7 @@ line and preserves the captured federal line, FICA and all raw differences.
 [Federal §170 floor](../sources/p4-fed-usc-170.txt#L182)
 [Federal rates](../sources/p4-fed-irs-inflation.txt#L286)
 [2026 Schedule 8812 instructions](../sources/p4-fed-irs-8812-draft-instructions.txt)
-[Pinned wheel](https://pypi.org/project/policyengine-us/2.162.1/)
+[Pinned wheel (`ga_deductions.py`)](../sources/p736-ga-pe-deductions.txt#L36)
 
 **Signed example · high single owner.** Preliminary state taxable income is
 $298,328 − round($25,000 + $18,508.36 + $2,701.1158) = $252,119. Apply 4.99%,

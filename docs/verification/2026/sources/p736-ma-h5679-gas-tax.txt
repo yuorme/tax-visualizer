@@ -1,0 +1,36 @@
+Title: Massachusetts 194th General Court H.5679 (Governor's FY2026 closeout supplemental budget)
+URL: https://malegislature.gov/Bills/194/H5679
+Fetched: 2026-12-26
+SHA-256 of the original: 3dbc58e9b938cca889d1306cf28d7b45143f997edf6fd53a195670fd20888c78
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Bill H.5679 194th (Current)
+
+## An Act making appropriations for the fiscal year 2026 to provide for supplementing certain existing appropriations and for certain other activities and projects
+
+View Text Print Preview Download PDF
+
+### Bill Information
+
+### Bill Information
+
+Sponsor:
+Maura T. Healey
+Status:
+Referred to House Committee on Ways and Means
+
+### Emergency Preamble
+
+Whereas, The deferred operation of this act would tend to defeat its purposes, which are to make supplemental appropriations for fiscal year 2026 and to make certain changes in law, each of which is immediately necessary to carry out those appropriations or to accomplish other important public purposes, therefore it is hereby declared to be an emergency law, necessary for the immediate preservation of the public convenience.
+
+### Bill History
+
+Displaying 2 actions for Bill H.5679
+
+Bill History
+| Branch | Action
+9/24/2026 | House | Read; and referred to the committee on House Ways and Means
+10/21/2026 | House | Reported, in part, by H5699
+
+The information contained in this website is for general information purposes only. The General Court provides this information as a public service and while we endeavor to keep the data accurate and current to the best of our ability, we make no representations or warranties of any kind, express or implied, about the completeness, accuracy, reliability, suitability or availability with respect to the website or the information contained on the website for any purpose. Any reliance you place on such information is therefore strictly at your own risk.
