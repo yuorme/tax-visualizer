@@ -6,9 +6,10 @@ import {
   type UsScenario,
 } from "../../contracts/household.ts";
 import type { SharedHouseholdQuantities } from "../../contracts/stages.ts";
-import type { Jurisdiction } from "../../contracts/values.ts";
+import type { Datum, Jurisdiction } from "../../contracts/values.ts";
 import type { JurisdictionData } from "../../data/schema.ts";
-import { type OwnerScenario, ordinaryOwnerBill, typicalSeniorHome } from "../../data/senior-residences.ts";
+import { type OwnerScenario, ordinaryOwnerBill } from "../../data/senior-residences.ts";
+import { billDefaults, displayBill, seniorEstimate, seniorScale } from "../defaults/property.ts";
 import { resolveJurisdictionInputs } from "../defaults/resolve.ts";
 import { number } from "../federal/parameters.ts";
 import type { HouseholdJurisdictionResult } from "../household.ts";
@@ -150,6 +151,7 @@ function ownerEstimate(
   data: JurisdictionData,
   quantities: SharedHouseholdQuantities,
   result: Result,
+  median?: Datum<"USD">,
 ): OwnerScenario | undefined {
   // Some programs ask for a final bill before federal senior age. Use the
   // ordinary bill there too, without introducing another age cutoff.
@@ -162,7 +164,7 @@ function ownerEstimate(
     (!missingBill && !scenario.filingUnit.adults.some(outsideWorkingAgeCoverage))
   )
     return;
-  const example = typicalSeniorHome(scenario, data.jurisdiction);
+  const example = seniorEstimate(scenario, data.jurisdiction, median);
   if (example) {
     const inputs = resolveJurisdictionInputs({ scenario: example, data, quantities });
     const program = seniorHouseholdProgram(data, example.filingUnit);
@@ -177,9 +179,12 @@ function ownerEstimate(
 
 function homeAnswer(scenario: UsScenario, result: Result): AssumedAnswer {
   const state = result.jurisdiction;
-  const effective = result.inputs.seniorLaunchParcel
-    ? "Typical home for a senior owner"
-    : "Typical bill without a senior discount";
+  const scaled = seniorScale in scenario && result.inputs.seniorLaunchParcel;
+  const effective = scaled
+    ? "Estimated from a typical senior owner’s bill for a home of this value"
+    : result.inputs.seniorLaunchParcel
+      ? "Typical home for a senior owner"
+      : "Typical bill without a senior discount";
   if (scenario.home === state) {
     const label =
       state === "US-CT"
@@ -187,18 +192,22 @@ function homeAnswer(scenario: UsScenario, result: Result): AssumedAnswer {
         : state === "US-WI"
           ? "Annual property tax after assessor credits (USD)"
           : "Actual annual property tax bill (USD)";
-    return disclosure("annualPropertyBill", label, effective, "Home");
+    const answer = disclosure("annualPropertyBill", label, effective, "Home");
+    if (scaled) answer.note = `${effective}. Enter your bill under Home for a better total.`;
+    return answer;
   }
   const comparison = comparisonBills.find(b => b.state === state);
   if (comparison) {
     const label = "label" in comparison ? comparison.label : `${state.slice(3)} final annual property tax bill (USD)`;
-    return disclosure(comparison.key, label, effective, "Home");
+    const answer = disclosure(comparison.key, label, effective, "Home");
+    if (scaled) answer.note = `${effective}. Enter “${label}” under Home for a better total.`;
+    return answer;
   }
   return {
     control: "",
     label: "Property tax bill",
     effective,
-    note: `${effective} assumed. A separate comparison bill is not covered: select ${state.slice(3)} as home and enter the bill under Home.`,
+    note: `${effective}${scaled ? "" : " assumed"}. A separate comparison bill is not covered: select ${state.slice(3)} as home and enter the bill under Home.`,
   };
 }
 
@@ -210,6 +219,7 @@ export function withUsualAnswers(
   price: (s: OwnerScenario) => Result,
   visitorQuantities?: SharedHouseholdQuantities,
   sharedAnswers: readonly AssumedAnswer[] = [],
+  median?: Datum<"USD">,
 ): Result {
   const answers = [...sharedAnswers];
   // Resolving KS pension classification up front can settle the tax before
@@ -223,13 +233,16 @@ export function withUsualAnswers(
     propertyBill(scenario, data.jurisdiction) === undefined &&
     scenario.filingUnit.adults.some(a => a.annualQualifyingPension && !a.ksPension && a.ksExemptPension === undefined)
   ) {
-    const example = typicalSeniorHome(scenario, data.jurisdiction);
+    const example = seniorEstimate(scenario, data.jurisdiction, median);
     if (example) {
       scenario = example;
       usedHome = true;
     }
   }
-  if (visitorQuantities) scenario = visitorColumn(scenario, data, answers, visitorQuantities);
+  if (visitorQuantities) {
+    scenario = visitorColumn(scenario, data, answers, visitorQuantities);
+    billDefaults(scenario, data, answers);
+  }
   let result = price(scenario);
   while (result.incomeTax.status === "incomplete") {
     const { gaps } = result.incomeTax;
@@ -241,7 +254,7 @@ export function withUsualAnswers(
     }
     if (answers.length === before) {
       if (!visitorQuantities) break;
-      const estimate = !usedHome && ownerEstimate(scenario, data, visitorQuantities, result);
+      const estimate = !usedHome && ownerEstimate(scenario, data, visitorQuantities, result, median);
       if (estimate) {
         scenario = estimate;
         usedHome = true;
@@ -265,8 +278,13 @@ export function withUsualAnswers(
         split.note = "Regular Maine care assumed. Not covered: small Star 5 provider adjustments.";
       }
     }
+    result = displayBill(result, data);
     const claims = seniorAnswers(scenario, data, result, visitorQuantities);
-    if ((usedHome || parcel) && result.inputs.annualOwnerTax.status === "available") {
+    if (
+      (usedHome || parcel) &&
+      result.inputs.annualOwnerTax.status === "available" &&
+      result.inputs.annualOwnerTax.origin === "Default"
+    ) {
       const answer = homeAnswer(scenario, result);
       if (parcel) {
         answer.note += " Includes the example’s parcel, relief, prior income and claim history where needed.";

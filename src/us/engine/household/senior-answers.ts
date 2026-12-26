@@ -13,6 +13,7 @@ import { number } from "../federal/parameters.ts";
 import type { HouseholdJurisdictionResult } from "../household.ts";
 import { netBenefits } from "../state/base/regions/ne/retirement.ts";
 import { nyPropertyIncome } from "../state/credits/ny.ts";
+import { roundedPercentOf } from "../state/credits/regions/ne/common.ts";
 import { riPropertyIncome } from "../state/credits/regions/ne/ct-ri.ts";
 import { roundedFederalAgi } from "../state/credits/regions/w/common.ts";
 import { hawaiiFoodRate } from "../state/credits/regions/w/income.ts";
@@ -161,7 +162,28 @@ export function seniorAnswers(
           "Retirement",
         );
     });
-  if (!s.seniorResidence && !["US-ID", "US-RI", "US-AZ", "US-OR", "US-CA"].includes(state)) return answers;
+  if (state === "US-ME" && !owner && j.annualQualifyingRent.status === "available") {
+    const housing = data.housingCredits;
+    const rule = housing.status === "available" && housing.programs.find(p => p.program === "me-property-fairness-v2");
+    if (rule && quantities.monthlyQualifyingRent.status === "available") {
+      const rate = number(rule.params, "unknown-included-utilities-reduction", "percent");
+      const gross = Math.round(j.annualQualifyingRent.value);
+      const utilities = roundedPercentOf(gross, rate);
+      answers.push({
+        control: "monthlyQualifyingRent",
+        label: "Monthly gross rent (USD)",
+        effective: dollars(quantities.monthlyQualifyingRent.value),
+        note: `Maine uses gross rent of ${dollars(quantities.monthlyQualifyingRent.value)} a month. After taking off ${dollars(utilities)} for utilities (assumed ${rate}%), ${dollars(gross - utilities)} qualifies for the year. Change rent under Home.`,
+      });
+    }
+  }
+  if (owner && j.mnHomesteadRefundReceived && (!home || !s.homeOverrides?.mnHomesteadRefundReceived))
+    unavailable(
+      "Personal Minnesota M1PR history",
+      `Separate refund with ${dollars(j.mnHomesteadRefundReceived.priorYearHouseholdIncome ?? 0)} prior household income`,
+    );
+  if (!s.seniorResidence && !j.seniorLaunchParcel && !["US-ID", "US-RI", "US-AZ", "US-OR", "US-CA"].includes(state))
+    return answers;
   if (!owner) {
     if (j.mdLaunchRtc && u.mdRtcEligible !== false) {
       blank("mdRtcEligible", "Maryland RTC-1 senior or disability eligibility", "Ordinary lease, use age test");
@@ -323,7 +345,11 @@ export function seniorAnswers(
       if (payment && j.northeastLaunchClaims)
         blank("maEligiblePropertyTax", "Massachusetts Schedule CB eligible tax (USD)", payment);
       if (parcel?.maAssessedValue !== undefined)
-        blank("maAssessedValue", "Massachusetts qualifying assessed value (USD)", dollars(parcel.maAssessedValue));
+        blank(
+          "maAssessedValue",
+          "Massachusetts qualifying assessed value (USD)",
+          dollars(j.maExampleAssessment ?? parcel.maAssessedValue),
+        );
       if (parcel?.maWaterSewer !== undefined)
         blank("maWaterSewer", "Massachusetts water and sewer charges (USD)", dollars(parcel.maWaterSewer));
       break;
@@ -506,6 +532,8 @@ export function seniorAnswers(
         unavailable("Illinois partial Schedule ICR payments", `${payment} eligible`);
       break;
     case "US-MN":
+      if (owner && parcel?.billCredit && !j.mnHomesteadRefundReceived)
+        unavailable("Personal Minnesota M1PR history", `Separate ${dollars(parcel.billCredit)} refund`);
       if (!owner && j.mnDisabledClaim === false)
         blank("mnRenterDisabled", "Minnesota renter disability qualification", "No", "Home → Advanced");
       break;

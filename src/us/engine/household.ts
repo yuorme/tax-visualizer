@@ -688,6 +688,7 @@ export function calculateHousehold(
         })
       : undefined;
   const healthCost = health(quantities.workers);
+  const median = data.jurisdictions.find(j => j.jurisdiction === scenario.home)?.housing.medianOwnerValue;
   return {
     year: data.year,
     home: scenario.home,
@@ -705,7 +706,7 @@ export function calculateHousehold(
       const published = options.typicalSeniorHomes?.includes(column.jurisdiction);
       const result = options.requireExplicitAnswers
         ? price(scenario)
-        : withUsualAnswers(scenario, column, price, published ? quantities : undefined, sharedAnswers);
+        : withUsualAnswers(scenario, column, price, published ? quantities : undefined, sharedAnswers, median);
       return { ...result, healthCost };
     }),
   };
