@@ -6,7 +6,6 @@ import {
   assertCountryLinkInventory,
   assertE2eShardCoverage,
   discoverCountryLinkFiles,
-  householdContextsFor,
   planE2eShards,
   topicContextsFor,
 } from "../../scripts/e2e-shards.ts";
@@ -160,9 +159,6 @@ assertCountryLinkInventory();
 const e2eFeaturePlan = planE2eShards();
 const files = discoverCountryLinkFiles();
 function featureCases([spec, ...args]) {
-  if (spec === "tests/us/p9b/edit-household.mjs") {
-    return householdContextsFor(args).map(({ width, colorScheme }) => `${spec} ${width} ${colorScheme}`);
-  }
   if (spec === "tests/us/p9c/edit-topics.mjs") {
     return topicContextsFor(args).map(({ width, colorScheme }) => `${spec} ${width} ${colorScheme}`);
   }

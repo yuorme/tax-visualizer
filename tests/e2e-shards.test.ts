@@ -12,7 +12,6 @@ import {
   countryLinkSpecs,
   discoverCountryLinkFiles,
   e2eFeatureShardNames,
-  householdContextsFor,
   measureE2eTimings,
   planBrowserJobs,
   planE2eShards,
@@ -39,13 +38,12 @@ test("the original standalone browser specs remain in the disk inventory", () =>
 });
 
 const topicSpec = "tests/us/p9c/edit-topics.mjs";
-const householdSpec = "tests/us/p9b/edit-household.mjs";
 
 // Expand the original standalone invocation independently of the scheduler and its timing data.
 function expectedCommands(files: readonly string[]) {
   return files
     .flatMap(file =>
-      file === topicSpec || file === householdSpec
+      file === topicSpec
         ? ["375", "430", "1280"].flatMap(width => ["light", "dark"].map(theme => [file, width, theme]))
         : [[file]],
     )
@@ -74,42 +72,6 @@ test("every standalone spec, topic width and theme is registered and assigned to
   }
   // Deterministic regardless of input order.
   assert.deepEqual(plan, planE2eShards([...countryLinkSpecs].toReversed()));
-});
-
-test("household arguments select the original cases exactly once across six jobs", () => {
-  const whole = [375, 430, 1280].flatMap(width => ["light", "dark"].map(colorScheme => ({ width, colorScheme })));
-  assert.deepEqual(householdContextsFor([]), whole);
-  for (const flag of ["--screenshots", "--maine-screenshots", "--nh-screenshots"]) {
-    assert.deepEqual(householdContextsFor([flag]), whole);
-    assert.deepEqual(householdContextsFor(["430", flag]), whole.slice(2, 4));
-  }
-  for (const args of [["320"], ["375", "blue"], ["430", "light", "dark"], ["--unknown"]])
-    assert.throws(() => householdContextsFor(args));
-  for (const scope of ["us", "shared", "ca"]) {
-    const plan = planBrowserJobs(scope);
-    const parts = plan.flatMap(job => job.commands.filter(([spec]) => spec === householdSpec));
-    assert.equal(plan.filter(job => job.commands.some(([spec]) => spec === householdSpec)).length, 6);
-    assert.deepEqual(parts.sort(), expectedCommands([householdSpec]));
-    const cases = parts.flatMap(([, ...args]) => householdContextsFor(args));
-    const labels = (contexts: typeof whole) =>
-      contexts.map(({ width, colorScheme }) => `${width} ${colorScheme}`).sort();
-    assert.deepEqual(labels(cases), labels(whole));
-  }
-});
-
-test("each browser estimate includes setup once and all commands including smoke", () => {
-  const times = new Map(readE2eTimings());
-  times.set("tests/e2e/smoke.mjs --shard desktop", 300.6);
-  times.set("tests/e2e/smoke.mjs --shard features", 38.9);
-  times.set("tests/e2e/smoke.mjs --shard responsive", 183);
-  for (const scope of ["us", "shared", "ca"]) {
-    const jobs = planBrowserJobs(scope);
-    assert.ok(jobs.length + shardNames.length + 1 <= 20);
-    for (const job of jobs) {
-      const total = job.commands.reduce((sum, command) => sum + (times.get(command.join(" ")) ?? NaN), 40);
-      assert.ok(Math.abs(job.estimatedSeconds - total) < 1e-6, job.name);
-    }
-  }
 });
 
 type Env = Record<string, string>;
@@ -495,12 +457,15 @@ test("an untimed spec gets the mean measured duration", () => {
 
 test("readE2eTimings validates positive numeric entries for measured specs", t => {
   const timings = readE2eTimings();
-  const expected = expectedCommands(countryLinkSpecs)
-    .map(command => command.join(" "))
-    .sort();
-  assert.deepEqual([...timings.keys()].sort(), expected, "Run npm run e2e:country-links -- timings");
-  for (const [command, seconds] of timings) {
-    assert.ok(Number.isFinite(seconds) && seconds > 0, `invalid timing for ${command}`);
+  for (const spec of countryLinkSpecs) {
+    assert.ok(timings.has(spec), `Missing timing for ${spec}. Run npm run e2e:country-links -- timings`);
+  }
+  for (const [spec, seconds] of timings) {
+    assert.ok(Number.isFinite(seconds) && seconds > 0, `invalid timing for ${spec}`);
+    assert.ok(
+      countryLinkSpecs.some(path => path === spec),
+      `unknown spec: ${spec}`,
+    );
   }
   const root = mkdtempSync(join(tmpdir(), "tax-e2e-timings-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
@@ -551,33 +516,19 @@ test("measureE2eTimings writes atomically on success and preserves previous timi
   assert.deepEqual(readdirSync(root), ["timings.json"]);
 });
 
-test("topic timings use the actual width and theme in both refresh and scheduling", t => {
-  const root = mkdtempSync(join(tmpdir(), "tax-e2e-contexts-"));
-  t.after(() => rmSync(root, { recursive: true, force: true }));
-  const output = join(root, "timings.json");
-  let clock = 0;
-  measureE2eTimings([topicSpec], {
-    output,
-    log: () => {},
-    now: () => clock,
-    runSpec: ([, width, theme]) => {
-      clock += width === "430" && theme === "dark" ? 9000 : 1000;
-      return { status: 0 };
-    },
-  });
-  const timings = readE2eTimings(output);
-  assert.deepEqual(
-    [...timings.keys()].sort(),
-    expectedCommands([topicSpec])
-      .map(command => command.join(" "))
-      .sort(),
-  );
-  const plan = planE2eShards([topicSpec], timings, ["first", "second"]);
-  assert.deepEqual(plan[0].commands, [[topicSpec, "430", "dark"]]);
-  assert.deepEqual(
-    plan.map(job => job.estimatedSeconds),
-    [9, 5],
-  );
+test("all application scopes keep the original job assignments and command order", () => {
+  const original = planE2eShards();
+  assert.deepEqual(planBrowserJobs("us"), original);
+  for (const scope of ["ca", "shared"]) {
+    assert.deepEqual(planBrowserJobs(scope), [
+      ...original,
+      { name: "e2e-desktop", commands: [["tests/e2e/smoke.mjs", "--shard", "desktop"]] },
+      {
+        name: "e2e-responsive",
+        commands: ["features", "responsive"].map(name => ["tests/e2e/smoke.mjs", "--shard", name]),
+      },
+    ]);
+  }
 });
 
 test("browser jobs run through failures and list only failed commands with all arguments", () => {
