@@ -66,7 +66,7 @@ export function stateChart(root: HTMLElement, pin: HTMLElement, choose: (state: 
       .join("")}<span><i class="sw sw-ben"></i>Credits paid back to you</span></div>
     <div class="legend"><span><i class="sw us-home-colour"></i>Home</span><span><i class="sw us-away-colour"></i>Compared</span>
       <span class="us-key-none"><i class="sw us-none"></i>No total yet</span><span>Tap a state to compare it</span></div>`;
-  pin.innerHTML = `<span class="us-pin-totals"></span><span class="us-pin-bars" aria-hidden="true"></span>`;
+  pin.innerHTML = `<span class="us-pin-totals"></span><span class="us-pin-bars" aria-hidden="true"></span><span class="sr-only"> Back to the chart</span>`;
   const plot = $("us-region-plot");
   const status = $("us-chart-status");
   const pinBars = qs(pin, ".us-pin-bars");
@@ -288,7 +288,7 @@ export function stateChart(root: HTMLElement, pin: HTMLElement, choose: (state: 
           part.innerHTML = `<i class="sw us-${role}-colour"></i>`;
           const amount = document.createElement("b");
           amount.textContent = total;
-          part.append(`${name} `, amount);
+          part.append(`${name} `, amount, " ");
           return part;
         }),
       );

@@ -225,6 +225,7 @@ async function firstVisit(page, width) {
     await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
     const pin = page.locator("#us-pin");
     await pin.waitFor();
+    assert.equal(await page.getByRole("button", { name: /\$.*\$.*Back to the chart$/ }).count(), 1);
     assert.equal((await pin.boundingBox()).y, 0);
     assert.deepEqual(
       await pin.locator("b").allTextContents(),

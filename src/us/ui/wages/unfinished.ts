@@ -1,4 +1,5 @@
 import type { Roster } from "../people.ts";
+import type { Card } from "../topics/cards.ts";
 import type { HalfBenefits, TopicEdits } from "../topics/editor.ts";
 import type { TopicView } from "../topics/view.ts";
 import { sameLink } from "./draft.ts";
@@ -17,6 +18,7 @@ export interface Unfinished {
   defaults: string[];
   topics?: TopicEdits;
   view: TopicView;
+  card?: Card;
   /** Controls edited since the household was accepted, latest last. */
   edits: string[];
   /** Text that was being typed and hadn't been left. It isn't an entry yet. */

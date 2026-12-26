@@ -124,7 +124,7 @@ export function wageEditor(
         <button type="button" class="linkbtn" id="us-add-child"></button></div>
       <section id="us-topics" aria-labelledby="us-panel-title"></section></div>
     </section></div>
-    <button type="button" id="us-pin" aria-label="Back to the chart"></button>`;
+    <button type="button" id="us-pin"></button>`;
   const form = $<HTMLFormElement>("us-form");
   const errorMessage = document.createElement("p");
   errorMessage.id = "us-form-error";
@@ -754,6 +754,7 @@ export function wageEditor(
       defaults: [...defaults],
       topics: topics.edits,
       view: topics.view,
+      card: topics.card,
       edits,
       ...(box && { typed: { id: box.id, text: box.value } }),
     });
@@ -773,6 +774,11 @@ export function wageEditor(
     waiting = undefined;
     guard.release();
     topics.resume(work.topics, work.view);
+    // The active card may differ from the topic in an old link. Mount it before finding the refused controls.
+    if (work.card && cardNames.includes(work.card) && work.card !== topics.card) {
+      topics.open(work.card);
+      showCard();
+    }
     ({ roster, edits } = work);
     defaults = new Set(work.defaults);
     for (const [name, { entry, text }] of work.entries) entered.set(name, { entry: entry ?? Number.NaN, text });
