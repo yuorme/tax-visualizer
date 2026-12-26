@@ -4,7 +4,11 @@ import { wageEdit } from "../../../scripts/us/test-fixtures/ordinary-edits.ts";
 import { examples, household } from "../../../scripts/us/test-fixtures/ordinary-households.ts";
 import { productionYear } from "../../../scripts/us/test-fixtures/production-year.ts";
 import type { UsScenario } from "../../../src/us/contracts/household.ts";
+import type { StateBaseInput } from "../../../src/us/contracts/stages.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
+import { calculateStateBase } from "../../../src/us/engine/state/base/index.ts";
+import { createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
+import { calculateStateSchedule } from "../../../src/us/engine/state/schedules/index.ts";
 import { withheldJurisdictions } from "../../../src/us/publication/load.ts";
 import { topicEstimate } from "../../../src/us/ui/topics/estimate.ts";
 import { fieldsFor } from "../../../src/us/ui/topics/fields.ts";
@@ -493,4 +497,60 @@ test("Wage-form dependents from birth through 18, with and without the credit", 
     assert.equal(r.status, "complete");
     assert.ok(r.assumedAnswers.some(a => /parent or relative/.test(a.note)));
   }
+});
+
+function replay(s: UsScenario, states: UsScenario["home"][], path?: string) {
+  const year = { ...data, jurisdictions: data.jurisdictions.filter(j => states.includes(j.jurisdiction)) };
+  const { quantities, results } = calculateHousehold(s, year, { typicalSeniorHomes: states });
+  const clean = calculateHousehold(s, year, { requireExplicitAnswers: true }).results;
+  const workers = quantities.workers;
+  assert.equal(workers.status, "complete");
+  const resolvedWorkers = workers.value;
+  const options = { federalData: data.federal };
+  const credits = createStateCreditCalculator(options);
+  for (const [index, row] of results.entries()) {
+    const { jurisdiction, incomeTax } = row;
+    assert.equal(incomeTax.status, "complete", jurisdiction);
+    const income = incomeTax.value;
+    const base = income.stateReturn.bases[0];
+    function filed(jurisdictionInputs: typeof row.inputs) {
+      const input: StateBaseInput = {
+        filingUnit: s.filingUnit,
+        workers: resolvedWorkers,
+        quantities,
+        data: year.jurisdictions[index],
+        jurisdictionInputs,
+        elections: income.elections,
+        pass: "final",
+        federal: { pass: "final", lines: income.federal },
+        federalCareSource: "filed",
+        federalTaxSubtraction: base.federalTaxSubtraction,
+      };
+      const bases = calculateStateBase(input, options);
+      if (bases.status === "incomplete") return bases;
+      const schedule = calculateStateSchedule({ ...input, base });
+      if (schedule.status === "incomplete") return schedule;
+      const tax = credits({ ...input, base, schedule: schedule.value });
+      if (tax.status === "incomplete") return tax;
+      return { status: "complete" as const, bases: bases.value, tax: tax.value.netIncomeTax };
+    }
+    const result = filed(row.inputs);
+    if (path) {
+      assert.equal(result.status, "incomplete", jurisdiction);
+      assert.ok(
+        result.gaps.some(g => g.path === path),
+        JSON.stringify(result.gaps),
+      );
+    }
+    assert.deepEqual(result, filed(clean[index].inputs), jurisdiction);
+  }
+}
+
+test("Filed state status still needs the upkeep and claim facts after estimation", () => {
+  const s = examples().parent;
+  s.home = "US-AR";
+  s.filingUnit.adults[0].annualHealthPremium = 0;
+  replay(s, [s.home], "filingUnit.arkansasHomeMaintenance");
+  const al = unclaimed("US-AL", 60000);
+  replay(al, [al.home], "filingUnit.alabamaHeadOfFamilyEligibility");
 });
