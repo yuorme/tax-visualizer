@@ -67,7 +67,7 @@ test("Northeast batch 2 pins every collector import and the exact reviewed-chang
           ? "Massachusetts Form 1 line 46, https://github.com/yuorme/tax-visualizer/issues/669 and #838 senior returns"
           : file.path.endsWith("/RI.yaml")
             ? "Rhode Island Schedule I, https://github.com/yuorme/tax-visualizer/issues/766 and #859 senior returns"
-            : "#599 review and #601 resident table and https://github.com/yuorme/tax-visualizer/issues/669 (dependent-care worksheets) and #860 senior returns",
+            : "#599 review and #601 resident table and https://github.com/yuorme/tax-visualizer/issues/669 (dependent-care worksheets) and #860 senior returns and #1152 NJ college exemption (https://github.com/yuorme/tax-visualizer/pull/1251#issuecomment-8100018562)",
         file.path,
       );
       changed.push(file.path);
