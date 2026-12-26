@@ -81,6 +81,16 @@ remain available to the filed calculation. For the dollar checks below, hold eac
   is $1,200 − $1,200 = $0. Keep an existing senior example first. At age 66 the prior
   ANCHOR award of $1,550 plus $500 Freeze less $1,200 embedded leaves $850. The owner was 64 in
   2024 and gets no Stay NJ payment. [PAS-1 and Worksheet H](p860.md)
+- **West Virginia.** Positive SCTC-A tax indicates enrollment under [§11-6B-3](../sources/p857-wv-home.txt).
+  Where no age or known disability explains it, assume the lower-wage owner with a blank answer qualifies
+  (older first if tied). Under [§11-21-12(c)(9)](../sources/p857-wv-mod.txt) and [Schedule M](p857.md),
+  $50,000 wages less $8,000 certified disability and $2,000 exemption leaves $40,000. For joint owners
+  under 65 earning $30,000 and $0, the nonworker has no modification to use. After $4,000 exemptions the
+  table gives $664. If only the worker can qualify, $18,000 taxable gives $437. With no federal income
+  tax or HEPTC, $2,295 payroll + $900 bill − $300 SCTC-A + state tax gives $3,559 or $3,332 respectively.
+  With both answering No, neither qualifies. Without the $300 credit the total is $3,859.
+  The [existing two-order test](../../../../tests/us/p1153/answers.test.ts) keeps the nonvisitor
+  case open. Only the published visitor comparison uses these estimates.
 - **Wisconsin.** At age 67 with $18,000 wages, $1,000 gross benefits and $15,000 rent, assume no prior
   Schedule H repayment. [Tables A and B](p790.md) give $1,460 − $965 = $495 and $396 credit.
   With $130.51 repaid, income rounds to $18,869, leaving $1,460 − $945 = $515 and $412 credit.

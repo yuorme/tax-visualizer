@@ -1219,6 +1219,24 @@ export function answerVisitorGaps(
       case "mdRtcEligible":
         add("mdRtcEligible", "Maryland RTC-1 senior or disability eligibility", "Ordinary lease, use age test");
         break;
+      case "wvDisabled": {
+        // Positive SCTC-A tax implies enrollment. This gap remains only if
+        // neither age nor an entered certification accounts for the receipt.
+        if (!home || !owner || !s.homeOverrides?.wvSctcTax) break;
+        const [claimant] = u.adults
+          .filter(a => a.wvDisabled === undefined)
+          .sort((a, b) => a.grossAnnualWages - b.grossAnnualWages || b.age - a.age);
+        if (claimant)
+          adult(
+            "wvDisabled",
+            true,
+            "West Virginia disability",
+            "Yes, for SCTC-A enrollment",
+            "Retirement",
+            a => a === claimant,
+          );
+        break;
+      }
       case "wvHeptcOtherIncome":
         unit("wvHeptcOtherIncome", 0, "West Virginia other household receipts (USD)", "$0", "Retirement");
         break;

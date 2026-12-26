@@ -395,3 +395,49 @@ test("KS timely tax cannot exceed the payment even with a larger assessment", ()
   claim.timelyPaidTax = 0;
   assert.equal(price(s).credit("ks-homestead-deferred"), g.KS.none);
 });
+
+test("WV a working-age owner reporting SCTC-A tax can qualify by disability", () => {
+  const s = household("US-WV", {
+    wages: [50000],
+    tenure: "owner",
+    overrides: { annualPropertyBill: 2000, propertyReliefAlreadyIncluded: true, wvSctcTax: 200 },
+  });
+  const a = s.filingUnit.adults[0];
+  a.age = 50;
+  delete a.wvDisabled;
+  const p = price(s);
+  assert.ok(p.has(/West Virginia disability/));
+  assert.equal(p.income.stateReturn.bases[0].taxableIncome, g.WV.single);
+  a.wvDisabled = true;
+  assert.equal(price(s).result.tax.netYearlyTax, p.result.tax.netYearlyTax);
+  assert.ok(!price(s).has(/West Virginia disability/));
+});
+
+test("WV SCTC-A identifies one owner in either earner order only for visitor estimates", () => {
+  for (const worker of [0, 1]) {
+    const s = household("US-WV", {
+      wages: worker ? [0, 30000] : [30000, 0],
+      tenure: "owner",
+      status: "married-filing-jointly",
+      overrides: {
+        annualPropertyBill: 900,
+        propertyReliefAlreadyIncluded: true,
+        wvSctcTax: 300,
+        cityEffectivePercentOfGross: 0,
+      },
+      entries: { annualTaxableSpending: 0, annualMiles: 0 },
+    });
+    for (const a of s.filingUnit.adults) delete a.wvDisabled;
+    s.filingUnit.wvHeptcOtherIncome = 0;
+    assert.equal(run(s, s.home, true).results[0].tax.status, "incomplete");
+    const p = price(s);
+    assert.equal(p.result.tax.netYearlyTax, g.WV.nonworker);
+    assert.ok(p.answers.some(a => a.control === `wvDisabled-${2 - worker}` && a.effective.startsWith("Yes")));
+    s.filingUnit.adults[1 - worker].wvDisabled = false;
+    const q = price(s);
+    assert.equal(q.result.tax.netYearlyTax, g.WV.worker);
+    assert.ok(q.answers.some(a => a.control === `wvDisabled-${worker + 1}` && a.effective.startsWith("Yes")));
+    s.filingUnit.adults[worker].wvDisabled = false;
+    assert.equal(price(s).result.tax.netYearlyTax, g.WV.neither);
+  }
+});

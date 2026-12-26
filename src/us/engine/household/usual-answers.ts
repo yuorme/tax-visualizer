@@ -94,7 +94,7 @@ const questions = [
     if (!wv) return false;
     const age = number(wv.params, "senior-age", "years");
     // Positive SCTC-A tax establishes enrollment, but can't tell us which earner qualifies.
-    // Leave Schedule M open unless another answer or age already accounts for the payment.
+    // Let the visitor fallback identify a claimant only if Schedule M still needs one.
     if (
       s.home === "US-WV" &&
       s.tenure === "owner" &&
