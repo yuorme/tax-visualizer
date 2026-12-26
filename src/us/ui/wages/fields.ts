@@ -109,7 +109,7 @@ export function entryText(box: HTMLInputElement, entry: Entry) {
 function payRow(row: HTMLElement, n: number) {
   // A new spouse needs a pay and an age, so both are asked in the same place.
   row.innerHTML =
-    numberField(`wages-${n}`, n === 1 ? "Your yearly pay" : "Spouse’s yearly pay", null, true) +
+    numberField(`wages-${n}`, n === 1 ? "Yearly pay" : "Spouse’s yearly pay", null, true) +
     (n === 1 ? "" : numberField(`age-${n}`, "Spouse’s age", maximumEditorAge));
 }
 

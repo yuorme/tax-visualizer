@@ -842,7 +842,8 @@ export function topicEditor(
 
   return {
     restore(saved: TopicView | undefined, seededTenure: boolean) {
-      view = viewSchema.parse(saved ?? {});
+      // The page only asks in miles and mpg now. An older link may have asked in kilometres.
+      view = viewSchema.parse({ ...saved, units: "us" });
       card = cardOfTopic[view.topic];
       needed = new Set();
       tenureDefault = seededTenure;

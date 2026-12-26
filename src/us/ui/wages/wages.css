@@ -23,12 +23,12 @@
   display: none;
 }
 #us-origin-wages-1:not(:empty) {
-  padding: 1px 9px;
+  padding: 1px 6px;
   border: 1px solid var(--accent);
   border-radius: 999px;
   background: var(--tint);
   color: var(--accent);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
 }
 .us-note {
@@ -41,7 +41,7 @@
 /* Pay on the left. What goes with it on the right: how you file, then your spouse's age. */
 .us-pay-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
   align-items: start;
   gap: 12px;
 }
@@ -86,6 +86,10 @@
 }
 .us-workspace .us-pay-grid :is(select, input[type="number"], .money) {
   min-height: 52px;
+}
+.us-workspace .us-pay-grid select {
+  padding-inline: 5px 0;
+  letter-spacing: -0.03em;
 }
 .us-pay-grid .us-label {
   min-height: 23px;
@@ -520,6 +524,6 @@ html:has(#us-unfinished) {
     padding: 12px 14px;
   }
   #us-pay .money input {
-    font-size: 25px;
+    font-size: 24px;
   }
 }
