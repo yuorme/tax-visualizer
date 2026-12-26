@@ -11,8 +11,8 @@
     {
       "path": "data/us/2026/northeast/NJ.yaml",
       "sha256": "9ada489e305a4b1cc9bd9c2b6ea4bb45910e5d9e4587c876dc5a2b50f295b687",
-      "productionSha256": "69e00e3c8a12c8f3a9b4f28977bfc29dbcf08db2c80b11a734ec56d95402a5bc",
-      "change": "#599 review and #601 resident table and https://github.com/yuorme/tax-visualizer/issues/669 (dependent-care worksheets) and #860 senior returns"
+      "productionSha256": "39b34b63690eb5b7fcf3c826624e6d53e3273e14213cfb5068527b34a87c3a7f",
+      "change": "#599 review and #601 resident table and https://github.com/yuorme/tax-visualizer/issues/669 (dependent-care worksheets) and #860 senior returns and #1152 NJ college exemption (https://github.com/yuorme/tax-visualizer/pull/1251#issuecomment-8100018562)"
     },
     {
       "path": "data/us/2026/northeast/RI.yaml",

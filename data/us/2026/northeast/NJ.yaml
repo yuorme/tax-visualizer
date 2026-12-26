@@ -21,6 +21,7 @@ incomeTax:
             - p4-ne-nj-resident-2025
             - p4-ne-nj-wage-base
             - p4-ne-nj-cafeteria
+            - p4-ne-nj-exemptions
           vintage: 2026; 2025; 2003 bulletin, current
           basis: published
           estimated: false
@@ -101,15 +102,27 @@ incomeTax:
             status: available
             value: 1000
             unit: USD/year
-            evidence:
-              sources:
-                - p4-ne-nj-estimated-2026
-              vintage: "2026"
+            evidence: &college
+              sources: [p4-ne-nj-exemptions]
+              vintage: "2025"
               basis: published
               estimated: false
-          college-conditions: Dependent under22, full-time at qualifying institution at least part of five months;
-            taxpayer pays more than half tuition/maintenance. Age alone insufficient; no extra exemption
-            without these facts.
+          college-age-under: { status: available, value: 22, unit: years, evidence: *college }
+          # The form asks about full-time status only. Use the usual high school graduation year
+          # to estimate when a full-time student starts college. NJ sets no minimum age.
+          assumed-college-start:
+            status: available
+            value: 18
+            unit: years
+            evidence:
+              sources: [p4-ne-nj-exemptions]
+              vintage: "2026 assumption"
+              basis: derived
+              estimated: true
+              derivation: Assume entry to college in the year of high school graduation, after kindergarten
+                at five and twelve grades. Assume qualifying attendance and at least half of costs paid.
+          college-conditions: Full-time at an accredited postsecondary school for part of five months,
+            with at least half the tuition and maintenance paid by the taxpayer.
           filing-threshold-single-separate:
             status: available
             value: 10000

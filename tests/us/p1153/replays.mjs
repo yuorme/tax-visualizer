@@ -164,6 +164,49 @@ function tools(page) {
 }
 
 const cases = {};
+// Annual totals independently worked in docs/verification/2026/us/p1144-reachable.md.
+cases["2026 local estimates: Oregon pension type"] = async ({ page, open, box, total, copyAndReopen }) => {
+  const retiree = adult(1, {
+    age: 60,
+    grossAnnualWages: 0,
+    annualQualifyingPension: 165000,
+    orPension: "federal",
+    orPriorService: 0,
+    orTotalService: 120,
+  });
+  await open(renter("US-OR", single, [retiree]), "Retirement");
+  assert.equal(await total(), 42625);
+  await box("orPension-1").selectOption("ordinary");
+  assert.equal(await total(), 42869);
+  await copyAndReopen();
+  assert.equal(await total(), 42869);
+  await assumptions(page);
+  assert.match(await page.textContent("#us-assumed-list"), /No PERS benefits/);
+};
+
+cases["2026 local estimates: New Jersey student status"] = async ({ page, open, total, copyAndReopen }) => {
+  const dependents = [19, 21].map((age, i) =>
+    child(age, {
+      id: `dependent-${i + 1}`,
+      childTaxCreditQualifyingChild: false,
+      otherDependentCreditEligible: true,
+      eitcQualifyingChild: false,
+    }),
+  );
+  const parent = adult(1, { age: 45, grossAnnualWages: 90000 });
+  await open(renter("US-NJ", head, [parent], { dependents }, rent), "Dependent care");
+  assert.equal(await total(), 15352);
+  for (const n of [1, 2]) {
+    await childDetails(page, n);
+    await page.check(`#us-fullTimeStudent-${n}`);
+    assert.equal(await total(), n === 1 ? 15297 : 15242);
+  }
+  await copyAndReopen();
+  assert.equal(await total(), 15242);
+  await assumptions(page);
+  assert.match(await page.textContent("#us-assumed-list"), /at least half/);
+};
+
 for (const [state, topic, id, exception, change, usual, more] of questions) {
   const scenario = start(state, more);
   cases[`home change: ${id}`] = async t => {

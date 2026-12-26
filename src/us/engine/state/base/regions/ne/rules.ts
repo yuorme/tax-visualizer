@@ -337,6 +337,20 @@ const newJerseyBase: StateBaseFormula = ({ input, program, options }) => {
     number(p, "per-dependent", "USD/year"),
     number(p, "personal-per-adult", "USD/year"),
   );
+  // N.J.S.A. 54A:3-1.1 uses age at year end. The editor records full-time status but
+  // not the school or payment share. Disclose the estimate on the visitor's return.
+  const students =
+    program.program === "nj-resident-base-v2"
+      ? unit.dependents.filter(
+          d =>
+            (d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible) &&
+            d.fullTimeStudent &&
+            d.age < number(p, "college-age-under", "years"),
+        )
+      : [];
+  const collegeStart = students.length ? number(p, "assumed-college-start", "years") : 0;
+  const college = students.filter(d => d.age >= collegeStart).length;
+  const collegeExemption = college ? college * number(p, "additional-eligible-college-dependent", "USD/year") : 0;
   const jointOrHead =
     input.filingUnit.filingStatus === "married-filing-jointly" || input.filingUnit.filingStatus === "head-of-household";
   const threshold = number(p, `filing-threshold-${jointOrHead ? "joint-head" : "single-separate"}`, "USD/year");
@@ -356,10 +370,16 @@ const newJerseyBase: StateBaseFormula = ({ input, program, options }) => {
       {
         ...income,
         deduction: medical + number(p, "standard-deduction", "USD/year"),
-        exemptions: exemptions + (retirement?.additionalExemptions ?? 0),
+        exemptions: exemptions + (retirement?.additionalExemptions ?? 0) + collegeExemption,
       },
       {
         ...retirement,
+        ...(students.length && {
+          collegeExemption,
+          collegeStart,
+          collegeEnd: number(p, "college-age-under", "years") - 1,
+          youngerStudents: students.length - college,
+        }),
         medicalDeduction: medical,
         belowFilingThreshold: income.adjustedGrossIncome <= threshold ? 1 : 0,
         grossIncomeFilingThreshold: threshold,

@@ -133,6 +133,16 @@ export function seniorAnswers(
   }
 
   const payment = bill.status === "available" ? dollars(bill.value) : undefined;
+  if (state === "US-NJ" && incomeTax.status === "complete") {
+    const lines = incomeTax.value.stateReturn.bases[0].returnLines;
+    if (lines.collegeExemption)
+      unavailable(
+        "College attendance and support",
+        `${dollars(lines.collegeExemption)} exemption for full-time students aged ${lines.collegeStart}–${lines.collegeEnd}. Five months at an accredited college and at least half of tuition and upkeep paid by you`,
+      );
+    if (lines.youngerStudents)
+      unavailable("Early college attendance", `No college exemption under age ${lines.collegeStart}`);
+  }
   if (owner && state === "US-PA" && payment && j.pa1000?.qualifyingPropertyTaxPaid === undefined)
     add("qualifyingPropertyTaxPaid", "PA-1000 eligible tax, line 14 (USD)", `${payment} from the home bill`);
   if (
@@ -288,6 +298,18 @@ export function seniorAnswers(
       break;
     }
     case "US-OR": {
+      if (adults.some(a => a.annualQualifyingPension && a.orPension === "ordinary")) {
+        const county =
+          j.countyEffectivePercentOfGross.status === "available" &&
+          j.countyEffectivePercentOfGross.origin === "Default";
+        const city =
+          j.cityEffectivePercentOfGross.status === "available" && j.cityEffectivePercentOfGross.origin === "Default";
+        if (county || city)
+          unavailable(
+            "Oregon PERS exemption",
+            `No PERS benefits in ordinary pensions for ${county && city ? "county and city taxes" : county ? "county tax" : "city tax"}`,
+          );
+      }
       adults.forEach((a, i) => {
         if (a.orSevereDisability === undefined)
           add(`orSevereDisability-${i + 1}`, `Earner ${i + 1} Oregon severe disability`, "No", "Household");

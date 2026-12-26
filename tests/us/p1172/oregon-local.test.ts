@@ -87,7 +87,10 @@ function scenario(
 
 function oregonResult(s: UsScenario, yearData = orCa) {
   const result = calculateHousehold(s, yearData).results.find(r => r.jurisdiction === "US-OR");
-  assert.ok(result && result.tax.status === "complete" && result.incomeTax.status === "complete");
+  assert.ok(
+    result && result.tax.status === "complete" && result.incomeTax.status === "complete",
+    JSON.stringify(result?.incomeTax.status === "incomplete" && result.incomeTax.gaps),
+  );
   return { ...result, tax: result.tax, incomeTax: result.incomeTax };
 }
 
@@ -299,40 +302,29 @@ test("user-entered county rate replaces Metro/Multnomah while user-entered city 
   assert.ok((customCity.tax.lines.find(l => l.id === "county-income")?.amount ?? 0) > 1200);
 });
 
-test("retirement income stays identical to main: pension-only pays $0 and mixed wages+pension excludes pension", () => {
-  // High-pension retired senior ($0 wages, $300k pension) is untouched (#1176).
-  const retiredOnly = scenario("US-OR", "single", 0, {
-    tenure: "renter",
-    age: 66,
-    pension: 300_000,
-    socialSecurity: 40_000,
-  });
-  const rAfter = oregonResult(retiredOnly, orCa);
-  const rBefore = oregonResult(retiredOnly, mainBaseline);
-  assert.equal(rAfter.tax.lines.find(l => l.id === "county-income")?.amount, 0);
-  assert.equal(rAfter.tax.netYearlyTax, rBefore.tax.netYearlyTax);
-
-  // Mixed wages ($100k) + large pension ($200k): OR TI is ~$288k, but wageTaxable < $125k -> $0.
-  const mixedBelow = scenario("US-OR", "single", 100_000, { tenure: "renter", age: 66, pension: 200_000 });
-  const mBelowAfter = oregonResult(mixedBelow, orCa);
-  const mBelowBefore = oregonResult(mixedBelow, mainBaseline);
-  assert.ok(mBelowAfter.incomeTax.value.stateReturn.bases[0].taxableIncome > 250_000);
-  assert.equal(mBelowAfter.tax.lines.find(l => l.id === "county-income")?.amount, 0);
-  assert.equal(mBelowAfter.tax.netYearlyTax, mBelowBefore.tax.netYearlyTax);
-
-  // Mixed wages ($200k) + pension ($100k): taxes only wage-attributable taxable income (OR TI - taxable pension).
-  const mixedAbove = scenario("US-OR", "single", 200_000, { tenure: "renter", age: 66, pension: 100_000 });
-  const mAbove = oregonResult(mixedAbove, orCa);
-  const base = mAbove.incomeTax.value.stateReturn.bases[0];
-  const wageTaxable = base.taxableIncome - (base.returnLines.primaryTaxablePension ?? 0);
-  assert.ok(wageTaxable > 128_000 && wageTaxable < 200_000);
-  const metro = Math.floor((wageTaxable - 128_000 + 50) / 100);
-  const pfa = Math.floor(((wageTaxable - 125_000) * 15 + 500) / 1000);
-  const expected = metro * golden.weights.metroShare + pfa * golden.weights.multnomahShare;
-  assert.ok(Math.abs((mAbove.tax.lines.find(l => l.id === "county-income")?.amount ?? 0) - expected) < 1e-9);
+test("Oregon taxes ordinary pensions alongside pay, including the second PFA tier", () => {
+  // See p1144-reachable.md. The federal itemizers recover 35% of the county payment.
+  for (const [wages, pension, socialSecurity, taxable, metro, preschool] of [
+    [0, 300_000, 40_000, 295_890, 1679, 3251],
+    [100_000, 200_000, 0, 294_218, 1662, 3201],
+    [200_000, 100_000, 0, 294_218, 1662, 3201],
+  ]) {
+    const s = scenario("US-OR", "single", wages, {
+      tenure: "renter",
+      age: 66,
+      pension,
+      socialSecurity: socialSecurity || undefined,
+    });
+    const after = oregonResult(s);
+    const before = oregonResult(s, mainBaseline);
+    const expected = metro * golden.weights.metroShare + preschool * golden.weights.multnomahShare;
+    assert.equal(after.incomeTax.value.stateReturn.bases[0].taxableIncome, taxable);
+    assert.ok(Math.abs((after.tax.lines.find(l => l.id === "county-income")?.amount ?? 0) - expected) < 1e-9);
+    assert.ok(Math.abs(after.tax.netYearlyTax - before.tax.netYearlyTax - expected * 0.65) < 1e-9);
+  }
 });
 
-test("joint renters exclude the second spouse's Oregon-taxable pension from both local taxes", () => {
+test("joint renters include the second spouse's taxable pension in both local taxes", () => {
   const joint = scenario("US-OR", "married-filing-jointly", 325_000, { tenure: "renter", age: 67 });
   for (const pension of [0, 100_000]) {
     const spouse = joint.filingUnit.adults[1];
@@ -340,7 +332,10 @@ test("joint renters exclude the second spouse's Oregon-taxable pension from both
     spouse.orPension = "ordinary";
     const result = oregonResult(joint);
     assert.equal(result.incomeTax.value.stateReturn.bases[0].returnLines.spouseTaxablePension ?? 0, pension);
-    assert.equal(result.tax.lines.find(line => line.id === "county-income")?.amount?.toFixed(2), "714.78");
+    assert.equal(
+      result.tax.lines.find(line => line.id === "county-income")?.amount?.toFixed(2),
+      pension ? "1411.23" : "714.78",
+    );
   }
 });
 
