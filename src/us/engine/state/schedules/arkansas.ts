@@ -14,19 +14,16 @@ export function arkansasClaimedDependent(person: Dependent) {
 }
 
 export function ordinaryArkansasClaim(person: Dependent) {
-  // §26-51-501(a)(3). AR1000F p. 9 limits the age/student exception to children and stepchildren.
-  const exempt =
-    (person.relationship === "child" || person.relationship === "stepchild") &&
-    person.age < (person.fullTimeStudent ? limits.studentAgeUnder : limits.earnedIncomeAgeUnder);
   const claim = line7BClaim(person);
   if (!claim) return { person };
-  if (!exempt && (person.grossIncome ?? 0) >= limits.arkansasDependentIncomeUnder)
+  // §26-51-501(a)(3)(A) tests income separately from the federal dependent definition in (B).
+  if ((person.grossIncome ?? 0) >= limits.arkansasDependentIncomeUnder)
     return { person: { ...person, [assumedLine7B]: false } };
   const documentation = typeof claim === "string";
   return {
     person: documentation ? { ...person, [assumedLine7B]: true } : person,
     documentation,
-    assumeIncome: !exempt && person.grossIncome === undefined,
+    assumeIncome: person.grossIncome === undefined,
   };
 }
 

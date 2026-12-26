@@ -1,0 +1,50 @@
+Title: Arkansas Code §26-51-102 — Act 143 §1 adds tax practitioner
+URL: https://www.arkleg.state.ar.us/Home/FTPDocument?path=/ACTS/2021R/Public/ACT143.pdf
+Fetched: 2026-12-26
+SHA-256 of the original: 8732a83dd1a7d186f246dde95f2a570dff4c14dd497f0e4a61769500791f1162
+Publication date modified: 2021-02-24
+PDF pages: 1 of 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+Stricken language would be deleted from and underlined language would be added to present law.
+Act 143 of the Regular Session
+*JLL062* 02-09-2021 13:17:07 JLL062
+State of Arkansas As Engrossed: S2/9/211
+93rd General Assembly A Bill2
+Regular Session, 2021 HOUSE BILL 10313
+4
+By: Representative Jett5
+By: Senator M. Johnson6
+7
+For An Act To Be Entitled8
+AN ACT TO REQUIRE THE ELECTRONIC FILING OF INCOME TAX9
+RETURNS BY TAX PRACTITIONERS; TO AMEND THE LAW10
+CONCERNING TAX PRACTITIONERS; AND FOR OTHER PURPOSES.11
+12
+13
+Subtitle14
+TO REQUIRE THE ELECTRONIC FILING OF15
+INCOME TAX RETURNS BY TAX PRACTITIONERS;16
+AND TO AMEND THE LAW CONCERNING TAX17
+PRACTITIONERS.18
+19
+20
+BE IT ENACTED BY THE GENERAL ASSEMBLY OF THE STATE OF ARKANSAS:21
+22
+SECTION 1. Arkansas Code § 26-51-102, concerning the definitions used23
+under the Income Tax Act of 1929, is amended to add an additional subdivision24
+to read as follows:25
+(19) "Tax practitioner" means a person, partnership, limited26
+liability company, or corporation that compiles a tax return for hire.27
+28
+SECTION 2. Arkansas Code § 26-51-806, concerning the time, place, and29
+manner for filing income tax returns, is amended to add an additional30
+subsection to read as follows:31
+(e)(1) A tax practitioner that files a taxpayer's federal income tax32
+return electronically shall also file the taxpayer's Arkansas income tax33
+return electronically.34
+(2) The secretary may waive the electronic filing requirement35
+under subdivision (e)(1) of this section if the secretary determines that36

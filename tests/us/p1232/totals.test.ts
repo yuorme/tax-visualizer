@@ -49,6 +49,7 @@ function couple(pay: number, ages: number[], changes: Record<string, string | nu
 
 test("filed dependency attestations survive a visitor calculation with income", () => {
   for (const [home, scenario, filed, visitor] of [
+    ["US-AR", couple(26000, [17], { "relationship-1": "stepchild", "dependent-income-1": 3000 }), 5, 34],
     ["US-AR", couple(28000, [5, 17], { "relationship-2": "sibling", "dependent-income-2": 9000 }), 0, 289],
     ["US-AL", couple(36000, [24], { "relationship-1": "sibling", "dependent-income-1": 6000 }), 1303, 1253],
   ] as const) {
@@ -119,6 +120,20 @@ for (const away of [false, true]) {
     const parent = family("other", 70, 60000, { filing: "head-of-household" });
     assert.equal(price(parent, "US-MS").total, golden.mississippiParent);
   });
+  test(`Arkansas tests a single stepchild's income even when the table stays the same, ${side}`, () => {
+    for (const income of [undefined, 0, 2999, 3000, 9000]) {
+      const s = couple(26000, [17], {
+        "relationship-1": "stepchild",
+        ...(income !== undefined && { "dependent-income-1": income }),
+      });
+      const ar = price(s, "US-AR");
+      const eligible = (income ?? 0) < 3000;
+      assert.equal(ar.credit("federal-earned-income-credit"), 4427);
+      assert.equal(ar.state, eligible ? 5 : 34);
+      assert.equal(ar.total, eligible ? golden.arkansasStepchildBelowLimit : golden.arkansasStepchildAtLimit);
+      assert.equal(ar.notes.includes("Arkansas gross income for dependent 1"), income === undefined);
+    }
+  });
   test(`Arkansas line 7B tests income before the table and personal credits, ${side}`, () => {
     for (const income of [undefined, 0, 2999, 3000, 9000]) {
       const s = couple(28000, [5, 17], {
@@ -132,26 +147,27 @@ for (const away of [false, true]) {
     }
     for (const relationship of ["child", "stepchild", "descendant", "foster-child"]) {
       const s = couple(28000, [5, 17], { "relationship-2": relationship, "dependent-income-2": 9000 });
-      const exempt = relationship === "child" || relationship === "stepchild";
-      assert.equal(price(s, "US-AR").total, exempt ? golden.arkansasTwoClaims : golden.arkansasOneClaim);
+      const ar = price(s, "US-AR");
+      assert.equal(ar.credit("federal-earned-income-credit"), 7316);
+      assert.equal(ar.total, golden.arkansasOneClaim);
     }
     // Regular schedule at $60k, $1,762 less only the taxpayer's $29.
     const sibling = family("sibling", 17, 60000, { "dependent-income-1": 9000, "eligibleSsn-1": false });
     assert.equal(price(sibling, "US-AR").state, 1733);
     sibling.filingUnit.filingStatus = "head-of-household";
     assert.equal(price(sibling, "US-AR").state, 1733);
-    for (const [age, student, state] of [
-      [18, false, 1704],
-      [19, false, 1733],
-      [23, true, 1704],
-      [24, true, 1733],
+    for (const [age, student] of [
+      [18, false],
+      [19, false],
+      [23, true],
+      [24, true],
     ] as const) {
       const s = family("stepchild", age, 60000, {
         "dependent-income-1": 3000,
         "fullTimeStudent-1": student,
         "otherDependentCreditEligible-1": true,
       });
-      assert.equal(price(s, "US-AR").state, state);
+      assert.equal(price(s, "US-AR").state, 1733);
     }
   });
   test(`Alabama line 14 allows a supported relative above the federal income limit, ${side}`, () => {
