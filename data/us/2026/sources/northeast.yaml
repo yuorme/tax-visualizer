@@ -606,6 +606,13 @@ p4-ne-nj-estimated-2026:
   url: https://www.nj.gov/treasury/taxation/pdf/current/1040esi.pdf
   retrievedOn: 2026-12-02
   publicationStatus: final
+p4-ne-nj-exemptions:
+  label: New Jersey Income Tax Exemptions, Dependent Attending College
+  publisher: New Jersey Division of Taxation
+  vintage: "2025"
+  url: https://www.nj.gov/treasury/taxation/njit2.shtml
+  retrievedOn: 2026-12-02
+  publicationStatus: final
 p4-ne-nj-payroll-2026:
   label: Official Site of The State of New Jersey
   publisher: New Jersey Department of Labor
