@@ -1,5 +1,6 @@
-import { type SpawnSyncReturns, spawnSync } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { mkdtempSync, readdirSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { uptime } from "node:os";
 import { basename, dirname, extname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -50,7 +51,7 @@ export const countryLinkSpecs = [
 ] as const;
 
 // Each spec's measured wall time in seconds (initially seeded from CI medians; refreshed by
-// `npm run e2e:country-links -- timings`). Only the ratios matter; unmeasured specs weigh the mean measured spec.
+// `npm run e2e:country-links -- timings`). For shard planning, unmeasured specs weigh the mean measured spec.
 const timingsPath = new URL("./e2e-shard-timings.json", import.meta.url);
 
 export function readE2eTimings(path: string | URL = timingsPath): ReadonlyMap<string, number> {
@@ -302,42 +303,168 @@ export function planE2eShards(
   return shards;
 }
 
-interface MeasureE2eOptions {
-  cwd?: string;
-  output?: string | URL;
-  write?: (path: string, data: string) => void;
-  log?: (line: string) => void;
-  now?: () => number;
-  runSpec?: (spec: string, cwd: string) => Pick<SpawnSyncReturns<string>, "status" | "error">;
+// Keep the feature jobs unchanged. Run smoke commands in the same order as the original workflow.
+export function planBrowserJobs(scope: string) {
+  if (scope === "us") return planE2eShards();
+  if (scope !== "ca" && scope !== "shared") throw new Error(`Invalid browser scope: ${scope}`);
+  const smoke = "tests/e2e/smoke.mjs";
+  return [
+    ...planE2eShards(),
+    { name: "e2e-desktop", commands: [[smoke, "--shard", "desktop"]] },
+    {
+      name: "e2e-responsive",
+      commands: [
+        [smoke, "--shard", "features"],
+        [smoke, "--shard", "responsive"],
+      ],
+    },
+  ];
 }
 
-const runSpecProcess = (spec: string, cwd: string) =>
-  spawnSync(process.execPath, [spec], { cwd, stdio: "inherit", encoding: "utf8" });
+// Post-#1235 CI medians for the dedicated smoke jobs. Keep these out of feature shard balancing.
+const smokeSeconds = new Map([
+  ["tests/e2e/smoke.mjs --shard desktop", 262],
+  ["tests/e2e/smoke.mjs --shard features", 44.9],
+  ["tests/e2e/smoke.mjs --shard responsive", 211.1],
+]);
 
-export function measureE2eTimings(
-  specs: readonly string[] = countryLinkSpecs,
+function remainingJobMs() {
+  if (process.env.GITHUB_ACTIONS !== "true" || process.platform !== "linux") return Infinity;
+  // The hosted runner starts one worker per job. Include checkout and setup in the default 360 minutes.
+  const worker = spawnSync("ps", ["-C", "Runner.Worker", "-o", "etimes="], { encoding: "utf8" });
+  // If the worker cannot be identified, the hosted VM's age is an upper bound.
+  const elapsed = worker.status === 0 ? Math.max(...worker.stdout.trim().split(/\s+/).map(Number)) : uptime();
+  // Reserve a minute for cleanup and reporting.
+  return (359 * 60 - elapsed) * 1000;
+}
+
+interface SpecResult {
+  status: number | null;
+  error?: Error;
+  timedOut?: boolean;
+}
+
+interface RunOptions {
+  cwd?: string;
+  log?: (line: string) => void;
+  now?: () => number;
+  jobMs?: number;
+  runSpec?: (command: string[], cwd: string, timeoutMs: number) => SpecResult | Promise<SpecResult>;
+}
+
+interface MeasureE2eOptions extends RunOptions {
+  output?: string | URL;
+  write?: (path: string, data: string) => void;
+}
+
+// Playwright can launch browsers in their own process groups. Find those before stopping their parent.
+function commandGroups(pid: number) {
+  const groups = new Set([pid]);
+  const ps = spawnSync("ps", ["-axo", "pid=,ppid=,pgid="], { encoding: "utf8" });
+  if (ps.status !== 0) return groups;
+  const rows = ps.stdout
+    .trim()
+    .split("\n")
+    .map(line => line.trim().split(/\s+/).map(Number));
+  const descendants = new Set([pid]);
+  for (const parent of descendants) {
+    for (const [child, ppid, group] of rows) {
+      if (ppid !== parent) continue;
+      descendants.add(child);
+      if (child === group) groups.add(group);
+    }
+  }
+  return groups;
+}
+
+export function runSpecProcess(command: string[], cwd: string, timeoutMs: number) {
+  return new Promise<SpecResult>(resolve => {
+    const child = spawn(process.execPath, command, { cwd, stdio: "inherit", detached: true });
+    let cleanup: Promise<void> | undefined;
+    const timer = setTimeout(() => {
+      if (!child.pid) return;
+
+      const groups = commandGroups(child.pid);
+      function signalAll(signal: NodeJS.Signals) {
+        for (const group of groups) {
+          try {
+            process.kill(-group, signal);
+          } catch (error) {
+            if ((error as NodeJS.ErrnoException).code !== "ESRCH") throw error;
+          }
+        }
+      }
+      signalAll("SIGTERM");
+      // A parent can exit politely while a child ignores SIGTERM. Always finish the sweep.
+      cleanup = new Promise<void>(done => {
+        setTimeout(() => {
+          signalAll("SIGKILL");
+          done();
+        }, 1000);
+      });
+    }, timeoutMs);
+    child.once("error", error => {
+      clearTimeout(timer);
+      resolve({ status: null, error });
+    });
+    child.once("exit", async status => {
+      clearTimeout(timer);
+      await cleanup;
+      resolve({ status, timedOut: Boolean(cleanup) });
+    });
+  });
+}
+
+export async function runE2eCommands(
+  commands: string[][],
   {
     cwd = process.cwd(),
-    output = timingsPath,
-    write = writeFileSync,
     log = console.log,
     now = () => performance.now(),
     runSpec = runSpecProcess,
-  }: MeasureE2eOptions = {},
+    jobMs = remainingJobMs(),
+  }: RunOptions = {},
 ) {
-  if (!specs.length) throw new Error("Timings not written. No e2e specs were found.");
+  const deadline = now() + jobMs;
+  const measured = readE2eTimings();
   const timings: Record<string, number> = {};
   const failed: string[] = [];
-  for (const spec of specs.toSorted()) {
+  for (const command of commands) {
+    const label = command.join(" ");
     const start = now();
-    const result = runSpec(spec, cwd);
-    if (result.error || result.status !== 0) failed.push(spec);
-    timings[spec] = Math.max(1, Math.round((now() - start) / 100)) / 10;
-    log(`${timings[spec].toFixed(1)}s ${spec}`);
+    const parts = command[0] === topicSpec && command.length > 1 ? topicContexts.length : 1;
+    const seconds = smokeSeconds.get(label) ?? (measured.get(command[0]) ?? 0) / parts;
+    const timeoutMs = Math.min(Math.max(15 * 60_000, Math.round(seconds * 3000)), deadline - start);
+    log(`Starting ${label}`);
+    const result: SpecResult =
+      timeoutMs > 0 ? await runSpec(command, cwd, timeoutMs) : { status: null, timedOut: true };
+    if (result.error) log(result.error.message);
+    const outcome = result.timedOut ? `${label} (timed out)` : label;
+    if (result.timedOut || result.error || result.status !== 0) failed.push(outcome);
+    timings[label] = Math.max(1, Math.round((now() - start) / 100)) / 10;
+    log(`${timings[label].toFixed(1)}s ${outcome}`);
   }
-  if (failed.length) throw new Error(`Timings not written. Failing e2e specs:\n${failed.sort().join("\n")}`);
+  if (failed.length) throw new Error(`Failing e2e specs:\n${failed.join("\n")}`);
+  return timings;
+}
+
+export async function measureE2eTimings(
+  specs: readonly string[] = countryLinkSpecs,
+  { output = timingsPath, write = writeFileSync, ...options }: MeasureE2eOptions = {},
+) {
+  if (!specs.length) throw new Error("Timings not written. No e2e specs were found.");
+  let timings: Record<string, number>;
+  try {
+    timings = await runE2eCommands(
+      specs.toSorted().map(spec => [spec]),
+      options,
+    );
+  } catch (error) {
+    throw new Error(`Timings not written. ${error instanceof Error ? error.message : error}`);
+  }
   const sorted = Object.fromEntries(Object.entries(timings).sort(([a], [b]) => (a < b ? -1 : 1)));
-  const destination = typeof output === "string" ? resolve(cwd, output) : fileURLToPath(output);
+  const destination =
+    typeof output === "string" ? resolve(options.cwd ?? process.cwd(), output) : fileURLToPath(output);
   const staging = mkdtempSync(join(dirname(destination), `.${basename(destination)}-`));
   try {
     const temporary = join(staging, basename(destination));
@@ -350,35 +477,25 @@ export function measureE2eTimings(
 
 if (import.meta.main) {
   const [arg = "all", ...extra] = process.argv.slice(2);
-  if (arg === "timings" && extra.length === 0) {
-    const root = fileURLToPath(new URL("..", import.meta.url));
-    assertCountryLinkInventory(root);
-    measureE2eTimings(countryLinkSpecs, { cwd: root });
-    process.exit(0);
-  }
-  if (arg === "--plan" && extra.length === 0) {
-    const root = fileURLToPath(new URL("..", import.meta.url));
-    assertCountryLinkInventory(root);
-    console.log(JSON.stringify(planE2eShards(), null, 2));
-    process.exit(0);
-  }
-  const validShards: readonly string[] = e2eFeatureShardNames;
-  if ((arg !== "all" && !validShards.includes(arg)) || extra.length > 0) {
-    const shards = `all | ${e2eFeatureShardNames.join(" | ")}`;
-    throw new Error(`Usage: npm run e2e:country-links [-- <${shards}> | --plan | timings]`);
-  }
   const root = fileURLToPath(new URL("..", import.meta.url));
   assertCountryLinkInventory(root);
-  const plan = planE2eShards();
-  const shard = arg === "all" ? undefined : plan[validShards.indexOf(arg)];
-  const commands = shard ? shard.commands : countryLinkSpecs.map(spec => [spec]);
-  const estimate = shard ? ` (${Math.round(shard.estimatedSeconds)}s of measured spec time)` : "";
-  console.log(`e2e:country-links: running ${commands.length} commands in ${arg}${estimate}`);
-  for (const command of commands) {
-    const start = performance.now();
-    const result = spawnSync(process.execPath, command, { cwd: root, stdio: "inherit" });
-    if (result.error) throw result.error;
-    if (result.status !== 0) process.exit(result.status ?? 1);
-    console.log(`${((performance.now() - start) / 1000).toFixed(1)}s ${command.join(" ")}`);
+  if (arg === "timings" && extra.length === 0) {
+    await measureE2eTimings(countryLinkSpecs, { cwd: root });
+    process.exit(0);
   }
+  const plan = planBrowserJobs(extra[0] ?? "us");
+  const shard = plan.find(job => job.name === arg);
+  const all = arg === "all" && extra.length === 0;
+  if (extra.length > 1 || (!all && !shard && arg !== "--plan")) {
+    throw new Error("Usage: npm run e2e:country-links [-- all | timings | <job | --plan> [us | ca | shared]]");
+  }
+  if (arg === "--plan") {
+    console.log(JSON.stringify(plan, null, 2));
+    process.exit(0);
+  }
+  const commands = shard ? shard.commands : countryLinkSpecs.map(spec => [spec]);
+  const estimate =
+    shard && "estimatedSeconds" in shard ? ` (${Math.round(shard.estimatedSeconds)}s of measured spec time)` : "";
+  console.log(`e2e:country-links: running ${commands.length} commands in ${arg}${estimate}`);
+  await runE2eCommands(commands, { cwd: root });
 }
