@@ -96,7 +96,9 @@ function seniorRebate({ input, federalData }: CreditEnvironment, params: Fields)
       roundProduct(Math.max(0, net), included) / 100,
     );
   const low = c?.householdIncomeLine13 ?? line13(benefits.minimum);
-  const high = c?.householdIncomeLine13 ?? (launch ? line13(benefits.maximum) : Infinity);
+  const high =
+    c?.householdIncomeLine13 ??
+    (launch || j.visitorDefaults?.has("pa1000.householdIncomeLine13") ? line13(benefits.maximum) : Infinity);
   const bands = rows(params["income-bands-through"], "income-bands-through");
   const rentPercent = number(params, "rent-as-property-tax-percent", "percent");
   const burdenPercent = number(params, "supplement-tax-burden-percent", "percent");

@@ -161,9 +161,10 @@ function address(h) {
         grossAnnualWages: Number(wages),
         ...(i === 0 && { annualHealthPremium: 0 }),
         ...(disabled && { hiDisability: disabled === "true" }),
-        ...(h.benefits && {
-          socialSecurityBenefits: { gross: Number(h.benefits.gross), taxable: Number(h.benefits.taxable) },
-        }),
+        ...(h.benefits &&
+          (h.benefits.taxable === ""
+            ? { unfiledSocialSecurity: { gross: Number(h.benefits.gross) } }
+            : { socialSecurityBenefits: { gross: Number(h.benefits.gross), taxable: Number(h.benefits.taxable) } })),
       })),
       dependents: answered(h).map(({ id, age, months, ...kid }) => ({
         id,
@@ -221,6 +222,7 @@ function facts(s) {
         a.eligibleSsn,
         a.hiDisability ?? null,
         a.socialSecurityBenefits ?? null,
+        a.unfiledSocialSecurity ?? null,
       ]),
       kids: u.dependents.map(d => [
         d.id,
@@ -264,10 +266,9 @@ class Model {
     if (!adults.every(a => whole(a.wages) && whole(a.age, 120))) return false;
     if (!kids.every(k => whole(k.age, 120) && whole(k.months, 12))) return false;
     if (benefits) {
-      const [gross, taxable] = [benefits.gross, benefits.taxable].map(text =>
-        whole(text) ? Number(plain(text)) : NaN,
-      );
-      if (!(taxable <= 0.85 * gross)) return false;
+      const { gross, taxable } = benefits;
+      if (!whole(gross)) return false;
+      if (taxable !== "" && (!whole(taxable) || Number(plain(taxable)) > 0.85 * Number(plain(gross)))) return false;
     }
     if (share !== undefined && !whole(share, 100)) return false;
     return kids.every(({ id, age }) => {
