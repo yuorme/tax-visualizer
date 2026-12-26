@@ -1,5 +1,5 @@
 import type { FilingUnit } from "../../../../../contracts/household.ts";
-import type { StateIncomeTax, StateTaxBase, TaxLine, WorkerWageBases } from "../../../../../contracts/stages.ts";
+import type { StateIncomeTax, TaxLine, WorkerWageBases } from "../../../../../contracts/stages.ts";
 import type { Evidence } from "../../../../../contracts/values.ts";
 import type { JurisdictionData } from "../../../../../data/schema.ts";
 import type { Fields } from "../../../../federal/parameters.ts";
@@ -118,9 +118,13 @@ function portlandLimit(city: Fields, status: "single" | "joint", unit: FilingUni
   );
 }
 
-/** Oregon-taxable pensions, excluded from local taxes so retirement income stays identical to main (#1176). */
-function taxablePensions(base: Pick<StateTaxBase, "returnLines">) {
-  return (base.returnLines.primaryTaxablePension ?? 0) + (base.returnLines.spouseTaxablePension ?? 0);
+/** MET-40 and MC-40 line 2 and Portland exempt only the portion still taxed by Oregon.
+ * Railroad benefits have already left the base. Ordinary pensions assume no Oregon PERS. */
+function exemptPension({ base, filingUnit }: CreditInput) {
+  return filingUnit.adults.reduce((sum, adult, i) => {
+    if (adult.orPension !== "federal") return sum;
+    return sum + (base.returnLines[i ? "spouseTaxablePension" : "primaryTaxablePension"] ?? 0);
+  }, 0);
 }
 
 /** Preliminary payroll-withheld Eugene Community Safety Payroll Tax for Oregon's default city line.
@@ -163,7 +167,7 @@ export function oregonUnfinishedCityLine(line: TaxLine, data: JurisdictionData):
 }
 
 /** Metro SHS, Multnomah County Preschool for All, Portland Arts Education Tax, and Eugene Community Safety
- * Payroll Tax. County taxes apply to full-year residents' Oregon taxable wage income above filing-status
+ * Payroll Tax. County taxes apply to full-year residents' Oregon taxable income above filing-status
  * thresholds (Forms MET-40 and MC-40; p1172-or.md). City taxes weight Portland's fixed Arts Tax (PCC 6.10)
  * and Eugene's 0.44% payroll tax (Ordinance 20616) by each city's share of Oregon residents (p1203-or.md). */
 export function oregonLocal(input: CreditInput): OregonLocalResult | undefined {
@@ -183,7 +187,6 @@ export function oregonLocal(input: CreditInput): OregonLocalResult | undefined {
   if (!hasCountyRule && !hasCityRule) return;
 
   const grossWages = decimalSum(...input.workers.map(w => w.grossAnnualWages));
-  if (grossWages <= 0 && !hasCityRule) return;
 
   const total = population.stateTotal.value;
   if (total <= 0) throw new CoverageError("localIncome.population", "Missing state population");
@@ -192,7 +195,7 @@ export function oregonLocal(input: CreditInput): OregonLocalResult | undefined {
   // Subtract the provisional federal tax subtraction so households under the Oregon taxable
   // income thresholds do not remit preliminary local income tax into Schedule A or OR-A line 5.
   let preliminaryFedSub = 0;
-  if (grossWages > 0 && input.federal.pass === "preliminary") {
+  if (input.federal.pass === "preliminary") {
     const sub = calculateFederalSubtraction({
       ...input,
       pass: "final",
@@ -200,7 +203,7 @@ export function oregonLocal(input: CreditInput): OregonLocalResult | undefined {
     });
     if (sub.status === "complete") preliminaryFedSub = sub.value;
   }
-  const wageTaxable = grossWages > 0 ? Math.max(0, base.taxableIncome - preliminaryFedSub - taxablePensions(base)) : 0;
+  const localTaxable = Math.max(0, base.taxableIncome - preliminaryFedSub - exemptPension(input));
   const single = base.filingStatus === "single" || base.filingStatus === "married-filing-separately";
   const status = single ? "single" : "joint";
   const wageTax = (key: "countyEffectivePercentOfGross" | "cityEffectivePercentOfGross") =>
@@ -209,11 +212,11 @@ export function oregonLocal(input: CreditInput): OregonLocalResult | undefined {
 
   const estimates: NonNullable<StateIncomeTax["localEstimates"]> = {};
   let countyIncomeTax = wageTax("countyEffectivePercentOfGross");
-  if (hasCountyRule && wageTaxable > 0) {
+  if (hasCountyRule && localTaxable > 0) {
     const p = group(rule.params["or-resident-local-v1"], "or-resident-local-v1");
     const limit = (key: string) => number(group(p[key], key), status, "USD/year");
     const tax = (threshold: string, rate: string) =>
-      roundShare(Math.max(0, wageTaxable - limit(threshold)), number(p, rate, "percent"), 100);
+      roundShare(Math.max(0, localTaxable - limit(threshold)), number(p, rate, "percent"), 100);
     const metroBill = tax("metro-threshold", "metro-rate");
     // MC-40 Part II rounds Tier 1 (line 6) and Tier 2 (line 7) separately to whole dollars before adding on line 8.
     const preschoolBill =
@@ -239,20 +242,14 @@ export function oregonLocal(input: CreditInput): OregonLocalResult | undefined {
     const city = group(rule.params["or-resident-city-v1"], "or-resident-city-v1");
     const portlandShare = levyResidents(population, "portland-arts") / total;
     const eugeneShare = levyResidents(population, "eugene-employee") / total;
-    let portlandWeighted = 0;
-    let eugeneWeighted = 0;
     const eugene = eugenePayroll(city, input.workers, eugeneShare);
-    if (grossWages > 0) {
-      const minimumAge = number(city, "portland-arts-minimum-age", "years");
-      const taxableAdults = filingUnit.adults.filter(a => base.adultIds.includes(a.id) && a.age >= minimumAge).length;
-      const portlandBill =
-        wageTaxable > portlandLimit(city, status, filingUnit)
-          ? decimalProduct(taxableAdults, number(city, "portland-arts-per-adult", "USD/year"))
-          : 0;
-      portlandWeighted = portlandBill * portlandShare;
-      eugeneWeighted = eugene.amount;
-    }
-    cityIncomeTax = decimalSum(portlandWeighted, eugeneWeighted);
+    const minimumAge = number(city, "portland-arts-minimum-age", "years");
+    const taxableAdults = filingUnit.adults.filter(a => base.adultIds.includes(a.id) && a.age >= minimumAge).length;
+    const portlandBill =
+      localTaxable > portlandLimit(city, status, filingUnit)
+        ? decimalProduct(taxableAdults, number(city, "portland-arts-per-adult", "USD/year"))
+        : 0;
+    cityIncomeTax = decimalSum(portlandBill * portlandShare, eugene.amount);
     estimates["city-income"] = cityEstimateMetadata(
       city,
       population.stateTotal.evidence,
