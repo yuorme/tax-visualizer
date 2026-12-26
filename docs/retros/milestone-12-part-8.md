@@ -63,14 +63,17 @@ visit fell from 2.41 MB to 0.47 MB compressed.
 
 ## Proposed process changes
 
-These need the owner's yes and aren't part of this pull request.
+This pull request includes all three changes for the owner to review and merge.
 
-1. **Shorten AGENTS.md and CLAUDE.md** as the context review drafted. Together they grew from about 2,900 characters in
-   November to 15,100. The drafts are 9,600 and cut each role's first read by 31–50%, by the review's estimate.
-2. **Replace** the coder's list of every household that could give an answer with a sweep: before review, any PR that
-   assumes answers runs random ordinary households with every ordinary input, in all states, and reports the exceptions.
-   Evidence: 65 of 15,000 missed on #1233.
-3. **Drop** the experiment record for each paired review. The question it served, which models to pair, is settled.
+1. **Read instructions in stages.** The two root files shrank from 15,124 characters to 10,561.
+   Agents read each procedure when they need it. The dispatch guide holds the detailed wait and logging rules.
+2. **Test assumed answers before review.** On #1233 a second sweep found 65 missing totals in 15,000 comparisons.
+   The [coder](../agents/coder.md#before-review) now runs random ordinary households with every ordinary input
+   through all 50 states and reports each exception. This replaces the list of everyone who could give an answer.
+3. **Keep paired reviews independent.** The first two reviewers on #1233 found gaps. Keep both posted verdicts
+   but drop the experiment record for routine pairs now that both use Astra. Actual experiments still have records.
+   A tax logic fix needs a fresh reviewer. The [final fix exception](../agents/merge.md#merge-queue) covers only
+   exact replays and changes confined to tests that weaken nothing.
 
 ## Open at the end
 

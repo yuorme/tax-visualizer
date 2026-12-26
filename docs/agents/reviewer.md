@@ -1,6 +1,7 @@
 # Reviewer role
 
-You review one branch against `main` in a fresh session with no shared coder context. Don't edit tracked files.
+Review the PR against its actual base in a fresh session without coder context. Don't edit tracked files.
+Start with steps 1–2. Once you know the diff, read the applicable checks in steps 3–8 and then **Reporting**.
 
 Steps:
 1. You start in your own worktree. After `git fetch`, run `git checkout --detach <commit>` for the pull request's
@@ -21,7 +22,7 @@ Steps:
    File new test gaps elsewhere as follow-up issues unless they hide a wrong value.
 3. Check the rules in AGENTS.md:
    - For US engine work, verify the [US engine checklist](us-engine.md), including the worked calculation per state.
-   - No amounts, rates or thresholds added to `src/engine/` or `src/ui/`.
+   - Neither country's engine nor UI hard-codes tax amounts, rates or thresholds.
    - Every new or changed data value has a source; derived values are marked `estimated: true`.
    - For PRs affecting [generated evidence](merge.md#generated-evidence), rerun the generators in a scratch
      checkout at the PR head. Match the status YAML, PolicyEngine and worksheet CSVs, and triage numeric columns to
@@ -31,9 +32,9 @@ Steps:
      Block if the PR body omits a changed count.
    - Existing golden inputs, expectations and checks follow AGENTS.md's baseline policy; explanation alone is
      insufficient. Verify any unavoidable correction independently, including its affected cases and values.
-     Run your own golden diff to confirm PR cell and case counts by year and province and that only expected
-     cells moved. Recompute a sample independently of the engine; check the verification note's reasoning,
-     sources and calculations, including PR explanations of cells combining two changes.
+     Run your own golden diff to confirm PR cell and case counts by year and jurisdiction and that only expected
+     cells moved. Recompute a sample independently of the engine, including combined changes where present.
+     Check the verification note's reasoning, sources and calculations and the PR's explanation of combined changes.
    - Every new/changed engine rule path has golden coverage in this PR, with independently checked expectations
      and material boundaries; passing old fixtures or capturing engine output alone does not establish coverage.
    - New data years have reference tests from outside sources.
@@ -48,7 +49,7 @@ Steps:
 4. Flag any uncached cited source as a should-fix. Spot-check new or changed figures against their sources where you
    can, using `docs/verification/<year>/sources/` first. Follow the statute over a conflicting worksheet or form cap.
    If silent, check the [ruling](../published-vs-law.md) or flag it to the orchestrator. Verify each year-diff value.
-5. For UI changes, run `npm run compare -- origin/main` first: it diffs visible text and control state at
+5. For UI changes, run `npm run compare -- origin/<base>` first. It compares visible text and control state at
    375 px, 430 px and desktop width in light and dark. Take Playwright screenshots only for what text can't
    show (layout, colour), opening the page with `openPage` and `settle` from `tests/e2e/page.mjs`, which wait
    for the Google Fonts. Before reporting a pixel difference, rerun the capture once; a difference that doesn't

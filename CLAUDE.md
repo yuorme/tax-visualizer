@@ -1,67 +1,58 @@
 @AGENTS.md
 
-# Claude Code notes
+# Orchestration
 
-## Your part
-As orchestrator, delegate even quick jobs. The Roles table names the primary agent. Follow
-[Usage limits](#usage-limits) to dispatch the provider, model and effort selected by `quota-router plan`.
-
-## Claude subagents
-`.claude/agents/` registers `coder`, `data-collector`, `reviewer` and `experimenter`. The harness creates each
-worktree, so name the base in the brief. Agent bodies and `.claude/skills/` only point at `docs/agents/`,
-so rules go there. When the plan selects Claude Code, use the subagent for the role and pass the planned `model`
-and `effort` on every Agent call. Frontmatter and tool settings supply defaults. Include the absolute
-[local registry](docs/agents/experimenter.md#local-registry) path in each experimenter brief.
-
-## Dispatching Codex
-Follow [Codex dispatch](docs/agents/dispatch.md) for worktrees, launch, resume and merge watchers.
+Claude Code and Codex orchestrators begin with the [startup checks](docs/agents/orchestrator.md#startup).
 
 ## Usage limits
-_Orchestrator only; reviewers and coders skip this section._
-Use `quota-router status` for usage and reset times at startup, after restarts and at check-ins.
-`quota-router` enforces `stop_at`, the orchestrator floor and concurrency in `~/.config/quota-router/config.toml`.
 
-1. Plan each dispatch or fix round among eligible models for the job or paired slot. From the repo, run
-   `quota-router plan --role <role> [--exclude <model>]... --json`. Elsewhere, pass `--project ~/.quota-router.toml`.
-   Until [strict tiers](https://github.com/yuorme/quota-router/issues/23) land,
-   start with `--exclude opus --exclude sonnet`. Use exact configured IDs.
-2. Plan each paired slot separately. Before acting on any `run` or expanding eligibility, apply AGENTS.md's pairing
-   and [usage-wait rules](AGENTS.md#when-an-agent-or-model-is-out). Whenever they pause dispatch, keep the slot open
-   and schedule a recheck at the paused candidate's `wait_until` in `considered`, or on job completion for a
-   concurrency wait. On `run`, use the selected provider, model and effort subject to the user-approved
-   [experiment override](docs/agents/experimenter.md#before-dispatch). Add eligible Claude Code models only if pass one
-   yields no `run` and the work cannot wait. Keep usage and review exclusions in force.
-3. On `hold`, `veto` or `wait`, report the reasons and inspect eligible candidates in `considered` across passes.
-   Schedule a one-shot check-in at the earliest dated `wait_until`. Reuse a matching `CronList` entry or use
-   `CronCreate` in local time with `recurring: false`. Also re-plan when a running job ends if any candidate waits
-   on concurrency (`wait` with null `wait_until`). When both triggers exist, re-plan on whichever fires first.
+Run `quota-router status` at startup, after restarts and at check-ins for usage and reset times.
+The router enforces `stop_at`, the orchestrator floor and concurrency in `~/.config/quota-router/config.toml`.
+Check `harness-update status` at startup. Tell the owner about pending models and switch only with approval.
 
-If the binary is missing or the planner exits 2, pause dispatch and run `quota-router doctor`. Report its output
-or the exact error to the user and ask how to proceed. Dispatch requires a `run` decision from the planner.
+Use the active `.quota-router.toml` for candidates and effort. Choose the higher class when unsure.
+Record the class, exact model ID and effort in the brief and retro.
 
-Log the ID from `quota-router log-job start --provider P --model M --role R`, cumulative totals and cache reads
-in the dispatch log. Close completed, failed and cancelled jobs with `quota-router log-job end <id>`. Add
-`--tokens N` for this job's increment only when known. At check-ins run `quota-router advise` and re-plan hot/cold
-reroutes with the same limits and review exclusions.
+- Use `coder-simple` for Simple work such as Markdown, mechanical edits, one-area fixes and small UI tweaks.
+- For Normal work use `coder-normal` for schema, scripts, tests and ordinary UI, or `coder-engine` for engine rules.
+- Use `coder-complex` for Complex work such as engine refactors and complicated UI changes.
+- Use `data-collector` for figures and `reporter` for experiments.
 
-## Permissions
-`.claude/settings.json` allows `gh pr merge *`. If auto mode denies a merge, the rule is missing: tell the user rather
-than working around it; you may not edit your own permissions. Committing that file on a branch and switching back
-to `main` drops the rule from the working copy until that pull request merges.
+For mixed UI and engine issues, stack the engine first or assign both parts to whoever owns most of the change.
+Follow the [US page plan](docs/us-ui-plan.md) where it specifies joint ownership, order or paired reviews.
+
+Pair round one for every Complex PR. Also pair Normal engine PRs that change four or more independent rule
+paths or add a household input shared across jurisdictions. Use two blind, fresh Astra high sessions on the same head.
+Wait for both posted verdicts and settle ranking disagreements in the combined fix brief. Other reviews,
+including every later round, use one reviewer. A fresh reviewer may use the author’s model.
+
+Plan `reviewer-simple` (Astra medium) for single Simple reviews and narrow follow-ups without tax-rule changes.
+Otherwise use `reviewer-r1` for round one and `reviewer-r2` after that, both at high effort.
+A `checker` replay supplies evidence and never counts as a review.
+
+Plan each job, fix and paired slot separately with `quota-router plan --role <role> [--exclude <id>]... --json`.
+Follow [planning, waits and logging](docs/agents/dispatch.md#planning-and-waits) before dispatch.
+Only a `run` decision permits dispatch. Use the selected provider, model and effort subject to an
+[approved experiment](docs/agents/experimenter.md#before-dispatch). If the planner is missing or exits 2,
+pause, run `quota-router doctor`, report its output or the exact error and ask the owner how to proceed.
+
+## Dispatching Codex
+
+Follow [dispatch.md](docs/agents/dispatch.md) for the selected provider, worktrees, resumes and merge watchers.
+For Claude Code use the role subagent with the planned model and effort on every Agent call. Name the base
+in the brief. The harness creates the worktree. Keep role rules in `docs/agents/`.
+
+If Claude Code denies a merge, report it and wait. Never bypass a denial or edit your own permissions.
 
 ## Session length
-_Orchestrator only; reviewers and coders skip this section._
-Count every compaction, auto or manual, including each "This session is being continued…" summary, and update the
-count in your handoff notes as soon as one appears. A fresh user-started session counts from 0 (old counts: history).
-In windows 1–3, save the handoff notes at each context reminder (340k and 365k tokens) and keep working.
-In the fourth window (after compaction #3), stop starting issues, coder jobs, fix rounds and reviews at the first
-reminder (340k). While context is intact, write the full [session retro](docs/agents/retros.md#milestone-retros)
-and open its PR when due, then write the final handoff and wind down. Leave room to finish before auto-compaction near
-387k because compacting a session you're about to clear wastes the retro's context. If compaction #4 happens
-anyway, use the saved notes to finish the retro and handoff first in the fifth window, then wind down.
 
-Let running jobs finish and collect their results without follow-up dispatch. Merge or queue PRs
-already approved with green CI, and clean finished worktrees. Put the rest in the handoff (unstarted fix rounds and
-reviews, `needs-human` PRs awaiting merge, the `watch:prs` watcher), each PR with its current head and next action,
-then tell the user to start a fresh session. Coder fix-round sessions keep the 300k rule in
-`docs/agents/orchestrator.md`; reviewer sessions always start fresh.
+Start a fresh user session at zero. Immediately record every automatic or manual compaction in the handoff,
+including each continuation summary. In windows 1–3 save notes at 340k and 365k tokens and keep working.
+At the first reminder in window four (340k, after three compactions), stop starting issues, jobs, fixes and
+reviews. Write the [session retro](docs/agents/retros.md#milestone-retros) and open its PR if due, then finish
+the handoff before compaction. If window five starts, finish those tasks first.
+
+Collect running jobs without follow-up dispatch. Merge or queue approved green PRs and clean finished worktrees.
+Record each pending PR’s head and next action, including fixes, reviews, owner merges and the `watch:prs` watcher.
+Ask the user to start a fresh session. Follow the [300k rule](docs/agents/orchestrator.md#reading-results)
+for coder fixes. Reviewers always start fresh.

@@ -1,8 +1,13 @@
 # Finishing the US entry form and results
 
-**Prototype first.** On 25 December 2026, the owner asked for two page prototypes, one by Claude Opus and one
-by Astra. Each reviews the other’s prototype. The owner picks one before steps 14 to 16 are finished.
-Until US launch, merge US layout PRs after independent review and green CI.
+**The owner’s choice.** After Opus and Astra reviewed each other’s prototypes, the
+[owner chose Opus’s page on 25 December 2026](https://github.com/yuorme/tax-visualizer/issues/1211#issuecomment-8080995646)
+with three additions from Astra. Add “+ Spouse” and “+ Child” buttons, a pay slider and exact amounts for all
+51 places where available. Keep DC visible without a number at launch. This decision supersedes the earlier
+layout below.
+
+Steps 14–16 ship together in one Complex PR for #1211. Until launch, US page PRs merge automatically after
+independent review and green CI, subject to the [owner merge rules](../AGENTS.md#merging).
 
 ## Launch
 
@@ -19,7 +24,7 @@ Until US launch, merge US layout PRs after independent review and green CI.
 
 Check all 1,500 non-DC launch comparisons and 200 random ordinary households. Require totals for every non-DC
 comparison in both sets and 50 of 51 for each of #1227’s three examples. Preserve existing complete totals.
-Steps 14 and 15 are Complex and 16 is Normal. All three get paired reviews.
+The combined PR needs two blind Astra high reviews on the same head. The prototype reviews do not count.
 
 ### Layout B
 
@@ -154,8 +159,9 @@ halves of steps 5, 6, 7, 19, 21, 22, 24 and 25 to 29.
 | 28 | Full dependent rules, with [#1147](https://github.com/yuorme/tax-visualizer/pull/1147). Extends step 31 | Right totals for a claimed worker | Normal | Pair |
 | 29 | Michigan city tax on other income ([#821](https://github.com/yuorme/tax-visualizer/issues/821)) | A Michigan total for those incomes | Complex | Pair |
 
-**Reviews.** **One** is one Astra high review. **Pair** is two blind first reviews, both Astra high, as AGENTS.md asks.
-Steps 1 and 16 get extra pairs. Pair reviews for four or more independent rule paths or a new shared state input.
+**Reviews.** **One** is one Astra high review. **Pair** is two blind first reviews, both Astra high, under
+[Usage limits](../CLAUDE.md#usage-limits). Step 1 also gets a pair. Pair reviews for four or more independent
+rule paths or a new shared state input. See [Launch](#launch) for the single PR covering steps 14–16.
 
 **Steps 31 and 28.** Three separate answers for each adult, stored apart from blank:
 

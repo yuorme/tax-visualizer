@@ -1,5 +1,34 @@
 # Dispatching Codex
-_Orchestrator only; reviewers and coders skip this section._
+
+Codex uses `.codex/hooks.json` and the active sandbox and approvals. Files in `.claude/` do not configure
+its tools, isolation or permissions. Request escalation when needed and resume the assigned work after approval.
+Workers can go straight to [Local validation](#local-validation).
+
+## Planning and waits
+
+Follow [Usage limits](../../CLAUDE.md#usage-limits) for every dispatch. Outside the repo pass
+`--project ~/.quota-router.toml`. Until [strict tiers](https://github.com/yuorme/quota-router/issues/23) land,
+first exclude Claude Code with `--exclude opus --exclude sonnet`. Use exact configured IDs. Try eligible Claude
+fallbacks only if the first pass gives no `run` and the work cannot wait. Keep usage and review restrictions
+on both passes. Use Astra for Codex work. Never use Claude Haiku.
+
+Before accepting a plan or adding candidates, check pairing and availability. Wait for a usage-paused review
+slot or when no reviewer qualifies. If a reset is only a few hours away and nothing depends on the work, wait.
+Otherwise replan with unavailable models excluded if a service is down, its plugin fails or its limit will
+outlast the deadline. Preserve the paired slots. Record the wait or fallback.
+
+For `wait`, `hold` or `veto`, report the reasons. Inspect eligible candidates in `considered` across passes.
+Keep paused slots open. Schedule the earliest applicable `wait_until` (the paused candidate’s for a reserved
+slot). Reuse a matching `CronList` entry or call `CronCreate` in local time with `recurring: false`.
+For a concurrency wait with null `wait_until`, replan when a running job ends. Use whichever trigger comes first.
+At check-ins run `quota-router advise` and replan suggested reroutes under the same restrictions.
+
+Log the ID from `quota-router log-job start --provider P --model M --role R`, cumulative totals and cache reads.
+Close completed, failed and cancelled jobs with `quota-router log-job end <id>`. Add `--tokens N` only for
+this job’s known increment.
+
+## Launching Codex
+
 Create and lock the worktree (`git worktree add .claude/worktrees/<name> -b <branch> <base>`, `origin/main` or the
 stack parent), write the brief to `<scratchpad>/<name>.md`, and start Codex in a `run_in_background` Bash call so
 you're notified on exit, never polling:
@@ -24,11 +53,11 @@ When PRs await merge, start `npm run watch:prs` with a `run_in_background` Bash 
 ## Naming background jobs
 
 Name each background job (Bash `description`, subagent description) `<task> <ref> <model>-<effort> — <brief>`, e.g.
-`review PR#1011 sol-xh — wave-2 integration arm A` or `watch PR#1011 - — merge queue`. Task: `code`, `fix`, `data`,
+`review PR#1011 astra-hi — integration arm A` or `watch PR#1011 - — merge queue`. Task: `code`, `fix`, `data`,
 `review`, `exp`, `report`, `research`, `watch` or `test`. Ref: `PR#N` once a pull request exists, else `I#N`, else
-`-`. Model is the short name of the planned ID in `~/.quota-router.toml` (`sol` = `gpt-6.2-sol`, `astra` =
-`gpt-6.3-astra`, `neon`, `helium`, and Claude Code's `opus`, `sonnet`, `haiku`); effort is `lo`, `md`, `hi`, `xh` or
-`mx`. A job with no model (a watcher or script) uses `-` for `<model>-<effort>`. Brief: five words or fewer.
+`-`. Use the short name of the planned model, such as `astra`, `neon`, `helium`, `opus` or `sonnet`.
+Effort is `lo`, `md`, `hi`, `xh` or `mx`. Watchers and scripts without a model use `-` for `<model>-<effort>`.
+Keep the brief to five words or fewer.
 
 ## Local validation
 
@@ -41,6 +70,7 @@ per host may reclaim stale slots after rechecking that the recorded PID and its 
 
 ## Dispatching agy
 
+Use `<model>-<effort>` for agy dispatch and the exact model ID alone for planner exclusions.
 Set `--print-timeout 2h` or longer. Keep the [host slot](#local-validation) wait and checks in the foreground
 within the agy session so it waits for their exit status. Include slot contention in the time allowance.
 
@@ -55,5 +85,6 @@ and process exit, unlock it and run `npm run worktree:cleanup -- --apply <path>`
 checkouts (except `rev-codex`) and PRs awaiting `needs-human` merge. Keep unfinished work; recreate a checkout for
 follow-ups. At session start, inspect leftover worktrees and clean only confirmed finished ones (except `rev-codex`),
 and check `gh pr list --json number,isDraft,headRefOid,updatedAt,comments` for pull requests missing any required
-current-head verdict comment (both in a pair) and drafts untouched for a day; act on or report each.
+current-head verdict (both in a pair) or allowed [final fix approval](merge.md#merge-queue).
+Act on or report each missing decision and each draft untouched for a day.
 See [Worktree lifecycle](../../README.md#worktree-lifecycle). Follow AGENTS.md and [merge procedures](merge.md).
