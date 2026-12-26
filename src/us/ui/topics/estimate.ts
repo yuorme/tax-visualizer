@@ -130,6 +130,8 @@ function nhDp8Question(
     return { state: { towns, incomplete: dp8Gap(nh) } as NhDp8TopicState };
   }
   if (dp8Gap(nh)) return { state: { towns, incomplete: true } as NhDp8TopicState };
+  if (nh.assumedAnswers?.some(a => a.control === "nhDp8Town"))
+    return { state: { towns, incomplete: false } as NhDp8TopicState };
 }
 
 /** The page worker supplies the year's withheld list, even when empty. Without

@@ -12,21 +12,13 @@ import { type OwnerScenario, ordinaryOwnerBill, typicalSeniorHome } from "../../
 import { resolveJurisdictionInputs } from "../defaults/resolve.ts";
 import { number } from "../federal/parameters.ts";
 import type { HouseholdJurisdictionResult } from "../household.ts";
+import { type AssumedAnswer, disclosure, seniorAnswers } from "./senior-answers.ts";
 import { resolveSeniorProperty, seniorHouseholdProgram } from "./senior-property.ts";
+
+export type { AssumedAnswer } from "./senior-answers.ts";
 
 type Adult = FilingUnit["adults"][number];
 type Result = Omit<HouseholdJurisdictionResult, "healthCost">;
-
-export interface AssumedAnswer {
-  control: string;
-  label: string;
-  effective: string;
-  note: string;
-}
-
-function disclosure(control: string, label: string, effective: string, topic: string): AssumedAnswer {
-  return { control, label, effective, note: `${effective} assumed. Change “${label}” under ${topic}.` };
-}
 
 function adult<K extends keyof Adult>(
   state: Jurisdiction,
@@ -160,7 +152,6 @@ function ownerEstimate(
   const bill = result.inputs.annualOwnerTax;
   const missingBill = bill.status === "missing" && bill.path === "annualPropertyBill";
   if (
-    scenario.seniorResidence ||
     scenario.tenure !== "owner" ||
     data.jurisdiction === "US-DC" ||
     propertyBill(scenario, data.jurisdiction) !== undefined ||
@@ -173,7 +164,11 @@ function ownerEstimate(
     const program = seniorHouseholdProgram(data, example.filingUnit);
     if (resolveSeniorProperty(example, data, inputs, program).seniorLaunchParcel) return example;
   }
-  return { ...scenario, [ordinaryOwnerBill]: true };
+  // An incompatible saved example must not carry its claim answers into
+  // the regular bill. This copy never goes back into the draft.
+  const ordinary: OwnerScenario = { ...scenario, [ordinaryOwnerBill]: true };
+  delete ordinary.seniorResidence;
+  return ordinary;
 }
 
 function homeAnswer(scenario: UsScenario, result: Result): AssumedAnswer {
@@ -199,7 +194,7 @@ function homeAnswer(scenario: UsScenario, result: Result): AssumedAnswer {
     control: "",
     label: "Property tax bill",
     effective,
-    note: `${effective} assumed. A separate ${state.slice(3)} comparison bill is not covered. To change the bill, select ${state.slice(3)} as home and enter the bill under Home.`,
+    note: `${effective} assumed. A separate comparison bill is not covered: select ${state.slice(3)} as home and enter the bill under Home.`,
   };
 }
 
@@ -231,14 +226,30 @@ export function withUsualAnswers(
     }
     result = price(scenario);
   }
-  if (usedHome && result.inputs.annualOwnerTax.status === "available") {
+  if (
+    visitorQuantities &&
+    (usedHome || result.inputs.seniorLaunchParcel) &&
+    result.inputs.annualOwnerTax.status === "available"
+  ) {
     const answer = homeAnswer(scenario, result);
+    const claims = seniorAnswers(scenario, data, result);
     if (result.inputs.seniorLaunchParcel) {
       answer.note += " Includes the example’s parcel, relief, prior income and claim history where needed.";
-      if (result.inputs.ordinaryPrivatePension && scenario.filingUnit.adults.some(a => a.annualQualifyingPension))
+      if (claims.some(a => a.effective === "Ordinary private pension"))
         answer.note += " Unspecified pensions are treated as ordinary private pensions. Change them under Retirement.";
+      // These usual answers can also be supplied directly by the example,
+      // before a missing pension or bill has exposed the underlying question.
+      for (const q of questions) {
+        if (q.state !== result.jurisdiction) continue;
+        if (
+          q.path === "vaDisabilityIncome" ||
+          q.path === "wvDisabled" ||
+          (q.path === "wvSurvivor" && scenario.filingUnit.adults.length === 1)
+        )
+          q.supply(scenario, claims, data);
+      }
     }
-    answers.push(answer);
+    answers.push(answer, ...claims);
   }
   if (!answers.length) return result;
   const line = result.tax.lines.find(l => l.id === "state-income");

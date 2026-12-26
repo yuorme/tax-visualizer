@@ -10,6 +10,8 @@ import { loadProfiles, withheldJurisdictions } from "../../../src/us/publication
 import { topicEstimate } from "../../../src/us/ui/topics/estimate.ts";
 import { fieldsFor } from "../../../src/us/ui/topics/fields.ts";
 import { viewSchema } from "../../../src/us/ui/topics/view.ts";
+import { wageComparison } from "../../../src/us/ui/wages/estimate.ts";
+import claims from "./claims.json" with { type: "json" };
 import golden from "./golden.json" with { type: "json" };
 
 const data = productionYear(2026);
@@ -271,5 +273,210 @@ test("100 seeded owners keep explicit bills identical to main and never save gue
     const edited = page(s).home;
     assert.deepEqual(edited.tax, main.tax, state);
     assert.deepEqual(edited.inputs, main.inputs, state);
+    assert.ok(!edited.assumedAnswers.some(a => a.control === "annualPropertyBill"), state);
   }
+});
+
+test("a zero home or comparison bill stays personal when another answer is missing", () => {
+  const s = owner("US-NM", 70);
+  s.homeOverrides = { home: s.home, year: s.year, annualPropertyBill: 0 };
+  s.filingUnit.adults[0].annualQualifyingPension = 30000;
+  s.paComparisonPropertyBill = 0;
+  const { home, away } = page(s, "US-PA");
+  assert.equal(away.status, "available");
+  for (const column of [home, away]) {
+    assert.equal(column.tax.status, "incomplete");
+    assert.equal(column.inputs.annualOwnerTax.status, "available");
+    assert.equal(column.inputs.annualOwnerTax.value, 0);
+    assert.ok(!column.assumedAnswers.some(a => /PropertyBill/.test(a.control)));
+  }
+});
+
+test("PA-1000 line 14 uses the resolved bill at home and away unless entered, including zero", () => {
+  for (const home of ["US-PA", "US-FL"] as const) {
+    const s = owner(home, 70);
+    s.filingUnit.adults[0].grossAnnualWages = 30000;
+    const pa = () => {
+      const r = home === "US-PA" ? page(s).home : page(s, "US-PA").away;
+      assert.equal(r.status, "available");
+      return r;
+    };
+    assert.ok(pa().assumedAnswers.some(a => a.control === "householdIncomeLine13"));
+    for (const { paid, expected } of claims.pa1000) {
+      s.pa1000 = { householdIncomeLine13: 30000, supplementalCityResident: false, qualifyingPropertyTaxPaid: paid };
+      const r = pa();
+      assert.equal(r.tax.netYearlyTax?.toFixed(2), expected);
+      assert.equal(r.tax.lines.find(l => l.id === "property")?.amount, 3000);
+      assert.equal(
+        r.assumedAnswers.some(a => a.control === "qualifyingPropertyTaxPaid"),
+        paid === undefined,
+      );
+      assert.ok(
+        !r.assumedAnswers.some(a => a.control === "householdIncomeLine13" || a.control === "supplementalCityResident"),
+      );
+    }
+    s.filingUnit.adults[0].age = 75;
+    delete s.pa1000?.qualifyingPropertyTaxPaid;
+    const ordinary = pa();
+    const bill = ordinary.inputs.annualOwnerTax;
+    assert.equal(bill.status, "available");
+    assert.ok(ordinary.tax.netYearlyTax !== null);
+    assert.equal((ordinary.tax.netYearlyTax - bill.value).toFixed(2), "3578.33");
+  }
+});
+
+test("saved examples retry incompatible parcels and keep complete bills", () => {
+  for (const age of [70, 75]) {
+    const s = owner("US-CA", age);
+    s.seniorResidence = "launch-2026";
+    const hash = usScenarioHash(s);
+    const restored = readUsDraft(new URLSearchParams(hash.slice(1)));
+    assert.ok(restored?.seniorResidence);
+    assert.deepEqual(restored, s);
+    const restoredHash = usScenarioHash(restored);
+    const r = page(restored).home;
+    assert.equal(r.tax.netYearlyTax?.toFixed(2), age === 70 ? "1930.00" : "5426.20");
+    assert.equal(!!r.inputs.seniorLaunchParcel, age === 70);
+    assert.equal(usScenarioHash(restored), restoredHash);
+    delete s.seniorResidence;
+    assert.equal(r.tax.netYearlyTax, page(s).home.tax.netYearlyTax);
+  }
+});
+
+test("ID and HI mark each blank credit control on both routes and respect entered months", () => {
+  for (const [state, id, delta] of [
+    ["US-ID", "idFoodMonths-1", claims.idFoodCredit],
+    ["US-HI", "hiAdultPresenceMonths-1", claims.hiFoodCredit],
+  ] as const) {
+    for (const local of [true, false]) {
+      const s = owner(local ? state : "US-FL", 70);
+      s.filingUnit.adults[0].grossAnnualWages = 20000;
+      const destination = local ? undefined : state;
+      const read = () => topicEstimate({ scenario: s, destination, chartMembers: [state] }, data, withheld);
+      const before = read();
+      const note = before.states.find(r => r.jurisdiction === state)?.assumedAnswers.find(a => a.control === id);
+      assert.ok(note && before.chart[0].assumption?.includes(note.note));
+      const field = fieldsFor("Household", s, viewSchema.parse({ destination }), before).find(f => f.id === id);
+      assert.ok(field?.set && field.hint?.includes(note.note));
+      assert.equal(field.label, note.label);
+      const total = before.chart[0].total;
+      assert.ok(total !== null);
+      for (const months of [12, 0]) {
+        field.set(String(months));
+        const after = read();
+        assert.equal(after.chart[0].total, total + (months ? 0 : delta));
+        assert.ok(!after.states.find(r => r.jurisdiction === state)?.assumedAnswers.some(a => a.control === id));
+      }
+    }
+  }
+});
+
+test("NM chart retains both the owner bill and payroll quarters", () => {
+  for (const home of ["US-NM", "US-FL"] as const) {
+    const s = owner(home, 70);
+    s.filingUnit.adults[0].grossAnnualWages = 55000;
+    const estimate = wageComparison(
+      { scenario: s, destination: home === "US-FL" ? "US-NM" : undefined, chartMembers: ["US-NM"] },
+      data,
+      withheld,
+    );
+    assert.match(estimate.chart[0].assumption ?? "", /Typical home for a senior owner assumed/);
+    assert.match(estimate.chart[0].assumption ?? "", /NM covered quarter-ends assumed/);
+  }
+});
+
+test("senior claim assumptions name the editable box or explain what is not covered", () => {
+  const controls: Partial<Record<Jurisdiction, string>> = {
+    "US-AZ": "azPtcHouseholdIncome azSharedHome azLotForm201",
+    "US-CA": "caSeniorHead-1",
+    "US-CT": "ctRenterGrant",
+    "US-HI": "hiAdultPresenceMonths-1 hiDisability-1 monthlyQualifyingRent",
+    "US-ID": "idFoodMonths-1",
+    "US-MA": "maAdditionalIncome maEligiblePropertyTax maAssessedValue maWaterSewer",
+    "US-MD": "mdRtcEligible",
+    "US-ME": "meDisabledVeteran meDeferredTax",
+    "US-MI": "miHomesteadTaxableValueExcludingFarmland miOtherReceipts miAdditionalPremiums miSpecialExemption-1",
+    "US-NE": "nePtcQualifiedPaid",
+    "US-NH": "nhDp8Town nhDp8Assessment nhDp8Share",
+    "US-NJ": "njPropertyPayments njWorksheetH",
+    "US-NY": "nyResidenceMonths nyRealPropertyValue",
+    "US-OH": "ohPriorLumpSumDistributionCredit",
+    "US-OK": "okSalesClaim okPropertyClaim okOtherReceipts okReceived-federal okReceived-oklahoma",
+    "US-OR": "orSevereDisability-1",
+    "US-PA": "householdIncomeLine13 qualifyingPropertyTaxPaid supplementalCityResident",
+    "US-RI": "riPropertyClaim riAdditionalIncome riAdditionalMember riEligibleTax riLandRent",
+    "US-VT": "vtVeteran-1",
+    "US-WI": "wiAdditionalHomesteadIncome wiPropertyTaxPaid",
+    "US-WV": "wvSctcTax wvHeptcOtherIncome wvSurvivor-1",
+  };
+  for (const home of states) {
+    const s = owner(home, 70);
+    const estimate = topicEstimate({ scenario: s, chartMembers: [home] }, data, withheld);
+    const row = estimate.states[0];
+    const ids = row.assumedAnswers.map(a => a.control).filter(Boolean);
+    assert.equal(new Set(ids).size, ids.length, home);
+    for (const id of controls[home]?.split(" ") ?? []) assert.ok(ids.includes(id), `${home} ${id}`);
+    if (["US-AK", "US-CO", "US-IL", "US-KS", "US-ME", "US-MI", "US-MO", "US-MT", "US-SD", "US-UT"].includes(home))
+      assert.match(estimate.chart[0].assumption ?? "", /not covered:/i, home);
+    const view = viewSchema.parse({});
+    const fields = (["Home", "Household", "Retirement"] as const).flatMap(topic => fieldsFor(topic, s, view, estimate));
+    for (const a of row.assumedAnswers) {
+      assert.ok(estimate.chart[0].assumption?.includes(a.note), home);
+      if (!a.control) {
+        assert.match(a.note, /not covered:/i);
+        continue;
+      }
+      if (a.note.includes("Enter your annual bill first") || a.control === "njTaxableRecovery") continue;
+      const field = fields.find(f => f.id === a.control);
+      assert.ok(field?.set, `${home} ${a.control}`);
+      assert.equal(field.label, a.label, home);
+      assert.ok(field.hint?.includes(a.note), `${home} ${a.control}`);
+    }
+  }
+});
+
+test("credit months keep person indexes, including a newborn and an explicit zero", () => {
+  const s = owner("US-HI", 70, 68);
+  const family = loadProfiles(2026).profiles.find(p => p.id === "mfj-two-children");
+  assert.ok(family);
+  s.filingUnit.dependents = structuredClone(family.filingUnit.dependents);
+  Object.assign(s.filingUnit.dependents[0], { age: 0, monthsInHome: 3 });
+  Object.assign(s.filingUnit.dependents[1], { idFoodMonths: 0, hiPresenceMonths: 0 });
+  s.filingUnit.adults[0].idFoodMonths = 0;
+  const { home, away } = page(s, "US-ID");
+  assert.equal(away.status, "available");
+  assert.deepEqual(
+    away.assumedAnswers.map(a => a.control).filter(id => id.startsWith("idFoodMonths")),
+    ["idFoodMonths-2", "idFoodMonths-3"],
+  );
+  assert.deepEqual(
+    home.assumedAnswers.map(a => a.control).filter(id => id.startsWith("hiPresence") || id.startsWith("hiGestation")),
+    ["hiPresenceMonths-1", "hiGestationPresence-1"],
+  );
+  s.filingUnit.dependents[0].hiGestationPresence = false;
+  assert.ok(!page(s).home.assumedAnswers.some(a => a.control === "hiGestationPresence-1"));
+  s.home = "US-OK";
+  s.filingUnit.dependents[1].okSalesResident = false;
+  assert.deepEqual(
+    page(s)
+      .home.assumedAnswers.filter(a => a.control.startsWith("okSalesResident"))
+      .map(a => a.control),
+    ["okSalesResident-1"],
+  );
+});
+
+test("a statewide county rebate is disclosed only until a New Mexico county is selected", () => {
+  const s = owner("US-NM", 70);
+  s.filingUnit.nmPitRc = { pensionBasis: 0, additionalHouseholdIncome: 0 };
+  const { home, fields } = page(s);
+  const county = home.assumedAnswers.find(a => a.control === "nmRebateCounty");
+  assert.ok(county && fields.find(f => f.id === county.control)?.hint?.includes(county.note));
+  s.filingUnit.nmRebateCounty = "Santa Fe";
+  const edited = page(s).home;
+  assert.ok(!edited.assumedAnswers.some(a => a.control === "nmRebateCounty"));
+  assert.ok(
+    home.tax.netYearlyTax !== null &&
+      edited.tax.netYearlyTax !== null &&
+      edited.tax.netYearlyTax < home.tax.netYearlyTax,
+  );
 });
