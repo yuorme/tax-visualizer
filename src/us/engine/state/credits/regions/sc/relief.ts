@@ -64,7 +64,12 @@ export const okSales: CreditComponentDefinition = {
     for (const d of claimedDependents(env.input)) {
       if (!d.eligibleSsn || d.okSalesResident === false) continue;
       // Months elsewhere do not distinguish another Oklahoma home from another state.
-      if (d.okSalesResident === undefined && d.monthsInHome !== fullYear && !(d.age === 0 && d.monthsInHome > 0)) {
+      if (
+        !(env.input.federalCareSource === "household" && env.input.jurisdictionInputs.visitorDefaults) &&
+        d.okSalesResident === undefined &&
+        d.monthsInHome !== fullYear &&
+        !(d.age === 0 && d.monthsInHome > 0)
+      ) {
         // Only the preliminary award estimate can be below the filed minimum.
         // Keep settled estimates intact, but never require domicile to estimate
         // a claim already ruled out by the payments actually received.

@@ -350,19 +350,24 @@ test("ordinary pensions before and during the qualifying birthday year, all 51 p
   }
 });
 
-test("known unsupported income and incomplete residence are not answered by a guess", () => {
+test("Oklahoma assumes full-year residence for visitors but Michigan still flags unsupported income", () => {
   const s = sample("hoh-one-child");
   s.filingUnit.adults[0].grossAnnualWages = 15000;
   s.filingUnit.miCityOtherIncome = "investment";
-  s.filingUnit.dependents[0].monthsInHome = 8;
-  for (const [state, path] of [
-    ["US-OK", "okSalesResident"],
-    ["US-MI", "miCityOtherIncome"],
-  ] as const) {
-    const row = read(s, state).row;
-    assert.equal(row.status, "blank");
-    assert.ok(row.questions.some(q => q.path === path && q.reason));
-  }
+  const child = s.filingUnit.dependents[0];
+  child.monthsInHome = 8;
+  const mi = read(s, "US-MI").row;
+  assert.equal(mi.status, "blank");
+  assert.ok(mi.questions.some(q => q.path === "miCityOtherIncome" && q.reason));
+
+  const ok = read(s, "US-OK").row;
+  assert.equal(ok.status, "complete");
+  assert.ok(ok.assumedAnswers.some(a => a.control === "okSalesResident-1" && a.effective === "Yes"));
+  child.okSalesResident = true;
+  assert.equal(read(s, "US-OK").row.netTax, ok.netTax);
+  child.okSalesResident = false;
+  // Form 538-S loses one $40 exemption at this income.
+  assert.equal(read(s, "US-OK").row.netTax, ok.netTax + 40);
 });
 
 test("golden receipt and presence changes use the published dollar amounts", () => {
@@ -736,7 +741,14 @@ test("WA adds back the exempt $20,400 while MT keeps only the taxable $9,600", (
     scenario.filingUnit.adults[0].unfiledSocialSecurity = { gross: 30000 };
     const result = topicEstimate({ scenario }, data, withheld).home;
     assert.equal(result.status, "available");
-    assert.equal(result.inputs.visitorPropertyIncome, home === "US-WA" ? 55000 : 34600);
+    const income = result.assumedAnswers.find(a => a.label.endsWith("prior income for property relief"));
+    assert.equal(
+      income?.effective,
+      home === "US-WA"
+        ? "$55,000 from current taxable wages, pensions and net benefits"
+        : "$34,600 from current taxable wages, pensions and taxable benefits",
+    );
+    assert.ok(!("visitorPropertyIncome" in result.inputs));
   }
 });
 

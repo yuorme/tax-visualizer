@@ -3,9 +3,28 @@ import type { Jurisdiction } from "../../contracts/values.ts";
 import type { JurisdictionData, UsYearData } from "../../data/schema.ts";
 import type { AssumedAnswer } from "./usual-answers.ts";
 
-// Only the wage worker pricing a defaulted child claim enables these retries.
+// Only a temporary filing unit for the wage editor or visitor enables these retries.
 // Symbols stay out of saved households, filed returns and links.
 export const assumeStateFilingStatus = Symbol("Use federal filing status");
+
+// Only supply missing facts. The roster still decides kinship, months and
+// credit eligibility. No one moves out or releases a claim in the usual case.
+export function ordinaryDependent(d: FilingUnit["dependents"][number]) {
+  const newborn = d.age === 0;
+  const relationship =
+    d.relationship === "other" ? "parent or relative" : d.relationship === "child" ? "own child" : d.relationship;
+  const since = newborn ? "since birth" : `for the last ${d.monthsInHome} months`;
+  return {
+    resident: newborn || d.monthsInHome > 6,
+    member: newborn || d.monthsInHome > 0,
+    description: `${relationship} ${newborn || d.monthsInHome ? `living at home ${since}` : "living elsewhere"}, unmarried and not claimed by anyone else`,
+  };
+}
+
+export function dependentDescription(unit: FilingUnit) {
+  return unit.dependents.map((d, i) => `Dependent ${i + 1} (${ordinaryDependent(d).description})`).join(". ");
+}
+
 const editor = Symbol("Estimate dependent claims");
 export function forWageEditor(year: UsYearData): UsYearData {
   return { ...year, jurisdictions: year.jurisdictions.map(data => ({ ...data, [editor]: true })) };
@@ -25,14 +44,16 @@ function question(
     supply({ filingUnit: unit }: UsScenario, answers: AssumedAnswer[], data: JurisdictionData, visitor = false) {
       if ((!visitor && !(editor in data)) || answers.some(a => a.label === label)) return unit;
       const next = apply(unit);
-      if (next !== unit)
+      if (next !== unit) {
+        const detail = visitor && state === "US-MS" ? dependentDescription(unit) : "";
+        const assumed = detail ? `${effective}. ${detail}` : effective;
         answers.push({
           control,
           label,
-          effective,
-          note:
-            visitor && !control ? `${effective} assumed. Not covered: ${label}.` : `${label} · ${effective} assumed.`,
+          effective: assumed,
+          note: visitor && !control ? `${assumed} assumed. Not covered: ${label}.` : `${label} · ${assumed} assumed.`,
         });
+      }
       return next;
     },
   };

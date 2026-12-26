@@ -29,7 +29,14 @@ function price(s: UsScenario, destination = s.home) {
     { typicalSeniorHomes: [s.home, destination] },
   ).results.find(r => r.jurisdiction === destination);
   assert.ok(result);
-  const bill = result.inputs.annualOwnerTax;
+  assert.ok(result.display);
+  // The editor retains a gross bill and No even when the filed ledger has
+  // already applied relief. Verify the replay separately from that choice.
+  if (destination === s.home && s.homeOverrides?.propertyReliefAlreadyIncluded !== undefined) {
+    const filed = calculateHousehold(s, { ...year, jurisdictions }, { requireExplicitAnswers: true });
+    assert.deepEqual(result.inputs, filed.results[0].inputs, destination);
+  }
+  const bill = result.display.annualOwnerTax;
   assert.equal(bill.status, "available", destination);
   assert.equal(result.tax.status, "complete", destination);
   return { total: result.tax.netYearlyTax, bill: bill.value, result };
@@ -130,10 +137,10 @@ test("fixed exemptions, a school ceiling, a growth cap and the displayed home de
   assert.equal(price(s, "US-MD").bill.toFixed(2), "2880.00");
   const ne = price(s, "US-NE");
   assert.equal(ne.bill.toFixed(2), "3872.02");
-  const ptc = ne.result.inputs.nePtcQualifiedPaid;
+  const ptc = ne.result.display?.nePtcQualifiedPaid;
   assert.ok(ptc && ptc.status === "available");
   assert.equal(ptc.value, 57);
-  assert.equal(price(s, "US-MA").result.inputs.maExampleAssessment, 550000);
+  assert.equal(price(s, "US-MA").result.display?.maExampleAssessment, 550000);
   assert.equal(price(s, "US-VA").bill.toFixed(2), "1650.00");
   const mn = price(s, "US-MN");
   assert.equal(mn.bill.toFixed(2), "4400.00");
@@ -206,8 +213,8 @@ test("personal answers beat the parcel, even a zero or an explicit relief choice
   nh.household.homeValue = 200000;
   nh.nhHomesteadRelief = { assessedValueAfterExemptions: 0 };
   const zero = price(nh);
-  assert.equal(zero.result.inputs.seniorLaunchParcel, true);
-  assert.equal(zero.result.inputs.nhHomesteadRelief?.assessedValueAfterExemptions, 0);
+  assert.equal(zero.result.display?.seniorLaunchParcel, true);
+  assert.equal(zero.result.display?.nhHomesteadRelief?.assessedValueAfterExemptions, 0);
   assert.equal(zero.bill, 0);
   enterBill(nh, 0);
   assert.equal(price(nh).bill, 0);
@@ -377,7 +384,7 @@ test("saved gross and net bills count each separate refund once on the tax lines
       assert.deepEqual(lines(price(s).result), expected, state);
       const saved = restored(s, total);
       assert.deepEqual(lines(saved), expected, state);
-      assert.equal(saved.inputs.propertyReliefAlreadyIncluded, included);
+      assert.equal(saved.display?.propertyReliefAlreadyIncluded, included);
     }
   }
 });
@@ -401,7 +408,7 @@ test("return credits keep the same assessed bill and tax lines through both save
       const result = restored(s, before.total);
       assert.deepEqual(lines(result), [3000, tax], home);
       assert.equal(result.tax.netYearlyTax, before.total, home);
-      assert.equal(result.inputs.propertyReliefAlreadyIncluded, included, home);
+      assert.equal(result.display?.propertyReliefAlreadyIncluded, included, home);
     }
   }
 });
@@ -414,7 +421,7 @@ for (const row of review) {
     const estimate = price(s);
     assert.equal(Math.round(estimate.bill), bill);
     if (state === "IN") {
-      const county = estimate.result.inputs.inCountyTax?.tax;
+      const county = estimate.result.display?.inCountyTax?.tax;
       assert.ok(county && county.status === "available");
       assert.equal(county.value.toFixed(2), "231.48");
       assert.equal(estimate.bill.toFixed(2), "630.77");
@@ -426,7 +433,7 @@ for (const row of review) {
     for (const flag of [true, false]) {
       s.homeOverrides.propertyReliefAlreadyIncluded = flag;
       const entered = price(s);
-      assert.equal(entered.result.inputs.propertyReliefAlreadyIncluded, flag);
+      assert.equal(entered.result.display?.propertyReliefAlreadyIncluded, flag);
       assert.equal(entered.bill, bill);
       // Only the blank inherits the prior claims. MN No still needs the
       // example's prior income to calculate the refund on the gross levy.
@@ -502,7 +509,7 @@ test("confirm values, follow-on bills, both relief choices and rent across the 5
             if (s.home === "US-WI" && !choice) continue;
             s.homeOverrides.propertyReliefAlreadyIncluded = choice;
             const chosen = price(s);
-            assert.equal(chosen.result.inputs.propertyReliefAlreadyIncluded, choice);
+            assert.equal(chosen.result.display?.propertyReliefAlreadyIncluded, choice);
             if (choice && !separateStates.includes(s.home)) assert.equal(chosen.total, paid.total, s.home);
           }
           delete s.homeOverrides;
@@ -619,7 +626,7 @@ test("separate receipts and partial assessments keep the rest of the parcel", ()
   nh.nhHomesteadRelief = { qualifyingHomesteadPercent: 50 };
   const amount = price(nh);
   assert.equal(amount.bill, 2297.6);
-  assert.equal(amount.result.inputs.nhHomesteadRelief?.assessedValueAfterExemptions, 160000);
+  assert.equal(amount.result.display?.nhHomesteadRelief?.assessedValueAfterExemptions, 160000);
   assert.ok(!amount.result.assumedAnswers?.some(a => a.control === "nhDp8Share"));
   enterBill(nh, 2298);
   assert.equal(price(nh).total.toFixed(2), "5041.31");
@@ -633,7 +640,7 @@ test("NH DP-8 assessment and ownership each replace only their own answer", () =
       for (const value of [field === "assessedValueAfterExemptions" ? 160000 : 100, 0]) {
         s.nhHomesteadRelief = { [field]: value };
         const { total, result } = price(s);
-        assert.deepEqual(result.inputs.nhHomesteadRelief, {
+        assert.deepEqual(result.display?.nhHomesteadRelief, {
           assessedValueAfterExemptions: 160000,
           qualifyingHomesteadPercent: 100,
           equalizationRatio: 0.648,
@@ -682,11 +689,11 @@ test("NH saved rates survive moving from 65 to the senior parcel at 66", () => {
   select();
   s.filingUnit.adults[0].age = 66;
   assert.equal(fields().find(f => f.id === "nhDp8Rates")?.effective, "Ratio 0.99 · $0.99/$1,000");
-  assert.deepEqual(restored(s, saved.NH.saved).inputs.nhHomesteadRelief, s.nhHomesteadRelief);
+  assert.deepEqual(restored(s, saved.NH.saved).display?.nhHomesteadRelief, s.nhHomesteadRelief);
   s.nhHomesteadRelief.stateEducationTaxPerThousand = 0;
-  assert.deepEqual(restored(s, saved.NH.zeroRate).inputs.nhHomesteadRelief, s.nhHomesteadRelief);
+  assert.deepEqual(restored(s, saved.NH.zeroRate).display?.nhHomesteadRelief, s.nhHomesteadRelief);
   select();
-  assert.equal(restored(s, saved.NH.fresh).inputs.nhHomesteadRelief?.equalizationRatio, 0.648);
+  assert.equal(restored(s, saved.NH.fresh).display?.nhHomesteadRelief?.equalizationRatio, 0.648);
 });
 
 test("KS saved tax or advance with gross benefits keeps a total and honors line 6", () => {
@@ -698,7 +705,7 @@ test("KS saved tax or advance with gross benefits keeps a total and honors line 
       if (classification !== undefined)
         s.homeOverrides.ksHomestead = { ...ksHomestead, eligibleSocialSecurityAndSsi: classification };
       const result = restored(s, classification === 0 ? saved.KS.zero : saved.KS.full);
-      assert.equal(result.inputs.ksHomestead?.eligibleSocialSecurityAndSsi, classification ?? 36000);
+      assert.equal(result.display?.ksHomestead?.eligibleSocialSecurityAndSsi, classification ?? 36000);
       assert.equal(
         result.assumedAnswers?.some(a => a.effective === "Full Social Security benefits"),
         classification === undefined,
@@ -720,7 +727,7 @@ test("WV saved SCTC-A still applies beyond the senior example age range", () => 
       countyEffectivePercentOfGross: 0,
     };
     const result = restored(s, wvSctcTax ? saved.WV.paid : saved.WV.zero);
-    assert.equal(result.inputs.wvSctcTax, wvSctcTax);
+    assert.equal(result.display?.wvSctcTax, wvSctcTax);
     assert.ok(!result.assumedAnswers?.some(a => a.control === "wvSctcTax"));
   }
 });
@@ -811,7 +818,7 @@ test("WV SCTC-A can be confirmed or zeroed before the bill", () => {
     s.homeOverrides = { home: s.home, year: s.year, wvSctcTax };
     const { total, result } = price(s);
     assert.equal(total.toFixed(2), wvSctcTax ? "2773.54" : "2973.54");
-    assert.equal(result.inputs.wvSctcTax, wvSctcTax);
+    assert.equal(result.display?.wvSctcTax, wvSctcTax);
     assert.ok(!result.assumedAnswers?.some(a => a.control === "wvSctcTax"));
   }
 });
@@ -841,7 +848,7 @@ test("VT each housesite field preserves the remaining values with and without a 
       for (const bill of [undefined, 4000]) {
         if (bill) s.homeOverrides.annualPropertyBill = bill;
         const { result, total } = price(s);
-        assert.deepEqual(result.inputs.vtHomestead, { ...parcel, [field]: value });
+        assert.deepEqual(result.display?.vtHomestead, { ...parcel, [field]: value });
         if (value === shown) assert.equal(total, base.total);
       }
     }

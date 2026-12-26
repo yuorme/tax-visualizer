@@ -831,11 +831,24 @@ try {
           adults: [{ ...owner.filingUnit.adults[0], grossAnnualWages: 49999, annualHealthPremium: 0 }],
         },
       };
-      const withheld = async path => {
-        await card(page, path.startsWith("ok") ? "household" : path.startsWith("me") ? "children" : "home");
-        assert.equal(await page.textContent(homeTotal), "No total yet");
-        const reason = page.locator(`#us-local-home [data-gap*="${path}"]`).first();
-        assert.ok((await reason.textContent()).trim(), path);
+      // Form 538-S Step 3 needs this child for both exemptions at these incomes (p1238.md).
+      const residence = page.locator("#us-topic-okSalesResident-1");
+      const residenceLink = page.locator('#us-assumed-list button[data-control="us-topic-okSalesResident-1"]');
+      const assumedResidence = async amount => {
+        await card(page, "household");
+        await total(amount);
+        assert.equal(await residenceLink.getAttribute("aria-label"), "Change Child 1: lived in Oklahoma all year Yes");
+        assert.equal(await residence.inputValue(), "");
+        assert.equal(draft().filingUnit.dependents[0].okSalesResident, undefined);
+      };
+      const answerResidence = async (yes, no) => {
+        await residence.selectOption("true");
+        await total(yes);
+        assert.equal(await residenceLink.count(), 0);
+        assert.equal(draft().filingUnit.dependents[0].okSalesResident, true);
+        await residence.selectOption("false");
+        await total(no);
+        assert.equal(draft().filingUnit.dependents[0].okSalesResident, false);
       };
       const assumed = async (amount, answers, target = homeTotal) => {
         assert.equal(await page.textContent(target), amount);
@@ -957,12 +970,13 @@ try {
           ],
         },
       });
-      await withheld("okSalesResident");
+      await assumedResidence("$6,081");
       assert.equal(await page.locator("#us-topic-okSalesResident-2").count(), 0);
-      await page.selectOption("#us-topic-okSalesResident-1", "true");
+      await answerResidence("$6,081", "$6,161");
+      await residence.selectOption("true");
       await federal.fill("0");
       await state.fill("0");
-      assert.match(await page.textContent(homeTotal), /^-?\$[\d,]+$/);
+      await total("$6,081");
       assert.equal(draft().filingUnit.dependents[0].okSalesResident, true);
       await fits();
 
@@ -978,10 +992,12 @@ try {
           dependents: [{ ...family.filingUnit.dependents[0], monthsInHome: 7 }],
         },
       });
-      await withheld("okSalesResident");
+      await assumedResidence("$6,366");
+      await answerResidence("$6,366", "$6,446");
+      await residence.selectOption("");
       for (const topic of ["Household", "Retirement"]) {
         await card(page, topic.toLowerCase());
-        await withheld("okSalesResident");
+        await assumedResidence("$6,366");
         await federal.fill("2001");
         await total("$6,446");
         assert.equal(await page.locator("#us-topic-okSalesResident-1").count(), 0);
@@ -989,7 +1005,7 @@ try {
         assert.deepEqual(draft().filingUnit.okEitcReceived, { federal: 2001 });
         await fits();
         await federal.fill("2000");
-        await withheld("okSalesResident");
+        await assumedResidence("$6,366");
       }
 
       // Maine asks only for the Star 5 part of the existing federal payment.
