@@ -342,9 +342,9 @@ export function topicEditor(
     update();
   }
   function typeDcCare(id: string, form: HTMLFormElement, text?: DcCareText) {
-    const open = dcUnapplied;
     dcUnapplied = text && { id, text };
-    if (!open || !text) update(form);
+    // Save every change, including edits to a form already waiting for Apply.
+    update(form);
   }
 
   /** The group that a field is finished with. */

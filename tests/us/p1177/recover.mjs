@@ -338,6 +338,11 @@ cases["reload: a Schedule ELC form can still be finished"] = async t => {
   await lists.nth(3).selectOption("itemize");
   await page.locator("#us-dc-care-forms input").fill("750");
   const open_ = await fields.evaluateAll(all => all.map(el => [el.value, el.matches(":disabled")]));
+  // Switching countries doesn't fire pagehide. The latest changes must already be saved.
+  await page.locator("#switch-country").click();
+  await page.locator("#switch-country").click();
+  await stillFinished(before, amount);
+  assert.deepEqual(await fields.evaluateAll(all => all.map(el => [el.value, el.matches(":disabled")])), open_);
   for (let i = 0; i < 2; i++) {
     await reload();
     assert.deepEqual(await fields.evaluateAll(all => all.map(el => [el.value, el.matches(":disabled")])), open_);
