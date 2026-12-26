@@ -36,11 +36,12 @@ const linkedKid = () => ({ ...newKid(), otherDependentCreditEligible: false });
 function answers(kid, adults) {
   const age = whole(kid.age, 120) ? Number(kid.age) : NaN;
   const home = age === 0 || (whole(kid.months, 12) && Number(kid.months) >= 7);
-  const covered = home && kid.eligibleSsn;
+  const child = home && age <= 18 && adults.some(a => Number(a.age) > age);
+  const ctc = child && kid.eligibleSsn && age <= 16;
   return {
-    childTaxCreditQualifyingChild: covered && age <= 16,
-    otherDependentCreditEligible: covered && age >= 17,
-    eitcQualifyingChild: covered && age <= 18 && adults.some(a => Number(a.age) > age),
+    childTaxCreditQualifyingChild: ctc,
+    otherDependentCreditEligible: Number.isInteger(age) && home && !ctc,
+    eitcQualifyingChild: child,
     ...kid,
   };
 }

@@ -1,0 +1,90 @@
+Title: Arkansas Code §26-51-501(a) — Act 483 §7
+URL: https://www.arkleg.state.ar.us/Home/FTPDocument?path=/ACTS/2021R/Public/ACT483.pdf
+Fetched: 2026-12-26
+SHA-256 of the original: 0d9df876ac6b52d7f2fb40109fd9529dc0f8242ca995acccc47fa472e935b4d6
+Publication date modified: 2021-03-29
+PDF pages: 14-15 of 27
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 14 of 27 ---
+
+SB441
+14 3/1/2021 11:44:03 AM JLL011
+if the taxpayer itemizes deductions.1
+2
+SECTION 7. Arkansas Code § 26-51-501(a), concerning personal income3
+tax credits, is amended to read as follows to remove an unused defined term4
+and to conform the language to gender-neutral terms:5
+(a) There shall be deducted from the tax after the tax shall have has6
+been computed as set forth in the Income Tax Act of 1929, § 26-51-101 et7
+seq., a personal tax credit as follows:8
+(1)(A) For a single individual, the adjusted individual credit.9
+(B) However, a taxpayer who was blind or deaf at any time10
+during the income year shall be entitled to an additional tax credit of11
+twenty dollars ($20.00).12
+(C) A single individual who is deaf-blind shall be13
+entitled to an additional tax credit of forty dollars ($40.00).14
+(D) A single individual of sixty-five (65) years of age or15
+older shall be entitled to an additional tax credit of twenty dollars16
+($20.00);17
+(2)(A)(i)(a) For the head of household, surviving spouse, or a18
+married individual living with husband or wife married spouses living19
+together, the adjusted joint credit.20
+(b) A husband and wife Spouses living together21
+and filing either jointly or separately on the same income tax form shall22
+receive only one (1) adjusted joint credit against their aggregate tax.23
+(ii) Subdivision (a)(2)(A)(i) of this section shall24
+apply if the Secretary of the Department of Finance and Administration25
+continues to provide a tax return on which a husband and wife spouses can26
+elect to file jointly or separately on the same return.27
+(B) However, in the event that either of the husband or28
+wife shall be spouses are sixty-five (65) years of age or older, each of them29
+spouse who is sixty-five (65) years of age or older shall be entitled to an30
+additional tax credit of twenty dollars ($20.00).31
+(C) However, any husband or wife a spouse filing a32
+separate return on a separate tax form shall receive the adjusted individual33
+credit on each return so filed, but if the husband or wife spouse is sixty-34
+five (65) years of age or older, each of them who is sixty-five (65) years of35
+age or older shall be entitled to an additional tax credit of twenty dollars36
+
+--- PDF page 15 of 27 ---
+
+SB441
+15 3/1/2021 11:44:03 AM JLL011
+($20.00).1
+(D) “Head of household” means the same as defined in 262
+U.S.C. § 2(b), as in effect on January 1, 2001.3
+(E) “Surviving spouse” means the same as defined in 264
+U.S.C. § 2(a), as in effect on January 1, 2001;5
+(3)(A) For each individual, other than husband or wife a spouse,6
+who has a gross income for the tax year of less than three thousand dollars7
+($3,000), who has not filed a joint return with his or her spouse for the8
+taxable year, and who is dependent upon and receives his or her chief support9
+from the taxpayer, the adjusted individual credit.10
+(B)(i) As used in subdivision (a)(3)(A) of this section,11
+“dependent” means the same as defined in 26 U.S.C. § 152, as in effect on12
+January 1, 2005.13
+(ii) “Dependent” does not include any individual who14
+is a citizen or subject of a foreign country unless that individual is a15
+resident of the United States or a country contiguous to the United States.16
+(C)(i) As used in subdivision (a)(3)(B) of this section,17
+“brother” and “sister” include a brother or sister by half blood.18
+(ii) For the purpose of determining whether any of19
+the foregoing relationships exist, a legally adopted child of a person shall20
+be considered a child of that person by blood;21
+(4) In the case of a fiduciary:22
+(A) If taxable under § 26-51-203(a)(1), the adjusted23
+individual credit;24
+(B) If taxable under § 26-51-203(a)(2), the same tax25
+credit as would be allowed the deceased if living; and26
+(C) If taxable under § 26-51-203(a)(3), the tax credit to27
+which the beneficiary would be entitled; and28
+(5) In the case of a nonresident taxpayer, the taxpayer shall be29
+entitled to that proportion of the tax credit granted by the Income Tax Act30
+of 1929, § 26-51-101 et seq., that the gross income within the state bears to31
+the entire gross income wherever earned.32
+33
+SECTION 8. Arkansas Code § 26-51-506(b)(2), concerning the income tax34
+credit for waste reduction, reuse, or recycling equipment, is amended to read35
+as follows to conform a defined term to its use in the statute:36

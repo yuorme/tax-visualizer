@@ -347,7 +347,12 @@ export const renter: CreditDefinition = {
         "quantities.housingSubsidyStatus",
         "An older subsidized renter needs actual occupancy rent and taxable-property eligibility to establish the credit",
       );
-    if (award > 0 && !older && !residentChildren.some(d => d.eligibleSsn))
+    if (
+      award > 0 &&
+      !older &&
+      !residentChildren.some(d => d.eligibleSsn) &&
+      !defaults?.has("filingUnit.dependents.eligibleSsn")
+    )
       throw new CoverageError(
         "filingUnit.dependents.eligibleSsn",
         "RTC-1 requires a child's Social Security card; eligibility using only ITIN documentation is unverified",

@@ -4,14 +4,22 @@ import type { JurisdictionInputs, SharedHouseholdQuantities } from "../../contra
 import type { JurisdictionData } from "../../data/schema.ts";
 import type { OwnerScenario } from "../../data/senior-residences.ts";
 import { assumptionInput } from "../defaults/resolve.ts";
+import { deemedCareAdults } from "../federal/care.ts";
 import { number } from "../federal/parameters.ts";
 import { benefitStatements } from "../federal/seniors.ts";
 import type { HouseholdJurisdictionResult } from "../household.ts";
 import { byStatus, section24Dependent } from "../state/credits/shared.ts";
 import { paRetirementCompensation } from "../state/local-income.ts";
 import { missingNyDisability, missingNyPayments } from "../state/northeast.ts";
+import { ordinaryArkansasClaim } from "../state/schedules/arkansas.ts";
 import { decimalSum, totalIncomeWages } from "../wage-arithmetic.ts";
-import { assumeStateFilingStatus, dependentDescription, homeAnswers, ordinaryDependent } from "./dependent-answers.ts";
+import {
+  alabamaSupport,
+  assumeStateFilingStatus,
+  dependentDescription,
+  homeAnswers,
+  ordinaryDependent,
+} from "./dependent-answers.ts";
 import {
   type AssumedAnswer,
   californiaSenior,
@@ -266,6 +274,52 @@ export function visitorColumn(
     return a;
   });
   const filingUnit = { ...unit, adults };
+  // An entered amount can turn off federal ODC without changing who provides support.
+  // Leave the original claim attestations on filed returns and older, unpriced claims.
+  if (state === "US-AL") {
+    filingUnit.dependents = unit.dependents.map((d, i) => {
+      if (d.relationship === "foster-child" || d.grossIncome === undefined) return d;
+      if (!d.providedOverHalfOwnSupport && !section24Dependent(d))
+        answers.push(
+          unavailable(`Alabama support exceptions for dependent ${i + 1}`, ordinaryDependent(d).description),
+        );
+      return { ...d, [alabamaSupport]: !d.providedOverHalfOwnSupport };
+    });
+  }
+  // Schedule SP and the Philadelphia refund both need the same kinship.
+  if (state === "US-PA") {
+    for (const [i, d] of unit.dependents.entries()) {
+      if (
+        d.relationship !== "descendant" ||
+        !section24Dependent(d) ||
+        Object.hasOwn(unit.paDescendantRelationships ?? {}, d.id)
+      )
+        continue;
+      filingUnit.paDescendantRelationships = { ...filingUnit.paDescendantRelationships, [d.id]: "grandchild" };
+      answers.push(unavailable(`Pennsylvania Schedule SP for dependent ${i + 1} · other descendants`, "Grandchild"));
+    }
+  }
+  // The same unresolved 7B claim can stop either the schedule or a later credit.
+  // Keep federal identification and residence intact even on this state's copy.
+  if (state === "US-AR") {
+    filingUnit.dependents = unit.dependents.map((d, i) => {
+      const claim = ordinaryArkansasClaim(d);
+      if (claim.assumeIncome)
+        answers.push(
+          disclosure(`dependent-income-${i + 1}`, `Arkansas gross income for dependent ${i + 1}`, "$0", "Household"),
+        );
+      if (claim.documentation) {
+        const id = d.eligibleSsn ? "" : " with a timely ITIN accepted for a US resident";
+        answers.push(
+          unavailable(
+            `Arkansas line 7B exceptions for dependent ${i + 1}`,
+            `Claimed${id}. ${ordinaryDependent(d).description}`,
+          ),
+        );
+      }
+      return claim.person;
+    });
+  }
   visitorCare(filingUnit, data, home?.cityEffectivePercentOfGross !== undefined, paths, answers);
   if (
     state === "US-NJ" &&
@@ -482,6 +536,19 @@ export function answerVisitorGaps(
             return { ...p, nyAgeAtYearEnd: age };
           });
           u.dependentCare = { ...u.dependentCare, persons };
+        }
+        break;
+      case "dependentCare":
+        // SC considers potential student months even when the household's
+        // federal line 6 is settled. Retain actual months and known exceptions.
+        if (
+          state === "US-SC" &&
+          u.dependentCare &&
+          !u.dependentCare.deemedEarningsMonths &&
+          !deemedCareAdults(u).eligible.length
+        ) {
+          u.dependentCare = { ...u.dependentCare, deemedEarningsMonths: [] };
+          add("", "South Carolina student or incapacity months for care", "No deemed earnings for either spouse");
         }
         break;
       case "scFirstSpouseCareWageAddition":
@@ -910,6 +977,10 @@ export function answerVisitorGaps(
             add("monthlyQualifyingRent", "Monthly qualifying rent (USD)", "Full rent after subsidy");
           else add("", "Vermont rent paid by other occupants", "Entered rent covers the whole apartment after subsidy");
         }
+        break;
+      case "filingUnit.dependents.eligibleSsn":
+        if (state === "US-MD")
+          add("", "Maryland RTC-1 child documentation exceptions", "Proof of a dependent child accepted with an ITIN");
         break;
       case "mdRtcIncome":
         add("mdRtcIncome", "Maryland RTC-1 prior household income (USD)", "Current wages, pensions and benefits");
