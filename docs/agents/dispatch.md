@@ -6,11 +6,20 @@ Workers can go straight to [Local validation](#local-validation).
 
 ## Planning and waits
 
-Use the [planner call](../../CLAUDE.md#usage-limits) with exact IDs from the active table. Outside the repo
-pass `--project ~/.quota-router.toml`. Exclude every non-Astra Codex model on every pass, including for checkers.
-Never use Claude Haiku. While the table lacks strict tiers, exclude Claude Code on pass one with
-`--exclude opus --exclude sonnet`. Try eligible Claude fallbacks only if the first pass gives no `run` and
-the work cannot wait. Keep all role, review and usage restrictions on both passes.
+The [repo rules](../../CLAUDE.md#usage-limits) specify the task class and role. The planner’s table
+(`~/.quota-router.toml`, replaced in full by a repo table if present) sets models, efforts and tiers.
+The `model-selection-aa` skill derives the table from dated Artificial Analysis Intelligence Index scores,
+API costs, effective costs on the owner’s plans and our measured results. The owner approves each table change.
+Rerun the skill when a model or effort is released, a price, plan or temporary allowance changes or ends,
+the benchmark version changes or our results disagree with it.
+
+Run `quota-router plan --role <role> [--exclude <id>]... --json` with exact IDs from the active table.
+Outside the repo pass `--project ~/.quota-router.toml`. Let the table’s tiers decide fallback order.
+Until tiers exist, on the first pass exclude every candidate for this role whose provider the active table marks
+as last resort. Pass `--exclude` once per distinct model ID, exactly as listed. If in doubt, pause and ask the owner.
+Retry without those exclusions only if
+the first pass returns no `run` and the work cannot wait. Keep role, review and usage restrictions on both
+passes. Dispatch only on an eligible `run`. Wait for approval before substituting a model and replan.
 
 Before accepting a plan or adding candidates, check pairing and availability. Wait for a usage-paused review
 slot or when no reviewer qualifies. If a reset is only a few hours away and nothing depends on the work, wait.
@@ -29,6 +38,12 @@ reads in the dispatch log.
 Close completed, failed and cancelled jobs with `quota-router log-job end <id>`. Add `--tokens N` only for
 this job’s known increment.
 
+## Launching Claude Code from Codex
+
+In the agent’s assigned worktree, run `claude -p --agent <role> --model <cli-id> --effort <level>` with the brief
+on stdin. Use the active table’s CLI model ID and the planned effort. If the harness cannot honor the plan,
+treat that route as unavailable and follow [Planning and waits](#planning-and-waits).
+
 ## Launching Codex
 
 Create and lock the worktree (`git worktree add .claude/worktrees/<name> -b <branch> <base>`, `origin/main` or the
@@ -43,7 +58,7 @@ Assign it the git, pull request and verdict steps. Read only `<name>.out`;
 `grep -m1 'session id'` and `grep -A1 'tokens used'` on `<name>.log` give the rest. That total runs across resumes:
 close each resumed job with `--tokens` set to the new total minus that same session's total at its last close. If
 either reading is missing, close without `--tokens` ([M12](../retros/milestone-12-part-2.md)).
-For fix rounds, follow [orchestrator.md](orchestrator.md). When reusing an Astra author session,
+For fix rounds, follow [orchestrator.md](orchestrator.md). When reusing a Codex author session,
 run `codex exec resume <id>` inside its worktree with the planned `-m`, `-c`
 and `-o` flags plus `-c approval_policy='"on-request"' -c approvals_reviewer='"auto_review"'` (omit `--approve-for-me`
 and `-C`). Codex reviews start a fresh session with `docs/agents/reviewer.md` in the persistent detached worktree
@@ -56,9 +71,8 @@ When PRs await merge, start `npm run watch:prs` in the background.
 ## Naming background jobs
 
 Name each background job (Bash `description`, subagent description) `<task> <ref> <model>-<effort> — <brief>`, e.g.
-`review PR#1011 astra-hi — integration arm A` or `watch PR#1011 - — merge queue`. Task: `code`, `fix`, `data`,
-`review`, `exp`, `report`, `research`, `watch` or `test`. Ref: `PR#N` once a pull request exists, else `I#N`, else
-`-`. Use the short name of the planned model, such as `astra`, `neon`, `helium`, `opus` or `sonnet`.
+`watch PR#1011 - — merge queue`. Choose `code`, `fix`, `data`, `review`, `exp`, `report`, `research`, `watch` or `test`.
+Use `PR#N` once a pull request exists, else `I#N`, else `-`. Use the short name of the planned model.
 Effort is `lo`, `md`, `hi`, `xh` or `mx`. Watchers and scripts without a model use `-` for `<model>-<effort>`.
 Keep the brief to five words or fewer.
 

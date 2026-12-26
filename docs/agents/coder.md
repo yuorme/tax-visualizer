@@ -77,7 +77,7 @@ in the PR with the household, state, expected result and actual result.
   issue, put `Closes #<issue>` on its own line before any trailers, or `Refs #<issue>` if the issue is only
   partly done.
 - Unless told otherwise, push with `git push -u origin <branch>` and open the PR with `gh pr create`.
-  Start its body with your actual model ID and effort. For an existing PR follow the
+  Start its body with your actual model ID, effort and task class. For an existing PR follow the
   [separate OPEN check and push steps](../../AGENTS.md#merging) every time.
 - Put `Closes #N` in the PR body (`Refs #N` for partial work). Use `--draft` for
   [human merges](../../AGENTS.md#merging). The workflow labels process paths. Add `--label needs-human` for

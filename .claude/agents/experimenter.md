@@ -2,8 +2,6 @@
 name: experimenter
 description: >-
   Owns an experiment's protocol, evidence and conclusion. Use when the reporter plan selects Claude Code.
-model: opus
-effort: high
 maxTurns: 100
 isolation: worktree
 ---
