@@ -4,7 +4,18 @@ import { pruneDcDisabilityClaimants, type UsScenario } from "../../contracts/hou
 import { jurisdictionSchema } from "../../contracts/values.ts";
 import type { TextBoxes } from "../boxes.ts";
 import { personGroup } from "../people.ts";
-import { baseOf, boxesFor, type Card, cardOfTopic, cards, choiceOf, labelOf, placeOf, tipOf } from "./cards.ts";
+import {
+  baseOf,
+  billElsewhere,
+  boxesFor,
+  type Card,
+  cardOfTopic,
+  cards,
+  choiceOf,
+  labelOf,
+  placeOf,
+  tipOf,
+} from "./cards.ts";
 import {
   applyCareDraft,
   type CareDraft,
@@ -87,7 +98,7 @@ const grouped = (text: string) => (/^\d{4,}$/.test(text) ? Number(text).toLocale
 const ungrouped = (text: string) => (/^\d{1,3}(?:,\d{3})+(?:\.\d*)?$/.test(text) ? text.replaceAll(",", "") : text);
 function unitOf(f: TopicField) {
   if (f.id === "litresPer100Km") return "mpg";
-  if (f.id === "annualMiles") return "miles a year";
+  if (f.id === "annualMiles") return "a year";
   if (f.id === "gallons") return "gallons a year";
   if (/%/.test(f.label)) return "%";
   if (/\bmonthly\b|per month/i.test(f.label)) return "a month";
@@ -120,6 +131,20 @@ export interface TopicEdits {
   dcUnapplied?: { id: string; text: DcCareText };
 }
 
+/** The limits on Social Security name form lines and "earners". */
+function inPlainWords(error: FieldError) {
+  if (!/^socialSecurity/.test(error.fieldId) || !/cannot exceed/.test(error.message)) return error;
+  const [, most] = /\((\$[\d,.]+)\)/.exec(error.message) ?? [];
+  const both = /Combined/.test(error.message) ? " for the two of you" : "";
+  return new FieldError(
+    error.fieldId,
+    `The taxed part can’t be more than ${most ? `${most}${both}` : "the yearly benefit"}.`,
+  );
+}
+
+/** One part of a person's Social Security, by the person's id. The other part is missing. */
+export type HalfBenefits = Record<string, { gross?: string; taxable?: string }>;
+
 /** `drawn` runs after each redraw, whose new controls may have to be locked. `newCareId` is for another care person. */
 export function topicEditor(
   root: HTMLElement,
@@ -132,7 +157,8 @@ export function topicEditor(
     <details id="us-rare" class="us-rare"><summary>Less common questions</summary><div id="us-rare-fields" class="us-rows"></div></details>`;
   const destination = $<HTMLSelectElement>("us-destination");
   destination.add(new Option("Choose a state", ""));
-  for (const code of jurisdictionSchema.options) destination.add(new Option(jurisdictionNames[code], code));
+  for (const code of jurisdictionSchema.options)
+    destination.add(new Option(code === "US-DC" ? "Washington, DC" : jurisdictionNames[code], code));
 
   let view: TopicView = viewSchema.parse({});
   /** The open card. It isn't part of the household, so opening another one changes no link. */
@@ -159,6 +185,10 @@ export function topicEditor(
   let carePending: CareDraft | null = null;
   let dcCarePending: { id: string; care?: DcCare } | undefined;
   let clearCareClaim = false;
+  /** Social Security that the calculator can't use yet, by person. It needs both the benefit and its taxed part. */
+  let halfBenefits: HalfBenefits = {};
+  /** What it is once the edits being read are accepted. */
+  let nextBenefits: HalfBenefits = {};
   /** Schedule ELC entries that haven't been applied. */
   let dcUnapplied: TopicEdits["dcUnapplied"];
   /** The default last filled into each box. */
@@ -253,7 +283,7 @@ export function topicEditor(
     const id = `us-topic-${f.id}`;
     control.id = id;
     origin.id = `${id}-origin`;
-    const name = labelOf(f.id, f.label, lastScenario.filingUnit.adults.length > 1);
+    const name = labelOf(f.id, f.label, lastScenario.filingUnit.adults.length > 1, lastScenario.home);
     label.textContent = name;
     if (label instanceof HTMLLabelElement) label.htmlFor = id;
     const spoken = /^(?:Your|Own|Rent|Home|Property|Spending|Miles|Gas|Taxable|Kind)\b/.test(name)
@@ -273,7 +303,7 @@ export function topicEditor(
     control.dataset.assumed = assumed?.[0] ?? "";
     const blank = /^(?:|Unknown|Unclassified|Unconfirmed)$/.test(f.emptyChoice ?? f.effective)
       ? "Not answered"
-      : `Assumed: ${choiceOf(f.id, (f.emptyChoice ?? f.effective).replace(/ assumed$/, ""))}`;
+      : `${f.id.startsWith("orWbfMethod") ? "" : "Assumed: "}${choiceOf(f.id, (f.emptyChoice ?? f.effective).replace(/ assumed$/, ""))}`;
     syncOptions(control, assumed ? choices : [["", blank], ...choices]);
   }
 
@@ -696,7 +726,75 @@ export function topicEditor(
       fieldsFor(topic, s, { ...view, topic, region }, estimate, tenureDefault, okRelief, meCare, nhDp8);
     // The calculator also asks about the other states of a chart's region. Those come and go with the region.
     const elsewhere = new Set(ask("midwest").map(f => f.id));
-    return ask("west").filter(f => elsewhere.has(f.id));
+    return ask("west")
+      .filter(f => elsewhere.has(f.id))
+      .map(f => shownAs(f, s, estimate));
+  }
+  /** Fill in what the calculator used for a blank box, and the half of a benefit that it couldn't use. */
+  function shownAs(f: TopicField, s: UsScenario, estimate?: TopicEstimate): TopicField {
+    const half = halfOf(f.id, s);
+    if (half)
+      return { ...f, entered: !!half.text, entry: half.text ?? "", effective: half.text ?? "", hideClear: !half.text };
+    const away = estimate?.destination.status === "available" ? estimate.destination : undefined;
+    if (f.entered || !estimate) return f;
+    const there = billElsewhere(f.id);
+    if (there && there === view.destination?.slice(3)) {
+      const bill = away?.inputs.annualOwnerTax;
+      const text = bill?.status === "available" ? String(Math.round(bill.value)) : "";
+      return { ...f, entry: text, effective: text };
+    }
+    if (f.id.startsWith("nmCoveredQuarters-")) {
+      const used = [estimate.home, away]
+        .flatMap(column => (column?.status === "available" ? column.assumptions : []))
+        .find(({ label }) => label.startsWith("NM covered"))?.input;
+      if (used?.status === "available") return { ...f, effective: String(used.value) };
+    }
+    return f;
+  }
+  /** Which part of an unfinished benefit a box holds, if it is one of those. */
+  function halfOf(id: string, s: UsScenario) {
+    const [, part, n] = /^socialSecurity(Gross|Taxable)-(\d)$/.exec(id) ?? [];
+    const half = n && halfBenefits[s.filingUnit.adults[Number(n) - 1]?.id];
+    return half ? { text: part === "Gross" ? half.gross : half.taxable } : undefined;
+  }
+
+  /**
+   * The calculator takes a benefit only with its taxed part. Until it has both, set aside what there is instead of
+   * refusing it, because most visitors know only the benefit. The page says that it isn't counted.
+   */
+  function setBenefitsAside(edits: ReadonlyMap<string, string>, s: UsScenario) {
+    const rest = new Map(edits);
+    nextBenefits = {};
+    for (const [i, adult] of s.filingUnit.adults.entries()) {
+      const [grossId, taxableId, nontaxableId] = ["Gross", "Taxable", "Nontaxable"].map(
+        part => `socialSecurity${part}-${i + 1}`,
+      );
+      const half = halfBenefits[adult.id];
+      const saved = adult.socialSecurityBenefits;
+      const now = (id: string, held?: string, amount?: number) => rest.get(id) ?? held ?? amount?.toString() ?? "";
+      const gross = now(grossId, half?.gross, saved?.gross);
+      let taxable = now(taxableId, half?.taxable, saved?.taxable);
+      const readable = [gross, taxable].every(text => !text || /^\d+(?:\.\d*)?$/.test(text));
+      if ((!half && !rest.has(grossId) && !rest.has(taxableId)) || !readable) {
+        if (half) nextBenefits[adult.id] = half;
+        continue;
+      }
+      if (Number(gross) === 0 && gross) taxable ||= "0";
+      const whole = !!gross === !!taxable;
+      if (!whole) nextBenefits[adult.id] = gross ? { gross } : { taxable };
+      rest.set(grossId, whole ? gross : "");
+      rest.set(taxableId, whole ? taxable : "");
+      if (!whole || !gross) rest.set(nontaxableId, "");
+      else if (!rest.has(nontaxableId)) {
+        // What isn't taxed is the rest of the benefit, unless the visitor repaid some and said so.
+        const left = Math.round((Number(gross) - Number(taxable)) * 100) / 100;
+        const own = saved?.nontaxable;
+        const repaid = own !== undefined && saved && Math.abs(saved.gross - saved.taxable - own) >= 0.01;
+        if (!repaid && left >= 0) rest.set(nontaxableId, String(left));
+      }
+      topicOf.set(grossId, "Retirement").set(taxableId, "Retirement").set(nontaxableId, "Retirement");
+    }
+    return rest;
   }
 
   /** The questions of a card: the ordinary ones and those that a total waits for, then the rest. */
@@ -712,7 +810,10 @@ export function topicEditor(
     );
     return {
       usual: all.filter(p => p.order >= 0).sort((a, b) => a.order - b.order),
-      rest: all.filter(p => p.order < 0),
+      // The hours are the question. How they are counted only changes it.
+      rest: all
+        .filter(p => p.order < 0)
+        .sort((a, b) => Number(a.f.id.startsWith("orWbfMethod")) - Number(b.f.id.startsWith("orWbfMethod"))),
     };
   }
 
@@ -782,27 +883,32 @@ export function topicEditor(
       parts.field = f;
       parts.topic = topic;
       row.dataset.group = groupOf(f.id, topic, lastScenario.filingUnit);
-      row.classList.toggle("us-needed", needed.has(f.id) && !f.entered);
+      row.classList.toggle("us-needed", (needed.has(f.id) || !!halfOf(f.id, lastScenario)) && !f.entered);
       nameRow(parts, f);
       const { tip, origin, control: el, action } = parts;
       tip.dataset.tip = tipOf(f.id, f.hint);
       tip.hidden = !tip.dataset.tip;
       el.setAttribute("aria-describedby", origin.id);
       const known = f.effective && !/^(?:Unknown|Unclassified|Unconfirmed)$/.test(f.effective);
-      origin.textContent = f.entered
-        ? ""
-        : f.id === "gallons"
-          ? "Worked out"
-          : needed.has(f.id)
-            ? "Needed for the total"
-            : known && !/\bEnter\b/.test(f.effective)
-              ? "Assumed"
-              : "";
+      const half = halfOf(f.id, lastScenario);
+      origin.textContent = half
+        ? half.text
+          ? "Not counted yet"
+          : "Needed to count it"
+        : f.entered
+          ? ""
+          : f.id === "gallons"
+            ? "Worked out"
+            : needed.has(f.id)
+              ? "Needed for the total"
+              : known && !/\bEnter\b/.test(f.effective)
+                ? "Assumed"
+                : "";
       action.hidden = !f.entered || !f.set || (editable && !!f.hideClear);
       if (el instanceof HTMLSelectElement) el.value = pending.get(f.id) || f.entry || el.dataset.assumed || "";
       else if (el instanceof HTMLInputElement) {
         // A default that is a sentence is the calculator's own reason, which the page says in its own words.
-        el.placeholder = /[a-z]{3}/.test(f.effective) ? "" : f.effective;
+        el.placeholder = f.id.startsWith("orWbfHours-") ? "Full time" : /[a-z]{3}/.test(f.effective) ? "" : f.effective;
         const raw = pending.get(f.id) ?? f.entry;
         const text =
           isMoney(f) || f.id === "annualMiles"
@@ -839,10 +945,12 @@ export function topicEditor(
     clearCareClaim = false;
     dcCarePending = undefined;
     dcUnapplied = undefined;
+    nextBenefits = halfBenefits;
   }
 
   return {
     restore(saved: TopicView | undefined, seededTenure: boolean) {
+      halfBenefits = {};
       // The page only asks in miles and mpg now. An older link may have asked in kilometres.
       view = viewSchema.parse({ ...saved, units: "us" });
       card = cardOfTopic[view.topic];
@@ -889,9 +997,10 @@ export function topicEditor(
           else if (child) delete child.dcChildCare;
         }
         // Rebuild the field bindings against the new filing unit, including changed care recipients.
-        if (pending.size) {
-          const edits = lastUnit ? pitCgEdits(pending, lastUnit, s.filingUnit) : pending;
-          const touched = new Set([...pending.keys()].map(id => topicOf.get(id) ?? view.topic));
+        const moved = lastUnit ? pitCgEdits(pending, lastUnit, s.filingUnit) : pending;
+        const edits = setBenefitsAside(moved, s);
+        if (edits.size) {
+          const touched = new Set([...edits.keys()].map(id => topicOf.get(id) ?? view.topic));
           for (const topic of topicNames)
             if (touched.has(topic))
               applyTopicPending(topic, s, view, edits, tenureDefault, federalLimits, meCare, nhDp8);
@@ -908,7 +1017,7 @@ export function topicEditor(
           if (row && carePending) id = `${part}${carePending.rows.indexOf(row) + 1}`;
           document.getElementById(`us-topic-${id}`)?.setAttribute("aria-invalid", "true");
         }
-        throw error;
+        throw error instanceof FieldError ? inPlainWords(error) : error;
       }
       pruneDcDisabilityClaimants(s);
       if (s.homeOverrides && Object.keys(s.homeOverrides).length === 2) delete s.homeOverrides;
@@ -919,6 +1028,7 @@ export function topicEditor(
       const edits = new Map(pending);
       const from = lastUnit ?? s.filingUnit;
       if (pending.has("tenure")) tenureDefault = !pending.get("tenure");
+      halfBenefits = nextBenefits;
       discard();
       renumberRows(id => pitCgMovedId(id, from, s.filingUnit, edits));
       render(s, estimate);
@@ -990,6 +1100,27 @@ export function topicEditor(
     },
 
     render,
+    /** Benefits that aren't counted yet. */
+    get halfBenefits() {
+      return halfBenefits;
+    },
+    /** Bring those back after a reload. */
+    holdBenefits(kept: HalfBenefits) {
+      halfBenefits = nextBenefits = kept;
+      render(lastScenario, lastEstimate);
+    },
+    /** What the page calls each question, by its box. The questions that aren't on the page have no name here. */
+    names() {
+      const { filingUnit, home } = lastScenario;
+      return new Map(
+        topicNames.flatMap(topic =>
+          askedBy(topic, lastScenario, lastEstimate).map(f => [
+            `us-topic-${f.id}`,
+            labelOf(f.id, f.label, filingUnit.adults.length > 1, home),
+          ]),
+        ),
+      );
+    },
     get view() {
       return view;
     },

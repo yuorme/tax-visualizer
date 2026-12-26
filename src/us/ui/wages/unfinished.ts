@@ -1,5 +1,5 @@
 import type { Roster } from "../people.ts";
-import type { TopicEdits } from "../topics/editor.ts";
+import type { HalfBenefits, TopicEdits } from "../topics/editor.ts";
 import type { TopicView } from "../topics/view.ts";
 import type { Entry } from "./fields.ts";
 
@@ -34,5 +34,22 @@ export function keepUnfinished(work: Unfinished | undefined) {
 export function readUnfinished(): Unfinished | undefined {
   try {
     return JSON.parse(sessionStorage.getItem(key) ?? "null") ?? undefined;
+  } catch {}
+}
+
+const benefitsKey = "taxcmp-us-benefits";
+
+/** Social Security that isn't counted yet. A link can't hold half of it, so it stays on this device with the household. */
+export function keepBenefits(link: string, benefits: HalfBenefits) {
+  try {
+    if (Object.keys(benefits).length) localStorage.setItem(benefitsKey, JSON.stringify({ link, benefits }));
+    else localStorage.removeItem(benefitsKey);
+  } catch {}
+}
+
+export function readBenefits(): { link: string; benefits: HalfBenefits } | undefined {
+  try {
+    const kept = JSON.parse(localStorage.getItem(benefitsKey) ?? "null");
+    return typeof kept?.link === "string" && kept.benefits && typeof kept.benefits === "object" ? kept : undefined;
   } catch {}
 }

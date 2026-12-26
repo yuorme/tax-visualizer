@@ -4,7 +4,8 @@ const tapDelay = 500;
 /**
  * When the visitor's edits count. Three rules hold for every control of the editor:
  *
- * 1. Text counts once, when the visitor leaves its box or presses Enter. Finishing a box records that box only.
+ * 1. Text counts when the visitor leaves its box or presses Enter. Finishing a box records that box only. An amount can
+ *    also count at a pause in the typing (`tryTyped`), but only if the household accepts it.
  * 2. What the visitor presses is found before anything is rebuilt. Rows keep their elements when they are renumbered
  *    (see the topic editor), so the action stays with the person or bill that was pressed.
  * 3. One event writes at most once, after all of its handlers have run.
@@ -345,6 +346,10 @@ export function textBoxes(
     bind(box: HTMLInputElement, commit: () => void) {
       commits.set(box, commit);
     },
+    /** What leaving the box would do. */
+    commit(box: HTMLInputElement) {
+      commitOf(box)?.();
+    },
     /** Show a box's text, unless it is being typed in. */
     show(box: HTMLInputElement, text: string) {
       shown.set(box, text);
@@ -364,6 +369,17 @@ export function textBoxes(
     typed() {
       const box = open ?? left;
       return box?.isConnected && arrived.get(box) !== textOf(box) ? box : undefined;
+    },
+    /** The text so far counts, although the visitor is still in the box. `commit` says whether it was accepted. */
+    tryTyped(commit: (box: HTMLInputElement) => boolean) {
+      const box = open;
+      if (!box?.isConnected || busy() || counting || running()) return;
+      counting = true;
+      try {
+        if (commit(box)) arrived.set(box, textOf(box));
+      } finally {
+        counting = false;
+      }
     },
     /** Put back text that was being typed before the page was reloaded. It still counts only once it is left. */
     retype(box: HTMLInputElement, text: string) {

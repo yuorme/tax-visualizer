@@ -139,8 +139,8 @@ function dependentRow(row: HTMLElement, n: number) {
     ${field(`relationship-${n}`, "Who they are", `<select CONTROL>${options.join("")}</select>`)}</div>
     <p class="us-note" id="us-counts-${n}"></p>
     <details><summary>Credits and other details</summary>
-      <div class="lbl-row">Counts for <button type="button" class="info" aria-label="About the credits for child ${n}"
-        data-tip="We tick these from the age and who they are. Untick one that doesn’t apply, for example if the other parent claims this child.">i</button></div>
+      <div class="lbl-row">May count for <button type="button" class="info" aria-label="About the credits for child ${n}"
+        data-tip="We tick these from the age and who they are. Whether you get the credit also depends on your income. Untick one that doesn’t apply, for example if the other parent claims this child.">i</button></div>
       ${checks(creditFacts)}
       ${numberField(`months-${n}`, "Months they lived with you", maximumMonths)}
       ${checks(otherFacts)}</details>`;
@@ -160,13 +160,15 @@ function resizeRows(
   }
 }
 
-/** Which credits a child counts for, in a line under their age. */
+/** Which credits a child may count for, in a line under their age. The breakdown says what the household gets. */
 export function creditsLine(n: number) {
   const names = Object.entries(creditFacts).flatMap(([key, name]) =>
     input(`${key}-${n}`).checked ? [name.charAt(0).toLowerCase() + name.slice(1)] : [],
   );
-  if (input(`dependent-age-${n}`).value === "") return "Enter their age to see which credits they count for.";
-  return names.length ? `Counts for the ${new Intl.ListFormat("en-US").format(names)}.` : "Counts for no credits.";
+  if (input(`dependent-age-${n}`).value === "") return "Enter their age to see which credits they may count for.";
+  return names.length
+    ? `May count for the ${new Intl.ListFormat("en-US").format(names)}. That also depends on your income.`
+    : "Doesn’t count for a credit.";
 }
 
 const isCount = (entry: Entry): entry is number =>

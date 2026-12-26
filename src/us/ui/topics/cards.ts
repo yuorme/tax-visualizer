@@ -73,7 +73,7 @@ const ordinary: Record<string, Wording> = {
   annualPropertyBill: {
     card: "home",
     label: "Property tax bill",
-    tip: "We fill in your home's value times the usual rate in your state (US Census Bureau, 2025). Enter your own bill if you know it. If you are 65 or over, enter the amount after any senior discount, because each state gives its own.",
+    tip: "We fill in your home's value times the usual rate in your state (US Census Bureau, 2025). Enter your own bill if you know it. It changes this state only. If you are 65 or over, enter the amount after any senior discount, because each state gives its own.",
   },
   monthlyQualifyingRent: {
     card: "home",
@@ -87,13 +87,13 @@ const ordinary: Record<string, Wording> = {
   },
   socialSecurityGross: {
     card: "retirement",
-    label: "Your Social Security",
-    tip: "Benefits for the year before Medicare premiums are taken off. It is Box 5 of Form SSA-1099.",
+    label: "Your yearly Social Security",
+    tip: "What you get in a year: your monthly benefit times 12, before Medicare premiums are taken off. The yearly statement from Social Security (SSA-1099) has it in Box 5.",
   },
   socialSecurityTaxable: {
     card: "retirement",
-    label: "Your taxable Social Security",
-    tip: "Line 6b of your federal return. For a couple, split it between you. We can't work this out for you yet, so it is needed whenever you enter benefits.",
+    label: "Taxed part of your Social Security",
+    tip: "Only part of the benefit is taxed, and often none of it. The amount is on line 6b of your federal tax return (Form 1040). For a couple, split that line between you. We can't work it out for you yet, so your benefit isn't counted until you enter this.",
   },
   annualTaxableSpending: {
     card: "spending",
@@ -168,19 +168,45 @@ const rareWording: Record<string, Partial<Wording>> = {
   },
   nmMedical: { card: "deductions", label: "New Mexico medical costs" },
   orMedical: { card: "deductions", label: "Your medical costs for Oregon" },
+  orWbfHours: {
+    label: "Your hours worked in the year (Oregon)",
+    tip: "Oregon takes a very small part of your pay for each hour you work. Leave it blank for a full-time job all year. Otherwise count every hour you were paid to work, not holidays or sick days.",
+  },
+  orWbfMethod: {
+    label: "How your Oregon hours are counted",
+    tip: "Choose the weekly amount only if your employer doesn't track your hours and takes the same amount every week. Most people should leave this as it is.",
+    choices: { "Enter annual hours": "By the hour", "untracked-flat": "The same amount every week" },
+  },
+  orSevereDisability: { label: "Your severe disability (Oregon)" },
+  nmCoveredQuarters: {
+    label: "Your quarters with a covered job (New Mexico)",
+    tip: "New Mexico takes a small fee from your pay in each quarter that ends while you have a job. Most people with one job all year have 4.",
+  },
+  hiDisability: { label: "Your disability certificate (Hawaii)" },
+  vaDisabilityIncome: { label: "Your disability pay (Virginia)" },
+  wvDisabled: { label: "Your permanent disability (West Virginia)" },
+  wvSurvivor: { label: "Surviving spouse (West Virginia)" },
+  mnRenterDisabled: { label: "Renter with a disability (Minnesota)" },
+  njTaxableRental: { label: "Your rental pays property tax (New Jersey)" },
+  neReservation: { label: "Child care credit reserved for you (Nebraska)" },
+  ohPriorLumpSumRetirementCredit: { label: "Earlier retirement credit for a lump sum (Ohio)" },
+  ohPriorLumpSumDistributionCredit: { label: "Earlier senior credit for a lump sum (Ohio)" },
   socialSecurityNontaxable: {
     label: "Tax-free part of your Social Security",
-    tip: "Box 5 of Form SSA-1099 less the taxable part. We work it out from the two amounts above unless you repaid benefits.",
+    tip: "Box 5 of Form SSA-1099 less the taxable part. We work it out from the two amounts above. Change it only if you had to pay benefits back.",
   },
 };
 
 export const baseOf = (id: string) => id.replace(/(?:-\d+)+$/, "");
 const personIn = (id: string) => Number(/-(\d+)$/.exec(id)?.[1] ?? 0);
 const isPensionKind = (base: string) => /^[a-z]{2}Pension$/.test(base);
+/** The property tax bill for the same home in another state. */
+export const billElsewhere = (id: string) => /^([a-z]{2})ComparisonPropertyBill$/.exec(id)?.[1].toUpperCase();
 
 /** The card, and whether the question is an ordinary one. Everything else is folded away. */
 export function placeOf(topic: Topic, id: string, renter: boolean): { card: Card; order: number } {
   const base = baseOf(id);
+  if (billElsewhere(id)) return { card: "home", order: Object.keys(ordinary).indexOf("annualPropertyBill") + 0.5 };
   const order = Object.keys(ordinary).indexOf(base);
   // An owner is only asked for the rent of the land under a mobile home.
   const common = order >= 0 && !(base === "monthlyQualifyingRent" && !renter);
@@ -203,15 +229,15 @@ export function plainNames(text: string) {
 }
 
 /** A question's label. `calculator` is the one that fields.ts gives it. */
-export function labelOf(id: string, calculator: string, joint: boolean) {
+export function labelOf(id: string, calculator: string, joint: boolean, home: UsScenario["home"]) {
   const base = baseOf(id);
   const n = personIn(id);
   if (isPensionKind(base)) {
     const state = stateCodes.get(base.slice(0, 2).toUpperCase()) ?? "";
     return `Kind of pension for ${state}${joint ? (n === 2 ? " (your spouse)" : " (you)") : ""}`;
   }
-  const bill = /^([a-z]{2})ComparisonPropertyBill$/.exec(base);
-  if (bill) return `Property tax bill in ${stateCodes.get(bill[1].toUpperCase())}`;
+  const bill = billElsewhere(id) ?? (id === "annualPropertyBill" && home.slice(3));
+  if (bill) return `Property tax bill in ${stateCodes.get(bill)}`;
   const known =
     base === "monthlyQualifyingRent" && /pad/.test(calculator)
       ? undefined
@@ -236,6 +262,8 @@ export function tipOf(id: string, hint: string | undefined) {
   const base = baseOf(id);
   const known = ordinary[base]?.tip ?? rareWording[base]?.tip;
   if (known) return known;
+  if (billElsewhere(id))
+    return `We fill in the same home's value times the usual rate there (US Census Bureau, 2025). Enter a bill if you know it. ${plainNames(plain(hint ?? ""))}`;
   if (isPensionKind(base))
     return "Some states don't tax military, railroad or government pensions. Leave it unanswered if your pension is a mix.";
   // After this the hint names the calculator's own sources and how they were combined.
@@ -279,6 +307,7 @@ const needs: Record<string, string> = {
   hiAdultPresenceMonths: "how many months you spent in the state",
   inPension: "what kind of pension you have",
   annualQualifyingRent: "your full rent for the year",
+  "socialSecurityBenefits.nontaxable": "the tax-free part of your Social Security",
 };
 export function needOf(path: string, reason: string) {
   const name = path.split(".").at(-1) ?? path;
@@ -286,7 +315,9 @@ export function needOf(path: string, reason: string) {
   if (known) return known;
   if (/^[a-z]{2}Pension/.test(name)) return "what kind of pension you have";
   const text = plainNames(plain(reason)).replace(/\.$/, "");
-  return text ? text.charAt(0).toLowerCase() + text.slice(1) : "one more answer";
+  if (!text) return "one more answer";
+  const need = text.charAt(0).toLowerCase() + text.slice(1);
+  return /^(?:enter|choose|confirm|select|check|answer|review)\b/.test(need) ? `you to ${need}` : need;
 }
 
 /** The box that answers what a state needs. The home and the compared state can have boxes of their own. */

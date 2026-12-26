@@ -13,7 +13,21 @@
 #us-form {
   display: none;
 }
+/* The page keeps the box in use in its place itself, because Safari doesn't. */
+#us-view {
+  overflow-anchor: none;
+}
 @media (min-width: 860px) and (min-height: 461px) {
+  /* The totals stay at the top when the answers below them are opened. */
+  #us-comparison:not([hidden]) {
+    display: contents;
+  }
+  .us-results .benchmarks {
+    position: sticky;
+    top: 12px;
+    z-index: 3;
+    box-shadow: 0 0 0 6px var(--surface);
+  }
   .us-results {
     /* A pane that is taller than the window scrolls until its last line is in view. */
     top: min(12px, calc(100dvh - var(--results-height, 0px) - 12px));
@@ -220,10 +234,42 @@
   color: var(--ink);
   font-size: clamp(26px, 2.7vw, 38px);
 }
-#us-basis {
-  margin: 4px 0 0;
-  color: var(--muted);
+/* The note that the totals are old takes the place of the line about them, so nothing moves. */
+.us-basis {
+  display: grid;
+  margin-top: 4px;
   font-size: 14px;
+}
+.us-basis p {
+  grid-area: 1 / 1;
+  margin: 0;
+  color: var(--muted);
+}
+.us-basis .linkbtn {
+  position: relative;
+  padding: 0;
+  font-weight: 600;
+}
+.us-results[data-stale="open"] #us-basis {
+  visibility: hidden;
+}
+.us-results[data-stale="open"] #us-stale {
+  color: var(--prov-text);
+  font-weight: 650;
+}
+.us-results[data-stale="soon"] :is(#us-basis, #us-stale) {
+  animation: us-swap 0.01s 0.25s both;
+}
+.us-results[data-stale="soon"] #us-basis {
+  animation-direction: reverse;
+}
+@keyframes us-swap {
+  from {
+    visibility: hidden;
+  }
+  to {
+    visibility: visible;
+  }
 }
 .us-results .benchmarks {
   margin: 12px 0 8px;
@@ -254,6 +300,20 @@
   margin: 0;
   font-size: 15px;
 }
+#us-lowest {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+#us-lowest b {
+  color: var(--ink);
+}
+#us-lowest .linkbtn {
+  position: relative;
+  display: inline;
+  padding: 0;
+  font-weight: 600;
+}
 .us-less {
   color: var(--gain);
 }
@@ -282,10 +342,8 @@
   cursor: pointer;
 }
 #us-assumed-list {
-  max-height: 46vh;
   margin-bottom: 8px;
   padding: 8px 12px 10px;
-  overflow-y: auto;
   border: 1px solid var(--rule);
   border-radius: 7px;
 }
@@ -303,33 +361,105 @@
   list-style: none;
 }
 #us-assumed li {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
   border-bottom: 1px solid var(--rule);
 }
-#us-assumed .linkbtn {
-  flex: none;
-  max-width: 60%;
+/* The whole line is the button. */
+#us-assumed li > * {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
   padding: 6px 0;
+  color: inherit;
+  text-align: start;
+  text-decoration: none;
+}
+#us-assumed li b {
+  flex: none;
+  max-width: 55%;
+  font-weight: 400;
   text-align: end;
 }
-#us-assumed p {
-  margin: 6px 0 0;
+#us-assumed li .linkbtn b {
+  color: var(--focus);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
-#us-assumed p .linkbtn {
-  display: inline;
-  max-width: none;
-  padding: 0;
+.us-zero {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 6px 0 2px;
+}
+#us-assumed .us-zero .linkbtn {
+  min-height: 40px;
+  padding: 4px 11px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  text-decoration: none;
 }
 #us-states-view {
   margin-top: 8px;
 }
 /* The next totals are on their way. A quick answer never shows this. */
-.us-results[data-busy] :is(strong, #us-difference, #us-states-view, #us-breakdown-view) {
-  opacity: 0.45;
+.us-results[data-stale="soon"]
+  :is(.benchmarks strong, #us-difference, #us-lowest, #us-states-view, #us-breakdown-view, #us-pair-result) {
+  opacity: 0.5;
   transition: opacity 0.1s 0.25s;
+}
+/* These wait for the visitor, so they say so at once. */
+.us-results[data-stale="open"]
+  :is(.benchmarks strong, #us-difference, #us-lowest, #us-states-view, #us-breakdown-view, #us-pair-result) {
+  opacity: 0.5;
+}
+.us-results[data-stale="open"] #us-pair-result::before {
+  content: "Not updated yet";
+  font-weight: 650;
+}
+
+/* Small buttons get a finger's width around them. */
+#us-view .info::after,
+body:has(#us-view:not([hidden])) .share-tools .info::after {
+  inset: -13px;
+}
+.us-editor .linkbtn,
+#us-needs .linkbtn {
+  position: relative;
+}
+:is(.us-editor, #us-needs, #us-lowest, .us-basis) .linkbtn::after {
+  content: "";
+  position: absolute;
+  inset: -11px -6px;
+}
+.us-check label,
+.us-care-check label {
+  padding-block: 8px;
+}
+/* "Link copied" hangs below the header, so it moves nothing. */
+body:has(#us-view:not([hidden])) .masthead {
+  position: relative;
+}
+@media (max-width: 520px) {
+  body:has(#us-view:not([hidden])) .masthead:has(#share-status:not(:empty)) {
+    flex-wrap: nowrap;
+  }
+  body:has(#us-view:not([hidden])) .masthead:has(#share-fallback:not([hidden])) {
+    flex-wrap: wrap;
+  }
+}
+body:has(#us-view:not([hidden])) #share-status:not(:empty) {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 5;
+  padding: 1px 9px;
+  border-radius: 0 0 7px 7px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 11.5px;
+  line-height: 17px;
 }
 
 /* Where the tax goes */
@@ -477,6 +607,10 @@ html:has(#us-unfinished) {
 }
 
 @media (max-width: 859px) {
+  /* Room to bring a short card to the top, under the bar with the totals. */
+  .us-editor {
+    min-height: calc(100dvh - 104px);
+  }
   /* Pay, then the results, then the rest of the household. */
   .us-workspace .us-results {
     position: static;
@@ -501,7 +635,7 @@ html:has(#us-unfinished) {
   .us-results .comparison-view button {
     min-height: 36px;
   }
-  #us-basis {
+  .us-basis {
     margin-top: 1px;
     font-size: 13px;
   }

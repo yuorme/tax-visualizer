@@ -14,6 +14,10 @@
   grid-template-rows: subgrid;
   gap: 4px;
 }
+/* The reason a box is refused goes under it, in a row that its neighbours leave empty. */
+.us-rows:has(#us-form-error) .us-topic-row {
+  grid-row: span 3;
+}
 .us-topic-row .us-label {
   align-self: end;
   margin: 0;

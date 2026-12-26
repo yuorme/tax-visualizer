@@ -41,6 +41,10 @@ export const regionOf = (home: Jurisdiction) =>
 const order: readonly Region[] = ["northeast", "south-atlantic", "south-central", "midwest", "west"];
 export const everyState = order.flatMap(region => [...regions[region]]);
 
+/** With this few totals, the lowest and highest say nothing about the country. */
+export const fewTotals = 25;
+const pick = ({ left, top }: DOMRect) => ({ left, top });
+
 /** Why a state has no total, in a sentence. */
 export function whyNone(state: StateResult) {
   const name = jurisdictionNames[state.jurisdiction];
@@ -94,8 +98,8 @@ export function stateChart(root: HTMLElement, pin: HTMLElement, choose: (state: 
         )}</span><i class="us-ben"></i><i class="us-net"></i><span class="us-col-value"></span></span><span class="us-col-code">${state.slice(3)}</span>`;
       button.onclick = () => {
         choose(state);
-        // A finger covers the chart, and the total has just appeared above it.
-        if (matchMedia("(hover: none)").matches && !button.classList.contains("is-none")) shell().hideTip();
+        // A finger covers the chart, and the total or what it needs has just appeared above it.
+        if (matchMedia("(hover: none)").matches) shell().hideTip();
       };
       columns.set(state, button);
       const sliver = document.createElement("i");
@@ -113,6 +117,16 @@ export function stateChart(root: HTMLElement, pin: HTMLElement, choose: (state: 
     if (plot.querySelector('[aria-describedby="tip"]')) shell().hideTip();
     root.classList.add("is-empty");
     status.textContent = message;
+  }
+
+  const openTip = () => plot.querySelector<HTMLElement>('[aria-describedby="tip"]');
+  /** An open note never outlives the household it was about. It follows its column, or closes if that has moved. */
+  function followTip(was: { column: HTMLElement; left: number; top: number } | undefined) {
+    const now = openTip();
+    if (!now) return;
+    const { left, top } = now.getBoundingClientRect();
+    if (was?.column === now && was.left === left && was.top === top) $("tip").textContent = now.dataset.tip ?? "";
+    else shell().hideTip();
   }
 
   /** Lowest total first. The states without one follow, in the order of their names. */
@@ -137,6 +151,8 @@ export function stateChart(root: HTMLElement, pin: HTMLElement, choose: (state: 
     clear,
     render(results: readonly StateResult[], home: Jurisdiction, away?: Jurisdiction) {
       root.classList.remove("is-empty");
+      const column = openTip();
+      const tipAt = column ? { column, ...pick(column.getBoundingClientRect()) } : undefined;
       const states = new Map(results.map(state => [state.jurisdiction, state]));
       sort(states);
       const done = results.filter(state => state.status === "complete");
@@ -192,14 +208,12 @@ export function stateChart(root: HTMLElement, pin: HTMLElement, choose: (state: 
         button.dataset.tip = [`${name}${role}: ${usd(netTax)} a year`, ...parts].join("\n");
         button.setAttribute("aria-label", `${name}${role}: ${usd(netTax)} a year`);
       }
-      const ranked = [...done].sort((a, b) => a.netTax - b.netTax);
-      const [first, last] = [ranked[0], ranked.at(-1)];
+      followTip(tipAt);
+      const last = [...done].sort((a, b) => a.netTax - b.netTax).at(-1);
       const none = results.filter(state => state.status === "blank").length;
       const text = [];
-      if (first && last && first !== last)
-        text.push(
-          `Lowest: ${jurisdictionNames[first.jurisdiction]}, ${usd(first.netTax)}. Highest: ${jurisdictionNames[last.jurisdiction]}, ${usd(last.netTax)}.`,
-        );
+      if (last && done.length > fewTotals)
+        text.push(`Highest: ${jurisdictionNames[last.jurisdiction]}, ${usd(last.netTax)}.`);
       const waiting = results.filter(state => state.status === "withheld").map(whyNone);
       if (none)
         text.push(
@@ -209,8 +223,9 @@ export function stateChart(root: HTMLElement, pin: HTMLElement, choose: (state: 
         );
       status.textContent = [...text, ...waiting].join(" ");
     },
-    /** What the bar at the top of a phone says once the chart has scrolled away. */
-    pinned(totals: readonly { name: string; total: string; role: "home" | "away" }[], difference: string) {
+    /** What the bar at the top of a phone says once the totals have scrolled away. `note` is the difference, or why the
+     * totals aren't this household's yet. */
+    pinned(totals: readonly { name: string; total: string; role: "home" | "away" }[], note: string) {
       const line = qs(pin, ".us-pin-totals");
       line.replaceChildren(
         ...totals.map(({ name, total, role }) => {
@@ -222,9 +237,10 @@ export function stateChart(root: HTMLElement, pin: HTMLElement, choose: (state: 
           return part;
         }),
       );
-      if (difference) {
+      if (note) {
         const part = document.createElement("span");
-        part.textContent = difference;
+        part.className = "us-pin-note";
+        part.textContent = note;
         line.append(part);
       }
     },

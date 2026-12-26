@@ -5,8 +5,9 @@ import { $ } from "../../../ui/dom.ts";
 import { displayEfficiency } from "../../../ui/driving-units.ts";
 import type { UsScenario } from "../../contracts/household.ts";
 import type { Evidence, Jurisdiction, ResolvedInput } from "../../contracts/values.ts";
-import { taxTypes, usd, whyNone } from "../regions/chart.ts";
+import { fewTotals, taxTypes, usd, whyNone } from "../regions/chart.ts";
 import { labelOf, needOf, plain, plainNames } from "../topics/cards.ts";
+import type { HalfBenefits } from "../topics/editor.ts";
 import type { TopicEstimate } from "../topics/estimate.ts";
 import type { WageEstimate } from "./estimate.ts";
 
@@ -46,6 +47,64 @@ export interface Results {
 export type GoTo = (id: string) => void;
 
 const stateIn = ({ estimate }: Results, code?: Jurisdiction) => estimate.states.find(s => s.jurisdiction === code);
+
+/** Whose totals these are, and the way to the visitor's own household. */
+export function showBasis({ estimate, scenario, away }: Results, example: boolean, change: () => void) {
+  const { homeValue, monthlyQualifyingRent: rent } = estimate.quantities;
+  const pay = scenario.filingUnit.adults.reduce((sum, adult) => sum + adult.grossAnnualWages, 0);
+  const home =
+    scenario.tenure === "renter"
+      ? `rent${rent.status === "available" ? ` of ${usd(rent.value)} a month` : ""}`
+      : `${homeValue.status === "available" ? `${usd(homeValue.value)} ` : ""}home`;
+  const same = `the same ${home} in ${away ? "both states" : "every state"}`;
+  $("us-title").textContent = `Tax across the US, ${scenario.year}`;
+  $("us-basis").replaceChildren(
+    example ? `Example: ${usd(pay)} of pay and ${same}. ` : `For ${pay ? `${usd(pay)} of pay and ` : ""}${same}. `,
+    link(example ? "Make it yours" : "Change household", change),
+  );
+}
+
+/** The lowest total, with how many states it was picked from. */
+export function showLowest({ estimate, scenario, away }: Results, compare: (state: Jurisdiction) => void) {
+  const root = $("us-lowest");
+  const done = estimate.states.filter(state => state.status === "complete");
+  const [first, ...others] = done;
+  root.replaceChildren();
+  if (!first) return;
+  const lowest = others.reduce((low, state) => (state.netTax < low.netTax ? state : low), first);
+  const places = done.some(state => state.jurisdiction === "US-DC") ? "places" : "states";
+  const code = lowest.jurisdiction;
+  const answer = `${jurisdictionNames[code]}, ${usd(lowest.netTax)}`;
+  root.append(
+    done.length > fewTotals
+      ? `Lowest of ${done.length} ${places} with totals: `
+      : done.length > 1
+        ? `Only ${done.length} ${places} have a total so far, and another one could be lower. Lowest so far: `
+        : "Only one state has a total so far: ",
+    code === scenario.home || code === away ? element("b", answer) : link(answer, () => compare(code)),
+  );
+}
+
+/** Social Security that was entered without the other half that the calculator needs. */
+export function showHalfBenefits(benefits: HalfBenefits, { filingUnit }: UsScenario, go: GoTo) {
+  const lines = filingUnit.adults.flatMap(({ id }, i) => {
+    const half = benefits[id];
+    if (!half) return [];
+    const whose = i ? "Your spouse’s" : "Your";
+    const line = element("p", undefined, "us-half");
+    line.append(
+      element("b", `${whose} Social Security isn’t counted yet.`),
+      half.gross
+        ? ` The totals leave out the ${usd(Number(half.gross))}. To count it we need the part that is taxed: line 6b of your federal return. `
+        : " Enter the yearly benefit too. ",
+      link("Enter it", () => go(`us-topic-socialSecurity${half.gross ? "Taxable" : "Gross"}-${i + 1}`)),
+    );
+    return [line];
+  });
+  for (const old of document.querySelectorAll("#us-needs .us-half")) old.remove();
+  $("us-needs").prepend(...lines);
+  return lines.length > 0;
+}
 
 /** `find` gives the box that answers a question, if this page has one. */
 export function showTotals(
@@ -113,9 +172,7 @@ interface Assumed {
 }
 
 /** The calculator's own list, by the box that changes each one. */
-function typicalAmounts({ estimate, scenario, defaults }: Results) {
-  const home = estimate.home.status === "available" ? estimate.home : undefined;
-  const joint = scenario.filingUnit.adults.length > 1;
+function typicalAmounts({ estimate, scenario, defaults }: Results, name: (id: string) => string) {
   const q = estimate.quantities;
   const list: Assumed[] = [];
   const zero: Assumed[] = [];
@@ -127,13 +184,12 @@ function typicalAmounts({ estimate, scenario, defaults }: Results) {
         : input.unit === "miles/year"
           ? `${Math.round(input.value).toLocaleString("en-US")} miles a year`
           : `${usd(input.value)}${unit}`;
-    (input.value ? list : zero).push({ id: `us-topic-${id}`, label: labelOf(id, "", joint), value });
+    (input.value ? list : zero).push({ id: `us-topic-${id}`, label: name(id), value });
   }
   if (defaults.has("tenure"))
     list.push({ id: "us-topic-tenure", label: "Own or rent", value: scenario.tenure === "renter" ? "Rent" : "Own" });
   if (scenario.tenure === "owner") {
     add("homeValue", q.homeValue);
-    add("annualPropertyBill", home?.inputs.annualOwnerTax, " a year");
   } else add("monthlyQualifyingRent", q.monthlyQualifyingRent, " a month");
   add("annualTaxableSpending", q.annualTaxableSpending, " a year");
   add("annualMiles", q.annualMiles);
@@ -149,12 +205,36 @@ function typicalAmounts({ estimate, scenario, defaults }: Results) {
   return { list, zero };
 }
 
+/** The bill for the same home in each state. It differs between them, so each one says whose it is. */
+function propertyBills(
+  { estimate, scenario, away }: Results,
+  find: (path: string, state: Jurisdiction) => string | undefined,
+) {
+  if (scenario.tenure !== "owner") return [];
+  return (
+    [
+      [scenario.home, estimate.home],
+      [away, estimate.destination],
+    ] as const
+  ).flatMap(([state, column]): Assumed[] => {
+    const bill = column.status === "available" ? column.inputs.annualOwnerTax : undefined;
+    if (!state || bill?.status !== "available" || bill.origin !== "Default") return [];
+    return [
+      {
+        id: find("annualPropertyBill", state) ?? "",
+        label: `Property tax bill in ${jurisdictionNames[state]}`,
+        value: `${usd(bill.value)} a year`,
+      },
+    ];
+  });
+}
+
 /** What one state's total takes for granted because nobody has answered. */
-function stateAnswers(column: WageEstimate, code: string, joint: boolean): Assumed[] {
+function stateAnswers(column: WageEstimate, scenario: UsScenario): Assumed[] {
   if (column.status !== "available") return [];
   const answers = column.assumedAnswers.map(({ control, label, effective }) => ({
     id: `us-topic-${control}`,
-    label: labelOf(control, label, joint),
+    label,
     value: effective.replace(/^None$/, "Neither"),
   }));
   if (column.ohioHistory)
@@ -163,24 +243,29 @@ function stateAnswers(column: WageEstimate, code: string, joint: boolean): Assum
       label: "An earlier Ohio credit for a lump-sum pension",
       value: "Never claimed",
     });
-  if (column.wbf) answers.push({ id: "us-topic-orWbfMethod-1", label: "Hours worked", value: "Full time" });
+  /** One answer for each person that the calculator's note is about. */
+  const each = (earners: string, id: string, label: string, value: string) => {
+    for (const i of scenario.filingUnit.adults.keys())
+      if (earners.includes(`earner ${i + 1}`)) answers.push({ id: `us-topic-${id}-${i + 1}`, label, value });
+  };
+  if (column.wbf) each(column.wbf.earners, "orWbfHours", "Hours worked in the year", "Full time");
   for (const { label, input } of column.assumptions)
     if (/^NM covered/.test(label) && input.status === "available")
-      answers.push({
-        id: "us-topic-nmCoveredQuarters-1",
-        label: "Quarters with a covered job",
-        value: String(input.value),
-      });
-  return answers.map(a => ({
-    ...a,
-    label: a.label.replace(new RegExp(`^(You: |Your spouse: )?${jurisdictionNames[code as Jurisdiction]} `), "$1"),
-  }));
+      each(label, "nmCoveredQuarters", "Quarters with a covered job", String(input.value));
+  return answers;
 }
 
-export function showAssumed(results: Results, go: GoTo) {
+/** `names` holds what the page calls each question. One that isn't there can't be changed from the list. */
+export function showAssumed(
+  results: Results,
+  names: ReadonlyMap<string, string>,
+  find: (path: string, state: Jurisdiction) => string | undefined,
+  go: GoTo,
+) {
   const { estimate, scenario, away, defaults } = results;
   const root = $<HTMLDetailsElement>("us-assumed");
   const joint = scenario.filingUnit.adults.length > 1;
+  const nameOf = (id: string) => names.get(`us-topic-${id}`) ?? labelOf(id, "", joint, scenario.home);
   const list = $("us-assumed-list");
   list.replaceChildren();
   let count = 0;
@@ -188,27 +273,31 @@ export function showAssumed(results: Results, go: GoTo) {
     if (!answers.length) return;
     count += answers.length;
     const rows = element("ul");
-    for (const { id, label, value } of answers) {
+    for (const { id, label: called, value } of answers) {
+      const label = names.get(id) ?? called;
       const row = element("li");
-      const change = link(value, () => go(id));
-      change.setAttribute("aria-label", `Change ${label}, now ${value}`);
-      row.append(element("span", label), change);
+      const onPage = names.has(id) || document.getElementById(id);
+      const line = onPage ? link("", () => go(id)) : element("div");
+      if (onPage) line.setAttribute("aria-label", `Change ${label}, now ${value}`);
+      line.append(element("span", label), element("b", value));
+      row.append(line);
       rows.append(row);
     }
     list.append(element("h3", title), rows);
   }
-  const own = stateAnswers(estimate.home, scenario.home, joint);
+  const own = stateAnswers(estimate.home, scenario);
   if (stateIn(results, scenario.home)?.status === "complete")
     group(`Only for ${jurisdictionNames[scenario.home]}`, own);
   if (away && stateIn(results, away)?.status === "complete")
-    group(`Only for ${jurisdictionNames[away]}`, stateAnswers(estimate.destination, away, joint));
-  const { list: typical, zero } = typicalAmounts(results);
+    group(`Only for ${jurisdictionNames[away]}`, stateAnswers(estimate.destination, scenario));
+  const { list: typical, zero } = typicalAmounts(results, nameOf);
+  group("The same home, with each state’s own property tax", propertyBills(results, find));
   const people = scenario.filingUnit.dependents.flatMap((child, i): Assumed[] =>
     defaults.has(`childTaxCreditQualifyingChild-${i + 1}`) && child.childTaxCreditQualifyingChild
       ? [
           {
             id: `us-childTaxCreditQualifyingChild-${i + 1}`,
-            label: `Child ${i + 1} counts for the child tax credit`,
+            label: `Child ${i + 1} may count for the child tax credit`,
             value: "Yes",
           },
         ]
@@ -216,16 +305,14 @@ export function showAssumed(results: Results, go: GoTo) {
   );
   group("For every state", [...typical, ...people]);
   if (zero.length) {
-    const line = element("p", "Left at $0: ");
-    for (const [i, { id, label }] of zero.entries())
-      line.append(
-        i ? ", " : "",
-        link(
-          label.replace(/^Your /, "").replace(/^\w/, c => (i ? c.toLowerCase() : c)),
-          () => go(id),
-        ),
-      );
-    list.append(line);
+    const line = element("p", undefined, "us-zero");
+    for (const { id, label } of zero) {
+      const text = label.replace(/^Your /, "");
+      const change = link(text.charAt(0).toUpperCase() + text.slice(1), () => go(id));
+      change.setAttribute("aria-label", `Change ${label}, now $0`);
+      line.append(change);
+    }
+    list.append(element("h3", "Left at $0"), line);
   }
   root.hidden = !count;
   $("us-assumed-title").textContent = `Based on ${count} assumed ${count === 1 ? "answer" : "answers"}`;

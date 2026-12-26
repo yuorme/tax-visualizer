@@ -9,6 +9,7 @@ import { textBoxes } from "../boxes.ts";
 import { editGuard, putAfter } from "../guard.ts";
 import { newPersonId, peopleIn, personGroup, type Roster, removePeople, resizeRoster, rosterOf } from "../people.ts";
 import { everyState, stateChart, usd } from "../regions/chart.ts";
+import { shell } from "../shell.ts";
 import { type Card, cardNames, cards } from "../topics/cards.ts";
 import { careAgeProblem, careDraftFromScenario } from "../topics/care.ts";
 import { topicEditor } from "../topics/editor.ts";
@@ -30,11 +31,24 @@ import {
   savedEntries,
   showPeople,
 } from "./fields.ts";
-import { type Results, showAssumed, showBreakdown, showTotals } from "./result.ts";
-import { keepUnfinished, readUnfinished, type Unfinished } from "./unfinished.ts";
+import {
+  type Results,
+  showAssumed,
+  showBasis,
+  showBreakdown,
+  showHalfBenefits,
+  showLowest,
+  showTotals,
+} from "./result.ts";
+import { keepBenefits, keepUnfinished, readBenefits, readUnfinished, type Unfinished } from "./unfinished.ts";
 import css from "./wages.css" with { type: "text" };
 
 const dependentSchema = filingUnitSchema.shape.dependents.element.shape;
+
+/** How long the typing has to stop before an amount counts. */
+const typingPause = 300;
+/** A state's name as its menu has room for. */
+const menuName = (code: UsScenario["home"]) => (code === "US-DC" ? "Washington, DC" : jurisdictionNames[code]);
 
 function info(name: string, text: string) {
   return `<button type="button" class="info" aria-label="${name}" data-tip="${text}">i</button>`;
@@ -66,7 +80,8 @@ export function wageEditor(
         <button type="button" data-view="breakdown" aria-pressed="false">Breakdown</button>
         <button type="button" data-view="pair" aria-pressed="false">California and Canada</button></fieldset></div>
       <div id="us-comparison">
-        <div class="chart-heading"><div class="lbl-row"><h2>Tax across the US</h2>${info("About these estimates", "An estimate of a full year of taxes for 2026: income, payroll, sales, property and gas tax, after credits. It assumes you live and work in one state all year. Your entries stay on this device.")}</div><p id="us-basis"></p></div>
+        <div class="chart-heading"><div class="lbl-row"><h2 id="us-title">Tax across the US</h2>${info("About these estimates", "An estimate of a full year of taxes for 2026: income, payroll, sales, property and gas tax, after credits. It assumes you live and work in one state all year. Your entries stay on this device.")}</div>
+          <div class="us-basis"><p id="us-basis"></p><p id="us-stale" role="status"></p></div></div>
         <div class="benchmarks">
           <div><label class="benchmark-label" for="us-home">Home state</label>
             <select id="us-home" name="home" form="us-form" class="prov-select" aria-describedby="us-origin-home"></select>
@@ -74,7 +89,7 @@ export function wageEditor(
           <div class="us-destination"><label class="benchmark-label" for="us-destination">Compare with</label>
             <select id="us-destination" class="prov-select"></select><strong id="us-away-total"></strong></div>
         </div>
-        <p id="us-difference" role="status"></p><div id="us-needs"></div>
+        <p id="us-difference" role="status"></p><p id="us-lowest"></p><div id="us-needs"></div>
         <details id="us-assumed" hidden><summary id="us-assumed-title"></summary><div id="us-assumed-list"></div></details>
       </div>
       <section id="us-states-view" aria-label="Yearly tax in every state"></section>
@@ -100,7 +115,7 @@ export function wageEditor(
   errorMessage.id = "us-form-error";
   errorMessage.setAttribute("role", "alert");
   const home = $<HTMLSelectElement>("us-home");
-  for (const code of jurisdictionSchema.options) home.add(new Option(jurisdictionNames[code], code));
+  for (const code of jurisdictionSchema.options) home.add(new Option(menuName(code), code));
   const results = $("us-results");
   const comparison = $("us-comparison");
   const pin = $("us-pin");
@@ -118,7 +133,6 @@ export function wageEditor(
   const chart = stateChart($("us-states-view"), pin, state => {
     if (!guard.locked) topics.compare(state);
   });
-  const basis = $("us-basis");
   /** What the results on the page were drawn from. They stay, dimmed, while the next ones are calculated. */
   let drawnFrom: Results | undefined;
   /** The last accepted household. Only accepting another one changes it. */
@@ -145,6 +159,7 @@ export function wageEditor(
   let defaults: Set<string>;
   /** Everything that Undo goes back to, with the link it was written to. Missing until a household is accepted. */
   let finished: { hash: string; defaults: string[]; view: TopicView } | undefined;
+  const acceptedLink = () => finished?.hash;
   /** The link of the household that the calculator was last asked for, and its reply while the page shows it. */
   let asked: string | undefined;
   let shown: TopicEstimate | undefined;
@@ -163,7 +178,9 @@ export function wageEditor(
   /** Recalculating replaces these controls. Without this a first click on one while a box is open would be lost. */
   function noteFocus() {
     const el = document.activeElement;
-    const area = ["us-needs", "us-assumed-list", "us-breakdown-view"].map(id => $(id)).find(part => part.contains(el));
+    const area = ["us-basis", "us-lowest", "us-needs", "us-assumed-list", "us-breakdown-view"]
+      .map(id => $(id))
+      .find(part => part.contains(el));
     if (area && el) replaced = { area, name: controlName(el) };
     else if (el !== document.body) replaced = undefined;
   }
@@ -195,6 +212,7 @@ export function wageEditor(
   async function calculate(scenario: UsScenario, current: number) {
     shown = undefined;
     results.dataset.busy = "";
+    showStale();
     try {
       const { destination } = topics.view;
       const answer = await calculator.calculate({ scenario, destination, chartMembers: everyState });
@@ -202,12 +220,17 @@ export function wageEditor(
       if (answer && current === generation) {
         shown = answer;
         delete results.dataset.busy;
-        topics.render(scenario, answer);
-        drawnFrom = { estimate: answer, scenario, away: destination, defaults: new Set(defaults) };
-        draw();
+        holdStill(() => {
+          topics.render(scenario, answer);
+          drawnFrom = { estimate: answer, scenario, away: destination, defaults: new Set(defaults) };
+          draw();
+        });
         if (waiting) resume(waiting);
         // The reply can bring the box, default or limit that the unfinished work is about.
         else if (unfinished && finished) update();
+        // The typing went on while this was calculated.
+        if (paused) countTyping();
+        showStale();
       }
     } catch (error) {
       if (current === generation) {
@@ -220,13 +243,91 @@ export function wageEditor(
     }
   }
 
+  /** Redraw without moving the box in use on the screen, whatever changes its height above it. */
+  function holdStill(redraw: () => void) {
+    const box = document.activeElement;
+    const at = box && $("us-editor").contains(box) ? box.getBoundingClientRect().top : undefined;
+    redraw();
+    if (at !== undefined && box === document.activeElement && box?.getClientRects().length)
+      scrollBy({ top: box.getBoundingClientRect().top - at, behavior: "instant" });
+  }
+
+  /** Amounts whose totals can follow the typing. The others count together with another box. */
+  const follows = (box: HTMLInputElement) =>
+    /^us-wages-/.test(box.id) || (!!box.closest(".us-topic-row") && !/socialSecurity|care-/.test(box.id));
+  let typing = 0;
+  /** The typing has paused, but the last totals are still being calculated. */
+  let paused = false;
+  /** What a trial refused. It waits until its box is left. */
+  let stuck: string | undefined;
+  /** Whether a refusal is only a trial's, which leaves the page as it was. */
+  let trying = false;
+  /** Count the amount so far, if the household accepts it. What is still refused then waits until its box is left. */
+  function countTyping() {
+    paused = false;
+    // Without a reply the calculator would have to start again, which is slow on a phone.
+    if ("busy" in results.dataset) {
+      paused = true;
+      return;
+    }
+    const box = boxes.typed();
+    if (!box?.value.trim() || !follows(box) || unfinished || waiting || !finished || guard.noted) return;
+    boxes.tryTyped(() => {
+      trying = true;
+      try {
+        boxes.commit(box);
+        return !unfinished;
+      } finally {
+        trying = false;
+        stuck = unfinished ? box.value : undefined;
+        if (unfinished) dropTrial();
+      }
+    });
+    showStale();
+  }
+  function dropTrial() {
+    if (!finished) return;
+    entered.clear();
+    edits = [];
+    refused = undefined;
+    unfinished = false;
+    roster = rosterOf(base.filingUnit, roster.retired);
+    defaults = new Set(finished.defaults);
+    errorMessage.remove();
+    for (const el of root.querySelectorAll('[aria-invalid="true"]')) el.removeAttribute("aria-invalid");
+    topics.undo(finished.view);
+    topics.refuse();
+    showForm();
+  }
+
+  /** Say so whenever the totals aren't yet those of what is on the page. */
+  function showStale() {
+    const typed = boxes.typed();
+    const kind =
+      unfinished || waiting || (typed && (!follows(typed) || !typed.value.trim() || typed.value === stuck))
+        ? "open"
+        : typed || "busy" in results.dataset
+          ? "soon"
+          : "";
+    if (results.dataset.stale === kind || !drawnFrom) return;
+    results.dataset.stale = pin.dataset.stale = kind;
+    $("us-stale").textContent =
+      kind === "open"
+        ? "Not updated yet. These totals are from before your last change."
+        : kind
+          ? "Updating the totals…"
+          : "";
+    pinNote();
+  }
+
   /** Without totals the page says why, in place of all of them. */
   function blank(message: string) {
     delete results.dataset.busy;
     drawnFrom = undefined;
-    basis.textContent = "";
     for (const id of ["us-home-total", "us-away-total"]) $(id).textContent = "—";
-    for (const id of ["us-difference", "us-needs", "us-breakdown-view"]) $(id).replaceChildren();
+    results.dataset.stale = pin.dataset.stale = "";
+    for (const id of ["us-basis", "us-stale", "us-lowest", "us-difference", "us-needs", "us-breakdown-view"])
+      $(id).replaceChildren();
     $("us-assumed").hidden = true;
     chart.clear(message);
     chart.pinned([], "");
@@ -237,21 +338,33 @@ export function wageEditor(
     const { estimate, scenario, away } = drawnFrom;
     noteFocus();
     chart.render(estimate.states, scenario.home, away);
-    const difference = showTotals(
-      drawnFrom,
-      (path, state) => {
-        const id = topics.locate(path, state);
-        return id && `us-topic-${id}`;
-      },
-      goTo,
-    );
-    showAssumed(drawnFrom, goTo);
+    const find = (path: string, state: UsScenario["home"]) => {
+      const id = topics.locate(path, state);
+      return id && `us-topic-${id}`;
+    };
+    difference = showTotals(drawnFrom, find, goTo);
+    // What the calculator doesn't know can't be in its totals, so it is said beside them.
+    halfCounted = showHalfBenefits(topics.halfBenefits, scenario, goTo);
+    showLowest(drawnFrom, state => {
+      if (!guard.locked) topics.compare(state);
+    });
+    showAssumed(drawnFrom, topics.names(), find, goTo);
     showBreakdown($("us-breakdown-view"), drawnFrom);
-    const pay = scenario.filingUnit.adults.reduce((sum, adult) => sum + adult.grossAnnualWages, 0);
-    basis.textContent =
-      defaults.has("wages-1") && scenario.filingUnit.adults.length === 1
-        ? `Example: ${usd(pay)} of pay, ${scenario.tenure === "renter" ? "rents" : "owns"} a home. Make it yours.`
-        : `All taxes for a year${pay ? ` on ${usd(pay)} of pay` : ""}, after credits`;
+    const example = drawnFrom.defaults.has("wages-1") && scenario.filingUnit.adults.length === 1;
+    showBasis(drawnFrom, example, () => showCards("us-topic-tenure"));
+    pinNote();
+    showSummaries();
+    returnFocus();
+    // Its button may just have been replaced.
+    if (!document.querySelector('[aria-describedby="tip"]')) shell().hideTip();
+    placePin();
+  }
+  let difference = "";
+  let halfCounted = false;
+  function pinNote() {
+    if (!drawnFrom) return;
+    const { scenario, away } = drawnFrom;
+    const { stale } = results.dataset;
     chart.pinned(
       [
         { name: jurisdictionNames[scenario.home], total: $("us-home-total").textContent, role: "home" },
@@ -259,10 +372,8 @@ export function wageEditor(
           ? [{ name: jurisdictionNames[away], total: $("us-away-total").textContent, role: "away" } as const]
           : []),
       ],
-      difference,
+      stale === "open" ? "Not updated yet" : stale ? "Updating…" : halfCounted ? "Without Social Security" : difference,
     );
-    showSummaries();
-    returnFocus();
   }
 
   /** One line on each card, so that the household can be read without opening them. */
@@ -288,7 +399,11 @@ export function wageEditor(
           ? `Rent${amount(q.monthlyQualifyingRent) && ` ${amount(q.monthlyQualifyingRent)} a month`}`
           : `Own, ${amount(q.homeValue)}`,
       retirement:
-        [pension && `${usd(pension)} pension`, benefits && `${usd(benefits)} Social Security`]
+        [
+          pension && `${usd(pension)} pension`,
+          benefits && `${usd(benefits)} Social Security`,
+          halfCounted && "Social Security not counted",
+        ]
           .filter(Boolean)
           .join(", ") || "None",
       spending: amount(q.annualTaxableSpending),
@@ -326,9 +441,23 @@ export function wageEditor(
     box.focus({ preventScroll: true });
     box.scrollIntoView({ block: "center", behavior: "smooth" });
   }
+  /** Go to a box, with the cards above it. */
+  function showCards(id: string) {
+    const box = reveal(id);
+    box?.focus({ preventScroll: true });
+    if (box) bringCards(box);
+  }
+  /** Scroll the cards to the top, unless the box can be seen already. */
+  function bringCards(box: Element) {
+    const { top, bottom } = visible();
+    const cardsAt = $("us-cards").getBoundingClientRect();
+    if (cardsAt.top >= top && box.getBoundingClientRect().bottom <= bottom - 8) return;
+    $("us-cards").scrollIntoView({ block: "start", behavior: "smooth" });
+  }
 
   /** Accept the finished entries together with the last accepted household, or show why not. */
   function update(edited?: HTMLElement) {
+    clearTimeout(typing);
     if (edited) edits = [...edits.filter(id => id !== edited.id), edited.id];
     const selectedHome = jurisdictionSchema.parse(entries("home"));
     const from = base.home === selectedHome ? base : changeHome(base, selectedHome);
@@ -378,9 +507,13 @@ export function wageEditor(
       const same = finished.hash === asked;
       if (same) unwritten = undefined;
       topics.accept(base, same ? shown : undefined);
+      keepBenefits(finished.hash, topics.halfBenefits);
       copy.disabled = false;
+      // A benefit that isn't counted yet changes only what the page says about it.
+      if (same && shown && halfCounted !== Object.keys(topics.halfBenefits).length > 0) draw();
     } catch (error) {
       unfinished = true;
+      if (trying) return;
       topics.refuse();
       let invalid = root.querySelector<HTMLElement>('[aria-invalid="true"]');
       if (!invalid) {
@@ -392,6 +525,7 @@ export function wageEditor(
       hold(invalid);
     }
     boxes.afterEvent(write);
+    showStale();
   }
 
   /** Put the reason at the refused box and lock the page around its group. */
@@ -568,6 +702,10 @@ export function wageEditor(
     if (!card) return;
     topics.open(card);
     showCard();
+    const first = Array.from(root.querySelectorAll("#us-panel :is(input, select, .linkbtn)")).find(
+      el => el.getClientRects().length,
+    );
+    bringCards(first ?? $("us-panel"));
   });
   qs(root, ".comparison-view").addEventListener("click", ({ target }) => {
     const button = target instanceof Element && target.closest<HTMLElement>("button");
@@ -580,17 +718,69 @@ export function wageEditor(
     comparison.hidden = view === "pair";
     $("us-pair").hidden = view !== "pair";
     showPair(view === "pair");
+    placePin();
   });
   pin.addEventListener("click", () => {
     scrollTo({ top: results.getBoundingClientRect().top + scrollY - 8, behavior: "smooth" });
   });
-  // The bar takes over once the last of the results leaves the top of the screen.
-  new IntersectionObserver(
-    ([entry]) => pin.classList.toggle("is-shown", !entry.isIntersecting && entry.boundingClientRect.top < 0),
-    { rootMargin: "-90px 0px 0px" },
-  ).observe(results);
+  /** The part of the page that can be seen, without what a phone's keyboard covers. */
+  function visible() {
+    const view = window.visualViewport;
+    // While the page is zoomed in, only its layout says what is where.
+    const top = view && view.scale < 1.05 ? view.offsetTop : 0;
+    return { top, bottom: top + (view && view.scale < 1.05 ? view.height : innerHeight) };
+  }
+  /** The bar takes over as soon as either total can't be seen. The small chart joins it once the chart is gone too. */
+  function placePin() {
+    if (root.hidden) return;
+    const { top, bottom } = visible();
+    // The tab for California and Canada has totals of its own, so there only the scroll position counts.
+    const seen = comparison.hidden
+      ? results.getBoundingClientRect().top >= top
+      : ["us-home-total", "us-away-total"].every(id => {
+          const at = $(id).getBoundingClientRect();
+          return at.top >= top && at.bottom <= bottom;
+        });
+    pin.style.top = `${top}px`;
+    pin.classList.toggle("is-shown", !seen && !!drawnFrom);
+    pin.classList.toggle("has-bars", results.getBoundingClientRect().bottom < top + 90);
+  }
+  let placing = 0;
+  const placeSoon = () => {
+    cancelAnimationFrame(placing);
+    placing = requestAnimationFrame(placePin);
+  };
+  for (const target of [window, window.visualViewport])
+    for (const type of ["scroll", "resize"]) target?.addEventListener(type, placeSoon, { passive: true });
+  root.addEventListener("focusin", placeSoon);
   // A desktop pane that is taller than the window scrolls until its last line is in view.
-  new ResizeObserver(() => results.style.setProperty("--results-height", `${results.offsetHeight}px`)).observe(results);
+  new ResizeObserver(() => {
+    results.style.setProperty("--results-height", `${results.offsetHeight}px`);
+    placeSoon();
+  }).observe(results);
+
+  // The first tap on an amount selects it, so that typing replaces it.
+  let arriving: HTMLInputElement | undefined;
+  function arrive({ target }: Event) {
+    arriving = target instanceof HTMLInputElement && "money" in target.dataset ? target : undefined;
+    arriving?.select();
+  }
+  root.addEventListener("focusin", arrive);
+  // Enter finishes the amount but stays in its box. What is typed next is a new amount.
+  root.addEventListener("keydown", event => {
+    if (event.key === "Enter") arrive(event);
+  });
+  root.addEventListener("click", ({ target }) => {
+    // The tap itself puts the caret where the finger was.
+    if (target === arriving && arriving?.selectionStart === arriving?.selectionEnd) arriving?.select();
+    arriving = undefined;
+  });
+  root.addEventListener("input", () => {
+    clearTimeout(typing);
+    paused = false;
+    typing = window.setTimeout(countTyping, typingPause);
+    showStale();
+  });
 
   /** Show every entry of the wage form, except in a box that is being typed in. */
   function showForm() {
@@ -684,7 +874,13 @@ export function wageEditor(
       $("us-dependents").replaceChildren();
       // Accepting the household clears what was kept.
       const work = readUnfinished();
+      const benefits = readBenefits();
       update();
+      const link = acceptedLink();
+      if (link && benefits?.link && sameLink(benefits.link, link)) {
+        topics.holdBenefits(benefits.benefits);
+        keepBenefits(link, benefits.benefits);
+      }
       expect(work);
     },
     suspend() {
@@ -696,7 +892,7 @@ export function wageEditor(
     /** Resolves once no press or tap is under way. */
     landed: boxes.landed,
     get unfinished() {
-      return unfinished || !!waiting || !!boxes.typed();
+      return unfinished || !!waiting || !!boxes.typed() || Object.keys(topics.halfBenefits).length > 0;
     },
   };
 }

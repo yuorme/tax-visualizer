@@ -58,6 +58,10 @@ export function editGuard(roots: readonly HTMLElement[], undo: () => void, show:
     get locked() {
       return locked;
     },
+    /** The page says that something is unfinished, locked or not. */
+    get noted() {
+      return bar.isConnected;
+    },
     sweep,
     follow,
     /** Everything unlocks. Call it before drawing the accepted household. */
