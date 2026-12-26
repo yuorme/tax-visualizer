@@ -1,13 +1,13 @@
-// Standalone offline browser check after npm run build. Random typing, leaving, Enter and switches are compared with a
-// small model of the editor after every action: finished text counts all together or not at all. Arguments: seed, actions,
+// Standalone offline browser check after npm run build. Random typing, leaving, Enter, Undo and switches are compared with
+// a small model of the editor after every action: finished text counts all together or not at all, and while it doesn't,
+// only its own group of boxes is open. Arguments: seed, actions,
 // and another build's path.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { chromium } from "playwright";
-import { BUILT_HTML, openPage, PAGE_URL } from "../../e2e/page.mjs";
+import { BUILT_HTML, openPage, PAGE_URL, readBuild } from "../../e2e/page.mjs";
 
 const [seed = "1165", actions = "5000", path] = process.argv.slice(2);
-const html = path ? readFileSync(path, "utf8") : BUILT_HTML;
+const html = path ? readBuild(path) : BUILT_HTML;
 const child = (id, age) => ({
   id,
   age,
@@ -91,6 +91,10 @@ async function play({ seed, actions }) {
   let topic = "Home";
   let region = "west";
   let refused = false;
+  /** The groups edited since the household was accepted. The others lock while something is refused. */
+  const edited = new Set();
+  const groupOf = id => /^us-topic-nm(?:Days|Fee)-(\d)/.exec(id)?.[1] ?? id;
+  const locked = id => refused && !edited.has(groupOf(id));
   let open = null; // { id, text, arrived }
 
   const money = text =>
@@ -129,19 +133,19 @@ async function play({ seed, actions }) {
     return next;
   }
   function decide() {
-    // New Mexico's boxes leave the page with its region. Refused text leaves with them once the wage form is valid.
-    if (region !== "west" && money(form[wage]) !== null && validAge()) waiting.clear();
     const next = candidate();
     refused = !next;
     if (!next) return;
     Object.assign(accepted, next);
     waiting.clear();
+    edited.clear();
   }
   function finish() {
     if (!open) return;
     const { id, text, arrived } = open;
     open = null;
     if (arrived === "" && text === "") return;
+    edited.add(groupOf(id));
     if (id in form) form[id] = text;
     else waiting.set(id, text);
     decide();
@@ -165,10 +169,13 @@ async function play({ seed, actions }) {
       if (claim && !Object.keys(claim).length) fail(`${where} care answer`, "No", "not answered");
     }
     same("the error", byId("us-form-error") !== null, refused);
-    same("copying", byId("copy-link").disabled, refused);
+    same("copying", byId("copy-link").disabled, false);
+    same("Undo", byId("us-undo") !== null, refused);
     same("the topic", byId("us-topic").value, topic);
     same("the region", document.querySelector('[name="us-chart-region"]:checked').value, region);
-    same("the topic lock", byId("us-topic").disabled, refused && waiting.size > 0);
+    for (const id of ["us-topic", "us-home", "us-count", "us-ssn-1", wage, age, ...topicBoxes().map(([key]) => key)])
+      same(`the lock on ${id}`, byId(id).disabled, locked(id));
+    same("the region lock", document.querySelector('[name="us-chart-region"]').disabled, refused);
     for (const [id, text] of Object.entries(form)) if (open?.id !== id) same(id, byId(id).value, text);
     for (const [id, old] of topicBoxes()) if (open?.id !== id) same(id, byId(id)?.value, waiting.get(id) ?? old);
     if (open) same(`open ${open.id}`, byId(open.id).value.trim(), open.text);
@@ -189,7 +196,19 @@ async function play({ seed, actions }) {
   let refusals = 0;
   const log = [];
   for (let i = 0; i < actions; i++) {
-    const kind = pick(["type", "type", "type", "type", "leave", "enter", "region", "topic", "checkbox", "wait"]);
+    const kind = pick([
+      "type",
+      "type",
+      "type",
+      "type",
+      "leave",
+      "enter",
+      "region",
+      "topic",
+      "checkbox",
+      "undo",
+      "wait",
+    ]);
     counts[kind] = (counts[kind] ?? 0) + 1;
     let did = kind;
     const before = JSON.stringify(accepted);
@@ -197,10 +216,10 @@ async function play({ seed, actions }) {
       const id = pick([wage, age, ...topicBoxes().map(([key]) => key)]);
       // Mostly valid text, so that a refusal soon ends.
       const text = pick((texts[id] ?? texts[id.includes("Days") ? "days" : "fee"])[random() < 0.85 ? 0 : 1]);
-      if (open?.id !== id) finish();
       const box = byId(id);
+      if (!box.disabled && open?.id !== id) finish();
       box.focus();
-      // Finishing the last box may have given this row to another statement.
+      // The box may be locked, or finishing the last one may have given this row to another statement.
       if (document.activeElement === byId(id)) {
         const arrived = open?.arrived ?? byId(id).value;
         const old = byId(id).value;
@@ -226,9 +245,9 @@ async function play({ seed, actions }) {
       const target = pick(["west", "northeast"]);
       did = `region ${target}`;
       const radio = document.querySelector(`[name="us-chart-region"][value="${target}"]`);
+      if (!radio.disabled) finish();
       radio.focus();
-      finish();
-      if (!radio.checked) {
+      if (!radio.checked && !radio.disabled) {
         radio.click();
         region = target;
         decide();
@@ -249,10 +268,21 @@ async function play({ seed, actions }) {
       }
     } else if (kind === "checkbox") {
       const box = byId("us-ssn-1");
+      if (!box.disabled) finish();
       box.focus();
-      finish();
       box.click();
       decide();
+    } else if (kind === "undo") {
+      const undo = byId("us-undo");
+      if (undo) {
+        undo.click();
+        open = null;
+        waiting.clear();
+        edited.clear();
+        form[wage] = accepted.wages.toLocaleString("en-US");
+        form[age] = String(accepted.age);
+        decide();
+      }
     } else {
       // Let a worker reply land, sometimes while a box is open.
       await new Promise(resolve => setTimeout(resolve, random() < 0.1 ? 400 : 0));

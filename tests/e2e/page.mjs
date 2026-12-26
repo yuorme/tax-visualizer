@@ -9,17 +9,31 @@
 //   await page.screenshot({ path: "375-dark.png", fullPage: true });
 //   await close();
 //
-// The page is served from a fake origin (PAGE_URL) by request interception, so nothing touches the disk or a local
-// server, and every other request the page makes is seen here. Requests to ALLOWED_HOSTS go out to the network;
-// anything else is aborted and recorded in `blocked` (the single-file check fails on it).
+// The page and its US script are served from a fake origin (PAGE_URL) by request interception, so nothing touches the
+// disk or a local server, and every other request the page makes is seen here. Requests for the US script are listed
+// in `usRequests` (a Canadian visit makes none). Requests to ALLOWED_HOSTS go out to the network; anything else is
+// aborted and recorded in `blocked` (the smoke test fails on both).
 //
 // The page uses system fonts only. The helper still waits for document.fonts.ready after loading, and `settle` after
 // each interaction, so text is measured once the fonts it needs are ready.
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-export const BUILT_HTML = fs.readFileSync(new URL("../../dist/index.html", import.meta.url), "utf8");
 export const PAGE_URL = "https://page.test/";
+
+/** The US scripts of every build read so far, by address. Each name follows its contents, so builds can't clash. */
+const usScripts = new Map();
+
+/** Reads a built index.html. The US script beside it is served with it. A build from before #1218 has none. */
+export function readBuild(file) {
+  const dir = path.dirname(file);
+  for (const name of fs.readdirSync(dir))
+    if (/^us-[0-9a-f]+\.js$/.test(name)) usScripts.set(PAGE_URL + name, fs.readFileSync(path.join(dir, name), "utf8"));
+  return fs.readFileSync(file, "utf8");
+}
+export const BUILT_HTML = readBuild(fileURLToPath(new URL("../../dist/index.html", import.meta.url)));
 
 /** The home province's year, income, net tax and effective rate in the paired history table. */
 export const homeHistoryRows = page =>
@@ -31,8 +45,26 @@ export const homeHistoryRows = page =>
     ),
   );
 
-// External hosts the page may load from: none, the page is self-contained.
+// External hosts the page may load from: none, everything comes from its own folder.
 export const ALLOWED_HOSTS = [];
+
+/** Serves a build at PAGE_URL in this browser context, and lists its other requests. */
+export async function serveBuild(context, html = BUILT_HTML) {
+  const blocked = [];
+  const usRequests = [];
+  await context.route("**/*", route => {
+    const url = route.request().url();
+    if (url === PAGE_URL) return route.fulfill({ contentType: "text/html; charset=utf-8", body: html });
+    if (usScripts.has(url)) {
+      usRequests.push(url);
+      return route.fulfill({ contentType: "text/javascript; charset=utf-8", body: usScripts.get(url) });
+    }
+    if (ALLOWED_HOSTS.includes(new URL(url).hostname)) return route.continue();
+    blocked.push(url);
+    return route.abort("blockedbyclient");
+  });
+  return { blocked, usRequests };
+}
 
 /**
  * Opens `html` (the built page by default) in a new browser context with the given viewport width and colour
@@ -43,20 +75,13 @@ export const ALLOWED_HOSTS = [];
 export async function openPage(browser, { width, height = 1000, colorScheme = "light", html = BUILT_HTML }) {
   const context = await browser.newContext({ viewport: { width, height }, colorScheme, reducedMotion: "reduce" });
   const errors = [];
-  const blocked = [];
-  await context.route("**/*", route => {
-    const url = route.request().url();
-    if (url === PAGE_URL) return route.fulfill({ contentType: "text/html; charset=utf-8", body: html });
-    if (ALLOWED_HOSTS.includes(new URL(url).hostname)) return route.continue();
-    blocked.push(url);
-    return route.abort("blockedbyclient");
-  });
+  const { blocked, usRequests } = await serveBuild(context, html);
   const page = await context.newPage();
   page.on("pageerror", e => errors.push(e.message));
   // A new browser context has empty storage; leave subsequent reloads intact to test persistence.
   await page.goto(PAGE_URL);
   await settle(page);
-  return { page, errors, blocked, close: () => context.close() };
+  return { page, errors, blocked, usRequests, close: () => context.close() };
 }
 
 /** Waits for published results. A credits ledger has its own ready condition, independent of Advanced badges. */

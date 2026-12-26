@@ -1,0 +1,10 @@
+{
+  "pa1000": [
+    { "expected": "6578.33" },
+    { "paid": 0, "expected": "6958.33" },
+    { "paid": 100, "expected": "6858.33" },
+    { "paid": 3000, "expected": "6578.33" }
+  ],
+  "idFoodCredit": 155,
+  "hiFoodCredit": 200
+}

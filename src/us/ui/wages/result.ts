@@ -90,6 +90,14 @@ export function showEstimate(root: HTMLElement, estimate: WageEstimate, home: st
     gaps.append(list);
     root.append(gaps);
   }
+  const answers = [...estimate.assumedAnswers];
+  if (estimate.ohioHistory)
+    answers.push({
+      control: "ohPriorLumpSumRetirementCredit",
+      label: "Prior Ohio retirement credit",
+      effective: "No past claim",
+      note: estimate.ohioHistory,
+    });
   const local = disclosure(root, "Jurisdiction taxes", "showLocal", true);
   const lines = element("dl");
   for (const [id, label, key] of [
@@ -135,7 +143,7 @@ export function showEstimate(root: HTMLElement, estimate: WageEstimate, home: st
     const income = id === "property" && tax.lines.find(item => item.id === "state-income");
     const advance =
       income && "assumption" in income
-        ? income.assumption?.replace(estimate.ohioHistory ?? "", "").trim() || undefined
+        ? answers.reduce((text, a) => text.replace(a.note, ""), income.assumption ?? "").trim() || undefined
         : undefined;
     const calculation = split
       ? `${split}. City returns use exemptions left after wages. The extra tax on retirement is weighted by residents, including untaxed areas.`
@@ -158,18 +166,15 @@ export function showEstimate(root: HTMLElement, estimate: WageEstimate, home: st
       amount,
     );
   }
-  const { wbf, ohioHistory } = estimate;
+  const { wbf } = estimate;
   if (wbf) {
     lines.append(
       termWithSource("Oregon WBF", wbf.evidence, sources, `${wbf.detail} Source: Oregon DCBS.`),
       element("dd", `${cents.format(wbf.amount)} · Full-time assumed for ${wbf.earners}`),
     );
   }
-  if (ohioHistory)
-    lines.append(
-      termWithSource("Prior Ohio retirement credit", undefined, sources, ohioHistory),
-      element("dd", "No past claim assumed"),
-    );
+  for (const { label, effective, note } of answers)
+    lines.append(termWithSource(label, undefined, sources, note), element("dd", `${effective} assumed`));
   local.append(lines);
   root.append(local);
   const details = disclosure(root, "Household assumptions", "showAssumptions");

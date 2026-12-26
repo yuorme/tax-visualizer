@@ -28,8 +28,10 @@ import {
   resolveSeniorProperty,
   seniorHouseholdProgram,
 } from "./household/senior-property.ts";
+import { type AssumedAnswer, withUsualAnswers } from "./household/usual-answers.ts";
 import { calculateEmployeePayroll } from "./payroll/index.ts";
 import { lakeGap, pensionGap, unknownIndianaPension } from "./state/base/regions/mw/indiana.ts";
+import { oregonUnfinishedCityLine } from "./state/credits/regions/w/oregon-local.ts";
 import { type KansasClaim, ksClaimSchema } from "./state/ks/homestead.ts";
 import { kansasPaymentGap } from "./state/ks/refunds.ts";
 import { ohioHistoryNote } from "./state/mi-oh-claims.ts";
@@ -39,6 +41,10 @@ import { priceNmExposure } from "./state/west/new-mexico.ts";
 import { decimalSum } from "./wage-arithmetic.ts";
 
 export interface HouseholdOptions {
+  /** Visitor estimates can use a typical home. Filed returns and publication keep their explicit parcel. */
+  typicalSeniorHomes?: readonly Jurisdiction[];
+  /** Replay historical controls that recorded a missing payment before #1153. */
+  requireExplicitAnswers?: boolean;
   /** Filed Kansas claim for the scenario year. Only federal EITC receipts follow a comparison return. */
   ksHomestead?: { year: UsScenario["year"]; claim: KansasClaim };
   salesTaxOverride?: { home: Jurisdiction; year: UsScenario["year"]; eligibleGeneralSalesTax: number };
@@ -46,6 +52,7 @@ export interface HouseholdOptions {
 export interface HouseholdJurisdictionResult extends UsJurisdictionResult {
   inputs: JurisdictionInputs & { eligibleGeneralSalesTax: ResolvedInput<"USD/year"> };
   incomeTax: Covered<ScoredElection>;
+  assumedAnswers?: readonly AssumedAnswer[];
 }
 export interface HouseholdResult extends UsComparisonResult {
   results: readonly HouseholdJurisdictionResult[];
@@ -531,6 +538,10 @@ function calculateBar(
     for (const [index, line] of lines.entries()) {
       const { id } = line;
       if (line.independentOfReturn) continue;
+      if (jurisdiction === "US-OR" && id === "city-income" && line.householdLocal && line.amount !== undefined) {
+        lines[index] = oregonUnfinishedCityLine(line, data);
+        continue;
+      }
       if (line.householdLocal || ((id === "county-income" || id === "city-income") && inputs.localAssumptions?.[id]))
         lines[index] = {
           kind: "tax",
@@ -664,16 +675,21 @@ export function calculateHousehold(
     year: data.year,
     home: scenario.home,
     quantities,
-    results: data.jurisdictions.map(column => ({
-      ...calculateBar(
-        scenario,
-        data.federal,
-        column,
-        quantities,
-        column.jurisdiction === scenario.home ? actual : undefined,
-        column.jurisdiction === "US-KS" ? ksClaim : undefined,
-      ),
-      healthCost,
-    })),
+    results: data.jurisdictions.map(column => {
+      const price = (variant: UsScenario) =>
+        calculateBar(
+          variant,
+          data.federal,
+          column,
+          quantities,
+          column.jurisdiction === scenario.home ? actual : undefined,
+          column.jurisdiction === "US-KS" ? ksClaim : undefined,
+        );
+      const visitor = options.typicalSeniorHomes?.includes(column.jurisdiction);
+      const result = options.requireExplicitAnswers
+        ? price(scenario)
+        : withUsualAnswers(scenario, column, price, visitor ? quantities : undefined);
+      return { ...result, healthCost };
+    }),
   };
 }

@@ -4,7 +4,7 @@ import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { fieldsFor } from "../../../src/us/ui/topics/fields.ts";
 import { viewSchema } from "../../../src/us/ui/topics/view.ts";
 import { child, household } from "../p414-midwest/production.ts";
-import { data, filed, known, missing, saved } from "../p841/support.ts";
+import { assumed, data, filed, known, missing, saved } from "../p841/support.ts";
 import g from "./review.json" with { type: "json" };
 
 function person(wages: number, age = 65) {
@@ -40,7 +40,7 @@ test("HI N-172 blank without federal blindness must price both choices", () => {
     const s = person(60000, age);
     const ref = saved(s);
     delete s.filingUnit.adults[0].hiDisability;
-    missing(s, ref, "hiDisability");
+    assumed(s, ref, "hiDisability");
     if (age === 65) {
       known(ref, g.certification[0]);
       ref.filingUnit.adults[0].hiDisability = true;

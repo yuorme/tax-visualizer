@@ -211,6 +211,26 @@
     },
     {
       "fields": ["default-city-income"],
+      "file": "p1203-or-pcc-6-10.txt",
+      "line": "No tax is imposed if the Oregon Taxable Income, after allowable deductions, does not exceed $40,000 if filing jointly and $20,000 if filing single."
+    },
+    {
+      "fields": ["default-city-income"],
+      "file": "p1203-or-pcc-6-10.txt",
+      "line": "Joint filers may claim a half step deduction per dependent; single taxfilers may claim a full step deduction per dependent."
+    },
+    {
+      "fields": ["default-city-income"],
+      "file": "p4-w-or-fpl-2026.txt",
+      "line": "For families/households with more than 8 persons, add $5,680 for each additional person."
+    },
+    {
+      "fields": ["default-city-income"],
+      "file": "p1203-or-arts-lic1111.txt",
+      "line": "To determine liability, age shall be determined as of December 31st of each taxable year."
+    },
+    {
+      "fields": ["default-city-income"],
       "file": "p4-w-or-arts.txt",
       "line": "New tax rates: $50 for single filers"
     },
@@ -218,6 +238,21 @@
       "fields": ["default-city-income"],
       "file": "p4-w-or-eugene.txt",
       "line": "the city at a rate of 0.0044 of employee’s wages."
+    },
+    {
+      "fields": ["default-city-income"],
+      "file": "p4-w-or-eugene-guide.txt",
+      "line": "(1) Determine the Subject Wages."
+    },
+    {
+      "fields": ["default-city-income"],
+      "file": "p1203-or-boli-schedule.txt",
+      "line": "July 1, 2025 | $15.05 | $16.30 | $14.05"
+    },
+    {
+      "fields": ["default-city-income"],
+      "file": "p1203-or-boli-schedule.txt",
+      "line": "July 1, 2026 | $15.55 | $16.80 | $14.55"
     },
     {
       "fields": ["default-city-income"],
@@ -235,8 +270,8 @@
       "line": "040|41|000|Oregon|Oregon|4273586",
       "estimate": {
         "estimated": true,
-        "derivation": "Weight Portland $50 and Eugene $330 by Census population. Divide by $75,000 and apply the benchmark rate to household gross wages.",
-        "issue": 736
+        "derivation": "Compute Portland Arts Tax ($50 per adult >= 18 above $20k single / $40k joint/HoH OR taxable wages after PCC 6.10.140 dependent deductions) and Eugene 0.44% payroll tax on withholding wages above full-time Oregon Standard minimum wage ($15.05 H1 / $15.55 H2), each weighted by 2025 Census resident share of Oregon.",
+        "issue": 1203
       }
     },
     {
@@ -955,5 +990,5 @@
       "review": "https://github.com/yuorme/tax-visualizer/pull/947#issuecomment-7793208905"
     }
   ],
-  "digest": "8f5acc71c8025a9a0105292dd26dab90a202288c7f047cf37533a9de515863e5"
+  "digest": "f5661e4babb63b77723e936730758975848cda0403683bbaadf89f2e8272f54a"
 }

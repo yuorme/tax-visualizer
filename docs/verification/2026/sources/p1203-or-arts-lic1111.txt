@@ -1,0 +1,32 @@
+Title: LIC-11.11 - Liability Date of "Eighteen Years Old"
+URL: https://www.portland.gov/policies/licensing-and-income-taxes/arts-education-and-access-income-tax/lic-1111-liability-date
+Fetched: 2026-12-24
+SHA-256 of the original: 749e01917db7fa081e75f195695441557c7ccf27e204b69a332de833f040bf72
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# LIC-11.11 - Liability Date of "Eighteen Years Old"
+
+Label: Administrative rules adopted by bureaus pursuant to rule making authority (ARB)
+Policy category
+Arts education and access income tax
+Policy number
+LIC-11.11
+
+LIABILITY DATE OF "EIGHTEEN YEARS OLD"
+
+Administrative Rule Adopted by Revenue Division Pursuant to Rule-Making Authority
+
+ARB-LIC-11.11
+
+To determine liability, age shall be determined as of December 31st of each taxable year. The tax will be imposed upon a resident, who is otherwise liable for payment of the full amount of tax, if the resident reaches their 18th birthday by December 31st of any taxable year. The tax may not be prorated if an individual is less than 18 years of age for a portion of a tax year.
+
+HISTORY
+
+Adopted by Director of Revenue Bureau February 20, 2013
+
+Filed for inclusion in PPD March 4, 2013.
+
+## Search code, charter, policy
+
+See something we could improve on this page? Give website feedback.

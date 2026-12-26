@@ -309,6 +309,12 @@ function pitCgRecipients(unit: UsScenario["filingUnit"]) {
     }));
 }
 
+/** The id of the person whose New Mexico care a field holds. */
+export function pitCgPerson(id: string, unit: UsScenario["filingUnit"]) {
+  const n = /^nm(?:Days|Fee|Age)-(\d+)/.exec(id)?.[1];
+  return n && pitCgRecipients(unit).find(person => person.n === Number(n))?.id;
+}
+
 /** The same person's field after the roster changes. Undefined once that person has left. */
 export function pitCgFieldId(id: string, from: UsScenario["filingUnit"], to: UsScenario["filingUnit"]) {
   const [, kind, n, row] = /^(nm(?:Days|Fee|Age)-)(\d+)(.*)$/.exec(id) ?? [];
@@ -403,7 +409,7 @@ export function showsState(home: UsScenario["home"], view: TopicView, state: UsS
   return chart?.some(code => code === state) ?? false;
 }
 
-export function showsComparisonBill(s: UsScenario, view: TopicView, state: UsScenario["home"]) {
+function showsComparisonBill(s: UsScenario, view: TopicView, state: UsScenario["home"]) {
   return s.tenure === "owner" && s.home !== state && showsState(s.home, view, state);
 }
 
@@ -421,6 +427,17 @@ export function fieldsFor(
   const q = estimate?.quantities;
   const home = estimate?.home.status === "available" ? estimate.home : undefined;
   const inputs = home?.inputs;
+  const away = estimate?.destination.status === "available" ? estimate.destination : undefined;
+  const assumed = [...(home?.assumedAnswers ?? []), ...(away?.assumedAnswers ?? [])];
+  function disclosedFields() {
+    for (const answer of assumed) {
+      const field = fields.find(f => f.id === answer.control);
+      if (!field || field.entered) continue;
+      field.effective = `${answer.effective} assumed`;
+      field.hint = [answer.note, field.hint].filter(Boolean).join(" ");
+    }
+    return fields;
+  }
   const nmBeforeRebate = s.home === "US-NM" && !s.filingUnit.adults.some(outsideWorkingAgeCoverage);
   const metric = view.units === "metric";
   function numeric(
@@ -740,7 +757,7 @@ export function fieldsFor(
         }
       }
     }
-    return fields;
+    return disclosedFields();
   }
   // Without an estimate, applyTopicPending needs all bindings to write the
   // edited values. In the editor, keep saved answers available for correction.
@@ -1195,8 +1212,6 @@ export function fieldsFor(
           delete s.homeOverrides?.annualPropertyBill;
           delete s.homeOverrides?.propertyReliefAlreadyIncluded;
         }
-        // Preserve the entered rent across tenure switches, but never reuse the other residence's attestation.
-        if (next !== s.tenure) delete s.filingUnit.caRenterEligible;
         s.tenure = next;
         if (s.tenure === "renter") {
           delete s.household.annualMortgageInterest;
@@ -3679,7 +3694,7 @@ export function fieldsFor(
       );
     }
   }
-  return fields;
+  return disclosedFields();
 }
 
 export function applyTopicPending(
@@ -3708,6 +3723,16 @@ export function applyTopicPending(
     }
     if (ssTouched) validateCombinedSocialSecurity(s.filingUnit.adults, pending, limits?.socialSecurityMaxTaxableRate);
   }
+  const apply = ({ id, set }: TopicField, text: string) => {
+    try {
+      set?.(text);
+    } catch (error) {
+      if (error instanceof FieldError) throw error;
+      throw new FieldError(id, error instanceof Error ? error.message : "Check the household entries.");
+    }
+  };
+  /** Linked boxes can limit each other, so a refused one is tried again once the others are in. */
+  const again: [TopicField, string][] = [];
   for (const field of fields) {
     if (ssFieldIds.has(field.id)) continue;
     if (field.id.startsWith("annualQualifyingPension-") && pending.has(field.id)) {
@@ -3759,12 +3784,12 @@ export function applyTopicPending(
     )
       continue;
     try {
-      field.set?.(text);
-    } catch (error) {
-      if (error instanceof FieldError) throw error;
-      throw new FieldError(field.id, error instanceof Error ? error.message : "Check the household entries.");
+      apply(field, text);
+    } catch {
+      again.push([field, text]);
     }
   }
+  for (const [field, text] of again) apply(field, text);
   if (
     topic === "Home" &&
     s.homeOverrides?.dcScheduleH &&

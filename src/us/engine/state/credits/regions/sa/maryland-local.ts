@@ -1,4 +1,5 @@
 import type { StateIncomeTax } from "../../../../../contracts/stages.ts";
+import type { LineCredit } from "../../../../../contracts/values.ts";
 import type { FederalData } from "../../../../../data/schema.ts";
 import { group, number, rows } from "../../../../federal/parameters.ts";
 import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
@@ -59,10 +60,18 @@ function marylandLocalBill(input: CreditInput, federalData: FederalData, state: 
     const credit = Math.round(
       decimalProduct(federal, rate, number(p, "local-credit-rate-multiplier", "multiplier")) / 100,
     );
-    return Math.max(0, tax - credit - (eligible ? Math.round(decimalProduct(wages, rate) / 100) : 0));
+    // Form 502 takes the earned income credit before the poverty credit. Neither is refundable.
+    const earned = Math.min(tax, credit);
+    const poverty = Math.min(tax - earned, eligible ? Math.round(decimalProduct(wages, rate) / 100) : 0);
+    return { net: tax - earned - poverty, earned, poverty };
   };
   return { bill, areas: p["local-areas"] };
 }
+
+const localCredits = (earned: number, poverty: number): LineCredit[] => [
+  { programId: "md-local-earned-income-credit", refundable: false, amount: earned },
+  { programId: "md-local-poverty-credit", refundable: false, amount: poverty },
+];
 
 export function marylandLocalAssumptions(facts: CreditInput["jurisdictionInputs"]) {
   if (facts.marylandLocality) return;
@@ -88,21 +97,30 @@ function statewideLocalTaxes(input: CreditInput, federalData: FederalData, state
   const population = data.localIncome.status === "available" ? data.localIncome.population : undefined;
   if (population?.stateTotal.status !== "available" || !population.stateTotal.value)
     throw new CoverageError("local-areas", "Missing Maryland population");
-  const weighted = { county: 0, city: 0 };
+  const none = { net: 0, earned: 0, poverty: 0 };
+  const weighted = { county: { ...none }, city: { ...none } };
   for (const [name, id] of Object.entries(group(areas, "local-areas"))) {
     const area = population.areas.find(a => a.id === id);
     if (area?.residents.status !== "available" || area.levies.length !== 1)
       throw new CoverageError("local-areas", `Missing the population of ${name}`);
-    weighted[area.levies[0].component] += bill(name as Locality) * area.residents.value;
+    const sum = weighted[area.levies[0].component];
+    const local = bill(name as Locality);
+    for (const key of ["net", "earned", "poverty"] as const) sum[key] += local[key] * area.residents.value;
   }
   const total = population.stateTotal.value;
   const entered = wageLocalTax(facts, input.workers);
+  const credits = ({ earned, poverty }: typeof none) => localCredits(earned / total, poverty / total);
   return {
     ...state,
+    // An entered percentage is already net of any credit.
+    localCredits: {
+      ...(defaults["county-income"] && { "county-income": credits(weighted.county) }),
+      ...(defaults["city-income"] && { "city-income": credits(weighted.city) }),
+    },
     returnLines: {
       ...state.returnLines,
-      countyIncomeTax: defaults["county-income"] ? weighted.county / total : entered.county,
-      cityIncomeTax: defaults["city-income"] ? weighted.city / total : entered.city,
+      countyIncomeTax: defaults["county-income"] ? weighted.county.net / total : entered.county,
+      cityIncomeTax: defaults["city-income"] ? weighted.city.net / total : entered.city,
     },
   };
 }
@@ -124,12 +142,15 @@ export function marylandLocalTaxes(
   if (!locality) return statewideLocalTaxes(input, federalData, state);
 
   const returnLines = { ...state.returnLines, countyIncomeTax: 0, cityIncomeTax: 0 };
+  let credits: StateIncomeTax["localCredits"];
   if (!below) {
-    const net = marylandLocalBill(input, federalData, state).bill(locality);
-    if (locality === "baltimore-city") returnLines.cityIncomeTax = net;
-    else returnLines.countyIncomeTax = net;
+    const { net, earned, poverty } = marylandLocalBill(input, federalData, state).bill(locality);
+    const city = locality === "baltimore-city";
+    returnLines[city ? "cityIncomeTax" : "countyIncomeTax"] = net;
+    credits = { [city ? "city-income" : "county-income"]: localCredits(earned, poverty) };
   }
-  if (locality !== "montgomery") return { ...state, returnLines };
+  const local = { ...state, returnLines, ...(credits && { localCredits: credits }) };
+  if (locality !== "montgomery") return local;
   const eitc = itemizationCredit(input.data.incomeTax.credits, "md-eitc-reconciliation-v1", input.base.filingStatus);
   const match = eitc?.params["montgomery-supplement-percent"];
   if (
@@ -143,8 +164,7 @@ export function marylandLocalTaxes(
   const refund = state.refundableCredits.find(c => c.programId === "md-eitc-reconciliation:refundable");
   if (!refund) throw new CoverageError("localIncome", "The county supplement requires the refundable Maryland EITC");
   return {
-    ...state,
-    returnLines,
+    ...local,
     localSupplement: {
       programId: "montgomery-working-families-income-supplement",
       refundable: true,

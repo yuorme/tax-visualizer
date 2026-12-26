@@ -157,8 +157,8 @@ async function exercise(page, width, theme) {
 
   await field("annualQualifyingPension-1").fill("-5");
   assert.match(await page.locator("#us-form-error").textContent(), /nonnegative/i);
-  assert.equal(await page.locator("#copy-link").isDisabled(), true);
-  assert.equal(await page.locator(".us-total").count(), 0);
+  assert.equal(await page.locator("#us-unfinished").count(), 1);
+  assert.equal(await page.locator("#us-estimate .us-total").count(), 1);
 
   await fill("annualQualifyingPension-1", "29999.60");
   assert.equal(draft().filingUnit.adults[0].annualQualifyingPension, 30000);
@@ -169,7 +169,7 @@ async function exercise(page, width, theme) {
   await field("socialSecurityGross-1").fill("24000");
   assert.match(await page.locator("#us-form-error").textContent(), /taxable Social Security/i);
   assert.equal(await field("socialSecurityTaxable-1").getAttribute("aria-invalid"), "true");
-  assert.equal(await page.locator("#copy-link").isDisabled(), true);
+  assert.equal(await page.locator("#us-unfinished").count(), 1);
 
   await fill("socialSecurityTaxable-1", "11300");
   assert.deepEqual(draft().filingUnit.adults[0].socialSecurityBenefits, { gross: 24000, taxable: 11300 });
@@ -189,7 +189,7 @@ async function exercise(page, width, theme) {
   // Taxable + nontaxable > gross is rejected.
   await field("socialSecurityNontaxable-1").fill("13000");
   assert.match(await page.locator("#us-form-error").textContent(), /cannot exceed gross/i);
-  assert.equal(await page.locator("#copy-link").isDisabled(), true);
+  assert.equal(await page.locator("#us-unfinished").count(), 1);
 
   await fill("socialSecurityNontaxable-1", "12700");
   assert.deepEqual(draft().filingUnit.adults[0].socialSecurityBenefits, {
@@ -301,7 +301,7 @@ async function exercise(page, width, theme) {
   assert.equal(await total(), "$29,679");
   await field("ndPension-peaceOfficer-1").fill("2000.01");
   assert.match(await page.locator("#us-form-error").textContent(), /cannot exceed/);
-  assert.equal(await page.locator("#copy-link").isDisabled(), true);
+  assert.equal(await page.locator("#us-unfinished").count(), 1);
   await fill("ndPension-peaceOfficer-1", "2000");
   await field("annualQualifyingPension-1").fill("19999");
   assert.match(await page.locator("#us-form-error").textContent(), /cannot exceed/);
@@ -329,7 +329,7 @@ async function exercise(page, width, theme) {
   await field("socialSecurityTaxable-1").fill("28100");
   await field("socialSecurityTaxable-2").fill("28100");
   assert.match(await page.locator("#us-form-error").textContent(), /85%/);
-  assert.equal(await page.locator("#copy-link").isDisabled(), true);
+  assert.equal(await page.locator("#us-unfinished").count(), 1);
 
   await field("socialSecurityTaxable-1").fill("14050");
   await fill("socialSecurityTaxable-2", "14050");
@@ -388,14 +388,14 @@ async function exercise(page, width, theme) {
   await field("care-age-1").fill("2");
   await field("care-age-1").blur();
   assert.match(await page.locator("#us-form-error").textContent(), /3 or 4/);
-  assert.equal(await page.locator("#copy-link").isDisabled(), true);
+  assert.equal(await page.locator("#us-unfinished").count(), 1);
   await field("care-age-1").fill("4");
   await field("care-age-1").blur();
   await settled();
 
   await field("care-expenses-1").fill("-10");
   assert.match(await page.locator("#us-form-error").textContent(), /nonnegative/i);
-  assert.equal(await page.locator("#copy-link").isDisabled(), true);
+  assert.equal(await page.locator("#us-unfinished").count(), 1);
 
   await fill("care-expenses-1", "6000");
   assert.deepEqual(draft().filingUnit.dependentCare, {
@@ -599,11 +599,13 @@ async function exercise(page, width, theme) {
   assert.equal(draft().filingUnit.dependentCare.persons[0].netExpenses, 4000);
   assert.equal(await total(), "$11,808");
 
-  // M7 mutant kill: with dirty invalid carePending on child-2, reducing #us-count from 2 to 1 drops child-2 (also dropping its $2,200 CTC -> $14,008).
+  // Reducing #us-count from 2 to 1 waits for child-2's refused care, then drops child-2 with it (and its $2,200 CTC -> $14,008).
   await field("care-add").click();
   await settled();
   await field("care-expenses-2").fill("-10");
   assert.match(await page.locator("#us-form-error").textContent(), /nonnegative/i);
+  assert.equal(await page.locator("#us-count").isDisabled(), true);
+  await page.click("#us-undo");
   await page.fill("#us-count", "1");
   await settled();
   assert.equal(draft().filingUnit.dependentCare.persons.length, 1);
@@ -630,7 +632,11 @@ async function exercise(page, width, theme) {
     scenario.household = { annualTaxableSpending: 0, annualMiles: 0 };
     scenario.homeOverrides = { home, year: 2026, annualPropertyBill: 0, ...(ne && { nePtcQualifiedPaid: 0 }) };
     await open(scenario);
-    assert.equal(await page.locator("#us-estimate h3").first().textContent(), "Known yearly tax subtotal");
+    assert.equal(
+      await page.locator("#us-estimate h3").first().textContent(),
+      ne ? "Estimated yearly tax" : "Known yearly tax subtotal",
+    );
+    if (ne) assert.equal(await total(), "-$5,193"); // Blank Form 7203 reservation matches the explicit zero below.
     await topic("Dependent care");
     await level("Advanced");
     if (ne) {
@@ -669,6 +675,104 @@ async function exercise(page, width, theme) {
     assert.equal(await page.locator("#us-estimate h3").first().textContent(), "Estimated yearly tax");
     await fits(`${home} care statements`);
   }
+
+  // #1153. The pair and the home panel price the same California renter. Only a blank is an assumption.
+  const ca = {
+    ...ndSenior,
+    home: "US-CA",
+    housingSubsidyStatus: undefined,
+    household: {},
+    filingUnit: {
+      ...ndSenior.filingUnit,
+      adults: [{ id: "adult-1", age: 35, eligibleSsn: true, grossAnnualWages: 50000 }],
+    },
+  };
+  await open(ca);
+  await topic("Household");
+  const pairTotal = page.locator("#us-pair-table .cp-total td").first();
+  await pairTotal.waitFor();
+  const blank = await pairTotal.textContent();
+  await fits("California renter assumption");
+  await field("caRenterEligible").selectOption("false");
+  await settled();
+  assert.equal(await total(), "$10,012");
+  assert.equal(await pairTotal.textContent(), "US$10,012");
+  for (const [status, expected] of [
+    ["head-of-household", "$8,403"],
+    ["single", "$10,012"],
+  ]) {
+    await page.selectOption("#us-filing", status);
+    await settled();
+    assert.equal(await total(), expected);
+    assert.equal(await field("caRenterEligible").inputValue(), "false");
+  }
+  assert.match(
+    blank,
+    /US\$9,952\s*Yes assumed\. Change “California renter’s credit housing requirements met” under Household\./,
+  );
+
+  // Carry all ten exceptions through edits while their questions are hidden. A new spouse starts blank.
+  const personal = {
+    vaDisabilityIncome: 15000,
+    wvSurvivor: "first-qualified",
+    wvDisabled: true,
+    hiDisability: true,
+    orSevereDisability: true,
+  };
+  const answers = {
+    mnRenterDisabled: true,
+    neForm7203ReservedAmount: 1000,
+    njTaxableRental: false,
+    ohPriorLumpSumDistributionCredit: true,
+  };
+  const first = { ...ca.filingUnit.adults[0], ...personal };
+  const second = { ...first, id: "adult-2" };
+  await open({
+    ...ca,
+    filingUnit: {
+      ...ca.filingUnit,
+      ...answers,
+      caRenterEligible: false,
+      filingStatus: "married-filing-jointly",
+      adults: [first, second],
+    },
+  });
+  await page.selectOption("#us-filing", "head-of-household");
+  await settled();
+  await page.selectOption("#us-home", "US-TX");
+  await page.selectOption("#us-destination", "US-CA");
+  await topic("Home");
+  await field("tenure").selectOption("owner");
+  await settled();
+  await page.reload();
+  await settled();
+  await field("tenure").selectOption("renter");
+  await page.selectOption("#us-destination", "US-WV");
+  await page.selectOption("#us-home", "US-CA");
+  await page.selectOption("#us-filing", "married-filing-jointly");
+  await page.fill("#us-wages-2", "50000");
+  await page.fill("#us-age-2", "35");
+  await settled();
+  const unit = (await share()).filingUnit;
+  assert.deepEqual(unit.adults[0], first);
+  assert.equal(unit.adults.length, 2);
+  for (const key of Object.keys(personal)) assert.equal(unit.adults[1][key], undefined, key);
+  for (const [key, value] of Object.entries(answers)) assert.equal(unit[key], value, key);
+  assert.equal(unit.caRenterEligible, undefined);
+
+  // These two answers belong to this couple or to the second adult alone.
+  await open({
+    ...ca,
+    filingUnit: {
+      ...unit,
+      caRenterEligible: "one-spouse",
+      adults: [first, { ...second, ohPriorDistributionRecipient: true }],
+    },
+  });
+  await page.selectOption("#us-filing", "single");
+  await settled();
+  assert.equal(draft().filingUnit.caRenterEligible, undefined);
+  assert.equal(draft().filingUnit.ohPriorLumpSumDistributionCredit, undefined);
 }
 
 const browser = await chromium.launch();

@@ -102,7 +102,7 @@ test("Nebraska free qualifying care can change a return with no shared payments"
   for (const row of review.neFreeCare) {
     const s = scenario("NE", [row.income], row.age, 0);
     delete s.filingUnit.dependentCare;
-    gap(s, "ne-childcare-parent", row.reserved);
+    assert.equal(result(s).bar.tax.netYearlyTax, row.withoutClaim);
     s.filingUnit.neForm7203ReservedAmount = 0;
     assert.equal(result(s).bar.tax.netYearlyTax, row.withoutClaim);
     s.filingUnit.dependents[0].neQualifyingCareProgram = true;
@@ -595,38 +595,46 @@ test("Kansas checks the SSN of each person actually claimed, including the spous
   assert.equal(result(s).credit("ks-dependent-care"), 525);
 });
 
+// A blank estimate uses zero. An explicit reservation without a certificate
+// still has to report the same statutory maximum and unresolved enrollment.
+function reservationGap(s: Scenario, maximum: number) {
+  assert.equal(result(s).credit("ne-childcare-parent"), 0);
+  const claim = structuredClone(s);
+  claim.filingUnit.neForm7203ReservedAmount = 10000;
+  return gap(claim, "ne-childcare-parent", maximum);
+}
 test("Nebraska Form 7203 computes the statutory maximum before DOR approval", () => {
   for (const row of golden.NE7203) {
     const [wage, age, enrolled, maximum] = row as [number, number, boolean, number];
     const s = scenario("NE", [wage], age, 0);
     delete s.filingUnit.dependentCare;
     s.filingUnit.dependents[0].neQualifyingCareProgram = enrolled;
-    if (maximum) assert.doesNotMatch(gap(s, "ne-childcare-parent", maximum), /qualifying enrollment/);
+    if (maximum) assert.doesNotMatch(reservationGap(s, maximum), /qualifying enrollment/);
     else assert.equal(result(s).credit("ne-childcare-parent"), 0);
   }
   const s = scenario("NE", [80000], 0, 500);
-  assert.match(gap(s, "ne-childcare-parent", 1000), /qualifying enrollment/);
+  assert.match(reservationGap(s, 1000), /qualifying enrollment/);
   s.filingUnit.dependents.push(child(5));
-  assert.match(gap(s, "ne-childcare-parent", 2000), /qualifying enrollment/);
+  assert.match(reservationGap(s, 2000), /qualifying enrollment/);
   s.filingUnit.dependentCare?.persons.push({ personId: "child-5", ageAtCare: 5, netExpenses: 500 });
-  assert.match(gap(s, "ne-childcare-parent", 2000), /qualifying enrollment/);
+  assert.match(reservationGap(s, 2000), /qualifying enrollment/);
   const youngest = s.filingUnit.dependents[0];
   youngest.childTaxCreditQualifyingChild = false;
   youngest.otherDependentCreditEligible = false;
-  assert.match(gap(s, "ne-childcare-parent", 1000), /qualifying enrollment/);
+  assert.match(reservationGap(s, 1000), /qualifying enrollment/);
 });
 
 test("Nebraska free care above poverty requires confirmation of enrollment or nonclaim", () => {
   const { wage, age, credit, yearlyTax } = golden.neNoEnrollment;
   const s = scenario("NE", [wage], age, 0);
   delete s.filingUnit.dependentCare;
-  gap(s, "ne-childcare-parent", 2000);
+  reservationGap(s, 2000);
   s.filingUnit.dependents[0].neQualifyingCareProgram = false;
   const r = result(s);
   assert.equal(r.line("credit:ne-childcare-parent:applied"), credit);
   assert.equal(r.bar.tax.netYearlyTax, yearlyTax);
   s.filingUnit.adults[0].grossAnnualWages = 18000;
-  assert.doesNotMatch(gap(s, "ne-childcare-parent", 2000), /qualifying enrollment/);
+  assert.doesNotMatch(reservationGap(s, 2000), /qualifying enrollment/);
 });
 
 test("PIT-RC qualifying day and fee worksheets follow the daily, child and return ceilings", () => {

@@ -224,12 +224,13 @@ test("wave 8 replays Oregon alongside ME, NH, NM and OK without changing the pro
 test("OR annual hours from the editor reproduce flat reporting on both published returns", () => {
   const { result, cases, check, verify } = guardedPreview("OR", ctx);
   const detail = summary(result);
-  // https://github.com/yuorme/tax-visualizer/pull/1187#issuecomment-8047610326
-  assert.equal(result.digest, "8f5acc71c8025a9a0105292dd26dab90a202288c7f047cf37533a9de515863e5");
+  // https://github.com/yuorme/tax-visualizer/pull/1215#issuecomment-8070904143
+  assert.equal(result.digest, "f5661e4babb63b77723e936730758975848cda0403683bbaadf89f2e8272f54a");
   assert.deepEqual([detail.cases, detail.pass, detail.rawMismatch, detail.otherBlockers], [30, 30, 14, 0]);
   assert.equal(detail.publication, "published");
-  assert.equal(detail.worst?.id, "OR/single-eitc/owner");
-  guardCell("OR/single-eitc/owner/worst", required(detail.worst).delta, -10.6833);
+  // Without a city deduction the owner's gap is $9.97 (p1203-or.md), so the renter's is the largest.
+  assert.equal(detail.worst?.id, "OR/single-eitc/renter");
+  guardCell("OR/single-eitc/renter/worst", required(detail.worst).delta, -10.5214);
   const data = { ...ctx.data, jurisdictions: ctx.data.jurisdictions.filter(j => j.jurisdiction === "US-OR") };
   const evidence = readEvidence("OR");
   let paid = 0;

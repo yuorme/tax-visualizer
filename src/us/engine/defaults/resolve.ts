@@ -21,7 +21,7 @@ import {
   type Unit,
 } from "../../contracts/values.ts";
 import type { FederalData, JurisdictionData, NhDp8Town, UsYearData } from "../../data/schema.ts";
-import { assumedSeniorResidence } from "../../data/senior-residences.ts";
+import { assumedSeniorResidence, type OwnerScenario, ordinaryOwnerBill } from "../../data/senior-residences.ts";
 import { covered, group, program } from "../federal/parameters.ts";
 import {
   benefitStatements,
@@ -592,8 +592,9 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
     data.jurisdiction === "US-NM" &&
     scenario.home !== "US-NM" &&
     !scenario.filingUnit.adults.some(outsideWorkingAgeCoverage);
+  const ordinary = annualPropertyBill === undefined && (raw as OwnerScenario)[ordinaryOwnerBill];
   const propertyReliefAlreadyIncluded =
-    annualPropertyBill !== undefined && (overrides?.propertyReliefAlreadyIncluded ?? !nmBeforeRebate);
+    !!ordinary || (annualPropertyBill !== undefined && (overrides?.propertyReliefAlreadyIncluded ?? !nmBeforeRebate));
   const pa1000 = data.jurisdiction === "US-PA" ? (scenario.pa1000 ?? overrides?.pa1000) : undefined;
   const inputs = {
     ...(data.jurisdiction === "US-NM" &&
@@ -707,6 +708,7 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
         ? { ...residence.utRenterClaim, priorQualifyingRent: residence.utOwnerPriorQualifyingRent }
         : residence?.utRenterClaim,
     propertyReliefAlreadyIncluded,
+    ...(ordinary && { [ordinaryOwnerBill]: true }),
     ...(data.jurisdiction === "US-NJ" &&
       propertyReliefAlreadyIncluded &&
       overrides?.njEmbeddedRelief !== undefined && {

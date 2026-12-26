@@ -11,8 +11,8 @@
   version. After upgrading one of them, run `npm install-scripts approve <pkg>` (or the install warns), then
   `npm install-scripts prune` to drop the old version's entry.
 - **TypeScript (7) only typechecks.** `tsx` and esbuild strip types without checking them, so a compiler upgrade
-  can't change the built page. Upgrades that touch output (esbuild, zod, yaml) should leave `dist/index.html`
-  byte-identical, or explain why not.
+  can't change the built page. Upgrades that touch output (esbuild, zod, yaml) should leave the files in
+  `dist/` byte-identical, or explain why not.
 - **Biome formats and lints** `src/`, `tests/` and `scripts/` (2 spaces, 120 columns; it doesn't format HTML or
   YAML, but does lint `index.html`). Run `npm run format` before committing. The whole codebase was reformatted in
   one commit listed in `.git-blame-ignore-revs`; run `git config blame.ignoreRevsFile .git-blame-ignore-revs` once

@@ -36,12 +36,12 @@
         "owner": [789, 3040.55]
       },
       "single-senior-working-pension": {
-        "renter": [9669, 39731.55],
-        "owner": [9669, 41531.55]
+        "renter": [9669, 39729.08],
+        "owner": [9669, 41529.08]
       },
       "mfj-senior-working": {
-        "renter": [2668, 12131.34],
-        "owner": [2668, 13931.34]
+        "renter": [2668, 12140.75],
+        "owner": [2668, 13940.75]
       }
     },
     "blind": 10628.72,

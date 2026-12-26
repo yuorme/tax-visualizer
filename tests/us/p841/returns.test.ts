@@ -230,7 +230,7 @@ test("OR standard and disability", () => {
     adult.legallyBlind = true;
     delete adult.orSevereDisability;
   }
-  gap(s, /orSevereDisability/);
+  assert.equal(result(s).credit("or-severe-disability-credit-v1"), 0);
   a.orSevereDisability = true;
   b.orSevereDisability = false;
   assert.equal(base(s).deduction, or.boxes[3]);

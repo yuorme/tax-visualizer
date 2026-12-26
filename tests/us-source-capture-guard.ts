@@ -94,19 +94,22 @@ function assertBuildEntries(build: string, canada: string) {
   const app = javascript(buildScript, build);
   const canadaConfig = javascript(canadaBuild, canada);
 
-  // The main page and country workers are explicit files. Fail closed if a glob or directory walk selects them.
+  // The page, the US script and Canada's worker are explicit files. Fail closed if a glob or directory walk selects them.
   const srcEntry = /^"src\/(?:[\w-]+\/)*[\w-]+\.[cm]?tsx?"$/;
   const entries = [...app.matchAll(/\bawait bundle\(\s*([^,]+),/g)].map(([, entry]) => entry.trim());
-  assert.equal(entries.length, 2, "Expected one page bundle and one worker bundle");
+  assert.equal(entries.length, 3, "Expected a worker bundle, the US script and the page bundle");
   assert.equal(entries[0], "country.workerEntry", "Expected the country worker entry");
-  assert.match(entries[1], srcEntry, "Page entry must be a literal file under src/");
-  for (const [file, code] of [
-    [buildScript, app],
-    [canadaBuild, canadaConfig],
-  ]) {
+  assert.match(entries[1], srcEntry, "US script entry must be a literal file under src/");
+  assert.match(entries[2], srcEntry, "Page entry must be a literal file under src/");
+  // The US script is its own worker, so only Canada declares one.
+  for (const [file, code, count] of [
+    [buildScript, app, 0],
+    [canadaBuild, canadaConfig, 1],
+  ] as const) {
     const workers = [...code.matchAll(/\bworkerEntry:\s*([^,\n]+)/g)].map(([, entry]) => entry.trim());
-    assert.equal(workers.length, 1, `${file} must declare one worker entry`);
-    assert.match(workers[0], srcEntry, `${file} worker entry must be a literal file under src/`);
+    assert.equal(workers.length, count, `${file} must declare ${count} worker entries`);
+    for (const worker of workers)
+      assert.match(worker, srcEntry, `${file} worker entry must be a literal file under src/`);
     assert.doesNotMatch(code, /\bdocs[\\/]|["'`]docs["'`]/, `${file} cannot use documentation as a build input`);
   }
   assert.deepEqual(
@@ -174,6 +177,12 @@ test("the guard rejects a build entry selected by a recursive glob", () => {
   assert.throws(
     () => assertBuildEntries(mutated, fs.readFileSync(path.join(root, canadaBuild), "utf8")),
     /Page entry must be a literal file under src/,
+  );
+  const script = build.replace('"src/us/ui/script.ts"', 'fs.globSync("**/p658-page.ts", { cwd: root })[0]');
+  assert.notEqual(script, build);
+  assert.throws(
+    () => assertBuildEntries(script, fs.readFileSync(path.join(root, canadaBuild), "utf8")),
+    /US script entry must be a literal file under src/,
   );
 });
 

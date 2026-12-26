@@ -105,8 +105,9 @@ four on Complex PRs (#934 and #938) and two on generated-evidence PRs (#919 and 
    apart. Against: `I#N` does not autolink on GitHub, so the rule covers reports to the user only.
 
 The user dropped a proposed research-pairing change (one reviewer each on #934 and #938, no missed defect) and
-restated pair staffing in [AGENTS.md](../../AGENTS.md#models-and-effort): Sol xhigh + Astra high, and a single
-Sol high reviewer for Normal. At the user's request, reviewers now weigh evidence for and against each process change
+restated pair staffing in the [then-current rules](https://github.com/yuorme/tax-visualizer/blob/057b8196b29062b9b82356918506b2ab0de68c66/AGENTS.md#L85-L86).
+The pair used Sol xhigh and Astra high. A single Sol high reviewer covered Normal work.
+At the user's request, reviewers now weigh evidence for and against each process change
 ([reviewer.md](../agents/reviewer.md)).
 
 [883]: https://github.com/yuorme/tax-visualizer/actions/runs/49836490609

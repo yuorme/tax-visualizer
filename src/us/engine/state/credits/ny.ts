@@ -19,6 +19,11 @@ import type { CreditInput, CreditRegistry } from "./types.ts";
 
 const monthsPerYear = 12;
 
+export function nyPropertyIncome(agi: number, params: Fields) {
+  const income = Math.max(0, Math.round(agi));
+  return income > number(params, "agi-maximum", "USD/year") ? undefined : income;
+}
+
 /** IT-214 supplies both the refundable income-tax credit and the owner's IT-196 line 6 reduction. */
 export function newYorkPropertyCredit(
   input: Pick<CreditInput, "federal" | "quantities" | "jurisdictionInputs" | "filingUnit">,
@@ -28,8 +33,8 @@ export function newYorkPropertyCredit(
   const rental = resident && input.quantities.tenure === "renter";
   if (rental && input.filingUnit.nyTaxableRental === false) return { amount: 0 };
   if (resident && input.filingUnit.adults.some(federallyClaimable)) return { amount: 0 };
-  const income = Math.max(0, Math.round(federalLines(input).adjustedGrossIncome));
-  if (income > number(params, "agi-maximum", "USD/year")) return { amount: 0 };
+  const income = nyPropertyIncome(federalLines(input).adjustedGrossIncome, params);
+  if (income === undefined) return { amount: 0 };
   const unit = input.filingUnit;
   const minimum = number(params, "same-residence-minimum-months", "months");
   const maximum = number(params, "property-value-maximum", "USD");

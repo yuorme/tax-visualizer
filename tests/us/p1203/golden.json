@@ -1,0 +1,442 @@
+{
+  "weights": {
+    "statePopulation2025": 4273586,
+    "portlandPopulation2025": 635109,
+    "eugenePopulation2025": 178618,
+    "portlandShare": 0.14861266393141498,
+    "eugeneShare": 0.04179581269687798
+  },
+  "boundaries": [
+    {
+      "id": "single-arts-19999",
+      "status": "single",
+      "taxableIncome": 19999,
+      "ages": [40],
+      "dependents": 0,
+      "workers": [[25000, 23328]],
+      "portlandBill": 0,
+      "eugeneBill": 0
+    },
+    {
+      "id": "single-arts-20000",
+      "status": "single",
+      "taxableIncome": 20000,
+      "ages": [40],
+      "dependents": 0,
+      "workers": [[25000, 23328]],
+      "portlandBill": 0,
+      "eugeneBill": 0
+    },
+    {
+      "id": "single-arts-20001",
+      "status": "single",
+      "taxableIncome": 20001,
+      "ages": [40],
+      "dependents": 0,
+      "workers": [[25000, 23328]],
+      "portlandBill": 50,
+      "eugeneBill": 0
+    },
+    {
+      "id": "mfs-arts-20000",
+      "status": "married-filing-separately",
+      "taxableIncome": 20000,
+      "ages": [40],
+      "dependents": 0,
+      "workers": [[25000, 23328]],
+      "portlandBill": 0,
+      "eugeneBill": 0
+    },
+    {
+      "id": "mfs-arts-20001",
+      "status": "married-filing-separately",
+      "taxableIncome": 20001,
+      "ages": [40],
+      "dependents": 0,
+      "workers": [[25000, 23328]],
+      "portlandBill": 50,
+      "eugeneBill": 0
+    },
+    {
+      "id": "single-dep1-25679",
+      "status": "single",
+      "taxableIncome": 25679,
+      "ages": [40],
+      "dependents": 1,
+      "workers": [[30000, 28328]],
+      "portlandBill": 0,
+      "eugeneBill": 0
+    },
+    {
+      "id": "single-dep1-25680",
+      "status": "single",
+      "taxableIncome": 25680,
+      "ages": [40],
+      "dependents": 1,
+      "workers": [[30000, 28328]],
+      "portlandBill": 0,
+      "eugeneBill": 0
+    },
+    {
+      "id": "single-dep1-25681",
+      "status": "single",
+      "taxableIncome": 25681,
+      "ages": [40],
+      "dependents": 1,
+      "workers": [[30000, 28328]],
+      "portlandBill": 50,
+      "eugeneBill": 0
+    },
+    {
+      "id": "mfj-1earner-39999",
+      "status": "married-filing-jointly",
+      "taxableIncome": 39999,
+      "ages": [40, 40],
+      "dependents": 0,
+      "workers": [[50000, 42529], [0, 0]],
+      "portlandBill": 0,
+      "eugeneBill": 187.1276
+    },
+    {
+      "id": "mfj-1earner-40000",
+      "status": "married-filing-jointly",
+      "taxableIncome": 40000,
+      "ages": [40, 40],
+      "dependents": 0,
+      "workers": [[50000, 42529], [0, 0]],
+      "portlandBill": 0,
+      "eugeneBill": 187.1276
+    },
+    {
+      "id": "mfj-1earner-40001",
+      "status": "married-filing-jointly",
+      "taxableIncome": 40001,
+      "ages": [40, 40],
+      "dependents": 0,
+      "workers": [[50000, 42529], [0, 0]],
+      "portlandBill": 100,
+      "eugeneBill": 187.1276
+    },
+    {
+      "id": "mfj-2earner-dep2-45680",
+      "status": "married-filing-jointly",
+      "taxableIncome": 45680,
+      "ages": [40, 40],
+      "dependents": 2,
+      "workers": [[40000, 32529], [20000, 20000]],
+      "portlandBill": 0,
+      "eugeneBill": 143.1276
+    },
+    {
+      "id": "mfj-2earner-dep2-45681",
+      "status": "married-filing-jointly",
+      "taxableIncome": 45681,
+      "ages": [40, 40],
+      "dependents": 2,
+      "workers": [[40000, 32529], [20000, 20000]],
+      "portlandBill": 100,
+      "eugeneBill": 143.1276
+    },
+    {
+      "id": "hoh-dep1-42839",
+      "status": "head-of-household",
+      "taxableIncome": 42839,
+      "ages": [40],
+      "dependents": 1,
+      "workers": [[55000, 47529]],
+      "portlandBill": 0,
+      "eugeneBill": 209.1276
+    },
+    {
+      "id": "hoh-dep1-42840",
+      "status": "head-of-household",
+      "taxableIncome": 42840,
+      "ages": [40],
+      "dependents": 1,
+      "workers": [[55000, 47529]],
+      "portlandBill": 0,
+      "eugeneBill": 209.1276
+    },
+    {
+      "id": "hoh-dep1-42841",
+      "status": "head-of-household",
+      "taxableIncome": 42841,
+      "ages": [40],
+      "dependents": 1,
+      "workers": [[55000, 47529]],
+      "portlandBill": 50,
+      "eugeneBill": 209.1276
+    },
+    {
+      "id": "single-age17",
+      "status": "single",
+      "taxableIncome": 50000,
+      "ages": [17],
+      "dependents": 0,
+      "workers": [[60000, 58328]],
+      "portlandBill": 0,
+      "eugeneBill": 256.6432
+    },
+    {
+      "id": "mfj-one-minor",
+      "status": "married-filing-jointly",
+      "taxableIncome": 80000,
+      "ages": [18, 17],
+      "dependents": 0,
+      "workers": [[100000, 92529], [0, 0]],
+      "portlandBill": 50,
+      "eugeneBill": 407.1276
+    },
+    {
+      "id": "eugene-h1-31303",
+      "status": "single",
+      "taxableIncome": 19000,
+      "ages": [40],
+      "dependents": 0,
+      "workers": [[31303, 29631]],
+      "portlandBill": 0,
+      "eugeneBill": 0
+    },
+    {
+      "id": "eugene-h1-31304",
+      "status": "single",
+      "taxableIncome": 19000,
+      "ages": [40],
+      "dependents": 0,
+      "workers": [[31304, 29632]],
+      "portlandBill": 0,
+      "eugeneBill": 0
+    },
+    {
+      "id": "eugene-h1-31305",
+      "status": "single",
+      "taxableIncome": 19000,
+      "ages": [40],
+      "dependents": 0,
+      "workers": [[31305, 29633]],
+      "portlandBill": 0,
+      "eugeneBill": 65.1926
+    },
+    {
+      "id": "eugene-h2-32343",
+      "status": "single",
+      "taxableIncome": 19000,
+      "ages": [40],
+      "dependents": 0,
+      "workers": [[32343, 30671]],
+      "portlandBill": 0,
+      "eugeneBill": 67.4762
+    },
+    {
+      "id": "eugene-h2-32344",
+      "status": "single",
+      "taxableIncome": 19000,
+      "ages": [40],
+      "dependents": 0,
+      "workers": [[32344, 30672]],
+      "portlandBill": 0,
+      "eugeneBill": 67.4784
+    },
+    {
+      "id": "eugene-h2-32345",
+      "status": "single",
+      "taxableIncome": 19000,
+      "ages": [40],
+      "dependents": 0,
+      "workers": [[32345, 30673]],
+      "portlandBill": 0,
+      "eugeneBill": 134.9612
+    },
+    {
+      "id": "eugene-pretax-gross-above-subject-below",
+      "status": "single",
+      "taxableIncome": 19000,
+      "ages": [40],
+      "dependents": 0,
+      "workers": [[33000, 25000]],
+      "portlandBill": 0,
+      "eugeneBill": 110
+    },
+    {
+      "id": "eugene-two-earner-mixed",
+      "status": "married-filing-jointly",
+      "taxableIncome": 40000,
+      "ages": [40, 40],
+      "dependents": 0,
+      "workers": [[60000, 52529], [32000, 32000]],
+      "portlandBill": 0,
+      "eugeneBill": 301.5276
+    },
+    {
+      "id": "zero-wages",
+      "status": "single",
+      "taxableIncome": 0,
+      "ages": [40],
+      "dependents": 0,
+      "workers": [[0, 0]],
+      "portlandBill": 0,
+      "eugeneBill": 0
+    }
+  ],
+  "step0": [
+    {
+      "id": "single-15k-renter",
+      "status": "single",
+      "wages": [15000],
+      "tenure": "renter",
+      "beforeCity": 4.2447,
+      "afterCity": 0,
+      "beforeNet": 1168.63,
+      "afterNet": 1164.39
+    },
+    {
+      "id": "mfj-15k-15k-renter",
+      "status": "married-filing-jointly",
+      "wages": [15000, 15000],
+      "tenure": "renter",
+      "beforeCity": 8.4893,
+      "afterCity": 0,
+      "beforeNet": 2423.66,
+      "afterNet": 2415.17
+    },
+    {
+      "id": "single-300k-renter",
+      "status": "single",
+      "wages": [300000],
+      "tenure": "renter",
+      "beforeCity": 84.893,
+      "afterCity": 62.2936,
+      "beforeNet": 109731.47,
+      "afterNet": 109716.78
+    },
+    {
+      "id": "single-1m-renter",
+      "status": "single",
+      "wages": [1000000],
+      "tenure": "renter",
+      "beforeCity": 282.9767,
+      "afterCity": 191.0247,
+      "beforeNet": 459276.26,
+      "afterNet": 459193.07
+    },
+    {
+      "id": "mfj-1m-renter",
+      "status": "married-filing-jointly",
+      "wages": [500000, 500000],
+      "tenure": "renter",
+      "beforeCity": 282.9767,
+      "afterCity": 197.3889,
+      "beforeNet": 426367.88,
+      "afterNet": 426290.66
+    }
+  ],
+  "unanswered": [
+    {
+      "id": "single-100k-blank-bill",
+      "status": "single",
+      "ages": [68],
+      "wages": [100000],
+      "city": 18.390158,
+      "subtotal": 8387.110158,
+      "answers": [
+        { "bill": 0, "city": 25.820791, "total": 27172.540791 },
+        { "bill": 100000, "city": 25.820791, "total": 119269.540791 }
+      ]
+    },
+    {
+      "id": "joint-55k-blank-relief-and-disability",
+      "status": "married-filing-jointly",
+      "ages": [68, 68],
+      "wages": [55000, 0],
+      "bill": 15000,
+      "relief": false,
+      "blankDisability": true,
+      "city": 10.114587,
+      "subtotal": 19621.334587,
+      "answers": [
+        { "bill": 0, "city": 24.975853, "total": 8287.195853 },
+        { "bill": 15000, "city": 10.114587, "total": 22643.334587 }
+      ]
+    },
+    {
+      "id": "joint-55k-blank-medical-and-disability",
+      "status": "married-filing-jointly",
+      "ages": [70, 67],
+      "wages": [55000, 0],
+      "bill": 13221,
+      "relief": true,
+      "medical": 1000,
+      "blankDisability": true,
+      "city": 10.114587,
+      "subtotal": 17842.334587,
+      "answers": [
+        { "bill": 13221, "shares": [1000, 0], "disabled": false, "city": 24.975853, "total": 20946.195853 },
+        { "bill": 13221, "shares": [500, 500], "disabled": false, "city": 24.975853, "total": 20946.195853 },
+        { "bill": 13221, "shares": [0, 1000], "disabled": true, "city": 24.975853, "total": 20683.195853 }
+      ]
+    },
+    {
+      "id": "single-24k-blank-bill",
+      "status": "single",
+      "ages": [68],
+      "wages": [24000],
+      "city": 0,
+      "subtotal": 2022.72,
+      "answers": [{ "bill": 0, "city": 0, "total": 3181.72 }]
+    }
+  ],
+  "payments": [
+    {
+      "id": "single-31619-portland-only-in-payment",
+      "wages": 31619,
+      "bill": 10000,
+      "mortgage": 0,
+      "localPayment": 10.338025,
+      "payment": 1320.338025,
+      "oregonTaxable": 19994,
+      "federal": 1615,
+      "oregon": 1168,
+      "city": 2.907392,
+      "total": 15444.813892
+    },
+    {
+      "id": "single-30001-under-limit-after-federal-subtraction",
+      "wages": 30001,
+      "bill": 9000,
+      "mortgage": 0,
+      "localPayment": 0,
+      "payment": 1256,
+      "oregonTaxable": 19578,
+      "federal": 1423,
+      "oregon": 1132,
+      "city": 0,
+      "total": 14078.8035
+    },
+    {
+      "id": "single-120k-itemizer-at-table-row",
+      "wages": 120000,
+      "bill": 6000,
+      "mortgage": 19974,
+      "localPayment": 29.498822,
+      "payment": 8776.498822,
+      "oregonTaxable": 85247,
+      "federal": 13462,
+      "oregon": 7141,
+      "city": 29.498822,
+      "total": 36671.218822
+    }
+  ],
+  "openShares": {
+    "status": "married-filing-jointly",
+    "ages": [70, 67],
+    "wages": [96000, 0],
+    "bill": 40400,
+    "premium": 3000,
+    "city": 17.654551,
+    "subtotal": 48452.374551,
+    "answers": [
+      { "shares": [1500, 1500], "oregonTaxable": 48061, "city": 32.515818, "total": 56247.235818 },
+      { "shares": [15000, 15000], "oregonTaxable": 27917, "city": 17.654551, "total": 51814.374551 }
+    ]
+  }
+}

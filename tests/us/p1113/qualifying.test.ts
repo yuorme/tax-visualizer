@@ -51,7 +51,7 @@ test("every existing launch link and device save still loads", () => {
         const saved = JSON.parse(JSON.stringify(s));
         assert.deepEqual(restoreUsScenario(saved), saved);
         assert.deepEqual(
-          readCountryScenario(usScenarioHash(s), () => null),
+          readCountryScenario(usScenarioHash(s), () => null, readUsDraft),
           { country: "US", state: saved },
         );
         count++;
@@ -87,10 +87,14 @@ for (const [state, bill, share, region] of [
       assert.equal(readUsDraft(new URLSearchParams(hash.slice(1))), null);
       // Like any unknown key on main, route to clean defaults, never a device draft.
       assert.deepEqual(
-        readCountryScenario(hash, fragment => {
-          assert.equal(fragment, "#s=1");
-          return {};
-        }),
+        readCountryScenario(
+          hash,
+          fragment => {
+            assert.equal(fragment, "#s=1");
+            return {};
+          },
+          readUsDraft,
+        ),
         { country: "CA", state: {} },
       );
     }

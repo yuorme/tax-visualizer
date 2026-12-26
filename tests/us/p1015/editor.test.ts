@@ -29,10 +29,10 @@ function restore(s: UsScenario) {
   return wholeDollarScenario(draft);
 }
 
-// Signed totals before WBF from the independent worksheet in docs/verification/2026/us/p1015.md.
+// Signed totals before WBF from the independent worksheets in p1015.md and p1203-or.md.
 for (const [tenure, subtotal] of [
-  ["owner", 20299.9374],
-  ["renter", 16241.0234],
+  ["owner", 20303.5172],
+  ["renter", 16244.6032],
 ] as const) {
   for (const baker of [false, true]) {
     test(`Oregon Household WBF edits, ${tenure}, ${baker ? "Baker" : "statewide"}`, () => {
@@ -54,7 +54,7 @@ for (const [tenure, subtotal] of [
         assert.ok(line);
         assert.equal(tax.eligibleForRanking, true);
         assert.equal(chart[0].total, tax.netYearlyTax);
-        const before = subtotal - (baker ? 28.2977 : 0);
+        const before = subtotal - (baker ? 31.8775 : 0);
         assert.equal(line.status, "estimated");
         assert.equal(line.amount, expected);
         assert.equal(

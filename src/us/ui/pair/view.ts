@@ -1,9 +1,9 @@
 // P12: the California–province card under the US editor. It reads the editor's household, asks the US worker for
 // the P11 pair and shows both native results, the matched difference and the separate health cost.
 import workerSource from "virtual:us/worker";
-import { years } from "../../../canada/browser.ts";
 import { CalculationClient } from "../../../ui/calculation-client.ts";
 import type { UsScenario } from "../../contracts/household.ts";
+import { shell } from "../shell.ts";
 import type { PairAnswer, PairReply, PairRequest } from "./estimate.ts";
 import { type PairCell, type PairModel, pairModel } from "./model.ts";
 import css from "./pair.css" with { type: "text" };
@@ -106,7 +106,8 @@ function healthTable(model: PairModel) {
 }
 
 /** Mounts after the editor's result card and follows its committed household. */
-export function pairView(root: HTMLElement) {
+/** `landed` resolves once no press or tap on the page is under way. */
+export function pairView(root: HTMLElement, landed: () => Promise<void>) {
   root.innerHTML = `<style>${css}</style><div class="lbl-row"><h2 id="us-pair-title">California and a province</h2></div>
     <div class="cp-controls">
       <label>Province <select id="us-pair-province"></select></label>
@@ -167,7 +168,7 @@ export function pairView(root: HTMLElement) {
       outside(profile.reasons);
       return;
     }
-    const year = years[profile.scenario.year];
+    const year = shell().canadaYear(profile.scenario.year);
     if (!year) {
       result.textContent = `No ${profile.scenario.year} Canadian data is installed.`;
       return;
@@ -181,6 +182,7 @@ export function pairView(root: HTMLElement) {
         otherDependentCreditEligible: d.otherDependentCreditEligible,
       }));
       const answer = await calculator.calculate({ pair: profile.scenario, canada, childCredits });
+      await landed();
       if (answer && current === generation) {
         if (answer.status === "outside") outside(answer.reasons);
         else {
