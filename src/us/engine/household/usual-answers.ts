@@ -3,6 +3,7 @@ import type { Jurisdiction } from "../../contracts/values.ts";
 import type { JurisdictionData } from "../../data/schema.ts";
 import { number } from "../federal/parameters.ts";
 import type { HouseholdJurisdictionResult } from "../household.ts";
+import { dependentQuestions } from "./dependent-answers.ts";
 
 type Adult = FilingUnit["adults"][number];
 type Result = Omit<HouseholdJurisdictionResult, "healthCost">;
@@ -71,6 +72,7 @@ function household<K extends keyof FilingUnit>(
 // #1153. A coverage path is the authority for whether the question matters.
 // Do not infer eligibility from a second set of tax thresholds in this table.
 const questions = [
+  ...dependentQuestions,
   adult(
     "US-VA",
     "vaDisabilityIncome",

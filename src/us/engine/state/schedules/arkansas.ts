@@ -1,4 +1,5 @@
 import type { FilingUnit } from "../../../contracts/household.ts";
+import { assumeArkansasClaim } from "../../household/dependent-answers.ts";
 import { number, type Program, requiredTable, rows, ScheduleGap } from "./parameters.ts";
 import type { ScheduleInput } from "./worksheets.ts";
 
@@ -7,15 +8,17 @@ type Dependent = FilingUnit["dependents"][number];
 // AR1000F line 7B. Federal CTC/ODC flags attest to the claim and ordinary support/income facts.
 function line7BClaim(person: Dependent): boolean | string {
   if (!person.childTaxCreditQualifyingChild && !person.otherDependentCreditEligible) return false;
+  const assumed = assumeArkansasClaim in person;
   if (person.monthsInHome < 12) {
     if (person.relationship === "foster-child") {
       if (person.age > 0) return false;
-      return "Arkansas needs the foster newborn's residence since birth";
+      if (!assumed) return "Arkansas needs the foster newborn's residence since birth";
     }
     // For a claimed non-newborn coded `other` at 7–11 months, assume an Arkansas-qualifying relationship.
-    if (person.relationship === "other" && (person.age === 0 || person.monthsInHome <= 6))
+    if (!assumed && person.relationship === "other" && (person.age === 0 || person.monthsInHome <= 6))
       return "Arkansas needs the specific relationship or full-year household membership";
   }
+  if (assumed) return person.eligibleSsn;
   if (!person.eligibleSsn)
     return "Arkansas line 7B identification and foreign-dependent eligibility are unresolved for this ITIN claim";
   return true;
