@@ -106,6 +106,8 @@ export interface TopicField {
   // Explicit input and effective engine value can differ, e.g. a payroll reduction capped at wages.
   entry: string;
   effective: string;
+  /** Formatted amount used in the total. Null means no amount is available to name. */
+  resolved?: string | null;
   hint?: string;
   choices?: [string, string][];
   emptyChoice?: string;
@@ -556,6 +558,7 @@ export function fieldsFor(
       entered: entry !== undefined,
       entry: entry === undefined ? prefill : display(entry),
       effective: resolved && resolved.status !== "available" ? resolved.reason : prefill,
+      resolved: resolved && (prefill || null),
       hint: [help, source].filter(Boolean).join(" "),
       set(raw) {
         if (raw === "") return write(undefined);
@@ -1001,6 +1004,7 @@ export function fieldsFor(
         const field = fields.find(f => f.id === `${kind}EffectivePercentOfGross`);
         if (!field) continue;
         field.entry = "";
+        field.resolved = bill.amount === undefined ? null : usd(bill.amount);
         field.effective = bill.amount === undefined ? "Unavailable" : `Estimated tax ${usd(bill.amount)}`;
         const explanation = bill.amount === undefined ? bill.reason : bill.assumption;
         field.hint = `${explanation} Enter a percentage of household gross wages to replace this estimate.`;
@@ -1011,9 +1015,13 @@ export function fieldsFor(
         const city = fields[fields.length - 1];
         const fee = home?.tax.lines.find(line => line.id === "city-income");
         if (fee?.amount !== undefined) {
+          city.resolved = usd(fee.amount);
           city.effective = `Municipal service fee ${usd(fee.amount)}`;
           for (const source of fee.evidence) city.hint += ` ${evidenceText(source, estimate?.sources ?? {})}`;
-        } else if (fee) city.effective = fee.reason;
+        } else if (fee) {
+          city.resolved = null;
+          city.effective = fee.reason;
+        }
       }
       if (s.home === "US-PA" && s.homeOverrides?.cityEffectivePercentOfGross !== undefined) {
         scoped(
