@@ -96,7 +96,13 @@ export const riProperty: CreditComponentDefinition = {
     // RI-1040H page 3 adds the rented-land equivalent only to line 2.
     const land = owner ? riLandEquivalent(u, p) : 0;
     const limit = decimalSum(paid, land);
-    if (owner && entered !== undefined && (entered > limit || entered < land))
+    // Home accepts whole dollars even when the estimated bill includes cents.
+    const roundedEstimate =
+      j.visitorDefaults &&
+      j.annualOwnerTax.status === "available" &&
+      j.annualOwnerTax.origin === "Default" &&
+      entered === Math.round(limit);
+    if (owner && entered !== undefined && ((entered > limit && !roundedEstimate) || entered < land))
       throw new CoverageError(
         "riEligibleTax",
         "Check RI-1040H line 2 against the property bill and qualifying land rent",

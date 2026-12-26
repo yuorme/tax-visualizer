@@ -19,6 +19,42 @@ import type { FederalTopicLimits, TopicEstimate } from "./estimate.ts";
 import { evidenceText } from "./evidence.ts";
 import type { Topic, TopicView } from "./view.ts";
 
+// These payments can reduce the year's cost without appearing on the assessor's bill.
+const separateRelief: Partial<Record<UsScenario["home"], string>> = {
+  "US-AZ": "Form 140PTC refund",
+  "US-CT": "Schedule 3 property tax credit",
+  "US-IL": "Schedule ICR property tax credit",
+  "US-KS": "Homestead, SAFESR or property tax freeze refund",
+  "US-MA": "Senior Circuit Breaker credit",
+  "US-ME": "Property Tax Fairness Credit",
+  "US-MI": "Homestead Property Tax Credit",
+  "US-MN": "M1PR homestead refund",
+  "US-MO": "Missouri Property Tax Credit",
+  "US-MT": "Form 2EC elderly homeowner credit",
+  "US-NE": "Form PTC community college credit",
+  "US-NH": "DP-8 property tax relief",
+  "US-NJ": "ANCHOR, Senior Freeze or Stay NJ payment",
+  "US-NM": "PIT-RC county or senior rebate",
+  "US-NY": "IT-214 real property tax credit",
+  "US-OK": "Form 538-H refund",
+  "US-PA": "PA-1000 rebate",
+  "US-RI": "RI-1040H property tax relief",
+  "US-WI": "school property tax or homestead credit",
+  "US-WV": "senior citizens or homestead excess property tax credit",
+  "US-WY": "Wyoming property tax refund",
+};
+
+// Only these refunds can be included in the entered amount instead of calculated
+// on the return. The Home tests compare gross and net bills for every program.
+function reliefHint(home: UsScenario["home"], payment: string) {
+  const assessor = "On the bill only means the assessor’s reductions are included. ";
+  if (["US-MN", "US-NJ", "US-NM", "US-WY"].includes(home))
+    return `${assessor}We calculate the separately paid ${payment}. Choose Yes if you already took that off too. Choose No for a bill before any reductions.`;
+  const before = `Enter the bill before the ${payment}. We calculate it separately. If you subtracted it, add it back.`;
+  if (home === "US-WI") return `${assessor}${before}`;
+  return `${assessor}${before} Choose No for a bill before assessor reductions.`;
+}
+
 export class FieldError extends Error {
   readonly fieldId: string;
   constructor(fieldId: string, message: string) {
@@ -446,7 +482,13 @@ export function fieldsFor(
   function disclosedFields() {
     for (const answer of assumed) {
       const field = fields.find(f => f.id === answer.control);
-      if (!field || field.entered) continue;
+      if (!field || answer.control === "relief") continue;
+      if (field.entered) {
+        // Entering gross rent still leaves Maine's utility deduction estimated.
+        if (answer.control === "monthlyQualifyingRent" && answer.label === "Monthly gross rent (USD)")
+          field.hint = `${answer.note} ${field.hint}`;
+        continue;
+      }
       field.effective = `${answer.effective} assumed`;
       field.hint = [answer.note, field.hint].filter(Boolean).join(" ");
     }
@@ -561,8 +603,6 @@ export function fieldsFor(
         if (n !== undefined) {
           s.homeOverrides ??= { home: s.home, year: s.year };
           if (key === "annualPropertyBill" && n !== s.homeOverrides.annualPropertyBill) {
-            // Line 18a uses the tax billed before the county rebate. Keep an explicit net bill.
-            if (nmBeforeRebate) s.homeOverrides.propertyReliefAlreadyIncluded ??= false;
             delete s.homeOverrides.njEmbeddedRelief;
             delete s.homeOverrides.wvSctcTax;
             delete s.homeOverrides.inLakeResidentialCreditClaimed;
@@ -1717,7 +1757,7 @@ export function fieldsFor(
           ? `2026 senior launch example (#794). ${ownerDescription(parcel)}`
           : "") +
           (s.home === "US-CT"
-            ? " Enter the final bill after all property tax relief, including the Connecticut Circuit Breaker credit, local freezes and any personal exemptions or abatements. Choose Yes for relief included. Use the amount before the Schedule 3 income tax credit. Enter any prior renter grant separately."
+            ? " Enter the final bill after all property tax relief, including the Connecticut Circuit Breaker credit, local freezes and any personal exemptions or abatements. Use the amount before the Schedule 3 income tax credit. Enter any prior renter grant separately."
             : s.home === "US-WI"
               ? " Enter the “Net Property Tax” on your December bill, after the school levy, First Dollar and Lottery and Gaming credits. Exclude special assessments and charges. Subtract any Lottery and Gaming credit received separately once."
               : "") +
@@ -1796,52 +1836,54 @@ export function fieldsFor(
           );
         // A saved Wisconsin gross bill stays gross until the owner corrects or clears it.
         const reliefChoices: [string, string][] = [["true", "Yes"]];
+        const included = o.propertyReliefAlreadyIncluded ?? inputs?.propertyReliefAlreadyIncluded ?? true;
+        const separate = separateRelief[s.home];
         if (s.home !== "US-WI") reliefChoices.push(["false", "No"]);
         else if (o.propertyReliefAlreadyIncluded === false) reliefChoices.push(["false", "No (saved)"]);
         choice(
           "relief",
           "Property relief included in bill",
           o.propertyReliefAlreadyIncluded?.toString(),
-          (o.propertyReliefAlreadyIncluded ?? inputs?.propertyReliefAlreadyIncluded ?? true) ? "Yes" : "No",
+          separate ? "On the bill only" : "Yes",
           reliefChoices,
           v => {
-            if (v === "" && !nmBeforeRebate) {
+            if (v === "") {
               if (s.home === "US-WI" && o.propertyReliefAlreadyIncluded === false) delete o.annualPropertyBill;
               delete o.propertyReliefAlreadyIncluded;
             } else o.propertyReliefAlreadyIncluded = v === "true";
             if (v === "false") delete o.njEmbeddedRelief;
           },
-          (nmBeforeRebate
-            ? "Choose No for the tax billed before the PIT-RC county rebate. Choose Yes only if the amount already reflects the rebate."
-            : s.home === "US-CT"
-              ? "Choose Yes for the final bill after all property tax relief, including the Circuit Breaker credit, local freezes and personal exemptions or abatements. The estimate treats this amount as paid and does not subtract bill relief again."
-              : s.home === "US-WI"
-                ? o.propertyReliefAlreadyIncluded === false
-                  ? `Your saved bill is before credits. Enter the Net Property Tax from your December bill and choose Yes. Until then, we use this bill only if possible annual totals differ by at most $${materiality.annualTaxUsd}.`
-                  : "Use the Net Property Tax from your December bill. It already includes assessor credits."
-                : "An actual bill is assumed to include property relief. Choose No if eligible relief still needs to be applied.") +
+          (s.home === "US-WI" && o.propertyReliefAlreadyIncluded === false
+            ? "Your saved bill is before assessor credits. We assume $0 in additional credits. Enter the Net Property Tax from your December bill. "
+            : "") +
+            (separate
+              ? reliefHint(s.home, separate)
+              : "Choose Yes if your bill already includes the assessor’s exemptions and credits. Choose No for a bill before those reductions.") +
+            (s.home === "US-CT"
+              ? " Use the final bill after all local relief, including the Circuit Breaker, freezes and personal exemptions or abatements."
+              : "") +
+            (s.home === "US-NJ" ? " Enter any ANCHOR or Stay NJ amount included." : "") +
+            (s.home === "US-MT" && parcel
+              ? ` PTAP can reduce even a gross bill of $${materiality.annualTaxUsd} or less.`
+              : "") +
             (s.home === "US-NE"
-              ? ` Enter the net bill after Form 458. A gross bill is treated as paid without relief only if the combined annual tax range after deductions is at most $${materiality.annualTaxUsd}.`
+              ? " Enter the net bill after Form 458. For a gross bill we estimate the credits before counting the amount paid."
               : "") +
             (s.home === "US-KS"
-              ? " The estimate assumes general tax was paid timely when the possible refund difference is immaterial. Exclude specials from the eligible payment."
+              ? " Enter any refund advance separately. We assume timely payment of general tax, excluding special assessments."
               : "") +
-            (["US-IN", "US-DE", "US-MD", "US-GA", "US-NC", "US-SC", "US-VA", "US-WV"].includes(s.home)
-              ? ` We use the gross bill only when the annual tax range including pension and deduction effects is at most $${materiality.annualTaxUsd}. Otherwise enter the bill after relief.`
-              : s.home === "US-DC"
-                ? ` A gross bill of $${materiality.annualTaxUsd} or less is used as the net bill if the combined uncertainty stays within that limit.`
-                : "") +
-            (s.home === "US-MN"
-              ? " Enter the net bill after any M1PR refund. A deferral loan does not reduce tax."
+            (s.home === "US-DC"
+              ? ` A gross bill of $${materiality.annualTaxUsd} or less is used as the net bill if the combined uncertainty stays within that limit.`
               : "") +
+            (s.home === "US-MN" ? " A deferral loan does not reduce tax." : "") +
             (s.home === "US-CA" || s.home === "US-OR"
-              ? ` Enter the final bill after all exemptions and assessment limits. The estimate uses a gross bill without additional relief only if all missing facts together change annual tax by at most $${materiality.annualTaxUsd}.`
+              ? " Use the final bill after all exemptions and assessment limits."
               : "") +
-            (parcel && ["US-TX", "US-CO", "US-MT", "US-UT", "US-AZ", "US-ID", "US-NM"].includes(s.home)
+            (parcel && ["US-TX", "US-CO", "US-UT", "US-AZ", "US-ID", "US-NM"].includes(s.home)
               ? ` For a gross ${s.home === "US-TX" ? "Texas " : ""}bill of $${materiality.annualTaxUsd} or less, the estimate uses the entered bill with no additional relief.`
               : ""),
         );
-        if (s.home === "US-NJ" && o.propertyReliefAlreadyIncluded !== false)
+        if (s.home === "US-NJ" && included)
           numeric(
             "njEmbeddedRelief",
             "ANCHOR and Stay NJ included in bill (USD)",
@@ -1946,7 +1988,9 @@ export function fieldsFor(
       const example = s.filingUnit.adults.some(outsideWorkingAgeCoverage) && seniorResidenceExample(s.home)?.renter;
       numeric(
         "monthlyQualifyingRent",
-        "Monthly qualifying rent (USD)",
+        s.home === "US-ME" || view.destination === "US-ME"
+          ? "Monthly gross rent (USD)"
+          : "Monthly qualifying rent (USD)",
         "money",
         s.household.monthlyQualifyingRent,
         inputs?.dcLaunchLease ?? q?.monthlyQualifyingRent,
@@ -2452,7 +2496,7 @@ export function fieldsFor(
           v => setOptional(unit, "nmRebateCounty", v === "true" || v === "false" ? v === "true" : v || undefined),
           "Choose the county of your principal residence for PIT-RC line 18c. Blank uses the population-weighted statewide rebate." +
             (nmBeforeRebate
-              ? " For a bill before the PIT-RC rebate, leave property relief included in the bill set to No."
+              ? " For a bill before the PIT-RC rebate, leave property relief set to On the bill only."
               : s.home === "US-NM"
                 ? " Enter the tax after valuation relief and before PIT-RC rebates."
                 : ""),

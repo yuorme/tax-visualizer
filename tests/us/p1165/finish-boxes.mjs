@@ -781,14 +781,20 @@ const cases = {
     delete gap.nmComparisonPropertyBill;
     gap.filingUnit.adults[0].grossAnnualWages = 15000;
     await open(gap);
-    await total();
-    assert.match(await total(), /^\$[\d,]+$/);
+    // $1,147.50 payroll + $2,297.60 levy - $141.13 DP-8.
+    assert.equal(await total(), "$3,304");
     assert.match(await page.textContent("#us-basis"), /Typical senior’s home/);
-    // A personal bill replaces that home and leaves the DP-8 questions unanswered.
+    // Replacing only the levy keeps the Manchester assessment and DP-8 refund.
     gap.homeOverrides = { home: "US-NH", year: 2026, annualPropertyBill: 4000 };
     await open(gap);
-    await total();
-    assert.match(await page.textContent("#us-assumed-list"), /No relief without a town/);
+    assert.equal(await total(), "$5,006");
+    for (const [field, value] of [
+      ["nhDp8Town", "Manchester (estimated ratio 0.648)"],
+      ["nhDp8Assessment", "$160,000"],
+      ["nhDp8Share", "100%"],
+    ])
+      assert.equal(await page.textContent(`#us-assumed-list [data-control="us-topic-${field}"] b`), value);
+    assert.doesNotMatch(await page.textContent("#us-assumed-list"), /No relief without a town/);
     // Investment income needs return amounts that the city calculation cannot infer.
     gap.home = "US-MI";
     delete gap.homeOverrides;

@@ -1,6 +1,7 @@
-import type { UsScenario } from "../../contracts/household.ts";
+import { outsideWorkingAgeCoverage, type UsScenario } from "../../contracts/household.ts";
 import type { Evidence, Jurisdiction, ResolvedInput } from "../../contracts/values.ts";
 import type { NhDp8Town, UsYearData } from "../../data/schema.ts";
+import { seniorResidenceExample } from "../../data/senior-residences.ts";
 import { socialSecurityMaxTaxableRate } from "../../engine/federal/seniors.ts";
 import { disclosure } from "../../engine/household/senior-answers.ts";
 import { calculateHousehold, type HouseholdJurisdictionResult, type HouseholdOptions } from "../../engine/household.ts";
@@ -95,7 +96,13 @@ function nhDp8Question(
     result.incomeTax.gaps.some(g => g.path === "nh-low-moderate-property-relief");
   const entered =
     scenario.nhHomesteadRelief ?? (scenario.home === "US-NH" ? scenario.homeOverrides?.nhHomesteadRelief : undefined);
-  const towns = data.jurisdictions.find(j => j.jurisdiction === "US-NH")?.nhDp8Towns ?? data.nhDp8Towns ?? [];
+  const lookup = data.jurisdictions.find(j => j.jurisdiction === "US-NH")?.nhDp8Towns ?? data.nhDp8Towns ?? [];
+  const ratio =
+    nh.inputs.seniorLaunchParcel && options.typicalSeniorHomes?.includes("US-NH")
+      ? seniorResidenceExample("US-NH")?.nhHomesteadRelief?.equalizationRatio
+      : undefined;
+  const towns =
+    ratio === undefined ? lookup : lookup.map(t => (t.id === "manchester" ? { ...t, equalizationRatio: ratio } : t));
   if (entered) {
     const withoutScenario: UsScenario = { ...scenario };
     delete withoutScenario.nhHomesteadRelief;
@@ -142,6 +149,17 @@ export function topicEstimate(
   data: UsYearData,
   withheld?: readonly Jurisdiction[],
 ) {
+  // Without visitor defaults the editor still checks PIT-RC on the billed
+  // amount. Keep this assumption out of the draft and filed calculations.
+  const bill = scenario.homeOverrides;
+  if (
+    !withheld &&
+    scenario.home === "US-NM" &&
+    bill?.annualPropertyBill !== undefined &&
+    bill.propertyReliefAlreadyIncluded === undefined &&
+    !scenario.filingUnit.adults.some(outsideWorkingAgeCoverage)
+  )
+    scenario = { ...scenario, homeOverrides: { ...bill, propertyReliefAlreadyIncluded: false } };
   const requested = new Set([scenario.home, destination, ...chartMembers]);
   const jurisdictions = data.jurisdictions.filter(j => requested.has(j.jurisdiction));
   const options = {
@@ -167,6 +185,21 @@ export function topicEstimate(
   const results = original.map(r => {
     if (me?.replacement && r.jurisdiction === "US-ME") return me.replacement;
     if (nh?.replacement && r.jurisdiction === "US-NH") return nh.replacement;
+    // No assessor reduction or Form PTC credit can change two explicit zeros.
+    if (
+      r.jurisdiction === "US-NE" &&
+      bill?.home === r.jurisdiction &&
+      bill.annualPropertyBill === 0 &&
+      bill.nePtcQualifiedPaid === 0
+    ) {
+      const relief = r.assumedAnswers?.find(a => a.control === "relief");
+      if (relief) {
+        const line = r.tax.lines.find(l => l.id === "state-income");
+        if (line?.amount !== undefined && line.assumption)
+          line.assumption = line.assumption.replace(relief.note, "").trim();
+        return { ...r, assumedAnswers: r.assumedAnswers?.filter(a => a !== relief) };
+      }
+    }
     return r;
   });
   // The owner editor shows one rent box, with Hawaii's label in either direction.
@@ -257,7 +290,11 @@ export function topicEstimate(
   }
   add("Taxable spending", quantities.annualTaxableSpending);
   if (scenario.tenure === "owner") add("Home value", quantities.homeValue);
-  else add("Qualifying rent", home?.inputs.dcLaunchLease ?? quantities.monthlyQualifyingRent);
+  else
+    add(
+      scenario.home === "US-ME" || destination === "US-ME" ? "Gross rent" : "Qualifying rent",
+      home?.inputs.dcLaunchLease ?? quantities.monthlyQualifyingRent,
+    );
   add("Driving distance", quantities.annualMiles);
   add("Fuel consumption", quantities.litresPer100Km);
   if (quantities.workers.status === "complete")

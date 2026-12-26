@@ -29,7 +29,7 @@ export const circuitBreaker: CreditComponentDefinition = {
     const owner = q.tenure === "owner";
     if (!owner && (q.housingSubsidyStatus === "subsidized" || u.maTaxableRental === false)) return { amount: 0 };
     const parcel = j.seniorLaunchParcel ? seniorResidenceExample("US-MA") : undefined;
-    const assessment = u.maAssessedValue ?? parcel?.maAssessedValue;
+    const assessment = u.maAssessedValue ?? j.maExampleAssessment ?? parcel?.maAssessedValue;
     if (owner && assessment !== undefined && Math.round(assessment) > number(p, "home-value-cap", "USD"))
       return { amount: 0 };
     // Form 1 lines 2b–2d only. Schedule CB restores exempt pensions and full SSA before Medicare.
