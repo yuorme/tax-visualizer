@@ -179,7 +179,7 @@ function dependentRow(row: HTMLElement, n: number) {
     <p class="us-note" id="us-counts-${n}"></p>
     <details><summary>Credits and other details</summary>
       <div class="lbl-row">May count for <button type="button" class="info" aria-label="About the credits for child ${n}"
-        data-tip="We assume you support this person and nobody else can claim them. For a qualifying relative, clear the other dependent credit if their gross income is ${incomeLimit} or more. For permanent disability or six months or less at home, check each credit yourself. We count newborns from birth. Your choices override defaults.">i</button></div>
+        data-tip="Default answers follow the ages and relationship you enter. We assume you support this person and nobody else can claim them. For a qualifying relative with gross income of ${incomeLimit} or more, clear the other dependent credit. For permanent disability or six months or less at home, check each credit yourself. We count newborns from birth. If you change a box, we keep your answer.">i</button></div>
       ${checks(creditFacts)}
       ${numberField(`months-${n}`, "Months they lived with you", maximumMonths)}
       ${checks(otherFacts)}
