@@ -41,6 +41,8 @@ import { priceNmExposure } from "./state/west/new-mexico.ts";
 import { decimalSum } from "./wage-arithmetic.ts";
 
 export interface HouseholdOptions {
+  /** Visitor estimates can use a typical home. Filed returns and publication keep their explicit parcel. */
+  typicalSeniorHomes?: readonly Jurisdiction[];
   /** Replay historical controls that recorded a missing payment before #1153. */
   requireExplicitAnswers?: boolean;
   /** Filed Kansas claim for the scenario year. Only federal EITC receipts follow a comparison return. */
@@ -683,7 +685,10 @@ export function calculateHousehold(
           column.jurisdiction === scenario.home ? actual : undefined,
           column.jurisdiction === "US-KS" ? ksClaim : undefined,
         );
-      const result = options.requireExplicitAnswers ? price(scenario) : withUsualAnswers(scenario, column, price);
+      const visitor = options.typicalSeniorHomes?.includes(column.jurisdiction);
+      const result = options.requireExplicitAnswers
+        ? price(scenario)
+        : withUsualAnswers(scenario, column, price, visitor ? quantities : undefined);
       return { ...result, healthCost };
     }),
   };
