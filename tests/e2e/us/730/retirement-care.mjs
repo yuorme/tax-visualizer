@@ -173,13 +173,14 @@ async function exercise(page, width, theme) {
   assert.equal(await origin("annualQualifyingPension-1"), "User-entered");
   assert.equal(await total(), "$588");
 
-  // Gross alone prompts for taxable portion.
-  await field("socialSecurityGross-1").fill("24000");
-  assert.equal(await origin("socialSecurityGross-1"), "Not counted yet");
-  assert.equal(await origin("socialSecurityTaxable-1"), "Needed to count it");
-  assert.equal(await total(), "$588");
-  assert.equal(draft().filingUnit.adults[0].socialSecurityBenefits, undefined);
-  assert.equal(await page.locator("#us-unfinished").count(), 0);
+  // $30,000 + half of $24,000 gives $42,000 provisional income.
+  // $4,500 + 85% of $8,000 = $11,300 on the worksheet.
+  await fill("socialSecurityGross-1", "24000");
+  assert.deepEqual(draft().filingUnit.adults[0].unfiledSocialSecurity, { gross: 24000 });
+  assert.equal(await total(), "$1,813");
+  assert.equal(await origin("socialSecurityTaxable-1"), "Assumed");
+  assert.match(await page.locator("#us-assumed-list").textContent(), /federal worksheet/i);
+  assert.match(await page.locator("#us-assumed-list").textContent(), /no repayments/i);
 
   await fill("socialSecurityTaxable-1", "11300");
   // The page now fills the difference until a repayment is entered.
@@ -282,7 +283,9 @@ async function exercise(page, width, theme) {
   await open(workingSenior);
   await topic("Retirement");
   await level("Advanced");
-  assert.equal(await total(), "No total yet");
+
+  assert.equal(await total(), "$30,069");
+  assert.match(await page.locator("#us-assumed-list").textContent(), /No qualifying exclusions/);
   await checkTip("ndPensionExclusions-1", /Choose No qualifying exclusions for an ordinary private pension/);
   await field("ndPensionExclusions-1").selectOption("none");
   await settled();
@@ -327,7 +330,9 @@ async function exercise(page, width, theme) {
   await field("ndPensionExclusions-1").selectOption("");
   await settled();
   assert.equal(draft().filingUnit.adults[0].ndPensionExclusions, undefined);
-  assert.equal(await total(), "No total yet");
+
+  assert.equal(await total(), "$30,069");
+  assert.match(await page.locator("#us-assumed-list").textContent(), /No qualifying exclusions/);
 
   // 2. MFJ ND senior couple (Sol's case): $30k gross each, $40k combined pension -> rejects double-counted $28,100, split -> $2,063.
   await open(ndSeniorCouple);
@@ -657,8 +662,8 @@ async function exercise(page, width, theme) {
     scenario.household = { annualTaxableSpending: 0, annualMiles: 0 };
     scenario.homeOverrides = { home, year: 2026, annualPropertyBill: 0, ...(ne && { nePtcQualifiedPaid: 0 }) };
     await open(scenario);
-    assert.equal((await total()) !== "No total yet", ne);
-    if (ne) assert.equal(await total(), "−$5,193"); // Blank Form 7203 reservation matches the explicit zero below.
+
+    assert.equal(await total(), ne ? "−$5,193" : "−$5,849"); // Blank Form 7203 reservation matches the explicit zero below.
     await topic("Dependent care");
     await level("Advanced");
     if (ne) {
@@ -694,7 +699,7 @@ async function exercise(page, width, theme) {
       });
     }
     assert.equal(draft().filingUnit.dependentCare, undefined);
-    assert.equal((await total()) === "No total yet", false);
+    assert.match(await total(), /^−?\$[\d,]+$/);
     await fits(`${home} care statements`);
   }
 

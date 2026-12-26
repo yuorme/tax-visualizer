@@ -89,6 +89,18 @@ function largestAward(
   return maximum;
 }
 
+// A visitor gets the regular award directly. Keep the provider control hidden
+// for tiny bills even after allowing both columns to round up independently.
+export function smallMaineCareCredit(federal: number, params: Fields) {
+  const rate = number(params, "federal-credit-percent", "percent");
+  const qualityRate = rate * number(params, "quality-provider-multiplier", "multiplier");
+  const scale = 10 ** number(params, "expense-share-decimals", "count");
+  // Line 1b shares sum to at most 1 + 1/scale. Allow one dollar across
+  // the two rounded federal columns and another across the two awards.
+  const upper = ((federal * (1 + 1 / scale) + 1) * qualityRate) / 100 + 1;
+  return upper - roundedPercentOf(federal, rate) <= materiality.annualTaxUsd;
+}
+
 export function childCareRange(federal: number, total: number, possibleQuality: number, params: Fields) {
   const scale = 10 ** number(params, "expense-share-decimals", "count");
   const rate = number(params, "federal-credit-percent", "percent");
@@ -135,7 +147,7 @@ function childCredit(env: CreditEnvironment, params: Fields, refundable: boolean
   const cap = number(params, "maximum-refund", "USD/year");
   const component = (award: number) => (refundable ? Math.min(cap, award) : Math.max(0, award - cap));
   const unit = env.input.filingUnit;
-  const columns = unit.meCareProviderExpenses;
+  let columns = unit.meCareProviderExpenses;
   const care = unit.dependentCare;
   // For a standalone filed credit with no bills, include every possible rounded
   // fraction and half-step (the latter rounds both columns up on line 1b).
@@ -148,6 +160,8 @@ function childCredit(env: CreditEnvironment, params: Fields, refundable: boolean
     if (env.federalData) ({ total, possibleQuality } = maineProviderLimits(unit, federalParams(env), params));
     else if (!care.persons.some(qualityPayment(unit, params))) possibleQuality = 0;
   }
+  if (!columns && env.input.jurisdictionInputs.visitorDefaults?.has("me-child-dependent-care"))
+    columns = { regular: total, star5: 0 };
   if (trial && !columns && leastFederal === mostFederal && Number.isSafeInteger(possibleQuality) && total > 0) {
     const columnsAt = childCareColumns(leastFederal, total, params);
     const [regular, quality] = columnsAt(trial.star5);

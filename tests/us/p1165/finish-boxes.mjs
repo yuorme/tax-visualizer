@@ -770,11 +770,19 @@ const cases = {
     gap.homeOverrides = { home: "US-NH", year: 2026, annualPropertyBill: 4000 };
     await open(gap);
     await total();
+    assert.match(await page.textContent("#us-assumed-list"), /No relief without a town/);
+    // Investment income needs return amounts that the city calculation cannot infer.
+    gap.home = "US-MI";
+    delete gap.homeOverrides;
+    gap.filingUnit.miCityOtherIncome = "investment";
+    await open(gap);
+    await total();
     await retype(wages, "15500");
-    const gaps = page.locator("#us-needs button");
+    await page.click('[data-view="breakdown"]');
+    const gaps = page.locator("#us-local-home summary");
     await press(page, gaps);
     await settled(page);
-    assert.match(await page.evaluate(() => document.activeElement.id), /^us-topic-nhDp8/);
+    assert.ok(await gaps.evaluate(el => el.parentElement.open));
   },
   async "the first click on a locked list works once the box is right"({ page, box, wages, open, draft }) {
     for (const id of ["us-home", "us-destination", "us-filing"]) {

@@ -307,10 +307,11 @@ test("Social Security and pension validation catches incomplete statements, 85% 
   const s = baseScenario();
   const adult = s.filingUnit.adults[0];
 
-  assert.throws(
-    () => applySocialSecurity(adult, 1, new Map([["socialSecurityGross-1", "24000"]])),
-    error => error instanceof FieldError && error.fieldId === "socialSecurityTaxable-1",
-  );
+  applySocialSecurity(adult, 1, new Map([["socialSecurityGross-1", "24000"]]));
+  assert.deepEqual(adult.unfiledSocialSecurity, { gross: 24000 });
+  assert.equal(adult.socialSecurityBenefits, undefined);
+  applySocialSecurity(adult, 1, new Map([["socialSecurityGross-1", ""]]));
+  assert.equal(adult.unfiledSocialSecurity, undefined);
   assert.throws(
     () => applySocialSecurity(adult, 1, new Map([["socialSecurityTaxable-1", "3500"]])),
     error => error instanceof FieldError && error.fieldId === "socialSecurityGross-1",

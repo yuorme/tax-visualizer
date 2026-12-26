@@ -828,6 +828,18 @@ try {
         const reason = page.locator(`#us-local-home [data-gap*="${path}"]`).first();
         assert.ok((await reason.textContent()).trim(), path);
       };
+      const assumed = async (amount, answers, target = homeTotal) => {
+        assert.equal(await page.textContent(target), amount);
+        for (const [id, value] of answers) {
+          const term = page.locator(`#us-assumed-list button[data-control="us-topic-${id}"]`);
+          assert.ok((await term.getAttribute("aria-label")).endsWith(` ${value}`), id);
+        }
+      };
+      const federalZero = ["okReceived-federal", "$0"];
+      const stateZero = ["okReceived-oklahoma", "$0"];
+      const otherZero = ["okOtherReceipts", "$0"];
+      const ordinary = ["okSalesClaim", "You qualify"];
+      const receipts = [otherZero, federalZero, stateZero];
       const federal = page.locator("#us-topic-okReceived-federal");
       const state = page.locator("#us-topic-okReceived-oklahoma");
       await open({
@@ -837,18 +849,22 @@ try {
           adults: [{ ...ok.filingUnit.adults[0], grossAnnualWages: 15000 }],
         },
       });
+      await assumed("$891", [ordinary, ...receipts]);
       await card(page, "household");
-      await withheld("okEitcReceived");
       await page.selectOption("#us-topic-okSalesClaim", "excluded");
       await total("$931");
       assert.equal(draft().filingUnit.okEitcReceived, undefined);
       assert.equal(await federal.count(), 0);
 
       await open(ok);
-      await withheld("okSalesClaim");
+      await card(page, "household");
+      await assumed("$9,345", [ordinary, ...receipts]);
       assert.equal(await federal.count(), 1);
       assert.equal(await state.count(), 1);
       await page.selectOption("#us-topic-okSalesClaim", "ordinary");
+      // #1227 discloses even a zero award. Exclusion rules out the claim entirely.
+      await assumed("$9,345", receipts);
+      await page.selectOption("#us-topic-okSalesClaim", "excluded");
       await total("$9,345");
       assert.equal(await federal.count(), 0);
       const claim = page.locator("#us-topic-okSalesClaim");
@@ -859,19 +875,17 @@ try {
       await fits();
       await page.keyboard.press("Escape");
       await page.selectOption("#us-topic-okSalesClaim", "disability");
-      await withheld("okOtherReceipts");
+      await assumed("$9,305", receipts);
       await federal.fill("2");
       await total("$9,345");
       assert.deepEqual(draft().filingUnit.okEitcReceived, { federal: 2 });
       assert.equal(draft().filingUnit.okOtherReceipts, undefined);
       await federal.fill("");
-      await withheld("okOtherReceipts");
+      await assumed("$9,305", receipts);
       await page.fill("#us-topic-okOtherReceipts", "0");
-      await card(page, "household");
-      await withheld("okEitcReceived");
+      await assumed("$9,305", [federalZero, stateZero]);
       await federal.fill("0.24");
-      await card(page, "household");
-      await withheld("okEitcReceived");
+      await assumed("$9,305", [stateZero]);
       await state.fill("1.25");
       await total("$9,305");
       await page.reload();
@@ -888,9 +902,10 @@ try {
         await page.screenshot({ path: fileURLToPath(new URL(`ok-${width}-${colorScheme}.png`, dir)) });
       }
       await state.fill("");
-      await card(page, "household");
-      await withheld("okEitcReceived");
+      await assumed("$9,305", [stateZero]);
       await page.selectOption("#us-topic-okSalesClaim", "ordinary");
+      await assumed("$9,345", [stateZero]);
+      await page.selectOption("#us-topic-okSalesClaim", "excluded");
       await total("$9,345");
       assert.equal(await state.count(), 0);
       await fits();
@@ -905,12 +920,12 @@ try {
           okSalesClaim: "excluded",
         },
       });
-      await withheld("okPropertyClaim");
+      await assumed("$116", [["okPropertyClaim", "Use age test, no disability"]]);
+      await card(page, "household");
       await page.selectOption("#us-topic-okPropertyClaim", "eligible");
       await page.fill("#us-topic-okOtherReceipts", "10000");
       await state.fill("0");
-      await card(page, "household");
-      await withheld("okEitcReceived");
+      await assumed("$100", [federalZero]);
       await federal.fill("0");
       await total("$100");
       await fits();
@@ -974,11 +989,13 @@ try {
       me.filingUnit.dependentCare = { persons: [{ personId: "child", ageAtCare: 8, netExpenses: 6000 }] };
       const star = page.locator("#us-topic-meStar5");
       const regular = page.locator("#us-topic-meRegular");
+      const regularCare = [["meStar5", "$0"]];
       await open(me);
-      await withheld("me-child-dependent-care");
+      await assumed("$15,099", regularCare);
       await card(page, "children");
       await star.fill("0");
-      assert.match(await page.textContent(homeTotal), /^-?\$[\d,]+$/);
+
+      await total("$15,099");
       assert.deepEqual(draft().filingUnit.meCareProviderExpenses, { regular: 6000, star5: 0 });
       await star.fill("6001");
       assert.equal(await star.getAttribute("aria-invalid"), "true");
@@ -1000,7 +1017,7 @@ try {
         await page.screenshot({ path: fileURLToPath(new URL(`me-${width}-${colorScheme}.png`, dir)) });
       }
       await maineRow.getByRole("button", { name: "Reset Maine Star 5 care", exact: true }).click();
-      await withheld("me-child-dependent-care");
+      await assumed("$15,099", regularCare);
       assert.equal(draft().filingUnit.meCareProviderExpenses, undefined);
       await more(page);
       await star.fill("6000");
@@ -1016,10 +1033,10 @@ try {
       await page.locator("#us-results:not([data-busy]) #us-home-total:not(:empty)").waitFor();
       assert.equal(await star.count(), 0);
       await page.selectOption("#us-destination", "US-ME");
-      assert.equal(await page.textContent(awayTotal), "No total yet");
-      assert.ok(await page.textContent('#us-local-away [data-gap*="me-child-dependent-care"]'));
+      await assumed("$15,099", regularCare, awayTotal);
       await star.fill("0");
-      assert.match(await page.textContent(awayTotal), /^-?\$[\d,]+$/);
+
+      assert.equal(await page.textContent(awayTotal), "$15,099");
       await fits();
       await page.selectOption("#us-destination", "");
       await star.waitFor({ state: "detached" });
@@ -1089,7 +1106,14 @@ try {
       const nhAssessment = page.locator("#us-topic-nhDp8Assessment");
       const nhShare = page.locator("#us-topic-nhDp8Share");
       await open(nh);
-      await withheld("nh-low-moderate-property-relief");
+      // No DP-8: $6,653.13 property + $189.89 fuel + $1,019.59 payroll − $475 EITC.
+      const townMissing = ["nhDp8Town", "No relief without a town"];
+      const noParcel = [
+        townMissing,
+        ["nhDp8Assessment", "No relief without an assessment"],
+        ["nhDp8Share", "No relief without an ownership share"],
+      ];
+      await assumed("$7,388", noParcel);
       await card(page, "home");
       await nhTown.selectOption("manchester");
       await nhRates.waitFor();
@@ -1126,7 +1150,7 @@ try {
         await page.screenshot({ path: fileURLToPath(new URL(`nh-${width}-${colorScheme}.png`, dir)) });
       }
       await page.getByRole("button", { name: "Reset your town (New Hampshire)" }).click();
-      await withheld("nh-low-moderate-property-relief");
+      await assumed("$7,388", [townMissing]);
       assert.deepEqual(draft().nhHomesteadRelief, {
         assessedValueAfterExemptions: 487100,
         qualifyingHomesteadPercent: 10,
@@ -1144,12 +1168,13 @@ try {
       await page.locator("#us-results:not([data-busy]) #us-home-total:not(:empty)").waitFor();
       assert.equal(await nhTown.count(), 0);
       await page.selectOption("#us-destination", "US-NH");
-      assert.equal(await page.textContent(awayTotal), "No total yet");
-      assert.ok(await page.textContent('#us-local-away [data-gap*="nh-low-moderate-property-relief"]'));
+      // MA defaults change the property and gas amounts. Manchester then pays $215.62 (p1053).
+      await assumed("$9,295", noParcel, awayTotal);
       await nhTown.selectOption("manchester");
       await nhAssessment.fill("487100");
       await nhShare.fill("100");
-      assert.match(await page.textContent(awayTotal), /^-?\$[\d,]+$/);
+
+      assert.equal(await page.textContent(awayTotal), "$9,079");
       await fits();
       await page.selectOption("#us-destination", "");
       await nhTown.waitFor({ state: "detached" });
