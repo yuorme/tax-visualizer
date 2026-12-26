@@ -4,9 +4,17 @@ import type { ScheduleInput } from "./worksheets.ts";
 
 type Dependent = FilingUnit["dependents"][number];
 
+// Attached only to a visitor's copy, shared by the low-income table, personal credit and care.
+const assumedLine7B = Symbol("Arkansas dependent documentation");
+
+export function ordinaryArkansasClaim(person: Dependent) {
+  return typeof line7BClaim(person) === "string" ? { ...person, [assumedLine7B]: true } : person;
+}
+
 // AR1000F line 7B. Federal CTC/ODC flags attest to the claim and ordinary support/income facts.
 function line7BClaim(person: Dependent): boolean | string {
   if (!person.childTaxCreditQualifyingChild && !person.otherDependentCreditEligible) return false;
+  if (assumedLine7B in person) return true;
   if (person.monthsInHome < 12) {
     if (person.relationship === "foster-child") {
       if (person.age > 0) return false;

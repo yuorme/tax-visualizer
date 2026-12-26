@@ -3,7 +3,7 @@ import { type FilingUnit, filingUnitSchema, type UsScenario } from "../../contra
 import limits from "../editor-limits.json" with { type: "json" };
 import { type Roster, setFilingStatus } from "../people.ts";
 import { syncDependentCareWithFilingUnit } from "../topics/care.ts";
-import { usualCredits } from "./credits.ts";
+import { incomeLimit, usualCredits } from "./credits.ts";
 import { paySlider } from "./pay-slider.ts";
 
 export const maxDependents = 6; // Editor capacity, independent of tax eligibility.
@@ -157,7 +157,7 @@ const relationships: Record<(typeof dependentSchema.relationship.options)[number
   "foster-child": "Foster child",
   sibling: "Brother or sister",
   descendant: "Grandchild, niece or nephew",
-  other: "Someone else I support",
+  other: "Parent or other relative I support",
 };
 
 function dependentRow(row: HTMLElement, n: number) {
@@ -172,7 +172,7 @@ function dependentRow(row: HTMLElement, n: number) {
     <p class="us-note" id="us-counts-${n}"></p>
     <details><summary>Credits and other details</summary>
       <div class="lbl-row">May count for <button type="button" class="info" aria-label="About the credits for child ${n}"
-        data-tip="Default answers follow the age of your own child with an eligible SSN who is not permanently disabled and lived with you over half the year or was born this year. We assume residence since birth. For other cases, check each credit that applies. If you change a box, we keep your answer.">i</button></div>
+        data-tip="We assume you support this person and nobody else can claim them. For a qualifying relative, clear the other dependent credit if their gross income is ${incomeLimit} or more. For permanent disability or six months or less at home, check each credit yourself. We count newborns from birth. Your choices override defaults.">i</button></div>
       ${checks(creditFacts)}
       ${numberField(`months-${n}`, "Months they lived with you", maximumMonths)}
       ${checks(otherFacts)}</details>`;
@@ -194,8 +194,15 @@ function resizeRows(
 
 /** Which credits a child may count for, in a line under their age. The breakdown says what the household gets. */
 export function creditsLine(n: number) {
+  const itin = !input(`eligibleSsn-${n}`).checked;
   const names = Object.entries(creditFacts).flatMap(([key, name]) =>
-    input(`${key}-${n}`).checked ? [name.charAt(0).toLowerCase() + name.slice(1)] : [],
+    input(`${key}-${n}`).checked
+      ? [
+          key === "eitcQualifyingChild" && itin
+            ? "earned income credit in some states"
+            : name.charAt(0).toLowerCase() + name.slice(1),
+        ]
+      : [],
   );
   if (input(`dependent-age-${n}`).value === "") return "Enter their age to see which credits they may count for.";
   return names.length

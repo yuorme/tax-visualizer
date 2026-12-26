@@ -10,7 +10,7 @@ import { assumedAnswer, labelOf, needOf, plain } from "../topics/cards.ts";
 import type { HalfBenefits } from "../topics/editor.ts";
 import type { TopicEstimate } from "../topics/estimate.ts";
 import { evidenceText } from "../topics/evidence.ts";
-import { usesChildDefaults } from "./credits.ts";
+import { creditAssumption } from "./credits.ts";
 import type { WageEstimate } from "./estimate.ts";
 
 const quantity = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
@@ -436,7 +436,8 @@ export function showAssumed(
       `Child ${n}`,
       common.filter(([key]) => defaults.has(`${key}-${n}`)).map(([key, text]) => [`us-${key}-${n}`, text]),
     );
-    if (!usesChildDefaults(child)) return [];
+    const assumption = creditAssumption(scenario.filingUnit, i);
+    if (!assumption) return [];
     const answers: Assumed[] = [];
     for (const [key, credit] of [
       ["childTaxCreditQualifyingChild", "child tax credit"],
@@ -447,6 +448,7 @@ export function showAssumed(
       if (defaults.has(name))
         answers.push({ id: `us-${name}`, label: `Child ${i + 1} · ${credit}`, value: child[key] ? "Yes" : "No" });
     }
+    if (answers.length) list.append(element("p", assumption, "us-note"));
     return answers;
   });
   groups.push({ name: "Every state", answers: [...people, ...typical, ...zero] });

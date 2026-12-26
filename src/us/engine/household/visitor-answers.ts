@@ -10,6 +10,7 @@ import type { HouseholdJurisdictionResult } from "../household.ts";
 import { byStatus, section24Dependent } from "../state/credits/shared.ts";
 import { paRetirementCompensation } from "../state/local-income.ts";
 import { missingNyDisability, missingNyPayments } from "../state/northeast.ts";
+import { ordinaryArkansasClaim } from "../state/schedules/arkansas.ts";
 import { decimalSum, totalIncomeWages } from "../wage-arithmetic.ts";
 import { assumeStateFilingStatus, dependentDescription, homeAnswers, ordinaryDependent } from "./dependent-answers.ts";
 import {
@@ -266,6 +267,23 @@ export function visitorColumn(
     return a;
   });
   const filingUnit = { ...unit, adults };
+  // The same unresolved 7B claim can stop either the schedule or a later credit.
+  // Keep federal identification and residence intact even on this state's copy.
+  if (state === "US-AR") {
+    filingUnit.dependents = unit.dependents.map((d, i) => {
+      const claim = ordinaryArkansasClaim(d);
+      if (claim !== d) {
+        const id = d.eligibleSsn ? "" : " with a timely ITIN accepted for a US resident";
+        answers.push(
+          unavailable(
+            `Arkansas line 7B exceptions for dependent ${i + 1}`,
+            `Claimed${id}. ${ordinaryDependent(d).description}`,
+          ),
+        );
+      }
+      return claim;
+    });
+  }
   visitorCare(filingUnit, data, home?.cityEffectivePercentOfGross !== undefined, paths, answers);
   if (
     state === "US-NJ" &&
@@ -910,6 +928,10 @@ export function answerVisitorGaps(
             add("monthlyQualifyingRent", "Monthly qualifying rent (USD)", "Full rent after subsidy");
           else add("", "Vermont rent paid by other occupants", "Entered rent covers the whole apartment after subsidy");
         }
+        break;
+      case "filingUnit.dependents.eligibleSsn":
+        if (state === "US-MD")
+          add("", "Maryland RTC-1 child documentation exceptions", "Proof of a dependent child accepted with an ITIN");
         break;
       case "mdRtcIncome":
         add("mdRtcIncome", "Maryland RTC-1 prior household income (USD)", "Current wages, pensions and benefits");
