@@ -9,6 +9,8 @@ import { paySlider } from "./pay-slider.ts";
 export const maxDependents = 6; // Editor capacity, independent of tax eligibility.
 const maximumEditorAge = limits.maximumAge;
 const dependentSchema = filingUnitSchema.shape.dependents.element.shape;
+// Only offer an amount that can round-trip in a household link.
+const incomeField = "grossIncome" in dependentSchema;
 const maximumMonths = dependentSchema.monthsInHome.maxValue ?? 12;
 const creditFacts = {
   childTaxCreditQualifyingChild: "Child tax credit",
@@ -30,9 +32,9 @@ export function field(key: string, label: string, control: string) {
     ${control.replace("CONTROL", `id="us-${key}" name="${key}" form="us-form" aria-describedby="us-origin-${key}"`)}</div>`;
 }
 
-function numberField(key: string, label: string, max: number | null = null, money = false) {
+function numberField(key: string, label: string, max: number | null = null, money = false, required = true) {
   const limit = max === null ? "" : `max="${max}"`;
-  const box = `<input CONTROL type="${money ? "text" : "number"}" min="0" ${limit} required autocomplete="off"
+  const box = `<input CONTROL type="${money ? "text" : "number"}" min="0" ${limit} ${required ? "required" : ""} autocomplete="off"
     inputmode="${money ? "decimal" : "numeric"}" step="${money ? "any" : "1"}" ${money ? "data-money" : ""}>`;
   return field(
     key,
@@ -88,6 +90,7 @@ export function withCreditDefaults(
   const filerAges = roster.adults.map((_, i) => Number(entries(`age-${i + 1}`)));
   for (const [i, id] of roster.dependents.entries()) {
     const n = i + 1;
+    const grossIncome = entries(`dependent-income-${n}`);
     const credits = usualCredits(
       {
         age: Number(entries(`dependent-age-${n}`)),
@@ -96,6 +99,7 @@ export function withCreditDefaults(
         eligibleSsn: entries(`eligibleSsn-${n}`) === true,
         fullTimeStudent: entries(`fullTimeStudent-${n}`) === true,
         permanentlyDisabled: entries(`permanentlyDisabled-${n}`) === true,
+        grossIncome: typeof grossIncome === "number" ? grossIncome : undefined,
         providedOverHalfOwnSupport: unit.dependents.find(d => d.id === id)?.providedOverHalfOwnSupport,
       },
       filerAges,
@@ -115,6 +119,8 @@ export function savedEntries({ home, filingUnit: unit }: UsScenario) {
   }
   for (const [i, dep] of unit.dependents.entries()) {
     saved[`dependent-age-${i + 1}`] = dep.age;
+    if ("grossIncome" in dep && typeof dep.grossIncome === "number")
+      saved[`dependent-income-${i + 1}`] = dep.grossIncome;
     saved[`relationship-${i + 1}`] = dep.relationship;
     saved[`months-${i + 1}`] = dep.monthsInHome;
     for (const key of facts) saved[`${key}-${i + 1}`] = dep[key];
@@ -126,6 +132,7 @@ export function savedEntries({ home, filingUnit: unit }: UsScenario) {
 export function enteredIn(control: HTMLInputElement | HTMLSelectElement): Entry {
   if (control instanceof HTMLSelectElement) return control.value;
   if (control.type === "checkbox") return control.checked;
+  if (control.name.startsWith("dependent-income-") && control.value === "") return undefined;
   if (!control.validity.valid) return Number.NaN;
   return control.hasAttribute("data-money") ? wageDollars(control.value) : control.valueAsNumber;
 }
@@ -175,7 +182,8 @@ function dependentRow(row: HTMLElement, n: number) {
         data-tip="We assume you support this person and nobody else can claim them. For a qualifying relative, clear the other dependent credit if their gross income is ${incomeLimit} or more. For permanent disability or six months or less at home, check each credit yourself. We count newborns from birth. Your choices override defaults.">i</button></div>
       ${checks(creditFacts)}
       ${numberField(`months-${n}`, "Months they lived with you", maximumMonths)}
-      ${checks(otherFacts)}</details>`;
+      ${checks(otherFacts)}
+      ${incomeField ? numberField(`dependent-income-${n}`, "Their gross income for the dependent test (optional)", null, true, false) : ""}</details>`;
 }
 
 function resizeRows(
@@ -247,8 +255,14 @@ export function readFilingUnit(base: FilingUnit, entries: Entries, roster: Roste
   });
   const dependents = roster.dependents.map((id, i) => {
     const n = i + 1;
+    const previous = { ...base.dependents.find(dependent => dependent.id === id) };
+    const income = `dependent-income-${n}`;
+    if ("grossIncome" in previous) delete previous.grossIncome;
     return {
-      ...base.dependents.find(dependent => dependent.id === id),
+      ...previous,
+      ...(entries(income) !== undefined && {
+        grossIncome: readNumber(entries, income, `gross income for dependent ${n}`),
+      }),
       id,
       age: readNumber(entries, `dependent-age-${n}`, `an age for child ${n}`, maximumEditorAge),
       monthsInHome: readNumber(entries, `months-${n}`, `the months child ${n} lived with you`, maximumMonths),

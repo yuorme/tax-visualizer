@@ -3,7 +3,6 @@ import { MAX_SCENARIO_HASH_LENGTH, supportedVersion } from "../../../ui/country/
 import { defaultUsScenario, readUsDraft, restoreUsScenario, usScenarioHash } from "../../../ui/country/us-scenario.ts";
 import { clearSouthAtlanticPension, newCareDaysProblem, type UsScenario } from "../../contracts/household.ts";
 import { type TopicView, viewSchema } from "../topics/view.ts";
-
 import { restoredDefaults } from "./credits.ts";
 
 export interface WageDraft {

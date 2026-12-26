@@ -1,0 +1,149 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { wageEdit } from "../../../scripts/us/test-fixtures/ordinary-edits.ts";
+import { household } from "../../../scripts/us/test-fixtures/ordinary-households.ts";
+import { productionYear } from "../../../scripts/us/test-fixtures/production-year.ts";
+import type { UsScenario } from "../../../src/us/contracts/household.ts";
+import { forWageEditor } from "../../../src/us/engine/household/dependent-answers.ts";
+import { calculateHousehold } from "../../../src/us/engine/household.ts";
+import { withheldJurisdictions } from "../../../src/us/publication/load.ts";
+import { wageComparison } from "../../../src/us/ui/wages/estimate.ts";
+import golden from "./golden.json" with { type: "json" };
+
+// The signed totals and individual lines are derived in p1232.md.
+const data = productionYear(2026),
+  editor = forWageEditor(data),
+  held = withheldJurisdictions(2026);
+type State = UsScenario["home"];
+function family(
+  relationship: string,
+  age: number,
+  pay = 60000,
+  changes: Record<string, boolean | number | string> = {},
+) {
+  const s = household([pay], [40], []);
+  s.tenure = "renter";
+  s.household = { annualTaxableSpending: 0, annualMiles: 0, monthlyQualifyingRent: 0 };
+  s.filingUnit.adults[0].annualHealthPremium = 0;
+  return wageEdit(s, { "relationship-1": relationship, "dependent-age-1": age, ...changes }, 1);
+}
+function strict(s: UsScenario, state: State) {
+  const {
+    results: [row],
+  } = calculateHousehold(
+    { ...s, home: state },
+    { ...data, jurisdictions: data.jurisdictions.filter(j => j.jurisdiction === state) },
+    { requireExplicitAnswers: true },
+  );
+  assert.equal(row.incomeTax.status, "incomplete");
+  return row.incomeTax.gaps;
+}
+
+for (const away of [false, true]) {
+  const side = away ? "compared" : "home";
+  function price(s: UsScenario, state: State) {
+    const scenario = { ...s, home: away ? ("US-FL" as const) : state };
+    const before = structuredClone(scenario);
+    const result = wageComparison({ scenario, destination: away ? state : "US-FL" }, editor, held);
+    assert.deepEqual(scenario, before);
+    const row = result.states.find(r => r.jurisdiction === state);
+    assert.ok(row);
+    assert.equal(row.status, "complete", JSON.stringify("questions" in row ? row.questions : []));
+    const column = away ? result.destination : result.home;
+    assert.equal(column.status, "available");
+    assert.equal(column.tax.netYearlyTax, row.netTax);
+    return {
+      total: row.netTax,
+      state: column.tax.lines.find(l => l.id === "state-income")?.amount,
+      credit: (id: string) => row.credits.find(c => c.id === id)?.amount ?? 0,
+      notes: row.assumedAnswers.map(a => a.note).join(" "),
+    };
+  }
+  test(`Texas federal and payroll, ${side}`, () => {
+    assert.equal(
+      price(family("stepchild", 5, 25000, { filing: "head-of-household" }), "US-TX").total,
+      golden.texasStepchild,
+    );
+    assert.equal(
+      price(family("descendant", 19, 25000, { "fullTimeStudent-1": true }), "US-TX").total,
+      golden.texasStudent,
+    );
+    assert.equal(price(family("child", 5, 60000, { "eligibleSsn-1": false }), "US-TX").total, golden.texasItin);
+    assert.equal(price(family("sibling", 24), "US-TX").total, golden.texasOlder);
+    assert.equal(
+      price(family("other", 70, 60000, { "otherDependentCreditEligible-1": false }), "US-TX").total,
+      golden.texasNoClaim,
+    );
+    const itin = price(family("child", 5, 25000, { "eligibleSsn-1": false }), "US-TX");
+    assert.equal(itin.credit("federal-earned-income-credit"), 0);
+    assert.equal(itin.credit("federal-child-tax-credit"), 500);
+  });
+  test(`Alabama sibling since birth and Mississippi supported parent, ${side}`, () => {
+    const sibling = family("sibling", 0, 60000, { filing: "head-of-household", "months-1": 3 });
+    const al = price(sibling, "US-AL");
+    assert.match(al.notes, /brother or sister.*since birth/);
+    // Deduct $65 of occupational taxes here. The local zero below crosses a table row.
+    assert.equal(al.state, 2463);
+    if (!away) {
+      sibling.homeOverrides = {
+        home: "US-AL",
+        year: 2026,
+        cityEffectivePercentOfGross: 0,
+        countyEffectivePercentOfGross: 0,
+      };
+      assert.equal(price(sibling, "US-AL").total, golden.alabamaSibling);
+    }
+    const parent = family("other", 70, 60000, { filing: "head-of-household" });
+    assert.equal(price(parent, "US-MS").total, golden.mississippiParent);
+  });
+  test(`Arkansas 7B documentation and household membership, ${side}`, () => {
+    for (const [s, total] of [
+      [family("foster-child", 0, 60000, { "months-1": 3 }), golden.arkansasFoster],
+      [family("other", 0, 60000, { "months-1": 3 }), golden.arkansasRelative],
+      [family("child", 5, 60000, { "eligibleSsn-1": false }), golden.arkansasItin],
+    ] as const) {
+      const ar = price(s, "US-AR");
+      assert.equal(ar.total, total);
+      assert.match(ar.notes, /Arkansas line 7B/);
+      if (!s.filingUnit.dependents[0].eligibleSsn) assert.match(ar.notes, /timely ITIN/);
+      assert.ok(strict(s, "US-AR").length);
+    }
+    const pair = household([30000, 0], [40, 38], [5, 9]);
+    pair.tenure = "renter";
+    for (const a of pair.filingUnit.adults) a.annualHealthPremium = 0;
+    const ar = price(wageEdit(pair, { "eligibleSsn-1": false }), "US-AR");
+    assert.equal(ar.state, golden.arkansasTwo);
+    assert.match(ar.notes, /ITIN/);
+  });
+  test(`Massachusetts parent, disability and release, ${side}`, () => {
+    const s = family("other", 70, 0, { "months-1": 7 });
+    const ma = price(s, "US-MA");
+    assert.equal(ma.total, golden.massachusettsParent);
+    assert.match(ma.notes, /at home at year end/);
+    const id = s.filingUnit.dependents[0].id;
+    s.filingUnit.maForm1 = { people: { [id]: { memberAtYearEnd: false } } };
+    assert.equal(price(s, "US-MA").total, 0);
+    s.filingUnit.maForm1 = { people: { [id]: { dependency: "released-to-other-parent" } } };
+    assert.equal(price(s, "US-MA").total, 0);
+    const disabled = family("sibling", 40, 0, {
+      "permanentlyDisabled-1": true,
+      "otherDependentCreditEligible-1": true,
+    });
+    assert.equal(price(disabled, "US-MA").total, 0);
+    disabled.filingUnit.maForm1 = { people: { [disabled.filingUnit.dependents[0].id]: { incapableAtYearEnd: true } } };
+    assert.equal(price(disabled, "US-MA").total, golden.massachusettsParent);
+  });
+  test(`Maryland RTC-1 child proof only for a positive award, ${side}`, () => {
+    const s = family("child", 6, 23000, { "eligibleSsn-1": false });
+    s.filingUnit.dependents.push({ ...s.filingUnit.dependents[0], id: "youngest", age: 1 });
+    s.household.monthlyQualifyingRent = 1000;
+    s.filingUnit.mdRtcEligible = false;
+    s.filingUnit.mdRtcIncome = 23000;
+    const md = price(s, "US-MD");
+    assert.match(md.notes, /ITIN.*Maryland RTC-1 child documentation/);
+    assert.equal(md.credit("md-renters-credit"), golden.marylandRent);
+    assert.ok(strict(s, "US-MD").some(g => g.reason.includes("ITIN")));
+    s.household.monthlyQualifyingRent = 0;
+    assert.doesNotMatch(price(s, "US-MD").notes, /ITIN.*Maryland RTC-1 child documentation/);
+  });
+}

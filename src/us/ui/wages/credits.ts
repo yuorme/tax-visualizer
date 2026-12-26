@@ -14,7 +14,7 @@ export const incomeLimit = relativeIncomeLimit.toLocaleString("en-US", {
   maximumFractionDigits: 0,
 });
 
-export function creditAssumption(unit: FilingUnit, index: number) {
+export function creditAssumption(unit: FilingUnit, index: number, assumeClaim = true) {
   const d = unit.dependents[index];
   const { automatic, description } = ordinaryDependent(d);
   if (!automatic) return;
@@ -26,10 +26,10 @@ export function creditAssumption(unit: FilingUnit, index: number) {
     ? ""
     : " We assume a timely ITIN. Only states that allow it count this child for the earned income credit.";
   const relative =
-    child || d.providedOverHalfOwnSupport
+    !assumeClaim || child || d.providedOverHalfOwnSupport || ("grossIncome" in d && d.grossIncome !== undefined)
       ? ""
       : ` We assume gross income below ${incomeLimit}. At or above that amount, clear the credit for other dependents.`;
-  return `Assumed for dependent ${index + 1} · ${description}.${relative}${identity}`;
+  return { description: `Assumed for dependent ${index + 1} · ${description}.${identity}`, relative };
 }
 
 // Older wage editors marked all three unanswered boxes as defaults even
@@ -39,7 +39,7 @@ export function restoredDefaults(unit: FilingUnit, defaults: string[]) {
   const keep = new Set(defaults);
   const ages = unit.adults.map(a => a.age);
   for (const [i, d] of unit.dependents.entries()) {
-    if (d.relationship === "child" && d.eligibleSsn) continue;
+    if (d.relationship === "child" && d.eligibleSsn && ages.some(age => age > d.age)) continue;
     const credits = usualCredits(d, ages);
     const keys = Object.keys(credits) as (keyof typeof credits)[];
     if (keys.some(k => keep.has(`${k}-${i + 1}`) && d[k] !== credits[k]))

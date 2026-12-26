@@ -59,11 +59,11 @@ export function qualifyingChild(d: Facts, filerAges: readonly number[]) {
   );
 }
 
-export function usualCredits(d: Facts, filerAges: readonly number[], grossIncome = 0) {
+export function usualCredits(d: Facts & { grossIncome?: number }, filerAges: readonly number[]) {
   const { automatic } = ordinaryDependent(d);
   const child = automatic && qualifyingChild(d, filerAges);
   // A supported relative outside §152(c) must separately meet §152(d).
-  const claimed = automatic && !d.providedOverHalfOwnSupport && (child || grossIncome < relativeIncomeLimit);
+  const claimed = automatic && !d.providedOverHalfOwnSupport && (child || (d.grossIncome ?? 0) < relativeIncomeLimit);
   const ctc = claimed && child && d.eligibleSsn && d.age < limits.childTaxCreditAgeUnder;
   return {
     childTaxCreditQualifyingChild: ctc,
