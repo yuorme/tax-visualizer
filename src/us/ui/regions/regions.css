@@ -8,6 +8,8 @@
   display: grid;
   grid-template-columns: repeat(26, minmax(0, 1fr));
   row-gap: 8px;
+  /* Leave room for the Exact amounts button's hit area above the first row. */
+  padding-top: 16px;
 }
 .us-region {
   grid-column: span var(--states);
