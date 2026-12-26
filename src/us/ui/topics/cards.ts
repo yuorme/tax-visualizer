@@ -130,9 +130,13 @@ export function summarize(s: UsScenario, estimate?: TopicEstimate) {
   $("us-summary-children").textContent =
     (n ? `${n} dependent${n === 1 ? "" : "s"}` : "No dependents") + (care ? " · Care entered" : "");
   const own = s.tenure === "owner";
-  const amount = own ? s.household.homeValue : s.household.monthlyQualifyingRent;
+  const home = estimate?.quantities.homeValue;
+  const assumed = own && home?.status === "available" && home.origin === "Default";
+  const amount = assumed ? home.value : own ? s.household.homeValue : s.household.monthlyQualifyingRent;
   $("us-summary-home").textContent =
-    (own ? "Own" : "Rent") + (amount !== undefined ? ` · ${money(amount)}${own ? "" : "/mo"}` : "");
+    (own ? "Own" : "Rent") +
+    (amount !== undefined ? ` · ${money(amount)}${own ? "" : "/mo"}` : "") +
+    (assumed ? " assumed" : "");
   const pension = adults.flatMap(a => (a.annualQualifyingPension ? [money(a.annualQualifyingPension)] : []));
   $("us-summary-retirement").textContent = pension.length ? pension.join(" + ") : "401(k), pensions";
   const miles = estimate?.quantities.annualMiles;

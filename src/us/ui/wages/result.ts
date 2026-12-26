@@ -3,7 +3,6 @@ import { $ } from "../../../ui/dom.ts";
 import { comparisonBills, type UsScenario } from "../../contracts/household.ts";
 import type { CoverageGap, Jurisdiction } from "../../contracts/values.ts";
 import { type StateResult, type UsLine, usLines } from "../../results.ts";
-import { withheldReason } from "../regions/chart.ts";
 import type { TopicEstimate } from "../topics/estimate.ts";
 import { element, money, plain, visit } from "../words.ts";
 
@@ -27,10 +26,13 @@ const gapNames: Record<string, string> = {
   "me-child-dependent-care": "Child care payments to a Star 5 provider",
   "nh-low-moderate-property-relief": "Town and property details for tax relief",
   miCityQualifiedPension: "How the city taxes your pension",
+  inPension: "Pension type",
+  svrBaseYear: "Past home value and property tax",
 };
 
 function target(key: string) {
-  return document.getElementById(`us-topic-${key}`);
+  const el = document.getElementById(`us-topic-${key}`);
+  return el instanceof HTMLInputElement || el instanceof HTMLSelectElement ? el : null;
 }
 
 function question(gap: CoverageGap, state: Jurisdiction, s: UsScenario) {
@@ -45,7 +47,36 @@ function question(gap: CoverageGap, state: Jurisdiction, s: UsScenario) {
   const adult = s.filingUnit.adults.findIndex(a => gap.path.startsWith(`${a.id}.`));
   const box = id && (target(id) ?? target(`${id}-${Math.max(0, adult) + 1}`));
   const reason = plain(gap.reason.split(/launch example/i)[0]).replace(/\.$/, "");
-  return { box, label: gapNames[key] ?? reason, reason };
+  return { box, key, label: gapNames[key] ?? reason, reason };
+}
+
+const missing: Record<string, string> = {
+  annualPropertyBill: "We can’t use a property tax bill here yet.",
+  nePtcQualifiedPaid: "We can’t include the college property tax credit yet.",
+  iaRentReceipts: "We can’t include past rent refunds yet.",
+  utRenterRefund: "We can’t include past rent refunds yet.",
+  ohDependentExemption: "We can’t check who qualifies as a dependent yet.",
+  svrBaseYear: "We can’t compare past home values here yet.",
+  miCityQualifiedPension: "We can’t tell how the city taxes this pension yet.",
+};
+
+/** Selected states need a real editable control. A few controls appear only on selection. */
+function unavailable(state: StateResult, s: UsScenario, selected: boolean) {
+  if (state.canOrder) return;
+  if (state.status === "withheld") return "We’re still checking the calculation for DC.";
+  const fallback = "We can’t calculate tax for this household here yet.";
+  if (!state.questions.length) return fallback;
+  for (const gap of state.questions) {
+    const { box, key } = question(gap, state.jurisdiction, s);
+    if (box) continue;
+    if (!selected) {
+      if (key === "annualPropertyBill" && s.tenure === "owner" && comparisonBills.some(b => b.state === state.jurisdiction))
+        continue;
+      if (["inPension", "miCityQualifiedPension", "me-child-dependent-care", "nh-low-moderate-property-relief", "ne-childcare-parent"].includes(key))
+        continue;
+    }
+    return missing[key] ?? fallback;
+  }
 }
 
 function action(label: string, box: HTMLElement) {
@@ -57,22 +88,22 @@ function action(label: string, box: HTMLElement) {
   return edit;
 }
 
-function score(root: HTMLElement, state: StateResult | undefined) {
+function score(root: HTMLElement, state: StateResult | undefined, reason?: string) {
   root.replaceChildren();
   if (!state) {
     root.append(element("span", "Choose a state"));
   } else if (state.canOrder) {
     root.append(element("strong", money(state.netTax), "us-total"));
   } else {
-    root.append(element("b", state.status === "withheld" ? "Under review" : "Answers needed"));
+    root.append(element("b", reason ? "Not available yet" : "Needs an answer"));
   }
 }
 
-function notes(root: HTMLElement, s: UsScenario, state: StateResult, column: TopicEstimate["home"]) {
+function notes(root: HTMLElement, s: UsScenario, state: StateResult, column: TopicEstimate["home"], why?: string) {
   const id = state.jurisdiction;
   const code = id.slice(3);
-  if (state.status === "withheld") {
-    root.append(element("li", `${code} · ${withheldReason}`));
+  if (why) {
+    root.append(element("li", `${code} · ${why}`));
     return;
   }
   if (state.status === "blank") {
@@ -84,8 +115,6 @@ function notes(root: HTMLElement, s: UsScenario, state: StateResult, column: Top
         const link = action("Answer", box);
         link.setAttribute("aria-label", `Answer for ${code} · ${label}`);
         row.append(link);
-      } else {
-        row.append(element("span", "· We can’t take this answer here yet."));
       }
       if (reason && label !== reason && box) {
         const tip = element("button", "i", "info");
@@ -96,8 +125,6 @@ function notes(root: HTMLElement, s: UsScenario, state: StateResult, column: Top
       }
       root.append(row);
     }
-    if (!state.questions.length)
-      root.append(element("li", `${code} · We don’t have enough information to estimate your taxes here.`));
   }
   if (column.status !== "available") return;
   const answers = [...column.assumedAnswers];
@@ -181,15 +208,48 @@ function breakdown(root: HTMLElement, states: StateResult[]) {
 export function showEstimate(s: UsScenario, destination: Jurisdiction | undefined, answer: TopicEstimate) {
   const home = answer.states.find(state => state.jurisdiction === s.home);
   const away = answer.states.find(state => state.jurisdiction === destination);
-  score($("us-estimate"), home);
-  score($("us-comparison"), away);
+  const reasons = new Map<Jurisdiction, string>();
+  for (const state of answer.states) {
+    const why = unavailable(state, s, state === home || state === away);
+    if (why) reasons.set(state.jurisdiction, why);
+  }
+  const here = home && reasons.get(home.jurisdiction);
+  const there = away && reasons.get(away.jurisdiction);
+  score($("us-estimate"), home, here);
+  score($("us-comparison"), away, there);
+  const comparison = $("us-difference");
+  comparison.textContent = there ?? here ?? "";
+  if (home?.canOrder && away?.canOrder) {
+    // Compare the two amounts as displayed, so the difference agrees to the dollar.
+    const delta = Math.round(away.netTax) - Math.round(home.netTax);
+    comparison.textContent = delta
+      ? `${jurisdictionNames[away.jurisdiction]} costs ${money(Math.abs(delta))} ${delta > 0 ? "more" : "less"} a year.`
+      : "Both states cost the same per year.";
+  }
   const list = $("us-answers");
   list.replaceChildren();
-  if (home) notes(list, s, home, answer.home);
-  if (away) notes(list, s, away, answer.destination);
+  const value = answer.quantities.homeValue;
+  const shared = $("us-shared-home");
+  shared.hidden = true;
+  if (s.tenure === "owner" && value.status === "available") {
+    shared.hidden = !away;
+    shared.textContent = `Same ${money(value.value)} home in both states.`;
+    if (value.origin === "Default") {
+      const row = element("li");
+      row.append(
+        element("b", "Own · "),
+        action(`${money(value.value)} home`, $("us-topic-homeValue")),
+        " assumed. Changing your home state changes this estimate.",
+      );
+      list.append(row);
+    }
+  }
+  if (home) notes(list, s, home, answer.home, here);
+  if (away) notes(list, s, away, answer.destination, there);
   list.hidden = !list.childElementCount;
   breakdown(
     $("us-ledger"),
     [home, away].filter((s): s is StateResult => !!s),
   );
+  return reasons;
 }

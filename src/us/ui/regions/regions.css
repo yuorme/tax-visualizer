@@ -64,6 +64,10 @@
 #us-region-plot .cc-cols {
   gap: 0;
 }
+.us-chart-column .net-bar {
+  bottom: var(--start);
+  height: var(--length);
+}
 .us-code {
   line-height: 25px;
   font-size: 13px;
@@ -109,27 +113,27 @@
 #us-region-plot .cv::after {
   content: attr(data-amount);
 }
-#us-region-plot.us-all .cv {
+.us-list-amount {
   display: none;
 }
-@container comparison (min-width: 580px) {
-  .us-all .us-row {
-    display: grid;
-    grid-template-columns: 104px minmax(0, 1fr);
-    align-items: center;
-  }
-  .us-all .us-row-label {
-    font-size: 14px;
-  }
+#us-all-title {
+  font-size: 15px;
+}
+.us-all .us-row-label {
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+#us-region-plot.us-all .cv {
+  font-size: 11px;
+  letter-spacing: -0.04em;
+}
+#us-region-plot.us-all .us-code {
+  line-height: 21px;
 }
 @container comparison (max-width: 520px) {
   #us-region-plot {
     margin-top: 18px;
     --plot-h: clamp(52px, 8dvh, 94px);
-  }
-  #us-region-plot.us-all {
-    --plot-h: clamp(24px, 4.6dvh, 52px);
-    gap: 5px;
   }
   .us-chart-header {
     margin-bottom: 6px;
@@ -160,6 +164,65 @@
   #us-chart-status {
     font-size: 11px;
     gap: 0 8px;
+  }
+}
+/* A full dollar figure needs more room than one thirteenth of a phone. Keep the
+   regional order and the same scale, running the bars under the numbers. */
+@container comparison (max-width: 670px) {
+  .us-all .us-row-label {
+    margin-bottom: 2px;
+  }
+  #us-region-plot.us-all .cc-cols {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+    gap: 2px 6px;
+  }
+  #us-region-plot.us-all.us-long-amounts .cc-cols {
+    grid-template-columns: repeat(auto-fit, minmax(146px, 1fr));
+  }
+  #us-region-plot.us-all .us-chart-column {
+    grid-template: "code amount" 24px "bar bar" 3px / auto 1fr;
+    padding-inline: 4px;
+    border-radius: 3px;
+    background-color: var(--bg);
+  }
+  #us-region-plot.us-all .is-home {
+    background: var(--prov-soft);
+  }
+  #us-region-plot.us-all .is-dest {
+    background: var(--track);
+  }
+  .us-all .us-code {
+    grid-area: code;
+    align-self: center;
+    font-size: 12px;
+  }
+  .us-all .us-list-amount {
+    grid-area: amount;
+    justify-self: end;
+    align-self: center;
+    display: block;
+    font: 500 13px / 1 var(--font-num);
+    letter-spacing: -0.04em;
+  }
+  .us-all .col-plot {
+    grid-area: bar;
+  }
+  .us-all .net-bar {
+    min-width: 1px;
+    border-radius: 1px;
+    left: var(--start);
+    width: var(--length);
+    bottom: 0;
+    height: 100%;
+  }
+  .us-all .us-empty {
+    inset: -21px 0 5px 36%;
+    border-radius: 3px;
+  }
+  #us-region-plot.us-all .cv,
+  .us-all .cc-grid {
+    display: none;
   }
 }
 @media (max-height: 640px) and (max-width: 859px) {

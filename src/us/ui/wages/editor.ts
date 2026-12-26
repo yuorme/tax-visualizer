@@ -161,9 +161,9 @@ export function wageEditor(
       if (answer && current === generation) {
         shown = answer;
         $("us-states").setAttribute("aria-busy", "false");
-        chart.render(answer, scenario.home, destination);
         topics.render(scenario, answer);
-        showEstimate(scenario, destination, answer);
+        const reasons = showEstimate(scenario, destination, answer);
+        chart.render(answer, scenario.home, reasons, destination);
         guard.sweep();
         returnFocus();
         if (waiting) resume(waiting);

@@ -23,8 +23,6 @@ export const regionOf = (home: Jurisdiction) =>
     "US region",
   );
 
-export const withheldReason = "We’re still checking the calculation for this area.";
-
 /** Each region uses the same zero line and scale in the nationwide view. Only finished amounts are ranked. */
 export function regionChart(
   root: HTMLElement,
@@ -34,9 +32,9 @@ export function regionChart(
   root.innerHTML = `<style>${css}</style>
     <div class="us-chart-header">
       <select class="prov-select" id="us-region-picker" aria-label="Chart region"></select>
-      <b id="us-all-title" hidden>50 states &amp; DC</b>
-      <span>Lowest first <button class="info" type="button" aria-label="About the state chart"
-        data-tip="Choose a state to compare it with home. Each region starts with the lowest yearly tax. A question mark means we need more information. Stripes mean the result is still being checked. Use the left and right arrow keys to explore, then Enter to select.">i</button></span>
+      <b id="us-all-title" hidden></b>
+      <span><span id="us-order">Lowest first</span> <button class="info" type="button" aria-label="About the state chart"
+        data-tip="Choose a state to compare it with home. Each region starts with the lowest yearly tax. A question mark means there’s an answer you can give. Stripes mean we can’t calculate a total yet. Select the state to see why. Use the left and right arrow keys to explore, then Enter to select.">i</button></span>
     </div>
     <div id="us-region-plot" class="net-view" role="group" aria-label="Estimated yearly tax by state"></div>
     <div id="us-chart-status" role="status"></div>`;
@@ -50,6 +48,7 @@ export function regionChart(
   let answer: TopicEstimate | undefined;
   let home: Jurisdiction;
   let destination: Jurisdiction | undefined;
+  let reasons: ReadonlyMap<Jurisdiction, string>;
 
   function draw() {
     if (!answer) return;
@@ -58,6 +57,11 @@ export function regionChart(
     const selected = all ? regionSchema.options : [regionSchema.parse(picker.value)];
     const states = answer.states.filter(s => selected.includes(regionOf(s.jurisdiction)));
     const amounts = states.flatMap(s => (s.canOrder ? [s.netTax] : []));
+    const lowest = states.find(s => s.canOrder && s.netTax === Math.min(...amounts));
+    $("us-all-title").textContent = lowest?.canOrder
+      ? `Lowest estimate · ${jurisdictionNames[lowest.jurisdiction]} ${money(lowest.netTax)}`
+      : "No complete estimates yet";
+    plot.classList.toggle("us-long-amounts", amounts.some(n => money(n).length > 7));
     const low = Math.min(0, ...amounts);
     const high = Math.max(0, ...amounts);
     const span = high - low || 1;
@@ -96,7 +100,7 @@ export function regionChart(
         );
       for (const state of ordered) {
         const code = state.jurisdiction;
-        const button = column(state, home, destination, assumptions.has(code), pos, span);
+        const button = column(state, home, destination, assumptions.has(code), pos, span, all, reasons.get(code));
         button.onclick = () => {
           shell().hideTip();
           if (code !== home) compare(code);
@@ -116,9 +120,9 @@ export function regionChart(
     plot.replaceChildren(chart);
     if (focus) stop?.focus({ preventScroll: true });
     status.replaceChildren();
-    if (states.some(s => s.status === "blank")) status.append(element("span", "?  Needs an answer"));
-    if (states.some(s => s.status === "withheld"))
-      status.append(element("span", "DC is still being checked", "us-stripes"));
+    if (states.some(s => !s.canOrder && !reasons.has(s.jurisdiction))) status.append(element("span", "? Needs an answer"));
+    if (states.some(s => reasons.has(s.jurisdiction)))
+      status.append(element("span", "Not available yet", "us-stripes"));
     if (states.some(s => s.canOrder && assumptions.has(s.jurisdiction)))
       status.append(element("span", "* Assumed answers"));
   }
@@ -131,6 +135,7 @@ export function regionChart(
       all = expanded;
       picker.hidden = all;
       $("us-all-title").hidden = !all;
+      $("us-order").hidden = all;
       plot.classList.toggle("us-all", all);
       draw();
     },
@@ -141,8 +146,9 @@ export function regionChart(
       plot.replaceChildren();
       status.textContent = message;
     },
-    render(next: TopicEstimate, local: Jurisdiction, away?: Jurisdiction) {
+    render(next: TopicEstimate, local: Jurisdiction, unavailable: ReadonlyMap<Jurisdiction, string>, away?: Jurisdiction) {
       answer = next;
+      reasons = unavailable;
       home = local;
       destination = away;
       draw();
@@ -157,6 +163,8 @@ function column(
   assumed: boolean,
   pos: (value: number) => string,
   span: number,
+  all: boolean,
+  why?: string,
 ) {
   const id = state.jurisdiction;
   const code = id.slice(3);
@@ -164,9 +172,7 @@ function column(
   const label = role === "home" ? " (home)" : role ? " (comparison)" : "";
   const detail = state.canOrder
     ? money(state.netTax) + (assumed ? " with assumed answers" : "")
-    : state.status === "withheld"
-      ? withheldReason
-      : "More answers needed";
+    : why ?? "Needs an answer";
   const button = element("button", undefined, "code col us-chart-column");
   button.type = "button";
   button.tabIndex = -1;
@@ -181,17 +187,18 @@ function column(
   if (state.canOrder) {
     const total = state.netTax;
     const bar = element("span", undefined, "net-bar");
-    bar.style.bottom = pos(Math.min(0, total));
-    bar.style.height = `${(100 * Math.abs(total)) / span}%`;
+    bar.style.setProperty("--start", pos(Math.min(0, total)));
+    bar.style.setProperty("--length", `${(100 * Math.abs(total)) / span}%`);
     const value = element("span", undefined, "cv");
-    value.dataset.amount = compact.format(total).replace("-", "−");
+    value.dataset.amount = all ? money(total) : compact.format(total).replace("-", "−");
     const rounded = short.format(total).replace("-", "−");
     if (rounded.length <= 4) value.dataset.short = rounded;
     value.style.setProperty("--value-position", pos(Math.max(0, total)));
     track.append(bar, value);
+    if (all) button.append(element("span", money(total), "us-list-amount"));
     if (assumed) caption.append(element("sup", "*"));
   } else {
-    track.append(element("span", state.status === "blank" ? "?" : "", `us-empty ${state.status}`));
+    track.append(element("span", why ? "" : "?", why ? "us-empty withheld" : "us-empty blank"));
   }
   button.append(track, caption);
   return button;

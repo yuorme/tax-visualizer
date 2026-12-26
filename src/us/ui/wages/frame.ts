@@ -35,6 +35,10 @@ export function frame(root: HTMLElement) {
                 <div id="us-comparison" role="status"></div>
               </div>
             </div>
+            <div class="us-summary">
+              <strong id="us-difference" role="status"></strong>
+              <span id="us-shared-home" hidden></span>
+            </div>
             <ul id="us-answers" hidden></ul>
             <section id="us-region-chart" aria-label="State chart"></section>
             <button class="linkbtn" id="us-breakdown" type="button">Tax breakdown</button>
