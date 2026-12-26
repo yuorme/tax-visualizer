@@ -45,9 +45,14 @@ export function billDefaults(
     return s;
   }
   const bill = propertyBill(s, state);
-  if (bill === undefined) return s;
   const home = s.home === state ? s.homeOverrides : undefined;
   const { inputs } = defaults;
+  // Older drafts can supply the SCTC-A payment without a bill, even
+  // outside the ages covered by the example assessment.
+  if (bill === undefined) {
+    if (state === "US-WV" && home?.wvSctcTax !== undefined) inputs.wvSctcTax = home.wvSctcTax;
+    return s;
+  }
   const senior = s.filingUnit.adults.some(outsideWorkingAgeCoverage);
   const rules = data.housingCredits.status === "available" ? data.housingCredits.programs : [];
   const separate = rules.some(({ program }) => programs[program]?.flag === "working-age-refund") && !senior;
@@ -58,8 +63,13 @@ export function billDefaults(
     if (!home?.mnHomesteadRefundReceived)
       inputs.mnHomesteadRefundReceived = { priorYearHouseholdIncome: bills.minnesota.priorIncome };
   }
-  if (home && inputs.propertyReliefAlreadyIncluded === false && home.propertyReliefAlreadyIncluded === undefined)
+  if (home && inputs.propertyReliefAlreadyIncluded === false && home.propertyReliefAlreadyIncluded === undefined) {
+    // The separate payment answers the embedded-amount question too.
+    // Don't link to a hidden box for a second, assumed zero.
+    const embedded = answers.findIndex(a => a.control === "njEmbeddedRelief");
+    if (embedded >= 0) answers.splice(embedded, 1);
     answers.push(disclosure("relief", "Property relief included in bill", "No, the refund is paid separately", "Home"));
+  }
 
   const credit = home?.propertyReliefAlreadyIncluded === false ? Math.min(bill, parcel?.exampleBillCredit ?? 0) : 0;
   const net = Math.round((bill - credit) * 100) / 100;

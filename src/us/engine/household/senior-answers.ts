@@ -511,6 +511,8 @@ export function seniorAnswers(
     case "US-KS": {
       if (!parcel || !payment) break;
       const claim = home ? s.homeOverrides?.ksHomestead : undefined;
+      if (claim?.eligibleSocialSecurityAndSsi === undefined && j.ksHomestead?.eligibleSocialSecurityAndSsi)
+        unavailable("Kansas disability and SSI adjustments", "Full Social Security benefits");
       if (claim?.refundAdvance === undefined) local("ksRefundAdvance", "Kansas refund advance (USD)", "$0", true);
       if (claim?.eligibleGeneralPropertyTax === undefined)
         local("eligibleGeneralPropertyTax", "Kansas general property tax (USD)", payment, true);

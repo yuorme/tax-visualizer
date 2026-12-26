@@ -478,9 +478,10 @@ export function resolveSeniorProperty(
       ? decimalSum(...scenario.filingUnit.adults.map(a => a.socialSecurityBenefits?.gross ?? 0))
       : 0;
     const dp8 = inputs.nhHomesteadRelief;
-    // The editor saves the lookup rates with the town. Keep the senior roll's
-    // proxy when confirming Manchester, but respect a custom ratio.
-    const manchester = personal && dp8?.town === "manchester" && data.nhDp8Towns?.find(t => t.id === dp8.town);
+    // The resolver fills a town-only draft from the general table. A saved
+    // ratio may equal that lookup, so check the draft before using the proxy.
+    const useManchesterProxy =
+      personal && dp8?.town === "manchester" && scenario.nhHomesteadRelief?.equalizationRatio === undefined;
     return {
       ...inputs,
       propertyReliefAlreadyIncluded: !separateRefund,
@@ -506,14 +507,17 @@ export function resolveSeniorProperty(
         }),
       ...(wv && {
         wvSctcTax:
-          (personal && scenario.home === data.jurisdiction ? scenario.homeOverrides?.wvSctcTax : undefined) ??
+          inputs.wvSctcTax ??
           (Math.min(taxable[0], number(program.params, "credit-base", "USD")) * residence.levies[0].mills) / 1000,
       }),
       ...(ks && {
         ksHomestead: {
           refundAdvance: 0,
-          // A personal claim needs its own line 6 classification. The refund election bounds a blank.
-          ...((!claim || !ksBenefits) && { eligibleSocialSecurityAndSsi: ksBenefits }),
+          // A saved levy doesn't classify benefits. Use the visitor default
+          // before spreading individual answers, including an explicit zero.
+          ...((!claim || !ksBenefits || (personal && !claim.otherClaimFiled)) && {
+            eligibleSocialSecurityAndSsi: ksBenefits,
+          }),
           svrBaseYear: residence.ksBaseYear,
           eligibleGeneralPropertyTax: value,
           // Personal SVR evidence leaves lines 2–3 open. A filed PT needs its own line 11.
@@ -534,10 +538,7 @@ export function resolveSeniorProperty(
           ...residence.nhHomesteadRelief,
           assessedValueAfterExemptions: Math.round(taxable[0]),
           ...dp8,
-          ...(manchester &&
-            dp8.equalizationRatio === manchester.equalizationRatio && {
-              equalizationRatio: residence.nhHomesteadRelief.equalizationRatio,
-            }),
+          ...(useManchesterProxy && { equalizationRatio: residence.nhHomesteadRelief.equalizationRatio }),
         },
       }),
       annualOwnerTax: {

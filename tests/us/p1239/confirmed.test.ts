@@ -2,13 +2,16 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import policy from "../../../data/us/2026/publication/property-bills.json" with { type: "json" };
 import { productionYear } from "../../../scripts/us/test-fixtures/production-year.ts";
-import { defaultUsScenario } from "../../../src/ui/country/us-scenario.ts";
+import { defaultUsScenario, readUsDraft, usScenarioHash } from "../../../src/ui/country/us-scenario.ts";
 import type { UsScenario } from "../../../src/us/contracts/household.ts";
 import { jurisdictionSchema } from "../../../src/us/contracts/values.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { topicEstimate } from "../../../src/us/ui/topics/estimate.ts";
+import { fieldsFor } from "../../../src/us/ui/topics/fields.ts";
+import { viewSchema } from "../../../src/us/ui/topics/view.ts";
 import golden from "./golden.json" with { type: "json" };
 import review from "./review.json" with { type: "json" };
+import saved from "./saved.json" with { type: "json" };
 
 const year = productionYear(2026);
 function household(code: string, age = 70, grossAnnualWages = 75000) {
@@ -34,6 +37,19 @@ function price(s: UsScenario, destination = s.home) {
 
 function enterBill(s: UsScenario, annualPropertyBill: number) {
   s.homeOverrides = { home: s.home, year: s.year, annualPropertyBill };
+}
+
+function restored(s: UsScenario, expected: number) {
+  const draft = readUsDraft(new URLSearchParams(usScenarioHash(s).slice(1)));
+  assert.deepEqual(draft, s);
+  assert.ok(draft);
+  const { result, total } = price(draft);
+  assert.equal(total.toFixed(2), expected.toFixed(2));
+  const page = topicEstimate({ scenario: draft }, year, []);
+  assert.equal(page.home.status, "available");
+  assert.equal(page.home.tax.netYearlyTax, total);
+  assert.deepEqual(draft, s);
+  return result;
 }
 
 for (const row of golden) {
@@ -209,6 +225,30 @@ test("year data ties each payment convention to a loaded program and source", ()
       id,
     );
     for (const source of rule.sources) assert.ok(year.sources[source], source);
+  }
+});
+
+test("Home names separate owner payments for every state with a separate program", () => {
+  const programs = new Set(
+    Object.entries(policy.programs)
+      .filter(([, rule]) => rule.payment === "separate")
+      .map(([id]) => id),
+  );
+  for (const j of year.jurisdictions) {
+    if (j.housingCredits.status !== "available" || !j.housingCredits.programs.some(p => programs.has(p.program)))
+      continue;
+    const s = household(j.jurisdiction.slice(3), 35);
+    enterBill(s, 3000);
+    const estimate = topicEstimate({ scenario: s }, year, []);
+    const fields = fieldsFor("Home", s, viewSchema.parse({}), estimate);
+    const relief = fields.find(f => f.id === "relief");
+    assert.match(relief?.hint ?? "", /before any separately paid \S+/, s.home);
+    if (s.home === "US-NJ") {
+      assert.equal(estimate.home.status, "available");
+      assert.ok(!estimate.home.assumedAnswers.some(a => a.control === "njEmbeddedRelief"));
+      assert.equal(relief?.effective, "No");
+      assert.ok(!fields.some(f => f.id === "njEmbeddedRelief"));
+    }
   }
 });
 
@@ -432,13 +472,75 @@ test("NH Manchester lookup uses the disclosed senior ratio on a doubled home", (
   assert.ok(price(s).result.assumedAnswers?.some(a => a.note.includes("Manchester (estimated ratio 0.648)")));
   for (const parcel of [
     { town: "manchester" },
-    { town: "manchester", equalizationRatio: 0.99, stateEducationTaxPerThousand: 0.99 },
+    { town: "manchester", equalizationRatio: town.equalizationRatio, stateEducationTaxPerThousand: 0.99 },
   ]) {
     s.nhHomesteadRelief = parcel;
     assert.equal(price(s).total.toFixed(2), "9473.33");
   }
-  s.nhHomesteadRelief = { equalizationRatio: 0.99 };
-  assert.equal(price(s).total.toFixed(2), "9398.84");
+  for (const parcel of [
+    { equalizationRatio: 0.99 },
+    { town: "manchester", equalizationRatio: 0.99, stateEducationTaxPerThousand: 0.99 },
+  ]) {
+    s.nhHomesteadRelief = parcel;
+    assert.equal(price(s).total.toFixed(2), "9398.84");
+  }
+});
+
+test("NH saved rates survive moving from 65 to the senior parcel at 66", () => {
+  const s = household("NH", 65, 19750);
+  s.household.homeValue = 974200;
+  enterBill(s, 8042);
+  s.nhHomesteadRelief = { assessedValueAfterExemptions: 560000, qualifyingHomesteadPercent: 100 };
+  const fields = () => fieldsFor("Home", s, viewSchema.parse({}), topicEstimate({ scenario: s }, year, []));
+  const select = () => {
+    const town = fields().find(f => f.id === "nhDp8Town");
+    assert.ok(town?.set);
+    town.set("manchester");
+  };
+  select();
+  s.filingUnit.adults[0].age = 66;
+  assert.equal(fields().find(f => f.id === "nhDp8Rates")?.effective, "Ratio 0.99 · $0.99/$1,000");
+  assert.deepEqual(restored(s, saved.NH.saved).inputs.nhHomesteadRelief, s.nhHomesteadRelief);
+  s.nhHomesteadRelief.stateEducationTaxPerThousand = 0;
+  assert.deepEqual(restored(s, saved.NH.zeroRate).inputs.nhHomesteadRelief, s.nhHomesteadRelief);
+  select();
+  assert.equal(restored(s, saved.NH.fresh).inputs.nhHomesteadRelief?.equalizationRatio, 0.648);
+});
+
+test("KS saved tax or advance with gross benefits keeps a total and honors line 6", () => {
+  const s = household("KS", 70, 0);
+  s.filingUnit.adults[0].unfiledSocialSecurity = { gross: 36000 };
+  for (const ksHomestead of [{ eligibleGeneralPropertyTax: 3000 }, { refundAdvance: 0 }]) {
+    for (const classification of [undefined, 36000, 0]) {
+      s.homeOverrides = { home: s.home, year: s.year, ksHomestead: { ...ksHomestead } };
+      if (classification !== undefined)
+        s.homeOverrides.ksHomestead = { ...ksHomestead, eligibleSocialSecurityAndSsi: classification };
+      const result = restored(s, classification === 0 ? saved.KS.zero : saved.KS.full);
+      assert.equal(result.inputs.ksHomestead?.eligibleSocialSecurityAndSsi, classification ?? 36000);
+      assert.equal(
+        result.assumedAnswers?.some(a => a.effective === "Full Social Security benefits"),
+        classification === undefined,
+      );
+    }
+  }
+});
+
+test("WV saved SCTC-A still applies beyond the senior example age range", () => {
+  const s = household("WV", 75, 20000);
+  s.filingUnit.adults[0].annualHealthPremium = 0;
+  s.household = { annualMiles: 0, annualTaxableSpending: 0 };
+  for (const wvSctcTax of [200, 0]) {
+    s.homeOverrides = {
+      home: s.home,
+      year: s.year,
+      wvSctcTax,
+      cityEffectivePercentOfGross: 0,
+      countyEffectivePercentOfGross: 0,
+    };
+    const result = restored(s, wvSctcTax ? saved.WV.paid : saved.WV.zero);
+    assert.equal(result.inputs.wvSctcTax, wvSctcTax);
+    assert.ok(!result.assumedAnswers?.some(a => a.control === "wvSctcTax"));
+  }
 });
 
 test("NE caps only assumed line 2a at the net tax paid", () => {

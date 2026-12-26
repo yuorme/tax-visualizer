@@ -264,7 +264,11 @@ export function topicEstimate(
   }
   add("Taxable spending", quantities.annualTaxableSpending);
   if (scenario.tenure === "owner") add("Home value", quantities.homeValue);
-  else add("Qualifying rent", home?.inputs.dcLaunchLease ?? quantities.monthlyQualifyingRent);
+  else
+    add(
+      scenario.home === "US-ME" || destination === "US-ME" ? "Gross rent" : "Qualifying rent",
+      home?.inputs.dcLaunchLease ?? quantities.monthlyQualifyingRent,
+    );
   add("Driving distance", quantities.annualMiles);
   add("Fuel consumption", quantities.litresPer100Km);
   if (quantities.workers.status === "complete")
