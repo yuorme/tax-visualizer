@@ -829,9 +829,16 @@ export function answerVisitorGaps(
         if (!rule || q.workers.status !== "complete") break;
         const age = number(rule.params, "retired-public-safety-age", "years");
         const workers = q.workers.value;
-        u.adults = u.adults.map((a, i) => {
+        // Try Schedule I first. A younger retiree's share might still matter
+        // for federal medical expenses, but only answer it if a gap remains.
+        const start = answers.length;
+        const resolve = (a: Adult, i: number, medical: boolean) => {
           const w = workers.find(w => w.workerId === a.id);
-          if (a.age < age || w?.healthPremiumTreatment !== "after-tax" || w.healthPremium.status !== "available")
+          if (
+            (medical ? a.age >= age || !a.neRetiredPublicSafety : a.age < age) ||
+            w?.healthPremiumTreatment !== "after-tax" ||
+            w.healthPremium.status !== "available"
+          )
             return a;
           const paid = a.annualHealthPremium ?? w.healthPremium.value;
           if (!paid) return a;
@@ -847,12 +854,15 @@ export function answerVisitorGaps(
           if (!a.neRetiredPublicSafety || a.neEligibleHealthPremium !== undefined) return a;
           add(
             `neEligibleHealthPremium-${i + 1}`,
-            `Earner ${i + 1} Nebraska Schedule I line 39 premiums (USD)`,
+            `Earner ${i + 1} Nebraska ${a.age < age ? "medical" : "Schedule I line 39"} premiums (USD)`,
             `${dollars(paid)} (full after-tax premium)`,
             "Retirement",
           );
           return { ...a, neEligibleHealthPremium: paid };
-        });
+        };
+        u.adults = u.adults.map((a, i) => resolve(a, i, false));
+        if (answers.length === start) u.adults = u.adults.map((a, i) => resolve(a, i, true));
+        else paths.delete(path);
         break;
       }
       case "moFullYearSsdi":

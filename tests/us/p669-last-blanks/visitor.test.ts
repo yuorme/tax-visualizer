@@ -475,3 +475,64 @@ test("MI a reported move keeps the current rent estimate only until former rent 
     assert.equal(q.credit("mi-homestead-credit"), amount === 1500 ? g.MI.same : g.MI.lower);
   }
 });
+
+test("NE federal medical expenses can depend on an officer's premium before Schedule I eligibility", () => {
+  const s = caseFor("US-NE", [100000], []);
+  const a = s.filingUnit.adults[0];
+  Object.assign(a, {
+    age: 59,
+    januaryFirstBirthday: true,
+    annualHealthPremium: 2000,
+    healthPremiumTreatment: "after-tax",
+    neRetiredPublicSafety: true,
+  });
+  s.household.annualUnreimbursedMedical = 30000;
+  const p = price(s);
+  assert.ok(p.answers.some(v => v.control === "neEligibleHealthPremium-1"));
+  assert.equal(p.income.federal.additionalLines.medicalDeduction, g.NE.medical);
+  assert.equal(p.income.stateReturn.bases[0].subtractions, g.NE.younger);
+  a.neEligibleHealthPremium = 0;
+  const q = price(s);
+  assert.equal(q.income.federal.additionalLines.medicalDeduction, g.NE.excluded);
+  assert.ok(!q.answers.some(v => v.control === "neEligibleHealthPremium-1"));
+  delete a.neEligibleHealthPremium;
+  a.age = 60;
+  assert.equal(price(s).income.stateReturn.bases[0].subtractions, g.NE.line39);
+});
+test("VA uses the remaining federal ceiling for a child and a spouse after reimbursement", () => {
+  const s = caseFor("US-FL", [28480, 0], [1], 10839, 5000);
+  s.filingUnit.dependentCare?.persons.push({
+    personId: "adult-1",
+    ageAtCare: 40,
+    netExpenses: 1130,
+    incapableOfSelfCare: true,
+  });
+  const p = price(s, "US-VA");
+  assert.ok(p.has(/Spouse care period/));
+  assert.equal(
+    p.income.stateReturn.bases.reduce((sum, b) => sum + b.returnLines.dependentCareDeduction, 0),
+    g.VA.family,
+  );
+});
+
+test("NE tries Schedule I before estimating a younger spouse's federal premium", () => {
+  for (const first of [0, 1]) {
+    const s = caseFor("US-NE", [70000, 70000], []);
+    s.household.annualUnreimbursedMedical = 50000;
+    for (const [i, a] of s.filingUnit.adults.entries())
+      Object.assign(a, {
+        age: i === first ? 59 : 60,
+        annualHealthPremium: i === first ? 50 : 2000,
+        healthPremiumTreatment: "after-tax",
+        neRetiredPublicSafety: true,
+      });
+    const p = price(s);
+    assert.equal(p.income.federal.additionalLines.medicalDeduction, g.NE.onePremium);
+    assert.ok(!p.answers.some(a => a.control === `neEligibleHealthPremium-${first + 1}`));
+    s.filingUnit.adults[first].annualHealthPremium = 2000;
+    const q = price(s);
+    assert.equal(q.income.federal.additionalLines.medicalDeduction, g.NE.bothPremiums);
+    assert.ok(q.answers.some(a => a.control === `neEligibleHealthPremium-${first + 1}`));
+    assert.equal(q.income.stateReturn.bases[0].subtractions, g.NE.line39);
+  }
+});

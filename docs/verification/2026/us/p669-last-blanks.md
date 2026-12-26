@@ -39,6 +39,9 @@ remain available to the filed calculation. For the dollar checks below, hold eac
   is $3,000 even with zero federal tax. [CO](p669-west-care.md) refunds 70% or $2,100,
   [IA](p669-midwest-care.md) 75% or $2,250, [NE](p669-ne-ks-nm-care.md) 100% or $3,000.
   [LA](p763.md) has $6,000 eligible child expenses alone and refunds 50% of $3,000 or $1,500.
+  For [Virginia Schedule ADJ code 101](p767.md), a child and spouse receiving $10,839 and $1,130
+  in net care with $5,000 excluded and $28,480 wages leave min($11,969, $6,000 − $5,000, 12 × $500)
+  = $1,000 to deduct.
 - **New York City.** Use service age in December for a person outside the roster when no later age was given.
   Wages of $3,000 cap state expenses at $3,000 with either one or two eligible people. The state credit is
   $3,000 × 55% = $1,650. With $4,000 each for a three-year-old dependent and another recipient aged 12,
@@ -86,6 +89,14 @@ remain available to the filed calculation. For the dollar checks below, hold eac
   At 65 with $40,000 wages and $1,500 monthly rent, 60% × (23% × $18,000 − 3.2% × $40,000) = $1,716.
   Worksheet 5 gives $18,000 − 40% × $40,000 = $2,000, capped at $1,900. With former rent $1,200
   or zero the alternate amount is zero and $1,716 wins.
+- **Nebraska premiums.** For a confirmed retired officer assume the after-tax premium is fully available
+  after federal exclusions. [Schedule A, Pub. 575 and Neb. Rev. Stat. §77-2716(19)](p852.md) give
+  $30,000 medical + $2,000 premium − 7.5% × $100,000 = $24,500. An entered eligible amount of zero leaves
+  $22,500. At 59 on December 31, even with a January 1 birthday, Schedule I line 39 gives $0. At 60
+  the same $2,000 premium qualifies. For a joint $140,000 return with $50,000 other medical expenses,
+  the 60-year-old's $2,000 gives $50,000 + $2,000 − $10,500 = $41,500. Preserve this settled return
+  when the younger officer has only $50 outstanding. When the younger premium is $2,000, the unresolved
+  federal deduction becomes $43,500, while the state subtraction remains $2,000.
 - **New Jersey.** A disabled owner with $1,900 wages and a $5,000 bill has $5,000 payable when municipal
   relief is already reflected. Use the larger of any reported taxable recovery and embedded relief as the
   minimum combined prior payment. For $1,200 embedded and no other known payment the outstanding benefit
