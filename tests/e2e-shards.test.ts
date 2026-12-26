@@ -77,7 +77,7 @@ test("every standalone spec, editor width and theme is registered and assigned t
   assert.deepEqual(plan, planE2eShards([...countryLinkSpecs].toReversed()));
 });
 
-test("household commands cover exactly the original six offline contexts, with screenshot flags orthogonal", () => {
+test("household commands cover the original six contexts exactly once and still accept screenshot flags", () => {
   const originals = [375, 430, 1280].flatMap(width => ["light", "dark"].map(colorScheme => ({ width, colorScheme })));
   assert.deepEqual(householdContextsFor([]), originals);
   for (const width of [375, 430, 1280]) {
@@ -95,8 +95,11 @@ test("household commands cover exactly the original six offline contexts, with s
   for (const scope of ["us", "ca", "shared"]) {
     const parts = planBrowserJobs(scope).flatMap(job => job.commands.filter(([spec]) => spec === householdSpec));
     assert.equal(parts.length, 6);
-    const cases = parts.flatMap(([, ...args]) => householdContextsFor(args));
-    assert.deepEqual(cases.map(c => JSON.stringify(c)).sort(), originals.map(c => JSON.stringify(c)).sort(), scope);
+    for (const { width, colorScheme } of originals) {
+      const matching = parts.filter(([, w, theme]) => w === String(width) && theme === colorScheme);
+      assert.equal(matching.length, 1, `${scope} ${width} ${colorScheme}`);
+      assert.deepEqual(householdContextsFor(matching[0].slice(1)), [{ width, colorScheme }]);
+    }
   }
 });
 

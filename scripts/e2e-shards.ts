@@ -13,7 +13,6 @@ export const e2eFeatureShardNames = [
 
 const topicSpec = "tests/us/p9c/edit-topics.mjs";
 const householdSpec = "tests/us/p9b/edit-household.mjs";
-const splitSpecs = new Set([topicSpec, householdSpec]);
 const topicWidths = [375, 430, 1280];
 const topicThemes = ["light", "dark"];
 const topicContexts = topicWidths.flatMap(width => topicThemes.map(colorScheme => ({ width, colorScheme })));
@@ -39,6 +38,11 @@ export function householdContextsFor(args: string[]) {
   const screenshotFlags = ["--screenshots", "--maine-screenshots", "--nh-screenshots"];
   return topicContextsFor(args.filter(arg => !screenshotFlags.includes(arg)));
 }
+
+const splitSpecs = new Map([
+  [topicSpec, topicContextsFor],
+  [householdSpec, householdContextsFor],
+]);
 
 // Canonical list of standalone country-link / US feature browser specs run by `npm run e2e:country-links`.
 export const countryLinkSpecs = [
@@ -288,16 +292,21 @@ export function assertE2eShardCoverage(specs: readonly string[], shards: readonl
 
 // Post-#1235 CI medians for the smoke commands. Keep their original jobs and order.
 const smoke = "tests/e2e/smoke.mjs";
+const smokeParts = new Map([
+  ["e2e-desktop", ["desktop"]],
+  ["e2e-responsive", ["features", "responsive"]],
+]);
 const smokeSeconds = new Map([
-  ["tests/e2e/smoke.mjs --shard desktop", 262],
-  ["tests/e2e/smoke.mjs --shard features", 44.9],
-  ["tests/e2e/smoke.mjs --shard responsive", 211.1],
+  ["desktop", 262],
+  ["features", 44.9],
+  ["responsive", 211.1],
 ]);
 
 function commandSeconds([spec, ...args]: string[], timings: ReadonlyMap<string, number>, fallback = 0) {
-  if (spec === smoke) return smokeSeconds.get([spec, ...args].join(" ")) ?? fallback;
-  const parts = splitSpecs.has(spec) && args.length ? topicContexts.length / topicContextsFor(args).length : 1;
-  return (timings.get(spec) ?? fallback) / parts;
+  if (spec === smoke) return smokeSeconds.get(args[1]) ?? fallback;
+  const seconds = timings.get(spec) ?? fallback;
+  const contexts = splitSpecs.get(spec);
+  return contexts ? (seconds / topicContexts.length) * contexts(args).length : seconds;
 }
 
 // Reserve the smoke time first, then assign the longest remaining commands to the lightest jobs.
@@ -310,8 +319,8 @@ export function planE2eShards(
   const unmeasured = mean([...timings.values()]);
   const estimate = (command: string[]) => commandSeconds(command, timings, unmeasured);
   const shards = shardNames.map(name => {
-    const reserved = name === "e2e-desktop" ? ["desktop"] : name === "e2e-responsive" ? ["features", "responsive"] : [];
-    const commands = withSmoke ? reserved.map(part => [smoke, "--shard", part]) : [];
+    const reserved = withSmoke ? (smokeParts.get(name) ?? []) : [];
+    const commands = reserved.map(part => [smoke, "--shard", part]);
     return { name, commands, estimatedSeconds: commands.reduce((sum, command) => sum + estimate(command), 0) };
   });
   const smokeCommands = shards.flatMap(shard => shard.commands);
