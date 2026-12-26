@@ -17,7 +17,7 @@ import { smallMaineCareCredit } from "../state/credits/regions/ne/maine-care.ts"
 import { dependentQuestions } from "./dependent-answers.ts";
 import { type AssumedAnswer, disclosure, seniorAnswers } from "./senior-answers.ts";
 import { resolveSeniorProperty, seniorHouseholdProgram } from "./senior-property.ts";
-import { answerVisitorGaps, type VisitorScenario, visitorColumn } from "./visitor-answers.ts";
+import { answerVisitorGaps, njCareAllocation, type VisitorScenario, visitorColumn } from "./visitor-answers.ts";
 
 export type { AssumedAnswer } from "./senior-answers.ts";
 
@@ -274,7 +274,16 @@ export function withUsualAnswers(
     scenario = billDefaults(scenario, data, answers, parcel?.seniorLaunchParcel ? parcel : undefined);
   }
   let result = price(scenario);
-  while (result.incomeTax.status === "incomplete") {
+  while (result.tax.status === "incomplete") {
+    if (visitorQuantities && data.jurisdiction === "US-NJ") {
+      const allocated = njCareAllocation(scenario, result, answers);
+      if (allocated) {
+        scenario = allocated;
+        result = price(scenario);
+        continue;
+      }
+    }
+    if (result.incomeTax.status === "complete") break;
     const { gaps } = result.incomeTax;
     const before = answers.length;
     for (const q of questions) {

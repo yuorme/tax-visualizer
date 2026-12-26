@@ -282,7 +282,7 @@ cases["reload: unfinished work is found again after other edits were finished"] 
   assert.deepEqual(await draft(), before);
 };
 cases["reload: only typed text stays unfinished until its box is left"] = async t => {
-  const { page, open, wage, box, reload, draft, bar, stillFinished } = t;
+  const { page, open, wage, box, reload, settled, draft, bar, stillFinished } = t;
   // So does text in a box that was empty, even if it is erased again.
   await open(nevada, "Retirement");
   const gross = box("socialSecurityGross-1");
@@ -297,10 +297,20 @@ cases["reload: only typed text stays unfinished until its box is left"] = async 
   await open(nevada);
   const before = await draft();
   const said = await wage("wages-1").inputValue();
-  await wage("wages-1").fill("41000");
-  // Switching to another window and back isn't leaving the box.
-  await wage("wages-1").evaluate(el => el.dispatchEvent(new FocusEvent("focusin", { bubbles: true })));
-  await reload();
+  // Switching windows isn't leaving the box. Reload in the same turn as
+  // typing, before a slow trip to the driver can count as a 300 ms pause.
+  await wage("wages-1").evaluate(el => {
+    window.addEventListener(
+      "input",
+      () => {
+        el.dispatchEvent(new FocusEvent("focusin", { bubbles: true }));
+        location.reload();
+      },
+      { once: true },
+    );
+  });
+  await Promise.all([page.waitForEvent("load"), wage("wages-1").fill("41000")]);
+  await settled();
   assert.equal(await wage("wages-1").inputValue(), "41000");
   assert.deepEqual(await draft(), before);
   assert.match(await bar.textContent(), /The totals still use \$40,000\./);
@@ -1112,11 +1122,8 @@ cases["identity: a child who stays keeps every answer when another leaves ($155)
 
 // 3. A press that closes its own control changes nothing.
 // Massachusetts gives $440 for each person on its care lines. A child of 15 counts only when incapable of self-care, so
-// it asks when nobody has said. Taking the child of 5 off the claim adds that person's $440 to the tax and nothing else.
-for (const [answer, amount] of [
-  [false, "$15,372"],
-  [undefined, "$10,880"],
-])
+// a blank assumes No. Taking the five-year-old off the claim adds $440 to $14,932 and nothing else.
+for (const answer of [false, undefined])
   for (const from of ["link", "save"])
     cases[`identity: ${answer === false ? "a No" : "no answer"} from a ${from} stays when a care person leaves`] =
       async t => {
@@ -1157,16 +1164,22 @@ for (const [answer, amount] of [
           await more(page);
           await settled();
         }
-        if (answer === false) assert.equal(await total(), "$14,932");
+        assert.equal(await total(), "$14,932");
+        // Match every rendered ordinary care control to the two rows and the shared benefit in the edit sweep.
+        assert.deepEqual(
+          await page
+            .locator(".us-care-editor :is(input,select):not(#us-dc-care-forms *)")
+            .evaluateAll(els => els.map(el => el.id).sort()),
+          [
+            "us-topic-care-excluded",
+            ...[1, 2].flatMap(n => ["person", "age", "expenses", "incapable"].map(key => `us-topic-care-${key}-${n}`)),
+          ].sort(),
+        );
         const incapable = box("care-incapable-1");
         const kept = async () => {
-          if (answer === undefined) {
-            assert.equal(await total(), "No total yet");
-            assert.equal(
-              await page.locator("#us-local-home p").first().textContent(),
-              `Known yearly tax subtotal: ${amount}`,
-            );
-          } else assert.equal(await total(), amount);
+          assert.equal(await total(), "$15,372");
+          const assumptions = await page.locator("#us-assumed-list").textContent();
+          assert.equal(assumptions.includes("no year-end incapacity"), answer === undefined);
           assert.equal(await incapable.isChecked(), false);
           for (const { filingUnit } of [{ filingUnit: await unit() }, await saved()]) {
             assert.deepEqual(filingUnit.dependentCare.persons, rows.slice(0, 1));

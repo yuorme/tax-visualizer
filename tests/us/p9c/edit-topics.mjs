@@ -1181,14 +1181,21 @@ async function exercise(page) {
   await assumed("estimate", "$12,883", "miCityQualifiedPension-1", "Ordinary employer retirement benefit");
   await assumed("estimate", "$12,883", "miPension-1", "Ordinary private pension");
   assert.equal(await cityLine.textContent(), "$0 · City returns · Default");
-  // An ineligible distribution still leaves city treatment unresolved until classified.
+  // State taxability does not classify the city distribution. The ordinary
+  // city exemption keeps the same zero as an explicit qualified pension.
   await topic("Retirement");
   await select("miPension-1", "taxable");
   const cityGap = "https://github.com/yuorme/tax-visualizer/issues/821";
-  assert.equal(await cityLine.locator("a").getAttribute("href"), cityGap);
-  assert.match(await cityLine.textContent(), /IRA or pension/);
+  await assumed("estimate", "$15,757", "miCityQualifiedPension-1", "Ordinary employer retirement benefit");
+  assert.equal(await page.locator('#us-assumed-list [data-control="us-topic-miPension-1"]').count(), 0);
+  assert.equal(await cityLine.textContent(), "$0 · City returns · Default");
+  assert.equal(draft().filingUnit.adults[0].miPension, "taxable");
+  assert.equal(draft().filingUnit.adults[0].miCityQualifiedPension, undefined);
   assert.match(await cityTip.getAttribute("data-tip"), /resident schedules/i);
   await select("miCityQualifiedPension-1", "qualified");
+  assert.equal(await total(), "$15,757");
+  assert.equal(await page.locator('#us-assumed-list [data-control="us-topic-miCityQualifiedPension-1"]').count(), 0);
+  assert.equal(draft().filingUnit.adults[0].miCityQualifiedPension, true);
   assert.equal(await cityLine.textContent(), "$0 · City returns · Default");
   await select("miPension-1", "ordinary");
   assert.equal(await total(), "$12,883");
