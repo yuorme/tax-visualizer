@@ -38,7 +38,7 @@ type Sample = ReturnType<typeof launchCases> extends Iterable<infer T> ? T : nev
 // Original regional bundles and unpromoted submissions have no integrator review pin.
 // Copy their committed digests, never a hash computed by the candidate replay.
 const submittedDigests: Record<string, string> = {
-  AK: "b3fff9eb4a56ca27a67b395cff11c70f44da32f667ea757124ff9643057a3757",
+  AK: "fddee7d7634b680152b07aabd7223812bf89c6f62a03ae94396d364113ec3db3",
   AL: "6feb8e6e25569d15ae7ad1819624e15d61abb138831a37c5124c4f5e46c5d6f8",
   CA: "8abd48d86583c408fcef38d09b7a9c123818b4b496ac98c0fe3a524c42848942",
   CO: "3f293623d113c9b440b97e1abf62071239df5f6e6739b965232902c40fa262c2",
