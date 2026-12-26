@@ -8,6 +8,7 @@
 // seeds 1-20. After changing the lock, reloads or identities play more by hand: random-lock.mjs 1 320 (12 minutes).
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
+import { usualCredits } from "../../../src/us/ui/wages/credits.ts";
 import { BUILT_HTML, openPage, PAGE_URL, readBuild, serveBuild } from "../../e2e/page.mjs";
 
 const [first = "1", sequences = "20", path, reference] = process.argv.slice(2);
@@ -29,7 +30,20 @@ function randomFrom(seed) {
 const joint = "married-filing-jointly";
 const flags = ["eitcQualifyingChild", "childTaxCreditQualifyingChild"];
 const newAdult = () => ({ wages: "", age: "", ssn: true });
-const newKid = () => ({ age: "", months: "12", eligibleSsn: true, ...Object.fromEntries(flags.map(f => [f, false])) });
+const newKid = () => ({ age: "", months: "12", eligibleSsn: true });
+const linkedKid = () => ({ ...newKid(), otherDependentCreditEligible: false });
+// Only new children lack explicit answers. A blank age still has no credit defaults.
+const answers = kid => ({
+  ...usualCredits({
+    age: whole(kid.age, 120) ? Number(kid.age) : NaN,
+    monthsInHome: whole(kid.months, 12) ? Number(kid.months) : NaN,
+    relationship: "child",
+    eligibleSsn: kid.eligibleSsn,
+    fullTimeStudent: false,
+    permanentlyDisabled: false,
+  }),
+  ...kid,
+});
 
 /** Every household's answers are kept as the text of their boxes. */
 const kinds = {
@@ -47,7 +61,7 @@ const kinds = {
     filing: "head-of-household",
     adults: [{ id: "adult-1", wages: "18000", age: "40", ssn: true }],
     kids: [
-      { id: "dependent-1", ...newKid(), age: "5", eitcQualifyingChild: true, childTaxCreditQualifyingChild: true },
+      { id: "dependent-1", ...linkedKid(), age: "5", eitcQualifyingChild: true, childTaxCreditQualifyingChild: true },
     ],
     certified: ["dependent-1"],
   }),
@@ -67,7 +81,7 @@ const kinds = {
     filing: "head-of-household",
     adults: [{ id: "adult-1", wages: "40000", age: "35", ssn: true }],
     kids: [
-      { id: "dependent-1", ...newKid(), age: "2", eitcQualifyingChild: true, childTaxCreditQualifyingChild: true },
+      { id: "dependent-1", ...linkedKid(), age: "2", eitcQualifyingChild: true, childTaxCreditQualifyingChild: true },
     ],
     schedules: {},
   }),
@@ -85,8 +99,8 @@ const kinds = {
     filing: "head-of-household",
     adults: [{ id: "adult-1", wages: "60000", age: "33", ssn: true }],
     kids: [
-      { id: "dependent-1", ...newKid(), age: "8", eitcQualifyingChild: true, childTaxCreditQualifyingChild: true },
-      { id: "dependent-2", ...newKid(), age: "12", eitcQualifyingChild: true, childTaxCreditQualifyingChild: true },
+      { id: "dependent-1", ...linkedKid(), age: "8", eitcQualifyingChild: true, childTaxCreditQualifyingChild: true },
+      { id: "dependent-2", ...linkedKid(), age: "12", eitcQualifyingChild: true, childTaxCreditQualifyingChild: true },
     ],
     care: { "dependent-1": { age: "8", paid: "3000" }, "dependent-2": { age: "12", paid: "2500" } },
   }),
@@ -150,14 +164,13 @@ function address(h) {
           socialSecurityBenefits: { gross: Number(h.benefits.gross), taxable: Number(h.benefits.taxable) },
         }),
       })),
-      dependents: h.kids.map(({ id, age, months, ...kid }) => ({
+      dependents: h.kids.map(answers).map(({ id, age, months, ...kid }) => ({
         id,
         age: Number(age),
         monthsInHome: Number(months),
         relationship: "child",
         fullTimeStudent: false,
         permanentlyDisabled: false,
-        otherDependentCreditEligible: false,
         ...kid,
         ...(h.schedules?.[id] && { dcChildCare: scheduleOf(h.schedules[id]) }),
       })),
@@ -375,7 +388,7 @@ function controls(m) {
       section: n,
     });
     add(`eligibleSsn-${n}`, "check", mine("ssn"), kid.eligibleSsn, [], v => (kid.eligibleSsn = v), { section: n });
-    for (const flag of flags) add(`${flag}-${n}`, "check", mine(flag), kid[flag], [], v => (kid[flag] = v));
+    for (const flag of flags) add(`${flag}-${n}`, "check", mine(flag), answers(kid)[flag], [], v => (kid[flag] = v));
     if (work.home === "US-NE" && kid.id)
       add(
         `topic-neCertified-${n}`,
@@ -458,8 +471,13 @@ function controls(m) {
       });
   }
   if (work.home === "US-DC" && work.schedules)
-    m.done.kids.forEach(({ id, age, childTaxCreditQualifyingChild }, i) => {
-      if (Number(age) > 3 || !childTaxCreditQualifyingChild || !work.kids.some(kid => kid.id === id)) return;
+    m.done.kids.map(answers).forEach(({ id, age, childTaxCreditQualifyingChild, otherDependentCreditEligible }, i) => {
+      if (
+        Number(age) > 3 ||
+        !(childTaxCreditQualifyingChild || otherDependentCreditEligible) ||
+        !work.kids.some(kid => kid.id === id)
+      )
+        return;
       const blank = { birth: "", subsidy: "", claimant: "", mode: "" };
       const saved = work.schedules[id] ?? blank;
       const text = work.schedule?.id === id ? work.schedule.text : saved;
@@ -638,8 +656,8 @@ async function play(page, seed, log, totalOf) {
     if (control.kind === "check" || control.kind === "button") {
       log.push(`${how} ${control.id}`);
       if (await press(box(control.id), { touch, control })) {
-        const now = controls(m).find(c => c.id === control.id)?.now;
-        m.finish(control, !now);
+        // A click chooses the opposite of the visible answer, even when leaving an age changes its default.
+        m.finish(control, !control.now);
       }
       return check();
     }

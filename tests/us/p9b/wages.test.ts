@@ -2,11 +2,82 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { parseScenario } from "../../../src/us/contracts/household.ts";
 import { loadYear } from "../../../src/us/data/load.ts";
+import { rosterOf } from "../../../src/us/ui/people.ts";
 import { linkedDraft, startingDraft, wageHash, wholeDollarScenario } from "../../../src/us/ui/wages/draft.ts";
-import { wageEstimate } from "../../../src/us/ui/wages/estimate.ts";
+import { wageComparison, wageEstimate } from "../../../src/us/ui/wages/estimate.ts";
+import { readFilingUnit, savedEntries, withCreditDefaults } from "../../../src/us/ui/wages/fields.ts";
 import households from "../p8b/households.json" with { type: "json" };
 
 const data = loadYear(2026);
+
+// Independent 2026 federal calculations and California exemption amounts in p1230.md.
+for (const { wages, ages, ctc, actc, eitc, federal } of [
+  { wages: [60000, 40000], ages: [4, 8], ctc: 4400, actc: 0, eitc: 0, federal: 3243 },
+  { wages: [60000, 40000], ages: [16, 17], ctc: 2700, actc: 0, eitc: 0, federal: 4943 },
+  { wages: [10000, 10000], ages: [8], ctc: 0, actc: 1700, eitc: 4427, federal: -6127 },
+]) {
+  test(`joint renters with children aged ${ages.join(" and ")} at home and compared`, () => {
+    const scenario = startingDraft().scenario;
+    scenario.tenure = "renter";
+    scenario.household = { annualTaxableSpending: 0, annualMiles: 0, monthlyQualifyingRent: 0 };
+    const unit = scenario.filingUnit;
+    unit.filingStatus = "married-filing-jointly";
+    unit.adults = wages.map((grossAnnualWages, i) => ({
+      id: `adult-${i + 1}`,
+      age: 40,
+      eligibleSsn: true,
+      grossAnnualWages,
+      annualHealthPremium: 0,
+    }));
+    const defaults = new Set<string>();
+    unit.dependents = ages.map((age, i) => {
+      for (const key of ["childTaxCreditQualifyingChild", "otherDependentCreditEligible", "eitcQualifyingChild"])
+        defaults.add(`${key}-${i + 1}`);
+      return {
+        id: `child-${i + 1}`,
+        age,
+        eligibleSsn: true,
+        relationship: "child",
+        monthsInHome: 12,
+        fullTimeStudent: false,
+        permanentlyDisabled: false,
+        childTaxCreditQualifyingChild: false,
+        otherDependentCreditEligible: false,
+        eitcQualifyingChild: false,
+      };
+    });
+    const saved = savedEntries(scenario);
+    const roster = rosterOf(unit);
+    if (ages[0] === 4) {
+      const before = wageComparison({ scenario, destination: "US-TX" }, data);
+      for (const side of [before.home, before.destination]) {
+        assert.equal(side.status, "available");
+        assert.equal(side.tax.lines.find(l => l.id === "federal-income")?.amount, 7643);
+      }
+    }
+    const read = withCreditDefaults(name => saved[name], defaults, roster, unit);
+    scenario.filingUnit = readFilingUnit(unit, read, roster);
+    for (const home of ["US-CA", "US-TX"] as const) {
+      scenario.home = home;
+      const destination = home === "US-CA" ? "US-TX" : "US-CA";
+      const result = wageComparison({ scenario, destination }, data);
+      for (const side of [result.home, result.destination]) {
+        assert.equal(side.status, "available");
+        assert.equal(side.tax.status, "complete");
+        assert.equal(side.tax.lines.find(l => l.id === "federal-income")?.amount, federal);
+      }
+      assert.equal(result.states.length, 2);
+      for (const state of result.states) {
+        assert.equal(state.status, "complete");
+        const credit = (id: string) => state.credits.find(c => c.id === id)?.amount ?? 0;
+        assert.equal(credit("federal-child-tax-credit"), ctc);
+        assert.equal(credit("federal-additional-child-tax-credit"), actc);
+        assert.equal(credit("federal-earned-income-credit"), eitc);
+        if (state.jurisdiction === "US-CA" && ctc) assert.equal(state.ledger.state.amount, 964);
+      }
+    }
+  });
+}
 
 for (const fixture of households) {
   test(`worker returns the independently verified ${fixture.id} home total and input origins`, () => {

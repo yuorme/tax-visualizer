@@ -17,6 +17,120 @@ function address({ country, year, ...draft }) {
   return `${file}#${new URLSearchParams({ s: "1", country, year: String(year), draft: JSON.stringify(draft) })}`;
 }
 
+async function dependentCredits(page, open, draft) {
+  // Joint renters, $60k + $40k, no other costs. Worked amounts in p1230.md.
+  const couple = {
+    ...family,
+    home: "US-CA",
+    housingSubsidyStatus: undefined,
+    household: { annualTaxableSpending: 0, monthlyQualifyingRent: 0, annualMiles: 0 },
+    filingUnit: {
+      ...family.filingUnit,
+      adults: [60000, 40000].map((grossAnnualWages, i) => ({
+        id: `adult-${i + 1}`,
+        age: 40,
+        eligibleSsn: true,
+        grossAnnualWages,
+        annualHealthPremium: 0,
+      })),
+      dependents: [],
+    },
+  };
+  const keys = ["childTaxCreditQualifyingChild", "otherDependentCreditEligible", "eitcQualifyingChild"];
+  const boxes = () => page.locator("#us-dependents fieldset").first().locator(":scope > .us-check input");
+  const check = async (ctc, odc, eitc, unfinished = false) => {
+    const values = await boxes().evaluateAll(inputs => Object.fromEntries(inputs.map(el => [el.name, el.checked])));
+    assert.deepEqual(
+      keys.map(key => values[`${key}-1`]),
+      [ctc, odc, eitc],
+    );
+    assert.equal(await page.locator("#us-form-error").count(), Number(unfinished));
+    if (unfinished) return;
+    assert.deepEqual(
+      keys.map(key => draft().filingUnit.dependents[0][key]),
+      [ctc, odc, eitc],
+    );
+  };
+  const totals = async (ca, tx) => {
+    assert.equal(await page.textContent("#us-estimate .us-total"), ca);
+    assert.equal(await page.textContent("#us-comparison .us-total"), tx);
+  };
+  await open(couple);
+  await page.selectOption("#us-destination", "US-TX");
+  await page.fill("#us-count", "2");
+  const age = value => page.fill("#us-dependent-age-1", String(value));
+  await age(4);
+  await page.fill("#us-dependent-age-2", "8");
+  await totals("$13,157", "$10,893");
+  await page.locator('#us-pair[data-state="complete"]').waitFor();
+  const accepted = page.url();
+  await age("");
+  await check(false, false, false, true);
+  assert.equal(page.url(), accepted);
+  for (const years of [16, 17, 18, 19]) {
+    await age(years);
+    await check(years === 16, years !== 16, years !== 19);
+  }
+  await page.locator("#us-dependents summary").first().click();
+  await page.check("#us-fullTimeStudent-1");
+  await check(false, true, true);
+  await age(23);
+  await check(false, true, true);
+  await age(24);
+  await check(false, true, false);
+  await page.check("#us-permanentlyDisabled-1");
+  await check(false, true, true);
+  await page.fill("#us-months-1", "6");
+  await check(false, true, false);
+  await page.fill("#us-months-1", "7");
+  await check(false, true, true);
+  await page.selectOption("#us-relationship-1", "other");
+  await age(70);
+  await check(false, true, false);
+  await page.uncheck("#us-otherDependentCreditEligible-1");
+  await page.check("#us-eitcQualifyingChild-1");
+  await age(71);
+  await check(false, false, true);
+  await page.fill("#us-count", "0");
+  await page.fill("#us-count", "1");
+  await age(8);
+  await check(true, false, true);
+
+  // A pre-change link and device save each contain two all-false rows. Only child 2's CTC is an explicit No.
+  const old = structuredClone(couple);
+  old.filingUnit.dependents = [4, 8].map((age, i) => ({
+    ...family.filingUnit.dependents[0],
+    id: `child-${i + 1}`,
+    age,
+    childTaxCreditQualifyingChild: false,
+    eitcQualifyingChild: false,
+  }));
+  await open(old);
+  await page.selectOption("#us-destination", "US-TX");
+  await totals("$18,539", "$15,293");
+  const defaults = keys
+    .flatMap(key => [`${key}-1`, `${key}-2`])
+    .filter(name => name !== "childTaxCreditQualifyingChild-2");
+  const link = `${address(old)}&${new URLSearchParams({ defaults: defaults.join(",") })}`;
+  for (const source of ["link", "device"]) {
+    if (source === "device")
+      await page.evaluate(save => localStorage.setItem("taxcmp-us", JSON.stringify(save)), { scenario: old, defaults });
+    await page.goto("about:blank");
+    await page.goto(source === "link" ? link : file);
+    if (source === "device") await page.click("#switch-country");
+    await page.selectOption("#us-destination", "US-TX");
+    await totals("$15,848", "$13,093");
+    await check(true, false, true);
+    assert.equal(await page.textContent("#us-origin-childTaxCreditQualifyingChild-1"), "Default");
+    assert.equal(await page.textContent("#us-origin-childTaxCreditQualifyingChild-2"), "User-entered");
+    await page.fill("#us-dependent-age-2", "17");
+    await page.fill("#us-dependent-age-2", "8");
+    assert.equal(await page.isChecked("#us-childTaxCreditQualifyingChild-2"), false);
+    await page.check("#us-childTaxCreditQualifyingChild-2");
+    await totals("$13,157", "$10,893");
+  }
+}
+
 async function newYorkLocalRow(page, open, fits) {
   const worker = { ...owner.filingUnit.adults[0], grossAnnualWages: 60000, annualHealthPremium: 1672 };
   const single = {
@@ -425,6 +539,7 @@ try {
       const restored = structuredClone(family);
       restored.filingUnit.adults[0].grossAnnualWages = 63999.5;
       restored.household.annualTaxableSpending = 12000.49;
+      await dependentCredits(page, open, draft);
       await open(restored);
       await total("$13,477");
       if (width <= 430) {
@@ -460,9 +575,9 @@ try {
       assert.match(await page.textContent("#us-form-error"), /age for dependent 1/);
       await page.fill("#us-dependent-age-1", "8");
       await page.getByRole("button", { name: "About dependent credit eligibility" }).focus();
-      assert.match(await page.textContent("#tip"), /new dependents start with these boxes unchecked/);
+      assert.match(await page.textContent("#tip"), /Default answers follow the age.*keep your answer/);
       await page.keyboard.press("Escape");
-      await page.check("#us-childTaxCreditQualifyingChild-1");
+      assert.equal(await page.isChecked("#us-childTaxCreditQualifyingChild-1"), true);
       await total("$13,870");
       await page.fill("#us-count", "7");
       assert.match(await page.textContent("#us-form-error"), /dependents from 0 to 6/);
@@ -487,7 +602,9 @@ try {
       await page.check("#us-permanentlyDisabled-1");
       await page.uncheck("#us-eligibleSsn-1");
       await total("$15,570");
-      await page.uncheck("#us-childTaxCreditQualifyingChild-1");
+      // Without an eligible SSN the $500 now comes from the assumed other-dependent box.
+      assert.equal(await page.isChecked("#us-childTaxCreditQualifyingChild-1"), false);
+      await page.uncheck("#us-otherDependentCreditEligible-1");
       await total("$16,070");
       await page.check("#us-otherDependentCreditEligible-1");
       await total("$15,570");
@@ -549,7 +666,9 @@ try {
       await total("$101");
       await page.fill("#us-count", "1");
       await page.fill("#us-dependent-age-1", "8");
-      await page.check("#us-eitcQualifyingChild-1");
+      // The new default adds $1,125 ACTC. Opt out to retain the original EITC-only and filing-status checks.
+      await total("-$3,769");
+      await page.uncheck("#us-childTaxCreditQualifyingChild-1");
       await total("-$2,644");
       await page.selectOption("#us-filing", "head-of-household");
       await page.fill("#us-wages-1", "100000");

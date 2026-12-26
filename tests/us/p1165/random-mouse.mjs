@@ -7,6 +7,7 @@
 // changing how boxes finish, play more by hand: node tests/us/p1165/random-mouse.mjs 1 320 (about 8 minutes).
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
+import { usualCredits } from "../../../src/us/ui/wages/credits.ts";
 import { BUILT_HTML, openPage, PAGE_URL, readBuild } from "../../e2e/page.mjs";
 
 const [first = "1", sequences = "24", path] = process.argv.slice(2);
@@ -152,10 +153,12 @@ function modelOf(s, kind) {
     }),
   };
 }
+// New rows omit the three answers until clicked. Explicit booleans in the starting link always win.
+const answers = kid => ({ ...usualCredits({ ...kid, monthsInHome: kid.months }), ...kid });
 const plain = ({ filing, adults, kids, care, days, fields }, kind) => ({
   filing,
   adults,
-  kids: kids.map(kid => ({ ...kid, ...Object.fromEntries(flags.map(flag => [flag, kid[flag]])) })),
+  kids: kids.map(answers),
   care,
   days: kids.map(({ id }) => (days[id] ?? []).map(r => [r.days, r.fee])),
   fields: fieldIds[kind].map(id => fields[id]),
@@ -236,7 +239,9 @@ function setCount(h, count) {
       age: undefined,
       months: 12,
       relationship: "child",
-      ...Object.fromEntries(flags.map(flag => [flag, flag === "eligibleSsn"])),
+      eligibleSsn: true,
+      fullTimeStudent: false,
+      permanentlyDisabled: false,
     });
   }
 }
@@ -328,7 +333,7 @@ function everyControl(m, locked) {
     );
     text(`us-months-${n}`, kid.months, value => set("months")(number(value)), there, ["7", "11"], 12);
     for (const flag of flags)
-      list.push({ kind: "check", id: `us-${flag}-${n}`, now: kid[flag], change: set(flag), there });
+      list.push({ kind: "check", id: `us-${flag}-${n}`, now: answers(kid)[flag], change: set(flag), there });
     list.push({
       kind: "list",
       id: `us-relationship-${n}`,
@@ -614,7 +619,8 @@ async function play(page, seed, log) {
     await page.mouse.click(...middle(box), { clickCount: times });
     const there = land(control);
     if (control.kind === "check") {
-      if (there && times === 1) m.apply(control.change(!control.now), control.group);
+      // Even a double click that leaves the original value makes a credit answer explicit.
+      if (there) m.apply(control.change(times === 1 ? !control.now : control.now), control.group);
     } else if (there) m.apply(control.change, control.group);
     if (!m.refused) m.blanks++;
     if (writes) await check(log.at(-1), writes);
