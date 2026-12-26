@@ -235,6 +235,14 @@ export function* ordinary(full: boolean): Generator<Probe> {
         });
       }
     }
+    if (name === "parent") {
+      for (const wages of [25000, 49500]) {
+        for (let months = 1; months <= 12; months++) {
+          const scenario = wageEdit(s, { "wages-1": wages, "months-1": months });
+          yield { name: `parent ${wages} months ${months}`, scenario, controls: ["wages-1", "months-1"] };
+        }
+      }
+    }
     if (!full) continue;
     yield* rosterEdits(name, s);
     yield* careEdits(name, s);
