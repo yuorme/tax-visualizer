@@ -718,9 +718,11 @@ cases["reload: the note names what the page shows for the finished household ($9
     await open(household("US-NV", single, [adult(1, 55, 78654)], [], { household: { annualMiles: 0 } }));
     if (id.includes("Spending")) await card(page, "spending");
     assert.equal(await total(), amount);
+    const link = page.url();
     await control.fill("549");
     for (let i = 0; i < 2; i++) {
       await reload();
+      assert.equal(page.url(), link);
       const [value, sum] = await elsewhere(id);
       const [, said] =
         /The totals still use \$([\d,]+)\./.exec(await bar.textContent()) ?? assert.fail(await bar.textContent());
@@ -728,6 +730,7 @@ cases["reload: the note names what the page shows for the finished household ($9
       assert.deepEqual([await total(), sum], [amount, amount]);
     }
     await undo.click();
+    assert.equal(page.url(), link);
   }
 };
 cases["benefits entered before the first reply are checked against its limit"] = async t => {

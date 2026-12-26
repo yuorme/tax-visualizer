@@ -538,7 +538,7 @@ export function wageEditor(
   }
 
   /** Accept the finished entries together with the last accepted household, or show why not. */
-  function update(edited?: HTMLElement) {
+  function update(edited?: HTMLElement, restoredView?: TopicView) {
     clearTimeout(typing);
     // What a slider shows is an entry too, whatever is counted first.
     const slid = sliders.take();
@@ -583,7 +583,7 @@ export function wageEditor(
       const retired = Math.max(roster.retired ?? 0, highest);
       const seeded = controls.map(el => el.name).filter(key => defaults.has(key) && !rowIsJoining(key, joining));
       if (topics.defaultTenure) seeded.push("tenure");
-      const view = structuredClone(topics.view);
+      const view = structuredClone(restoredView ?? topics.view);
       const hasView =
         view.card ||
         view.region ||
@@ -722,7 +722,7 @@ export function wageEditor(
     defaults = new Set(finished.defaults);
     guard.release();
     topics.undo(finished.view);
-    update();
+    update(undefined, finished.view);
     const box = document.getElementById(first ?? "");
     ((box?.matches("form") ? box.querySelector("select") : box) ?? home).focus({ preventScroll: true });
   }
@@ -790,7 +790,8 @@ export function wageEditor(
     ({ roster, edits } = work);
     defaults = new Set(work.defaults);
     for (const [name, { entry, text }] of work.entries) entered.set(name, { entry: entry ?? Number.NaN, text });
-    update();
+    // Opening a card to recover unfinished text must keep the link and totals of the last finished edit.
+    update(undefined, finished?.view);
     for (const id of [work.edits.at(-1), work.typed?.id]) if (id) reveal(id);
     const box = work.typed && document.getElementById(work.typed.id);
     if (!work.typed || !(box instanceof HTMLInputElement) || box.disabled) return;
