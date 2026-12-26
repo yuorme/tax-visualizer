@@ -117,8 +117,11 @@ try {
       assert.equal(saved.homeOverrides, undefined);
       await page.locator('#us-region-plot [data-region="northeast"] .is-home[data-state="US-NY"]').waitFor();
       assert.equal(await page.textContent("#us-title"), "Tax across the US, 2026");
-      assert.equal(await page.textContent("#us-home-total"), "No total yet");
-      assert.match(await page.textContent("#us-needs"), /New York needs/);
+      const nyTotal = await page.textContent("#us-results:not([data-busy]) #us-home-total");
+      assert.match(nyTotal, /^\$[\d,]+$/);
+      assert.equal(await page.textContent("#us-needs"), "");
+      assert.equal(await page.textContent('#us-amounts [data-state="US-NY"] b'), nyTotal);
+      assert.match(await page.textContent('#us-assumed-list section[data-state="New York"]'), /Property tax bill/);
       await toggle.focus();
       await toggle.press("Enter");
       await settle(page);

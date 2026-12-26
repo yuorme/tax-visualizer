@@ -5,7 +5,7 @@ import { $ } from "../../../ui/dom.ts";
 import { displayEfficiency } from "../../../ui/driving-units.ts";
 import type { UsScenario } from "../../contracts/household.ts";
 import type { Evidence, Jurisdiction, ResolvedInput } from "../../contracts/values.ts";
-import { fewTotals, taxTypes, usd, whole, whyNone } from "../regions/chart.ts";
+import { taxTypes, usd, whole, whyNone } from "../regions/chart.ts";
 import { assumedAnswer, labelOf, needOf, plain } from "../topics/cards.ts";
 import type { HalfBenefits } from "../topics/editor.ts";
 import type { TopicEstimate } from "../topics/estimate.ts";
@@ -82,15 +82,10 @@ export function showLowest({ estimate, scenario, away }: Results, compare: (stat
   root.replaceChildren();
   if (!first) return;
   const lowest = others.reduce((low, state) => (state.netTax < low.netTax ? state : low), first);
-  const places = done.some(state => state.jurisdiction === "US-DC") ? "places" : "states";
   const code = lowest.jurisdiction;
   const answer = `${jurisdictionNames[code]}, ${usd(lowest.netTax)}`;
   root.append(
-    done.length > fewTotals
-      ? `Lowest of ${done.length} totals: `
-      : done.length > 1
-        ? `Only ${done.length} ${places} have a total so far, and another one could be lower. Lowest so far: `
-        : "Only one state has a total so far: ",
+    `Lowest of ${done.length} totals: `,
     code === scenario.home || code === away ? element("b", answer) : link(answer, () => compare(code)),
   );
 }
@@ -208,7 +203,16 @@ function typicalAmounts(results: Results, name: (id: string) => string) {
     const states = typicalStates(results);
     const line = list.at(-1);
     if (line?.id === "us-topic-homeValue" && states) line.value = `Typical in ${states}`;
-  } else add("monthlyQualifyingRent", q.monthlyQualifyingRent, " a month");
+  } else {
+    add("monthlyQualifyingRent", q.monthlyQualifyingRent, " a month");
+    const months = q.qualifyingRentMonths;
+    if (months.status === "available" && months.origin === "Default")
+      list.push({
+        id: "us-topic-qualifyingRentMonths",
+        label: name("qualifyingRentMonths"),
+        value: String(months.value),
+      });
+  }
   add("annualTaxableSpending", q.annualTaxableSpending, " a year");
   add("annualMiles", q.annualMiles);
   add("litresPer100Km", q.litresPer100Km);

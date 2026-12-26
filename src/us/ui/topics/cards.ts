@@ -293,7 +293,8 @@ export function plainNames(text: string) {
 /** A question's label. `calculator` is the one that fields.ts gives it. */
 export function labelOf(id: string, calculator: string, joint: boolean, home: UsScenario["home"]) {
   const base = baseOf(id);
-  const n = personIn(id);
+  // The recipient comes from the question. Some ids also carry a statement number or no person number at all.
+  const n = Number(/^(?:Earner|Dependent) (\d+)\b/.exec(calculator)?.[1] ?? personIn(id));
   if (isPensionKind(base)) {
     const state = stateCodes.get(base.slice(0, 2).toUpperCase()) ?? "";
     return `Kind of pension for ${state}${joint ? (n === 2 ? " (your spouse)" : " (you)") : ""}`;
@@ -304,8 +305,7 @@ export function labelOf(id: string, calculator: string, joint: boolean, home: Us
   if (/mobile-home pad/.test(calculator)) return "Rent for the land under a mobile home (California)";
   if (/rent before purchase/.test(calculator)) return "Monthly rent before you bought your home (Hawaii)";
   const known = (ordinary[base] ?? rareWording[base])?.label;
-  const child = known && /^Dependent (\d)/.exec(calculator)?.[1];
-  if (child) return `Child ${child}: ${known.replace(/^Your /, "")}`;
+  if (known && /^Dependent \d/.test(calculator)) return `Child ${n}: ${known.replace(/^Your /, "")}`;
   if (known && joint && n && /^Earner /.test(calculator) && !/\byour\b/i.test(known))
     return `${n === 2 ? "Your spouse" : "You"}: ${known}`;
   if (known)
@@ -315,7 +315,7 @@ export function labelOf(id: string, calculator: string, joint: boolean, home: Us
   const who = !person
     ? ""
     : person[0].startsWith("D")
-      ? `Child ${person[0][10]}: `
+      ? `Child ${n}: `
       : joint
         ? n === 2
           ? "Your spouse: "

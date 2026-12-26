@@ -565,6 +565,25 @@ const cases = {
       assert.equal(await second.inputValue(), Number(typed).toLocaleString("en-US"));
     }
   },
+  async "Daily fees identify the recipient separately from the statement"({ page, box, open, draft }) {
+    const two = structuredClone(parent);
+    two.filingUnit.nmPitRc.qualifyingCare["dependent-2"] = [{ days: 23, dailyFee: 11 }];
+    await open(two, { topic: "Dependent care", advanced: ["Dependent care"] });
+    for (const [person, statement] of [
+      [1, 2],
+      [2, 1],
+    ]) {
+      const fee = box(`nmFee-${person}-${statement}`);
+      assert.equal(await fee.evaluate(el => el.labels[0].textContent), `Child ${person}: Net daily fee ${statement}`);
+      assert.equal(await fee.evaluate(el => el.nextElementSibling.textContent), "a day");
+    }
+    const fee = box("nmFee-2-1");
+    await fee.fill("12");
+    await fee.press("Tab");
+    assert.deepEqual((await draft()).filingUnit.nmPitRc.qualifyingCare["dependent-2"], [{ days: 23, dailyFee: 12 }]);
+    await page.getByRole("button", { name: "Reset Child 2: Net daily fee 1", exact: true }).click();
+    assert.ok(await fee.evaluate(el => el === document.activeElement));
+  },
   async "Clear removes the statement it was beside"({ page, box, open, draft, saved }) {
     const three = structuredClone(parent);
     three.home = "US-NV";
