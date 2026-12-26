@@ -252,6 +252,7 @@ function mississippiAmounts(context: BaseRuleContext) {
   if (
     federalStatus === "head-of-household" &&
     residentDependent &&
+    !(assumeStateFilingStatus in input.filingUnit) &&
     dependents.some(
       d =>
         d.relationship === "other" &&

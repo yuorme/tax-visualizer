@@ -54,6 +54,13 @@ export const dependentQuestions = [
   ),
   question(
     "US-MS",
+    "filingUnit.headOfFamilyMaintenance",
+    "Mississippi Head of Family · You maintain the shared home (other arrangements are not covered)",
+    "Yes",
+    unit => (unit.filingStatus === "head-of-household" ? { ...unit, [assumeStateFilingStatus]: true } : unit),
+  ),
+  question(
+    "US-MS",
     "filingUnit.mississippiHeadOfFamilyResidence",
     "Mississippi home since birth (other newborn living arrangements are not covered)",
     "Yes",

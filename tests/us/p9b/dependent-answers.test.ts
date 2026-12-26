@@ -45,9 +45,9 @@ function readClaims(s: UsScenario) {
   const saved = savedEntries(s);
   const defaults = new Set(
     unit.dependents.flatMap((_, i) =>
-      ["childTaxCreditQualifyingChild", "otherDependentCreditEligible", "eitcQualifyingChild"].map(
-        k => `${k}-${i + 1}`,
-      ),
+      ["childTaxCreditQualifyingChild", "otherDependentCreditEligible", "eitcQualifyingChild"]
+        .map(k => `${k}-${i + 1}`)
+        .filter(key => saved[key] !== true),
     ),
   );
   return readFilingUnit(
@@ -80,6 +80,18 @@ for (const away of [false, true]) {
     assert.equal(newborn.federal, golden.newbornFederal);
     assert.equal(newborn.state, golden.mississippiNewborn);
     assert.equal(newborn.assumed("other newborn living arrangements are not covered"), "Yes");
+  });
+
+  test(`Mississippi head with a resident child and a claimed parent elsewhere, ${side}`, () => {
+    const s = family("head-of-household", [25000], [4, 71]);
+    s.filingUnit.adults[0].age = 42;
+    const parent = s.filingUnit.dependents[1];
+    parent.relationship = "other";
+    parent.monthsInHome = 0;
+    parent.otherDependentCreditEligible = true;
+    const ms = price(s, "US-MS", away);
+    assert.equal(ms.state, golden.mississippiChildAndParent);
+    assert.equal(ms.assumed("You maintain the shared home"), "Yes");
   });
 
   test(`Massachusetts subsidized home upkeep, ${side}`, () => {
