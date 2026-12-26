@@ -120,6 +120,7 @@ function* stateReturns(
   facts: JurisdictionInputs,
   common: JurisdictionInputs,
   first: boolean,
+  endpointsOnly: boolean,
   trial: (j: JurisdictionInputs) => Result,
 ) {
   if (first || !facts.nyPensionTrial) yield trial(common);
@@ -128,6 +129,7 @@ function* stateReturns(
   yield exempt;
   const taxable = trial({ ...facts, northeastPensionBound: "taxable" });
   yield taxable;
+  if (endpointsOnly) return;
   if (exempt.incomeTax.status !== "complete" || taxable.incomeTax.status !== "complete") return;
   for (const nyTrialSubtraction of nyInterior(
     data,
@@ -203,8 +205,12 @@ export function priceNyRetirement(
   let split = false,
     perDollar = false;
   let rows: EarnedRows | undefined;
-  for (const interior of [false, true]) {
-    if (interior) {
+  // A blank wage split may settle the question on its own. Compare both
+  // payroll endpoints before enumerating each NY deduction dollar for care.
+  // If inconclusive, retain the original baseline and run the full search.
+  const probe = inputs.visitorDefaults && unit.dependentCare && state && open.has("disabilityLine1h");
+  for (const pass of probe ? ["endpoints", "deductions", "earnings"] : ["deductions", "earnings"]) {
+    if (pass === "earnings") {
       if ((!split && !perDollar) || baseline?.incomeTax.status !== "complete") break;
       const width = covered(() =>
         perDollar
@@ -234,7 +240,15 @@ export function priceNyRetirement(
           const adults = pair.map(p => (j.northeastPensionBound === "exempt" ? p.exempt : p.adult));
           return price({ ...scenario, filingUnit: { ...unit, adults } }, { ...j, annualOwnerTax }, bases);
         };
-        for (const result of stateReturns(data, !!unit.dependentCare, facts, common, !baseline, trial)) {
+        for (const result of stateReturns(
+          data,
+          !!unit.dependentCare,
+          facts,
+          common,
+          !baseline,
+          pass === "endpoints",
+          trial,
+        )) {
           if (result.tax.status === "incomplete") return { status: "complete", value: result };
           baseline ??= result;
           // Within an EIC row the earned route for ACTC is flat or linear up

@@ -125,7 +125,12 @@ remain available to the filed calculation. For the dollar checks below, hold eac
   line 5. Naming the 65-year-old as prior recipient allows the older spouse $50 × 19.2 = $960.
   [Schedule of Credits, Tables 1 and 2](../sources/p870-oh-lump.txt) · [Prior claims](p664-oh.md)
 - **New York disability.** At 59 with $14,000 pension ineligible for IT-201 line 29 and no wages,
-  assume no unreported IT-221 disability claim. The $8,000 standard deduction leaves $6,000 taxable.
+  assume no unreported IT-221 disability claim. With care and an unknown federal wage split, compare
+  the payroll endpoints before trying each deduction dollar. If they do not resolve the question,
+  retain the first return and run the full search. Entered payments remain unchanged.
+  With $215 wages, $12,500 of care and $7,500 excluded, NY AGI remains $215 + $14,000 = $14,215.
+  With a $10 pension the original $225 AGI stands without a material split. In the no-wage example
+  the $8,000 standard deduction leaves $6,000 taxable.
   A reported $5,200 on IT-221 lines 1 and 5 is below the $15,000 income threshold, leaving $800 taxable.
   Assume payments after minimum retirement age unless Form 1040 line 1h is given. Entering $5,200 there
   raises earned income from zero to $5,200 without adding it again to AGI. Assume those payments followed

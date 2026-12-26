@@ -564,3 +564,16 @@ test("NY a pension outside line 29 does not establish a disability claim or wage
   a.disabilityPayrollExempt = false;
   assert.equal(run(s).results[0].tax.status, "incomplete");
 });
+
+test("NY tests the wage split with care and keeps a settled small pension", () => {
+  const s = caseFor("US-NY", [215], [5], 12500, 7500);
+  const a = s.filingUnit.adults[0];
+  Object.assign(a, { age: 59, annualQualifyingPension: 14000, nyPension: "ineligible" });
+  const p = price(s);
+  assert.equal(p.income.stateReturn.bases[0].adjustedGrossIncome, g.NY.carePension);
+  assert.ok(p.answers.some(v => v.control === "nyDisabilityPay-1"));
+  a.annualQualifyingPension = 10;
+  const small = price(s);
+  assert.equal(small.income.stateReturn.bases[0].adjustedGrossIncome, g.NY.small);
+  assert.ok(!small.answers.some(v => v.control === "nyDisabilityPay-1"));
+});
