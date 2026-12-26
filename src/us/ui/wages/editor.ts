@@ -4,8 +4,10 @@ import { CalculationClient } from "../../../ui/calculation-client.ts";
 import { jurisdictionNames } from "../../../ui/country/jurisdiction-names.ts";
 import { $, qs } from "../../../ui/dom.ts";
 import { changeHome, type UsScenario } from "../../contracts/household.ts";
+import { propertyAmounts } from "../../contracts/property-amounts.ts";
 import { jurisdictionSchema } from "../../contracts/values.ts";
 import { textBoxes } from "../boxes.ts";
+import { clearedAnswers } from "../cleared.ts";
 import { editGuard, putAfter } from "../guard.ts";
 import { newPersonId, peopleIn, personGroup, type Roster, removePeople, resizeRoster, rosterOf } from "../people.ts";
 import { everyState, stateChart, usd } from "../regions/chart.ts";
@@ -126,6 +128,9 @@ export function wageEditor(
       <section id="us-topics" aria-labelledby="us-panel-title"></section></div>
     </section></div></div>
     <button type="button" id="us-pin"></button>`;
+  const cleared = document.createElement("div");
+  cleared.id = "us-cleared";
+  cleared.innerHTML = '<p role="status"></p><button type="button" id="us-undo-cleared">Undo</button>';
   const form = $<HTMLFormElement>("us-form");
   const errorMessage = document.createElement("p");
   errorMessage.id = "us-form-error";
@@ -336,6 +341,8 @@ export function wageEditor(
     }
     const box = boxes.typed();
     if (!box?.value.trim() || !follows(box) || unfinished || waiting || !finished || guard.noted) return;
+    // Pausing partway through retyping the same bill must not retire the answers for it.
+    if (/PropertyBill$/.test(box.id) && propertyAmounts(base).length) return;
     boxes.tryTyped(() => {
       trying = true;
       try {
@@ -615,6 +622,13 @@ export function wageEditor(
         { scenario: read, defaults: seeded, ...(hasView && { view }), ...(retired && { retired }) },
         base,
       );
+      if (finished) {
+        const next = unwritten.draft.scenario;
+        const names = clearedAnswers(base, next);
+        if (names.length) offerUndo(finished, names);
+        else if (cleared.isConnected && (JSON.stringify(base) !== JSON.stringify(next) || anyJoining()))
+          cleared.remove();
+      }
       base = unwritten.draft.scenario;
       if (topics.defaultTenure) defaults.add("tenure");
       else defaults.delete("tenure");
@@ -734,6 +748,21 @@ export function wageEditor(
     } else if (control.id === "us-topic-care-excluded") value = careDraftFromScenario(base.filingUnit).excludedBenefits;
     else value = topics.accepted(control);
     return value === undefined ? undefined : show(value, money);
+  }
+
+  /** Undo the accepted change as a whole, including the previous bill or spouse, link and unfinished benefits. */
+  function offerUndo({ draft, hash }: NonNullable<typeof finished>, names: string[]) {
+    const benefits = topics.halfBenefits;
+    const head = statusAlone === "head-of-household";
+    qs(cleared, "p").textContent = `Cleared ${names.join(", ")}.`;
+    qs<HTMLButtonElement>(cleared, "button").onclick = () => {
+      if (unfinished || !cleared.isConnected) return;
+      keepUnfinished(undefined);
+      keepBenefits(hash, benefits);
+      rememberHead(hash, head);
+      restore(draft, hash);
+    };
+    root.append(cleared);
   }
 
   function undo() {
@@ -1126,6 +1155,7 @@ export function wageEditor(
   restart.onclick = startOver;
   function restore(draft: WageDraft, acceptedHash?: string) {
     forgetRestart();
+    cleared.remove();
     boxes.discard();
     entered.clear();
     edits = [];

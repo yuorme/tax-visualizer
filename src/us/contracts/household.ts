@@ -2,6 +2,7 @@ import { z } from "zod";
 import nmPopulation from "../../../data/us/2026/local/nm/counties.json" with { type: "json" };
 import workingAgeCoverage from "../../../data/us/working-age-coverage.json" with { type: "json" };
 import { ksClaimSchema } from "./kansas.ts";
+import { clearPropertyAmounts } from "./property-amounts.ts";
 import {
   filingStatusSchema,
   identifierSchema,
@@ -1583,8 +1584,8 @@ export function changeHome(scenario: UsScenario, home: UsScenario["home"]): UsSc
   const valid = scenarioSchema.parse(scenario);
   if (valid.home === home) return valid;
   retainKansasReceipt(valid);
-  for (const { state, key } of qualifyingPayments)
-    if (home === state || valid.home === state) delete valid.filingUnit[key];
+  clearPropertyAmounts(valid, valid.home);
+  clearPropertyAmounts(valid, home);
   for (const { state, key } of savedComparisonBills) if (home === state) delete valid[key];
   const { homeOverrides: _discarded, ...rest } = valid;
   return scenarioSchema.parse({ ...rest, home });

@@ -9,6 +9,7 @@ import {
   retainKansasReceipt,
   type UsScenario,
 } from "../../contracts/household.ts";
+import { clearPropertyAmounts } from "../../contracts/property-amounts.ts";
 import type { ResolvedInput } from "../../contracts/values.ts";
 import { regions } from "../../data/load.ts";
 import { assumedSeniorResidence, ownerDescription, seniorResidenceExample } from "../../data/senior-residences.ts";
@@ -600,31 +601,27 @@ export function fieldsFor(
       s.homeOverrides?.[key],
       resolved,
       n => {
-        if (n !== undefined) {
-          s.homeOverrides ??= { home: s.home, year: s.year };
-          if (key === "annualPropertyBill" && n !== s.homeOverrides.annualPropertyBill) {
-            delete s.homeOverrides.njEmbeddedRelief;
-            delete s.homeOverrides.wvSctcTax;
-            delete s.homeOverrides.inLakeResidentialCreditClaimed;
-            delete s.homeOverrides.ksHomestead?.eligibleGeneralPropertyTax;
-            delete s.homeOverrides.ksHomestead?.deductiblePropertyTaxPaid;
-            delete s.homeOverrides.ksHomestead?.timelyPaidTax;
-          }
-          s.homeOverrides[key] = n;
-        } else if (s.homeOverrides) {
-          delete s.homeOverrides[key];
-          if (key === "annualPropertyBill") {
-            delete s.homeOverrides.njEmbeddedRelief;
-            delete s.homeOverrides.wvSctcTax;
-            delete s.homeOverrides.inLakeResidentialCreditClaimed;
-            delete s.homeOverrides.propertyReliefAlreadyIncluded;
-            delete s.homeOverrides.ksPriorYearRefundReceived;
-            delete s.homeOverrides.ksPriorYearRefundAwarded;
-            delete s.homeOverrides.ksRefundAdvance;
+        const old = s.homeOverrides?.annualPropertyBill;
+        if (key === "annualPropertyBill" && old !== undefined && old !== n && s.homeOverrides) {
+          const o = s.homeOverrides;
+          // Kansas accepts the same bill before or after the advance. A change of presentation keeps the letter.
+          const advance = o.ksRefundAdvance ?? o.ksHomestead?.refundAdvance;
+          const converted =
+            advance && n !== undefined && n - old === (o.propertyReliefAlreadyIncluded ? -advance : advance);
+          if (!converted) clearPropertyAmounts(s, s.home);
+          delete o.inLakeResidentialCreditClaimed;
+          if (n === undefined) {
+            delete o.propertyReliefAlreadyIncluded;
+            delete o.ksPriorYearRefundReceived;
+            delete o.ksPriorYearRefundAwarded;
             retainKansasReceipt(s);
-            delete s.homeOverrides.ksHomestead;
+            if (o.ksHomestead) delete o.ksHomestead.federalEitcReceived;
           }
         }
+        if (n !== undefined) {
+          s.homeOverrides ??= { home: s.home, year: s.year };
+          s.homeOverrides[key] = n;
+        } else if (s.homeOverrides) delete s.homeOverrides[key];
         // Retyping a city rate can pass through zero. An explicit zero EIT remains valid.
         if (
           key === "cityEffectivePercentOfGross" &&
@@ -1238,6 +1235,9 @@ export function fieldsFor(
       v => {
         const next = v === "renter" ? "renter" : "owner";
         if (next !== s.tenure) {
+          clearPropertyAmounts(s);
+          delete s.homeOverrides?.ndPropertyRelief;
+          if (s.homeOverrides?.miHomeHeating?.billing === "included-in-rent") delete s.homeOverrides.miHomeHeating;
           delete s.filingUnit.nyTaxableRental;
           delete s.filingUnit.nyResidenceMonths;
           delete s.filingUnit.nyRealPropertyValue;
@@ -1245,7 +1245,6 @@ export function fieldsFor(
           for (const pa of [s.pa1000, s.homeOverrides?.pa1000]) {
             if (!pa) continue;
             delete pa.qualifyingRentPaid;
-            delete pa.qualifyingPropertyTaxPaid;
             delete pa.landlordPaidTaxOrPilt;
             delete pa.supplementalCityResident;
           }
@@ -1262,7 +1261,6 @@ export function fieldsFor(
             s.homeOverrides.dcScheduleH = { claimantId: saved.claimantId, claimantAge: saved.claimantAge };
           }
           delete s.homeOverrides?.dcDisabledOwner;
-          delete s.homeOverrides?.wvSctcTax;
           delete s.homeOverrides?.annualPropertyBill;
           delete s.homeOverrides?.propertyReliefAlreadyIncluded;
         }
@@ -1270,21 +1268,13 @@ export function fieldsFor(
         if (s.tenure === "renter") {
           delete s.household.annualMortgageInterest;
           delete s.homeOverrides?.inLakeResidentialCreditClaimed;
-          delete s.homeOverrides?.wvSctcTax;
           delete s.homeOverrides?.annualPropertyBill;
           delete s.filingUnit.okPropertyClaim;
           retainKansasReceipt(s);
           delete s.homeOverrides?.ksHomestead;
-          delete s.homeOverrides?.miHomesteadTaxableValueExcludingFarmland;
-          delete s.homeOverrides?.wiPropertyTaxPaid;
           delete s.homeOverrides?.ksPriorYearRefundReceived;
           delete s.homeOverrides?.ksPriorYearRefundAwarded;
-          delete s.homeOverrides?.ksRefundAdvance;
-          delete s.homeOverrides?.njEmbeddedRelief;
           delete s.homeOverrides?.propertyReliefAlreadyIncluded;
-          delete s.homeOverrides?.mnHomesteadRefundReceived;
-          delete s.homeOverrides?.nhHomesteadRelief;
-          delete s.nhHomesteadRelief;
         }
       },
       "Owners can enter an actual bill for their home jurisdiction. Renters can enter qualifying rent for housing credits.",
@@ -1435,7 +1425,11 @@ export function fieldsFor(
         entry: s[id]?.toString() ?? "",
         effective: "",
         hint,
-        set: v => setOptional(s, id, v ? parseCents(v, label, id) : undefined),
+        set(v) {
+          const bill = v ? parseCents(v, label, id) : undefined;
+          if (s[id] !== undefined && s[id] !== bill) clearPropertyAmounts(s, state);
+          setOptional(s, id, bill);
+        },
       });
     }
     if (showsState(s.home, view, "US-PA")) {
@@ -1848,7 +1842,10 @@ export function fieldsFor(
           reliefChoices,
           v => {
             if (v === "") {
-              if (s.home === "US-WI" && o.propertyReliefAlreadyIncluded === false) delete o.annualPropertyBill;
+              if (s.home === "US-WI" && o.propertyReliefAlreadyIncluded === false) {
+                clearPropertyAmounts(s, s.home);
+                delete o.annualPropertyBill;
+              }
               delete o.propertyReliefAlreadyIncluded;
             } else o.propertyReliefAlreadyIncluded = v === "true";
             if (v === "false") delete o.njEmbeddedRelief;

@@ -110,10 +110,39 @@ export function removePeople(s: UsScenario, gone: readonly string[]) {
   // A past Ohio claim that only the leaver made isn't the history of the spouse who stays.
   if (before.adults.some(a => a.ohPriorDistributionRecipient) && !unit.adults.some(a => a.ohPriorDistributionRecipient))
     delete unit.ohPriorLumpSumDistributionCredit;
+  if (before.adults.some(a => a.ohPriorRetirementRecipient) && !unit.adults.some(a => a.ohPriorRetirementRecipient)) {
+    delete unit.ohPriorLumpSumRetirementCredit;
+    delete unit.ohAnnualLumpSumCarryforward;
+  }
+  if (unit.adults.length < before.adults.length) {
+    // Older PA-1000 saves identify the claimant by age, or by the other spouse's age. Either can be the senior.
+    for (const holder of [s, home]) {
+      const claim = holder?.pa1000;
+      if (!holder || !claim) continue;
+      const staying = unit.adults[0]?.age;
+      const leaving = before.adults.find(a => left(a.id))?.age;
+      if (
+        staying !== leaving &&
+        (claim.claimantAge === leaving || (claim.claimantAge === undefined && claim.coResidentSpouseAge === staying))
+      ) {
+        delete claim.claimantAge;
+        delete claim.widowedDuringYear;
+        delete claim.widowedDays;
+        delete claim.permanentlyDisabledUnableToWork;
+      }
+      delete claim.coResidentSpouseAge;
+      if (!Object.keys(claim).length) delete holder.pa1000;
+    }
+  }
   if (left(unit.dcScheduleN?.claimantId)) delete unit.dcScheduleN;
   if (left(home?.dcScheduleH?.rentShare?.id)) delete home?.dcScheduleH?.rentShare;
   // The certificate goes on naming the leaver while it is also an answer about another child.
-  if (before.dependents.length && !unit.dependents.length) delete unit.neForm7203CertifiedChildIds;
+  if (before.dependents.length && !unit.dependents.length) {
+    if (unit.neForm7203CertifiedChildIds?.length) delete unit.neForm7203ReservedAmount;
+    delete unit.neForm7203CertifiedChildIds;
+  }
+  if (before.dependents.some(d => !d.monthsInHome && left(d.id)) && !unit.dependents.some(d => !d.monthsInHome))
+    delete unit.riPartialMonthMember;
   if (unit.adults.length < before.adults.length) setFilingStatus(unit, "single");
   syncDependentCareWithFilingUnit(before, unit);
   return Math.max(0, ...gone.map(numberOf));
