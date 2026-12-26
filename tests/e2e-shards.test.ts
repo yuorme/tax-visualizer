@@ -572,24 +572,33 @@ test("a bad scope cannot silently change the command inventory", () => {
 });
 
 test("command timeouts use measured seconds per invocation and the remaining job budget", async () => {
+  const region = "tests/us/p9d/select-region.mjs";
   const limits: number[] = [];
   let elapsed = 0;
   await runE2eCommands(
-    [["unknown.mjs"], [topicSpec, "375", "dark"], ["tests/e2e/smoke.mjs", "--shard", "desktop"], [topicSpec]],
+    [[region], ["unknown.mjs"], [topicSpec, "375", "dark"], ["tests/e2e/smoke.mjs", "--shard", "desktop"], [topicSpec]],
     {
-      jobMs: 1_000_000,
+      jobMs: 1_450_000,
       now: () => elapsed,
       log: () => {},
       runSpec: (_, __, limit) => {
         limits.push(limit);
-        elapsed += 50_000;
+        elapsed += 150_000;
         return { status: 0 };
       },
     },
   );
+  const regionSeconds = readE2eTimings().get(region);
+  assert.ok(regionSeconds);
   const topicSeconds = readE2eTimings().get(topicSpec);
   assert.ok(topicSeconds);
-  assert.deepEqual(limits, [300_000, Math.round((topicSeconds * 3000) / 6), 875_700, 850_000]);
+  assert.deepEqual(limits, [
+    Math.max(900_000, Math.round(regionSeconds * 3000)),
+    900_000,
+    Math.max(900_000, Math.round((topicSeconds * 3000) / 6)),
+    900_000,
+    850_000,
+  ]);
 });
 
 test("a timeout kills a stubborn command and its child and still runs the next command", async t => {

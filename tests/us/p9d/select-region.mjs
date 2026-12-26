@@ -3,7 +3,7 @@ import { mkdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { AxeBuilder } from "@axe-core/playwright";
 import { chromium } from "playwright";
-import { card, finishEdits, more, settled } from "../../e2e/helpers/finish-edits.mjs";
+import { card, finishEdits, homeTotal, settled } from "../../e2e/helpers/finish-edits.mjs";
 
 const file = new URL("../../../dist/index.html", import.meta.url).href;
 const [owner, family] = JSON.parse(readFileSync(new URL("../p8b/households.json", import.meta.url), "utf8"));
@@ -61,9 +61,16 @@ async function checkLocalDraftUpgrade(page) {
   assert.deepEqual(await restore(homeowner), { ...homeowner, view: { ...editor.view, units: "us" } });
 }
 
+// Locator retries can sleep for half a second after the worker finishes.
+// Poll on animation frames, then keep the same Playwright visibility check.
+async function visibleTotal(page) {
+  await page.waitForFunction(selector => !!document.querySelector(selector), homeTotal);
+  await page.locator(homeTotal).waitFor();
+}
+
 async function firstVisit(page, width) {
   await page.goto(file + "#s=1&country=US&year=2026");
-  const ready = () => page.locator("#us-results:not([data-busy]) #us-home-total:not(:empty)").waitFor();
+  const ready = () => visibleTotal(page);
   const draft = () => JSON.parse(new URLSearchParams(new URL(page.url()).hash.slice(1)).get("draft"));
   const focus = () => page.evaluate(() => document.activeElement.id);
   const keyboard = async el => {
@@ -233,8 +240,10 @@ async function firstVisit(page, width) {
     await plot.locator("button").evaluateAll(els => els.map(el => el.dataset.state)),
   );
   assert.equal(await lines.count(), 51);
-  for (const [i, name] of names.entries())
-    assert.equal(await lines.nth(i).locator("b").textContent(), name.match(/−?\$[\d,]+/)?.[0] ?? "No total");
+  const amounts = await lines.evaluateAll(rows =>
+    rows.map(row => Array.from(row.querySelectorAll("b"), b => b.textContent)),
+  );
+  for (const [i, name] of names.entries()) assert.deepEqual(amounts[i], [name.match(/−?\$[\d,]+/)?.[0] ?? "No total"]);
   await fits();
   await axe();
   await page.keyboard.press("Tab");
@@ -334,7 +343,6 @@ async function firstVisit(page, width) {
     }
     await page.setViewportSize({ width, height: 850 });
   }
-  await page.goto("about:blank");
 }
 
 async function restartEntries(page) {
@@ -478,14 +486,8 @@ async function comparedDefaults(page) {
   }
 }
 
-// A burst can outrun a worker reply. Compare against the actions, never against the last rendered box.
-// End every tenth burst with a real reload, without waiting for the slider's timer or a calculation.
-async function randomPay(page, seed) {
-  const pick = n => {
-    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-    return Math.floor((seed / 2 ** 32) * n);
-  };
-  await page.addInitScript(() => {
+function observePay(page) {
+  return page.addInitScript(() => {
     window.payReplies = new Map();
     const send = Worker.prototype.postMessage;
     Worker.prototype.postMessage = function (message, ...args) {
@@ -502,7 +504,16 @@ async function randomPay(page, seed) {
       return send.call(this, message, ...args);
     };
   });
-  const ready = () => page.locator("#us-results:not([data-busy]) #us-home-total:not(:empty)").waitFor();
+}
+
+// A burst can outrun a worker reply. Compare against the actions, never against the last rendered box.
+// End every tenth burst with a real reload, without waiting for the slider's timer or a calculation.
+async function randomPay(page, seed) {
+  const pick = n => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return Math.floor((seed / 2 ** 32) * n);
+  };
+  const ready = () => visibleTotal(page);
   await page.goto(file + "#s=1&country=US&year=2026");
   await ready();
   const pay = [75000];
@@ -585,7 +596,7 @@ async function seniorAssumptions(page) {
   ];
   await page.goto("about:blank");
   await page.goto(address(senior) + "&" + new URLSearchParams({ topics: JSON.stringify({ destination: "US-OK" }) }));
-  await page.locator("#us-results:not([data-busy]) #us-home-total:not(:empty)").waitFor();
+  await visibleTotal(page);
   await card(page, "home");
   assert.match(
     await page.textContent("#us-topic-homeValue-origin"),
@@ -838,15 +849,13 @@ async function checkWestSeniorDrafts(page) {
     await page.goto(
       `${file}#${new URLSearchParams({ s: "1", country: "US", year: "2026", draft: JSON.stringify(scenario) })}`,
     );
-    await page.locator("#us-results:not([data-busy]) #us-home-total:not(:empty)").waitFor();
+    await visibleTotal(page);
     await card(page, "retirement");
-    await more(page);
 
     const initial = await page.locator("#us-results:not([data-busy]) #us-home-total:not(:empty)").textContent();
     if (home === "US-HI") {
       const field = page.locator(`#us-topic-${pension}-1`);
       await field.fill(String(type));
-      await field.blur();
     } else await page.selectOption(`#us-topic-${pension}-1`, type);
     await page.waitForFunction(
       ([key, value]) =>
@@ -856,7 +865,6 @@ async function checkWestSeniorDrafts(page) {
     const enter = async (key, value, id = `${key}-1`) => {
       const field = page.locator(`#us-topic-${id}`);
       await field.fill(String(value));
-      await field.blur();
       await page.waitForFunction(name => location.hash.includes(name), key);
     };
     if (home === "US-OR") {
@@ -888,7 +896,7 @@ async function checkWestSeniorDrafts(page) {
     }
     if (home === "US-HI") await enter("hiPresenceMonths", 8, "hiAdultPresenceMonths-1");
     await page.reload();
-    await page.locator("#us-results:not([data-busy]) #us-home-total:not(:empty)").waitFor();
+    await visibleTotal(page);
     assert.equal(await page.inputValue("#us-home"), home);
     await page
       .locator("#us-results:not([data-busy]) #us-region-plot .us-col[aria-label] .us-col-code")
@@ -918,14 +926,13 @@ async function checkWestSeniorDrafts(page) {
       assert.equal(draft().caRenterEligible, undefined);
       assert.equal(await page.inputValue("#us-topic-caRenterEligible"), "");
       await card(page, "home");
-      await more(page);
       await page.selectOption("#us-topic-tenure", "owner");
       await enter("monthlyQualifyingRent", 1000, "monthlyQualifyingRent");
       await card(page, "household");
       await card(page, "home");
       await page.selectOption("#us-topic-caRenterEligible", "true");
       await page.reload();
-      await page.locator("#us-results:not([data-busy]) #us-home-total:not(:empty)").waitFor();
+      await visibleTotal(page);
       assert.equal(draft().caRenterEligible, true);
       assert.equal(
         JSON.parse(new URLSearchParams(new URL(page.url()).hash.slice(1)).get("draft")).household.monthlyQualifyingRent,
@@ -968,6 +975,7 @@ try {
       await checkWestSeniorDrafts(page);
       await seniorAssumptions(page);
       if (width === 375 && theme === "light") {
+        await observePay(page);
         for (const seed of [1211, 1212, 1213]) {
           await page.goto("about:blank");
           await randomPay(page, seed);

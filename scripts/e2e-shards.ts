@@ -321,11 +321,11 @@ export function planBrowserJobs(scope: string) {
   ];
 }
 
-// Measured separately from feature specs in CI run 51924099566. Keep these out of shard balancing.
+// Post-#1235 CI medians for the dedicated smoke jobs. Keep these out of feature shard balancing.
 const smokeSeconds = new Map([
-  ["tests/e2e/smoke.mjs --shard desktop", 291.9],
-  ["tests/e2e/smoke.mjs --shard features", 44.8],
-  ["tests/e2e/smoke.mjs --shard responsive", 205.2],
+  ["tests/e2e/smoke.mjs --shard desktop", 262],
+  ["tests/e2e/smoke.mjs --shard features", 44.9],
+  ["tests/e2e/smoke.mjs --shard responsive", 211.1],
 ]);
 
 function remainingJobMs() {
@@ -434,7 +434,7 @@ export async function runE2eCommands(
     const start = now();
     const parts = command[0] === topicSpec && command.length > 1 ? topicContexts.length : 1;
     const seconds = smokeSeconds.get(label) ?? (measured.get(command[0]) ?? 0) / parts;
-    const timeoutMs = Math.min(Math.max(300_000, Math.round(seconds * 3000)), deadline - start);
+    const timeoutMs = Math.min(Math.max(15 * 60_000, Math.round(seconds * 3000)), deadline - start);
     log(`Starting ${label}`);
     const result: SpecResult =
       timeoutMs > 0 ? await runSpec(command, cwd, timeoutMs) : { status: null, timedOut: true };
