@@ -328,10 +328,10 @@ const shown = page =>
     ),
   ]);
 
-async function checkChoice(t, id, value, name) {
+async function checkChoice(t, id, value, name, edit = el => el.selectOption(value)) {
   const amount = await t.total();
   const before = await t.draft();
-  await t.box(id).selectOption(value);
+  await edit(t.box(id));
   assert.notDeepEqual(await t.draft(), before);
   assert.ok((await t.page.locator("#us-cleared").allTextContents()).join().includes(name), name);
   await t.page.click("#us-undo-cleared");
@@ -369,6 +369,25 @@ const cases = {
       on("Dependent care"),
     );
     await checkChoice(t, "neCertified-1", "", "NE certified children");
+    for (const n of [1, 2]) await t.box(`neCertified-${n}`).selectOption("no");
+    await t.reload();
+    assert.deepEqual((await t.unit()).neForm7203CertifiedChildIds, []);
+    await checkChoice(t, "neCertified-1", "", "NE certified children");
+    assert.equal(await t.box("neCertified-2").inputValue(), "no");
+  },
+  async "page points: changing premiums restores the separate eligible amount"(t) {
+    const retiree = adult(1, 70, 20000, {
+      annualHealthPremium: 2000,
+      healthPremiumTreatment: "after-tax",
+      neRetiredPublicSafety: true,
+      neEligibleHealthPremium: 1200,
+    });
+    await t.open(household("US-NE", single, [retiree]), on("Household"));
+    await card(t.page, "deductions");
+    await checkChoice(t, "premium-1", "2100", "NE eligible health premium", async el => {
+      await t.enter(el, "2100");
+      assert.equal((await t.unit()).adults[0].neEligibleHealthPremium, undefined);
+    });
   },
   async "page points: DC payer and subsidy choices offer Undo"(t) {
     const home = "US-DC";
@@ -391,6 +410,10 @@ const cases = {
     );
     await checkChoice(t, "dcEligible", "adult:adult-1", "DC monthly rent share");
     await checkChoice(t, "subsidy", "unsubsidized", "DC annual Title III supplement");
+    await checkChoice(t, "dcEligible", "adult:adult-2", "DC monthly rent share", async el => {
+      await el.pressSequentially("your");
+      assert.equal(await el.inputValue(), "adult:adult-2");
+    });
   },
   async "page points: Oregon flat reporting offers Undo for zero hours"(t) {
     await t.open(

@@ -775,6 +775,19 @@ cases["page points: reload names the premium and 401(k) amounts used for each wo
     assert.deepEqual([await total(), await draft(), await saved(), await control.inputValue()], before);
   }
 };
+cases["page points: Escape discards a valid unfinished premium after reload"] = async t => {
+  const { page, open, box, reload, bar, saved } = t;
+  await open(household("US-NV", single, [adult(1, 40, 40200, { annualHealthPremium: 62100 })]));
+  await card(page, "deductions");
+  const before = await saved();
+  await box("premium-1").fill("12");
+  await reload();
+  await bar.waitFor();
+  await page.keyboard.press("Escape");
+  await page.keyboard.press("Tab");
+  assert.equal(await bar.count(), 0);
+  assert.deepEqual(await saved(), before);
+};
 cases["page points: removing a child never reissues a seven-digit or wrapped id"] = async t => {
   const { page, open, wage, enter, reload, unit, saved, settled } = t;
   for (const number of ["999999", "999999999999998"]) {

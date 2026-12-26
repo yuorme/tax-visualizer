@@ -232,6 +232,11 @@ export function wageEditor(
     benefits: typeof topics.halfBenefits;
     head: boolean;
   };
+  // Typeahead and arrow keys can report several changes during a single selection.
+  let selection: { control: HTMLSelectElement; before: Snapshot } | undefined;
+  root.addEventListener("focusout", ({ target }) => {
+    if (selection?.control === target) selection = undefined;
+  });
   let finished: (Omit<Snapshot, "benefits"> & { defaults: string[]; view: TopicView }) | undefined;
   const acceptedLink = () => finished?.hash;
   /** The link of the household that the calculator was last asked for, and its reply while the page shows it. */
@@ -610,7 +615,10 @@ export function wageEditor(
   /** Accept the finished entries together with the last accepted household, or show why not. */
   function update(edited?: HTMLElement, restoredView?: TopicView) {
     clearTimeout(typing);
-    if (edited || topics.edits) cleared.remove();
+    if (edited || topics.edits) {
+      if (!edited || edited !== selection?.control) selection = undefined;
+      cleared.remove();
+    }
     // What a slider shows is an entry too, whatever is counted first.
     for (const box of sliders.take()) {
       if (!personOf(box.name)?.id) continue;
@@ -681,8 +689,11 @@ export function wageEditor(
       );
       if (edited?.id === "us-topic-relief") continueBillSwitch(read, unwritten.draft.scenario);
       if (finished) {
+        const before = { ...finished, benefits: topics.halfBenefits };
+        if (edited instanceof HTMLSelectElement && document.activeElement === edited)
+          selection ??= { control: edited, before };
         const change = undoableChange(
-          { ...finished, benefits: topics.halfBenefits },
+          edited && selection ? selection.before : before,
           unwritten.draft.scenario,
           roster,
           edited?.id,
@@ -1009,6 +1020,10 @@ export function wageEditor(
   // Enter finishes the amount but stays in its box. What is typed next is a new amount.
   root.addEventListener("keydown", event => {
     if (event.key === "Enter") arrive(event);
+    if (event.key === "Escape" && !event.isComposing && guard.noted && event.target === boxes.typed()) {
+      event.preventDefault();
+      undo();
+    }
   });
   root.addEventListener("click", ({ target }) => {
     // The tap itself puts the caret where the finger was.
@@ -1226,6 +1241,7 @@ export function wageEditor(
   }
   restart.onclick = startOver;
   function restore(draft: WageDraft, acceptedHash?: string) {
+    selection = undefined;
     forgetRestart();
     cleared.remove();
     boxes.discard();
