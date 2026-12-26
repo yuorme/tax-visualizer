@@ -49,6 +49,7 @@ function infoButton(label: string, tipText: string) {
 }
 
 function syncOptions(select: HTMLSelectElement, choices: readonly [string, string][]) {
+  choices = choices.map(([key, label]) => [key, plain(label)]);
   const matches =
     select.options.length === choices.length &&
     choices.every(
@@ -220,13 +221,11 @@ export function topicEditor(
     control.id = id;
     origin.id = `${id}-origin`;
     const nameFor = f.id === "annualMiles" && view.units === "metric" ? f.label : (labels[f.id] ?? f.label);
-    label.textContent = plain(nameFor)
-      .replace(/^Earner 1 /, "Your ")
-      .replace(/^Earner 2 /, "Spouse’s ");
+    label.textContent = plain(nameFor);
     if (label instanceof HTMLLabelElement) label.htmlFor = id;
     const name = label.textContent.toLowerCase();
     tip.setAttribute("aria-label", `About ${name}`);
-    action.setAttribute("aria-label", editable ? (f.clearLabel ?? `Clear ${name}`) : `Show ${name}`);
+    action.setAttribute("aria-label", editable ? plain(f.clearLabel ?? `Clear ${name}`) : `Show ${name}`);
     if (control instanceof HTMLSelectElement && f.choices)
       syncOptions(control, [["", control.options[0]?.text ?? "Default"], ...f.choices]);
   }

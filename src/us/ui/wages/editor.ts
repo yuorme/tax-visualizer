@@ -149,7 +149,7 @@ export function wageEditor(
     noteFocus();
     shown = undefined;
     $("us-states").setAttribute("aria-busy", "true");
-    $("us-answers").hidden = true;
+    resetSummary();
     results.textContent = "…";
     $("us-comparison").textContent = "…";
     $("us-ledger").replaceChildren();
@@ -181,6 +181,13 @@ export function wageEditor(
         chart.clear("");
       }
     }
+  }
+
+  function resetSummary() {
+    $("us-open-answers").hidden = true;
+    $("us-shared-home").hidden = true;
+    $("us-difference").textContent = "";
+    $("us-answers").replaceChildren();
   }
 
   /** Accept the finished entries together with the last accepted household, or show why not. */
@@ -246,8 +253,30 @@ export function wageEditor(
         invalid = refused ? document.getElementById(refused) : null;
         if (invalid?.matches("input, select")) invalid.setAttribute("aria-invalid", "true");
       }
-      errorMessage.textContent = error instanceof Error ? plain(error.message) : "Check the household entries.";
-      hold(invalid);
+      // A new row has required blanks. Keep the people lock and explain the next
+      // step, but only mark a value as wrong after the visitor has entered it.
+      if (invalid instanceof HTMLInputElement && isNew(invalid.name) && entries(invalid.name) === undefined) {
+        invalid.removeAttribute("aria-invalid");
+        const n = invalid.name.split("-").at(-1);
+        const child = invalid.name.startsWith("dependent-age-");
+        const name = child ? `Child ${n}` : "your spouse";
+        const need = child ? `Enter the age of ${name}` :
+          entries("wages-2") === undefined && entries("age-2") === undefined
+            ? "Enter your spouse’s pay and age"
+            : invalid.name === "age-2" ? "Enter your spouse’s age" : "Enter your spouse’s pay";
+        if (child) {
+          reveal(invalid);
+          $("us-summary-children").textContent = name;
+        } else chooseAdult(1);
+        guard.unfinished([invalid]);
+        guard.hold({
+          name, prompt: `${need} to include ${child ? "this child" : "your spouse"}. Totals still use the previous household.`,
+          lock: !!finished, canUndo: !!finished, place: () => closedSection(invalid) ?? invalid.closest(".us-field") ?? invalid,
+        });
+      } else {
+        errorMessage.textContent = error instanceof Error ? plain(error.message) : "Check the household entries.";
+        hold(invalid);
+      }
     }
     const region = (unfinished ? finished?.view : topics.view)?.region ?? regionOf(base.home);
     chart.select(region);
@@ -298,7 +327,7 @@ export function wageEditor(
       invalid.scrollIntoView({ block: "center" });
     }
     if (invalid) invalid.setAttribute("aria-describedby", errorMessage.id);
-    note(edited[0] ?? invalid, placeError, true, guard.unfinished(marked).find(isHiddenCare));
+    note(invalid ?? edited[0], placeError, true, guard.unfinished(marked).find(isHiddenCare));
     // The visitor may have moved on to a control that has just been locked.
     if (document.activeElement?.matches(":disabled")) at?.focus({ preventScroll: true });
   }
@@ -328,6 +357,13 @@ export function wageEditor(
     if (!control) return { name: "This change" };
     // A new person is unfinished as a whole.
     if (control.dataset.group === "people") {
+      if (control instanceof HTMLInputElement && isNew(control.name)) {
+        const n = control.name.split("-").at(-1);
+        return {
+          name: control.closest("#us-dependents") ? `Child ${n}’s information` : "Your spouse’s information",
+          value: "the previous household",
+        };
+      }
       if (control.id === "us-count" || edits.includes("us-count")) {
         const count = `${saved.count} ${saved.count === 1 ? "dependent" : "dependents"}`;
         return { name: "Number of dependents", ...(shown && { value: count }) };
@@ -401,7 +437,7 @@ export function wageEditor(
     copy.disabled = true;
     $("share-fallback").hidden = true;
     $("share-status").textContent = "";
-    $("us-answers").hidden = true;
+    resetSummary();
     $("us-ledger").replaceChildren();
     $("us-comparison").replaceChildren();
     results.textContent = "Complete your entries.";
@@ -469,6 +505,39 @@ export function wageEditor(
     }
   }
 
+  /** Controls are numbered by position. Carry the remaining children's entries
+   * and defaults with their ids when someone in the middle leaves. */
+  function removeChild(index: number) {
+    const rows = $("us-dependents").children;
+    for (let i = index + 1; i < rows.length; i++) {
+      for (const box of rows[i].querySelectorAll<HTMLInputElement | HTMLSelectElement>("[name]")) {
+        if (box.form !== form) continue;
+        const key = box.name.replace(/-\d+$/, `-${i}`);
+        const entry = entries(box.name);
+        if (entry === undefined) entered.delete(key);
+        else entered.set(key, { entry, text: box.value });
+        if (defaults.has(box.name)) defaults.add(key);
+        else defaults.delete(key);
+      }
+    }
+    roster.dependents.splice(index, 1);
+    const count = $<HTMLInputElement>("us-count");
+    count.value = String(roster.dependents.length);
+    enter(count);
+    $("us-card-children").querySelector("summary")?.focus({ preventScroll: true });
+  }
+
+  function removeButton(row: Element, label: string, fresh: boolean, remove: () => void) {
+    let button = row.querySelector<HTMLButtonElement>(".us-remove");
+    if (!button) {
+      button = element("button", label, "linkbtn us-remove");
+      button.type = "button";
+      qs(row, "legend").after(button);
+    }
+    button.dataset.group = fresh ? "people" : "";
+    button.onclick = remove;
+  }
+
   function people() {
     const tabs = $("us-people");
     const counts = [roster.adults.length, roster.dependents.length].join("-");
@@ -519,6 +588,13 @@ export function wageEditor(
         typeof value === "number" && Number.isFinite(value) ? money(value) : "Enter pay";
       const slider = $<HTMLInputElement>(`us-slider-${i + 1}`);
       const box = $<HTMLInputElement>(`us-wages-${i + 1}`);
+      slider.setAttribute("aria-label", i ? "Your spouse’s yearly pay" : "Your yearly pay");
+      if (i) removeButton($("us-adults").children[i], "Remove spouse", isNew(box.name), () => {
+        const filing = $<HTMLSelectElement>("us-filing");
+        filing.value = saved.filing === "head-of-household" ? "head-of-household" : "single";
+        enter(filing);
+        $("us-wages-1").focus({ preventScroll: true });
+      });
       slider.dataset.group = box.dataset.group;
       slider.value = String(value || 0);
       slider.oninput = () => {
@@ -527,6 +603,9 @@ export function wageEditor(
       slider.onchange = () => enter(box);
     });
     roster.dependents.forEach((_, i) => {
+      const row = $("us-dependents").children[i];
+      qs(row, "legend").textContent = `Child ${i + 1}`;
+      removeButton(row, `Remove child ${i + 1}`, isNew(`dependent-age-${i + 1}`), () => removeChild(i));
       const age = entries(`dependent-age-${i + 1}`);
       qs(tabs.children[i + roster.adults.length], "small").textContent = Number.isFinite(age)
         ? `Age ${age}`

@@ -38,11 +38,15 @@ export function frame(root: HTMLElement) {
             <div class="us-summary">
               <strong id="us-difference" role="status"></strong>
               <span id="us-shared-home" hidden></span>
+              <button class="linkbtn" id="us-open-answers" type="button" aria-haspopup="dialog" hidden></button>
             </div>
-            <ul id="us-answers" hidden></ul>
             <section id="us-region-chart" aria-label="State chart"></section>
-            <button class="linkbtn" id="us-breakdown" type="button">Tax breakdown</button>
           </div>
+          <dialog id="us-answer-dialog" aria-labelledby="us-answer-title">
+            <form method="dialog"><button type="submit" class="linkbtn">Close</button></form>
+            <h3 id="us-answer-title">Your answers</h3>
+            <ul id="us-answers"></ul>
+          </dialog>
           <div id="us-detail"><section id="us-table" aria-labelledby="us-breakdown-title">
             <h3 id="us-breakdown-title">Tax breakdown</h3>
             <div id="us-ledger"></div>
@@ -78,6 +82,7 @@ export function resultViews(root: HTMLElement, expand: (all: boolean) => void) {
   const pane = qs<HTMLElement>(root, ".us-results");
   const pinned = qs<HTMLElement>(pane, ".us-pin");
   const dialog = $<HTMLDialogElement>("us-breakdown-dialog");
+  $("us-open-answers").onclick = () => $<HTMLDialogElement>("us-answer-dialog").showModal();
   $("us-breakdown").onclick = () => {
     dialog.append($("us-table"));
     dialog.showModal();
@@ -98,7 +103,7 @@ export function resultViews(root: HTMLElement, expand: (all: boolean) => void) {
   // Leave room above focused fields for the part of the results that stays in view.
   const measure = () => {
     const height = pinned.offsetHeight;
-    pane.style.setProperty("--us-offset", `${pinned.offsetTop - 5}px`);
+    pane.style.setProperty("--us-offset", `${pinned.offsetTop - 2}px`);
     document.documentElement.style.setProperty("--us-pin", `${height + 22}px`);
   };
   // A software keyboard can shorten the visual viewport without changing CSS media queries.

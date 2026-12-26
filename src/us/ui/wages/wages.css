@@ -32,6 +32,15 @@
 .us-control legend:not(.sr-only) {
   font-weight: 600;
 }
+.us-control .us-remove {
+  display: block;
+  margin-left: auto;
+  min-height: 34px;
+  font-size: 13px;
+}
+#us-dependents .us-remove {
+  margin-top: -29px;
+}
 #us-example {
   padding: 3px 7px;
   border-radius: 4px;
@@ -255,38 +264,58 @@ html:has(#us-view:not([hidden]) #us-unfinished) {
   flex-wrap: wrap;
   align-items: center;
   color: var(--accent);
-  min-height: 1.8em;
+  min-height: clamp(30px, 6.3cqi, 50px);
 }
 .us-results .benchmarks strong {
   font-size: clamp(26px, 5.6cqi, 44px);
   font-variant-numeric: tabular-nums;
 }
 .us-summary {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0 12px;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: minmax(20px, auto) 28px;
+  gap: 0 5px;
   font-size: 14px;
   margin-bottom: 5px;
+}
+#us-difference {
+  grid-column: 1 / -1;
+  min-height: 1.4em;
 }
 #us-shared-home {
   font-size: 13px;
   color: var(--muted);
 }
+#us-open-answers {
+  grid-column: 2;
+  font-weight: 600;
+  font-size: 13px;
+  white-space: nowrap;
+  padding: 0;
+  min-height: 28px;
+}
+.us-results .benchmarks .linkbtn {
+  padding: 0;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+}
 #us-answers {
   list-style: none;
-  margin: 0 0 10px;
+  margin: 12px 0 0;
   padding: 0;
-  font-size: 13px;
-  overflow-y: auto;
-  max-height: 17dvh;
+  font-size: 15px;
+  line-height: 1.5;
 }
 #us-answers li {
-  margin: 4px 0;
+  padding: 8px 0;
+  border-top: 1px solid var(--rule);
 }
 #us-answers .linkbtn {
   font-weight: 600;
   font-size: inherit;
+  padding: 5px 1px;
 }
 #us-answers span {
   color: var(--muted);
@@ -294,7 +323,7 @@ html:has(#us-view:not([hidden]) #us-unfinished) {
 #us-breakdown {
   display: none;
 }
-#us-breakdown-dialog {
+#us-states dialog {
   background: var(--surface);
   color: var(--ink);
   padding: 18px 13px;
@@ -302,15 +331,16 @@ html:has(#us-view:not([hidden]) #us-unfinished) {
   border-radius: 10px;
   width: min(500px, calc(100% - 24px));
 }
-#us-breakdown-dialog::backdrop {
+#us-states dialog::backdrop {
   background: #0a19188c;
 }
-#us-breakdown-dialog form {
+#us-states dialog form {
   float: right;
 }
-#us-breakdown-dialog .linkbtn {
+#us-states dialog form .linkbtn {
   padding: 3px 9px;
 }
+#us-answer-title,
 #us-table h3 {
   font: 500 24px / 1.1 var(--font-display);
   letter-spacing: -0.035em;
@@ -380,21 +410,22 @@ html:has(#us-view:not([hidden]) #us-unfinished) {
     font-size: 27px;
   }
   .us-results .benchmarks {
-    margin-block: 8px;
+    margin-block: 8px 4px;
   }
   .us-results .benchmarks .prov-select {
     font-size: 14px;
     padding-inline: 3px;
   }
   .us-results .benchmarks > div {
-    padding: 7px 8px;
-    gap: 3px;
+    padding: 5px 8px;
+    gap: 2px;
+    grid-template-rows: auto 31px 31px;
   }
   .us-results .benchmarks strong {
     font-size: clamp(24px, 8cqi, 32px);
   }
-  .us-results .benchmarks b {
-    font-size: 14px;
+  .us-results .benchmarks [role="status"] {
+    min-height: 0;
   }
   .us-results .benchmark-label {
     letter-spacing: 0.03em;
@@ -402,9 +433,9 @@ html:has(#us-view:not([hidden]) #us-unfinished) {
   #us-detail {
     display: none;
   }
-  #us-breakdown {
+  #us-breakdown:not([hidden]) {
     display: block;
-    margin: 3px 0 0 auto;
+    margin: 0 0 0 auto;
     min-height: 26px;
     font-size: 13px;
     font-weight: 600;
@@ -419,13 +450,19 @@ html:has(#us-view:not([hidden]) #us-unfinished) {
     height: 8px;
     margin-right: 4px;
   }
-  #us-answers {
-    font-size: 12px;
-    max-height: 11dvh;
-    margin-bottom: 6px;
+  #us-order {
+    display: none;
   }
-  #us-answers li {
-    margin: 2px 0;
+  .us-summary {
+    grid-template-rows: 19px 26px;
+    margin: 0 0 3px;
+    font-size: 13px;
+    line-height: 1.15;
+  }
+  #us-shared-home,
+  #us-open-answers {
+    font-size: 12px;
+    line-height: 1.1;
   }
 }
 @media (max-width: 859px) and (min-height: 461px) {
@@ -493,8 +530,28 @@ html:has(#us-view:not([hidden]) #us-unfinished) {
   #us-states .benchmarks .prov-select {
     font-size: 14px;
   }
-  #us-breakdown {
-    margin-top: 0;
+}
+@media (max-width: 859px) and (max-height: 680px) {
+  .us-results {
+    padding-bottom: 4px;
+  }
+  .us-results .benchmarks {
+    margin-bottom: 3px;
+  }
+  .us-results .benchmarks > div {
+    padding-block: 4px;
+    grid-template-rows: 12px 29px 27px;
+  }
+  .us-results .benchmarks strong {
+    font-size: 24px;
+  }
+  .us-results .benchmarks .prov-select {
+    min-height: 29px;
+    padding-block: 2px;
+  }
+  .us-summary {
+    grid-template-rows: 18px 23px;
+    margin-bottom: 1px;
   }
 }
 .us-control #us-form-error {

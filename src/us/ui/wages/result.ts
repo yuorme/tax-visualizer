@@ -83,6 +83,7 @@ function action(label: string, box: HTMLElement) {
   const edit = element("button", label, "linkbtn");
   edit.type = "button";
   edit.onclick = () => {
+    $<HTMLDialogElement>("us-answer-dialog").close();
     visit(box);
   };
   return edit;
@@ -95,7 +96,11 @@ function score(root: HTMLElement, state: StateResult | undefined, reason?: strin
   } else if (state.canOrder) {
     root.append(element("strong", money(state.netTax), "us-total"));
   } else {
-    root.append(element("b", reason ? "Not available yet" : "Needs an answer"));
+    const more = element("button", reason ? "Not available yet" : "Needs an answer", "linkbtn");
+    more.type = "button";
+    more.setAttribute("aria-haspopup", "dialog");
+    more.onclick = () => $<HTMLDialogElement>("us-answer-dialog").showModal();
+    root.append(more);
   }
 }
 
@@ -157,11 +162,9 @@ function notes(root: HTMLElement, s: UsScenario, state: StateResult, column: Top
   }
   for (const answer of answers) {
     const row = element("li");
-    const label = plain(answer.label)
-      .replace(" (USD)", "")
-      .replace(/^Earner 1 /, "Your ")
-      .replace(/^Earner 2 /, "Spouse’s ");
+    const label = plain(answer.label).replace(" (USD)", "");
     const box = target(answer.control);
+    row.className = "assumed";
     row.append(element("b", `${code} assumed · `), box ? action(label, box) : label, ` — ${answer.effective}`);
     root.append(row);
   }
@@ -218,7 +221,7 @@ export function showEstimate(s: UsScenario, destination: Jurisdiction | undefine
   score($("us-estimate"), home, here);
   score($("us-comparison"), away, there);
   const comparison = $("us-difference");
-  comparison.textContent = there ?? here ?? "";
+  comparison.textContent = there ?? here ?? (!away ? "Choose a state to compare." : "Tap “Needs an answer” to finish the estimate.");
   if (home?.canOrder && away?.canOrder) {
     // Compare the two amounts as displayed, so the difference agrees to the dollar.
     const delta = Math.round(away.netTax) - Math.round(home.netTax);
@@ -235,7 +238,7 @@ export function showEstimate(s: UsScenario, destination: Jurisdiction | undefine
     shared.hidden = !away;
     shared.textContent = `Same ${money(value.value)} home in both states.`;
     if (value.origin === "Default") {
-      const row = element("li");
+      const row = element("li", undefined, "assumed");
       row.append(
         element("b", "Own · "),
         action(`${money(value.value)} home`, $("us-topic-homeValue")),
@@ -247,6 +250,11 @@ export function showEstimate(s: UsScenario, destination: Jurisdiction | undefine
   if (home) notes(list, s, home, answer.home, here);
   if (away) notes(list, s, away, answer.destination, there);
   list.hidden = !list.childElementCount;
+  const count = list.querySelectorAll(".assumed").length;
+  const open = $("us-open-answers");
+  open.hidden = !count;
+  open.textContent = `${count} assumed answer${count === 1 ? "" : "s"}`;
+  $("us-answer-title").textContent = count === list.childElementCount ? "Assumed answers" : "About these estimates";
   breakdown(
     $("us-ledger"),
     [home, away].filter((s): s is StateResult => !!s),

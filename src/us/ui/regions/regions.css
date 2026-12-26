@@ -23,7 +23,7 @@
 }
 #us-region-plot.us-all {
   margin-top: 0;
-  --plot-h: clamp(34px, 5dvh, 68px);
+  --plot-h: clamp(26px, 3.3dvh, 58px);
 }
 .us-row {
   min-width: 0;
@@ -121,7 +121,8 @@
 }
 .us-all .us-row-label {
   font-size: 13px;
-  margin-bottom: 14px;
+  margin-bottom: 11px;
+  line-height: 16px;
 }
 #us-region-plot.us-all .cv {
   font-size: 11px;
@@ -225,8 +226,25 @@
     display: none;
   }
 }
-@media (max-height: 640px) and (max-width: 859px) {
+@media (max-height: 680px) and (max-width: 859px) {
+  .us-chart-header {
+    margin-bottom: 0;
+  }
+  #us-region-picker {
+    padding-block: 3px;
+  }
   #us-region-plot {
-    --plot-h: 40px;
+    margin-top: 14px;
+    --plot-h: 36px;
+    min-height: calc(var(--plot-h) + 20px);
+  }
+  .us-code {
+    line-height: 20px;
+  }
+  #us-chart-status {
+    margin-top: 1px;
+    font-size: 11px;
+    line-height: 16px;
+    gap: 0 6px;
   }
 }

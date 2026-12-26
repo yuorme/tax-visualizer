@@ -33,6 +33,7 @@ export function regionChart(
     <div class="us-chart-header">
       <select class="prov-select" id="us-region-picker" aria-label="Chart region"></select>
       <b id="us-all-title" hidden></b>
+      <button class="linkbtn" id="us-breakdown" type="button">Tax breakdown</button>
       <span><span id="us-order">Lowest first</span> <button class="info" type="button" aria-label="About the state chart"
         data-tip="Choose a state to compare it with home. Each region starts with the lowest yearly tax. A question mark means there’s an answer you can give. Stripes mean we can’t calculate a total yet. Select the state to see why. Use the left and right arrow keys to explore, then Enter to select.">i</button></span>
     </div>
@@ -124,7 +125,7 @@ export function regionChart(
     if (states.some(s => reasons.has(s.jurisdiction)))
       status.append(element("span", "Not available yet", "us-stripes"));
     if (states.some(s => s.canOrder && assumptions.has(s.jurisdiction)))
-      status.append(element("span", "* Assumed answers"));
+      status.append(element("span", "* Assumptions"));
   }
 
   return {
@@ -136,12 +137,13 @@ export function regionChart(
       picker.hidden = all;
       $("us-all-title").hidden = !all;
       $("us-order").hidden = all;
+      $("us-breakdown").hidden = all;
       plot.classList.toggle("us-all", all);
       draw();
     },
     clear(message: string) {
       if (plot.querySelector('[aria-describedby="tip"]')) shell().hideTip();
-      if (answer && all) plot.style.minHeight = `${plot.offsetHeight}px`;
+      if (answer) plot.style.minHeight = `${plot.offsetHeight}px`;
       answer = undefined;
       plot.replaceChildren();
       status.textContent = message;
