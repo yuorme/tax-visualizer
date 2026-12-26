@@ -96,8 +96,10 @@ async function firstVisit(page, width) {
   await axe();
   if (width < 860) {
     const tabs = page.locator("#us-cards");
-    await card(page, "home", false);
+    await card(page, "home");
+    await tabs.evaluate(el => el.scrollIntoView({ block: "start", behavior: "instant" }));
     const top = (await tabs.boundingBox()).y;
+    assert.ok(Math.abs(top - 92) < 2, "Tabs can scroll just below the pinned totals");
     await card(page, "household", false);
     assert.ok(Math.abs((await tabs.boundingBox()).y - top) < 2, "Short cards keep the tabs in place");
     const editor = await page.locator("#us-editor").boundingBox();
