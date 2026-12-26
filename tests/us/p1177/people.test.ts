@@ -162,7 +162,10 @@ const leaving: Record<string, (s: Plain, id: string) => void> = {
     const had = u.dependents.length;
     u.dependents = without(u.dependents, id, (d: Plain) => d.id);
     // Nobody is left who was asked about the certificate.
-    if (had && !u.dependents.length) delete u.neForm7203CertifiedChildIds;
+    if (had && !u.dependents.length) {
+      if (u.neForm7203CertifiedChildIds?.length) delete u.neForm7203ReservedAmount;
+      delete u.neForm7203CertifiedChildIds;
+    }
   },
   "filingUnit.dependentCare.persons[].personId": ({ filingUnit: u }, id) => {
     if (!u.dependentCare?.persons.some((p: Plain) => p.personId === id)) return;
@@ -184,6 +187,12 @@ const leaving: Record<string, (s: Plain, id: string) => void> = {
   },
   "filingUnit.defaultPremiumPayerId": ({ filingUnit: u }, id) => {
     if (u.defaultPremiumPayerId === id) delete u.defaultPremiumPayerId;
+  },
+  "pa1000.claimantId": (s, id) => {
+    if (s.pa1000?.claimantId === id) delete s.pa1000;
+  },
+  "homeOverrides.pa1000.claimantId": (s, id) => {
+    if (s.homeOverrides?.pa1000?.claimantId === id) delete s.homeOverrides.pa1000;
   },
   "filingUnit.dcScheduleN.claimantId": ({ filingUnit: u }, id) => {
     if (u.dcScheduleN?.claimantId === id) delete u.dcScheduleN;
@@ -241,6 +250,7 @@ function crowded([a1, a2, c1, c2, k]: string[]): Plain {
     nmCoveredQuarters: each([a1, a2], 4),
     orWbfHours: each([a2], 1000),
     nhHomesteadRelief: { town: a2 },
+    pa1000: { claimantId: a2, claimantAge: 70, permanentlyDisabledUnableToWork: false },
     filingUnit: {
       filingStatus: joint,
       eligibleForFilingStatus: true,
@@ -287,6 +297,7 @@ function crowded([a1, a2, c1, c2, k]: string[]): Plain {
         rentShare: { id: a2, monthly: 500 },
       },
       moPensions: each([a1, a2], { public: 1 }),
+      pa1000: { claimantId: a2, widowedDuringYear: false },
       ohMunicipalBase: { municipality: c2 },
     },
   };

@@ -6,9 +6,12 @@ import {
   comparisonBills,
   nmCounties,
   outsideWorkingAgeCoverage,
+  propertyBill,
   retainKansasReceipt,
+  savedComparisonBills,
   type UsScenario,
 } from "../../contracts/household.ts";
+import { clearPropertyAmounts } from "../../contracts/property-amounts.ts";
 import type { ResolvedInput } from "../../contracts/values.ts";
 import { regions } from "../../data/load.ts";
 import { assumedSeniorResidence, ownerDescription, seniorResidenceExample } from "../../data/senior-residences.ts";
@@ -18,6 +21,39 @@ import { decimalSum } from "../../engine/wage-arithmetic.ts";
 import type { FederalTopicLimits, TopicEstimate } from "./estimate.ts";
 import { evidenceText } from "./evidence.ts";
 import type { Topic, TopicView } from "./view.ts";
+
+// A relief switch and its corresponding bill can arrive in two successive edits. Keep the one
+// expected amount with this edit only. A saved Yes or No is never evidence of a switch.
+type Home = NonNullable<UsScenario["homeOverrides"]>;
+const convertedBill = new WeakMap<Home, number>();
+
+/** Carry the pending conversion across the editor's trial and acceptance copies, never into a save. */
+export function continueBillSwitch(from: UsScenario, to: UsScenario) {
+  const expected = from.homeOverrides && convertedBill.get(from.homeOverrides);
+  if (expected !== undefined && to.homeOverrides) convertedBill.set(to.homeOverrides, expected);
+}
+
+/** Apply the same retirement rule before writing any home or comparison bill. */
+function retireOldBill(s: UsScenario, state: UsScenario["home"], value?: number) {
+  const old = propertyBill(s, state);
+  const home = state === s.home ? s.homeOverrides : undefined;
+  const conversion = home && value !== undefined && convertedBill.get(home) === value;
+  if (home) convertedBill.delete(home);
+  if (old === undefined || old === value || conversion) return;
+  clearPropertyAmounts(s, state);
+  if (home && value === undefined) {
+    delete home.propertyReliefAlreadyIncluded;
+    delete home.ksPriorYearRefundReceived;
+    delete home.ksPriorYearRefundAwarded;
+    retainKansasReceipt(s);
+    if (home.ksHomestead) delete home.ksHomestead.federalEitcReceived;
+  }
+}
+
+export function setComparisonBill(s: UsScenario, bill: (typeof savedComparisonBills)[number], value?: number) {
+  retireOldBill(s, bill.state, value);
+  setOptional(s, bill.key, value);
+}
 
 // These payments can reduce the year's cost without appearing on the assessor's bill.
 const separateRelief: Partial<Record<UsScenario["home"], string>> = {
@@ -600,31 +636,11 @@ export function fieldsFor(
       s.homeOverrides?.[key],
       resolved,
       n => {
+        if (key === "annualPropertyBill") retireOldBill(s, s.home, n);
         if (n !== undefined) {
           s.homeOverrides ??= { home: s.home, year: s.year };
-          if (key === "annualPropertyBill" && n !== s.homeOverrides.annualPropertyBill) {
-            delete s.homeOverrides.njEmbeddedRelief;
-            delete s.homeOverrides.wvSctcTax;
-            delete s.homeOverrides.inLakeResidentialCreditClaimed;
-            delete s.homeOverrides.ksHomestead?.eligibleGeneralPropertyTax;
-            delete s.homeOverrides.ksHomestead?.deductiblePropertyTaxPaid;
-            delete s.homeOverrides.ksHomestead?.timelyPaidTax;
-          }
           s.homeOverrides[key] = n;
-        } else if (s.homeOverrides) {
-          delete s.homeOverrides[key];
-          if (key === "annualPropertyBill") {
-            delete s.homeOverrides.njEmbeddedRelief;
-            delete s.homeOverrides.wvSctcTax;
-            delete s.homeOverrides.inLakeResidentialCreditClaimed;
-            delete s.homeOverrides.propertyReliefAlreadyIncluded;
-            delete s.homeOverrides.ksPriorYearRefundReceived;
-            delete s.homeOverrides.ksPriorYearRefundAwarded;
-            delete s.homeOverrides.ksRefundAdvance;
-            retainKansasReceipt(s);
-            delete s.homeOverrides.ksHomestead;
-          }
-        }
+        } else if (s.homeOverrides) delete s.homeOverrides[key];
         // Retyping a city rate can pass through zero. An explicit zero EIT remains valid.
         if (
           key === "cityEffectivePercentOfGross" &&
@@ -1238,14 +1254,16 @@ export function fieldsFor(
       v => {
         const next = v === "renter" ? "renter" : "owner";
         if (next !== s.tenure) {
+          clearPropertyAmounts(s);
+          delete s.homeOverrides?.ndPropertyRelief;
+          if (s.homeOverrides?.miHomeHeating?.billing === "included-in-rent") delete s.homeOverrides.miHomeHeating;
           delete s.filingUnit.nyTaxableRental;
           delete s.filingUnit.nyResidenceMonths;
           delete s.filingUnit.nyRealPropertyValue;
-          for (const { key } of comparisonBills) delete s[key];
+          for (const { key } of savedComparisonBills) delete s[key];
           for (const pa of [s.pa1000, s.homeOverrides?.pa1000]) {
             if (!pa) continue;
             delete pa.qualifyingRentPaid;
-            delete pa.qualifyingPropertyTaxPaid;
             delete pa.landlordPaidTaxOrPilt;
             delete pa.supplementalCityResident;
           }
@@ -1262,29 +1280,19 @@ export function fieldsFor(
             s.homeOverrides.dcScheduleH = { claimantId: saved.claimantId, claimantAge: saved.claimantAge };
           }
           delete s.homeOverrides?.dcDisabledOwner;
-          delete s.homeOverrides?.wvSctcTax;
           delete s.homeOverrides?.annualPropertyBill;
           delete s.homeOverrides?.propertyReliefAlreadyIncluded;
         }
         s.tenure = next;
         if (s.tenure === "renter") {
           delete s.household.annualMortgageInterest;
-          delete s.homeOverrides?.inLakeResidentialCreditClaimed;
-          delete s.homeOverrides?.wvSctcTax;
           delete s.homeOverrides?.annualPropertyBill;
           delete s.filingUnit.okPropertyClaim;
           retainKansasReceipt(s);
           delete s.homeOverrides?.ksHomestead;
-          delete s.homeOverrides?.miHomesteadTaxableValueExcludingFarmland;
-          delete s.homeOverrides?.wiPropertyTaxPaid;
           delete s.homeOverrides?.ksPriorYearRefundReceived;
           delete s.homeOverrides?.ksPriorYearRefundAwarded;
-          delete s.homeOverrides?.ksRefundAdvance;
-          delete s.homeOverrides?.njEmbeddedRelief;
           delete s.homeOverrides?.propertyReliefAlreadyIncluded;
-          delete s.homeOverrides?.mnHomesteadRefundReceived;
-          delete s.homeOverrides?.nhHomesteadRelief;
-          delete s.nhHomesteadRelief;
         }
       },
       "Owners can enter an actual bill for their home jurisdiction. Renters can enter qualifying rent for housing credits.",
@@ -1435,7 +1443,9 @@ export function fieldsFor(
         entry: s[id]?.toString() ?? "",
         effective: "",
         hint,
-        set: v => setOptional(s, id, v ? parseCents(v, label, id) : undefined),
+        set(v) {
+          setComparisonBill(s, bill, v ? parseCents(v, label, id) : undefined);
+        },
       });
     }
     if (showsState(s.home, view, "US-PA")) {
@@ -1626,6 +1636,7 @@ export function fieldsFor(
             n => {
               setOptional(facts(), key, n);
               if (key === "priorDcOwnerMonths" && !n) {
+                retireOldBill(s, s.home);
                 delete overrides().annualPropertyBill;
                 delete overrides().propertyReliefAlreadyIncluded;
                 delete overrides().dcDisabledOwner;
@@ -1847,8 +1858,20 @@ export function fieldsFor(
           separate ? "On the bill only" : "Yes",
           reliefChoices,
           v => {
+            const advance = o.ksRefundAdvance ?? o.ksHomestead?.refundAdvance;
+            convertedBill.delete(o);
+            if (
+              advance &&
+              o.annualPropertyBill !== undefined &&
+              v &&
+              (v === "true") !== (o.propertyReliefAlreadyIncluded ?? true)
+            )
+              convertedBill.set(o, o.annualPropertyBill + (v === "true" ? -advance : advance));
             if (v === "") {
-              if (s.home === "US-WI" && o.propertyReliefAlreadyIncluded === false) delete o.annualPropertyBill;
+              if (s.home === "US-WI" && o.propertyReliefAlreadyIncluded === false) {
+                retireOldBill(s, s.home);
+                delete o.annualPropertyBill;
+              }
               delete o.propertyReliefAlreadyIncluded;
             } else o.propertyReliefAlreadyIncluded = v === "true";
             if (v === "false") delete o.njEmbeddedRelief;
@@ -3782,7 +3805,21 @@ export function applyTopicPending(
   meCare?: TopicEstimate["meCare"],
   nhDp8?: TopicEstimate["nhDp8"],
 ) {
-  const fields = fieldsFor(topic, s, view, undefined, defaultTenure, undefined, meCare, nhDp8);
+  if (s.homeOverrides && !pending.has("annualPropertyBill")) convertedBill.delete(s.homeOverrides);
+  const questions = () => fieldsFor(topic, s, view, undefined, defaultTenure, undefined, meCare, nhDp8);
+  const fields = questions();
+  // Finish the bill before applying fresh adjustments in the same edit, regardless of their display order.
+  if (topic === "Home" && pending.size > 1) {
+    const order = ({ id }: TopicField) => {
+      if (id === "tenure") return 0;
+      // A Kansas net/gross correction may include both the presentation and the corresponding bill.
+      if (id === "relief" && s.home === "US-KS") return 1;
+      return id.endsWith("PropertyBill") ? 2 : 3;
+    };
+    fields.sort((a, b) => order(a) - order(b));
+  }
+  const previousTenure = s.tenure;
+  let remaining: Set<string> | undefined;
   if (topic === "Dependent care" && showsState(s.home, view, "US-NM")) applyPitCg(s, pending);
   const ssFieldIds = new Set<string>();
   if (topic === "Retirement") {
@@ -3824,6 +3861,10 @@ export function applyTopicPending(
     const text = pending.get(field.id);
     if (text === undefined) continue;
     // Switching tenure can hide an owner field while its invalid entry is still pending.
+    if (s.tenure !== previousTenure) {
+      remaining ??= new Set(questions().map(f => f.id));
+      if (!remaining.has(field.id)) continue;
+    }
     if (
       s.tenure === "renter" &&
       (comparisonBills.some(({ key }) => key === field.id) ||
