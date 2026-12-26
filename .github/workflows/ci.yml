@@ -173,13 +173,10 @@ jobs:
           key: playwright-shell-${{ steps.playwright.outputs.image }}-${{ steps.playwright.outputs.version }}
       - if: steps.browser-cache.outputs.cache-hit != 'true'
         run: npx playwright install --with-deps --only-shell chromium
-      - if: startsWith(github.job, 'e2e-features-')
-        run: npm run e2e:country-links -- "$GITHUB_JOB"
-      # The short features shard shares the responsive job, which keeps a full run within the 20-job limit.
-      - if: github.job == 'e2e-responsive'
-        run: npm run e2e -- --shard features
-      - if: env.E2E_SHARD && needs.scope.outputs.scope != 'us'
-        run: npm run e2e -- --shard "$E2E_SHARD"
+      # One runner reports all failures, including the smoke commands on the two full-scope jobs.
+      - run: npm run e2e:country-links -- "$GITHUB_JOB" "$TEST_SCOPE"
+        env:
+          TEST_SCOPE: ${{ needs.scope.outputs.validation_scope }}
 
   e2e-features-2:
     needs: scope
@@ -225,18 +222,14 @@ jobs:
 
   e2e-desktop:
     needs: scope
-    if: needs.scope.outputs.scope == 'ca' || needs.scope.outputs.scope == 'shared'
+    if: needs.scope.outputs.scope != 'docs'
     runs-on: ubuntu-latest
-    env:
-      E2E_SHARD: desktop
     steps: *e2e-steps
 
   e2e-responsive:
     needs: scope
-    if: needs.scope.outputs.scope == 'ca' || needs.scope.outputs.scope == 'shared'
+    if: needs.scope.outputs.scope != 'docs'
     runs-on: ubuntu-latest
-    env:
-      E2E_SHARD: responsive
     steps: *e2e-steps
 
   check:
@@ -285,13 +278,11 @@ jobs:
           docs=skipped
           non_docs=success
           app=success
-          browser=success
           expect scope "$SCOPE_RESULT" success
           case "$SCOPE" in
-            docs) docs=success; non_docs=skipped; app=skipped; browser=skipped ;;
-            labeler) app=skipped; browser=skipped ;;
-            us) browser=skipped ;;
-            ca|shared) ;;
+            docs) docs=success; non_docs=skipped; app=skipped ;;
+            labeler) app=skipped ;;
+            us|ca|shared) ;;
             *) echo "Unknown validation scope: ${SCOPE:-missing}" >&2; exit 1 ;;
           esac
           expect docs "$DOCS_RESULT" "$docs"
@@ -313,8 +304,8 @@ jobs:
           expect e2e-features-6 "$FEATURES_6_RESULT" "$app"
           expect e2e-features-7 "$FEATURES_7_RESULT" "$app"
           expect e2e-features-8 "$FEATURES_8_RESULT" "$app"
-          expect e2e-desktop "$DESKTOP_RESULT" "$browser"
-          expect e2e-responsive "$RESPONSIVE_RESULT" "$browser"
+          expect e2e-desktop "$DESKTOP_RESULT" "$app"
+          expect e2e-responsive "$RESPONSIVE_RESULT" "$app"
       - if: &publish >-
           github.ref == 'refs/heads/main' && needs.scope.outputs.validation_scope == 'shared' && needs.scope.outputs.publish == 'true'
         uses: actions/checkout@v7

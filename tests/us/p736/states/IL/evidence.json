@@ -23,7 +23,7 @@
     {
       "fields": ["sales", "income_tax", "employee_social_security_tax", "employee_medicare_tax"],
       "file": "p4-fed-kff.txt",
-      "line": "2025 Employer Health Benefits Survey, Section 6 worker contributions, $1,672 single and $7,471 family",
+      "line": "2026 Summary of Findings, lines 195–196, worker contributions $1,672 single and $7,471 family",
       "estimate": {
         "estimated": true,
         "derivation": "Use the existing launch premium election and payer. The working senior probe supplies explicit zero premiums.",
@@ -137,6 +137,11 @@
       }
     },
     {
+      "fields": ["property"],
+      "file": "p736-il-cook-senior-freeze.txt",
+      "line": "Eligibility section: born in 1960 or prior, $65,000 2024 household income limit, owned and occupied January 1, 2024 and January 1, 2025"
+    },
+    {
       "fields": ["state_income_tax", "property"],
       "file": "p4-mw-il-property.txt",
       "line": "IDOR Publication 108 and Schedule ICR, eligible tax paid in 2026 for the prior assessment, 5% credit and AGI/credit limits"
@@ -168,5 +173,5 @@
       "signedUSD": 15630.4967
     }
   ],
-  "digest": "e47d20723e0fc76dcc01109354124e8e15a5fd63044c427ac3ea78fb369cc85b"
+  "digest": "0fc5a87884e84c5bdd802cb540e9029e2a08113e196fa283a4ad40fa002b0539"
 }

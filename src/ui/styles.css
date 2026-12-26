@@ -311,9 +311,6 @@ input[type="range"] {
   padding-bottom: 8px;
   padding-right: 8px; /* keeps the info button's 8px hit area inside the scrolling ledger */
 }
-.ledger td:first-child {
-  white-space: normal;
-}
 #retirement-sum {
   margin-inline-start: 6px;
 }
@@ -484,10 +481,6 @@ input[type="range"] {
 .tip .difference {
   white-space: nowrap;
 }
-.stack i:hover,
-.stack i.hot {
-  filter: brightness(1.15) saturate(1.1);
-}
 .tip {
   position: fixed;
   z-index: 50;
@@ -573,11 +566,6 @@ tfoot tr:last-child td {
 }
 .cred-list .muted td {
   color: var(--muted);
-}
-.cred-list tr.sum td {
-  font-weight: 700;
-  border-bottom: 0;
-  border-top: 1px solid var(--ink);
 }
 .prop-grid {
   display: grid;
@@ -771,13 +759,6 @@ table.cmp {
 table.cmp .province-code {
   display: none;
 }
-.hh td:first-child,
-.hh th:first-child {
-  font-family: var(--font-body);
-}
-.margs td:first-child {
-  font-family: var(--font-body);
-}
 th {
   text-align: left;
   font-family: var(--font-body);
@@ -789,13 +770,33 @@ th {
   padding: 4px 6px;
   border-bottom: 1px solid var(--rule);
 }
-table.cmp th,
+table.cmp th {
+  font-family: var(--font-body);
+}
+.ledger td:first-child {
+  white-space: normal;
+}
+.hh td:first-child,
+.hh th:first-child {
+  font-family: var(--font-body);
+}
+.margs td:first-child {
+  font-family: var(--font-body);
+}
+.cred-list tr.sum td {
+  font-weight: 700;
+  border-bottom: 0;
+  border-top: 1px solid var(--ink);
+}
 table.cmp td:first-child {
   font-family: var(--font-body);
 }
 table.cmp td:first-child,
 table.cmp td.not-modelled {
   white-space: normal;
+}
+tr.top td:first-child {
+  box-shadow: inset 3px 0 0 var(--prov);
 }
 .hh tr.sum td {
   font-weight: 600;
@@ -914,9 +915,6 @@ table.cmp .worse {
   align-items: baseline;
   gap: 0 12px;
   cursor: pointer;
-}
-.control > .control-row:has(.deductions[open]) {
-  align-items: start;
 }
 #ded-total {
   font: 600 22px var(--font-num);
@@ -1054,22 +1052,6 @@ table.cmp .worse {
   font-size: 12.5px;
   padding: 5px 10px;
   cursor: pointer;
-}
-/* The end buttons round themselves to fit inside the group's border: clipping the group would cut their focus rings. */
-.seg button:first-child {
-  border-radius: 6px 0 0 6px;
-}
-.seg button:last-child {
-  border-radius: 0 6px 6px 0;
-}
-/* A later button paints over an earlier one's ring, unless the focused button is raised above it. */
-.seg button:focus-visible {
-  z-index: 1;
-}
-.seg button[aria-pressed="true"] {
-  background: var(--track);
-  color: var(--ink);
-  font-weight: 600;
 }
 
 .chart {
@@ -1621,9 +1603,6 @@ table {
   font-size: 12.5px;
   font-variant-numeric: tabular-nums;
 }
-tr.top td:first-child {
-  box-shadow: inset 3px 0 0 var(--prov);
-}
 .note,
 .result-summary,
 .result-annotation {
@@ -1869,8 +1848,8 @@ footer a {
   .tabbar button {
     grid-column: span 2;
   }
-  .tabbar:not(:has(#tab-driving[hidden])) button:nth-last-child(-n + 2),
-  .tabbar:has(#tab-driving[hidden]) button {
+  .tabbar:has(#tab-driving[hidden]) button,
+  .tabbar:not(:has(#tab-driving[hidden])) button:nth-last-child(-n + 2) {
     grid-column: span 3;
   }
 }
@@ -2119,6 +2098,10 @@ body[data-calculating="true"] #calculation-status {
 .brand-mark i:last-child {
   height: 100%;
 }
+.stack i:hover,
+.stack i.hot {
+  filter: brightness(1.15) saturate(1.1);
+}
 .mast-actions,
 .scenario-head,
 .editor-head,
@@ -2192,6 +2175,22 @@ body[data-calculating="true"] #calculation-status {
 }
 .editor-head h3 {
   font-size: 25px;
+}
+/* The end buttons round themselves to fit inside the group's border: clipping the group would cut their focus rings. */
+.seg button:first-child {
+  border-radius: 6px 0 0 6px;
+}
+.seg button:last-child {
+  border-radius: 0 6px 6px 0;
+}
+/* A later button paints over an earlier one's ring, unless the focused button is raised above it. */
+.seg button:focus-visible {
+  z-index: 1;
+}
+.seg button[aria-pressed="true"] {
+  background: var(--track);
+  color: var(--ink);
+  font-weight: 600;
 }
 .control .seg button,
 .results .seg button {
@@ -2354,6 +2353,9 @@ body[data-calculating="true"] #calculation-status {
 .control .spend .control-row {
   display: grid;
   grid-template-columns: 1fr 1.3fr;
+}
+.control > .control-row:has(.deductions[open]) {
+  align-items: start;
 }
 .people .person,
 .people .person.add {
@@ -2624,6 +2626,11 @@ body[data-calculating="true"] :is(.benchmarks strong, #pin-scores, #credit-notic
 /* One column: the comparison first, its heading scrolling away while the plot and its axis stay pinned above the
    field being edited (app.ts measures the results pane and its plot). */
 @media (max-width: 859px) {
+  /* Use the compact US header even while the US script is loading. */
+  body:has(#us-view:not([hidden])) .masthead {
+    padding: 8px 0 6px;
+    margin-bottom: 8px;
+  }
   .workspace {
     display: block;
   }

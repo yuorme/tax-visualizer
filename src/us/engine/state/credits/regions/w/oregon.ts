@@ -85,7 +85,10 @@ export const oregonCredits: CreditRegistry = {
     scope: "filing-unit",
     calculate: ({ input, federalData }, { params }) => {
       const unit = input.filingUnit;
-      const { westLaunchClaims, westRetirementBound: bound } = input.jurisdictionInputs;
+      const { westRetirementBound: bound } = input.jurisdictionInputs;
+      const westLaunchClaims =
+        input.jurisdictionInputs.westLaunchClaims ||
+        input.jurisdictionInputs.visitorDefaults?.has("orRetirementHouseholdIncome");
       const eligible = oregonEligiblePension(unit.adults, input.base, params);
       if (!eligible) return { amount: 0 };
       const limit = (upper: boolean) => oregonPensionLimit(input, params, upper, federalData);

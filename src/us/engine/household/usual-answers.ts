@@ -6,15 +6,18 @@ import {
   type UsScenario,
 } from "../../contracts/household.ts";
 import type { SharedHouseholdQuantities } from "../../contracts/stages.ts";
-import type { Jurisdiction } from "../../contracts/values.ts";
+import type { Datum, Jurisdiction } from "../../contracts/values.ts";
 import type { JurisdictionData } from "../../data/schema.ts";
-import { type OwnerScenario, ordinaryOwnerBill, typicalSeniorHome } from "../../data/senior-residences.ts";
+import { type OwnerScenario, ordinaryOwnerBill } from "../../data/senior-residences.ts";
+import { billDefaults, displayBill, seniorEstimate, seniorScale } from "../defaults/property.ts";
 import { resolveJurisdictionInputs } from "../defaults/resolve.ts";
 import { number } from "../federal/parameters.ts";
 import type { HouseholdJurisdictionResult } from "../household.ts";
+import { smallMaineCareCredit } from "../state/credits/regions/ne/maine-care.ts";
 import { dependentQuestions } from "./dependent-answers.ts";
 import { type AssumedAnswer, disclosure, seniorAnswers } from "./senior-answers.ts";
 import { resolveSeniorProperty, seniorHouseholdProgram } from "./senior-property.ts";
+import { answerVisitorGaps, njCareAllocation, type VisitorScenario, visitorColumn } from "./visitor-answers.ts";
 
 export type { AssumedAnswer } from "./senior-answers.ts";
 
@@ -148,6 +151,7 @@ function ownerEstimate(
   data: JurisdictionData,
   quantities: SharedHouseholdQuantities,
   result: Result,
+  median?: Datum<"USD">,
 ): OwnerScenario | undefined {
   // Some programs ask for a final bill before federal senior age. Use the
   // ordinary bill there too, without introducing another age cutoff.
@@ -160,7 +164,7 @@ function ownerEstimate(
     (!missingBill && !scenario.filingUnit.adults.some(outsideWorkingAgeCoverage))
   )
     return;
-  const example = typicalSeniorHome(scenario, data.jurisdiction);
+  const example = seniorEstimate(scenario, data.jurisdiction, median);
   if (example) {
     const inputs = resolveJurisdictionInputs({ scenario: example, data, quantities });
     const program = seniorHouseholdProgram(data, example.filingUnit);
@@ -175,9 +179,12 @@ function ownerEstimate(
 
 function homeAnswer(scenario: UsScenario, result: Result): AssumedAnswer {
   const state = result.jurisdiction;
-  const effective = result.inputs.seniorLaunchParcel
-    ? "Typical home for a senior owner"
-    : "Typical bill without a senior discount";
+  const scaled = seniorScale in scenario && result.inputs.seniorLaunchParcel;
+  const effective = scaled
+    ? "Estimated from a typical senior owner’s bill for a home of this value"
+    : result.inputs.seniorLaunchParcel
+      ? "Typical home for a senior owner"
+      : "Typical bill without a senior discount";
   if (scenario.home === state) {
     const label =
       state === "US-CT"
@@ -185,66 +192,152 @@ function homeAnswer(scenario: UsScenario, result: Result): AssumedAnswer {
         : state === "US-WI"
           ? "Annual property tax after assessor credits (USD)"
           : "Actual annual property tax bill (USD)";
-    return disclosure("annualPropertyBill", label, effective, "Home");
+    const answer = disclosure("annualPropertyBill", label, effective, "Home");
+    if (scaled) answer.note = `${effective}. Enter your bill under Home for a better total.`;
+    return answer;
   }
   const comparison = comparisonBills.find(b => b.state === state);
   if (comparison) {
     const label = "label" in comparison ? comparison.label : `${state.slice(3)} final annual property tax bill (USD)`;
-    return disclosure(comparison.key, label, effective, "Home");
+    const answer = disclosure(comparison.key, label, effective, "Home");
+    if (scaled) answer.note = `${effective}. Enter “${label}” under Home for a better total.`;
+    return answer;
   }
   return {
     control: "",
     label: "Property tax bill",
     effective,
-    note: `${effective} assumed. A separate comparison bill is not covered: select ${state.slice(3)} as home and enter the bill under Home.`,
+    note: `${effective}${scaled ? "" : " assumed"}. A separate comparison bill is not covered: select ${state.slice(3)} as home and enter the bill under Home.`,
   };
 }
 
 /** Retry only a blocked column. Each pass fills a new blank, including a second
  * question exposed by the first (WV). Never change the saved or shared unit. */
 export function withUsualAnswers(
-  scenario: OwnerScenario,
+  scenario: VisitorScenario,
   data: JurisdictionData,
   price: (s: OwnerScenario) => Result,
   visitorQuantities?: SharedHouseholdQuantities,
+  sharedAnswers: readonly AssumedAnswer[] = [],
+  median?: Datum<"USD">,
+  estimateBill = true,
 ): Result {
-  let result = price(scenario);
-  const answers: AssumedAnswer[] = [];
+  const answers = [...sharedAnswers];
+  const entered = scenario.home === data.jurisdiction ? scenario.homeOverrides : undefined;
+  // Explicit bills keep their original claim history. Only fall back to the
+  // example if the ordinary visitor answers cannot produce a total.
+  if (visitorQuantities && estimateBill && entered?.propertyReliefAlreadyIncluded !== undefined) {
+    const direct = withUsualAnswers(scenario, data, price, visitorQuantities, sharedAnswers, median, false);
+    if (direct.tax.status === "complete") return direct;
+  }
+  // A zero general tax or a resolved pension can settle KS before the
+  // homestead trial. Keep the same senior bill in either case.
   let usedHome = false;
-  while (result.incomeTax.status === "incomplete") {
+  if (
+    visitorQuantities &&
+    data.jurisdiction === "US-KS" &&
+    scenario.tenure === "owner" &&
+    !scenario.seniorResidence &&
+    propertyBill(scenario, data.jurisdiction) === undefined &&
+    (entered?.ksHomestead?.eligibleGeneralPropertyTax === 0 ||
+      scenario.filingUnit.adults.some(
+        a => a.annualQualifyingPension && !a.ksPension && a.ksExemptPension === undefined,
+      ))
+  ) {
+    const example = seniorEstimate(scenario, data.jurisdiction, median);
+    if (example) {
+      scenario = example;
+      usedHome = true;
+    }
+  }
+  if (visitorQuantities) scenario = visitorColumn(scenario, data, answers, visitorQuantities);
+  if (visitorQuantities && estimateBill) {
+    // Resolve the very same parcel as the unedited estimate. A bill can
+    // replace its payment without erasing the roll or prior claims.
+    const bill = propertyBill(scenario, data.jurisdiction);
+    const example =
+      scenario.tenure === "owner" && bill !== undefined
+        ? seniorEstimate({ ...scenario, homeOverrides: undefined }, data.jurisdiction, median)
+        : undefined;
+    if (example) {
+      for (const c of comparisonBills) if (c.state === data.jurisdiction) delete example[c.key];
+    }
+    const parcel =
+      example &&
+      resolveSeniorProperty(
+        example,
+        data,
+        resolveJurisdictionInputs({ scenario: example, data, quantities: visitorQuantities }),
+        seniorHouseholdProgram(data, scenario.filingUnit),
+        entered?.propertyReliefAlreadyIncluded === false ? bill : undefined,
+      );
+    scenario = billDefaults(scenario, data, answers, parcel?.seniorLaunchParcel ? parcel : undefined);
+  }
+  let result = price(scenario);
+  while (result.tax.status === "incomplete") {
+    if (visitorQuantities && data.jurisdiction === "US-NJ") {
+      const allocated = njCareAllocation(scenario, result, answers);
+      if (allocated) {
+        scenario = allocated;
+        result = price(scenario);
+        continue;
+      }
+    }
+    if (result.incomeTax.status === "complete") break;
     const { gaps } = result.incomeTax;
     const before = answers.length;
     for (const q of questions) {
       if (q.state !== result.jurisdiction || !gaps.some(g => g.path === q.path)) continue;
-      const filingUnit = q.supply(scenario, answers, data);
+      const filingUnit = q.supply(scenario, answers, data, !!visitorQuantities);
       scenario = { ...scenario, filingUnit };
     }
     if (answers.length === before) {
-      if (!visitorQuantities || usedHome) break;
-      const estimate = ownerEstimate(scenario, data, visitorQuantities, result);
-      if (!estimate) break;
-      scenario = estimate;
-      usedHome = true;
+      if (!visitorQuantities) break;
+      const estimate = !usedHome && ownerEstimate(scenario, data, visitorQuantities, result, median);
+      if (estimate) {
+        scenario = estimate;
+        usedHome = true;
+      } else {
+        const next = answerVisitorGaps(scenario, result, visitorQuantities, answers, data);
+        if (!next) break;
+        scenario = next;
+      }
     }
     result = price(scenario);
   }
   const parcel = result.inputs.seniorLaunchParcel;
-  // Replacing the bill on a saved example can leave its claim defaults active.
-  const saved =
-    scenario.seniorResidence &&
-    (scenario.filingUnit.adults.some(outsideWorkingAgeCoverage) ||
-      (result.jurisdiction === "US-HI" && scenario.filingUnit.dependents.length > 0));
-  if (visitorQuantities && (usedHome || parcel || saved)) {
+  if (visitorQuantities) {
+    if (data.jurisdiction === "US-ME" && result.incomeTax.status === "complete") {
+      const split = answers.find(a => a.control === "meStar5");
+      const credits = data.incomeTax.credits;
+      const rule = credits.status === "available" && credits.programs.find(p => p.id === "me-child-dependent-care");
+      const federal = result.incomeTax.value.federal.additionalLines.dependentCareCredit;
+      if (split && rule && federal !== undefined && smallMaineCareCredit(federal, rule.params)) {
+        split.control = "";
+        split.note = "Regular Maine care assumed. Not covered: small Star 5 provider adjustments.";
+      }
+    }
+    result = displayBill(result, data);
+    // A gross bill can be netted for an election (e.g. a Kansas advance).
+    if (entered?.propertyReliefAlreadyIncluded === false && result.inputs.annualOwnerTax.status === "available") {
+      result.inputs.propertyReliefAlreadyIncluded = false;
+      if (entered.annualPropertyBill !== undefined)
+        result.inputs.annualOwnerTax = { ...result.inputs.annualOwnerTax, value: entered.annualPropertyBill };
+    }
     const claims = seniorAnswers(scenario, data, result, visitorQuantities);
-    if ((usedHome || parcel) && result.inputs.annualOwnerTax.status === "available") {
+    if (
+      (usedHome || parcel) &&
+      result.inputs.annualOwnerTax.status === "available" &&
+      result.inputs.annualOwnerTax.origin === "Default"
+    ) {
       const answer = homeAnswer(scenario, result);
       if (parcel) {
         answer.note += " Includes the example’s parcel, relief, prior income and claim history where needed.";
-        if (claims.some(a => a.effective === "Ordinary private pension"))
+        if ([...claims, ...answers].some(a => a.effective === "Ordinary private pension"))
           answer.note +=
             " Unspecified pensions are treated as ordinary private pensions. Change them under Retirement.";
       }
-      answers.push(answer);
+      answers.unshift(answer);
     }
     if (result.inputs.vaLaunchClaims || result.inputs.wvLaunchClaims) {
       // These usual answers can also be supplied directly by the example,
@@ -259,7 +352,16 @@ export function withUsualAnswers(
           q.supply(scenario, claims, data);
       }
     }
-    answers.push(...claims);
+    for (const a of claims) {
+      if (a.control && answers.some(previous => previous.control === a.control)) continue;
+      if (
+        result.jurisdiction === "US-MO" &&
+        a.effective === "Ordinary private pension" &&
+        answers.some(previous => previous.effective === a.effective)
+      )
+        continue;
+      answers.push(a);
+    }
   }
   if (!answers.length) return result;
   const line = result.tax.lines.find(l => l.id === "state-income");

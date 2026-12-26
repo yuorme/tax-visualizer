@@ -46,9 +46,9 @@ try {
         await page.goto(
           `${file}#${new URLSearchParams({ s: "1", country: "US", year: "2026", draft: JSON.stringify(scenario) })}`,
         );
-        await page.locator("#us-estimate .us-total").waitFor();
-        await page.selectOption("#us-topic", "Retirement");
-        await page.selectOption("#us-level", "Advanced");
+        await page.locator("#us-results:not([data-busy]) #us-home-total:not(:empty)").waitFor();
+        await page.click('[data-card="retirement"]');
+        if (await page.isVisible("#us-rare:not([open])")) await page.click("#us-rare > summary");
         await page.selectOption(`#us-topic-${pension}-1`, "military");
         await page.waitForFunction(
           key =>
@@ -69,8 +69,8 @@ try {
           await page.waitForFunction(() => location.hash.includes("reciprocal"));
           assert.equal(draft().adults[0].maPension, "reciprocal");
         }
-        await page.selectOption("#us-topic", "Home");
-        await page.selectOption("#us-level", "Advanced");
+        await page.click('[data-card="home"]');
+        if (await page.isVisible("#us-rare:not([open])")) await page.click("#us-rare > summary");
         if (home === "US-ME") {
           await page.selectOption("#us-topic-meDisabledVeteran", "true");
           await page.waitForFunction(() => location.hash.includes("meDisabledVeteran"));
@@ -100,7 +100,12 @@ try {
           assert.equal(draft().maTaxableRental, true);
           assert.equal(draft().maAdditionalIncome, 50);
           await page.selectOption("#us-topic-tenure", "owner");
-          assert.equal(await page.getByLabel(/Massachusetts qualifying assessed value/).count(), 1);
+          assert.equal(
+            await page
+              .getByRole("textbox", { name: "Assessed value of your home (Massachusetts)", exact: true })
+              .count(),
+            1,
+          );
           await enter("maAssessedValue", 400000);
           await enter("maWaterSewer", 550);
           await enter("maEligiblePropertyTax", 3850);

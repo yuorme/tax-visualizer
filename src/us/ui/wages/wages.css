@@ -1,107 +1,756 @@
-body:has(.us-card dl .info[aria-describedby="tip"]) #tip {
-  width: max-content;
-  max-width: min(420px, calc(100vw - 24px));
-  line-height: 1.3;
-}
+/* The US page uses the Canadian page's parts: .workspace, .results, .control, .benchmarks, .tabbar, .money and .seg.
+   Pay and the cards share the left column. The results stay in view on the right. */
 .us-workspace {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  gap: clamp(12px, 2vw, 28px);
-  align-items: start;
-  max-width: 70rem;
+  grid-template-areas: "pay results" "editor results";
+  grid-template-rows: auto 1fr;
 }
-.us-card {
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-radius: 12px;
-  padding: clamp(16px, 2.5vw, 32px);
-  min-width: 0;
+.us-pay-card {
+  grid-area: pay;
 }
-.us-card h2 {
-  margin: 0;
-  font: 500 1.6rem / 1.2 var(--font-display);
+.us-editor-wrap {
+  display: contents;
 }
-.us-card form,
-.us-card fieldset {
-  margin-top: 1.25rem;
+.us-editor {
+  grid-area: editor;
 }
-.us-card fieldset {
-  border: 0;
-  border-top: 1px solid var(--rule);
-  padding: 0.75rem 0 0;
-  margin-inline: 0;
-  min-width: 0;
+#us-form {
+  display: none;
 }
-.us-card legend {
-  padding: 0 0.6rem 0 0;
+/* The first totals push the editor down. On phones its wrapper also has a box that moves. */
+#us-results[data-busy]:has(#us-home-total:empty),
+.us-workspace:has(#us-results[data-busy] #us-home-total:empty) :is(.us-editor-wrap, .us-editor) {
+  opacity: 0;
+}
+/* The page keeps the box in use in its place itself, because Safari doesn't. */
+#us-view {
+  overflow-anchor: none;
+}
+@media (min-width: 860px) and (min-height: 461px) {
+  /* The totals stay at the top when the answers below them are opened. */
+  #us-comparison:not([hidden]) {
+    display: contents;
+  }
+  .us-results .benchmarks {
+    position: sticky;
+    top: 12px;
+    z-index: 3;
+    box-shadow: 0 0 0 6px var(--surface);
+  }
+  .us-results {
+    /* A pane that is taller than the window scrolls until its last line is in view. */
+    top: min(12px, calc(100dvh - var(--results-height, 0px) - 12px));
+  }
+}
+.us-workspace [hidden] {
+  display: none;
+}
+#us-origin-wages-1:not(:empty) {
+  padding: 1px 6px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--accent);
+  font-size: 11px;
   font-weight: 600;
+}
+.us-note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* The form */
+/* Pay on the left. What goes with it on the right: how you file, then your spouse's age. */
+.us-pay-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  align-items: start;
+  gap: 12px;
+}
+.us-results .benchmarks > div {
+  padding: 9px 14px;
+}
+#us-restart {
+  display: block;
+  margin-left: auto;
+  padding: 4px 0;
+  font-size: 13px;
+}
+.us-facts {
+  margin: 4px 0;
+  font-size: 13px;
+  line-height: 2;
+}
+#us-pay,
+#us-pay > div {
+  display: contents;
+}
+.us-field,
+.us-topic-row {
+  min-width: 0;
+}
+.us-pay-grid > .us-field {
+  grid-area: 1 / 2;
+}
+/* Under its pay box. A finger that moves up or down on it scrolls the page. */
+.us-slider {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  margin-block: -8px;
+  font: 11.5px var(--font-num);
+  color: var(--muted);
+}
+.us-slider input {
+  --track: 7px;
+  --thumb: 24px;
+  appearance: none;
+  height: 40px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: pan-y pinch-zoom;
+}
+.us-slider input::-webkit-slider-runnable-track {
+  height: var(--track);
+  border-radius: 99px;
+  background:
+    linear-gradient(var(--accent) 0 0) 0 / calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--at, 0)) 100% no-repeat
+    var(--rule);
+}
+.us-slider input::-moz-range-track {
+  height: var(--track);
+  border-radius: 99px;
+  background: var(--rule);
+}
+.us-slider input::-moz-range-progress {
+  height: var(--track);
+  border-radius: 99px;
+  background: var(--accent);
+}
+.us-slider input::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--thumb);
+  height: var(--thumb);
+  margin-top: calc((var(--track) - var(--thumb)) / 2);
+  border: 3px solid var(--accent);
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: 0 1px 3px #0004;
+}
+.us-slider input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 3px solid var(--accent);
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+/* One chip for each person. */
+#us-people {
+  gap: 7px;
+  margin-top: 6px;
+}
+.us-person {
+  display: flex;
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+  background: var(--bg);
+}
+#us-people button {
+  min-height: 40px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+#us-people .us-person .person {
+  align-content: center;
+  gap: 0;
+  padding: 2px 10px;
+  border: 0;
+  line-height: 1.2;
+}
+#us-people .us-person .person:not(:last-child) {
+  padding-inline-end: 2px;
+}
+#us-people .person.add {
+  align-content: center;
+  padding: 2px 13px;
+  border-color: var(--accent);
+  color: var(--accent);
+  font-size: 13.5px;
+  font-weight: 650;
+}
+.us-person-x {
+  width: 34px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: 500 21px / 1 var(--font-body);
+}
+.us-person.is-joining {
+  border-color: var(--accent);
+}
+.us-sources small {
+  display: block;
+  color: var(--muted);
+}
+.us-person.is-joining small {
+  color: var(--accent);
+  font-weight: 700;
+}
+#us-joining {
+  margin-top: 6px;
+}
+#us-joining:empty {
+  display: none;
+}
+@media (hover: hover) {
+  #us-people button:not(:disabled):hover {
+    background: var(--track);
+    color: var(--ink);
+  }
+}
+.us-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 7px;
+  margin-bottom: 4px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.us-origin {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+.us-editor .linkbtn {
+  padding: 0;
+}
+.us-workspace .control :is(select, input[type="number"]) {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 6px 9px;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px / 1.3 var(--font-body);
+}
+.us-workspace .us-pay-grid :is(select, input[type="number"], .money) {
+  min-height: 52px;
+}
+.us-workspace .us-pay-grid select {
+  padding-inline: 5px 0;
+  letter-spacing: -0.03em;
+}
+.us-pay-grid .us-label {
+  min-height: 23px;
+}
+.us-check input,
+.us-care-check input {
+  width: 17px;
+  height: 17px;
+  margin: 0 5px 0 0;
+  accent-color: var(--prov);
+  vertical-align: -3px;
+}
+.us-slider input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -4px;
+  border-radius: 99px;
+}
+.us-workspace .control .money.sm input {
+  font-size: 17px;
+}
+#us-pay .money input {
+  min-height: 0;
+}
+.us-workspace .control .money.sm {
+  min-height: 40px;
+  align-items: center;
+  padding: 3px 9px;
+}
+.us-workspace .control .money .per {
+  font-size: 13px;
+}
+.us-workspace .control .money.sm > span:not(.per) {
+  font-size: 15px;
+}
+#us-pay .money .per {
+  display: none;
+}
+#us-pay .money input {
+  width: 100%;
+  min-width: 0;
+  padding: 2px 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font: 600 28px / 1.3 var(--font-num);
+  font-variant-numeric: tabular-nums;
+}
+.us-workspace .control :is(input, select)[aria-invalid="true"],
+.us-workspace .control .money:has([aria-invalid="true"]) {
+  border-color: var(--loss);
+}
+.us-workspace .control .money input[aria-invalid="true"] {
+  outline: none;
 }
 .us-pair {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px 14px;
 }
-.us-field label,
-.us-check {
-  font-size: 0.9rem;
-}
-.us-label,
-.us-check {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25em 0.6em;
-  align-items: baseline;
-}
-.us-origin,
-#us-region {
-  color: var(--muted);
-  font-size: 0.8rem;
-}
-.us-field input,
-.us-field select {
-  width: 100%;
+.us-editor :where(fieldset:not(.tabbar)) {
   min-width: 0;
-  padding: 0.55rem 0.45rem;
-  margin-top: 0.2rem;
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  color: var(--ink);
-  border-radius: 4px;
-  font: inherit;
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
-.us-field input[aria-invalid] {
-  border-color: var(--loss);
+.us-editor legend {
+  padding: 0;
+  font-size: 14px;
+  font-weight: 650;
 }
-#us-form-error {
-  margin: 0.25rem 0;
-  color: var(--loss);
-  font-size: 0.9rem;
+#us-adults,
+#us-dependents {
+  display: grid;
+  gap: 14px;
 }
-/* Pinned over the page, so it moves nothing when it comes and goes. */
-#us-unfinished {
-  position: fixed;
-  inset: auto 0 0;
-  z-index: 5;
+#us-adults {
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+#us-dependents fieldset {
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+}
+#us-dependents legend {
+  padding-inline-end: 8px;
+}
+#us-dependents fieldset:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+#us-dependents:not(:empty) + #us-add-child {
+  margin-top: 14px;
+}
+.us-check {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1rem;
-  align-items: center;
-  justify-content: center;
-  padding: 0.6rem 1rem calc(0.6rem + env(safe-area-inset-bottom));
-  background: var(--surface);
-  border-top: 2px solid var(--accent);
-  color: var(--ink);
-  font-size: 0.9rem;
+  align-items: baseline;
+  gap: 2px 8px;
+  margin: 10px 0 0;
+  font-size: 13.5px;
 }
-#us-unfinished p {
-  margin: 0;
-  max-width: 44rem;
+.us-editor .us-note {
+  margin-top: 8px;
+}
+.us-editor details {
+  margin-top: 10px;
+}
+.us-editor summary {
+  padding-block: 6px;
+  color: var(--focus);
+  font-size: 13.5px;
+  cursor: pointer;
+}
+.us-editor details .us-field {
+  margin-top: 10px;
 }
 #us-unfinished button {
   min-height: 44px;
 }
+#us-editor #us-cards button {
+  grid-column: span 2;
+}
+#us-cards b {
+  font-size: 13.5px;
+  line-height: 1.25;
+}
+#us-panel {
+  display: grid;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+}
+#us-panel h3 {
+  margin: 0;
+  font: 500 23px / 1.15 var(--font-display);
+  letter-spacing: -0.03em;
+}
+
+/* The results */
+.us-results .chart-heading h2 {
+  color: var(--ink);
+  font-size: clamp(26px, 2.7vw, 38px);
+}
+/* The note that the totals are old takes the place of the line about them, so nothing moves. */
+.us-basis {
+  display: grid;
+  margin-top: 4px;
+  font-size: 14px;
+}
+.us-basis p {
+  grid-area: 1 / 1;
+  margin: 0;
+  color: var(--muted);
+}
+.us-basis .linkbtn {
+  position: relative;
+  padding: 0;
+  font-weight: 600;
+}
+.us-results[data-stale="open"] #us-basis {
+  visibility: hidden;
+}
+.us-results[data-stale="open"] #us-stale {
+  color: var(--prov-text);
+  font-weight: 650;
+}
+.us-results[data-stale="soon"] :is(#us-basis, #us-stale) {
+  animation: us-swap 0.01s 0.25s both;
+}
+.us-results[data-stale="soon"] #us-basis {
+  animation-direction: reverse;
+}
+@keyframes us-swap {
+  from {
+    visibility: hidden;
+  }
+  to {
+    visibility: visible;
+  }
+}
+.us-results .benchmarks {
+  margin: 12px 0 8px;
+}
+.us-results .prov-select {
+  width: min(100%, 220px);
+  min-height: 30px;
+  padding: 3px 6px;
+  border-radius: 4px;
+  font-size: 14px;
+}
+.us-destination strong {
+  color: var(--ink);
+}
+.us-results .benchmarks strong {
+  font-size: clamp(27px, 3vw, 42px);
+  font-variant-numeric: lining-nums;
+}
+.us-results .benchmarks strong.is-none {
+  font-size: 20px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+#us-difference {
+  margin: 0;
+  font-size: 15px;
+}
+#us-lowest {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+#us-lowest b {
+  color: var(--ink);
+}
+.us-editor .linkbtn,
+#us-needs .linkbtn {
+  position: relative;
+}
+#us-lowest .linkbtn {
+  position: relative;
+  display: inline;
+  padding: 0;
+  font-weight: 600;
+}
+.us-less {
+  color: var(--gain);
+}
+.us-more {
+  color: var(--loss);
+}
+#us-needs p {
+  margin: 6px 0 0;
+  padding: 7px 10px;
+  border-left: 3px solid var(--prov);
+  background: var(--prov-soft);
+  font-size: 13.5px;
+}
+#us-needs .linkbtn {
+  padding: 0;
+  font-weight: 600;
+}
+#us-assumed {
+  margin-top: 2px;
+  font-size: 13.5px;
+}
+.us-sources summary {
+  color: var(--focus);
+  cursor: pointer;
+}
+#us-assumed summary {
+  width: fit-content;
+  padding-block: 5px;
+  color: var(--focus);
+  cursor: pointer;
+}
+#us-assumed-list {
+  margin-bottom: 8px;
+  padding: 8px 12px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+}
+#us-assumed h3 {
+  margin: 8px 0 2px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+#us-assumed h3:first-child {
+  margin-top: 0;
+}
+#us-assumed ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#us-assumed li {
+  border-bottom: 1px solid var(--rule);
+}
+/* The whole line is the button. */
+#us-assumed li > * {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 0;
+  color: inherit;
+  text-align: start;
+  text-decoration: none;
+}
+#us-assumed li b {
+  flex: none;
+  max-width: 55%;
+  font-weight: 400;
+  text-align: end;
+}
+#us-assumed li .linkbtn b {
+  color: var(--focus);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+#us-assumed li small {
+  display: block;
+  margin: -4px 0 7px;
+  color: var(--muted);
+}
+#us-assumed .us-note {
+  margin-top: 7px;
+}
+.us-zero {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 6px 0 2px;
+}
+#us-assumed .us-zero > * {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 4px 11px;
+  border: 1px solid var(--rule);
+  border-radius: 20px;
+  text-align: start;
+  text-decoration: none;
+}
+[data-locked] {
+  opacity: 0.55;
+}
+#us-assumed .us-zero span {
+  border-style: dashed;
+  color: var(--muted);
+}
+#us-states-view {
+  margin-top: 8px;
+}
+.us-results[data-stale="open"] #us-pair-result::before {
+  content: "Not updated yet";
+  font-weight: 650;
+}
+
+/* Small buttons get a finger's width around them. */
+#us-view .info::after,
+body:has(#us-view:not([hidden])) .share-tools .info::after {
+  inset: -13px;
+}
+:is(.us-editor, #us-needs, #us-lowest, .us-basis) .linkbtn::after {
+  content: "";
+  position: absolute;
+  inset: -11px -6px;
+}
+.us-check label,
+.us-care-check label {
+  padding-block: 8px;
+}
+/* "Link copied" hangs below the header, so it moves nothing. */
+body:has(#us-view:not([hidden])) .masthead {
+  position: relative;
+}
+@media (max-width: 520px) {
+  body:has(#us-view:not([hidden])) .masthead:has(#share-status:not(:empty)) {
+    flex-wrap: nowrap;
+  }
+  body:has(#us-view:not([hidden])) .masthead:has(#share-fallback:not([hidden])) {
+    flex-wrap: wrap;
+  }
+}
+body:has(#us-view:not([hidden])) #share-status:not(:empty) {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 5;
+  padding: 1px 9px;
+  border-radius: 0 0 7px 7px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 11.5px;
+  line-height: 17px;
+}
+
+/* Where the tax goes */
+#us-breakdown-view {
+  margin-top: 14px;
+}
+#us-breakdown-view h2 {
+  font-size: 24px;
+}
+.us-split {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  gap: 6px 10px;
+  margin: 10px 0 12px;
+  font-size: 13px;
+}
+.us-split-bar {
+  display: flex;
+  height: 20px;
+}
+.us-split-bar i:first-child {
+  border-radius: 3px 0 0 3px;
+}
+table.us-breakdown {
+  min-width: 0;
+  font-size: 13.5px;
+}
+table.us-breakdown thead th {
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+table.us-breakdown tbody th {
+  padding: 7px 4px 7px 0;
+  font-size: inherit;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: normal;
+  color: var(--ink);
+}
+table.us-breakdown .us-same {
+  color: var(--muted);
+}
+table.us-breakdown td {
+  padding-inline: 5px 0;
+}
+table.us-breakdown .sum :is(th, td) {
+  font-weight: 700;
+  border-top: 1px solid var(--ink);
+}
+#us-breakdown-view .us-note {
+  margin-top: 8px;
+}
+.us-sources {
+  margin-top: 8px;
+  font-size: 13px;
+}
+/* A city source can list a dozen returns. Give it the available width above a short phone keyboard. */
+@media (max-height: 600px) {
+  body:has(.us-sources [aria-describedby="tip"]) #tip {
+    max-width: min(32rem, calc(100vw - 24px));
+    line-height: 1.3;
+  }
+}
+.us-sources dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 5px 12px;
+  margin: 8px 0;
+}
+.us-sources dt {
+  font-weight: 600;
+}
+.us-sources dd {
+  margin: 0;
+}
+
+/* The California and Canada tab */
+#us-results #us-pair {
+  border: 0;
+  font-size: 14px;
+}
+#us-pair h2 {
+  font-size: 24px;
+}
+
+/* What isn't finished */
+#us-form-error {
+  margin: 4px 0;
+  color: var(--loss);
+  font-size: 14px;
+}
+/* Pinned over the page, so it moves nothing when it comes and goes. */
+#us-cleared,
+#us-unfinished {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 7;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  background: var(--surface);
+  border-top: 2px solid var(--accent);
+  color: var(--ink);
+  font-size: 14px;
+}
+#us-cleared p,
+#us-unfinished p {
+  margin: 0;
+  max-width: 44rem;
+}
+#us-cleared p {
+  max-height: 18dvh;
+  overflow: auto;
+}
+#us-view:has(#us-unfinished) #us-cleared {
+  display: none;
+}
+#us-undo-cleared,
 #us-undo {
-  padding: 0 1.1rem;
+  padding: 0 18px;
   border: 1px solid var(--accent);
   border-radius: 5px;
   background: transparent;
@@ -114,70 +763,105 @@ body:has(.us-card dl .info[aria-describedby="tip"]) #tip {
 label:has([data-locked]) {
   cursor: not-allowed;
 }
-[data-locked],
-[data-locked] + span {
-  opacity: 0.55;
-}
 #us-unfinished button[hidden] {
   display: none;
 }
-body:has(#us-unfinished) {
+body:has(#us-unfinished, #us-cleared) {
   padding-bottom: 9rem;
 }
-html:has(#us-unfinished) {
+html:has(#us-unfinished, #us-cleared) {
   scroll-padding-bottom: 9rem;
 }
-#us-adults,
-.us-check,
-.us-card details {
-  margin-bottom: 0.75rem;
-}
-.us-check,
-.us-card details {
-  margin-top: 0.75rem;
-}
-.us-card summary {
-  cursor: pointer;
-}
-.us-card details .us-pair {
-  margin-top: 0.5rem;
-}
-#us-region {
-  margin: 0 0 0.4rem;
-}
-.us-result {
-  border-top: 3px solid var(--accent);
-  overflow-wrap: anywhere;
-}
-.us-result h3 {
-  font-size: 1rem;
-  font-weight: 500;
-  margin: 1rem 0 0;
-}
-.us-total {
-  margin: 0.15rem 0 1rem;
-  font: 500 2.2rem / 1.2 var(--font-display);
-}
-.us-result dt {
-  font-weight: 500;
-}
-.us-result dd {
-  margin: 0 0 0.65em;
-  color: var(--muted);
-}
-#us-estimate {
-  margin-top: 1rem;
-}
-@media (max-width: 700px) {
-  .us-workspace {
-    grid-template-columns: minmax(0, 1fr);
+
+@media (max-width: 859px) {
+  /* Room to bring a short card to the top, under the bar with the totals. */
+  .us-editor-wrap {
+    display: block;
+    min-height: calc(100dvh - 104px);
   }
-  .us-pair {
-    gap: 0.65rem;
+  /* Pay, then the results, then the rest of the household. */
+  .us-workspace .us-results {
+    position: static;
+    margin-block: 7px 10px;
+    padding-bottom: 12px;
+  }
+  .us-results .chart-heading h2 {
+    font-size: 22px;
+  }
+  .us-workspace .us-results {
+    padding-top: 8px;
+  }
+  .us-results .comparison-view {
+    width: 100%;
+  }
+  .us-results .comparison-view button {
+    flex: auto;
+  }
+  .us-results .result-tools {
+    margin-bottom: 7px;
+  }
+  .us-results .comparison-view button {
+    min-height: 32px;
+  }
+  .us-basis {
+    margin-top: 1px;
+    font-size: 13px;
+  }
+  .us-results .benchmarks {
+    margin: 6px 0 4px;
+  }
+  .us-results .benchmarks > div {
+    padding: 7px 9px;
+  }
+  .us-results .prov-select {
+    width: 100%;
+  }
+  /* The pay box is the first thing on a phone, so its heading is only read out. */
+  .us-pay-card .scenario-head {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .us-pay-card {
+    position: relative;
+    padding: 8px 14px 10px;
+  }
+  /* The slider and the chips took this much height, so that the chart of every state still fits a tall phone. */
+  .us-pay-card .us-label {
+    margin-bottom: 2px;
+  }
+  .us-workspace .us-pay-grid :is(select, input[type="number"], .money) {
+    min-height: 46px;
+  }
+  .us-workspace .us-pay-grid .money {
+    padding-block: 2px;
+  }
+  .us-slider {
+    margin-block: -11px;
+  }
+  #us-people {
+    margin-top: 2px;
+  }
+  #us-assumed {
+    margin-top: 0;
+  }
+  #us-assumed summary {
+    padding-block: 3px;
+  }
+  #us-states-view {
+    margin-top: 5px;
+  }
+  /* Keep the loading panel at the same position while using the compact header. */
+  #us-view:not([hidden]) {
+    display: flow-root;
+  }
+  #us-view .us-workspace {
+    margin-top: -8px;
+  }
+  #us-pay .money input {
+    font-size: 24px;
   }
 }
-@media (max-width: 430px) {
-  #us-form > .us-pair {
-    grid-template-columns: minmax(0, 1fr);
-  }
+#us-pay .money input.us-long {
+  font-size: 16px;
+  letter-spacing: -0.03em;
 }

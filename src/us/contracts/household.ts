@@ -2,6 +2,7 @@ import { z } from "zod";
 import nmPopulation from "../../../data/us/2026/local/nm/counties.json" with { type: "json" };
 import workingAgeCoverage from "../../../data/us/working-age-coverage.json" with { type: "json" };
 import { ksClaimSchema } from "./kansas.ts";
+import { clearPropertyAmounts } from "./property-amounts.ts";
 import {
   filingStatusSchema,
   identifierSchema,
@@ -32,7 +33,15 @@ const benefitStatement = z
     "Benefit portions cannot exceed gross benefits",
   );
 
+// A yearly amount does not attest a filed line 6b, even when that line would be zero.
+const yearlyBenefit = z
+  .strictObject({ gross: statementAmount, nontaxable: statementAmount.optional() })
+  .refine(b => (b.nontaxable ?? 0) <= b.gross, "Benefit portions cannot exceed gross benefits");
+
 const workerSchema = z.strictObject({
+  unfiledSocialSecurity: yearlyBenefit.optional(),
+  // On launch examples the editor also uses "unclassified" to invalidate old choices.
+  mixedPensions: z.array(jurisdictionSchema).optional(),
   id: z.string().min(1),
   // Actual age on December 31. Federal age tests may count the day before a January 1 birthday.
   age: nonnegativeSchema.int(),
@@ -225,7 +234,11 @@ export function clearSouthAtlanticPension(adult: z.infer<typeof workerSchema>) {
 }
 
 // Older drafts and links could retain a hidden election after a numeric zero.
-const savedWorker = workerSchema.transform(adult => {
+const savedWorker = workerSchema.transform((adult, ctx) => {
+  if (adult.socialSecurityBenefits && adult.unfiledSocialSecurity) {
+    ctx.addIssue({ code: "custom", message: "Enter one Social Security statement per earner" });
+    return z.NEVER;
+  }
   if (!adult.legallyBlind) delete adult.mdReaderExpenses;
   if (!adult.annualQualifyingPension) {
     // A filed NJ amount stands on its own even after federal taxable pay reaches zero.
@@ -904,6 +917,7 @@ const daysInYear = (year: number) => ((year % 4 === 0 && year % 100 !== 0) || ye
 
 // Claim-year facts for the PA-1000 applicant, independent of the federal worker age limits.
 const pa1000Schema = z.strictObject({
+  claimantId: z.string().min(1).optional(),
   claimantAge: nonnegativeSchema.int().optional(),
   coResidentSpouseAge: nonnegativeSchema.int().optional(),
   widowedDuringYear: z.boolean().optional(),
@@ -1299,7 +1313,7 @@ export const comparisonBills = [
 
 // Saved comparisons can include the cash payments before the editor can collect
 // the corresponding qualifying amounts. Keep the form's list unchanged (#1113).
-const savedComparisonBills = [
+export const savedComparisonBills = [
   ...comparisonBills,
   comparisonKey("IL", "Illinois"),
   comparisonKey("ME", "Maine"),
@@ -1571,8 +1585,15 @@ export function changeHome(scenario: UsScenario, home: UsScenario["home"]): UsSc
   const valid = scenarioSchema.parse(scenario);
   if (valid.home === home) return valid;
   retainKansasReceipt(valid);
-  for (const { state, key } of qualifyingPayments)
-    if (home === state || valid.home === state) delete valid.filingUnit[key];
+  clearPropertyAmounts(valid, valid.home);
+  // Both current and legacy PA-1000 claims keep only personal answers when the PA home changes.
+  const claim = valid.pa1000 ?? valid.homeOverrides?.pa1000;
+  if (claim && (valid.home === "US-PA" || home === "US-PA")) {
+    const { qualifyingRentPaid, landlordPaidTaxOrPilt, supplementalCityResident, ...person } = claim;
+    if (Object.keys(person).length) valid.pa1000 = person;
+    else delete valid.pa1000;
+  }
+  clearPropertyAmounts(valid, home);
   for (const { state, key } of savedComparisonBills) if (home === state) delete valid[key];
   const { homeOverrides: _discarded, ...rest } = valid;
   return scenarioSchema.parse({ ...rest, home });

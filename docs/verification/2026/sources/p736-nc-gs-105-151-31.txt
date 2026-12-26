@@ -1,0 +1,8 @@
+Title: NC G.S. 105-151.31 (Earned income tax credit repeal)
+URL: https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_105/GS_105-151.31.html
+Fetched: 2026-12-26
+SHA-256 of the original: b0bfcd7def908cddf9112d3b71530f75313b0bca05fb9b101cb81e40ce0c53fa
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+§ 105-151.31: Repealed pursuant to former subsection (c) of this section, effective for taxable years beginning on or after January 1, 2014.

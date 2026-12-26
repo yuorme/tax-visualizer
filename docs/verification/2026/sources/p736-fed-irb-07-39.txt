@@ -1,0 +1,565 @@
+Title: IRS Internal Revenue Bulletin 2007-39 (Prop. Reg. §1.125-1(r)(2))
+URL: https://www.irs.gov/pub/irs-irbs/irb07-39.pdf
+Fetched: 2026-12-26
+SHA-256 of the original: 2c5487b7e949f1fcb770202a5503fab07cd58bf3f9c5e49ccdf1c6906b7def42
+Publication date modified: 2007-09-19
+PDF pages: 36-38 of 72
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 36 of 72 ---
+
+mits the employee to purchase, with elective contri-
+butions, an additional week of paid time off.
+(ii) For the 2009 plan year, Employee A (with a
+calendar tax year), timely elects to purchase one addi-
+tional week of paid time off. During 2009, Employee
+A uses only two weeks of paid time off. Employee
+A is deemed to have used two weeks of nonelective
+paid time off and zero weeks of elective paid time off.
+(iii) Pursuant to the cafeteria plan, the plan pays
+Employee A the value of the unused elective paid
+time off week in cash on December 31, 2009. Em-
+ployer Q includes this amount on the 2009 Form W–2
+for Employee A. This amount is included in Em-
+ployee A’s gross income in 2009. The cafeteria plan’s
+terms and operations do not violate the prohibition
+against deferring compensation.
+Example 2. Unused nonelective paid time off car-
+ried over to next plan year. (i) Same facts as Exam-
+ple 1, except that Employee A uses only one week of
+paid time off during the year. Pursuant to the cafeteria
+plan, Employee A is deemed to have used one non-
+elective week, and having retained one nonelective
+week and one elective week of paid time off. Em-
+ployee A receives in cash the value of the unused
+elective paid time off on December 31, 2009. Em-
+ployer Q includes this amount on the 2009 Form W–2
+for Employee A. Employee A must report this amount
+as gross income in 2009.
+(ii) Pursuant to Employer Q’s human resources
+policy, Employee A is permitted to carry over the one
+nonelective week of paid time off to the next year.
+Nonelective paid time off is not part of the cafeteria
+plan (that is, neither Employer Q nor the cafeteria
+plan permit employees to exchange nonelective paid
+time off for other benefits).
+(iii) The cafeteria plan’s terms and operations do
+not violate the prohibition against deferring compen-
+sation.
+Example 3. Forfeiture of unused elective paid
+time off. Same facts as Example 2, except that pur-
+suant to the cafeteria plan, Employee A forfeits the
+remaining one week of elective paid time off. The
+cafeteria plan’s terms and operations do not violate
+the prohibition against deferring compensation.
+Example 4. Unused elective paid time off carried
+over to next plan year. Same facts as Example 1,
+except that Employee A uses only two weeks of paid
+time off during the 2009 plan year, and, under the
+terms of the cafeteria plan, Employee A is treated as
+having used the two nonelective weeks and as having
+retained the one elective week. The one remaining
+week (that is, the elective week) is carried over to the
+next plan year (or the value thereof used for any other
+purpose in the next plan year). The plan operates to
+permit deferring compensation and is not a cafeteria
+plan.
+Example 5. Paid time off exchanged for accident
+and health insurance premiums. Employer R pro-
+vides employees with four weeks of paid time off for
+a year. Employer R’s calendar year cafeteria plan
+permits employees to exchange up to one week of
+paid time off to pay the employee’s share of accident
+and health insurance premiums. For the 2009 plan
+year, Employee B (with a calendar tax year), timely
+elects to exchange one week of paid time off (valued
+at $769) to pay accident and health insurance premi-
+ums for 2009. The $769 is excludible from Employee
+B’s gross income under section 106. The cafeteria
+plan’s terms and operations do not violate the prohi-
+bition against deferring compensation.
+(p) Benefits relating to more than one
+year—(1) Benefits in an accident and
+health insurance policy relating to more
+than one year. Consistent with section
+125(d), an accident and health insurance
+policy may include certain benefits, as
+set forth in this paragraph (p)(1), without
+violating the prohibition against deferred
+compensation.
+(i) Permitted benefits. The following
+features or benefits of insurance policies
+do not defer compensation—
+(A) Credit toward the deductible for un-
+reimbursed covered expenses incurred in
+prior periods;
+(B) Reasonable lifetime maximum limit
+on benefits;
+(C) Level premiums;
+(D) Premium waiver during disability;
+(E) Guaranteed policy renewability of
+coverage, without further evidence of in-
+surability (but not guaranty of the amount
+of premium upon renewal);
+(F) Coverage for a specified accidental
+injury;
+(G) Coverage for a specified disease or
+illness, including payments at initial diag-
+nosis of the specified disease or illness,
+and progressive payments of a set amount
+per month following the initial diagnosis
+(sometimes referred to as progressive di-
+agnosis payments); and
+(H) Payment of a fixed amount per day
+(or other period) of hospitalization.
+(ii) Requirements of permitted bene-
+fits. All benefits described in paragraph
+(p)(1)(i) of this section must in addition
+satisfy all of the following requirements—
+(A) No part of any benefit is used in
+one plan year to purchase a benefit in a
+subsequent plan year;
+(B) The policies remain in force only so
+long as premiums are timely paid on a cur-
+rent basis, and, irrespective of the amount
+of premiums paid in prior plan years, if the
+current premiums are not paid, all cover-
+age for new diseases or illnesses lapses.
+See paragraph (p)(1)(i)(D), allowing pre-
+mium waiver during disability;
+(C) There is no investment fund or cash
+value to rely upon for payment of premi-
+ums; and
+(D) No part of any premium is held in
+a separate account for any participant or
+beneficiary, or otherwise segregated from
+the assets of the insurance company.
+(2) Benefits under a long-term disabil-
+ity policy relating to more than one year.
+A long-term disability policy paying dis-
+ability benefits over more than one year
+does not violate the prohibition against de-
+ferring compensation.
+(3) Reasonable premium rebates or pol-
+icy dividends. Reasonable premium re-
+bates or policy dividends paid with re-
+spect to benefits provided through a cafe-
+teria plan do not constitute impermissi-
+ble deferred compensation if such rebates
+or dividends are paid before the close of
+the 12-month period immediately follow-
+ing the cafeteria plan year to which such
+rebates and dividends relate.
+(4) Mandatory two-year election for vi-
+sion or dental insurance. When a cafeteria
+plan offers vision or dental insurance that
+requires a mandatory two-year coverage
+period, but not longer (sometimes referred
+to as a “two-year lock-in”), the mandatory
+two-year coverage period does not result in
+deferred compensation in violation of sec-
+tion 125(d)(2), provided both of the fol-
+lowing requirements are satisfied—
+(i) The premiums for each plan year are
+paid no less frequently than annually; and
+(ii) In no event does a cafeteria plan
+use salary reduction or flex-credits relating
+to the first year of a two-year election to
+apply to vision or dental insurance for the
+second year of the two-year election.
+(5) Using salary reduction amounts
+from one plan year to pay accident and
+health insurance premiums for the first
+month of the immediately following plan
+year.
+(i) In general. Salary reduction
+amounts from the last month of one plan
+year of a cafeteria plan may be applied to
+pay accident and health insurance premi-
+ums for insurance during the first month
+of the immediately following plan year,
+if done on a uniform and consistent basis
+with respect to all participants (based on
+the usual payroll interval for each group
+of participants).
+(ii) Example. The following example il-
+lustrates the rules in this paragraph (p)(5):
+Example. Salary reduction payments in Decem-
+ber of calendar plan year to pay accident and health
+insurance premiums for January. Employer S main-
+tains a calendar year cafeteria plan. The cafeteria plan
+offers employees a salary reduction election for ac-
+cident and health insurance. The plan provides that
+employees’ salary reduction amounts for the last pay
+period in December are applied to pay accident and
+health insurance premiums for the immediately fol-
+September 24, 2007 699 2007–39 I.R.B.
+
+--- PDF page 37 of 72 ---
+
+lowing January. All employees are paid bi-weekly.
+For the plan year ending December 31, 2009, Em-
+ployee C elects salary reduction of $3,250 for acci-
+dent and health coverage. For the last pay period
+in December 2009, $125 (3,250/26) is applied to the
+accident and health insurance premium for January
+2010. This plan provision does not violate the prohi-
+bition against deferring compensation.
+(q) Nonqualified benefits—(1) In gen-
+eral. The following benefits are nonqual-
+ified benefits that are not permitted to be
+offered in a cafeteria plan—
+(i) Scholarships described in section
+117;
+(ii) Employer-provided meals and lodg-
+ing described in section 119;
+(iii) Educational assistance described in
+section 127;
+(iv) Fringe benefits described in section
+132;
+(v) Long-term care insurance, or any
+product which is advertised, marketed or
+offered as long-term care insurance;
+(vi) Long-term care services (but see
+paragraph (q)(3) of this section);
+(vii) Group-term life insurance on the
+life of any individual other than an em-
+ployee (whether includible or excludible
+from the employee’s gross income);
+(viii) Health reimbursement arrange-
+ments (HRAs) that provide reimburse-
+ments up to a maximum dollar amount
+for a coverage period and that all or any
+unused amount at the end of a coverage
+period is carried forward to increase the
+maximum reimbursement amount in sub-
+sequent coverage periods;
+(ix) Contributions to Archer MSAs
+(section 220); and
+(x) Elective deferrals to a section 403(b)
+plan.
+(2) Nonqualified benefits not permit-
+ted in a cafeteria plan. The benefits de-
+scribed in this paragraph (q) are not qual-
+ified benefits or taxable benefits or cash
+for purposes of section 125 and thus may
+not be offered in a cafeteria plan regard-
+less of whether any such benefit is pur-
+chased with after-tax employee contribu-
+tions or on any other basis. A plan that of-
+fers a nonqualified benefit is not a cafeteria
+plan. Employees’ elections between tax-
+able and nontaxable benefits through such
+plan result in gross income to the partici-
+pants for any benefit elected. See section
+125(f). See paragraph (q)(3) of this sec-
+tion for special rule on long-term care in-
+surance purchased through an HSA.
+(3) Long-term care insurance or ser-
+vices purchased through an HSA. Al-
+though long-term care insurance is not a
+qualified benefit and may not be offered in
+a cafeteria plan, a cafeteria plan is permit-
+ted to offer an HSA as a qualified benefit,
+and funds from the HSA may be used
+to pay eligible long-term care premiums
+on a qualified long-term care insurance
+contract or for qualified long-term care
+services.
+(r) Employer contributions to a cafete-
+ria plan—(1) Salary reduction-in general.
+The term employer contributions means
+amounts that are not currently available
+(after taking section 125 into account) to
+the employee but are specified in the cafe-
+teria plan as amounts that an employee
+may use for the purpose of electing ben-
+efits through the plan. A plan may provide
+that employer contributions may be made,
+in whole or in part, pursuant to employ-
+ees’ elections to reduce their compensation
+or to forgo increases in compensation and
+to have such amounts contributed, as em-
+ployer contributions, by the employer on
+their behalf. See also §1.125–5 (flexible
+spending arrangements). Also, a cafeteria
+plan is permitted to require employees to
+elect to pay the employees’ share of any
+qualified benefit through salary reduction
+and not with after-tax employee contribu-
+tions. A cafeteria plan is also permitted to
+pay reasonable cafeteria plan administra-
+tive fees through salary reduction amounts,
+and these salary reduction amounts are ex-
+cludible from an employee’s gross income.
+(2) Salary reduction as employer con-
+tribution. Salary reduction contributions
+are employer contributions. An em-
+ployee’s salary reduction election is an
+election to receive a contribution by the
+employer in lieu of salary or other com-
+pensation that is not currently available
+to the employee as of the effective date
+of the election and that does not subse-
+quently become currently available to the
+employee.
+(3) Employer flex-credits. A cafeteria
+plan may also provide that the employer
+contributions will or may be made on be-
+half of employees equal to (or up to) spec-
+ified amounts (or specified percentages of
+compensation) and that such nonelective
+contributions are available to employees
+for the election of benefits through the
+plan.
+(4) Elective contributions to a section
+401(k) plan. See §1.401(k)–1 for general
+rules relating to contributions to section
+401(k) plans.
+(s) Effective/applicability date. It is
+proposed that these regulations apply on
+and after plan years beginning on or af-
+ter January 1, 2009, except that the rule in
+paragraph (k)(2)(i)(B) of this section is ef-
+fective as of the date the proposed regula-
+tions are published in the Federal Regis-
+ter.
+§1.125–2 Cafeteria plans; elections.
+(a) Rules relating to making and revok-
+ing elections—(1) Elections in general. A
+plan is not a cafeteria plan unless the plan
+provides in writing that employees are per-
+mitted to make elections among the per-
+mitted taxable benefits and qualified ben-
+efits offered through the plan for the plan
+year (and grace period, if applicable). All
+elections must be irrevocable by the date
+described in paragraph (a)(2) of this sec-
+tion except as provided in paragraph (a)(4)
+of this section. An election is not irrevo-
+cable if, after the earlier of the dates speci-
+fied in paragraph (a)(2) of this section, em-
+ployees have the right to revoke their elec-
+tions of qualified benefits and instead re-
+ceive the taxable benefits for such period,
+without regard to whether the employees
+actually revoke their elections.
+(2) Timing of elections. In order for
+employees to exclude qualified benefits
+from employees’ gross income, benefit
+elections in a cafeteria plan must be made
+before the earlier of—
+(i) The date when taxable benefits are
+currently available; or
+(ii) The first day of the plan year (or
+other coverage period).
+(3) Benefit currently available to an em-
+ployee-in general. Cash or another taxable
+benefit is currently available to the em-
+ployee if it has been paid to the employee
+or if the employee is able currently to re-
+ceive the cash or other taxable benefit at
+the employee’s discretion. However, cash
+or another taxable benefit is not currently
+available to an employee if there is a sig-
+nificant limitation or restriction on the em-
+ployee’s right to receive the benefit cur-
+rently. Similarly, a benefit is not currently
+available as of a date if the employee may
+under no circumstances receive the benefit
+before a particular time in the future. The
+2007–39 I.R.B. 700 September 24, 2007
+
+--- PDF page 38 of 72 ---
+
+determination of whether a benefit is cur-
+rently available to an employee does not
+depend on whether it has been construc-
+tively received by the employee for pur-
+poses of section 451.
+(4) Exceptions to rule on making and
+revoking elections. If a cafeteria plan in-
+corporates the change in status rules in
+§1.125–4, to the extent provided in those
+rules, an employee who experiences a
+change in status (as defined in §1.125–4)
+is permitted to revoke an existing election
+and to make a new election with respect
+to the remaining portion of the period of
+coverage, but only with respect to cash or
+other taxable benefits that are not yet cur-
+rently available. See paragraph (c)(1) of
+this section for a special rule for changing
+elections prospectively for HSA contri-
+butions and paragraph (r)(4) in §1.125–1
+for section 401(k) elections. Also, only
+an employee of the employer sponsoring a
+cafeteria plan is allowed to make, revoke
+or change elections in the employer’s
+cafeteria plan. The employee’s spouse,
+dependent or any other individual other
+than the employee may not make, revoke
+or change elections under the plan.
+(5) Elections not required on written
+paper documents. A cafeteria plan does
+not fail to meet the requirements of section
+125 merely because it permits employees
+to use electronic media for such transac-
+tions. The safe harbor in §1.401(a)–21 ap-
+plies to electronic elections, revocations
+and changes in elections under section 125.
+(6) Examples. The following examples
+illustrate the rules in this paragraph (a):
+Example 1. Election not revocable during plan
+year. Employer A’s cafeteria plan offers each em-
+ployee the opportunity to elect, for a plan year,
+between $5,000 cash for the plan year and a de-
+pendent care assistance program of up to $5,000 of
+dependent care expenses incurred by the employee
+during the plan year. The cafeteria plan requires
+employees to elect between these benefits before the
+beginning of the plan year. After the year has com-
+menced, employees are prohibited from revoking
+their elections. The cafeteria plan allows revocation
+of elections based on changes in status (as described
+in §1.125–4). Employees who elected the dependent
+care assistance program do not include the $5,000
+cash in gross income. The cafeteria plan satisfies the
+requirements in this paragraph (a).
+Example 2. Election revocable during plan year.
+Same facts as Example 1 except that Employer A’s
+cafeteria plan allows employees to revoke their elec-
+tions for dependent care assistance at any time dur-
+ing the plan year and receive the unused amount of
+dependent care assistance as cash. The cafeteria plan
+fails to satisfy the requirements in this paragraph (a),
+and is not a cafeteria plan. All employees are treated
+as having received the $5,000 in cash even if they
+do not revoke their elections. The same result occurs
+even though the cash is not payable until the end of
+the plan year.
+(b) Automatic elections—(1) In gen-
+eral. For new employees or current em-
+ployees who fail to timely elect between
+permitted taxable benefits and qualified
+benefits, a cafeteria plan is permitted, but
+is not required, to provide default elections
+for one or more qualified benefits (for ex-
+ample, an election made for any prior year
+is deemed to be continued for every suc-
+ceeding plan year, unless changed).
+(2) Example. The following example
+illustrates the rules in this paragraph (b):
+Example. Automatic elections for accident and
+health insurance. (i) Employer B maintains a cal-
+endar year cafeteria plan. The cafeteria plan offers
+accident and health insurance with an option for em-
+ployee-only or family coverage. All employees are
+eligible to participate in the cafeteria plan immedi-
+ately upon hire.
+(ii) The cafeteria plan provides for an automatic
+enrollment process: each new employee and each
+current employee is automatically enrolled in em-
+ployee-only coverage under the accident and health
+insurance plan, and the employee’s salary is reduced
+to pay the employee’s share of the accident and
+health insurance premium, unless the employee affir-
+matively elects cash. Alternatively, if the employee
+has a spouse or child, the employee can elect family
+coverage.
+(iii) When an employee is hired, the employee re-
+ceives a notice explaining the automatic enrollment
+process and the employee’s right to decline coverage
+and have no salary reduction. The notice includes the
+salary reduction amounts for employee-only cover-
+age and family coverage, procedures for exercising
+the right to decline coverage, information on the time
+by which an election must be made, and the period
+for which an election is effective. The notice is also
+given to each current employee before the beginning
+of each subsequent plan year, except that the notice
+for a current employee includes a description of the
+employee’s existing coverage, if any.
+(iv) For a new employee, an election to receive
+cash or to have family coverage rather than em-
+ployee-only coverage is effective if made when
+the employee is hired. For a current employee, an
+election is effective if made prior to the start of
+each calendar year or under any other circumstances
+permitted under §1.125–4. An election made for
+any prior year is deemed to be continued for every
+succeeding plan year, unless changed.
+(v) Contributions used to purchase accident and
+health insurance through a cafeteria plan are not in-
+cludible in the gross income of the employee solely
+because the plan provides for automatic enrollment
+as a default election whereby the employee’s salary
+is reduced each year to pay for a portion of the acci-
+dent and health insurance through the plan (unless the
+employee affirmatively elects cash).
+(c) Election rules for salary reduction
+contributions to HSAs—(1) Prospective
+elections and changes in salary reduc-
+tion elections allowed. Contributions may
+be made to an HSA through a cafeteria
+plan. A cafeteria plan offering HSA con-
+tributions through salary reduction may
+permit employees to make prospective
+salary reduction elections or change or
+revoke salary reduction elections for HSA
+contributions (for example, to increase
+or decrease salary reduction elections for
+HSA contributions) at any time during the
+plan year, effective before salary becomes
+currently available. If a cafeteria plan
+offers HSA contributions as a qualified
+benefit, the plan must—
+(i) Specifically describe the HSA con-
+tribution benefit;
+(ii) Allow a participant to prospectively
+change his or her salary reduction election
+for HSA contributions on a monthly basis
+(or more frequently); and
+(iii) Allow a participant who becomes
+ineligible to make HSA contributions to
+prospectively revoke his or her salary re-
+duction election for HSA contributions.
+(2) Example. The following example
+illustrates the rules in this paragraph (c):
+Example. Prospective HSA salary reduction elec-
+tions. (i) A cafeteria plan with a calendar plan year
+allows employees to make salary reduction elections
+for HSA contributions through the plan. The cafe-
+teria plan permits employees to prospectively make,
+change or revoke salary contribution elections for
+HSA contributions, limited to one election, change
+or revocation per month.
+(ii) Employee M participates in the cafeteria plan.
+Before salary becomes currently available to M, M
+makes the following elections. On January 2, 2009,
+M elects to contribute $100 for each pay period to an
+HSA, effective January 3, 2009. On March 15, 2009,
+M elects to reduce the HSA contribution to $35 per
+pay period, effective April 1, 2009. On May 1, 2009,
+M elects to discontinue all HSA contributions, effec-
+tive May 15, 2009. The cafeteria plan implements all
+of Employee M’s elections,
+(iii) The cafeteria plan’s operation is consistent
+with the section 125 election, change and revocation
+rules for HSA contributions.
+(d) Optional election for new employ-
+ees. A cafeteria plan may provide new
+employees 30 days after their hire date to
+make elections between cash and qualified
+benefits. The election is effective as of the
+employee’s hire date. However, salary re-
+duction amounts used to pay for such an
+election must be from compensation not
+yet currently available on the date of the
+election. The written cafeteria plan must
+provide that any employee who terminates
+employment and is rehired within 30 days
+after terminating employment (or who re-
+turns to employment following an unpaid
+September 24, 2007 701 2007–39 I.R.B.

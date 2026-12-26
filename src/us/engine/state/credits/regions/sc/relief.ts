@@ -64,7 +64,12 @@ export const okSales: CreditComponentDefinition = {
     for (const d of claimedDependents(env.input)) {
       if (!d.eligibleSsn || d.okSalesResident === false) continue;
       // Months elsewhere do not distinguish another Oklahoma home from another state.
-      if (d.okSalesResident === undefined && d.monthsInHome !== fullYear && !(d.age === 0 && d.monthsInHome > 0)) {
+      if (
+        !(env.input.federalCareSource === "household" && env.input.jurisdictionInputs.visitorDefaults) &&
+        d.okSalesResident === undefined &&
+        d.monthsInHome !== fullYear &&
+        !(d.age === 0 && d.monthsInHome > 0)
+      ) {
         // Only the preliminary award estimate can be below the filed minimum.
         // Keep settled estimates intact, but never require domicile to estimate
         // a claim already ruled out by the payments actually received.
@@ -76,6 +81,7 @@ export const okSales: CreditComponentDefinition = {
       }
       dependents++;
     }
+    if (env.input.federal.pass === "final") env.input.jurisdictionInputs.observedClaims?.add("538-S");
     const extended = dependents > 0 || senior || unit.okSalesClaim === "disability";
     const basic = number(params, "gross-household-income-maximum", "USD/year");
     // Step 3 can still depend on disability after both payments are known.
@@ -97,21 +103,21 @@ export const okProperty: CreditComponentDefinition = {
   calculate: (env, { params }) => {
     const { filingUnit: unit, quantities, jurisdictionInputs } = env.input;
     if (quantities.tenure !== "owner" || unit.okPropertyClaim === "excluded") return { amount: 0 };
-    const { gross, launch, missingEic } = income(env, number(params, "minimum-age", "count"), true);
+    const { gross, senior, launch, missingEic } = income(env, number(params, "minimum-age", "count"), true);
+    const ageOnly = !unit.okPropertyClaim && jurisdictionInputs.visitorDefaults?.has("okPropertyClaim");
+    if (ageOnly && !senior) return { amount: 0 };
+    const eligible = unit.okPropertyClaim || ageOnly;
     if (gross > number(params, "household-income-maximum", "USD/year")) return { amount: 0 };
+    if (launch && env.input.federal.pass === "final") jurisdictionInputs.observedClaims?.add("538-H");
     const paid = Math.round(amount(jurisdictionInputs.annualOwnerTax, "annualPropertyBill"));
     const excess = paid - roundProduct(gross, number(params, "income-share", "fraction"));
     if (excess <= 0) return { amount: 0 };
     const maximum = Math.min(excess, number(params, "maximum", "USD/year"));
-    const missing = !launch && (!unit.okPropertyClaim || unit.okOtherReceipts === undefined || missingEic);
+    const missing = !launch && (!eligible || unit.okOtherReceipts === undefined || missingEic);
     if (!missing) return { amount: maximum };
     if (maximum > materiality.annualTaxUsd)
       throw new CoverageError(
-        !unit.okPropertyClaim
-          ? "okPropertyClaim"
-          : unit.okOtherReceipts === undefined
-            ? "okOtherReceipts"
-            : "okEitcReceived",
+        !eligible ? "okPropertyClaim" : unit.okOtherReceipts === undefined ? "okOtherReceipts" : "okEitcReceived",
         "Confirm 538-H owner support, age or disability and gross receipts including both EIC payments (#794)",
       );
     return {

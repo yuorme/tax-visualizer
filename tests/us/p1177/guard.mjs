@@ -3,6 +3,7 @@
 // An optional path tests another build: guard.mjs old/index.html. A second argument picks cases whose names contain it.
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
+import { addChild, card, childDetails, removeChild } from "../../e2e/helpers/finish-edits.mjs";
 import { BUILT_HTML, openPage, PAGE_URL, readBuild, serveBuild } from "../../e2e/page.mjs";
 
 const [path, only = ""] = process.argv.slice(2);
@@ -59,7 +60,7 @@ const newMexico = household("US-NM", head, [adult(1, 35, 30000)], [child("depend
 const address = (scenario, view) =>
   `${PAGE_URL}#${new URLSearchParams({ s: "1", country: "US", year: "2026", draft: JSON.stringify(scenario), ...(view && { topics: JSON.stringify(view) }) })}`;
 const on = (topic, more) => ({ topic, advanced: [topic], units: "us", ...more });
-const west = topic => on(topic, { region: "west" });
+const west = topic => on(topic, { region: "west", destination: "US-NM" });
 
 const passed = [];
 const failed = [];
@@ -73,7 +74,9 @@ function tools(page) {
   const undo = page.locator("#us-undo");
   const settled = () =>
     page.waitForFunction(
-      () => document.querySelector("#us-estimate .us-total") && document.querySelector("#us-region-plot button"),
+      () =>
+        document.querySelector("#us-results:not([data-busy]) #us-home-total:not(:empty)") &&
+        document.querySelector("#us-region-plot button"),
     );
   return {
     page,
@@ -88,11 +91,12 @@ function tools(page) {
     settled,
     async total() {
       await settled();
-      return page.locator("#us-estimate .us-total").textContent();
+      return page.locator("#us-results:not([data-busy]) #us-home-total:not(:empty)").textContent();
     },
     async column(code) {
       const button = page.locator("#us-region-plot button", { has: page.getByText(code, { exact: true }) });
       await button.waitFor();
+      await settled();
       return /\$[\d,]+/.exec(await button.getAttribute("aria-label"))[0];
     },
     async open(scenario, view) {
@@ -115,13 +119,14 @@ function tools(page) {
       await act(locator);
       return true;
     },
-    topic: name => page.selectOption("#us-topic", name),
-    region: name => page.getByRole("radio", { name, exact: true }),
+    topic: name => card(page, name === "Driving" ? "spending" : name.toLowerCase()),
+    region: name =>
+      page.locator(`#us-region-plot [data-state="US-${{ Midwest: "IL", Northeast: "NY", West: "NM" }[name]}"]`),
     enabled: () =>
       page.evaluate(() =>
         [
           ...document.querySelectorAll(
-            "#us-form :is(input, select), #us-topics :is(input, select, button:not([data-tip])), #us-region-picker input, #us-destination",
+            ":is(input, select)[form=us-form], #us-topics :is(input, select, button:not([data-tip])), #us-region-plot button, #us-destination",
           ),
         ]
           .filter(el => !el.matches(":disabled") && !el.closest("#us-unfinished") && el.getClientRects().length)
@@ -153,23 +158,23 @@ const groups = {
     start: [nevada, on("Household")],
     edits: [["wages-1", ""]],
     open: ["us-wages-1"],
-    says: /^Earner 1 · Annual gross wages isn’t finished\. The totals still use \$40,000\./,
+    says: /^Yearly pay isn’t finished\. The totals still use \$40,000\./,
     finish: [["wages-1", "41000"]],
     check: s => s.filingUnit.adults[0].grossAnnualWages === 41000,
   },
   "a new child": {
     start: [nevadaParent, on("Household")],
-    edits: [["count", "1"]],
-    open: [/^us-(filing|count)$|-1$/, "us-dependent-age-1"],
-    says: /^Number of dependents isn’t finished\. The totals still use 0 dependents\./,
+    edits: [["dependent-age-1", "300"]],
+    open: ["us-filing", /-1$/, "us-dependent-age-1"],
+    says: /^Child 1 isn’t finished\./,
     finish: [["dependent-age-1", "4"]],
     check: s => s.filingUnit.dependents[0].age === 4,
   },
   "a new spouse": {
     start: [nevada, on("Household")],
-    edits: [["filing", joint]],
-    open: ["us-filing", "us-count", /-2$/],
-    says: /^Eligible filing status isn’t finished\. The totals still use Single\./,
+    edits: [["age-2", "300"]],
+    open: ["us-filing", /-2$/],
+    says: /^Your spouse isn’t finished\./,
     finish: [
       ["wages-2", "30000"],
       ["age-2", "50"],
@@ -179,7 +184,7 @@ const groups = {
   "Social Security statements": {
     start: [retired("US-NV"), on("Retirement")],
     edits: [["topic-socialSecurityGross-1", "4000"]],
-    open: [/^us-topic-socialSecurity/, /^us-topic-.*-1( Clear)?$/],
+    open: [/^us-topic-socialSecurity/, /^us-topic-.*-1( Reset)?$/],
     says: /The totals still use \$24,000\./,
     finish: [["topic-socialSecurityTaxable-1", "3000"]],
     check: ({ filingUnit }) => filingUnit.adults[0].socialSecurityBenefits.gross === 4000,
@@ -222,7 +227,7 @@ const groups = {
       on("Retirement"),
     ],
     edits: [["topic-miOtherReceipts", "300"]],
-    open: [/^us-topic-mi(OtherReceipts|PublicAssistance)( Clear)?$/],
+    open: [/^us-topic-mi(OtherReceipts|PublicAssistance)( Reset)?$/],
     says: /The totals still use \$800\./,
     finish: [["topic-miPublicAssistance", "200"]],
     check: s => s.filingUnit.miPublicAssistance === 200 && s.filingUnit.miOtherReceipts === 300,
@@ -230,13 +235,13 @@ const groups = {
   "a bill and its relief": {
     start: [home("US-WV", { annualPropertyBill: 2400, propertyReliefAlreadyIncluded: true }), on("Home")],
     edits: [["topic-annualPropertyBill", "2,4000"]],
-    open: [/^us-topic-(annualPropertyBill|relief)( Clear)?$/],
+    open: [/^us-topic-(annualPropertyBill|relief)( Reset)?$/],
     says: /The totals still use \$2,400\./,
     finish: [["topic-annualPropertyBill", "2500"]],
     check: s => s.homeOverrides.annualPropertyBill === 2500,
   },
   "Pennsylvania city rates": {
-    start: [home("US-PA", { cityEffectivePercentOfGross: 3, paCityIncomeTaxPercentOfGross: 2 }), on("Household")],
+    start: [home("US-PA", { cityEffectivePercentOfGross: 3, paCityIncomeTaxPercentOfGross: 2 }), on("Home")],
     edits: [["topic-cityEffectivePercentOfGross", "1"]],
     open: [/^us-topic-(city|paCity)/],
     says: /The totals still use 3\./,
@@ -284,7 +289,7 @@ const groups = {
     ],
     edits: [["dc-care-forms select >> nth=0", "10"]],
     open: [/^(us-dc-|undefined )/],
-    says: /^Schedule ELC · Dependent 1 isn’t finished\./,
+    says: /^DC’s child care credit: child 1 isn’t finished\./,
     finish: [
       ["dc-care-forms select >> nth=1", "false"],
       ["dc-care-forms select >> nth=2", "true"],
@@ -316,12 +321,319 @@ async function setControl(t, id, value) {
 const shown = page =>
   page.evaluate(() => [
     ...[
-      ...document.querySelectorAll("#us-form :is(input, select), #us-topics :is(input, select), #us-destination"),
+      ...document.querySelectorAll(":is(input, select)[form=us-form], #us-topics :is(input, select), #us-destination"),
     ].map(el => `${el.id} ${el.type === "checkbox" ? el.checked : el.value} ${el.placeholder} ${el.disabled}`),
-    ...["us-form", "us-topics"].flatMap(id => document.getElementById(id).textContent.split(/\s{2,}/)),
+    ...["us-pay-card", "us-adults", "us-dependents", "us-topics"].flatMap(id =>
+      document.getElementById(id).textContent.split(/\s{2,}/),
+    ),
   ]);
 
 const cases = {
+  async "parent choices name NJ relief and OH retirement answers and Undo restores them through reload"(t) {
+    const { open, box, draft, page, total, reload } = t;
+    const home = "US-NJ";
+    await open(
+      household(home, single, [adult(1, 70, 10000)], [], {
+        homeOverrides: { home, year: 2026, annualPropertyBill: 3000, propertyReliefAlreadyIncluded: true },
+      }),
+      on("Home"),
+    );
+    const fresh = await draft();
+    await t.enter(box("njEmbeddedRelief"), "650");
+    async function check(id, names, amount) {
+      assert.equal(await total(), amount);
+      const original = await draft();
+      await box(id).selectOption("false");
+      assert.match(await page.textContent("#us-cleared"), names);
+      await page.click("#us-undo-cleared");
+      await reload();
+      assert.deepEqual(await draft(), original);
+      assert.equal(await total(), amount);
+    }
+    await check("relief", /NJ relief included in the bill/, "$446");
+    await box("relief").selectOption("false");
+    await box("relief").selectOption("true");
+    await reload();
+    assert.deepEqual(await draft(), fresh);
+    assert.equal(await total(), "$3,534");
+    await open(
+      household(
+        "US-OH",
+        joint,
+        [
+          adult(1, 67, 20000, { annualQualifyingPension: 20000 }),
+          adult(2, 67, 0, { ohPriorRetirementRecipient: true }),
+        ],
+        [],
+        {
+          homeOverrides: { home: "US-OH", year: 2026, annualPropertyBill: 0 },
+          unit: { ohPriorLumpSumRetirementCredit: true, ohAnnualLumpSumCarryforward: 75 },
+        },
+      ),
+      on("Retirement"),
+    );
+    await check("ohPriorLumpSumRetirementCredit", /OH annual carryforward.*OH retirement credit recipient/, "$2,296");
+  },
+  async "bill edits keep Indiana's Lake County answer until a different amount is finished"(t) {
+    const { page, open, box, draft, total, enter, reload } = t;
+    const home = "US-IN";
+    await open(
+      household(home, single, [adult(1, 70, 10000)], [], {
+        homeOverrides: { home, year: 2026, annualPropertyBill: 3000, inLakeResidentialCreditClaimed: true },
+      }),
+      on("Home"),
+    );
+    const original = await draft();
+    const bill = box("annualPropertyBill");
+    assert.equal(await total(), "$3,818");
+    await bill.fill("3");
+    await page.waitForTimeout(900);
+    assert.deepEqual(await draft(), original);
+    await bill.pressSequentially("000");
+    await bill.blur();
+    assert.deepEqual(await draft(), original);
+    assert.equal(await total(), "$3,818");
+    await enter(bill, "3200");
+    assert.match(await page.textContent("#us-cleared"), /Lake County/);
+    assert.equal((await draft()).homeOverrides.inLakeResidentialCreditClaimed, undefined);
+    await page.click("#us-undo-cleared");
+    await reload();
+    assert.deepEqual(await draft(), original);
+    assert.equal(await total(), "$3,818");
+  },
+  async "bill edits need a real Kansas switch and Undo restores even an award without amounts"(t) {
+    const { open, page, draft, total, box, enter, reload } = t;
+    const home = "US-KS";
+    const owner = more =>
+      household(home, single, [adult(1, 70, 10000)], [], {
+        homeOverrides: { home, year: 2026, annualPropertyBill: 3000, ...more },
+      });
+    await open(
+      owner({
+        propertyReliefAlreadyIncluded: true,
+        ksRefundAdvance: 500,
+        ksHomestead: { eligibleGeneralPropertyTax: 1200 },
+      }),
+      on("Home"),
+    );
+    const bill = box("annualPropertyBill");
+    const before = await draft();
+    await enter(bill, "2500");
+    assert.equal(await total(), "$1,390");
+    assert.match(await page.textContent("#us-cleared"), /refund advance.*general property tax/);
+    await page.click("#us-undo-cleared");
+    assert.deepEqual(await draft(), before);
+    await enter(bill, "2500");
+    await reload();
+    assert.equal(await total(), "$1,390");
+    await open(owner({ ksPriorYearRefundAwarded: true }), on("Home"));
+    const award = await draft();
+    await enter(bill, "");
+    assert.match(await page.textContent("#us-cleared"), /prior-year refund award/);
+    await page.click("#us-undo-cleared");
+    assert.deepEqual(await draft(), award);
+    await enter(bill, "");
+    await t.wage("wages-1").fill("12");
+    assert.equal(await page.locator("#us-cleared").count(), 0);
+    await t.wage("wages-1").blur();
+  },
+  async "the PA claimant follows the spouse through an age correction, reload and Undo"(t) {
+    const { open, wage, enter, draft, page, reload, total } = t;
+    const home = "US-PA";
+    await open(
+      household(home, joint, [adult(1, 35, 10000), adult(2, 70, 0)], [], {
+        homeOverrides: { home, year: 2026, annualPropertyBill: 4000 },
+        pa1000: { claimantAge: 70, coResidentSpouseAge: 35, householdIncomeLine13: 10000 },
+      }),
+      on("Household"),
+    );
+    await enter(wage("age-2"), "71");
+    await reload();
+    const before = await draft();
+    assert.equal(before.pa1000.claimantId, "adult-2");
+    await wage("filing").selectOption(single);
+    assert.equal(await total(), "$4,504");
+    assert.deepEqual((await draft()).pa1000, { householdIncomeLine13: 10000 });
+    assert.match(await page.textContent("#us-cleared"), /PA-1000 claimant/);
+    await page.click("#us-undo-cleared");
+    assert.deepEqual(await draft(), before);
+    await wage("filing").selectOption(single);
+    await reload();
+    assert.equal(await total(), "$4,504");
+  },
+  async "Undo a simple spouse removal and a child's separate care expenses"(t) {
+    const { open, page, draft, total, saved } = t;
+    const care = texasCare(4, 4);
+    care.filingUnit.dependentCare.persons[0].netExpenses = 2750;
+    for (const [scenario, button, pattern, original, removed] of [
+      [care, removeChild(page, 1), /child 1.*care expenses/, "$5,378", "$8,541"],
+      [
+        household("US-TX", joint, [adult(1, 35, 60000), adult(2, 35, 33201)]),
+        page.getByRole("button", { name: "Remove spouse", exact: true }),
+        /Removed spouse/,
+        "$17,918",
+        "$13,574",
+      ],
+    ]) {
+      await open(scenario, on("Household"));
+      const before = await draft();
+      const device = await saved();
+      const amount = await total();
+      assert.equal(amount, original);
+      const url = page.url();
+      await button.click();
+      assert.match(await page.textContent("#us-cleared"), pattern);
+      assert.equal(await total(), removed);
+      assert.notDeepEqual(await saved(), device);
+      await page.click("#us-undo-cleared");
+      assert.equal(await total(), amount);
+      assert.deepEqual(await draft(), before);
+      assert.deepEqual(await saved(), device);
+      assert.equal(page.url(), url);
+    }
+  },
+  async "removing Nebraska's last certified child keeps an uncertified sibling and Undo restores the draft"(t) {
+    const { open, page, wage, draft, enter, unit, total } = t;
+    const home = "US-NE";
+    await open(
+      household(
+        home,
+        head,
+        [adult(1, 70, 18000)],
+        [child("named", 3, { neQualifyingCareProgram: true }), child("other", 3, { neQualifyingCareProgram: true })],
+        {
+          homeOverrides: { home, year: 2026, annualPropertyBill: 0 },
+          unit: { neForm7203CertifiedChildIds: ["named"], neForm7203ReservedAmount: 737 },
+        },
+      ),
+      on("Dependent care"),
+    );
+    const before = await draft();
+    assert.equal(await total(), "−$9,616");
+    await wage("filing").selectOption(joint);
+    await enter(wage("wages-2"), "4128");
+    await removeChild(page, 1).click();
+    assert.equal((await unit()).dependents[0].id, "other");
+    assert.equal((await unit()).neForm7203ReservedAmount, undefined);
+    assert.equal((await unit()).neForm7203CertifiedChildIds, undefined);
+    assert.equal(await total(), "−$5,193");
+    assert.match(await page.textContent("#us-cleared"), /NE Form 7203 reservation/);
+    await page.click("#us-undo-cleared");
+    assert.equal(await total(), "−$9,616");
+    assert.deepEqual(await draft(), before);
+    assert.equal(await wage("wages-2").inputValue(), "4,128");
+    assert.equal(await wage("age-2").inputValue(), "");
+    await wage("filing").selectOption(head);
+    assert.match(await page.textContent("#us-cleared"), /Removed spouse/);
+    await page.click("#us-undo-cleared");
+    assert.equal(await wage("wages-2").inputValue(), "4,128");
+    assert.equal(await total(), "−$9,616");
+  },
+  async "old amounts leave with the bill, one Undo restores both, and pausing on a digit is safe"(t) {
+    const { open, box, draft, page, total, enter, reload, saved } = t;
+    const home = "US-MA";
+    const s = household(home, single, [adult(1, 70, 0)], [], {
+      homeOverrides: { home, year: 2026, annualPropertyBill: 3300 },
+      unit: { maEligiblePropertyTax: 0, maWaterSewer: 0, maAssessedValue: 300000, maAdditionalIncome: 10700 },
+    });
+    const notice = page.locator("#us-cleared");
+    await open(s, on("Home"));
+    const old = await draft();
+    assert.equal(await total(), "$3,300");
+    const bill = box("annualPropertyBill");
+    await bill.fill("3");
+    await page.waitForTimeout(500);
+    await bill.pressSequentially("300");
+    await bill.blur();
+    assert.deepEqual(await draft(), old);
+    assert.equal(await notice.count(), 0);
+    for (const [value, expected] of [
+      ["4000", "$1,110"],
+      ["", "$2,110"],
+    ]) {
+      await enter(bill, value);
+      assert.equal(await total(), expected);
+      assert.equal(await notice.count(), 1);
+      assert.match(await notice.textContent(), /MA eligible tax.*MA assessed value.*MA water and sewer/);
+      assert.equal((await saved()).filingUnit.maAdditionalIncome, 10700);
+      assert.equal((await saved()).filingUnit.maEligiblePropertyTax, undefined);
+      await notice.getByRole("button", { name: "Undo" }).click();
+      assert.equal(await total(), "$3,300");
+      assert.deepEqual(await draft(), old);
+    }
+    await box("tenure").selectOption("renter");
+    assert.match(await notice.textContent(), /MA property tax bill.*MA eligible tax/);
+    await box("tenure").selectOption("owner");
+    assert.equal(await total(), "$2,110");
+    await reload();
+    assert.equal(await total(), "$2,110");
+    assert.equal((await draft()).filingUnit.maAssessedValue, undefined);
+  },
+  async "moving retires the old amounts in both columns and leaves a third bill alone"(t) {
+    const { open, wage, page, draft, total, column } = t;
+    const home = "US-ME";
+    await open(
+      household(home, single, [adult(1, 70, 40000)], [], {
+        homeOverrides: { home, year: 2026, annualPropertyBill: 3300 },
+        unit: { meDeferredTax: 2000, meDisabledVeteran: false, maWaterSewer: 500 },
+        pa1000: { qualifyingPropertyTaxPaid: 0, householdIncomeLine13: 10000 },
+        paComparisonPropertyBill: 4000,
+        maComparisonPropertyBill: 3000,
+      }),
+      on("Home", { destination: "US-PA" }),
+    );
+    const old = await draft();
+    assert.equal(await total(), "$7,200");
+    const before = await column("PA");
+    await wage("home").selectOption("US-PA");
+    const moved = await draft();
+    assert.equal(moved.filingUnit.meDeferredTax, undefined);
+    assert.equal(moved.filingUnit.meDisabledVeteran, false);
+    assert.deepEqual(moved.pa1000, { householdIncomeLine13: 10000 });
+    assert.equal(moved.maComparisonPropertyBill, 3000);
+    assert.equal(moved.filingUnit.maWaterSewer, 500);
+    assert.match(await page.textContent("#us-cleared"), /ME deferred tax.*PA-1000 eligible tax/);
+    const fresh = await total();
+    await page.click("#us-undo-cleared");
+    assert.equal(await total(), "$7,200");
+    assert.equal(await column("PA"), before);
+    assert.deepEqual(await draft(), old);
+    await open(moved, on("Home"));
+    assert.equal(await total(), fresh);
+  },
+  async "the Ohio retirement claim and carryforward leave with the spouse and Undo restores both"(t) {
+    const { open, page, draft, total, reload } = t;
+    const home = "US-OH";
+    await open(
+      household(
+        home,
+        joint,
+        [
+          adult(1, 67, 20000, { annualQualifyingPension: 20000 }),
+          adult(2, 67, 0, { ohPriorRetirementRecipient: true }),
+        ],
+        [],
+        {
+          homeOverrides: { home, year: 2026, annualPropertyBill: 0 },
+          unit: { ohPriorLumpSumRetirementCredit: true, ohAnnualLumpSumCarryforward: 75 },
+        },
+      ),
+      on("Retirement"),
+    );
+    const old = await draft();
+    assert.equal(await total(), "$2,296");
+    const remove = page.getByRole("button", { name: "Remove spouse", exact: true });
+    await remove.click();
+    assert.equal(await total(), "$3,897");
+    assert.match(await page.textContent("#us-cleared"), /OH prior retirement credit.*OH annual carryforward/);
+    await page.click("#us-undo-cleared");
+    assert.equal(await total(), "$2,296");
+    assert.deepEqual(await draft(), old);
+    await remove.click();
+    await reload();
+    assert.equal(await total(), "$3,897");
+    assert.equal((await draft()).filingUnit.ohAnnualLumpSumCarryforward, undefined);
+  },
   // Section 1 of the plan, and the replays behind it.
   async "a bill edited beside an unfinished box isn't lost ($1,000)"(t) {
     const { box, wage, open, enter, attempt, region, draft, column } = t;
@@ -345,7 +657,7 @@ const cases = {
     assert.equal((await unit()).dependentCare.persons[0].ageAtCare, 12);
     assert.equal(await total(), "$5,291");
     await enter(wage("dependent-age-1"), "14");
-    assert.match(await page.locator("#us-form-error").textContent(), /age during care is 12/);
+    assert.match(await page.locator("#us-form-error").textContent(), /age when cared for is 12/);
     await undo.click();
     assert.equal(await wage("dependent-age-1").inputValue(), "13");
     // Both ages are one group, although they are on two cards.
@@ -363,9 +675,9 @@ const cases = {
     await open(family, on("Dependent care"));
     await wage("filing").selectOption(joint);
     await attempt(box("care-expenses-1"), el => enter(el, "5000"));
-    if (!(await attempt(wage("count"), el => enter(el, "0")))) {
+    if (!(await attempt(removeChild(t.page, 1), el => el.click()))) {
       await undo.click();
-      await enter(wage("count"), "0");
+      await removeChild(t.page, 1).click();
     }
     await wage("filing").selectOption(head);
     assert.equal((await unit()).dependentCare, undefined);
@@ -382,7 +694,7 @@ const cases = {
       qualifyingCare: { ...other.filingUnit.nmPitRc.qualifyingCare, "care-person-1": [claim] },
     });
     await open(other, on("Dependent care"));
-    await page.getByRole("button", { name: "Remove care person 1", exact: true }).click();
+    await page.getByRole("button", { name: "Remove care for Someone else", exact: true }).click();
     await settled();
     assert.deepEqual((await unit()).nmPitRc, newMexico.filingUnit.nmPitRc);
     const amount = await total();
@@ -390,18 +702,18 @@ const cases = {
     await page.reload();
     await settled();
     assert.equal(await total(), amount);
-    await page.getByRole("button", { name: "Add care person", exact: true }).click();
+    await page.getByRole("button", { name: "Add care costs", exact: true }).click();
     await page.locator("#us-topic-care-person-1").selectOption("__other__");
     await t.enter(t.box("care-age-1"), "7");
     assert.equal((await unit()).dependentCare.persons[0].personId, "care-person-2");
     assert.deepEqual((await unit()).nmPitRc, newMexico.filingUnit.nmPitRc);
   },
   async "removing the last claimed child leaves the care question unanswered"(t) {
-    const { wage, open, enter, unit } = t;
+    const { open, unit } = t;
     const one = structuredClone(newMexico);
     one.filingUnit.nmPitRc = { qualifyingCare: { "dependent-2": [{ days: 10, dailyFee: 8 }] } };
     await open(one, on("Dependent care"));
-    await enter(wage("count"), "1");
+    await removeChild(t.page, 2).click();
     assert.equal((await unit()).nmPitRc, undefined);
   },
   async "an answer given beside an unfinished box survives a move ($60 and $863)"(t) {
@@ -410,7 +722,7 @@ const cases = {
     delete california.filingUnit.adults[0].annualHealthPremium;
     const virginia = household("US-VA", single, [adult(1, 40, 60000)]);
     for (const [scenario, card, field, answer, read] of [
-      [california, "Household", "caRenterEligible", el => el.selectOption("false"), s => s.filingUnit.caRenterEligible],
+      [california, "Home", "caRenterEligible", el => el.selectOption("false"), s => s.filingUnit.caRenterEligible],
       [
         virginia,
         "Retirement",
@@ -445,7 +757,7 @@ const cases = {
       household: {},
     };
     await open(hawaii, on("Household"));
-    await attempt(wage("topic"), () => topic("Driving"));
+    await attempt(t.page.locator("[data-card=spending]"), () => topic("Driving"));
     await enter(wage("wages-1"), "");
     const left = await attempt(wage("filing"), async el => {
       await el.selectOption(single);
@@ -480,6 +792,7 @@ const cases = {
     );
     const replace = async () => {
       await enter(wage("dependent-age-1"), "2");
+      await childDetails(page);
       await page.check("#us-eitcQualifyingChild-1");
       await page.check("#us-childTaxCreditQualifyingChild-1");
       assert.equal(
@@ -487,13 +800,13 @@ const cases = {
         false,
       );
       assert.equal(await box("neCertified-1").inputValue(), "", "not answered");
-      assert.notEqual(await total(), "-$5,930");
+      assert.notEqual(await total(), "−$5,930");
     };
     await open(nebraska, on("Dependent care"));
-    assert.equal(await total(), "-$5,930");
-    await enter(wage("count"), "0");
+    assert.equal(await total(), "−$5,930");
+    await removeChild(t.page, 1).click();
     await reload();
-    await enter(wage("count"), "1");
+    await addChild(t.page).click();
     await replace();
     assert.equal((await unit()).dependents[0].id, "dependent-2");
     // A link from before still names the child who left.
@@ -501,7 +814,7 @@ const cases = {
     old.filingUnit.dependents = [];
     old.filingUnit.filingStatus = single;
     await open(old, on("Dependent care"));
-    await enter(wage("count"), "1");
+    await addChild(t.page).click();
     await enter(wage("dependent-age-1"), "2");
     assert.notEqual((await unit()).dependents[0].id, "dependent-1");
   },
@@ -512,6 +825,8 @@ const cases = {
       async t => {
         const { page, bar, undo, error, draft, total, settled, enabled } = t;
         await t.open(...start);
+        if (name === "a new child") await addChild(page).click();
+        if (name === "a new spouse") await page.getByRole("button", { name: "+ Spouse", exact: true }).click();
         const before = await draft();
         const [amount, boxes, address] = [await total(), await shown(page), page.url()];
         const edit = async () => {
@@ -556,14 +871,14 @@ const cases = {
       },
     ]),
   ),
-  async "ages on two cards are one group, and Show opens the other card"(t) {
+  async "both ages on the Children card form one group"(t) {
     const { page, wage, box, open, enter, bar, error, unit, topic } = t;
-    await open(texasCare(13, 12), on("Household"));
+    await open(texasCare(13, 12), on("Dependent care"));
     await enter(wage("dependent-age-1"), "15");
-    assert.match(await error.textContent(), /age during care is 12/);
-    assert.ok(await page.locator("#us-topic").isDisabled());
-    await bar.getByRole("button", { name: "Show age during care" }).click();
-    assert.equal(await page.locator("#us-topic").inputValue(), "Dependent care");
+    assert.match(await error.textContent(), /age when cared for is 12/);
+    assert.ok(await page.locator("[data-card=household]").isDisabled());
+    await box("care-age-1").focus();
+    assert.equal(await page.locator("[data-card=children]").getAttribute("aria-expanded"), "true");
     assert.equal(await box("care-age-1").evaluate(el => el === document.activeElement), true);
     await enter(box("care-age-1"), "15");
     assert.equal(await bar.count(), 0);
@@ -571,12 +886,12 @@ const cases = {
     await topic("Household");
   },
   async "days refused for one child never reach another ($280 to $572)"(t) {
-    const { box, wage, open, enter, attempt, unit, undo } = t;
+    const { box, open, enter, attempt, unit, undo } = t;
     await open(newMexico, on("Dependent care"));
     await enter(box("nmDays-1-1"), "400");
-    if (!(await attempt(wage("count"), el => enter(el, "1")))) {
+    if (!(await attempt(removeChild(t.page, 2), el => el.click()))) {
       await undo.click();
-      await enter(wage("count"), "1");
+      await removeChild(t.page, 2).click();
     }
     assert.deepEqual((await unit()).nmPitRc.qualifyingCare, { "dependent-1": [{ days: 200, dailyFee: 8 }] });
     assert.equal((await unit()).dependents[0].id, "dependent-1");
@@ -621,19 +936,21 @@ const cases = {
     await reload();
     assert.equal(await bar.count(), 0, "finished work leaves nothing behind");
     // A child without an age.
-    await enter(wage("count"), "3");
+    await addChild(page).click();
     await page.locator("#us-dependents details").nth(2).locator("summary").click();
     await wage("eligibleSsn-3").uncheck();
     await reload();
-    assert.equal(await wage("count").inputValue(), "3");
+    assert.equal(await page.locator("#us-dependents fieldset").count(), 3);
     assert.equal(await wage("dependent-age-3").inputValue(), "");
     assert.equal(await wage("eligibleSsn-3").isChecked(), false);
     assert.equal((await unit()).dependents.length, 2);
-    await enter(wage("count"), "4");
-    await enter(wage("dependent-age-4"), "7");
+    await addChild(page).click();
     assert.equal((await unit()).dependents.length, 2, "the first new child still has no age");
-    assert.equal(await wage("dependent-age-4").inputValue(), "7");
+    assert.equal(await page.evaluate(() => document.activeElement.id), "us-dependent-age-3");
     await enter(wage("dependent-age-3"), "6");
+    await addChild(page).click();
+    await enter(wage("dependent-age-4"), "7");
+    assert.equal(await wage("dependent-age-4").inputValue(), "7");
     const { dependents } = await unit();
     assert.deepEqual(dependents.map(({ id, age }) => [id, age]).slice(2), [
       ["dependent-3", 6],
@@ -661,17 +978,18 @@ const cases = {
     for (const height of [900, 9000])
       for (const [find, worked] of [
         [() => wage("ssn-1"), async el => !(await el.isChecked())],
-        [() => region("Northeast"), el => el.isChecked()],
-        [() => page.getByRole("button", { name: "Add care person" }), () => box("care-person-2").count()],
+        [() => region("Northeast"), async () => (await wage("destination").inputValue()) === "US-NY"],
+        [() => page.getByRole("button", { name: "Add care costs" }), () => box("care-person-2").count()],
         [() => box("care-excluded"), el => el.evaluate(input => input === document.activeElement)],
       ]) {
         await page.setViewportSize({ ...size, height });
-        await open(owner, on("Dependent care", { region: "west" }));
+        await open(owner, on("Dependent care", { region: "west", destination: "US-NM" }));
+        if ((await find().getAttribute("id")) === "us-ssn-1") await card(page, "household");
         await enter(wage("wages-1"), "6100x");
         const control = find();
         assert.ok(await control.isDisabled());
         await wage("wages-1").fill("61000");
-        await control.scrollIntoViewIfNeeded();
+        await control.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
         await control.evaluate(el => {
           const bar = document.getElementById("us-unfinished").getBoundingClientRect();
           window.scrollBy(0, Math.max(0, el.getBoundingClientRect().bottom - bar.top + 20));
@@ -753,7 +1071,7 @@ async function tapCase(width, name) {
     await serveBuild(context, html);
     const page = await context.newPage();
     const t = tools(page);
-    await t.open(texasCare(8, 8), west("Household"));
+    await t.open(texasCare(8, 8), west("Dependent care"));
     // Step 1 kept the chart's height. Without that the reply would move everything below it.
     await page.addStyleTag({ content: "#us-region-plot { min-height: 0 !important }" });
     await page.evaluate(() => {
@@ -766,6 +1084,7 @@ async function tapCase(width, name) {
       };
     });
     await t.enter(t.wage("wages-1"), "31000");
+    await childDetails(page);
     const credit = t.wage("childTaxCreditQualifyingChild-1");
     await credit.scrollIntoViewIfNeeded();
     const { x, y, width: w, height: h } = await credit.boundingBox();
@@ -774,7 +1093,11 @@ async function tapCase(width, name) {
     await touch("touchStart", { x: x + w / 2, y: y + h / 2 });
     await page.evaluate(() => window.calculate());
     await page.waitForTimeout(400);
-    assert.equal(await page.locator("#us-estimate .us-total").count(), 0, "the reply waits for the finger");
+    assert.equal(
+      await page.locator("#us-results:not([data-busy]) #us-home-total:not(:empty)").count(),
+      0,
+      "the reply waits for the finger",
+    );
     if (name === "cancelled") {
       await touch("touchCancel");
       await t.settled();
