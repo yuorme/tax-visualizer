@@ -8,7 +8,6 @@
 // seeds 1-20. After changing the lock, reloads or identities play more by hand: random-lock.mjs 1 320 (12 minutes).
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
-import { usualCredits } from "../../../src/us/ui/wages/credits.ts";
 import { BUILT_HTML, openPage, PAGE_URL, readBuild, serveBuild } from "../../e2e/page.mjs";
 
 const [first = "1", sequences = "20", path, reference] = process.argv.slice(2);
@@ -32,18 +31,18 @@ const flags = ["eitcQualifyingChild", "childTaxCreditQualifyingChild"];
 const newAdult = () => ({ wages: "", age: "", ssn: true });
 const newKid = () => ({ age: "", months: "12", eligibleSsn: true });
 const linkedKid = () => ({ ...newKid(), otherDependentCreditEligible: false });
-// Only new children lack explicit answers. A blank age still has no credit defaults.
-const answers = kid => ({
-  ...usualCredits({
-    age: whole(kid.age, 120) ? Number(kid.age) : NaN,
-    monthsInHome: whole(kid.months, 12) ? Number(kid.months) : NaN,
-    relationship: "child",
-    eligibleSsn: kid.eligibleSsn,
-    fullTimeStudent: false,
-    permanentlyDisabled: false,
-  }),
-  ...kid,
-});
+// Only direct children, no students or disability. Schedule 8812 and Publication 596 Rule 8.
+function answers(kid) {
+  const age = whole(kid.age, 120) ? Number(kid.age) : NaN;
+  const home = age === 0 || (whole(kid.months, 12) && Number(kid.months) >= 7);
+  const ctc = home && age <= 16 && kid.eligibleSsn;
+  return {
+    childTaxCreditQualifyingChild: ctc,
+    otherDependentCreditEligible: Number.isInteger(age) && !ctc,
+    eitcQualifyingChild: home && age <= 18,
+    ...kid,
+  };
+}
 
 /** Every household's answers are kept as the text of their boxes. */
 const kinds = {
@@ -380,10 +379,18 @@ function controls(m) {
   work.kids.forEach((kid, i) => {
     const n = i + 1;
     const mine = part => (kid.id ? `${part} ${kid.id}` : "people");
-    add(`dependent-age-${n}`, "number", mine("ages"), kid.age, ["2", "4", "8", "12", "13"], v => (kid.age = v), {
-      max: 120,
-    });
-    add(`months-${n}`, "number", mine("months"), kid.months, ["7", "11", "13"], v => (kid.months = v), {
+    add(
+      `dependent-age-${n}`,
+      "number",
+      mine("ages"),
+      kid.age,
+      ["0", "2", "3", "4", "8", "12", "13"],
+      v => (kid.age = v),
+      {
+        max: 120,
+      },
+    );
+    add(`months-${n}`, "number", mine("months"), kid.months, ["5", "6", "7", "11", "13"], v => (kid.months = v), {
       max: 12,
       section: n,
     });

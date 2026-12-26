@@ -37,6 +37,33 @@ function info(name: string, text: string) {
   return `<button type="button" class="info" aria-label="${name}" data-tip="${text}">i</button>`;
 }
 
+function creditAssumptions(panel: HTMLElement, scenario: UsScenario, defaults: readonly string[]) {
+  const line = document.createElement("p");
+  for (const [i, dependent] of scenario.filingUnit.dependents.entries()) {
+    const n = i + 1;
+    const links = [];
+    for (const [key, label] of [
+      ["childTaxCreditQualifyingChild", "child tax credit"],
+      ["otherDependentCreditEligible", "other dependent credit"],
+      ["eitcQualifyingChild", "earned income credit"],
+    ] as const) {
+      const name = `${key}-${n}`;
+      if (!defaults.includes(name)) continue;
+      const link = document.createElement("button");
+      link.type = "button";
+      link.className = "linkbtn";
+      link.textContent = `${label} ${dependent[key] ? "yes" : "no"}`;
+      link.setAttribute("aria-label", `Dependent ${n} ${link.textContent}`);
+      link.onclick = () => $(`us-${name}`).focus();
+      links.push(link);
+    }
+    if (!links.length) continue;
+    line.append(line.childNodes.length ? " · " : "Assumed for ", `dependent ${n} — `);
+    for (const [index, link] of links.entries()) line.append(index ? ", " : "", link);
+  }
+  if (line.childNodes.length) panel.querySelector("dl")?.after(line);
+}
+
 export function wageEditor(
   root: HTMLElement,
   commit: (draft: WageDraft, hash: string) => void,
@@ -173,8 +200,10 @@ export function wageEditor(
         chart.render(answer.chart, scenario.home, destination);
         topics.render(scenario, answer);
         showEstimate(results, answer.home, jurisdictionNames[scenario.home], answer.sources);
+        creditAssumptions(results, scenario, finished?.defaults ?? []);
         if (destination) {
           showEstimate(comparison, answer.destination, jurisdictionNames[destination], answer.sources);
+          creditAssumptions(comparison, scenario, finished?.defaults ?? []);
           const heading = document.createElement("h2");
           heading.textContent = jurisdictionNames[destination];
           comparison.prepend(heading);

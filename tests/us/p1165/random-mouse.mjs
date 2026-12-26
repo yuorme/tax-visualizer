@@ -7,7 +7,6 @@
 // changing how boxes finish, play more by hand: node tests/us/p1165/random-mouse.mjs 1 320 (about 8 minutes).
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
-import { usualCredits } from "../../../src/us/ui/wages/credits.ts";
 import { BUILT_HTML, openPage, PAGE_URL, readBuild } from "../../e2e/page.mjs";
 
 const [first = "1", sequences = "24", path] = process.argv.slice(2);
@@ -153,12 +152,26 @@ function modelOf(s, kind) {
     }),
   };
 }
-// New rows omit the three answers until clicked. Explicit booleans in the starting link always win.
-const answers = kid => ({ ...usualCredits({ ...kid, monthsInHome: kid.months }), ...kid });
+// Schedule 8812 lines 4 and 6 and Publication 596 Rule 8. This model adds only
+// children, siblings and descendants. Linked and clicked answers take priority.
+function expectedCredits(kid, adults) {
+  const known = Number.isInteger(kid.age);
+  const resident = known && (kid.age === 0 || kid.months >= 7);
+  const younger = kid.relationship === "child" || adults.some(a => a.age > kid.age);
+  const young = kid.age <= 18 || (kid.fullTimeStudent && kid.age <= 23);
+  const ctc = resident && kid.age <= 16 && kid.eligibleSsn;
+  return {
+    childTaxCreditQualifyingChild: ctc,
+    otherDependentCreditEligible: known && !ctc,
+    eitcQualifyingChild: resident && (kid.permanentlyDisabled || (younger && young)),
+    ...kid,
+  };
+}
+
 const plain = ({ filing, adults, kids, care, days, fields }, kind) => ({
   filing,
   adults,
-  kids: kids.map(answers),
+  kids: kids.map(kid => expectedCredits(kid, adults)),
   care,
   days: kids.map(({ id }) => (days[id] ?? []).map(r => [r.days, r.fee])),
   fields: fieldIds[kind].map(id => fields[id]),
@@ -307,7 +320,7 @@ function everyControl(m, locked) {
       adult.age,
       value => h => h.adults[i] && Object.assign(h.adults[i], { age: number(value) }),
       there,
-      ["33", "58"],
+      ["21", "25", "33", "58"],
       120,
     );
     list.push({
@@ -328,19 +341,25 @@ function everyControl(m, locked) {
       kid.age,
       value => h => setKidAge(h, kid.id, number(value)),
       there,
-      ["4", "9", "12"],
+      ["0", "3", "4", "9", "12", "23"],
       120,
     );
-    text(`us-months-${n}`, kid.months, value => set("months")(number(value)), there, ["7", "11"], 12);
+    text(`us-months-${n}`, kid.months, value => set("months")(number(value)), there, ["5", "6", "7", "11"], 12);
     for (const flag of flags)
-      list.push({ kind: "check", id: `us-${flag}-${n}`, now: answers(kid)[flag], change: set(flag), there });
+      list.push({
+        kind: "check",
+        id: `us-${flag}-${n}`,
+        now: expectedCredits(kid, shown.adults)[flag],
+        change: set(flag),
+        there,
+      });
     list.push({
       kind: "list",
       id: `us-relationship-${n}`,
       now: kid.relationship,
       change: set("relationship"),
       there,
-      options: () => ["child", "sibling"],
+      options: () => ["child", "sibling", "descendant"],
     });
   });
   list.push({

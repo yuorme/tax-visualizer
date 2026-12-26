@@ -82,17 +82,21 @@ export function withCreditDefaults(
   unit: FilingUnit,
 ): Entries {
   const assumed = new Map<string, boolean>();
+  const filerAges = roster.adults.map((_, i) => Number(entries(`age-${i + 1}`)));
   for (const [i, id] of roster.dependents.entries()) {
     const n = i + 1;
-    const credits = usualCredits({
-      age: Number(entries(`dependent-age-${n}`)),
-      relationship: dependentSchema.relationship.parse(entries(`relationship-${n}`)),
-      monthsInHome: Number(entries(`months-${n}`)),
-      eligibleSsn: entries(`eligibleSsn-${n}`) === true,
-      fullTimeStudent: entries(`fullTimeStudent-${n}`) === true,
-      permanentlyDisabled: entries(`permanentlyDisabled-${n}`) === true,
-      providedOverHalfOwnSupport: unit.dependents.find(d => d.id === id)?.providedOverHalfOwnSupport,
-    });
+    const credits = usualCredits(
+      {
+        age: Number(entries(`dependent-age-${n}`)),
+        relationship: dependentSchema.relationship.parse(entries(`relationship-${n}`)),
+        monthsInHome: Number(entries(`months-${n}`)),
+        eligibleSsn: entries(`eligibleSsn-${n}`) === true,
+        fullTimeStudent: entries(`fullTimeStudent-${n}`) === true,
+        permanentlyDisabled: entries(`permanentlyDisabled-${n}`) === true,
+        providedOverHalfOwnSupport: unit.dependents.find(d => d.id === id)?.providedOverHalfOwnSupport,
+      },
+      filerAges,
+    );
     for (const [key, value] of Object.entries(credits)) assumed.set(`${key}-${n}`, value);
   }
   return name => (defaults.has(name) ? (assumed.get(name) ?? entries(name)) : entries(name));
@@ -148,7 +152,7 @@ function dependentRow(row: HTMLElement, n: number) {
   row.innerHTML = `<legend>Dependent ${n}</legend>
     ${numberField(`dependent-age-${n}`, "Age at year end", maximumEditorAge)}
     <div class="lbl-row">Credit eligibility <button type="button" class="info" aria-label="About dependent credit eligibility"
-      data-tip="Default answers follow the age and eligibility details below. We assume you claim this dependent. Check special cases such as shared custody or a newborn. If you change a box, we keep your answer.">i</button></div>
+      data-tip="Default answers follow the ages and eligibility details you enter. We assume you claim this dependent and a newborn lived with you since birth. Check special cases such as shared custody. If you change a box, we keep your answer.">i</button></div>
     ${checks(creditFacts)}
     <details><summary>Relationship and eligibility details</summary><div class="us-pair">
       ${field(`relationship-${n}`, "Relationship", `<select CONTROL>${options.join("")}</select>`)}
