@@ -908,7 +908,7 @@ test("Maryland assigns care to the higher earner in either order", () => {
       { typicalSeniorHomes: [s.home] },
     ).results[0];
     assert.equal(incomeTax.status, "complete");
-    const lines = incomeTax.value.stateReturn.bases[0].returnLines;
+    const lines: Readonly<Record<string, number>> = incomeTax.value.stateReturn.bases[0].returnLines;
     assert.equal(lines.dependentCareSubtraction, 3000);
     assert.equal(lines.twoIncomeSubtraction, 1200);
   }

@@ -132,3 +132,12 @@ four households pay $850 rent per month and $5,000 for one child.
   The $48,883 − $32,200 = $16,683 taxable income row limits the credit to $1,668.
   Regular care gives **$417** at 25% and all Star 5 gives **$834** at 50%. The visitor uses regular care
   directly. A filed claim with no provider statement retains the split search.
+
+The Maine timing case leaves premiums, spending and driving blank. With those inputs the missing
+provider split used to trigger the long election search. Restoring that search in a scratch copy
+took 5.65 seconds and failed the 150 ms regression. The direct estimate matched entering $0 Star 5.
+
+Seed `0x1233cafe` covered 300 households across the 50 published states, including 65 with care
+expenses, 43 with a January 1 birthday and 87 couples with partly blank benefit statements.
+All 15,000 estimates had totals. Against `5008fd5b`, all 1,244 previously complete published totals
+matched and all 1,530 launch digests, explicit results and default results matched.
