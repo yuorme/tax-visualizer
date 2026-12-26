@@ -1180,12 +1180,34 @@ try {
         assessedValueAfterExemptions: 487100,
         qualifyingHomesteadPercent: 10,
       });
-      // Raising wages above the cap hides the DP-8 inputs and clears the stale parcel.
+      // The cap hides the parcel. Returning to the same pay must restore the same relief.
+      await nhTown.selectOption("manchester");
+      await nhShare.fill("100");
+      await settled(page);
+      const parcel = draft().nhHomesteadRelief;
+      const withRelief = await page.textContent(homeTotal);
+      assert.notEqual(withRelief, "$7,388");
+      await page.reload();
+      await settled(page);
       await page.locator("#us-wages-1").typeOnly("50000");
       await page.keyboard.press("Tab");
       assert.match(await page.textContent(homeTotal), /^-?\$[\d,]+$/);
       await nhTown.waitFor({ state: "detached" });
-      assert.equal(draft().nhHomesteadRelief, undefined);
+      assert.deepEqual(draft().nhHomesteadRelief, parcel);
+      assert.deepEqual(
+        await page.evaluate(() => JSON.parse(localStorage.getItem("taxcmp-us")).scenario.nhHomesteadRelief),
+        parcel,
+      );
+      await page.reload();
+      await settled(page);
+      await page.locator("#us-wages-1").typeOnly("15000");
+      await page.keyboard.press("Tab");
+      await settled(page);
+      await card(page, "home");
+      assert.equal(await nhTown.inputValue(), "manchester");
+      assert.equal(await nhAssessment.inputValue(), "487,100");
+      assert.equal(await nhShare.inputValue(), "100");
+      assert.equal(await page.textContent(homeTotal), withRelief);
       await fits();
       // NH comparison column exposes the same inputs and hides them when another destination is chosen.
       await open({ ...nh, home: "US-MA" });

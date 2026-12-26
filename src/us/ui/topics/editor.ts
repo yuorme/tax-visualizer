@@ -34,6 +34,7 @@ import { type DcCare, type DcCareText, dcCareChildren, dcCareText, renderDcCareF
 import type { FederalTopicLimits, TopicEstimate } from "./estimate.ts";
 import {
   applyTopicPending,
+  clearStaleAnswers,
   FieldError,
   fieldsFor,
   pitCgEdits,
@@ -692,19 +693,8 @@ export function topicEditor(
     }
     lastYear = s.year;
     if (estimate) {
-      let repaired = false;
-      if (estimate.clearStaleMeCare && s.filingUnit.meCareProviderExpenses) {
-        delete s.filingUnit.meCareProviderExpenses;
-        repaired = true;
-      }
-      if (estimate.clearStaleNhDp8 && (s.nhHomesteadRelief || s.homeOverrides?.nhHomesteadRelief)) {
-        delete s.nhHomesteadRelief;
-        delete s.homeOverrides?.nhHomesteadRelief;
-        if (s.homeOverrides && Object.keys(s.homeOverrides).length === 2) delete s.homeOverrides;
-        repaired = true;
-      }
       // Commit the repaired link after the current worker reply finishes rendering.
-      if (repaired) queueMicrotask(update);
+      if (clearStaleAnswers(s, estimate)) queueMicrotask(update);
       okRelief = estimate.okRelief;
       meCare = estimate.meCare;
       nhDp8 = estimate.nhDp8;
@@ -1084,6 +1074,22 @@ export function topicEditor(
     accepted(control: Element) {
       const field = rowOf.get(control.closest(".us-topic-row") ?? control)?.field;
       if (!field) return;
+      const { id } = field;
+      const q = lastEstimate?.quantities;
+      const workerField = /^(premium|traditional401kAnnual|roth401kAnnual)-(\d+)$/.exec(id);
+      if (workerField) {
+        const worker = q?.workers.status === "complete" && q.workers.value[Number(workerField[2]) - 1];
+        if (!worker || field.resolved == null) return;
+        // A 401(k) election and the payment the worker could actually make can differ.
+        if (workerField[1] === "traditional401kAnnual") return String(Math.round(worker.traditional401kReduction));
+        if (workerField[1] === "roth401kAnnual") return String(Math.round(worker.roth401kPayment));
+      }
+      if ((id === "annualMiles" || id === "litresPer100Km") && q?.annualGasolineUsGallons.status !== "complete") return;
+      const home = lastEstimate?.home;
+      const line = id === "annualPropertyBill" ? "property" : id === "annualTaxableSpending" ? "sales" : undefined;
+      if (line && (home?.status !== "available" || home.tax.lines.find(l => l.id === line)?.status === "missing"))
+        return;
+      if (field.resolved !== undefined) return field.resolved ?? undefined;
       const text = field.entered ? field.entry : field.effective;
       const choice = field.choices?.find(([value]) => value === text);
       if (choice) return choiceOf(field.id, choice[1], choice[0]);
