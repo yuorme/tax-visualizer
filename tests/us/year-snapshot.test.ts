@@ -453,7 +453,8 @@ test("wait", () => new Promise(resolve => setTimeout(resolve, 5000)));
 import { spawnSync } from "node:child_process";
 import { test } from "node:test";
 test("grandchild loads fresh", () => {
-  const res = spawnSync(process.execPath, ["probe.ts"], { encoding: "utf8" });
+  const { NODE_TEST_CONTEXT: _, ...childEnv } = process.env;
+  const res = spawnSync(process.execPath, ["probe.ts"], { encoding: "utf8", env: childEnv });
   assert.equal(res.status, 0, res.stderr);
   assert.equal(res.stdout, ${JSON.stringify(served.replace("snapshot", "files"))});
   assert.match(res.stderr, /no live parent process/);
