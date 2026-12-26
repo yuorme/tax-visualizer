@@ -90,6 +90,25 @@ async function firstVisit(page, width) {
   const plot = page.locator("#us-region-plot");
   const bars = plot.getByRole("button");
   assert.equal(await bars.count(), 51);
+  // A transparent extension of the link used to steal the top of NY at (243, 245).
+  await page.setViewportSize({ width, height: 450 });
+  await page.locator("#us-show-amounts").evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
+  const stolen = await bars.evaluateAll(columns => {
+    const toggle = document.getElementById("us-show-amounts");
+    const first = Math.min(...columns.map(column => column.getBoundingClientRect().top));
+    return columns.flatMap(column => {
+      const { left, right, top } = column.getBoundingClientRect();
+      if (top !== first) return [];
+      const y = Math.ceil(top);
+      if (document.elementFromPoint((left + right) / 2, y) !== column) return [column.dataset.state];
+      for (let x = Math.ceil(left); x < right; x++)
+        if (toggle.contains(document.elementFromPoint(x, y))) return [column.dataset.state];
+      return [];
+    });
+  });
+  assert.deepEqual(stolen, [], `Exact amounts must not intercept a bar at ${width}px`);
+  await page.setViewportSize({ width, height: 850 });
+  await page.evaluate(() => scrollTo(0, 0));
   if (width === 1280) {
     const toggle = await page.locator("#us-show-amounts").boundingBox();
     const texas = await plot.locator('.is-dest[data-state="US-TX"]').boundingBox();
