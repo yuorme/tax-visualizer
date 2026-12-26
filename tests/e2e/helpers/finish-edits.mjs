@@ -1,3 +1,43 @@
+import assert from "node:assert/strict";
+import { isDeepStrictEqual } from "node:util";
+
+/**
+ * DC's number is withheld from visitors. Keep checking the page worker's exact dollars for the finished
+ * household, including on cache hits, as well as checking that the page doesn't publish them.
+ */
+export function observeDc(page) {
+  return page.addInitScript(() => {
+    window.dcAnswers = [];
+    const send = Worker.prototype.postMessage;
+    Worker.prototype.postMessage = function (message, ...args) {
+      const scenario = message?.job?.scenario;
+      if (scenario?.home === "US-DC") {
+        this.addEventListener(
+          "message",
+          ({ data }) => {
+            const tax = data.answer?.home?.tax;
+            if (tax?.status === "complete") window.dcAnswers.push([scenario, tax.netYearlyTax]);
+          },
+          { once: true },
+        );
+      }
+      return send.call(this, message, ...args);
+    };
+  });
+}
+
+export async function dcTotal(page) {
+  assert.equal(await page.textContent(homeTotal), "No total yet");
+  const draft = JSON.parse(new URLSearchParams(new URL(page.url()).hash.slice(1)).get("draft"));
+  assert.equal(draft.home, "US-DC");
+  const answers = await page.evaluate(() => window.dcAnswers);
+  const reply = answers.findLast(([{ country, year, ...scenario }]) => isDeepStrictEqual(scenario, draft));
+  assert.ok(reply, "The worker completed the DC household in the link");
+  return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 })
+    .format(reply[1])
+    .replace("-", "−");
+}
+
 /**
  * Playwright's fill() types without leaving the box. The US editor counts text only once the visitor leaves the box
  * or presses Enter (#1165), so these specs leave it after every fill.

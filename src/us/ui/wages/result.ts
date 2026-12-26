@@ -293,8 +293,8 @@ export function showAssumed(
       const row = element("li");
       const line = onPage(id) ? link("", () => go(id)) : element("div");
       if (id) line.dataset.control = id;
-      if (onPage(id)) line.setAttribute("aria-label", `Change ${label}, now ${value}`);
-      line.append(element("span", label), element("b", value));
+      if (onPage(id)) line.setAttribute("aria-label", `Change ${label} ${value}`);
+      line.append(element("span", label), " ", element("b", value));
       row.append(line);
       if (note) row.append(element("small", note));
       rows.append(row);
@@ -310,7 +310,7 @@ export function showAssumed(
       const shown = text.charAt(0).toUpperCase() + text.slice(1);
       const change = onPage(id) ? link(shown, () => go(id)) : element("span", shown);
       if (id) change.dataset.control = id;
-      if (onPage(id)) change.setAttribute("aria-label", `Change ${label}, now ${value}`);
+      if (onPage(id)) change.setAttribute("aria-label", `Change ${label} ${value}`);
       line.append(change);
     }
     parent.append(element("p", value, "us-note"), line);
@@ -417,7 +417,7 @@ export function showBreakdown(root: HTMLElement, results: Results) {
       [away, estimate.destination],
     ] as const)
       if (state && column.status === "available") {
-        const details = ratesAndSources(state, column, estimate.sources);
+        const details = ratesAndSources(state, column, estimate.sources, stateIn(results, state));
         details.id = state === scenario.home ? "us-local-home" : "us-local-away";
         details.open = opened.has(details.id);
         root.append(details);
@@ -532,13 +532,19 @@ function termWithSource(
 }
 
 /** The rates, input values and sources behind one column of the breakdown. */
-function ratesAndSources(state: Jurisdiction, estimate: Column, sources: Record<string, string>) {
+function ratesAndSources(
+  state: Jurisdiction,
+  estimate: Column,
+  sources: Record<string, string>,
+  result: ReturnType<typeof stateIn>,
+) {
   const details = element("details", undefined, "us-sources");
   details.append(element("summary", `Local rates and sources: ${jurisdictionNames[state]}`));
   const { tax, assumedAnswers: answers } = estimate;
   if (tax.status === "incomplete") {
     details.append(element("p", `Known yearly tax subtotal: ${usd(tax.knownTaxSubtotal)}`));
-    for (const gap of tax.gaps) {
+    // The income line combines several questions. Use the individual paths from the chart.
+    for (const gap of result && "questions" in result ? result.questions : tax.gaps) {
       const reason = element("p", plain(gap.reason) || `Still needed: ${needOf(gap.path, gap.reason)}.`);
       reason.dataset.gap = gap.path;
       details.append(reason);
@@ -576,8 +582,15 @@ function ratesAndSources(state: Jurisdiction, estimate: Column, sources: Record<
           : "";
     const origin = input.status === "available" ? ` · ${input.origin}` : "";
     const amount = element("dd");
-    if (line.amount === undefined) amount.append(plain(line.reason) || "Not available");
-    else {
+    if (line.amount === undefined) {
+      amount.append(plain(line.reason) || "Not available");
+      const issue = line.reason.match(/https:\/\/github\.com\/yuorme\/tax-visualizer\/issues\/(\d+)$/);
+      if (issue) {
+        const source = element("a", `Issue #${issue[1]}`);
+        source.href = issue[0];
+        amount.append(" ", source);
+      }
+    } else {
       amount.textContent = split ? `${cents.format(line.amount)} · ${split}` : `${usd(line.amount)}${rate}${origin}`;
       if (line.assumption && !occupationalFee && plain(line.assumption)) amount.append(` · ${plain(line.assumption)}`);
     }

@@ -97,7 +97,7 @@ export function stateChart(root: HTMLElement, pin: HTMLElement, choose: (state: 
       line.type = "button";
       line.className = "code us-amount";
       line.dataset.state = state;
-      line.append(document.createElement("span"), document.createElement("b"));
+      line.append(document.createElement("span"), " ", document.createElement("b"));
       line.onclick = () => choose(state);
       lines.set(state, line);
       list.append(line);
