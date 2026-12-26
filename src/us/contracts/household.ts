@@ -32,7 +32,15 @@ const benefitStatement = z
     "Benefit portions cannot exceed gross benefits",
   );
 
+// A yearly amount does not attest a filed line 6b, even when that line would be zero.
+const yearlyBenefit = z
+  .strictObject({ gross: statementAmount, nontaxable: statementAmount.optional() })
+  .refine(b => (b.nontaxable ?? 0) <= b.gross, "Benefit portions cannot exceed gross benefits");
+
 const workerSchema = z.strictObject({
+  unfiledSocialSecurity: yearlyBenefit.optional(),
+  // On launch examples the editor also uses "unclassified" to invalidate old choices.
+  mixedPensions: z.array(jurisdictionSchema).optional(),
   id: z.string().min(1),
   // Actual age on December 31. Federal age tests may count the day before a January 1 birthday.
   age: nonnegativeSchema.int(),
@@ -225,7 +233,11 @@ export function clearSouthAtlanticPension(adult: z.infer<typeof workerSchema>) {
 }
 
 // Older drafts and links could retain a hidden election after a numeric zero.
-const savedWorker = workerSchema.transform(adult => {
+const savedWorker = workerSchema.transform((adult, ctx) => {
+  if (adult.socialSecurityBenefits && adult.unfiledSocialSecurity) {
+    ctx.addIssue({ code: "custom", message: "Enter one Social Security statement per earner" });
+    return z.NEVER;
+  }
   if (!adult.legallyBlind) delete adult.mdReaderExpenses;
   if (!adult.annualQualifyingPension) {
     // A filed NJ amount stands on its own even after federal taxable pay reaches zero.

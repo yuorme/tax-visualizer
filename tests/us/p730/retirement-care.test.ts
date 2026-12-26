@@ -307,10 +307,11 @@ test("Social Security and pension validation catches incomplete statements, 85% 
   const s = baseScenario();
   const adult = s.filingUnit.adults[0];
 
-  assert.throws(
-    () => applySocialSecurity(adult, 1, new Map([["socialSecurityGross-1", "24000"]])),
-    error => error instanceof FieldError && error.fieldId === "socialSecurityTaxable-1",
-  );
+  applySocialSecurity(adult, 1, new Map([["socialSecurityGross-1", "24000"]]));
+  assert.deepEqual(adult.unfiledSocialSecurity, { gross: 24000 });
+  assert.equal(adult.socialSecurityBenefits, undefined);
+  applySocialSecurity(adult, 1, new Map([["socialSecurityGross-1", ""]]));
+  assert.equal(adult.unfiledSocialSecurity, undefined);
   assert.throws(
     () => applySocialSecurity(adult, 1, new Map([["socialSecurityTaxable-1", "3500"]])),
     error => error instanceof FieldError && error.fieldId === "socialSecurityGross-1",
@@ -734,7 +735,7 @@ test("dependent care validation, filing-unit synchronization (including MFJ->Sin
   age8.dependents[0].age = 8;
   syncDependentCareWithFilingUnit(prevUnit, age8);
   assert.equal(age8.dependentCare?.persons[0].ageAtCare, 4);
-  assert.match(careAgeProblem(age8) ?? "", /age during care is 4, which doesn’t fit age 8/);
+  assert.match(careAgeProblem(age8) ?? "", /age when cared for is 4, which doesn’t fit age 8/);
 
   // MFJ -> Single / HoH drops adult-1 (as well as adult-2) from both saved dependentCare.persons and carePending drafts.
   const mfjWithSpouse = structuredClone(s.filingUnit);

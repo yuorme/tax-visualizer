@@ -1,7 +1,8 @@
 # Commands
 
-The pure TypeScript engine uses YAML in `data/years/<year>/`. The build inlines the static app into
-`dist/index.html` with no server or database. See README.md for layout and `docs/agents/` for role files.
+The pure TypeScript engine uses YAML in `data/years/<year>/`. The build writes the static app
+to `dist/index.html` and the US view to `dist/us-<hash>.js`, with no server or database. See README.md for layout and
+`docs/agents/` for role files.
 
 - `npm run check:auto` — selects the PR's check under [Validation](../../AGENTS.md#validation).
 - `npm run check:us` and `npm run check:ca` — full lint, typecheck, build and inventory with country-specific

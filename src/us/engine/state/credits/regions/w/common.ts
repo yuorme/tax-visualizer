@@ -1,4 +1,5 @@
 import { outsideWorkingAgeCoverage } from "../../../../../contracts/household.ts";
+import { ordinaryOwnerBill } from "../../../../../data/senior-residences.ts";
 import type { Fields } from "../../../../federal/parameters.ts";
 import { program as federalProgram } from "../../../../federal/parameters.ts";
 import { earnedIncomeCredit } from "../../../../federal/tables.ts";
@@ -158,7 +159,9 @@ export function alreadyRelieved(input: Pick<CreditInput, "jurisdictionInputs">):
   const bill = input.jurisdictionInputs.annualOwnerTax;
   return (
     bill.status === "available" &&
-    (bill.origin === "User-entered" || input.jurisdictionInputs.seniorLaunchParcel === true) &&
+    (bill.origin === "User-entered" ||
+      input.jurisdictionInputs.seniorLaunchParcel === true ||
+      ordinaryOwnerBill in input.jurisdictionInputs) &&
     input.jurisdictionInputs.propertyReliefAlreadyIncluded
   );
 }

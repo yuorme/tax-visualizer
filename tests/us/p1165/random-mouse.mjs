@@ -7,6 +7,7 @@
 // changing how boxes finish, play more by hand: node tests/us/p1165/random-mouse.mjs 1 320 (about 8 minutes).
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
+import { addChild, card, more, removeChild } from "../../e2e/helpers/finish-edits.mjs";
 import { BUILT_HTML, openPage, PAGE_URL, readBuild } from "../../e2e/page.mjs";
 
 const [first = "1", sequences = "24", path] = process.argv.slice(2);
@@ -113,7 +114,7 @@ function address({ kind, basic, h }) {
     },
   };
   const topic = topicOf[kind];
-  const topics = { topic, advanced: basic ? [] : [topic], units: "us", region: "west" };
+  const topics = { topic, advanced: basic ? [] : [topic], units: "us", region: "west", destination: "US-NM" };
   const fragment = {
     s: "1",
     country: "US",
@@ -152,10 +153,28 @@ function modelOf(s, kind) {
     }),
   };
 }
+// Schedule 8812 lines 4 and 6 and Publication 596 Rule 8. This model adds only
+// children, siblings and descendants. Linked and clicked answers take priority.
+function expectedCredits(kid, adults) {
+  const covered =
+    Number.isInteger(kid.age) &&
+    kid.relationship === "child" &&
+    kid.eligibleSsn &&
+    !kid.permanentlyDisabled &&
+    (kid.age === 0 || kid.months >= 7);
+  const young = kid.age <= 18 || (kid.fullTimeStudent && kid.age <= 23);
+  return {
+    childTaxCreditQualifyingChild: covered && kid.age <= 16,
+    otherDependentCreditEligible: covered && kid.age >= 17,
+    eitcQualifyingChild: covered && young && adults.some(a => a.age > kid.age),
+    ...kid,
+  };
+}
+
 const plain = ({ filing, adults, kids, care, days, fields }, kind) => ({
   filing,
   adults,
-  kids: kids.map(kid => ({ ...kid, ...Object.fromEntries(flags.map(flag => [flag, kid[flag]])) })),
+  kids: kids.map(kid => expectedCredits(kid, adults)),
   care,
   days: kids.map(({ id }) => (days[id] ?? []).map(r => [r.days, r.fee])),
   fields: fieldIds[kind].map(id => fields[id]),
@@ -236,7 +255,9 @@ function setCount(h, count) {
       age: undefined,
       months: 12,
       relationship: "child",
-      ...Object.fromEntries(flags.map(flag => [flag, flag === "eligibleSsn"])),
+      eligibleSsn: true,
+      fullTimeStudent: false,
+      permanentlyDisabled: false,
     });
   }
 }
@@ -272,10 +293,10 @@ function controls(m, locked = m.refused) {
     const kid = kids[n - 1];
     const known = m.accepted.kids.some(({ id }) => id === kid?.id);
     if (control.statement) control.group = control.statement[0];
-    else if (/^Remove care person/.test(control.name)) control.group = care[control.name.split(" ").at(-1) - 1].id;
+    else if (control.remove) control.group = care[control.remove - 1].id;
     else if (/^topic-care-/.test(part)) control.group = care[n - 1].id;
     else if (row) control.group = kid.id;
-    else if (/^us-(count|filing)$/.test(at)) control.group = "people";
+    else if (/^us-filing$/.test(at)) control.group = "people";
     else if (!at || /^(wages|age|ssn|topic-.*)$/.test(part ?? "topic-")) control.group = at || "none";
     else control.group = !known ? "people" : part === "dependent-age" ? kid.id : at;
   }
@@ -302,7 +323,7 @@ function everyControl(m, locked) {
       adult.age,
       value => h => h.adults[i] && Object.assign(h.adults[i], { age: number(value) }),
       there,
-      ["33", "58"],
+      ["21", "25", "33", "58"],
       120,
     );
     list.push({
@@ -313,7 +334,6 @@ function everyControl(m, locked) {
       change: value => h => h.adults[i] && Object.assign(h.adults[i], { ssn: value }),
     });
   });
-  text("us-count", shown.kids.length, value => h => setCount(h, number(value)), always, ["1", "2", "3"], maxKids);
   shown.kids.forEach((kid, i) => {
     const n = i + 1;
     const there = h => !!kidIn(h, kid.id);
@@ -323,19 +343,25 @@ function everyControl(m, locked) {
       kid.age,
       value => h => setKidAge(h, kid.id, number(value)),
       there,
-      ["4", "9", "12"],
+      ["0", "3", "4", "9", "12", "23"],
       120,
     );
-    text(`us-months-${n}`, kid.months, value => set("months")(number(value)), there, ["7", "11"], 12);
+    text(`us-months-${n}`, kid.months, value => set("months")(number(value)), there, ["5", "6", "7", "11"], 12);
     for (const flag of flags)
-      list.push({ kind: "check", id: `us-${flag}-${n}`, now: kid[flag], change: set(flag), there });
+      list.push({
+        kind: "check",
+        id: `us-${flag}-${n}`,
+        now: expectedCredits(kid, shown.adults)[flag],
+        change: set(flag),
+        there,
+      });
     list.push({
       kind: "list",
       id: `us-relationship-${n}`,
       now: kid.relationship,
       change: set("relationship"),
       there,
-      options: () => ["child", "sibling"],
+      options: () => ["child", "sibling", "descendant"],
     });
   });
   list.push({
@@ -389,24 +415,24 @@ function everyControl(m, locked) {
     });
     list.push({
       kind: "button",
-      name: `Remove care person ${n}`,
+      remove: n,
       there,
       change: h => Object.assign(h, { care: h.care.filter(p => p.id !== id) }),
     });
   });
   if (m.kind === "care") {
     const unused = h => h.kids.find(kid => !h.care.some(p => p.id === kid.id));
-    if (unused(shown) && m.open?.id !== "us-count")
+    if (unused(shown))
       list.push({
         kind: "button",
-        name: "Add care person",
+        name: "Add care costs",
         there: always,
         change: h => h.care.push({ id: unused(h).id, age: unused(h).age, expenses: 0, incapable: false }),
       });
     if (shown.care.length)
       list.push({
         kind: "button",
-        name: "Clear dependent care",
+        id: "us-topic-care-clear",
         there: h => h.care.length > 0,
         change: h => Object.assign(h, { care: [] }),
       });
@@ -433,12 +459,12 @@ function everyControl(m, locked) {
           });
         }
         if (row.days === "") return;
-        const label = `Dependent ${i + 1} · Qualifying days ${j + 1}`;
+
         const mine = h => h.days[kid.id]?.some(r => r.key === row.key);
         const change = h => Object.assign(h.days, { [kid.id]: (h.days[kid.id] ?? []).filter(r => r.key !== row.key) });
         list.push({
           kind: "button",
-          name: `Clear ${label.toLowerCase()}`,
+          beside: `us-topic-nmDays-${i + 1}-${j + 1}`,
           there: mine,
           change,
           statement: [kid.id, row.key, i + 1, j + 1],
@@ -474,24 +500,49 @@ function everyControl(m, locked) {
 async function play(page, seed, log) {
   const r = randomFrom(seed);
   const m = new Model(start(r));
+  let destination = "US-NM";
   const url = address({ kind: m.kind, basic: m.basic, h: m.accepted });
   await page.goto("about:blank");
   await page.goto(url);
-  await page.locator("#us-region-plot .us-bar-code").first().waitFor();
+  await page.locator("#us-results:not([data-busy]) #us-region-plot .us-col[aria-label] .us-col-code").first().waitFor();
   await page.evaluate(() => {
     for (const details of document.querySelectorAll("#us-dependents details")) details.open = true;
   });
-  const locate = ({ id, name, beside }) =>
-    id
-      ? page.locator(`#${id}`)
-      : name
-        ? page.getByRole("button", { name, exact: true })
-        : page.locator(".us-topic-row", { has: page.locator(`#${beside}`) }).locator(".linkbtn");
+  const locate = ({ id, name, beside, remove }) =>
+    remove
+      ? page.locator(".us-care-head button").nth(remove - 1)
+      : id
+        ? page.locator(`#${id}`)
+        : name
+          ? page.getByRole("button", { name, exact: true })
+          : page.locator(".us-topic-row", { has: page.locator(`#${beside}`) }).locator(".linkbtn");
   // A reply can move the page between looking a control up and pressing it. Someone watching the page would wait too.
   const settled = () =>
-    page.waitForFunction(() => document.getElementById("us-estimate").textContent !== "Calculating…");
+    page.waitForFunction(() => document.querySelector("#us-results:not([data-busy]) #us-home-total:not(:empty)"));
+  const cardFor = ({ id, beside }) => {
+    const key = id ?? beside ?? "";
+    if (/^us-(age-1|ssn-)/.test(key)) return "household";
+    if (/^us-(wages|filing|age-2|home|destination|region-plot|undo|cards)/.test(key)) return;
+    if (/topic-(premium|annualMortgage)/.test(key)) return "deductions";
+    if (/topic-annualTaxable/.test(key)) return "spending";
+    if (/topic-(annualProperty|nmComparison|homeValue)/.test(key)) return "home";
+    return "children";
+  };
   const place = async (control, block = r.pick(["center", "nearest"])) => {
     await settled();
+    const target = cardFor(control);
+    if (target && !(await locate(control).isVisible()) && !m.refused) {
+      if (m.open && !(await page.locator(`#us-cards [data-card="${target}"][aria-expanded=true]`).count())) {
+        await page
+          .locator("#us-pay-card .us-label")
+          .first()
+          .click({ position: { x: 1, y: 1 } });
+        m.finish();
+        await check("finish before changing card", 1);
+      }
+      if (!m.refused) await card(page, target);
+      await settled();
+    }
     return locate(control).evaluate((el, block) => {
       const details = el.closest("details");
       if (details) details.open = true;
@@ -508,10 +559,11 @@ async function play(page, seed, log) {
   async function check(did, writes) {
     const now = await page.evaluate(() => {
       const value = el => (el.type === "checkbox" ? el.checked : el.value);
-      const boxes = document.querySelectorAll("#us-form [name], #us-topic-fields :is(input, select)");
+      const boxes = document.querySelectorAll("[form=us-form][name], #us-topics :is(input, select)");
       const { writes } = window;
       window.writes = { save: 0, link: 0 };
       return {
+        selected: document.querySelector("#us-cards [aria-expanded=true]")?.dataset.card,
         writes,
         saved: JSON.parse(localStorage.getItem("taxcmp-us")).scenario,
         link: JSON.parse(new URLSearchParams(location.hash.slice(1)).get("draft")),
@@ -534,8 +586,18 @@ async function play(page, seed, log) {
       );
     const all = controls(m);
     const ids = all.flatMap(c => (c.id ? [c.id] : []));
+    // Children has one unused row per child only while New Mexico is in the comparison.
+    if (m.kind !== "care" && now.selected === "children")
+      for (const [i] of m.shown.kids.entries()) {
+        for (const part of ["Days", "Fee"]) {
+          const id = `us-topic-nm${part}-${i + 1}-1`;
+          assert.equal(now.page[id], destination === "US-NM" ? "" : undefined, `${did}: ${id} for ${destination}`);
+          ids.push(id);
+        }
+      }
     for (const { id, now: value } of all) {
       if (!id || id === m.open?.id || (id.startsWith("us-topic-") && value === undefined)) continue;
+      if (id.startsWith("us-topic-") && cardFor({ id }) !== now.selected) continue;
       const text = value === undefined || Number.isNaN(value) ? "" : value;
       const got = typeof now.page[id] === "string" ? now.page[id].replace(/,/g, "") : now.page[id];
       if (!Number.isNaN(value))
@@ -609,12 +671,21 @@ async function play(page, seed, log) {
     await check(log.at(-1), 1);
   }
   async function press(control, times = 1, writes = times) {
+    // A new statement has no Reset button until its second box counts.
+    if (control.statement && !control.there(m.accepted)) {
+      assert.ok(m.open && !(await locate(control).isVisible()));
+      await page.keyboard.press("Enter");
+      m.finish();
+      await check("Enter before Reset", 1);
+      assert.ok(await locate(control).isVisible());
+    }
     log.push(`${times > 1 ? "double click" : "click"} ${control.id ?? control.name ?? `Clear ${control.beside}`}`);
     const box = await place(control);
     await page.mouse.click(...middle(box), { clickCount: times });
     const there = land(control);
     if (control.kind === "check") {
-      if (there && times === 1) m.apply(control.change(!control.now), control.group);
+      // Even a double click that leaves the original value makes a credit answer explicit.
+      if (there) m.apply(control.change(times === 1 ? !control.now : control.now), control.group);
     } else if (there) m.apply(control.change, control.group);
     if (!m.refused) m.blanks++;
     if (writes) await check(log.at(-1), writes);
@@ -707,13 +778,15 @@ async function play(page, seed, log) {
       const n = r.int(1, m.accepted.care.length || 1);
       const person = m.accepted.care[n - 1];
       if (step === 0) {
+        await more(page);
         await type(
-          all.find(c => c.id === "us-count"),
-          String(r.int(1, m.accepted.kids.length)),
+          all.find(c => c.id === "us-wages-1"),
+          "45300",
         );
         continue;
       }
-      await press({ kind: "button", name: `Show care person ${n}`, there: () => false }, r.pick([1, 2]));
+      await page.locator(`label[for="us-topic-care-expenses-${n}"]`).click();
+      m.finish();
       const at = m.accepted.care.findIndex(p => p.id === person.id);
       if (at < 0) break;
       m.basic = false;
@@ -757,7 +830,7 @@ async function play(page, seed, log) {
     const kind = r.pick([
       "type",
       "type",
-      "count",
+      "people",
       "arrow",
       "arrow",
       "check",
@@ -771,13 +844,27 @@ async function play(page, seed, log) {
     if (kind === "type") {
       const box = r.pick(boxes);
       await type(box, box.id === "us-wages-1" && r.chance(0.15) ? "52,00" : r.pick(box.values));
-    } else if (kind === "count")
-      await type(
-        all.find(c => c.id === "us-count"),
-        String(r.int(0, Math.min(maxKids, m.accepted.kids.length + 1))),
-      );
-    else if (kind === "arrow")
-      await arrow(r.pick(r.chance(0.4) ? of("number").filter(c => c.id === "us-count") : of("number")));
+    } else if (kind === "people") {
+      const size = m.shown.kids.length;
+      const join = !size || (size < maxKids && r.chance(0.5));
+      log.push(join ? "add child" : `remove child ${size}`);
+      const button = join ? addChild(page) : removeChild(page, size);
+      await button.click();
+      m.finish();
+      if (!m.refused) {
+        const next = size + (join ? 1 : -1);
+        if (join) {
+          assert.equal(await page.locator(`#us-dependent-age-${next}`).inputValue(), "");
+          await page.locator(`#us-dependent-age-${next}`).fill("5");
+          await page.keyboard.press("Tab");
+        }
+        m.apply(h => {
+          setCount(h, next);
+          if (join) h.kids.at(-1).age = 5;
+        }, "people");
+      }
+      await check(log.at(-1), 2);
+    } else if (kind === "arrow" && of("number").length) await arrow(r.pick(of("number")));
     else if (kind === "check") {
       await press(r.pick(of("check")), r.pick([1, 1, 2]));
     } else if (kind === "list" && of("list").length)
@@ -802,14 +889,9 @@ async function play(page, seed, log) {
   }
   if (!m.refused && r.chance(0.3)) {
     // These change what the page shows. After a move the old home's bill no longer applies.
-    const [name, value] = r.pick([
-      ["region"],
-      ["topic", "Driving"],
-      ["level", m.basic ? "Advanced" : "Basic"],
-      ["home", "US-TX"],
-    ]);
+    const [name, value] = r.pick([["region"], ["destination", "US-NY"], ["home", "US-TX"]]);
     log.push(`${name} ${value ?? "Northeast"}`);
-    const control = name === "region" ? { id: "us-region-picker [value=northeast]" } : { id: `us-${name}` };
+    const control = name === "region" ? { id: "us-region-plot [data-state=US-NY]" } : { id: `us-${name}` };
     const box = await place(control);
     await page.mouse.click(...middle(box));
     m.finish();
@@ -820,21 +902,29 @@ async function play(page, seed, log) {
         await page.locator("select:focus").selectOption(value);
       }
       if (name === "home") m.apply(h => Object.assign(h.fields, { annualPropertyBill: undefined }));
-      const now = await locate(control).evaluate(el => (el.type === "radio" ? el.checked : el.value));
+      else {
+        destination = "US-NY";
+        assert.equal(await page.inputValue("#us-destination"), destination, "immediate comparison");
+        // The chart marks the comparison when the worker returns its totals.
+        await settled();
+      }
+      const now = await locate(control).evaluate(el =>
+        el.closest("#us-region-plot") ? el.classList.contains("is-dest") : el.value,
+      );
       assert.equal(now, value ?? true, `${log.at(-1)} on the page`);
     }
     await check(log.at(-1), 1);
   }
   const total = async () => {
-    await page.locator("#us-estimate .us-total").waitFor();
-    return page.locator("#us-estimate .us-total").textContent();
+    await page.locator("#us-results:not([data-busy]) #us-home-total:not(:empty)").waitFor();
+    return page.locator("#us-results:not([data-busy]) #us-home-total:not(:empty)").textContent();
   };
   if (m.open) {
     log.push("click the heading");
-    await page.locator("#us-form").evaluate(el => el.previousElementSibling.scrollIntoView());
+    await page.locator("#us-pay-card .us-pay-grid").scrollIntoViewIfNeeded();
     await page
-      .locator("#us-form")
-      .evaluate(el => el.previousElementSibling.querySelector("h2").getBoundingClientRect().toJSON())
+      .locator("#us-pay-card .us-pay-grid")
+      .evaluate(el => el.getBoundingClientRect().toJSON())
       .then(({ x, y }) => page.mouse.click(x + 5, y + 5));
     m.finish();
     await check("click the heading", 1);

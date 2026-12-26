@@ -1,4 +1,5 @@
 import materiality from "../../../../../../../data/us/materiality.json" with { type: "json" };
+import { ordinaryOwnerBill } from "../../../../../data/senior-residences.ts";
 import type { Fields } from "../../../../federal/parameters.ts";
 import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
 import { netBenefits } from "../../../base/regions/ne/retirement.ts";
@@ -78,10 +79,12 @@ function seniorRebate({ input, federalData }: CreditEnvironment, params: Fields)
     return { amount: 0 };
   const bill = renter ? j.annualQualifyingRent : j.annualOwnerTax;
   const paid = renter ? c?.qualifyingRentPaid : c?.qualifyingPropertyTaxPaid;
-  const actual = renter
+  // A partial PA-1000 replaces the example's claim facts, but the resolved
+  // home bill is still the payment unless line 14 supplies its own amount.
+  const resolved = renter
     ? q.rentBasis === "actual-qualifying-rent"
-    : bill.status === "available" && bill.origin === "User-entered";
-  const fullBill = (actual || launch) && bill.status === "available" ? bill.value : undefined;
+    : j.seniorLaunchParcel || ordinaryOwnerBill in j || (bill.status === "available" && bill.origin === "User-entered");
+  const fullBill = (resolved || launch) && bill.status === "available" ? bill.value : undefined;
   const fullPayment = paid ?? fullBill;
   const wages = decimalSum(...adults.map(a => a.grossAnnualWages));
   const benefits = netBenefits(input, federalData);
@@ -93,7 +96,9 @@ function seniorRebate({ input, federalData }: CreditEnvironment, params: Fields)
       roundProduct(Math.max(0, net), included) / 100,
     );
   const low = c?.householdIncomeLine13 ?? line13(benefits.minimum);
-  const high = c?.householdIncomeLine13 ?? (launch ? line13(benefits.maximum) : Infinity);
+  const high =
+    c?.householdIncomeLine13 ??
+    (launch || j.visitorDefaults?.has("pa1000.householdIncomeLine13") ? line13(benefits.maximum) : Infinity);
   const bands = rows(params["income-bands-through"], "income-bands-through");
   const rentPercent = number(params, "rent-as-property-tax-percent", "percent");
   const burdenPercent = number(params, "supplement-tax-burden-percent", "percent");

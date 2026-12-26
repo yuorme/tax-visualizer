@@ -40,6 +40,21 @@ export function oregonPensionLimit(
   return Math.max(0, cap - benefits - excess);
 }
 
+export function oregonEligiblePension(
+  adults: CreditInput["filingUnit"]["adults"],
+  base: CreditInput["base"],
+  params: Fields,
+) {
+  return adults.reduce(
+    (sum, a, i) =>
+      sum +
+      (a.age >= number(params, "minimum-age", "years")
+        ? (base.returnLines[i ? "spouseTaxablePension" : "primaryTaxablePension"] ?? 0)
+        : 0),
+    0,
+  );
+}
+
 export const oregonCredits: CreditRegistry = {
   "or-severe-disability-credit-v1": {
     order: 11,
@@ -70,16 +85,11 @@ export const oregonCredits: CreditRegistry = {
     scope: "filing-unit",
     calculate: ({ input, federalData }, { params }) => {
       const unit = input.filingUnit;
-      const { adults } = unit;
-      const { westLaunchClaims, westRetirementBound: bound } = input.jurisdictionInputs;
-      const eligible = adults.reduce(
-        (sum, a, i) =>
-          sum +
-          (a.age >= number(params, "minimum-age", "years")
-            ? (input.base.returnLines[i ? "spouseTaxablePension" : "primaryTaxablePension"] ?? 0)
-            : 0),
-        0,
-      );
+      const { westRetirementBound: bound } = input.jurisdictionInputs;
+      const westLaunchClaims =
+        input.jurisdictionInputs.westLaunchClaims ||
+        input.jurisdictionInputs.visitorDefaults?.has("orRetirementHouseholdIncome");
+      const eligible = oregonEligiblePension(unit.adults, input.base, params);
       if (!eligible) return { amount: 0 };
       const limit = (upper: boolean) => oregonPensionLimit(input, params, upper, federalData);
       const award = (upper: boolean) =>

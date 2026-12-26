@@ -36,7 +36,7 @@ const start = {
     nmPitRc: { qualifyingCare: { "dependent-1": [{ days: 200, dailyFee: 8 }] } },
   },
 };
-const view = { topic: "Home", advanced: ["Home", "Dependent care"], units: "us", region: "west" };
+const view = { topic: "Home", advanced: ["Home", "Dependent care"], units: "us", region: "west", destination: "US-NM" };
 const hash = new URLSearchParams({
   s: "1",
   country: "US",
@@ -70,7 +70,7 @@ async function play({ seed, actions }) {
     ],
     [bill]: [
       ["2300", "", "0", "17.25", "3300"],
-      ["2,300", "x"],
+      ["2,30", "x"],
     ],
     days: [
       ["1", "10", "165", "5", "", ""],
@@ -152,6 +152,10 @@ async function play({ seed, actions }) {
     if (id === wage && money(text) !== null) form[wage] = money(text).toLocaleString("en-US");
   }
 
+  const cards = { Home: "home", "Dependent care": "children", Household: "household" };
+  const button = name => document.querySelector(`#us-cards [data-card="${cards[name]}"]`);
+  const codeFor = name => (name === "west" ? "US-NM" : "US-NY");
+  const bar = name => document.querySelector(`#us-region-plot [data-state="${codeFor(name)}"]`);
   function check(did) {
     const fail = (what, got, want) => {
       throw new Error(`${did}: ${what} is ${JSON.stringify(got)}, expected ${JSON.stringify(want)}`);
@@ -171,18 +175,26 @@ async function play({ seed, actions }) {
     same("the error", byId("us-form-error") !== null, refused);
     same("copying", byId("copy-link").disabled, false);
     same("Undo", byId("us-undo") !== null, refused);
-    same("the topic", byId("us-topic").value, topic);
-    same("the region", document.querySelector('[name="us-chart-region"]:checked').value, region);
-    for (const id of ["us-topic", "us-home", "us-count", "us-ssn-1", wage, age, ...topicBoxes().map(([key]) => key)])
+    same("the card", button(topic).getAttribute("aria-expanded"), "true");
+    same("the comparison", byId("us-destination").value, codeFor(region));
+    for (const id of [
+      "us-destination",
+      "us-home",
+      "us-filing",
+      "us-ssn-1",
+      wage,
+      age,
+      ...topicBoxes().map(([key]) => key),
+    ])
       same(`the lock on ${id}`, byId(id).disabled, locked(id));
-    same("the region lock", document.querySelector('[name="us-chart-region"]').disabled, refused);
+    same("the region lock", bar("west").disabled, refused);
     for (const [id, text] of Object.entries(form)) if (open?.id !== id) same(id, byId(id).value, text);
     for (const [id, old] of topicBoxes()) if (open?.id !== id) same(id, byId(id)?.value, waiting.get(id) ?? old);
     if (open) same(`open ${open.id}`, byId(open.id).value.trim(), open.text);
   }
   function topicBoxes() {
-    if (region !== "west") return [];
-    if (topic === "Home") return [[bill, String(accepted.bill ?? "")]];
+    if (region !== "west" || topic === "Household") return [];
+    if (topic === "Home") return [[bill, accepted.bill?.toLocaleString("en-US") ?? ""]];
     return [0, 1].flatMap(n =>
       rows(n).flatMap(([daysId, feeId], i) => [
         [daysId, String(accepted.care[n][i]?.days ?? "")],
@@ -213,7 +225,7 @@ async function play({ seed, actions }) {
     let did = kind;
     const before = JSON.stringify(accepted);
     if (kind === "type") {
-      const id = pick([wage, age, ...topicBoxes().map(([key]) => key)]);
+      const id = pick([wage, ...(topic === "Household" ? [age] : []), ...topicBoxes().map(([key]) => key)]);
       // Mostly valid text, so that a refusal soon ends.
       const text = pick((texts[id] ?? texts[id.includes("Days") ? "days" : "fee"])[random() < 0.85 ? 0 : 1]);
       const box = byId(id);
@@ -244,29 +256,38 @@ async function play({ seed, actions }) {
     } else if (kind === "region") {
       const target = pick(["west", "northeast"]);
       did = `region ${target}`;
-      const radio = document.querySelector(`[name="us-chart-region"][value="${target}"]`);
+      const radio = bar(target);
       if (!radio.disabled) finish();
       radio.focus();
-      if (!radio.checked && !radio.disabled) {
+      if (target !== region && !radio.disabled) {
         radio.click();
         region = target;
         decide();
       }
     } else if (kind === "topic") {
-      const target = pick(["Home", "Dependent care"]);
+      const target = pick(["Home", "Dependent care", "Household"]);
       did = `topic ${target}`;
-      const select = byId("us-topic");
+      const select = button(target);
       select.focus();
       document.activeElement.blur();
       finish();
       if (!select.disabled) {
-        select.value = target;
-        select.dispatchEvent(new Event("input", { bubbles: true }));
-        select.dispatchEvent(new Event("change", { bubbles: true }));
+        if (topic !== target) select.click();
+        byId("us-rare").open = true;
         topic = target;
         decide();
       }
     } else if (kind === "checkbox") {
+      if (topic !== "Household") {
+        document.activeElement.blur();
+        finish();
+        if (refused) {
+          check(did);
+          continue;
+        }
+        button("Household").click();
+        topic = "Household";
+      }
       const box = byId("us-ssn-1");
       if (!box.disabled) finish();
       box.focus();
@@ -304,7 +325,7 @@ try {
   const { page, errors, close } = await openPage(browser, { width: 1280, html });
   await page.goto("about:blank");
   await page.goto(`${PAGE_URL}#${hash}`);
-  await page.locator("#us-region-plot .us-bar-code").first().waitFor();
+  await page.locator("#us-results:not([data-busy]) #us-region-plot .us-col[aria-label] .us-col-code").first().waitFor();
   const { accepts, refusals } = await page.evaluate(play, { seed: Number(seed), actions: Number(actions) });
   assert.deepEqual(errors, []);
   assert.ok(accepts > Number(actions) / 100 && refusals > Number(actions) / 100, `${accepts} / ${refusals}`);
