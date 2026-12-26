@@ -133,6 +133,38 @@ for (const away of [false, true]) {
     disabled.filingUnit.maForm1 = { people: { [disabled.filingUnit.dependents[0].id]: { incapableAtYearEnd: true } } };
     assert.equal(price(disabled, "US-MA").total, golden.massachusettsParent);
   });
+  test(`South Carolina limits care to the lower earner unless qualifying months are supplied, ${side}`, () => {
+    for (const lower of [0, 1000]) {
+      const s = wageEdit(household([101000 - lower, lower], [40, 38], [8, 10]), { "relationship-1": "stepchild" });
+      for (const a of s.filingUnit.adults) a.annualHealthPremium = 0;
+      s.tenure = "renter";
+      const u = s.filingUnit;
+      u.dependentCare = { persons: u.dependents.map(d => ({ personId: d.id, ageAtCare: d.age, netExpenses: 1000 })) };
+      const assumed = price(s, "US-SC");
+      assert.equal(assumed.state, lower ? golden.southCarolinaTwo : golden.southCarolinaOne);
+      assert.match(assumed.notes, /No deemed earnings/);
+      u.dependentCare.deemedEarningsMonths = [];
+      const entered = price(s, "US-SC");
+      assert.equal(entered.total, assumed.total);
+      assert.doesNotMatch(entered.notes, /No deemed earnings/);
+    }
+  });
+  test(`Pennsylvania Schedule SP follows entered kinship, ${side}`, () => {
+    const s = family("descendant", 8, 16000);
+    const id = s.filingUnit.dependents[0].id;
+    const assumed = price(s, "US-PA");
+    assert.match(assumed.notes, /Grandchild assumed.*Schedule SP/);
+    assert.equal(assumed.state, golden.pennsylvaniaGrandchild);
+    assert.ok(strict(s, "US-PA").some(g => g.path === "paDescendantRelationships"));
+    s.filingUnit.paDescendantRelationships = { [id]: "grandchild" };
+    const confirmed = price(s, "US-PA");
+    assert.equal(confirmed.total, assumed.total);
+    assert.doesNotMatch(confirmed.notes, /Grandchild assumed/);
+    s.filingUnit.paDescendantRelationships[id] = "other-descendant";
+    const other = price(s, "US-PA");
+    assert.equal(other.state, golden.pennsylvaniaOther);
+    assert.doesNotMatch(other.notes, /Grandchild assumed/);
+  });
   test(`Maryland RTC-1 child proof only for a positive award, ${side}`, () => {
     const s = family("child", 6, 23000, { "eligibleSsn-1": false });
     s.filingUnit.dependents.push({ ...s.filingUnit.dependents[0], id: "youngest", age: 1 });

@@ -4,6 +4,7 @@ import type { JurisdictionInputs, SharedHouseholdQuantities } from "../../contra
 import type { JurisdictionData } from "../../data/schema.ts";
 import type { OwnerScenario } from "../../data/senior-residences.ts";
 import { assumptionInput } from "../defaults/resolve.ts";
+import { deemedCareAdults } from "../federal/care.ts";
 import { number } from "../federal/parameters.ts";
 import { benefitStatements } from "../federal/seniors.ts";
 import type { HouseholdJurisdictionResult } from "../household.ts";
@@ -267,6 +268,19 @@ export function visitorColumn(
     return a;
   });
   const filingUnit = { ...unit, adults };
+  // Schedule SP and the Philadelphia refund both need the same kinship.
+  if (state === "US-PA") {
+    for (const [i, d] of unit.dependents.entries()) {
+      if (
+        d.relationship !== "descendant" ||
+        !section24Dependent(d) ||
+        Object.hasOwn(unit.paDescendantRelationships ?? {}, d.id)
+      )
+        continue;
+      filingUnit.paDescendantRelationships = { ...filingUnit.paDescendantRelationships, [d.id]: "grandchild" };
+      answers.push(unavailable(`Pennsylvania Schedule SP for dependent ${i + 1} · other descendants`, "Grandchild"));
+    }
+  }
   // The same unresolved 7B claim can stop either the schedule or a later credit.
   // Keep federal identification and residence intact even on this state's copy.
   if (state === "US-AR") {
@@ -500,6 +514,19 @@ export function answerVisitorGaps(
             return { ...p, nyAgeAtYearEnd: age };
           });
           u.dependentCare = { ...u.dependentCare, persons };
+        }
+        break;
+      case "dependentCare":
+        // SC considers potential student months even when the household's
+        // federal line 6 is settled. Retain actual months and known exceptions.
+        if (
+          state === "US-SC" &&
+          u.dependentCare &&
+          !u.dependentCare.deemedEarningsMonths &&
+          !deemedCareAdults(u).eligible.length
+        ) {
+          u.dependentCare = { ...u.dependentCare, deemedEarningsMonths: [] };
+          add("", "South Carolina student or incapacity months for care", "No deemed earnings for either spouse");
         }
         break;
       case "scFirstSpouseCareWageAddition":
