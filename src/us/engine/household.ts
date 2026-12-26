@@ -30,6 +30,7 @@ import {
 } from "./household/senior-property.ts";
 import { type AssumedAnswer, withUsualAnswers } from "./household/usual-answers.ts";
 import { type VisitorScenario, visitor } from "./household/visitor-answers.ts";
+import { visitorBenefits } from "./household/visitor-benefits.ts";
 import { calculateEmployeePayroll } from "./payroll/index.ts";
 import { lakeGap, pensionGap, unknownIndianaPension } from "./state/base/regions/mw/indiana.ts";
 import { oregonUnfinishedCityLine } from "./state/credits/regions/w/oregon-local.ts";
@@ -638,6 +639,11 @@ export function calculateHousehold(
 ): HouseholdResult {
   let scenario: ExampleScenario = parseScenario(raw);
   if (raw[ohioPublicationFacts]) scenario[ohioPublicationFacts] = raw[ohioPublicationFacts];
+  const sharedAnswers = visitorBenefits(
+    scenario,
+    data.federal,
+    !!options.typicalSeniorHomes?.length && !options.requireExplicitAnswers,
+  );
   const override = options.salesTaxOverride;
   const actual =
     override?.home === scenario.home && override.year === scenario.year ? override.eligibleGeneralSalesTax : undefined;
@@ -697,7 +703,7 @@ export function calculateHousehold(
       const published = options.typicalSeniorHomes?.includes(column.jurisdiction);
       const result = options.requireExplicitAnswers
         ? price(scenario)
-        : withUsualAnswers(scenario, column, price, published ? quantities : undefined);
+        : withUsualAnswers(scenario, column, price, published ? quantities : undefined, sharedAnswers);
       return { ...result, healthCost };
     }),
   };

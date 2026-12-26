@@ -208,17 +208,34 @@ export function withUsualAnswers(
   data: JurisdictionData,
   price: (s: OwnerScenario) => Result,
   visitorQuantities?: SharedHouseholdQuantities,
+  sharedAnswers: readonly AssumedAnswer[] = [],
 ): Result {
-  const answers: AssumedAnswer[] = [];
-  if (visitorQuantities) scenario = visitorColumn(scenario, data, answers);
-  let result = price(scenario);
+  const answers = [...sharedAnswers];
+  // Resolving KS pension classification up front can settle the tax before
+  // the homestead trial. Select the same senior parcel before pricing it.
   let usedHome = false;
+  if (
+    visitorQuantities &&
+    data.jurisdiction === "US-KS" &&
+    scenario.tenure === "owner" &&
+    !scenario.seniorResidence &&
+    propertyBill(scenario, data.jurisdiction) === undefined &&
+    scenario.filingUnit.adults.some(a => a.annualQualifyingPension && !a.ksPension && a.ksExemptPension === undefined)
+  ) {
+    const example = typicalSeniorHome(scenario, data.jurisdiction);
+    if (example) {
+      scenario = example;
+      usedHome = true;
+    }
+  }
+  if (visitorQuantities) scenario = visitorColumn(scenario, data, answers, visitorQuantities);
+  let result = price(scenario);
   while (result.incomeTax.status === "incomplete") {
     const { gaps } = result.incomeTax;
     const before = answers.length;
     for (const q of questions) {
       if (q.state !== result.jurisdiction || !gaps.some(g => g.path === q.path)) continue;
-      const filingUnit = q.supply(scenario, answers, data);
+      const filingUnit = q.supply(scenario, answers, data, !!visitorQuantities);
       scenario = { ...scenario, filingUnit };
     }
     if (answers.length === before) {
@@ -228,7 +245,7 @@ export function withUsualAnswers(
         scenario = estimate;
         usedHome = true;
       } else {
-        const next = answerVisitorGaps(scenario, result, visitorQuantities, answers);
+        const next = answerVisitorGaps(scenario, result, visitorQuantities, answers, data);
         if (!next) break;
         scenario = next;
       }
@@ -236,22 +253,17 @@ export function withUsualAnswers(
     result = price(scenario);
   }
   const parcel = result.inputs.seniorLaunchParcel;
-  // Replacing the bill on a saved example can leave its claim defaults active.
-  const saved =
-    scenario.seniorResidence &&
-    (scenario.filingUnit.adults.some(outsideWorkingAgeCoverage) ||
-      (result.jurisdiction === "US-HI" && scenario.filingUnit.dependents.length > 0));
-  if (visitorQuantities && (usedHome || parcel || saved || result.inputs.observedClaims?.size)) {
+  if (visitorQuantities) {
     const claims = seniorAnswers(scenario, data, result, visitorQuantities);
     if ((usedHome || parcel) && result.inputs.annualOwnerTax.status === "available") {
       const answer = homeAnswer(scenario, result);
       if (parcel) {
         answer.note += " Includes the example’s parcel, relief, prior income and claim history where needed.";
-        if (claims.some(a => a.effective === "Ordinary private pension"))
+        if ([...claims, ...answers].some(a => a.effective === "Ordinary private pension"))
           answer.note +=
             " Unspecified pensions are treated as ordinary private pensions. Change them under Retirement.";
       }
-      answers.push(answer);
+      answers.unshift(answer);
     }
     if (result.inputs.vaLaunchClaims || result.inputs.wvLaunchClaims) {
       // These usual answers can also be supplied directly by the example,

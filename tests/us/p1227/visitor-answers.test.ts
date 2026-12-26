@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { productionYear } from "../../../scripts/us/test-fixtures/production-year.ts";
-import { defaultUsScenario, usScenarioHash } from "../../../src/ui/country/us-scenario.ts";
+import { defaultUsScenario, readUsDraft, usScenarioHash } from "../../../src/ui/country/us-scenario.ts";
 import type { UsScenario } from "../../../src/us/contracts/household.ts";
 import { type Jurisdiction, jurisdictionSchema } from "../../../src/us/contracts/values.ts";
 import { profileScenario } from "../../../src/us/publication/check.ts";
@@ -9,6 +9,7 @@ import { loadProfiles, withheldJurisdictions } from "../../../src/us/publication
 import { topicEstimate } from "../../../src/us/ui/topics/estimate.ts";
 import { fieldsFor } from "../../../src/us/ui/topics/fields.ts";
 import { topicNames, viewSchema } from "../../../src/us/ui/topics/view.ts";
+import { ordinaryHomes } from "./ordinary.ts";
 
 const data = productionYear(2026);
 const withheld = withheldJurisdictions(2026);
@@ -386,4 +387,271 @@ test("golden receipt and presence changes use the published dollar amounts", () 
   assert.ok(before !== null);
   s.filingUnit.okEitcReceived = { federal: 7152 };
   assert.equal(read(s, s.home).row.netTax?.toFixed(2), (before + 40).toFixed(2));
+});
+
+function retired(home: Jurisdiction, age: number, pension: number, rent = 0) {
+  const s = defaultUsScenario();
+  s.home = home;
+  s.tenure = "renter";
+  s.household = { annualTaxableSpending: 0, annualMiles: 0, monthlyQualifyingRent: rent };
+  Object.assign(s.filingUnit.adults[0], { age, annualHealthPremium: 0, annualQualifyingPension: pension });
+  return s;
+}
+
+function signedState(scenario: UsScenario) {
+  const { home } = topicEstimate({ scenario }, data, withheld);
+  assert.equal(home.status, "available");
+  assert.equal(home.tax.status, "complete");
+  const amount = home.tax.lines.find(l => l.id === "state-income")?.amount;
+  assert.ok(amount !== undefined);
+  return amount;
+}
+
+test("MI assessment uses half the home value, preserving the capped $1,900 credit", () => {
+  const s = retired("US-MI", 66, 0);
+  s.tenure = "owner";
+  s.household = { annualTaxableSpending: 0, annualMiles: 0, homeValue: 180000 };
+  s.homeOverrides = { home: s.home, year: s.year, annualPropertyBill: 3500 };
+  s.filingUnit.adults[0].grossAnnualWages = 20000;
+  const { row } = read(s, s.home);
+  assert.equal(row.netTax?.toFixed(2), "3775.64");
+  assert.equal(signedState(s), -1301);
+  assert.ok(row.assumedAnswers.some(a => a.effective.includes("$90,000")));
+  s.homeOverrides.miHomesteadTaxableValueExcludingFarmland = 180000;
+  assert.equal(signedState(s), 599);
+});
+
+test("NY regular monthly pension at 60 qualifies for six payments and the $20,000 cap", () => {
+  const s = retired("US-NY", 60, 48000, 1200);
+  const a = s.filingUnit.adults[0];
+  const { row } = read(s, s.home);
+  assert.equal(row.netTax?.toFixed(2), "4745.84");
+  assert.equal(signedState(s), 917);
+  assert.ok(row.assumedAnswers.some(a => a.control === "nyAfterBirthday-1" && a.effective.includes("$24,000")));
+  a.age = 59;
+  assert.equal(signedState(s), 1997);
+  a.age = 60;
+  a.nyPension = "ordinary";
+  a.nyAfterBirthday = 0;
+  assert.equal(signedState(s), 1997);
+  assert.ok(!read(s, s.home).row.assumedAnswers.some(a => a.control === "nyAfterBirthday-1"));
+  delete a.nyAfterBirthday;
+  a.annualQualifyingPension = 30000;
+  assert.ok(read(s, s.home).row.assumedAnswers.some(a => a.effective.includes("$15,000")));
+  a.januaryFirstBirthday = true;
+  assert.ok(!read(s, s.home).row.assumedAnswers.some(a => a.control === "nyAfterBirthday-1"));
+});
+
+test("MS ordinary pension is excluded, taxable early payments cost $1,208", () => {
+  const s = retired("US-MS", 70, 50000);
+  assert.equal(signedState(s), 0);
+  s.filingUnit.adults[0].msPension = "taxable";
+  assert.equal(signedState(s), 1208);
+});
+
+test("OR retirement income reduces the credit to $225", () => {
+  const s = retired("US-OR", 70, 20000);
+  const initial = signedState(s);
+  s.filingUnit.orRetirementHouseholdIncome = 22500;
+  assert.equal(signedState(s) - initial, 225);
+});
+
+test("OK senior eligibility gives the $200 refund starting at 65", () => {
+  const s = retired("US-OK", 65, 0);
+  s.tenure = "owner";
+  delete s.household.monthlyQualifyingRent;
+  s.homeOverrides = { year: s.year, home: s.home, annualPropertyBill: 3000 };
+  assert.equal(signedState(s), -240);
+  s.filingUnit.adults[0].age = 64;
+  assert.equal(signedState(s), -40);
+});
+
+test("MD ordinary pension at 55 gets no disability exclusion", () => {
+  const s = retired("US-MD", 55, 30000);
+  assert.equal(signedState(s), 1060);
+  s.filingUnit.mdPensionDisability = true;
+  assert.equal(signedState(s), 0);
+});
+
+test("MA private taxable rental gets $2,890, subsidized rental gets zero", () => {
+  const s = retired("US-MA", 70, 0, 1200);
+  assert.equal(signedState(s), -2890);
+  s.filingUnit.maTaxableRental = false;
+  assert.equal(signedState(s), 0);
+  delete s.filingUnit.maTaxableRental;
+  s.housingSubsidyStatus = "subsidized";
+  assert.equal(signedState(s), 0);
+});
+
+test("MD subsidized lease keeps the tenant payment and both RTC-1 disclosures at home and away", () => {
+  const s = retired("US-MD", 70, 15000, 900);
+  s.housingSubsidyStatus = "subsidized";
+  assert.equal(signedState(s), -1000);
+  for (const home of ["US-MD", "US-FL"] as const) {
+    s.home = home;
+    const { row } = read(s, "US-MD");
+    for (const id of ["mdRtcIncome", "mdRtcEligible"]) assert.ok(row.assumedAnswers.some(a => a.control === id));
+    assert.equal(row.netTax, -1000);
+  }
+  s.home = "US-MD";
+  s.filingUnit.mdRtcEligible = false;
+  assert.equal(signedState(s), 0);
+  assert.equal(s.housingSubsidyStatus, "subsidized");
+});
+
+test("NJ gross alone, Wisconsin transport and working-age Idaho months are disclosed even without a gap", () => {
+  const nj = retired("US-NJ", 70, 110000, 750);
+  nj.filingUnit.adults[0].njGrossPension = 110000;
+  check("NJ", nj, "njTaxablePension-1", "0");
+  assert.equal(nj.filingUnit.adults[0].njGrossPension, 110000);
+  const wi = retired("US-WI", 38, 0, 1000);
+  Object.assign(wi.filingUnit.adults[0], { grossAnnualWages: 35000, legallyBlind: true });
+  check("WI", wi, "wiBlindTransport-1", "1000");
+  const id = retired("US-ID", 35, 0);
+  assert.equal(signedState(id), -155);
+  check("ID", id, "idFoodMonths-1", "0");
+  id.filingUnit.adults[0].idFoodMonths = 0;
+  assert.equal(signedState(id), 0);
+});
+
+test("benefit worksheet and no repayments are per earner and stay out of saved answers", () => {
+  const s = retired("US-FL", 70, 20000, 850);
+  const a = s.filingUnit.adults[0];
+  read(s, s.home)
+    .fields.find(f => f.id === "socialSecurityGross-1")
+    ?.set?.("24000");
+  const { row } = read(s, s.home);
+  assert.ok(row.assumedAnswers.some(a => a.control === "socialSecurityTaxable-1" && a.effective.includes("$3,500")));
+  assert.ok(
+    row.assumedAnswers.some(a => a.control === "socialSecurityNontaxable-1" && a.effective.includes("$20,500")),
+  );
+  allStates(s, "gross alone");
+  assert.equal(a.socialSecurityBenefits, undefined);
+  a.unfiledSocialSecurity = { gross: 24000, nontaxable: 0 };
+  const entered = read(s, s.home).row;
+  assert.ok(entered.assumedAnswers.some(a => a.control === "socialSecurityTaxable-1" && a.effective.startsWith("$0 ")));
+  assert.ok(!entered.assumedAnswers.some(a => a.control === "socialSecurityNontaxable-1"));
+  delete a.unfiledSocialSecurity;
+  a.socialSecurityBenefits = { gross: 24000, taxable: 0 };
+  allStates(s, "filed zero");
+  const zero = read(s, s.home).row;
+  assert.ok(
+    zero.assumedAnswers.some(a => a.control === "socialSecurityNontaxable-1" && a.effective.includes("$24,000")),
+  );
+  assert.ok(!zero.assumedAnswers.some(a => a.control === "socialSecurityTaxable-1"));
+  a.socialSecurityBenefits.nontaxable = 0;
+  assert.ok(!read(s, s.home).row.assumedAnswers.some(a => a.control.startsWith("socialSecurity")));
+});
+
+test("joint worksheet allocates $11,100 once and keeps a filed share", () => {
+  const s = retired("US-FL", 70, 30000);
+  const u = s.filingUnit;
+  u.filingStatus = "married-filing-jointly";
+  u.adults[0].unfiledSocialSecurity = { gross: 24000 };
+  u.adults.push({ ...u.adults[0], id: "spouse", annualQualifyingPension: 0, unfiledSocialSecurity: { gross: 16000 } });
+  const shares = () =>
+    read(s, s.home)
+      .row.assumedAnswers.filter(a => a.control.startsWith("socialSecurityTaxable"))
+      .map(a => a.effective.split(" ")[0]);
+  assert.deepEqual(shares(), ["$6,660", "$4,440"]);
+  delete u.adults[0].unfiledSocialSecurity;
+  u.adults[0].socialSecurityBenefits = { gross: 24000, taxable: 7000 };
+  assert.deepEqual(shares(), ["$4,100"]);
+});
+
+test("saved renter names ordinary pension and reloads a single amount edit without erasing deliberate choices", () => {
+  const s = retired("US-FL", 70, 78000, 850);
+  s.seniorResidence = "launch-2026";
+  const ny = () => read(s, "US-NY");
+  assert.ok(ny().row.assumedAnswers.some(a => a.control === "nyPension-1"));
+  ny()
+    .fields.find(f => f.id === "annualQualifyingPension-1")
+    ?.set?.("81000");
+  assert.equal(s.filingUnit.adults[0].annualQualifyingPension, 81000);
+  const restored = readUsDraft(new URLSearchParams(usScenarioHash(s).slice(1)));
+  assert.ok(restored);
+  allStates(restored, "saved pension edit");
+  ny()
+    .fields.find(f => f.id === "nyPension-1")
+    ?.set?.("military");
+  assert.ok(!ny().row.assumedAnswers.some(a => a.control === "nyPension-1"));
+  const military = ny().row.netTax;
+  const ordinary = read(restored, "US-NY").row.netTax;
+  assert.ok(military !== null && ordinary !== null && military < ordinary);
+  ny()
+    .fields.find(f => f.id === "nyPension-1")
+    ?.set?.("unclassified");
+  assert.ok(!ny().row.assumedAnswers.some(a => a.control === "nyPension-1"));
+});
+
+test("seeded ordinary households at home across all 50 published states", () => {
+  for (const scenario of ordinaryHomes(8))
+    for (const home of states) {
+      if (home === "US-DC") continue;
+      scenario.home = home;
+      if (scenario.homeOverrides) scenario.homeOverrides.home = home;
+      const row = topicEstimate({ scenario }, data, withheld).states[0];
+      assert.ok(Number.isFinite(row.netTax), JSON.stringify({ scenario, row }));
+    }
+});
+
+test("WA and MT property trials use the same benefit income as the return", () => {
+  for (const home of ["US-WA", "US-MT"] as const) {
+    const scenario = defaultUsScenario();
+    scenario.home = home;
+    Object.assign(scenario.filingUnit.adults[0], {
+      age: 63,
+      grossAnnualWages: home === "US-WA" ? 27386 : 5000,
+      annualQualifyingPension: home === "US-WA" ? 74156 : 2000,
+      unfiledSocialSecurity: { gross: 17362 },
+    });
+    const { row } = read(scenario, home);
+    assert.equal(row.status, "complete");
+    assert.ok(
+      row.assumedAnswers.some(a => a.label.includes("prior income for property relief")),
+      home,
+    );
+  }
+});
+
+test("saved rentals name the example's own claim answers even on complete returns", () => {
+  const s = retired("US-FL", 70, 12000);
+  s.seniorResidence = "launch-2026";
+  delete s.household.monthlyQualifyingRent;
+  for (const [state, id] of [
+    ["US-MA", "maTaxableRental"],
+    ["US-PA", "landlordPaidTaxOrPilt"],
+    ["US-MI", "miNoMove"],
+    ["US-MI", "miCityQualifiedPension-1"],
+    ["US-CT", "ctRenterGrant"],
+    ["US-NM", "nmPensionBasis"],
+    ["US-WI", "wiRentIncludesHeat"],
+    ["US-ME", "meDisabledVeteran"],
+    ["US-NJ", "njTaxableRental"],
+  ] as const) {
+    const { row } = read(s, state);
+    assert.equal(row.status, "complete", state);
+    assert.ok(
+      row.assumedAnswers.some(a => a.control === id),
+      id,
+    );
+  }
+  const ut = read(s, "US-UT").row;
+  assert.ok(ut.assumedAnswers.some(a => a.effective.includes("$12,000") && a.effective.includes("$30,000")));
+});
+
+test("California history follows each earner's age and West Virginia names the bill prerequisite", () => {
+  const s = defaultUsScenario();
+  s.home = "US-CA";
+  s.filingUnit.filingStatus = "married-filing-jointly";
+  s.filingUnit.adults[0].age = 70;
+  s.filingUnit.adults.push({ ...s.filingUnit.adults[0], age: 40, id: "spouse" });
+  const ca = read(s, s.home).row.assumedAnswers;
+  assert.ok(ca.some(a => a.control === "caSeniorHead-1"));
+  assert.ok(!ca.some(a => a.control === "caSeniorHead-2"));
+  s.home = "US-WV";
+  s.filingUnit.filingStatus = "single";
+  s.filingUnit.adults.pop();
+  const wv = read(s, s.home).row.assumedAnswers.find(a => a.control === "wvSctcTax");
+  assert.match(wv?.note ?? "", /enter your annual bill first/i);
 });

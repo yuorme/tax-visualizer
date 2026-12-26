@@ -22,10 +22,17 @@ function question(
   return {
     state,
     path,
-    supply({ filingUnit: unit }: UsScenario, answers: AssumedAnswer[], data: JurisdictionData) {
-      if (!(editor in data) || answers.some(a => a.label === label)) return unit;
+    supply({ filingUnit: unit }: UsScenario, answers: AssumedAnswer[], data: JurisdictionData, visitor = false) {
+      if ((!visitor && !(editor in data)) || answers.some(a => a.label === label)) return unit;
       const next = apply(unit);
-      if (next !== unit) answers.push({ control, label, effective, note: `${label} · ${effective} assumed.` });
+      if (next !== unit)
+        answers.push({
+          control,
+          label,
+          effective,
+          note:
+            visitor && !control ? `${effective} assumed. Not covered: ${label}.` : `${label} · ${effective} assumed.`,
+        });
       return next;
     },
   };

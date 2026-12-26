@@ -165,11 +165,14 @@ async function exercise(page, width, theme) {
   assert.equal(await origin("annualQualifyingPension-1"), "User-entered");
   assert.equal(await total(), "$588");
 
-  // Gross alone prompts for taxable portion.
-  await field("socialSecurityGross-1").fill("24000");
-  assert.match(await page.locator("#us-form-error").textContent(), /taxable Social Security/i);
-  assert.equal(await field("socialSecurityTaxable-1").getAttribute("aria-invalid"), "true");
-  assert.equal(await page.locator("#us-unfinished").count(), 1);
+  // $30,000 + half of $24,000 gives $42,000 provisional income.
+  // $4,500 + 85% of $8,000 = $11,300 on the worksheet.
+  await fill("socialSecurityGross-1", "24000");
+  assert.deepEqual(draft().filingUnit.adults[0].unfiledSocialSecurity, { gross: 24000 });
+  assert.equal(await total(), "$1,813");
+  assert.equal(await origin("socialSecurityTaxable-1"), "Default");
+  assert.match(await page.locator("#us-estimate").textContent(), /federal worksheet/i);
+  assert.match(await page.locator("#us-estimate").textContent(), /no repayments/i);
 
   await fill("socialSecurityTaxable-1", "11300");
   assert.deepEqual(draft().filingUnit.adults[0].socialSecurityBenefits, { gross: 24000, taxable: 11300 });
@@ -178,7 +181,7 @@ async function exercise(page, width, theme) {
   assert.equal(await origin("socialSecurityTaxable-1"), "User-entered");
   assert.equal(await origin("socialSecurityNontaxable-1"), "Default");
 
-  // Required gross/taxable pair has ONE statement-level Clear (no separate Clear button on taxable).
+  // The Social Security statement has ONE statement-level Clear (no separate Clear button on taxable).
   assert.equal(
     await page
       .getByRole("button", { name: "Clear earner 1 taxable social security benefits (usd)", exact: true })
@@ -271,7 +274,9 @@ async function exercise(page, width, theme) {
   await open(workingSenior);
   await topic("Retirement");
   await level("Advanced");
-  assert.equal(await page.locator("#us-estimate h3").first().textContent(), "Known yearly tax subtotal");
+  assert.equal(await page.locator("#us-estimate h3").first().textContent(), "Estimated yearly tax");
+  assert.equal(await total(), "$30,069");
+  assert.match(await page.locator("#us-estimate").textContent(), /No qualifying exclusions assumed/);
   await checkTip("About earner 1 nd pension exclusions", /launch example assumes an ordinary private pension/);
   await field("ndPensionExclusions-1").selectOption("none");
   await settled();
@@ -316,7 +321,9 @@ async function exercise(page, width, theme) {
   await field("ndPensionExclusions-1").selectOption("");
   await settled();
   assert.equal(draft().filingUnit.adults[0].ndPensionExclusions, undefined);
-  assert.equal(await page.locator("#us-estimate h3").first().textContent(), "Known yearly tax subtotal");
+  assert.equal(await page.locator("#us-estimate h3").first().textContent(), "Estimated yearly tax");
+  assert.equal(await total(), "$30,069");
+  assert.match(await page.locator("#us-estimate").textContent(), /No qualifying exclusions assumed/);
 
   // 2. MFJ ND senior couple (Sol's case): $30k gross each, $40k combined pension -> rejects double-counted $28,100, split -> $2,063.
   await open(ndSeniorCouple);
@@ -632,11 +639,8 @@ async function exercise(page, width, theme) {
     scenario.household = { annualTaxableSpending: 0, annualMiles: 0 };
     scenario.homeOverrides = { home, year: 2026, annualPropertyBill: 0, ...(ne && { nePtcQualifiedPaid: 0 }) };
     await open(scenario);
-    assert.equal(
-      await page.locator("#us-estimate h3").first().textContent(),
-      ne ? "Estimated yearly tax" : "Known yearly tax subtotal",
-    );
-    if (ne) assert.equal(await total(), "-$5,193"); // Blank Form 7203 reservation matches the explicit zero below.
+    assert.equal(await page.locator("#us-estimate h3").first().textContent(), "Estimated yearly tax");
+    assert.equal(await total(), ne ? "-$5,193" : "-$5,849"); // Blank Form 7203 reservation matches the explicit zero below.
     await topic("Dependent care");
     await level("Advanced");
     if (ne) {

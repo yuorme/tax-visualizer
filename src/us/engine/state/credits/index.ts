@@ -96,6 +96,11 @@ function checkBenefitsSensitiveCredit(
     input.jurisdictionInputs.vtHomestead?.householdIncomeLineZ !== undefined
   )
     return;
+  if (
+    (program.program === "mt-property-tax-assistance" || program.program === "wa-senior-property-exemption") &&
+    input.jurisdictionInputs.visitorPropertyIncome !== undefined
+  )
+    return;
   const issue = program.program.startsWith("dc-schedule-h") ? "#702" : "#724";
   throw new CoverageError(
     program.id,
