@@ -1,13 +1,12 @@
 import type { StateBaseInput } from "../../../../../contracts/stages.ts";
 import type { FederalData } from "../../../../../data/schema.ts";
 import { program as federalProgram, rows, validateWorkerIds } from "../../../../federal/parameters.ts";
-import { assumeStateFilingStatus, ordinaryDependent } from "../../../../household/dependent-answers.ts";
+import { alabamaSupport, assumeStateFilingStatus, ordinaryDependent } from "../../../../household/dependent-answers.ts";
 import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
 import {
   amount,
   byStatus,
   CoverageError,
-  dependentExemptions,
   excess,
   group,
   makeBase,
@@ -38,6 +37,12 @@ function withheldFica({ filingUnit, workers }: StateBaseInput, data: FederalData
   return Math.round(decimalSum(...withheld));
 }
 
+function supported(person: StateBaseInput["filingUnit"]["dependents"][number]) {
+  return alabamaSupport in person
+    ? person[alabamaSupport] === true
+    : person.childTaxCreditQualifyingChild || person.otherDependentCreditEligible;
+}
+
 function headOfFamilyStatus(input: StateBaseInput) {
   const unit = input.filingUnit;
   if (unit.filingStatus === "married-filing-jointly") return unit.filingStatus;
@@ -45,23 +50,17 @@ function headOfFamilyStatus(input: StateBaseInput) {
   const potential = unit.dependents.filter(person => {
     // ALDOR Test 2 accepts an unmarried child or descendant without a dependency claim.
     if (["child", "stepchild", "descendant"].includes(person.relationship)) return true;
-    return (
-      (person.relationship === "sibling" || (assumed && person.relationship === "other")) &&
-      (person.childTaxCreditQualifyingChild || person.otherDependentCreditEligible)
-    );
+    return (person.relationship === "sibling" || (assumed && person.relationship === "other")) && supported(person);
   });
   // Calendar conversion only. Federal status may be explained by someone Alabama excludes, such as a foster child.
   const resident = potential.filter(person => person.monthsInHome > 12 / 2);
   const knownQualifier = resident.some(
     person =>
-      person.childTaxCreditQualifyingChild ||
-      person.otherDependentCreditEligible ||
+      supported(person) ||
       (unit.filingStatus === "head-of-household" && person.eitcQualifyingChild) ||
       person.age < alabamaHousehold.ageOfMajority.value,
   );
-  const unclaimedChild = resident.some(
-    person => !person.childTaxCreditQualifyingChild && !person.otherDependentCreditEligible,
-  );
+  const unclaimedChild = resident.some(person => !supported(person));
   if (assumed) return potential.some(d => ordinaryDependent(d).resident) ? unit.filingStatus : "single";
   if (unit.filingStatus === "single") {
     if (unclaimedChild) {
@@ -103,17 +102,13 @@ export const alabama: StateBaseFormula = context => {
   // Federal eligibility flags cannot override the state's explicit foster-child exclusion.
   const dependents = input.filingUnit.dependents.filter(person => {
     // Federal dependency can include unrelated housemates; validate before any filing-status or exemption return.
-    if (
-      person.relationship === "other" &&
-      !(assumeStateFilingStatus in input.filingUnit) &&
-      (person.childTaxCreditQualifyingChild || person.otherDependentCreditEligible)
-    ) {
+    if (person.relationship === "other" && !(assumeStateFilingStatus in input.filingUnit) && supported(person)) {
       throw new CoverageError(
         "filingUnit.alabamaHeadOfFamilyQualifyingPerson",
         "Alabama needs the dependent's relationship to the taxpayer to determine the dependent exemption",
       );
     }
-    return person.relationship !== "foster-child";
+    return person.relationship !== "foster-child" && supported(person);
   });
   const status = headOfFamilyStatus(input);
   const tier = rows(p["dependent-exemption-tiers"], "dependent-exemption-tiers").find(
@@ -123,11 +118,7 @@ export const alabama: StateBaseFormula = context => {
   );
   if (!tier) throw new CoverageError("dependent-exemption-tiers", "No applicable exemption tier");
   const exemptions =
-    byStatus(p, "personal-exemption", status) +
-    dependentExemptions(
-      { ...input, filingUnit: { ...input.filingUnit, dependents } },
-      number(tier, "per-dependent", "USD/year"),
-    );
+    byStatus(p, "personal-exemption", status) + dependents.length * number(tier, "per-dependent", "USD/year");
   let deduction: number;
   let lines = {};
   if (input.elections.state === "standard") {

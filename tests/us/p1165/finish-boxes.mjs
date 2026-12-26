@@ -3,7 +3,7 @@
 // A second argument picks the cases whose names contain it.
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
-import { addChild, card, childDetails, removeChild } from "../../e2e/helpers/finish-edits.mjs";
+import { addChild, assumptions, card, childDetails, removeChild } from "../../e2e/helpers/finish-edits.mjs";
 import { BUILT_HTML, openPage, PAGE_URL, readBuild, serveBuild } from "../../e2e/page.mjs";
 
 const [path, only = ""] = process.argv.slice(2);
@@ -165,11 +165,37 @@ const settled = page =>
   );
 
 const cases = {
+  async "dependent assumptions link the income test and manual credit answers"({ page, open }) {
+    await open({ ...nevada, home: "US-AR", nmComparisonPropertyBill: undefined }, west("Household"));
+    await addChild(page).click();
+    await page.fill("#us-dependent-age-1", "17");
+    await childDetails(page);
+    await page.selectOption("#us-relationship-1", "sibling");
+    const change = async id => {
+      await assumptions(page);
+      await page.locator(`#us-assumed-list button[data-control="${id}"]`).click();
+      assert.equal(await page.evaluate(() => document.activeElement.id), id);
+    };
+    await change("us-dependent-income-1");
+    await page.fill("#us-months-1", "6");
+    await page.locator("#us-months-1").blur();
+    await change("us-otherDependentCreditEligible-1");
+    assert.match(await page.textContent("#us-assumed-list"), /lives with you all year and has no permanent disability/);
+    await page.fill("#us-months-1", "12");
+    await page.locator("#us-months-1").blur();
+    await page.check("#us-permanentlyDisabled-1");
+    await change("us-eitcQualifyingChild-1");
+    assert.match(await page.textContent("#us-assumed-list"), /Unanswered credits count as No/);
+  },
   async "untouched entries keep their defaults after adding people and a bill"({ page, open, box }) {
     await open({ ...nevada, nmComparisonPropertyBill: undefined }, west("Home"));
     const checkDefaults = async () => {
       assert.equal(await page.textContent("#us-origin-ssn-2"), "Assumed");
-      const untouched = page.locator("#us-dependents .us-origin:not(#us-origin-dependent-age-1)");
+      assert.equal(await page.inputValue("#us-dependent-income-1"), "");
+      assert.equal(await page.textContent("#us-origin-dependent-income-1"), "");
+      const untouched = page.locator(
+        "#us-dependents .us-origin:not(#us-origin-dependent-age-1, #us-origin-dependent-income-1)",
+      );
       assert.deepEqual(await untouched.allTextContents(), Array(8).fill("Assumed"));
     };
     await page.selectOption("#us-filing", "married-filing-jointly");
