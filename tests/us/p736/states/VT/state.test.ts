@@ -1,4 +1,6 @@
+import { execFileSync } from "node:child_process";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
 import { context } from "../../../../../scripts/us/acceptance/batch.ts";
 import {
   acceptsRun,
@@ -325,4 +327,76 @@ test("VT payroll withholding alternative removes the $486.78 employee CCC charge
   near(maxResult.tax.netYearlyTax, beforeCcc + expectedCcc, "VT max CCC signed total");
   near(zeroResult.tax.netYearlyTax, beforeCcc, "VT zero CCC signed total");
   near(maxResult.tax.netYearlyTax - zeroResult.tax.netYearlyTax, expectedCcc, "VT CCC withholding delta");
+});
+
+test("VT/worksheet.py enforces renter proration, zero rent, sharing, subsidy, CCC and gift floor (#967)", () => {
+  const worksheetPath = fileURLToPath(new URL("./worksheet.py", import.meta.url));
+  const acceptancePath = fileURLToPath(new URL("../../../../../scripts/us/acceptance", import.meta.url));
+  const byKey = Object.fromEntries(
+    cases.map(({ input }) => [`${input.profile}/${input.tenure}`, input]),
+  );
+  const py = [
+    "import json, runpy, sys",
+    `sys.path.insert(0, ${JSON.stringify(acceptancePath)})`,
+    `compute = runpy.run_path(${JSON.stringify(worksheetPath)})["compute"]`,
+    "rows = json.load(sys.stdin)",
+    "def probe(key, view, hh=None, **opts):",
+    "  s = {**rows[key], **({'household': hh} if hh is not None else {})}",
+    "  r = compute(s, view, **opts)",
+    "  return {'rent': r['credits']['vt-renter-credit'], 'gift': r['credits']['vt-general-charitable-credit'], 'total': r['total']}",
+    "out = {",
+    "  'care5': probe('hoh-child-care/renter', 'home', {'monthlyQualifyingRent': 1338, 'qualifyingRentMonths': 5}),",
+    "  'care6': probe('hoh-child-care/renter', 'home', {'monthlyQualifyingRent': 1338, 'qualifyingRentMonths': 6}),",
+    "  'care12': probe('hoh-child-care/renter', 'home', {'monthlyQualifyingRent': 1338, 'qualifyingRentMonths': 12}),",
+    "  'careZero': probe('hoh-child-care/renter', 'home', {'monthlyQualifyingRent': 0, 'qualifyingRentMonths': 12}),",
+    "  'addison10': probe('mfj-eitc-two-children/renter', 'aligned', {'monthlyQualifyingRent': 1800, 'qualifyingRentMonths': 10}),",
+    "  'addisonShared': probe('mfj-eitc-two-children/renter', 'aligned', {'monthlyQualifyingRent': 1800, 'qualifyingRentMonths': 12}, shared=True),",
+    "  'sub12': probe('hoh-one-child/renter', 'home', {'monthlyQualifyingRent': 1338, 'qualifyingRentMonths': 12}, subsidy=16056),",
+    "  'sub6': probe('hoh-one-child/renter', 'home', {'monthlyQualifyingRent': 1338, 'qualifyingRentMonths': 6}, subsidy=8028),",
+    "  'subZero': probe('hoh-one-child/renter', 'home', {'monthlyQualifyingRent': 0, 'qualifyingRentMonths': 12}, subsidy=0),",
+    "  'cccBase': probe('mfj-high-itemizing/owner', 'home'),",
+    "  'cccZero': probe('mfj-high-itemizing/owner', 'home', withhold=False),",
+    "  'giftOwner': probe('single-high-itemizing/owner', 'home'),",
+    "  'giftOwnerNoFloor': probe('single-high-itemizing/owner', 'home', vt_floor=False),",
+    "  'giftRenter': probe('single-high-itemizing/renter', 'home'),",
+    "  'giftRenterNoFloor': probe('single-high-itemizing/renter', 'home', vt_floor=False),",
+    "}",
+    "print(json.dumps(out))",
+  ].join("\n");
+  const raw = execFileSync("python3", ["-B", "-c", py], {
+    encoding: "utf8",
+    input: JSON.stringify(byKey),
+  });
+  const got = JSON.parse(raw) as Record<string, { rent: number; gift: number; total: number }>;
+  // 32 V.S.A. §6066(b), Act 169 §§8-9, 16: 6-month minimum, month proration, positive rent, half-share, subsidy.
+  const careBeforeRent = -3383.92787905;
+  const fullCare = 1805.14175722;
+  near(got.care5.rent, 0, "worksheet care 5m credit");
+  near(got.care5.total, careBeforeRent, "worksheet care 5m total");
+  near(got.care6.rent, fullCare / 2, "worksheet care 6m credit");
+  near(got.care6.total, careBeforeRent - fullCare / 2, "worksheet care 6m total");
+  near(got.care12.rent, fullCare, "worksheet care 12m credit");
+  near(got.care12.total, careBeforeRent - fullCare, "worksheet care 12m total");
+  near(got.careZero.rent, 0, "worksheet care $0 rent credit");
+  near(got.careZero.total, careBeforeRent, "worksheet care $0 rent total");
+  near(got.addison10.rent, 2646.25, "worksheet Addison 10m credit");
+  near(got.addison10.total, -13865.3761581, "worksheet Addison 10m total");
+  near(got.addisonShared.rent, 1587.75, "worksheet Addison shared credit");
+  near(got.addisonShared.total, -12806.8761581, "worksheet Addison shared total");
+  near(got.sub12.rent, 2007, "worksheet subsidized 12m credit");
+  near(got.sub12.total, 2668.86212095, "worksheet subsidized 12m total");
+  near(got.sub6.rent, 1003.5, "worksheet subsidized 6m credit");
+  near(got.sub6.total, 3672.36212095, "worksheet subsidized 6m total");
+  near(got.subZero.rent, 0, "worksheet subsidized $0 credit");
+  near(got.subZero.total, 4675.86212095, "worksheet subsidized $0 total");
+  // 32 V.S.A. §10553: 0.11% max employee CCC vs 0% employer-paid alternative.
+  near(got.cccZero.total, 129472.17248747, "worksheet zero CCC total");
+  near(got.cccBase.total - got.cccZero.total, 486.7819, "worksheet CCC delta");
+  // 32 V.S.A. §5822(d)(3), Act 164: 0.5% federal floor gives $925 vs $1,000 (-$51 owner, -$48.75 renter).
+  assert.equal(got.giftOwner.gift, 925, "worksheet gift owner credit");
+  assert.equal(got.giftOwnerNoFloor.gift, 1000, "worksheet gift owner no-floor credit");
+  near(got.giftOwner.total - got.giftOwnerNoFloor.total, 51, "worksheet gift owner delta");
+  assert.equal(got.giftRenter.gift, 925, "worksheet gift renter credit");
+  assert.equal(got.giftRenterNoFloor.gift, 1000, "worksheet gift renter no-floor credit");
+  near(got.giftRenter.total - got.giftRenterNoFloor.total, 48.75, "worksheet gift renter delta");
 });
