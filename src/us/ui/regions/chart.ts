@@ -122,7 +122,11 @@ export function regionChart(
     if (stop) stop.tabIndex = 0;
     plot.style.minHeight = "";
     plot.replaceChildren(chart);
-    if (focus) stop?.focus({ preventScroll: true });
+    if (focus) {
+      stop?.focus({ preventScroll: true });
+      // Restoring focus after a tap would reopen the tip over the form.
+      if (matchMedia("(pointer: coarse)").matches) shell().hideTip();
+    }
     status.replaceChildren();
     if (states.some(s => !s.canOrder && !reasons.has(s.jurisdiction)))
       status.append(element("span", "? Needs an answer"));

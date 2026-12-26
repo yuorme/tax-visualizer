@@ -15,7 +15,7 @@
   font-size: 14px;
 }
 #us-region-plot {
-  --plot-h: clamp(92px, 13dvh, 165px);
+  --plot-h: clamp(82px, 10dvh, 165px);
   display: grid;
   gap: 7px;
   margin-top: 25px;
