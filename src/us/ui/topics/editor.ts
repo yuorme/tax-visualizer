@@ -964,7 +964,7 @@ export function topicEditor(
       halfBenefits = {};
       // The page only asks in miles and mpg now. An older link may have asked in kilometres.
       view = viewSchema.parse({ ...saved, units: "us" });
-      card = cardOfTopic[view.topic];
+      card = view.card ?? cardOfTopic[view.topic];
       rare.open = view.advanced.includes(view.topic);
       needed = new Set();
       tenureDefault = seededTenure;
@@ -1133,8 +1133,14 @@ export function topicEditor(
         ),
       );
     },
-    get view() {
-      return view;
+    get view(): TopicView {
+      // An older link chooses a topic. Remember the card where a visitor last made a change,
+      // without writing a new link for just looking at a different card.
+      const saved = { ...view };
+      if (card === cardOfTopic[view.topic]) delete saved.card;
+      else saved.card = card;
+      // Serialize in the same order as a link read on reload.
+      return viewSchema.parse(saved);
     },
     get defaultTenure() {
       return pending.has("tenure") ? !pending.get("tenure") : tenureDefault;

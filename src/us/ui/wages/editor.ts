@@ -585,7 +585,12 @@ export function wageEditor(
       if (topics.defaultTenure) seeded.push("tenure");
       const view = structuredClone(topics.view);
       const hasView =
-        view.region || view.destination || view.topic !== "Household" || view.units !== "us" || view.advanced.length;
+        view.card ||
+        view.region ||
+        view.destination ||
+        view.topic !== "Household" ||
+        view.units !== "us" ||
+        view.advanced.length;
       unwritten = acceptDraft(
         { scenario: read, defaults: seeded, ...(hasView && { view }), ...(retired && { retired }) },
         base,
