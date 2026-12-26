@@ -16,9 +16,9 @@
 #us-form {
   display: none;
 }
-/* Reserve the results pane until the first figures arrive. Later answers leave the old figures in place. */
+/* The first totals push the editor down. On phones its wrapper also has a box that moves. */
 #us-results[data-busy]:has(#us-home-total:empty),
-.us-workspace:has(#us-results[data-busy] #us-home-total:empty) .us-editor {
+.us-workspace:has(#us-results[data-busy] #us-home-total:empty) :is(.us-editor-wrap, .us-editor) {
   opacity: 0;
 }
 /* The page keeps the box in use in its place itself, because Safari doesn't. */
@@ -839,10 +839,6 @@ html:has(#us-unfinished) {
   }
   #us-states-view {
     margin-top: 5px;
-  }
-  body:has(#us-view:not([hidden])) .masthead {
-    padding: 8px 0 6px;
-    margin-bottom: 8px;
   }
   /* Keep the loading panel at the same position while using the compact header. */
   #us-view:not([hidden]) {
