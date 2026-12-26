@@ -1,0 +1,173 @@
+Title: Arkansas Act 870 of 2019 (§5, Ark. Code §26-51-419)
+URL: https://www.arkleg.state.ar.us/Home/FTPDocument?path=%2FACTS%2F2019R%2FPublic%2FACT870.pdf
+Fetched: 2026-12-26
+SHA-256 of the original: c6fdcf1973cd29bf50c9f10601a840e296ff337e05dad865b79d7fd1f0ffe17b
+Publication date modified: 2019-04-11
+PDF pages: all 4
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 4 ---
+
+Stricken language would be deleted from and underlined language would be added to present law.
+Act 870 of the Regular Session
+*JLL215* 03/26/2019 4:58:58 PM JLL215
+State of Arkansas1
+92nd General Assembly A Bill2
+Regular Session, 2019 HOUSE BILL 19533
+4
+By: Representative M. Gray5
+6
+For An Act To Be Entitled7
+AN ACT TO ADOPT RECENT CHANGES TO THE INTERNAL8
+REVENUE CODE; AND FOR OTHER PURPOSES.9
+10
+11
+Subtitle12
+TO ADOPT RECENT CHANGES TO THE INTERNAL13
+REVENUE CODE.14
+15
+16
+BE IT ENACTED BY THE GENERAL ASSEMBLY OF THE STATE OF ARKANSAS:17
+18
+SECTION 1. Arkansas Code § 26-51-404(b)(10), concerning exclusions19
+from the definition of "gross income" under the Income Tax Act of 1929, is20
+amended to read as follows:21
+(10) Title 26 U.S.C. §§ 108 and 1017, as in effect on January 1,22
+2017 2019, regarding income from the discharge of indebtedness, are adopted23
+for the purpose of computing Arkansas income tax liability;24
+25
+SECTION 2. Arkansas Code § 26-51-404(b), concerning exclusions from26
+the definition of "gross income" under the Income Tax Act of 1929, is amended27
+to add an additional subdivision to read as follows:28
+(30) Title 26 U.S.C. § 118, as in effect on January 1, 2019,29
+regarding the recognition or nonrecognition of income for contributions to30
+capital, is adopted for the purpose of computing Arkansas income tax31
+liability.32
+33
+SECTION 3. Arkansas Code § 26-51-409(a), concerning the adoption of34
+federal Subchapter S for income tax purposes, is amended to read as follows:35
+(a) Subchapter S of the Internal Revenue Code, 26 U.S.C. § 1361 et36
+
+--- PDF page 2 of 4 ---
+
+HB1953
+2 03/26/2019 4:58:58 PM JLL215
+seq., as in effect on January 1, 2017 2019, regarding small business1
+corporations, is adopted for the purpose of computing Arkansas income tax2
+liability.3
+4
+SECTION 4. Arkansas Code § 26-51-412(d), concerning gains and losses5
+in relation to exchanges of property for income tax purposes, is amended to6
+read as follows:7
+(d) Title 26 U.S.C. §§ 351, 354-358, 361, 362, 367, and 368, as in8
+effect on January 1, 2017 2019, regarding corporate organization,9
+reorganization, and recognition of gain, are adopted for the purpose of10
+computing Arkansas income tax liability.11
+12
+SECTION 5. Arkansas Code § 26-51-419(a)(1), concerning the income tax13
+deduction for charitable contributions, is amended to read as follows:14
+(a)(1) Title 26 U.S.C. § 170, as in effect on January 1, 2017 2019,15
+regarding deductions for charitable contributions, is adopted for the purpose16
+of computing Arkansas income tax liability.17
+18
+SECTION 6. Arkansas Code § 26-51-423(a)(1), concerning the income tax19
+deduction from net income for certain expenses, is amended to read as20
+follows:21
+(1) Business Expenses. All of 26 U.S.C. § 162, except subsection22
+(n), as in effect on March 30, 2010 January 1, 2019, regarding trade or23
+business expenses, is adopted for the purpose of computing Arkansas income24
+tax liability;25
+26
+SECTION 7. Arkansas Code § 26-51-423(b), concerning the income tax27
+deduction from net income for certain expenses, is amended to read as28
+follows:29
+(b) Title 26 U.S.C. § 274, as in effect on January 1, 2007 2019,30
+regarding the deductions of expenses for entertainment, amusement,31
+recreation, business meals, travel, et cetera, is adopted for the purpose of32
+computing Arkansas income tax liability.33
+34
+SECTION 8. Arkansas Code § 26-51-428(a), concerning the income tax35
+deduction for depreciation and expensing of property, is amended to read as36
+
+--- PDF page 3 of 4 ---
+
+HB1953
+3 03/26/2019 4:58:58 PM JLL215
+follows:1
+(a) Title 26 U.S.C. §§ 167 and 168(a)-(j), as in effect on January 1,2
+2017 2019, and 26 U.S.C. § 179, as in effect on January 1, 2009, regarding3
+depreciation and expensing of property, are adopted for the purpose of4
+computing Arkansas income tax liability for property purchased in tax years5
+beginning on or after January 1, 2014.6
+7
+SECTION 9. Arkansas Code § 26-51-429 is amended to read as follows:8
+26-51-429. Deductions — Depletion allowances.9
+(a) In the case of all natural resources for which a deduction for10
+depletion is allowed under 26 U.S.C. §§ 611, the provisions of 26 U.S.C. §§11
+611-613, 614, 616, and 617, as in effect on January 1, 2007 2019, are adopted12
+in computing the depletion allowance deduction under Arkansas income tax law.13
+(b) In computing the depletion allowance deduction allowed by this14
+section for oil and gas wells, the provisions of 26 U.S.C. § 613 are not in15
+effect, but instead the computation of the amount of the depletion deduction16
+is controlled by the provisions of 26 U.S.C. § 613A, as in effect on January17
+1, 2011 2019, which are adopted as part of the state income tax law.18
+19
+SECTION 10. Arkansas Code § 26-51-436(3), concerning limitations on20
+certain income tax deductions, is amended to read as follows:21
+(3) Title 26 U.S.C. § 280F(a)-(d), as in effect on January 1,22
+2011 2019, regarding investment tax credit and depreciation for luxury23
+automobiles and other property, is adopted for purposes of computing Arkansas24
+income tax liability;25
+26
+SECTION 11. Arkansas Code § 26-51-439(a), concerning the27
+capitalization of certain business expenses for income tax purposes, is28
+amended to read as follows:29
+(a) Title 26 U.S.C. § 263A(a)-(h) as in effect on January 1, 200730
+2019, regarding capitalization and inclusion in inventory costs of certain31
+expenses, are adopted for the purpose of computing Arkansas income tax32
+liability.33
+34
+SECTION 12. Arkansas Code § 26-51-440(a)(1), concerning the adoption35
+of federal Subchapter M for income tax purposes, is amended to read as36
+
+--- PDF page 4 of 4 ---
+
+HB1953
+4 03/26/2019 4:58:58 PM JLL215
+follows:1
+(a)(1) Subchapter M of the Internal Revenue Code, 26 U.S.C. § 851 et2
+seq., as in effect on January 1, 2017 2019, relating to regulated investment3
+companies, real estate investment trusts, real estate mortgage investment4
+conduits, and financial asset securitization investment trusts, is adopted5
+for the purpose of computing Arkansas income tax liability and shall govern6
+all corporations that are registered as investment companies under the7
+Investment Company Act of 1940, 15 U.S.C. § 80a-1 et seq., as in effect on8
+January 1, 2017 2019.9
+10
+SECTION 13. Arkansas Code § 26-51-443(b), concerning unstated interest11
+and foregone interest under the Income Tax Act of 1929, is amended to read as12
+follows:13
+(b) Title 26 U.S.C. § 7872, as in effect on January 1, 2007 2019,14
+regarding the taxation of foregone interest on a below-market loan, is15
+adopted for the purpose of computing Arkansas income tax liability.16
+17
+SECTION 14. Arkansas Code Title 26, Chapter 51, Subchapter 4, is18
+amended to add an additional section to read as follows:19
+26-51-460. Deduction — Research and development.20
+Title 26 U.S.C. §§ 174 and 280C, as in effect on January 1, 2019,21
+concerning the deduction of research and development costs, is adopted for22
+the purpose of computing Arkansas income tax liability.23
+24
+SECTION 15. EFFECTIVE DATE. Sections 1-14 of this act are effective25
+for tax years beginning on or after January 1, 2019.26
+27
+28
+APPROVED: 4/10/1929
+30
+31
+32
+33
+34
+35
+36
