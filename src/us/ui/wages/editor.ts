@@ -264,7 +264,9 @@ export function wageEditor(
     );
   }
 
-  async function calculate(scenario: UsScenario, current: number) {
+  async function calculate({ scenario, defaults: seeded }: WageDraft, current: number) {
+    // Take the assumptions from the same accepted answers as the total, even if another edit has started.
+    const assumed = new Set(seeded);
     shown = undefined;
     results.dataset.busy = "";
     showStale();
@@ -272,8 +274,8 @@ export function wageEditor(
       const { destination } = topics.view;
       const assumedChild = scenario.filingUnit.dependents.some(
         (d, i) =>
-          (d.childTaxCreditQualifyingChild && defaults.has(`childTaxCreditQualifyingChild-${i + 1}`)) ||
-          (d.otherDependentCreditEligible && defaults.has(`otherDependentCreditEligible-${i + 1}`)),
+          (d.childTaxCreditQualifyingChild && assumed.has(`childTaxCreditQualifyingChild-${i + 1}`)) ||
+          (d.otherDependentCreditEligible && assumed.has(`otherDependentCreditEligible-${i + 1}`)),
       );
       const answer = await calculator.calculate({ scenario, destination, chartMembers: everyState, assumedChild });
       await boxes.landed();
@@ -282,7 +284,7 @@ export function wageEditor(
         delete results.dataset.busy;
         holdStill(() => {
           topics.render(scenario, answer);
-          drawnFrom = { estimate: answer, scenario, away: destination, defaults: new Set(defaults) };
+          drawnFrom = { estimate: answer, scenario, away: destination, defaults: assumed };
           draw();
         });
         if (waiting) resume(waiting);
@@ -613,6 +615,8 @@ export function wageEditor(
         base,
       );
       base = unwritten.draft.scenario;
+      if (topics.defaultTenure) defaults.add("tenure");
+      else defaults.delete("tenure");
       finished = { hash: unwritten.hash, defaults: [...defaults], view };
       unfinished = false;
       saved = savedEntries(base);
@@ -757,7 +761,7 @@ export function wageEditor(
         accepted.draft.scenario.filingUnit.filingStatus === married && statusAlone === "head-of-household",
       );
       commit(accepted.draft, accepted.hash);
-      void calculate(base, ++generation);
+      void calculate(accepted.draft, ++generation);
     }
     if (finished) return;
     copy.disabled = true;

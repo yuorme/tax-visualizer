@@ -187,10 +187,11 @@ export function topicEditor(
   let carePending: CareDraft | null = null;
   let dcCarePending: { id: string; care?: DcCare } | undefined;
   let clearCareClaim = false;
-  /** Social Security that the calculator can't use yet, by person. It needs both the benefit and its taxed part. */
-  let halfBenefits: HalfBenefits = {};
+  /** Taxable Social Security awaiting the gross amount, by person. */
+  // A person's id comes from the draft and can also be a property name on Object.prototype.
+  let halfBenefits: HalfBenefits = Object.create(null);
   /** What it is once the edits being read are accepted. */
-  let nextBenefits: HalfBenefits = {};
+  let nextBenefits = halfBenefits;
   /** Schedule ELC entries that haven't been applied. */
   let dcUnapplied: TopicEdits["dcUnapplied"];
   /** The default last filled into each box. */
@@ -762,7 +763,7 @@ export function topicEditor(
   /** Only a taxable amount without a gross benefit needs to wait. Gross alone uses the federal worksheet. */
   function setBenefitsAside(edits: ReadonlyMap<string, string>, s: UsScenario) {
     const rest = new Map(edits);
-    nextBenefits = {};
+    nextBenefits = Object.create(null);
     for (const [i, adult] of s.filingUnit.adults.entries()) {
       const [grossId, taxableId, nontaxableId] = ["Gross", "Taxable", "Nontaxable"].map(
         part => `socialSecurity${part}-${i + 1}`,
@@ -963,7 +964,7 @@ export function topicEditor(
 
   return {
     restore(saved: TopicView | undefined, seededTenure: boolean) {
-      halfBenefits = {};
+      halfBenefits = Object.create(null);
       // The page only asks in miles and mpg now. An older link may have asked in kilometres.
       view = viewSchema.parse({ ...saved, units: "us" });
       card = view.card ?? cardOfTopic[view.topic];
@@ -1120,7 +1121,7 @@ export function topicEditor(
     },
     /** Bring those back after a reload. */
     holdBenefits(kept: HalfBenefits) {
-      halfBenefits = nextBenefits = kept;
+      halfBenefits = nextBenefits = Object.assign(Object.create(null), kept);
       render(lastScenario, lastEstimate);
     },
     /** What the page calls each question, by its box. The questions that aren't on the page have no name here. */

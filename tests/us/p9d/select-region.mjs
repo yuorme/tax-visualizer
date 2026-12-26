@@ -100,6 +100,10 @@ async function firstVisit(page, width) {
     ["us-topic-treatment-1", "Premiums before tax"],
   ])
     assert.equal(await page.locator(`#us-assumed-list button[data-control="${id}"]`).textContent(), label);
+  assert.match(
+    await page.locator('#us-assumed-list button[data-control="us-topic-combinedSalesPercent"]').textContent(),
+    /^Sales tax [\d.]+%$/,
+  );
   const slider = page.getByRole("slider", { name: "Your pay slider" });
   // Reach the pay card and the slider from the top of the page using Tab alone.
   const tabTo = async locator => {
@@ -257,6 +261,16 @@ async function firstVisit(page, width) {
   await keyboard(add("Undo start over"));
   await ready();
   assert.equal(await page.inputValue("#us-destination"), await lines.nth(1).getAttribute("data-state"));
+  await card(page, "home");
+  const tenure = page.locator('#us-assumed-list button[data-control="us-topic-tenure"]');
+  assert.equal(await tenure.count(), 1);
+  await page.selectOption("#us-topic-tenure", "owner");
+  await ready();
+  assert.equal(await tenure.count(), 0);
+  await keyboard(add("Reset own or rent"));
+  await ready();
+  assert.equal(await focus(), "us-topic-tenure");
+  assert.equal(await tenure.count(), 1);
   if (width === 375) {
     for (const amount of ["1000000", "10000000"]) {
       await page.fill("#us-wages-1", amount);

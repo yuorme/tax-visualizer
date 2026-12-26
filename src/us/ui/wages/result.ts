@@ -411,6 +411,29 @@ export function showAssumed(
     }
     factsFor(joint ? (i ? "Your spouse" : "You") : "", answers);
   }
+  // Only the home column has editable local rates. A household calculation can replace the
+  // benchmark rate, so show the actual estimated charge for local income taxes.
+  const home = estimate.home;
+  if (home.status === "available") {
+    const local: [string, string][] = [];
+    for (const [key, id, label] of [
+      ["combinedSalesPercent", "sales", "Sales tax"],
+      ["countyEffectivePercentOfGross", "county-income", "County income tax"],
+      [
+        "cityEffectivePercentOfGross",
+        "city-income",
+        scenario.home === "US-WV" ? "City service fee" : "City income tax",
+      ],
+    ] as const) {
+      const control = `us-topic-${key}`;
+      const amount = home.tax.lines.find(line => line.id === id)?.amount;
+      if (!amount || !names.has(control) || scenario.homeOverrides?.[key] !== undefined) continue;
+      const rate = home.inputs[key];
+      const value = id === "sales" && rate.status === "available" ? `${quantity.format(rate.value)}%` : usd(amount);
+      local.push([control, `${label} ${value}`]);
+    }
+    factsFor(jurisdictionNames[scenario.home], local);
+  }
   const people = scenario.filingUnit.dependents.flatMap((child, i): Assumed[] => {
     const n = i + 1;
     const common: [string, string][] = [
