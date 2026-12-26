@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import AxeBuilder from "@axe-core/playwright";
 import { chromium } from "playwright";
-import { card, cardsByTopic, finishEdits, more, removeChild } from "../../helpers/finish-edits.mjs";
+import { card, cardsByTopic, finishEdits, more, removeChild, visibleTotal } from "../../helpers/finish-edits.mjs";
 
 const file = new URL("../../../../dist/index.html", import.meta.url).href;
 
@@ -85,7 +85,7 @@ async function exercise(page, width, theme) {
   const origin = id => field(`${id}-origin`).textContent();
   const hash = () => new URLSearchParams(new URL(page.url()).hash.slice(1));
   const draft = () => JSON.parse(hash().get("draft"));
-  const settled = () => page.locator("#us-results:not([data-busy]) #us-home-total:not(:empty)").waitFor();
+  const settled = () => visibleTotal(page);
   const total = () => page.locator("#us-results:not([data-busy]) #us-home-total:not(:empty)").textContent();
   const topic = async name => {
     await card(page, cardsByTopic[name]);

@@ -3,7 +3,7 @@ import { mkdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { AxeBuilder } from "@axe-core/playwright";
 import { chromium } from "playwright";
-import { card, finishEdits, homeTotal, settled } from "../../e2e/helpers/finish-edits.mjs";
+import { card, finishEdits, settled, visibleTotal, waitForResult } from "../../e2e/helpers/finish-edits.mjs";
 
 const file = new URL("../../../dist/index.html", import.meta.url).href;
 const [owner, family] = JSON.parse(readFileSync(new URL("../p8b/households.json", import.meta.url), "utf8"));
@@ -23,16 +23,19 @@ function address({ country, year, ...draft }) {
   return `${file}#${new URLSearchParams({ s: "1", country, year, draft: JSON.stringify(draft) })}`;
 }
 
+const regionColumn = "#us-results:not([data-busy]) #us-region-plot .us-col[aria-label]";
+async function firstVisible(page, selector) {
+  await waitForResult(page, selector);
+  await page.locator(selector).first().waitFor();
+}
+
 async function checkLocalDraftUpgrade(page) {
   async function restore(stored) {
     await page.goto("about:blank");
     await page.goto(file);
     await page.evaluate(draft => localStorage.setItem("taxcmp-us", JSON.stringify(draft)), stored);
     await page.click("#switch-country");
-    await page
-      .locator("#us-results:not([data-busy]) #us-region-plot .us-col[aria-label] .us-col-code")
-      .first()
-      .waitFor();
+    await firstVisible(page, `${regionColumn} .us-col-code`);
     return page.evaluate(() => JSON.parse(localStorage.getItem("taxcmp-us")));
   }
 
@@ -59,13 +62,6 @@ async function checkLocalDraftUpgrade(page) {
   }
   const homeowner = { scenario: owner.scenario, ...editor };
   assert.deepEqual(await restore(homeowner), { ...homeowner, view: { ...editor.view, units: "us" } });
-}
-
-// Locator retries can sleep for half a second after the worker finishes.
-// Poll on animation frames, then keep the same Playwright visibility check.
-async function visibleTotal(page) {
-  await page.waitForFunction(selector => !!document.querySelector(selector), homeTotal);
-  await page.locator(homeTotal).waitFor();
 }
 
 async function firstVisit(page, width) {
@@ -637,8 +633,7 @@ async function seniorAssumptions(page) {
 async function exercise(page, width, theme) {
   const plot = page.locator("#us-region-plot");
 
-  const ready = () =>
-    page.locator("#us-results:not([data-busy]) #us-region-plot .us-col[aria-label]").first().waitFor();
+  const ready = () => firstVisible(page, regionColumn);
   const home = page.locator("#us-home");
   const away = page.locator("#us-destination");
   const open = async scenario => {
@@ -898,10 +893,7 @@ async function checkWestSeniorDrafts(page) {
     await page.reload();
     await visibleTotal(page);
     assert.equal(await page.inputValue("#us-home"), home);
-    await page
-      .locator("#us-results:not([data-busy]) #us-region-plot .us-col[aria-label] .us-col-code")
-      .first()
-      .waitFor();
+    await firstVisible(page, `${regionColumn} .us-col-code`);
     assert.deepEqual(
       (await page.locator('[data-region="west"] .us-col-code').allTextContents()).sort(),
       groups.West.split(" "),
