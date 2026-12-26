@@ -15,7 +15,7 @@ import { number } from "../federal/parameters.ts";
 import type { HouseholdJurisdictionResult } from "../household.ts";
 import { smallMaineCareCredit } from "../state/credits/regions/ne/maine-care.ts";
 import { dependentQuestions } from "./dependent-answers.ts";
-import { type AssumedAnswer, disclosure, seniorAnswers } from "./senior-answers.ts";
+import { type AssumedAnswer, disclosure, dollars, seniorAnswers } from "./senior-answers.ts";
 import { resolveSeniorProperty, seniorHouseholdProgram } from "./senior-property.ts";
 import { answerVisitorGaps, njCareAllocation, type VisitorScenario, visitorColumn } from "./visitor-answers.ts";
 
@@ -307,6 +307,19 @@ export function withUsualAnswers(
   }
   const parcel = result.inputs.seniorLaunchParcel;
   if (visitorQuantities) {
+    if (data.jurisdiction === "US-ID" && result.incomeTax.status === "complete") {
+      const credit = result.incomeTax.value.stateTaxes[0].returnLines["credit:id-elder-family:applied"];
+      if (credit > 0) {
+        const label = "Idaho elder credit";
+        const effective = `${dollars(credit)} for older relatives at home. You paid over half of household costs and each relative’s annual support`;
+        answers.push({
+          control: "",
+          label,
+          effective,
+          note: `${label} assumed. ${effective}. Not covered: other support arrangements or developmental disability claims.`,
+        });
+      }
+    }
     if (data.jurisdiction === "US-ME" && result.incomeTax.status === "complete") {
       const split = answers.find(a => a.control === "meStar5");
       const credits = data.incomeTax.credits;

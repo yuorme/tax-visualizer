@@ -239,6 +239,30 @@ export const incomeCredits: CreditRegistry = {
       };
     },
   },
+  "id-elder-family-v1": {
+    order: 120,
+    scope: "filing-unit",
+    calculate: ({ input }, { params: p }) => {
+      // Form 39R uses the relationship test, not federal income or credit eligibility.
+      // Every relationship on the dependent roster is family. Neither filer is on it.
+      const age = number(p, "minimum-aged-person-age", "years");
+      const full = number(p, "full-year-months", "months");
+      const limit = number(p, "maximum-members", "count");
+      const months = input.filingUnit.dependents
+        .filter(d => d.age >= age && !d.providedOverHalfOwnSupport && d.monthsInHome > 0)
+        .map(d => d.monthsInHome)
+        .sort((a, b) => b - a)
+        .slice(0, limit);
+      // At Idaho's flat rate even a fully usable §63-3022E deduction saves less
+      // for every stay length (verified in p830). Elect §63-3025D only.
+      const payments = months.map(m =>
+        m === full
+          ? number(p, "per-family-member", "USD/year")
+          : decimalProduct(m, number(p, "monthly-proration", "USD/month")),
+      );
+      return { amount: Math.round(decimalSum(...payments)) };
+    },
+  },
   "mt-earned-income-credit": ordinaryMatch,
   "nm-working-families-credit": {
     order: 100,
