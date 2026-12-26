@@ -14,7 +14,7 @@ import { number } from "../federal/parameters.ts";
 import type { HouseholdJurisdictionResult } from "../household.ts";
 import { type AssumedAnswer, disclosure, seniorAnswers } from "./senior-answers.ts";
 import { resolveSeniorProperty, seniorHouseholdProgram } from "./senior-property.ts";
-import { answerVisitorGaps, type VisitorScenario, visitorPensions } from "./visitor-answers.ts";
+import { answerVisitorGaps, type VisitorScenario, visitorColumn } from "./visitor-answers.ts";
 
 export type { AssumedAnswer } from "./senior-answers.ts";
 
@@ -208,7 +208,7 @@ export function withUsualAnswers(
   visitorQuantities?: SharedHouseholdQuantities,
 ): Result {
   const answers: AssumedAnswer[] = [];
-  if (visitorQuantities) scenario = visitorPensions(scenario, data.jurisdiction, answers);
+  if (visitorQuantities) scenario = visitorColumn(scenario, data, answers);
   let result = price(scenario);
   let usedHome = false;
   while (result.incomeTax.status === "incomplete") {

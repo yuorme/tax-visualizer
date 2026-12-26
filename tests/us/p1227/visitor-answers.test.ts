@@ -103,6 +103,8 @@ test("the three California households from #1227 each have 50 totals", () => {
   family.filingUnit.adults[0].age = 40;
   family.filingUnit.adults[1].age = 38;
   allStates(family, "family");
+  for (const a of family.filingUnit.adults) a.grossAnnualWages = 0;
+  allStates(family, "family without wages");
   family.filingUnit.dependents = [];
   family.filingUnit.adults.forEach((a, i) => {
     a.age = i ? 68 : 70;
@@ -283,4 +285,94 @@ test("Missouri private pensions agree with explicit allocations for both earners
     assert.equal(actual.netTax, initial.netTax);
     assert.ok(!actual.assumedAnswers.some(a => a.note.includes("Missouri special pension types")));
   }
+});
+
+test("Oklahoma keeps one entered receipt while assuming the other, even on a zero award", () => {
+  const s = sample("single-eitc");
+  s.filingUnit.okEitcReceived = { federal: 1 };
+  const initial = read(s, "US-OK").row;
+  assert.equal(initial.status, "complete");
+  assert.ok(initial.assumedAnswers.some(a => a.control === "okReceived-oklahoma"));
+  assert.ok(!initial.assumedAnswers.some(a => a.control === "okReceived-federal"));
+  s.filingUnit.okEitcReceived.oklahoma = 0;
+  assert.equal(read(s, "US-OK").row.netTax, initial.netTax);
+  const saved = defaultUsScenario();
+  saved.home = "US-OK";
+  saved.seniorResidence = "launch-2026";
+  saved.filingUnit.adults[0].age = 70;
+  saved.homeOverrides = { year: saved.year, home: saved.home, annualPropertyBill: 0 };
+  const zero = read(saved, saved.home).row;
+  assert.ok(zero.assumedAnswers.some(a => a.control === "okPropertyClaim"));
+  assert.ok(!zero.assumedAnswers.some(a => a.control === "annualPropertyBill"));
+});
+
+test("entered state answers still control the next question after a partial claim", () => {
+  const s = defaultUsScenario();
+  s.home = "US-IN";
+  s.homeOverrides = { year: s.year, home: s.home, inCountyFips: "089", annualPropertyBill: 3000 };
+  check("IN", s, "inLakeResidentialCreditClaimed", "false");
+  const nj = defaultUsScenario();
+  nj.filingUnit.adults[0].age = 68;
+  nj.filingUnit.njPropertyPayments = 1000;
+  check("NJ", nj, "njTaxableRecovery", "50");
+  const r = defaultUsScenario();
+  r.tenure = "renter";
+  r.household.monthlyQualifyingRent = 350;
+  check("NY", r, "nyTaxableRental", "false");
+  check("WI", r, "wiHomesteadDisabled", "true");
+});
+
+test("ordinary pensions before and during the qualifying birthday year, all 51 places", () => {
+  for (const age of [55, 59, 60, 64]) {
+    const s = defaultUsScenario();
+    s.tenure = "renter";
+    const a = s.filingUnit.adults[0];
+    Object.assign(a, { age, grossAnnualWages: 15000, annualQualifyingPension: 35000 });
+    allStates(s, `pension ${age}`);
+    a.nyPension = "ordinary";
+    check("NY", s, "nyDisabilityPay-1", "0");
+    if (age === 59 || age === 60) check("NY", s, "nyAfterBirthday-1", "5000");
+    if (age === 55) check("MD", s, "mdPensionDisability", "true");
+  }
+});
+
+test("known unsupported income and incomplete residence are not answered by a guess", () => {
+  const s = sample("hoh-one-child");
+  s.filingUnit.adults[0].grossAnnualWages = 15000;
+  s.filingUnit.miCityOtherIncome = "investment";
+  s.filingUnit.dependents[0].monthsInHome = 8;
+  for (const [state, path] of [
+    ["US-OK", "okSalesResident"],
+    ["US-MI", "miCityOtherIncome"],
+  ] as const) {
+    const row = read(s, state).row;
+    assert.equal(row.status, "blank");
+    assert.ok(row.questions.some(q => q.path === path && q.reason));
+  }
+});
+
+test("golden receipt and presence changes use the published dollar amounts", () => {
+  for (const [state, key, change] of [
+    ["US-ID", "idFoodMonths", 155],
+    ["US-HI", "hiPresenceMonths", 200],
+  ] as const) {
+    const s = defaultUsScenario();
+    s.home = state;
+    s.tenure = "renter";
+    s.household.monthlyQualifyingRent = 0;
+    const a = s.filingUnit.adults[0];
+    Object.assign(a, { age: 70, grossAnnualWages: 20000 });
+    const before = read(s, state).row.netTax;
+    assert.ok(before !== null);
+    a[key] = 0;
+    assert.equal(read(s, state).row.netTax?.toFixed(2), (before + change).toFixed(2), state);
+  }
+  const s = defaultUsScenario();
+  s.home = "US-OK";
+  s.tenure = "renter";
+  s.filingUnit.adults[0].grossAnnualWages = 15000;
+  const before = read(s, s.home).row.netTax;
+  assert.ok(before !== null);
+  s.filingUnit.okEitcReceived = { federal: 7152 };
+  assert.equal(read(s, s.home).row.netTax?.toFixed(2), (before + 40).toFixed(2));
 });

@@ -1,10 +1,13 @@
-import { type FilingUnit, outsideWorkingAgeCoverage, type UsScenario } from "../../contracts/household.ts";
+import type { FilingUnit, UsScenario } from "../../contracts/household.ts";
 import type { JurisdictionInputs, SharedHouseholdQuantities } from "../../contracts/stages.ts";
 
+import type { JurisdictionData } from "../../data/schema.ts";
 import type { OwnerScenario } from "../../data/senior-residences.ts";
 import { assumptionInput } from "../defaults/resolve.ts";
+import { number } from "../federal/parameters.ts";
 import type { HouseholdJurisdictionResult } from "../household.ts";
 import { section24Dependent } from "../state/credits/shared.ts";
+import { missingNyDisability, missingNyPayments } from "../state/northeast.ts";
 import { type AssumedAnswer, disclosure, pensionTypes } from "./senior-answers.ts";
 
 declare module "../../contracts/stages.ts" {
@@ -35,21 +38,61 @@ function unavailable(label: string, effective: string): AssumedAnswer {
 // These four bounds checks enumerate pension allocations, sometimes down
 // to the cent. Each returns the ordinary private-plan price if it can prove a
 // total. Take that same route directly for visitors, including NY's table.
-export function visitorPensions(
-  s: VisitorScenario,
-  state: UsScenario["home"],
-  answers: AssumedAnswer[],
-): VisitorScenario {
+export function visitorColumn(s: VisitorScenario, data: JurisdictionData, answers: AssumedAnswer[]): VisitorScenario {
+  const state = data.jurisdiction;
   if (state === "US-OK") return { ...s, [visitor]: { inputs: {}, quantities: {}, paths: new Set() } };
   if (!["US-MO", "US-NY", "US-WI", "US-MS"].includes(state)) return s;
   const unit = s.filingUnit;
   const mo = s.home === state ? s.homeOverrides?.moPensions : undefined;
   const key = pensionTypes[state];
   const missing = unit.adults.filter(a => a.annualQualifyingPension && (key ? a[key] === undefined : !mo?.[a.id]));
-  if (!missing.length) return s;
   const ny = state === "US-NY";
-  if (ny && (s.seniorResidence || missing.some(a => !outsideWorkingAgeCoverage(a) || a.legallyBlind))) return s;
-  if (state !== "US-MO" && s.seniorResidence) return s;
+  if (state !== "US-MO" && s.seniorResidence && !ny) return s;
+  let filingUnit = unit;
+  if (state === "US-MS") {
+    // Even a private plan can pay early. Classify the payment itself.
+    filingUnit = {
+      ...unit,
+      adults: unit.adults.map(a => (missing.includes(a) ? { ...a, msPension: "ordinary" as const } : a)),
+    };
+  }
+  if (ny && unit.adults.some(a => a.annualQualifyingPension)) {
+    const base = data.incomeTax.base;
+    const rule = base.status === "available" && base.programs.find(p => p.program === "ny-resident-base-v2");
+    if (!rule) return s;
+    const adults = unit.adults.map((a, i) => {
+      if (
+        !a.annualQualifyingPension ||
+        a.nyDisabilityPay ||
+        a.nyDisabilityLine5 ||
+        a.disabilityLine1h ||
+        (a.nyPension && a.nyPension !== "ordinary")
+      )
+        return a;
+      const person = { ...unit, adults: [{ ...a, nyPension: "ordinary" as const }] };
+      const topic = a.nyPension ? "Retirement" : "Retirement after choosing an ordinary NY pension";
+      let next = a;
+      if (
+        missingNyDisability(person, number(rule.params, "disability-age-under", "years")) &&
+        a.nyDisabilityPay === undefined
+      ) {
+        next = { ...next, nyDisabilityPay: 0 };
+        answers.push(
+          disclosure(`nyDisabilityPay-${i + 1}`, `Earner ${i + 1} NY disability pay, IT-221 line 1 (USD)`, "$0", topic),
+        );
+      }
+      if (missingNyPayments(person, {}, number(rule.params, "pension-age", "years"))) {
+        next = { ...next, nyAfterBirthday: 0 };
+        answers.push(
+          disclosure(`nyAfterBirthday-${i + 1}`, `Earner ${i + 1} NY payments after qualifying age (USD)`, "$0", topic),
+        );
+      }
+      return next === a ? a : { ...next, nyPension: "ordinary" as const };
+    });
+    if (adults.some((a, i) => a !== unit.adults[i])) filingUnit = { ...unit, adults };
+    if (s.seniorResidence && filingUnit === unit) return s;
+  }
+  if (!missing.length && (filingUnit === unit || !ny)) return s;
   if (key) {
     unit.adults.forEach((a, i) => {
       if (missing.includes(a))
@@ -65,8 +108,9 @@ export function visitorPensions(
   } else answers.push(unavailable("Missouri special pension types", "Ordinary private pension"));
   return {
     ...s,
+    filingUnit,
     [visitor]: {
-      inputs: { ordinaryPrivatePension: true, ...(ny && { nyPensionTrial: true }) },
+      inputs: { ...(missing.length && { ordinaryPrivatePension: true }), ...(ny && { nyPensionTrial: true }) },
       quantities: {},
       paths: new Set(),
     },
@@ -488,7 +532,7 @@ export function answerVisitorGaps(
         break;
       case "nmPitRc.additionalHouseholdIncome":
         u.nmPitRc = { ...u.nmPitRc, additionalHouseholdIncome: 0 };
-        add("nmPitRcIncome", "Other New Mexico PIT-RC household income (USD)", "$0", "Dependent care");
+        add("nmPitRcIncome", "Other New Mexico PIT-RC household income (USD)", "$0", owner ? "Home" : "Dependent care");
         break;
       case "nm-child-day-care":
         if (!u.nmPitRc?.qualifyingCare) {
