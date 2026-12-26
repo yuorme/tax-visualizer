@@ -90,8 +90,8 @@ async function homeEstimates(page, fits) {
     await tooltip("About Gross rent", /gross rent of \$1,329.*\$2,392 for utilities.*15%.*\$13,556 qualifies/);
   }
   for (const [state, expected] of [
-    ["US-MN", /assessor.*before any separately paid M1PR homestead refund/],
-    ["US-NJ", /assessor.*separately paid ANCHOR, Senior Freeze or Stay NJ/],
+    ["US-MN", /assessor.*separately paid M1PR homestead refund.*Choose Yes.*Choose No/],
+    ["US-NJ", /assessor.*separately paid ANCHOR, Senior Freeze or Stay NJ.*Choose Yes.*Choose No/],
   ]) {
     await page.goto("about:blank");
     await page.goto(
@@ -99,11 +99,57 @@ async function homeEstimates(page, fits) {
     );
     await settled();
     await tooltip("About property relief included in bill", expected);
+    assert.equal(await relief.locator("option:checked").textContent(), "Assumed: On the bill only");
+    const before = await page.textContent("#us-home-total");
+    await relief.selectOption("");
+    await settled();
+    assert.equal(overrides().propertyReliefAlreadyIncluded, undefined);
+    assert.equal(await page.textContent("#us-home-total"), before);
     if (state === "US-NJ") {
       assert.equal(await page.locator("#us-topic-njEmbeddedRelief").count(), 0);
       await relief.selectOption("true");
       await settled();
       await page.locator("#us-topic-njEmbeddedRelief").waitFor();
+    }
+  }
+  if (page.viewportSize().width === 375) {
+    for (const [home, age, grossAnnualWages, gross, net, total] of [
+      ["US-NM", 35, 16000, 1550, 1200, "$1,973"],
+      ["US-WY", 35, 40000, 304, 76, "$5,759"],
+      ["US-MN", 70, 42000, 4000, 1578, "$8,789"],
+    ]) {
+      const scenario = structuredClone(draft);
+      scenario.home = home;
+      delete scenario.homeOverrides;
+      const adult = scenario.filingUnit.adults[0];
+      Object.assign(adult, { age, grossAnnualWages });
+      if (home !== "US-MN") {
+        adult.annualHealthPremium = 0;
+        scenario.household = { annualMiles: 0, annualTaxableSpending: 0 };
+      }
+      if (home === "US-NM") scenario.filingUnit.nmRebateCounty = "Bernalillo";
+      await page.goto("about:blank");
+      await page.goto(link(scenario));
+      await settled();
+      await enter(String(gross));
+      assert.equal(await relief.inputValue(), "");
+      assert.equal(overrides().propertyReliefAlreadyIncluded, undefined);
+      assert.equal(await page.textContent("#us-home-total"), total);
+      for (const [choice, amount] of [
+        ["false", gross],
+        ["true", net],
+      ]) {
+        await relief.selectOption(choice);
+        await settled();
+        await enter(String(amount));
+        assert.equal(await page.textContent("#us-home-total"), total);
+        await page.reload();
+        await settled();
+        assert.equal(await relief.inputValue(), choice);
+        assert.equal(overrides().annualPropertyBill, amount);
+        assert.equal(await page.textContent("#us-home-total"), total);
+        await fits();
+      }
     }
   }
   await page.goto("about:blank");

@@ -220,9 +220,16 @@ export function withUsualAnswers(
   visitorQuantities?: SharedHouseholdQuantities,
   sharedAnswers: readonly AssumedAnswer[] = [],
   median?: Datum<"USD">,
+  estimateBill = true,
 ): Result {
   const answers = [...sharedAnswers];
   const entered = scenario.home === data.jurisdiction ? scenario.homeOverrides : undefined;
+  // Explicit bills keep their original claim history. Only fall back to the
+  // example if the ordinary visitor answers cannot produce a total.
+  if (visitorQuantities && estimateBill && entered?.propertyReliefAlreadyIncluded !== undefined) {
+    const direct = withUsualAnswers(scenario, data, price, visitorQuantities, sharedAnswers, median, false);
+    if (direct.tax.status === "complete") return direct;
+  }
   // A zero general tax or a resolved pension can settle KS before the
   // homestead trial. Keep the same senior bill in either case.
   let usedHome = false;
@@ -243,8 +250,8 @@ export function withUsualAnswers(
       usedHome = true;
     }
   }
-  if (visitorQuantities) {
-    scenario = visitorColumn(scenario, data, answers, visitorQuantities);
+  if (visitorQuantities) scenario = visitorColumn(scenario, data, answers, visitorQuantities);
+  if (visitorQuantities && estimateBill) {
     // Resolve the very same parcel as the unedited estimate. A bill can
     // replace its payment without erasing the roll or prior claims.
     const bill = propertyBill(scenario, data.jurisdiction);
@@ -302,10 +309,9 @@ export function withUsualAnswers(
       }
     }
     result = displayBill(result, data);
-    // Show the entered charge and choice even if the election used the
-    // payment after credits or a separate refund worksheet.
-    if (entered?.propertyReliefAlreadyIncluded !== undefined && result.inputs.annualOwnerTax.status === "available") {
-      result.inputs.propertyReliefAlreadyIncluded = entered.propertyReliefAlreadyIncluded;
+    // A gross bill can be netted for an election (e.g. a Kansas advance).
+    if (entered?.propertyReliefAlreadyIncluded === false && result.inputs.annualOwnerTax.status === "available") {
+      result.inputs.propertyReliefAlreadyIncluded = false;
       if (entered.annualPropertyBill !== undefined)
         result.inputs.annualOwnerTax = { ...result.inputs.annualOwnerTax, value: entered.annualPropertyBill };
     }

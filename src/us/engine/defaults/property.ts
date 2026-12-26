@@ -55,21 +55,23 @@ export function billDefaults(
   }
   const senior = s.filingUnit.adults.some(outsideWorkingAgeCoverage);
   const rules = data.housingCredits.status === "available" ? data.housingCredits.programs : [];
-  const separate = rules.some(({ program }) => programs[program]?.flag === "working-age-refund") && !senior;
-  if (separate && (!home?.njEmbeddedRelief || home.propertyReliefAlreadyIncluded === false))
+  const workingRefund = !senior && rules.some(({ program }) => programs[program]?.flag === "working-age-refund");
+  const m1pr = state === "US-MN" && (home?.mnHomesteadRefundReceived || parcel);
+  if (m1pr && !home?.mnHomesteadRefundReceived && !home?.propertyReliefAlreadyIncluded)
+    inputs.mnHomesteadRefundReceived = { priorYearHouseholdIncome: bills.minnesota.priorIncome };
+  if (home?.propertyReliefAlreadyIncluded === undefined && ((workingRefund && !home?.njEmbeddedRelief) || m1pr)) {
     inputs.propertyReliefAlreadyIncluded = false;
-  if (state === "US-MN" && (home?.mnHomesteadRefundReceived || parcel)) {
-    inputs.propertyReliefAlreadyIncluded = false;
-    if (!home?.mnHomesteadRefundReceived)
-      inputs.mnHomesteadRefundReceived = { priorYearHouseholdIncome: bills.minnesota.priorIncome };
-  }
-  if (home && inputs.propertyReliefAlreadyIncluded === false && home.propertyReliefAlreadyIncluded === undefined) {
     // The separate payment answers the embedded-amount question too.
     // Don't link to a hidden box for a second, assumed zero.
     const embedded = answers.findIndex(a => a.control === "njEmbeddedRelief");
     if (embedded >= 0) answers.splice(embedded, 1);
-    answers.push(disclosure("relief", "Property relief included in bill", "No, the refund is paid separately", "Home"));
   }
+  if (
+    home &&
+    home.propertyReliefAlreadyIncluded === undefined &&
+    rules.some(p => programs[p.program]?.payment === "separate")
+  )
+    answers.push(disclosure("relief", "Property relief included in bill", "On the bill only", "Home"));
 
   const credit = home?.propertyReliefAlreadyIncluded === false ? Math.min(bill, parcel?.exampleBillCredit ?? 0) : 0;
   const net = Math.round((bill - credit) * 100) / 100;
@@ -126,6 +128,8 @@ export function billDefaults(
   // worksheets, as do working-age MD and MT homeowners.
   if (
     home?.propertyReliefAlreadyIncluded !== false ||
+    workingRefund ||
+    m1pr ||
     state === "US-KS" ||
     state === "US-ND" ||
     (!senior && (state === "US-MD" || state === "US-MT"))

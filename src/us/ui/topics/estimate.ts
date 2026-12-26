@@ -1,4 +1,4 @@
-import type { UsScenario } from "../../contracts/household.ts";
+import { outsideWorkingAgeCoverage, type UsScenario } from "../../contracts/household.ts";
 import type { Evidence, Jurisdiction, ResolvedInput } from "../../contracts/values.ts";
 import type { NhDp8Town, UsYearData } from "../../data/schema.ts";
 import { seniorResidenceExample } from "../../data/senior-residences.ts";
@@ -149,6 +149,17 @@ export function topicEstimate(
   data: UsYearData,
   withheld?: readonly Jurisdiction[],
 ) {
+  // Without visitor defaults the editor still checks PIT-RC on the billed
+  // amount. Keep this assumption out of the draft and filed calculations.
+  const bill = scenario.homeOverrides;
+  if (
+    !withheld &&
+    scenario.home === "US-NM" &&
+    bill?.annualPropertyBill !== undefined &&
+    bill.propertyReliefAlreadyIncluded === undefined &&
+    !scenario.filingUnit.adults.some(outsideWorkingAgeCoverage)
+  )
+    scenario = { ...scenario, homeOverrides: { ...bill, propertyReliefAlreadyIncluded: false } };
   const requested = new Set([scenario.home, destination, ...chartMembers]);
   const jurisdictions = data.jurisdictions.filter(j => requested.has(j.jurisdiction));
   const options = {
