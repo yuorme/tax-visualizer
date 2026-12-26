@@ -236,6 +236,24 @@ export function* ordinary(full: boolean): Generator<Probe> {
       }
     }
     if (name === "parent") {
+      // Exercise the untouched credit answers even in the shorter #1241 sweep.
+      for (const relationship of ["stepchild", "foster-child", "sibling", "descendant", "other", "child"]) {
+        const scenario = wageEdit(s, {
+          "relationship-1": relationship,
+          "dependent-age-1": relationship === "other" ? 70 : 5,
+          "eligibleSsn-1": relationship !== "child",
+          "wages-1": 25000,
+        });
+        const d = scenario.filingUnit.dependents[0];
+        assert.equal(d.childTaxCreditQualifyingChild, !["other", "child"].includes(relationship));
+        assert.equal(d.otherDependentCreditEligible, ["other", "child"].includes(relationship));
+        assert.equal(d.eitcQualifyingChild, relationship !== "other");
+        yield {
+          name: `parent ${relationship} SSN=${d.eligibleSsn}`,
+          scenario,
+          controls: ["relationship-1", "eligibleSsn-1"],
+        };
+      }
       for (const wages of [25000, 49500]) {
         for (let months = 1; months <= 12; months++) {
           const scenario = wageEdit(s, { "wages-1": wages, "months-1": months });

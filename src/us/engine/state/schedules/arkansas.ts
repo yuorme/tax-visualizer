@@ -1,12 +1,36 @@
+import limits from "../../../../../data/us/2026/dependent-defaults.json" with { type: "json" };
 import type { FilingUnit } from "../../../contracts/household.ts";
 import { number, type Program, requiredTable, rows, ScheduleGap } from "./parameters.ts";
 import type { ScheduleInput } from "./worksheets.ts";
 
 type Dependent = FilingUnit["dependents"][number];
 
-// AR1000F line 7B. Federal CTC/ODC flags attest to the claim and ordinary support/income facts.
+// Attached only to a visitor's copy, shared by the low-income table, personal credit and care.
+const assumedLine7B = Symbol("Arkansas dependent claim");
+
+export function arkansasClaimedDependent(person: Dependent) {
+  if (assumedLine7B in person) return person[assumedLine7B] === true;
+  return person.childTaxCreditQualifyingChild || person.otherDependentCreditEligible;
+}
+
+export function ordinaryArkansasClaim(person: Dependent) {
+  const claim = line7BClaim(person);
+  if (!claim) return { person };
+  // §26-51-501(a)(3)(A) tests income separately from the federal dependent definition in (B).
+  if ((person.grossIncome ?? 0) >= limits.arkansasDependentIncomeUnder)
+    return { person: { ...person, [assumedLine7B]: false } };
+  const documentation = typeof claim === "string";
+  return {
+    person: documentation ? { ...person, [assumedLine7B]: true } : person,
+    documentation,
+    assumeIncome: person.grossIncome === undefined,
+  };
+}
+
+// Filed returns retain their original claim attestations.
 function line7BClaim(person: Dependent): boolean | string {
-  if (!person.childTaxCreditQualifyingChild && !person.otherDependentCreditEligible) return false;
+  if (!arkansasClaimedDependent(person)) return false;
+  if (assumedLine7B in person) return true;
   if (person.monthsInHome < 12) {
     if (person.relationship === "foster-child") {
       if (person.age > 0) return false;

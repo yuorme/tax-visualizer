@@ -10,7 +10,7 @@ import { assumedAnswer, labelOf, needOf, plain } from "../topics/cards.ts";
 import type { HalfBenefits } from "../topics/editor.ts";
 import type { TopicEstimate } from "../topics/estimate.ts";
 import { evidenceText } from "../topics/evidence.ts";
-import { usesChildDefaults } from "./credits.ts";
+import { creditAssumption, incomeLimit } from "./credits.ts";
 import type { WageEstimate } from "./estimate.ts";
 
 const quantity = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
@@ -251,7 +251,9 @@ function stateAnswers(
   const answers: Assumed[] = [];
   for (const answer of column.assumedAnswers) {
     if (answer === homeNote(column)) continue;
-    const id = answer.control && `us-topic-${answer.control}`;
+    const id =
+      answer.control &&
+      (answer.control.startsWith("dependent-income-") ? `us-${answer.control}` : `us-topic-${answer.control}`);
     const { label, value, where } = assumedAnswer(answer, state, joint, scenario.home);
     // Keep separate links even when both adults have the same answer.
     // Some boxes only appear once the bill they go with has been entered.
@@ -436,16 +438,26 @@ export function showAssumed(
       `Child ${n}`,
       common.filter(([key]) => defaults.has(`${key}-${n}`)).map(([key, text]) => [`us-${key}-${n}`, text]),
     );
-    if (!usesChildDefaults(child)) return [];
+    const assumption = creditAssumption(scenario.filingUnit, i, defaults.has(`otherDependentCreditEligible-${n}`));
+    if (!assumption) return [];
     const answers: Assumed[] = [];
     for (const [key, credit] of [
       ["childTaxCreditQualifyingChild", "child tax credit"],
       ["otherDependentCreditEligible", "other dependent credit"],
-      ["eitcQualifyingChild", "earned income credit"],
+      [
+        "eitcQualifyingChild",
+        child.eligibleSsn ? "earned income credit" : "earned income credit in states accepting ITINs",
+      ],
     ] as const) {
       const name = `${key}-${i + 1}`;
       if (defaults.has(name))
         answers.push({ id: `us-${name}`, label: `Child ${i + 1} · ${credit}`, value: child[key] ? "Yes" : "No" });
+    }
+    if (answers.length) {
+      const id = `us-dependent-income-${n}`;
+      const income = assumption.relative && onPage(id);
+      list.append(element("p", assumption.description + (income ? "" : assumption.relative), "us-note"));
+      if (income) answers.push({ id, label: `Dependent ${n} · gross income`, value: `Below ${incomeLimit}` });
     }
     return answers;
   });

@@ -3,6 +3,7 @@ import { MAX_SCENARIO_HASH_LENGTH, supportedVersion } from "../../../ui/country/
 import { defaultUsScenario, readUsDraft, restoreUsScenario, usScenarioHash } from "../../../ui/country/us-scenario.ts";
 import { clearSouthAtlanticPension, newCareDaysProblem, type UsScenario } from "../../contracts/household.ts";
 import { type TopicView, viewSchema } from "../topics/view.ts";
+import { restoredDefaults } from "./credits.ts";
 
 export interface WageDraft {
   scenario: UsScenario;
@@ -157,7 +158,7 @@ export function linkedDraft(scenario: UsScenario, hash: string): WageDraft {
   if (!params.has("draft")) return startingDraft();
   const draft = {
     scenario,
-    defaults: params.get("defaults")?.split(",").filter(Boolean) ?? [],
+    defaults: restoredDefaults(scenario.filingUnit, params.get("defaults")?.split(",").filter(Boolean) ?? []),
     ...retiredId(Number(params.get("retired"))),
   };
   try {
@@ -181,7 +182,7 @@ export function savedDraft(): WageDraft {
     const view = viewSchema.safeParse(raw.view);
     const draft = {
       scenario,
-      defaults: raw.defaults,
+      defaults: restoredDefaults(scenario.filingUnit, raw.defaults),
       ...(view.success && { view: view.data }),
       ...retiredId(raw.retired),
     };

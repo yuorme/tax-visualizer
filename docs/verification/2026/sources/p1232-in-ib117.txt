@@ -1,0 +1,51 @@
+Title: Indiana DOR Bulletin 117 — qualifying relatives
+URL: https://www.in.gov/dor/files/ib117.pdf
+Fetched: 2026-12-26
+SHA-256 of the original: cfc7c2b7669a60b47c7f4aa93f8ce0b418ea87f9ad3921f9c58b67f5eef63043
+Publication date modified: 2026-01-02
+PDF pages: 3 of 7
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 3 of 7 ---
+
+Indiana Department of Revenue • Income Tax Information Bulletin #117
+3
+(6) Siblings of parents (aunts and uncles)
+(7) Spouses of children, parents, and siblings
+(8) Any other individual, other than the taxpayer’s spouse, who had the same principal place
+of abode as the taxpayer and who was a member of the taxpayer’s household for the entire
+taxable year.
+In addition, an individual listed in the eight categories above cannot have gross income equal to
+or more than the dependent exemption as it existed under 2017 federal law ($4,700 for 2023 after
+inflation adjustments). Also, the individual cannot file a joint federal return with the individual’s
+spouse except to claim a refund of estimated taxes or withheld taxes. Further, the taxpayer must
+provide more than half of the individual’s support during the taxable year. Finally, the individual
+must not be the qualifying child of any other taxpayer during the taxable year.
+Please refer to the 2017 version of IRS Publication 501, “Exemption for Dependents,” available at
+irs.gov/pub/irs-prior/p501--2017.pdf, for further information about 2017 federal dependent rules
+and special situations. For special rules relating to dependent exemptions for certain aliens, please
+refer to the 2017 version of IRS Publication 519, “U.S. Tax Guide for Aliens,” chapter 5, available at
+irs.gov/pub/irs-prior/p519--2017.pdf.
+However, there are two differences between IRS Publication 501 (2017) and Indiana law. First, for
+the “Gross Income Test,” a dependent’s 2023 federal gross income must be less than $4,700 rather
+than $4,050. The amounts for subsequent years will be published in the annual Forms IT-40 and
+IT-40PNR instruction booklets. Second, the Indiana exemptions do not phase out with an increase
+in income.
+Extra Exemption for Certain Qualifying Children
+A taxpayer is also permitted a $1,500 exemption for children as defined under IRC § 151(c)(1)(B)
+as it was in effect on Jan. 1, 2004. This provision was repealed in federal law; however, Indiana has
+retained the relevant definition.
+The child must be a son, stepson, daughter, or stepdaughter of the taxpayer or an individual under
+the guardianship of the taxpayer. Adopted children are treated as natural children of the adoptive
+parent(s).
+For purposes of this exemption, foster children who live with the taxpayer for the entire year are
+treated as natural children of the taxpayer. Thus, certain foster children eligible for the regular
+dependent deduction will not be eligible for the extra exemption. However, for taxable years prior
+to 2020, foster children will be treated as natural children of the taxpayer if they resided with the
+taxpayer for more than half the year.
+In addition, for taxable years beginning in 2018, the exemption is available for dependents who
+are under the guardianship of the taxpayer and who meet one of two age tests set forth below.
+Further, the child must meet the definition of a dependent for purposes of Section III.
+If a child fails to meet the general dependent tests in Section III, the child is not eligible for the
+extra exemption.

@@ -125,7 +125,7 @@ async function dependentCredits(page, open, draft) {
   await childDetails(page);
   for (const relationship of ["stepchild", "foster-child", "sibling", "descendant"]) {
     await page.selectOption("#us-relationship-1", relationship);
-    await check(false, false, false);
+    await check(false, true, false);
   }
   await page.selectOption("#us-relationship-1", "child");
   await card(page, "household");
@@ -143,10 +143,10 @@ async function dependentCredits(page, open, draft) {
   await check(false, true, false);
   await page.selectOption("#us-relationship-1", "other");
   await age(70);
-  await check(false, false, false);
+  await check(false, true, false);
   await page.check("#us-eitcQualifyingChild-1");
   await age(71);
-  await check(false, false, true);
+  await check(false, true, true);
   await removeChild(page, 2).click();
   await removeChild(page, 1).click();
   await addChild(page).click();

@@ -1,0 +1,43 @@
+Title: Arkansas Code §26-51-102 — definitions before Act 143 (2020)
+URL: https://lawref.org/law/arkansas-code-title-26-chapter-51-income-taxes/26-51-102-definitions
+Fetched: 2026-12-26
+SHA-256 of the original: f37475be064312f15d6ea1ead23fe987877bec04a1fee465a196f7fa06b66985
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# § 26-51-102Definitions
+
+Arkansas · Ark. Code Ann. tit. 26, ch. 51 · section 2 of 270
+Official text
+Plain English
+
+### § 26-51-102 Definitions
+
+Official textAs used in this chapter, unless the context otherwise requires:
+(1) “Corporation” includes joint-stock companies or associations and insurance companies;
+(2) “Domestic”, when applied to any corporation or association, including a partnership, means created or organized in the State of Arkansas;
+(3) “Fiduciary” means a guardian, trustee, executor, administrator, receiver, conservator, or any person, whether individual or corporate, acting in any fiduciary capacity for any person, trust, or estate;
+(4) “Fiscal year” means an accounting period of twelve (12) months ending on the last day of any month other than December;
+(5) “Foreign”, when applied to any corporation or association, including a partnership, means created or organized outside of the State of Arkansas;
+(6) “Foreign country” means any jurisdiction other than one embraced within the United States;
+(7) “Income year” means “taxable year” as defined in this section;
+(8) “Individual” means a natural person;
+(9) “Nonresident”, when used in connection with the Income Tax Act of 1929, § 26-51-101 et seq., shall apply to any natural person whose domicile is without the State of Arkansas and who maintains a place of abode without this state and spends in the aggregate more than six (6) months of the taxable year without this state;
+(10) “Paid”, for the purposes of the deductions under the Income Tax Act of 1929, § 26-51-101 et seq., means “paid or accrued” or “paid or incurred”, and the words “paid or accrued” or “paid or incurred” shall be construed according to the methods of accounting upon the basis of which the net income is computed under the Income Tax Act of 1929, § 26-51-101 et seq.;
+(11) “Person” includes individuals, fiduciaries, partnerships, limited liability companies, and corporations;
+(12) “Received”, for the purpose of computation of the net income under the Income Tax Act of 1929, § 26-51-101 et seq., means “received or accrued”, and the words “received or accrued” shall be construed according to the method of accounting upon the basis of which the net income is computed under the Income Tax Act of 1929, § 26-51-101 et seq.;
+(13) “Resident” means natural persons and includes, for the purpose of determining liability for the tax imposed by the Income Tax Act of 1929, § 26-51-101 et seq., upon or with reference to the income of any taxable year, any person domiciled in the State of Arkansas and any other person who maintains a permanent place of abode within this state and spends in the aggregate more than six (6) months of the taxable year within this state;
+(14) “Tax year” means “taxable year” as defined in this section;
+(15)(A) “Taxable year” means the calendar year, or the fiscal year ending during such calendar year, upon the basis of which taxable income is computed.
+(B) “Taxable year”, in the case of a return made for a fractional part of a year, means the period for which such return is made;
+(16) “Taxpayer” includes any individual, fiduciary, or corporation subject to the tax imposed by the Income Tax Act of 1929, § 26-51-101 et seq.;
+(17) “United States,” when used in a geographical sense, includes the states, the District of Columbia, and the possessions of the United States; and
+(18) “Year” means “taxable year”.
+History: Acts 1929, No. 118, Art. 1, § 2; Pope's Dig., § 14025; A.S.A. 1947, § 84-2002; Acts 1993, No. 785, §§ 2-5; 1995, No. 1160, § 17; 2019, No. 910, § 3700.
+Plain EnglishThe plain English version of this section is on the way.
+
+Official text from Public.Resource.Org (Arkansas Code, November 2020 release). The plain English version explains it in everyday words and is not legal advice.
+
+Sign in or create a free account to highlight, bookmark and add notes.
+
+Plain English versions explain the law in everyday words. They are not legal advice, and the official text is what counts.
