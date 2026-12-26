@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { wageEdit } from "../../../scripts/us/test-fixtures/ordinary-edits.ts";
+import { careBenefitAmounts, enterCareBenefits, wageEdit } from "../../../scripts/us/test-fixtures/ordinary-edits.ts";
 import { examples, household } from "../../../scripts/us/test-fixtures/ordinary-households.ts";
 import { productionYear } from "../../../scripts/us/test-fixtures/production-year.ts";
 import type { UsScenario } from "../../../src/us/contracts/household.ts";
@@ -360,6 +360,71 @@ test("A partially taxable Pennsylvania distribution uses only its compensation p
   assert.equal(read(s, g.total, label).note?.effective, "$15,750");
   s.filingUnit.adults[0].paLocalTaxablePension = 0;
   read(s, 484, label, false);
+});
+
+for (const { excluded, bill, total } of golden.california)
+  test(`California Form 3506 Part IV with $${excluded} of employer benefits`, () => {
+    const s = examples().family;
+    s.household = { annualMiles: 0, annualTaxableSpending: 0 };
+    for (const a of s.filingUnit.adults) a.annualHealthPremium = 0;
+    if (bill === null) {
+      s.tenure = "renter";
+      s.household.monthlyQualifyingRent = 1500;
+      s.filingUnit.caRenterEligible = true;
+    } else
+      s.homeOverrides = { home: s.home, year: s.year, annualPropertyBill: bill, propertyReliefAlreadyIncluded: true };
+    enterCareBenefits(s, excluded);
+    strict(s, "ca-dependent-care");
+    const { note } = read(s, total, /California care benefit/);
+    assert.match(note?.effective ?? "", /Form 3506 Part IV.*Form 2441 line 31/);
+    replay(s, [s.home], "ca-dependent-care");
+  });
+
+test("California limits Part IV by federal net expenses and the remaining federal ceiling", () => {
+  const year = { ...data, jurisdictions: data.jurisdictions.filter(j => j.jurisdiction === "US-CA") };
+  for (const [first, second, federal, state] of [
+    [12000, 12000, 45, 50],
+    [40000, 30000, 35, 43],
+    [60000, 40000, 35, 34],
+  ])
+    for (const tenure of ["renter", "owner"] as const)
+      for (const count of [1, 2, 3])
+        for (const excluded of careBenefitAmounts) {
+          const s = household([first, second], [40, 38], [5, 9, 3].slice(0, count));
+          s.tenure = tenure;
+          for (const a of s.filingUnit.adults) a.annualHealthPremium = 0;
+          enterCareBenefits(s, excluded);
+          const [row] = calculateHousehold(s, year, { typicalSeniorHomes: [s.home] }).results;
+          const at = JSON.stringify({ first, second, tenure, count, excluded });
+          assert.equal(row.tax.status, "complete", at);
+          assert.equal(row.incomeTax.status, "complete", at);
+          const income = row.incomeTax.value;
+          assert.equal(income.stateReturn.bases[0].additions, Math.max(0, excluded - 5000), at);
+          const basis = count === 1 ? 0 : Math.max(0, 6000 - excluded);
+          const tentative = Math.round((basis * federal) / 100);
+          const lines = income.stateTaxes[0].returnLines;
+          assert.equal(lines["credit:ca-dependent-care:entitlement"], Math.round((tentative * state) / 100), at);
+          if (first === 12000) assert.equal(lines["credit:ca-dependent-care:applied"], 0, at);
+          assert.equal(!!row.assumedAnswers?.some(a => a.note.includes("Form 3506")), count > 1 && excluded > 5000, at);
+        }
+});
+
+test("California respects smaller net payments, zero and an explicit service location", () => {
+  const s = examples().family;
+  enterCareBenefits(s, 5001);
+  const care = s.filingUnit.dependentCare;
+  assert.ok(care);
+  care.persons[0].netExpenses = care.persons[1].netExpenses = 0;
+  const row = () => topicEstimate({ scenario: s }, data, withheld).states[0];
+  const zero = row();
+  assert.equal(zero.status, "complete");
+  care.persons[0].netExpenses = 100;
+  // $35 federal plus round($35 × 34%) = $12 in California.
+  read(s, zero.netTax - 47, /California care benefit/);
+  care.caServiceLocation = "outside-california";
+  read(s, zero.netTax - 35, /California care benefit/, false);
+  care.caServiceLocation = "mixed";
+  assert.equal(row().status, "blank");
 });
 
 test("South Carolina assigns the care addition to the higher earner in either order", () => {

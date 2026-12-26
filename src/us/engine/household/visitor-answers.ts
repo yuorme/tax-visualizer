@@ -412,6 +412,14 @@ export function answerVisitorGaps(
       continue;
     }
     switch (path) {
+      case "ca-dependent-care":
+        if (u.dependentCare?.caServiceLocation !== "mixed")
+          add(
+            "",
+            "California care benefit adjustments for prior years or mixed locations",
+            "Current-year California care with Form 3506 Part IV expenses capped at federal Form 2441 line 31",
+          );
+        break;
       case "ny-dependent-care-2026":
         if (u.dependentCare) {
           const persons = u.dependentCare.persons.map((p, i) => {

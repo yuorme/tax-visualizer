@@ -30,6 +30,22 @@ export interface Probe {
   exception?: [Home | "federal", string];
 }
 const view = viewSchema.parse({});
+export const careBenefitAmounts = [4999, 5000, 5001, 5500, 5999, 6000, 6001, 7500];
+
+export function enterCareBenefits(s: UsScenario, excluded: number) {
+  const draft = {
+    rows: s.filingUnit.dependents.map(({ id, age }, i) => ({
+      personId: id,
+      ageAtCare: String(age),
+      netExpenses: ["4600", "1800", "900"][i],
+      incapableOfSelfCare: false,
+    })),
+    excludedBenefits: String(excluded),
+  };
+  applyCareDraft(s.filingUnit, draft);
+  assert.deepEqual(careDraftFromScenario(s.filingUnit), draft);
+}
+
 function care(s: UsScenario, index = 0) {
   const d = s.filingUnit.dependents[index];
   s.filingUnit.dependentCare ??= { persons: [] };
@@ -175,6 +191,13 @@ export function* ordinary(full: boolean): Generator<Probe> {
       return { name: `${name} ${id}`, scenario: parseScenario(scenario), controls };
     }
     yield edit("base", () => {});
+    if (name === "family") {
+      for (const amount of careBenefitAmounts) {
+        const probe = edit(`care benefits ${amount}`, x => enterCareBenefits(x, amount));
+        probe.controls.push("care-excluded", "care-expenses-1", "care-expenses-2");
+        yield probe;
+      }
+    }
     for (const pair of common) {
       const [a, b] = pair.split(" ");
       yield edit(pair, x => {

@@ -21,6 +21,10 @@
   "arkansasNewborn": { "months": 3, "total": 9117 },
   "paPartial": { "gross": 30000, "taxable": 15750, "total": 726.17 },
   "southCarolina": { "excluded": 7500, "total": 12921, "other": 12903 },
+  "california": [
+    { "excluded": 5001, "bill": 3000, "total": 15688 },
+    { "excluded": 7500, "bill": null, "total": 13187 }
+  ],
   "massachusetts": { "age": 6, "total": -440 },
   "newYorkCare": 440,
   "vermont": [[1000, -935.57, -750], [1400, -935.57, -1050]],
