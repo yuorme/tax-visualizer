@@ -33,6 +33,12 @@ remain available to the filed calculation. For the dollar checks below, hold eac
   federal line 6 is capped at $1,000 but [Idaho Form 39R](p767.md) allows min($22,000, $12,000 − $5,000,
   12 × $500) = $6,000. With $7,500 excluded [Hawaii Schedule X](p766.md) instead allows
   min($22,000, $20,000 − $7,500, 12 × $400) × 15% = $720.
+- **Children and spouse.** At $15,000 joint wages all earned by one worker, pay $6,000 for a five-year-old,
+  $0 for an eight-year-old and $500 for the incapable spouse. Form 2441 line 6 uses the lesser of $6,500,
+  $6,000 and 12 × $500. [Maryland](p669-dc-md.md) subtracts $6,000. The tentative credit of $6,000 × 50%
+  is $3,000 even with zero federal tax. [CO](p669-west-care.md) refunds 70% or $2,100,
+  [IA](p669-midwest-care.md) 75% or $2,250, [NE](p669-ne-ks-nm-care.md) 100% or $3,000.
+  [LA](p763.md) has $6,000 eligible child expenses alone and refunds 50% of $3,000 or $1,500.
 - **New York City.** Use service age in December for a person outside the roster when no later age was given.
   Wages of $3,000 cap state expenses at $3,000 with either one or two eligible people. The state credit is
   $3,000 × 55% = $1,650. With $4,000 each for a three-year-old dependent and another recipient aged 12,

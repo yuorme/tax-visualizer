@@ -714,6 +714,16 @@ test("seeded wage comparisons combine care, relatives, pensions and partly answe
       persons: [{ personId: d.id, ageAtCare: 5, netExpenses: 12500, incapableOfSelfCare: i % 2 === 1 }],
       excludedDependentCareBenefits: i % 3 ? 7500 : undefined,
     };
+    if (i === 3) {
+      u.filingStatus = "married-filing-jointly";
+      u.adults = [15000, 0].map((grossAnnualWages, k) => ({
+        id: `adult-${k + 1}`,
+        age: 40,
+        eligibleSsn: true,
+        grossAnnualWages,
+      }));
+      u.dependentCare.persons.push({ personId: "adult-2", ageAtCare: 40, netExpenses: 500, incapableOfSelfCare: true });
+    }
     if (i % 2) u.neForm7203ReservedAmount = 700;
     if (i === 8) u.ohPriorLumpSumRetirementCredit = true;
     if (i === 9) a.njPensionDisability = true;

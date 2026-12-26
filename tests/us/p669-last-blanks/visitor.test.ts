@@ -441,3 +441,21 @@ test("WV SCTC-A identifies one owner in either earner order only for visitor est
     assert.equal(price(s).result.tax.netYearlyTax, g.WV.neither);
   }
 });
+
+test("Children and an incapable spouse share the Form 2441 earnings limit across states", () => {
+  const s = caseFor("US-FL", [15000, 0], [5, 8], 6000);
+  s.filingUnit.dependentCare?.persons.push({
+    personId: "adult-1",
+    ageAtCare: 40,
+    netExpenses: 500,
+    incapableOfSelfCare: true,
+  });
+  for (const code of ["CO", "IA", "LA", "NE"] as const) {
+    const p = price(s, `US-${code}`);
+    assert.ok(p.has(/Spouse care period/));
+    assert.equal(p.credit(`${code.toLowerCase()}-dependent-care`), g[code].family);
+  }
+  const md = price(s, "US-MD");
+  assert.ok(md.has(/Spouse care period/));
+  assert.equal(md.income.stateReturn.bases[0].returnLines.dependentCareSubtraction, g.MD.family);
+});
