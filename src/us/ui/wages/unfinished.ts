@@ -1,6 +1,8 @@
 import type { Roster } from "../people.ts";
-import type { TopicEdits } from "../topics/editor.ts";
+import type { Card } from "../topics/cards.ts";
+import type { HalfBenefits, TopicEdits } from "../topics/editor.ts";
 import type { TopicView } from "../topics/view.ts";
+import { sameLink } from "./draft.ts";
 import type { Entry } from "./fields.ts";
 
 /**
@@ -16,6 +18,7 @@ export interface Unfinished {
   defaults: string[];
   topics?: TopicEdits;
   view: TopicView;
+  card?: Card;
   /** Controls edited since the household was accepted, latest last. */
   edits: string[];
   /** Text that was being typed and hadn't been left. It isn't an entry yet. */
@@ -34,5 +37,40 @@ export function keepUnfinished(work: Unfinished | undefined) {
 export function readUnfinished(): Unfinished | undefined {
   try {
     return JSON.parse(sessionStorage.getItem(key) ?? "null") ?? undefined;
+  } catch {}
+}
+
+// Only a removal in this tab needs to know how the visitor filed before adding a spouse.
+// Keep it out of shared links, and never apply it to a different household.
+const priorKey = "taxcmp-us-before-spouse";
+export function rememberHead(link: string, head: boolean) {
+  try {
+    if (head) sessionStorage.setItem(priorKey, link);
+    else sessionStorage.removeItem(priorKey);
+  } catch {}
+}
+export function wasHead(link: string) {
+  try {
+    const saved = sessionStorage.getItem(priorKey);
+    return !!saved && sameLink(saved, link);
+  } catch {
+    return false;
+  }
+}
+
+const benefitsKey = "taxcmp-us-benefits";
+
+/** Social Security that isn't counted yet. A link can't hold half of it, so it stays on this device with the household. */
+export function keepBenefits(link: string, benefits: HalfBenefits) {
+  try {
+    if (Object.keys(benefits).length) localStorage.setItem(benefitsKey, JSON.stringify({ link, benefits }));
+    else localStorage.removeItem(benefitsKey);
+  } catch {}
+}
+
+export function readBenefits(): { link: string; benefits: HalfBenefits } | undefined {
+  try {
+    const kept = JSON.parse(localStorage.getItem(benefitsKey) ?? "null");
+    return typeof kept?.link === "string" && kept.benefits && typeof kept.benefits === "object" ? kept : undefined;
   } catch {}
 }
