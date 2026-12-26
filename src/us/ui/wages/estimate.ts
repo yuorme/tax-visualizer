@@ -47,7 +47,7 @@ export function wageComparison(request: EstimateRequest, data: UsYearData, withh
       ],
     };
     const bar = result.chart.find(c => c.jurisdiction === line.jurisdiction);
-    if (bar) bar.assumption = line.assumption;
+    if (bar) bar.assumption = [bar.assumption, line.assumption].filter(Boolean).join(" ");
   }
   return result;
 }

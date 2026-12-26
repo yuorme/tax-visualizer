@@ -730,11 +730,17 @@ const cases = {
     await settled(page);
     assert.match(await page.locator("#tip:visible").textContent(), /^Arizona · /);
     assert.equal(await page.locator("#tip:visible").textContent(), await column.getAttribute("data-tip"));
-    // New Hampshire's low-income relief is a gap until its questions are answered.
+    // #1227 supplies a typical Manchester home, including the DP-8 answers.
     const gap = structuredClone(nevada);
     gap.home = "US-NH";
     delete gap.nmComparisonPropertyBill;
     gap.filingUnit.adults[0].grossAnnualWages = 15000;
+    await open(gap);
+    await total();
+    assert.equal(await page.locator("#us-estimate h3").textContent(), "Estimated yearly tax");
+    assert.match(await page.textContent("#us-estimate"), /Typical home for a senior owner assumed/);
+    // A personal bill replaces that home and leaves the DP-8 questions unanswered.
+    gap.homeOverrides = { home: "US-NH", year: 2026, annualPropertyBill: 4000 };
     await open(gap);
     await total();
     await retype(wages, "15500");
