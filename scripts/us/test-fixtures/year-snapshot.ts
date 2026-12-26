@@ -32,7 +32,7 @@ function inventory(stage?: string) {
       if (entry.isFile()) files.push(file);
       else if (!entry.isDirectory()) throw new Error(`Non-regular snapshot input: ${file}`);
       else if (folder === "data/us") {
-        const [, subdir] = /^\d{4}\/(.+)$/.exec(path.relative(base, file).split(path.sep).join("/")) ?? [];
+        const [, subdir] = /^\d{4}\/(.+)$/s.exec(path.relative(base, file).split(path.sep).join("/")) ?? [];
         if (subdir && !yearFolder.test(subdir)) throw new Error(`Unexpected directory in US data: ${file}`);
       }
     }

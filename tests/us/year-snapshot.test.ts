@@ -132,6 +132,10 @@ test("unexpected directories and links cannot disappear from a staged year", asy
   fs.mkdirSync(extra);
   await assert.rejects(snapshot(), /Unexpected directory.*extra.yaml/);
   fs.rmdirSync(extra);
+  const cr = path.join(root, path.dirname(texas), "TX\r.yaml");
+  fs.mkdirSync(cr);
+  await assert.rejects(snapshot(), /Unexpected directory.*TX\r\.yaml/);
+  fs.rmdirSync(cr);
   fs.symlinkSync("TX.yaml", extra);
   await assert.rejects(snapshot(), /Non-regular.*extra.yaml/);
 });
