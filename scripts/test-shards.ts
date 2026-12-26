@@ -1,6 +1,6 @@
 import { type ChildProcess, execFile } from "node:child_process";
 import { channel } from "node:diagnostics_channel";
-import { globSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { globSync, mkdtempSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { availableParallelism, tmpdir } from "node:os";
 import { basename, dirname, join, relative, resolve, sep } from "node:path";
 import type { Readable } from "node:stream";
@@ -200,15 +200,42 @@ export async function measureTimings(
   }
 }
 
+// Publication, evidence/acceptance, mutation and loader/source tests always read the real files.
+const snapshotExcluded = /^tests\/us\/(?:p10|p3|p3a|p589|p736|p956)\/|(?:publication|acceptance|evidence|mutation)/;
+export const canShareUsYear = (file: string) => !snapshotExcluded.test(file);
+
+function relativeTestPath(base: string, target: string) {
+  if (!target) return "";
+  try {
+    return relative(base, realpathSync(resolve(base, target)))
+      .split(sep)
+      .join("/");
+  } catch {
+    return relative(base, target).split(sep).join("/");
+  }
+}
+
 // Parsing the US year takes every test process longer than most of the tests that use it. Load it once with the real
-// loader, in a separate process that hands its memory back, and give this run's tests a private snapshot with the
-// digest that `scripts/us/test-fixtures/year-snapshot.ts` checks. Without a snapshot, they load the files themselves.
-async function shareUsYear(files: readonly string[]) {
+// loader, in a separate process that hands its memory back, and serve the reference over a live parent channel that
+// only authorizes eligible test workers spawned by this run. Without a live parent reply, they load the files directly.
+async function shareUsYear(files: readonly string[], cwd: string) {
   delete process.env.US_YEAR_SNAPSHOT;
-  if (!files.some(file => file.startsWith("tests/us/"))) return;
+  const eligible = new Set(files.filter(canShareUsYear));
+  if (![...eligible].some(file => file.startsWith("tests/us/") || file.startsWith("tests/reference/us/"))) return;
+  const base = realpathSync(cwd);
   let folder = "";
   let load: ChildProcess | undefined;
+  let server: { env: string; close: () => void } | undefined;
+  const children = new Set<ChildProcess>();
+  const onChildProcess = (message: unknown) => {
+    const child = (message as { process: ChildProcess }).process;
+    children.add(child);
+    child.once("exit", () => children.delete(child));
+    child.once("error", () => children.delete(child));
+  };
   const cleanUp = () => {
+    channel("child_process").unsubscribe(onChildProcess);
+    server?.close();
     load?.kill();
     if (folder) rmSync(folder, { recursive: true, force: true });
   };
@@ -226,7 +253,18 @@ async function shareUsYear(files: readonly string[]) {
   load = loaded.child;
   const start = performance.now();
   try {
-    process.env.US_YEAR_SNAPSHOT = (await loaded).stdout;
+    const reference = (await loaded).stdout;
+    const { serveSnapshot } = await import("./us/test-fixtures/year-snapshot.ts");
+    channel("child_process").subscribe(onChildProcess);
+    server = serveSnapshot(folder, reference, (pid, argv1) => {
+      for (const child of children) {
+        if (child.pid !== pid || child.exitCode !== null || child.signalCode !== null) continue;
+        const file = relativeTestPath(base, child.spawnargs?.at(-1) ?? "");
+        return files.includes(file) && relativeTestPath(base, argv1) === file && eligible.has(file);
+      }
+      return false;
+    });
+    process.env.US_YEAR_SNAPSHOT = server.env;
     console.log(`Loaded the US test data in ${((performance.now() - start) / 1000).toFixed(1)}s`);
   } catch (error) {
     console.warn("Could not share the US test data. Each test file loads it.", error);
@@ -239,7 +277,7 @@ if (import.meta.main) {
     // Measure the repository's tests wherever this runs from, since the timings file sits beside this script.
     const root = fileURLToPath(new URL("..", import.meta.url));
     const files = discoverTests(root);
-    await shareUsYear(files);
+    await shareUsYear(files, root);
     await measureTimings(files, { cwd: root });
     process.exit();
   }
@@ -270,7 +308,7 @@ if (import.meta.main) {
       });
     });
   }
-  await shareUsYear(files);
+  await shareUsYear(files, process.cwd());
   const stream = run({ files, execArgv: ["--import", "tsx"], concurrency: true });
   stream.on("test:summary", summary => {
     if (!summary.file && !summary.success) process.exitCode = 1;
