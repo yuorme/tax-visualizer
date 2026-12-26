@@ -298,7 +298,7 @@ export function withUsualAnswers(
         scenario = estimate;
         usedHome = true;
       } else {
-        const next = answerVisitorGaps(scenario, result, visitorQuantities, answers, data);
+        const next = answerVisitorGaps(scenario, result, visitorQuantities, answers, data, estimateBill);
         if (!next) break;
         scenario = next;
       }

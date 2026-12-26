@@ -418,7 +418,10 @@ export const careCredits: CreditRegistry = {
         return { lower: Math.min(limit, bounds.lower), upper: Math.min(limit, bounds.upper), gap: bounds.gap };
       };
       const low = basis(lowCount);
-      const high = lowCount === 1 && highCount > 1 ? basis(highCount) : low;
+      const confirmedOnly =
+        input.federalCareSource === "household" &&
+        input.jurisdictionInputs.visitorDefaults?.has("dependentCare.persons");
+      const high = !confirmedOnly && lowCount === 1 && highCount > 1 ? basis(highCount) : low;
       const agi = Math.round(federal.adjustedGrossIncome);
       const joint = input.base.filingStatus === "married-filing-jointly" ? "joint" : "other";
       const step = number(params, "phaseout-rate-step", "fraction");

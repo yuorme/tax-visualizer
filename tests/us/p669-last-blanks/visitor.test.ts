@@ -1,0 +1,333 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import type { UsScenario } from "../../../src/us/contracts/household.ts";
+import { answerVisitorGaps } from "../../../src/us/engine/household/visitor-answers.ts";
+import { calculateHousehold } from "../../../src/us/engine/household.ts";
+import { child, household, year } from "../p414-south-central/production.ts";
+import g from "./golden.json" with { type: "json" };
+
+type State = UsScenario["home"];
+function caseFor(home: State, wages: number[], ages = [5], net = 1000, excluded = 0) {
+  const s = household(home, {
+    wages,
+    status: wages.length > 1 ? "married-filing-jointly" : ages.length ? "head-of-household" : "single",
+    dependents: ages.map(age => child(age)),
+    entries: { monthlyQualifyingRent: 0 },
+  });
+  if (ages.length)
+    s.filingUnit.dependentCare = {
+      persons: ages.map((age, i) => ({ personId: `child-${age}`, ageAtCare: age, netExpenses: i ? 0 : net })),
+      excludedDependentCareBenefits: excluded,
+    };
+  return s;
+}
+function run(s: UsScenario, state = s.home, explicit = false) {
+  const data = {
+    ...year,
+    jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === state || j.jurisdiction === s.home),
+  };
+  return calculateHousehold(s, data, { typicalSeniorHomes: [s.home, state], requireExplicitAnswers: explicit });
+}
+function price(s: UsScenario, state = s.home) {
+  const before = structuredClone(s);
+  const result = run(s, state).results.find(r => r.jurisdiction === state);
+  assert.ok(result);
+  assert.deepEqual(s, before);
+  if (result.tax.status !== "complete") assert.fail(JSON.stringify(result.tax.gaps));
+  assert.equal(result.incomeTax.status, "complete");
+  const income = result.incomeTax.value;
+  const answers = result.assumedAnswers ?? [];
+  return {
+    income,
+    result,
+    answers,
+    has: (re: RegExp) => answers.some(a => re.test(a.label) && /assumed/i.test(a.note)),
+    credit: (id: string) => income.stateTaxes.reduce((n, t) => n + t.returnLines[`credit:${id}:applied`], 0),
+    stateTax: income.stateTaxes.reduce((n, t) => n + t.netIncomeTax, 0),
+  };
+}
+const or = "or-working-family-dependent-care";
+test("OR line 14 uses half a year for a claimed relative, independently of the federal care test", () => {
+  const s = caseFor("US-OR", [21640]);
+  const d = child(62, { relationship: "other", monthsInHome: 6 });
+  s.filingUnit.dependents.push(d);
+  assert.equal(run(s, s.home, true).results[0].tax.status, "incomplete");
+  const p = price(s);
+  assert.ok(p.has(/Oregon care household/));
+  assert.equal(p.credit(or), g.OR.three);
+  for (const yes of [false, true]) {
+    d.orWfhdcHouseholdMember = yes;
+    const x = price(s);
+    assert.equal(x.credit(or), yes ? g.OR.three : g.OR.two);
+    assert.ok(!x.has(/Oregon care household/));
+  }
+  delete d.orWfhdcHouseholdMember;
+  d.monthsInHome = 5;
+  assert.equal(price(s).credit(or), g.OR.two);
+  d.monthsInHome = 7;
+  assert.equal(price(s).credit(or), g.OR.three);
+  d.relationship = "foster-child";
+  assert.equal(price(s).credit(or), g.OR.two);
+  d.relationship = "child";
+  d.otherDependentCreditEligible = false;
+  assert.equal(price(s).credit(or), g.OR.two);
+});
+test("OR and MA do not invent beneficiaries for an exclusion", () => {
+  const s = caseFor("US-FL", [21640], [17], 1000, 4000);
+  const p = price(s, "US-MA");
+  assert.ok(p.has(/unlisted care/));
+  assert.equal(p.credit("ma-child-family"), g.MA.noRecipient);
+  assert.equal(price(s, "US-OR").credit(or), g.OR.noRecipient);
+  s.filingUnit.dependents[0].otherDependentCreditEligible = false;
+  s.filingUnit.dependents.push(child(5));
+  s.filingUnit.dependentCare?.persons.push({ personId: "child-5", ageAtCare: 5, netExpenses: 1000 });
+  const x = price(s, "US-OR");
+  assert.ok(x.has(/care account allocation/));
+  assert.equal(x.credit(or), g.OR.reimbursed);
+});
+test("OR medical itemization does not duplicate expenses by default", () => {
+  const s = caseFor("US-OR", [21640]);
+  s.household.annualUnreimbursedMedical = 16000;
+  const care = s.filingUnit.dependentCare;
+  assert.ok(care);
+  care.persons[0].incapableOfSelfCare = true;
+  const p = price(s);
+  assert.ok(p.has(/medical and care/));
+  assert.equal(p.credit(or), g.OR.two);
+  care.orCareAlsoClaimedAsMedical = false;
+  assert.ok(!price(s).has(/medical and care/));
+});
+test("A spouse needing care gets the monthly floor only for the months claimed", () => {
+  const s = caseFor("US-OR", [21640, 0], []);
+  const care: NonNullable<UsScenario["filingUnit"]["dependentCare"]> = {
+    persons: [{ personId: "adult-1", ageAtCare: 40, incapableOfSelfCare: true, netExpenses: 0 }],
+    excludedDependentCareBenefits: 3000,
+  };
+  s.filingUnit.dependentCare = care;
+  const p = price(s);
+  assert.ok(p.has(/Spouse care period/));
+  assert.equal(p.credit(or), g.OR.spouse);
+  care.deemedEarningsMonths = [{ month: 3, workerId: "adult-1", reason: "incapable", actualEarnedIncome: 0 }];
+  assert.equal(price(s).credit(or), g.OR.march);
+  delete care.deemedEarningsMonths;
+  care.excludedDependentCareBenefits = 0;
+  care.persons[0].netExpenses = 10000;
+  s.filingUnit.adults[0].grossAnnualWages = 127543;
+  assert.equal(price(s, "US-SC").credit("sc-dependent-care"), g.SC.spouse);
+  care.persons.push({ personId: "adult-0", ageAtCare: 40, incapableOfSelfCare: true, netExpenses: 1000 });
+  assert.equal(price(s, "US-SC").credit("sc-dependent-care"), g.SC.both);
+  care.persons.pop();
+  s.filingUnit.dependents.push(child(7));
+  care.persons.push({ personId: "child-7", ageAtCare: 7, netExpenses: 12000 });
+  care.excludedDependentCareBenefits = 5000;
+  const id = price(s, "US-ID");
+  assert.ok(id.has(/Spouse care period/));
+  assert.equal(id.income.stateReturn.bases[0].returnLines.dependentCareSubtraction, g.ID.higherCeiling);
+  care.excludedDependentCareBenefits = 7500;
+  const hi = price(s, "US-HI");
+  assert.ok(hi.has(/Spouse care period/));
+  assert.equal(hi.credit("hi-dependent-care-credit"), g.HI.twoPeople);
+});
+test("AR and WI assign excess W-2 benefits to the larger wage only without a split", () => {
+  const s = caseFor("US-AR", [10000, 45000], [5, 8], 0, 7500);
+  assert.equal(price(s).stateTax, g.AR.higher);
+  s.filingUnit.ar2441 = { firstSpouseWageAddition: 2500 };
+  assert.equal(price(s).stateTax, g.AR.lower);
+  const w = caseFor("US-WI", [100000, 7000], [5], 0, 7500);
+  assert.equal(price(w).credit("wi-married-couple-credit"), g.WI.higher);
+  w.filingUnit.wiFirstSpouseCareWageAddition = 0;
+  assert.equal(price(w).credit("wi-married-couple-credit"), g.WI.lower);
+});
+test("WI counts confirmed people with no net expenses, including an unlisted child under 13", () => {
+  const s = caseFor("US-WI", [110000], [5], 22000);
+  const extra = child(13);
+  s.filingUnit.dependents.push(extra);
+  const p = price(s);
+  assert.ok(p.has(/additional care/));
+  assert.equal(p.credit("wi-dependent-care"), g.WI.one);
+  extra.age = 12;
+  assert.equal(price(s).credit("wi-dependent-care"), g.WI.two);
+});
+test("WI does not subtract prior benefits from Schedule H without a prior claim", () => {
+  const s = caseFor("US-WI", [18000], []);
+  s.household.monthlyQualifyingRent = 1250;
+  const a = s.filingUnit.adults[0];
+  a.age = 67;
+  a.socialSecurityBenefits = { gross: 1000, taxable: 0, nontaxable: 869.49 };
+  const p = price(s);
+  assert.ok(p.has(/prior homestead/));
+  assert.equal(p.credit("wi-homestead"), g.WI.noPrior);
+  s.filingUnit.wiPriorHomesteadRepayment = 130.51;
+  assert.equal(price(s).credit("wi-homestead"), g.WI.repaid);
+});
+test("PA Schedule SP counts payroll deductions, leaving the original funding question open for filing", () => {
+  const s = caseFor("US-PA", [24000], [2, 4], 4000, 5000);
+  const care = s.filingUnit.dependentCare;
+  assert.ok(care);
+  care.persons[1].netExpenses = 3000;
+  const p = price(s);
+  assert.ok(p.has(/care account funding/));
+  assert.equal(p.credit("pa-tax-forgiveness"), g.PA.forgiveness);
+  assert.equal(run(s, s.home, true).results[0].tax.status, "incomplete");
+});
+test("PA uses the older applicant on a joint disability claim", () => {
+  const s = caseFor("US-PA", [0, 0], []);
+  s.household.monthlyQualifyingRent = 1000;
+  s.filingUnit.adults[0].age = 17;
+  s.pa1000 = { permanentlyDisabledUnableToWork: true };
+  const p = price(s);
+  assert.ok(p.has(/PA-1000 claimant/));
+  assert.equal(p.credit("pa-property-tax-rent-rebate"), g.PA.rebate);
+  s.pa1000.claimantAge = 17;
+  assert.equal(price(s).credit("pa-property-tax-rent-rebate"), 0);
+});
+test("PA-1000 comparison payments are entered to cents before parsing", () => {
+  const s = caseFor("US-PA", [0], []);
+  s.filingUnit.adults[0].age = 69;
+  const data = year.jurisdictions.find(j => j.jurisdiction === s.home);
+  assert.ok(data);
+  const {
+    results: [r],
+    quantities,
+  } = run(s);
+  for (const [key, amount, expected] of [
+    ["qualifyingPropertyTaxPaid", 333.335, g.PA.taxPaid],
+    ["qualifyingRentPaid", 422.224, g.PA.rentPaid],
+  ] as const) {
+    const bill = r.inputs.annualOwnerTax;
+    assert.equal(bill.status, "available");
+    const payment = { ...bill, value: amount };
+    const result = {
+      ...r,
+      inputs: { ...r.inputs, annualQualifyingRent: payment, annualOwnerTax: payment },
+      incomeTax: { status: "incomplete" as const, gaps: [{ path: `pa1000.${key}`, reason: "payment" }] },
+    };
+    assert.equal(answerVisitorGaps(s, result, quantities, [], data)?.pa1000?.[key], expected);
+  }
+});
+test("NE honors approved funds, named children, tier, zero and explicit ineligibility", () => {
+  const s = caseFor("US-NE", [75000]);
+  const u = s.filingUnit;
+  const id = "ne-childcare-parent";
+  u.neForm7203ReservedAmount = 1;
+  const p = price(s);
+  assert.equal(p.credit(id), g.NE.reserved);
+  assert.ok(p.answers.some(a => a.control === "neEnrolled-1"));
+  u.neForm7203CertifiedChildIds = ["child-5"];
+  delete u.neForm7203ReservedAmount;
+  assert.equal(price(s).credit(id), g.NE.full);
+  u.adults[0].grossAnnualWages++;
+  assert.equal(price(s).credit(id), g.NE.upperTier);
+  u.dependents[0].neQualifyingCareProgram = false;
+  assert.equal(price(s).credit(id), g.NE.denied);
+  u.dependents[0].neQualifyingCareProgram = true;
+  u.neForm7203ReservedAmount = 0;
+  assert.equal(price(s).credit(id), g.NE.denied);
+});
+test("NJ disability relief uses the entered net bill when the relief choice is blank", () => {
+  const s = household("US-NJ", { wages: [1900], tenure: "owner", overrides: { annualPropertyBill: 5000 } });
+  s.filingUnit.adults[0].njPensionDisability = true;
+  const p = price(s);
+  assert.equal(p.answers.filter(a => a.control === "relief").length, 1);
+  const bill = p.result.display?.annualOwnerTax;
+  assert.equal(bill?.status, "available");
+  assert.equal(bill.value, g.NJ.bill);
+});
+test("NJ the included amount establishes a minimum prior payment without a second refund", () => {
+  const s = household("US-NJ", {
+    wages: [34000],
+    tenure: "owner",
+    overrides: { annualPropertyBill: 0, propertyReliefAlreadyIncluded: true, njEmbeddedRelief: 1200 },
+  });
+  s.filingUnit.adults[0].njPriorDisability = true;
+  const p = price(s);
+  assert.equal(p.answers.find(a => a.control === "njPropertyPayments")?.effective, "$1,200");
+  assert.equal(p.credit("nj-senior-property-programs"), g.NJ.remainingPayment);
+  s.filingUnit.adults[0].age = 66;
+  const senior = price(s);
+  assert.equal(
+    senior.credit("nj-senior-property-programs") + senior.credit("nj-anchor-prior-year-proxy"),
+    g.NJ.seniorPayment,
+  );
+});
+test("OH a past claim does not imply any unused annual carry", () => {
+  const s = caseFor("US-OH", [60000], []);
+  s.filingUnit.ohPriorLumpSumRetirementCredit = true;
+  const id = "oh-lump-sum-retirement-carryforward";
+  const p = price(s);
+  assert.equal(p.credit(id), g.OH.noCarry);
+  assert.ok(p.answers.some(a => a.control === "ohAnnualLumpSumCarryforward"));
+  s.filingUnit.ohAnnualLumpSumCarryforward = 25;
+  assert.equal(price(s).credit(id), g.OH.carry);
+});
+test("OH current retirement election keeps the pension and assumes no earlier distribution credit", () => {
+  const s = caseFor("US-OH", [60000], []);
+  const a = s.filingUnit.adults[0];
+  a.age = 50;
+  a.annualQualifyingPension = 20000;
+  a.ohLumpSum = "retirement";
+  const current = price(s);
+  assert.ok(current.answers.some(a => a.control === "ohRetirementIncome-1"));
+  assert.equal(current.credit("oh-retirement"), g.OH.election);
+  a.age = 65;
+  a.ohRetirementIncome = 6;
+  const p = price(s);
+  assert.ok(p.answers.some(a => a.control === "ohPriorLumpSumDistributionCredit"));
+  assert.equal(p.credit("oh-senior"), g.OH.senior);
+});
+for (const [code, expected] of Object.entries(g.pension)) {
+  test(`${code} prices the unallocated pension without changing the mixed selection`, () => {
+    const state = `US-${code}` as State;
+    const s = caseFor(state, [60000], []);
+    const a = s.filingUnit.adults[0];
+    a.annualQualifyingPension = 10000;
+    const key = `${code.toLowerCase()}Pension`;
+    Object.assign(a, { [key]: "unclassified", mixedPensions: [state] });
+    const p = price(s);
+    assert.ok(p.has(/mixed pension/));
+    assert.equal(p.income.stateReturn.bases[0].adjustedGrossIncome, expected);
+    delete a.mixedPensions;
+    Object.assign(a, { [key]: code === "IN" ? {} : "ordinary" });
+    assert.equal(price(s).result.tax.netYearlyTax, p.result.tax.netYearlyTax);
+  });
+}
+
+test("NYC allocates the settled state credit using the other recipient's December age", () => {
+  const s = caseFor("US-NY", [3000], [3], 4000);
+  s.filingUnit.nycCareResidence = "full-year";
+  const care = s.filingUnit.dependentCare;
+  assert.ok(care);
+  care.persons.push({ personId: "other", ageAtCare: 12, netExpenses: 4000 });
+  const p = price(s);
+  assert.ok(p.has(/December age/));
+  assert.equal(p.credit("nyc-dependent-care-inventory"), g.NY.underThirteen);
+  care.persons[1].nyAgeAtYearEnd = 13;
+  assert.equal(price(s).credit("nyc-dependent-care-inventory"), g.NY.birthday);
+});
+test("Requested inputs replay the original benefit split and sales election, even after another edit", () => {
+  const s = caseFor("US-NY", [30000], []);
+  delete s.household.annualTaxableSpending;
+  s.filingUnit.adults[0].socialSecurityBenefits = { gross: 20000, taxable: 5000 };
+  const submitted = run(s, "US-NM", true);
+  const estimate = run(s, "US-NM");
+  assert.ok(estimate.results.some(r => r.assumedAnswers?.some(a => a.control === "socialSecurityNontaxable-1")));
+  s.filingUnit.adults[0].grossAnnualWages = 0;
+  for (const [i, r] of estimate.results.entries()) assert.deepEqual(r.inputs, submitted.results[i].inputs);
+});
+
+test("LA applies the adaptation limit to family receipts, including an entered dollar", () => {
+  const s = household("US-LA", {
+    status: "married-filing-jointly",
+    wages: [25000, 25000],
+    tenure: "owner",
+    overrides: { annualPropertyBill: 1300, propertyReliefAlreadyIncluded: true },
+  });
+  const a = s.filingUnit.adults[0];
+  a.legallyBlind = true;
+  a.laHomeAdaptations = 5000;
+  const p = price(s);
+  assert.ok(p.answers.some(a => a.control === "laOtherFamilyIncome"));
+  assert.equal(p.stateTax, g.LA.atLimit);
+  s.filingUnit.laOtherFamilyIncome = 1;
+  assert.equal(price(s).stateTax, g.LA.over);
+});

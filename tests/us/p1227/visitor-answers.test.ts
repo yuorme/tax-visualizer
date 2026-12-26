@@ -12,6 +12,7 @@ import { loadProfiles, withheldJurisdictions } from "../../../src/us/publication
 import { topicEstimate } from "../../../src/us/ui/topics/estimate.ts";
 import { fieldsFor } from "../../../src/us/ui/topics/fields.ts";
 import { topicNames, viewSchema } from "../../../src/us/ui/topics/view.ts";
+import { wageComparison } from "../../../src/us/ui/wages/estimate.ts";
 
 const data = productionYear(2026);
 const withheld = withheldJurisdictions(2026);
@@ -66,9 +67,11 @@ function ordinary() {
 }
 const samples = ordinary();
 
-function allStates(scenario: UsScenario, id: string) {
+function allStates(scenario: UsScenario, id: string, destination?: Jurisdiction) {
   const before = usScenarioHash(scenario);
-  const estimate = topicEstimate({ scenario, chartMembers: states }, data, withheld);
+  const estimate = destination
+    ? wageComparison({ scenario, destination, chartMembers: states }, data, withheld)
+    : topicEstimate({ scenario, chartMembers: states }, data, withheld);
   assert.equal(usScenarioHash(scenario), before);
   assert.equal(estimate.states.length, 51);
   for (const row of estimate.states) {
@@ -670,6 +673,52 @@ test("seeded ordinary households at home across all 50 published states", () => 
       const row = topicEstimate({ scenario }, data, withheld).states[0];
       assert.ok(Number.isFinite(row.netTax), JSON.stringify({ scenario, row }));
     }
+});
+
+test("seeded wage comparisons combine care, relatives, pensions and partly answered bills", () => {
+  const homes = ["US-OR", "US-PA", "US-NY", "US-NE", "US-AR", "US-WI", "US-MA", "US-HI", "US-OH", "US-NJ"] as const;
+  for (const [i, s] of [...ordinaryHomes(homes.length)].entries()) {
+    s.home = homes[i];
+    const u = s.filingUnit;
+    const a = u.adults[0];
+    if (i === 0) a.grossAnnualWages = 21640;
+    if (i === 1) a.grossAnnualWages = 1_000_000_000;
+    if (i % 2) a.annualHealthPremium = 0;
+    if (i % 3 === 1) s.household.annualUnreimbursedMedical = 18000;
+    if (i % 3 === 2) a.unfiledSocialSecurity = { gross: 12000 };
+    if (a.unfiledSocialSecurity) delete a.socialSecurityBenefits;
+    if (s.tenure === "owner") s.homeOverrides = { home: s.home, year: s.year, annualPropertyBill: i % 2 ? 5000 : 0 };
+    const d = {
+      id: "young",
+      age: 5,
+      eligibleSsn: true,
+      monthsInHome: 12,
+      relationship: "child" as const,
+      fullTimeStudent: false,
+      permanentlyDisabled: false,
+      eitcQualifyingChild: true,
+      childTaxCreditQualifyingChild: true,
+      otherDependentCreditEligible: false,
+    };
+    u.dependents.push(d, {
+      ...d,
+      id: "parent",
+      relationship: "other",
+      age: 67,
+      monthsInHome: 6,
+      eitcQualifyingChild: false,
+      childTaxCreditQualifyingChild: false,
+      otherDependentCreditEligible: true,
+    });
+    u.dependentCare = {
+      persons: [{ personId: d.id, ageAtCare: 5, netExpenses: 12500, incapableOfSelfCare: i % 2 === 1 }],
+      excludedDependentCareBenefits: i % 3 ? 7500 : undefined,
+    };
+    if (i % 2) u.neForm7203ReservedAmount = 700;
+    if (i === 8) u.ohPriorLumpSumRetirementCredit = true;
+    if (i === 9) a.njPensionDisability = true;
+    allStates(s, `cross-topic ${i}`, homes[(i + 1) % homes.length]);
+  }
 });
 
 test("WA and MT property trials use the same benefit income as the return", () => {

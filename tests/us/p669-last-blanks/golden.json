@@ -1,0 +1,28 @@
+{
+  "OR": { "two": 730, "three": 630, "reimbursed": 3650, "noRecipient": 0, "spouse": 1650, "march": 138 },
+  "ID": { "higherCeiling": 6000 },
+  "HI": { "twoPeople": 720 },
+  "SC": { "spouse": 210, "both": 420 },
+  "LA": { "atLimit": 580, "over": 730 },
+  "MA": { "noRecipient": 0 },
+  "AR": { "higher": 1123, "lower": 1080 },
+  "WI": { "higher": 210, "lower": 285, "one": 2000, "two": 4000, "noPrior": 396, "repaid": 412 },
+  "PA": { "forgiveness": 0, "rebate": 1000, "taxPaid": 333.34, "rentPaid": 422.22 },
+  "NY": { "underThirteen": 619, "birthday": 1238 },
+  "NE": { "reserved": 1, "full": 2000, "upperTier": 1000, "denied": 0 },
+  "NJ": { "bill": 5000, "remainingPayment": 0, "seniorPayment": 850 },
+  "OH": { "noCarry": 0, "carry": 25, "senior": 50, "election": 828 },
+  "pension": {
+    "DE": 68000,
+    "GA": 70000,
+    "IN": 70000,
+    "MD": 70000,
+    "NC": 70000,
+    "NY": 70000,
+    "PA": 60000,
+    "RI": 70000,
+    "SC": 67000,
+    "VA": 70000,
+    "WV": 70000
+  }
+}

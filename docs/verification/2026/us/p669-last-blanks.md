@@ -1,0 +1,98 @@
+# Visitor estimates for partly answered 2026 US returns
+
+[Issue 669](https://github.com/yuorme/tax-visualizer/issues/669) ·
+[Independent cases](../../../../tests/us/p669-last-blanks/golden.json) ·
+[Targeted tests](../../../../tests/us/p669-last-blanks/visitor.test.ts)
+
+These are assumptions for the 2026 comparison. No new law, parameters or captured returns enter the data.
+The calculation tries the existing answers first. An incomplete visitor column can use the assumptions below.
+A known zero, No, complete month list or state-specific classification takes precedence. The original answers
+remain available to the filed calculation. For the dollar checks below, hold each disclosed assumption fixed.
+
+## Care
+
+- **Oregon.** [OR-WFHDC instructions, line 14](https://www.oregon.gov/obtp/Documents/2025%20OR-WFHDC%20Instructions.pdf#page=6)
+  and [OAR 150-315-0121](../sources/p669-or-rule.txt) count household members separately from federal
+  qualifying people. Six months meets the household test. Assume a claimed relative is related, a foster
+  placement is unrelated and there is no custody release. Count newborns for the time since birth.
+  An explicit household answer controls for someone outside the qualifying care roster. At $21,640 of wages,
+  a parent and five-year-old use row J, so $1,000 × 73% = $730. A third member makes the guideline $27,320
+  and the share 79.2%, row H, so $1,000 × 63% = $630. Five months excludes the relative and seven includes
+  them. Assume no duplication with a medical deduction. With $4,000 reimbursed, one eligible child and an
+  unclaimed older child, min($1,000 + $4,000, $12,000 − $4,000) × 73% = $3,650.
+  With no eligible recipient there is no credit. [Matrix and worksheets](p669-west-care.md)
+- **Massachusetts.** Assume no unlisted qualifying people. A capable 17-year-old produces zero people
+  × $440 even with a care exclusion. [Chapter 62 §6(x), Form 1 and Schedule DI](p669-ma-care.md)
+- **Spouse needing care.** Under [IRC §21(d)(2) and Pub. 503](https://www.irs.gov/publications/p503), a
+  month belongs to only one spouse. Assume the full year and even earnings, with the lower earner using
+  the months if both need care. Use actual earnings where higher. For $21,640 and $0, one incapable
+  spouse and $3,000 fully reimbursed, Oregon allows 12 × $250 × 55% = $1,650. March alone gives
+  $137.50 rounded to $138. At $127,543 and $0 with $10,000 net paid, [South Carolina](p765.md) allows
+  7% × min($10,000, $3,000, 12 × $250) = $210. With both spouses needing care the cap and monthly
+  minimum double, giving $420. With one spouse and a seven-year-old, $22,000 net paid and $5,000 excluded,
+  federal line 6 is capped at $1,000 but [Idaho Form 39R](p767.md) allows min($22,000, $12,000 − $5,000,
+  12 × $500) = $6,000. With $7,500 excluded [Hawaii Schedule X](p766.md) instead allows
+  min($22,000, $20,000 − $7,500, 12 × $400) × 15% = $720.
+- **New York City.** Use service age in December for a person outside the roster when no later age was given.
+  Wages of $3,000 cap state expenses at $3,000 with either one or two eligible people. The state credit is
+  $3,000 × 55% = $1,650. With $4,000 each for a three-year-old dependent and another recipient aged 12,
+  the full-year city amount is round($1,650 × 0.5000 × 75%) = $619. Turning 13 removes the older person's
+  expenses from the denominator, giving round($1,650 × 75%) = $1,238. [IT-216 and city law](p669-northeast-care.md)
+- **Arkansas and Wisconsin.** Assign the $7,500 − $5,000 = $2,500 W-2 addition to the higher wage unless
+  supplied. With two children, $10,000 and $45,000, [Arkansas status 4](p763.md) gives
+  $39 + $1,300 − $116 − $40 − $60 = $1,123. Assigning it to the first spouse gives
+  $89 + $1,207 − $116 − $40 − $60 = $1,080. With $100,000 and $7,000, [Wisconsin](p669-midwest-care.md)
+  gives 3% × $7,000 = $210. An explicit first share of $0 gives 3% × $9,500 = $285.
+  WI-2441 counts confirmed people, including eligible children without expenses. At $110,000 of wages and
+  $22,000 net paid for a five-year-old, a second child aged 13 of uncertain eligibility leaves
+  $10,000 × 20% = $2,000. At age 12 the ceiling doubles and the award is $4,000.
+- **Nebraska.** Keep the existing no-claim default without a reservation or named child. With evidence of
+  approval, assume qualifying enrollment and guardianship for otherwise eligible children. Apply reserved
+  dollars to eligible children first. [Form 7203](https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/f_7203_instruction_only.pdf)
+  and the [statutory tiers](p669-ne-ks-nm-care.md) give min($1, $2,000) = $1 at $75,000 with one child aged
+  five. For a named child with an unknown reservation use the full $2,000. At $75,001 use $1,000. A denied
+  claim or no qualifying enrollment above the poverty exception gives $0.
+- **Pennsylvania.** Assume an employee payroll contribution. [Schedule SP and Philadelphia](p1154-pa-care.md)
+  use $24,000 + $5,000 = $29,000. For two children the last band ends at $6,500 + 2 × $9,500 + $2,250 =
+  $27,750. Forgiveness on the $737 liability and the related petition refund are both zero.
+
+## Property, benefits and pensions
+
+- **Pennsylvania.** [PA-1000](p1173-pa.md) lines 14 and 16 take dollars and cents. Round the estimated
+  payment once before validation. $333.335 becomes $333.34 and $422.224 becomes $422.22. For a joint
+  [disability claim](p1170.md), assume the older applicant. At ages 17 and 40 with zero income and
+  $12,000 rent, min(20% × $12,000, $1,000) = $1,000. Naming the 17-year-old gives zero.
+- **Louisiana.** [Schedule E 49E and R.S. 47:59.1](p849.md) limit home adaptations by family income.
+  With two $25,000 wages, $5,000 of certified work and no additional receipts, tax rounds to
+  3% × ($50,000 − $25,676 − $5,000) = $580. An extra dollar ends eligibility and raises tax to $730.
+- **New Jersey.** A disabled owner with $1,900 wages and a $5,000 bill has $5,000 payable when municipal
+  relief is already reflected. Use the larger of any reported taxable recovery and embedded relief as the
+  minimum combined prior payment. For $1,200 embedded and no other known payment the outstanding benefit
+  is $1,200 − $1,200 = $0. Keep an existing senior example first. At age 66 the prior
+  ANCHOR award of $1,550 plus $500 Freeze less $1,200 embedded leaves $850. The owner was 64 in
+  2024 and gets no Stay NJ payment. [PAS-1 and Worksheet H](p860.md)
+- **Wisconsin.** At age 67 with $18,000 wages, $1,000 gross benefits and $15,000 rent, assume no prior
+  Schedule H repayment. [Tables A and B](p790.md) give $1,460 − $965 = $495 and $396 credit.
+  With $130.51 repaid, income rounds to $18,869, leaving $1,460 − $945 = $515 and $412 credit.
+- **Ohio.** A past retirement election alone establishes no unused award. Against sufficient tax apply
+  $0, or $25 if entered. A current election with no prior distribution claim leaves the $50 annual senior
+  credit at 65. At 50 with $60,000 wages and $20,000 pension, use the full taxable pension unless specified.
+  $20,000 ÷ 33.1 is between $501 and $1,500. Round($25 × 33.1) = $828.
+  [Schedule of Credits, Tables 1 and 2](../sources/p870-oh-lump.txt) · [Prior claims](p664-oh.md)
+- **Mixed pensions.** Retain the mixed selection and disclose [ordinary private treatment](p1227-answers.md)
+  of the unallocated amount only if the existing classification bounds leave a gap. At age 40 with no
+  special status, $60,000 wages + $10,000 pension gives $70,000 adjusted income in
+  [GA and NC](p843.md), [IN](p672-seniors.md), [MD](p856.md), [NY](p858.md), [RI](p859.md) and
+  [VA and WV](p857.md). No military, disability, railroad or age exclusion applies.
+  [DE](p856.md) subtracts $2,000 before age 60, giving $68,000. [SC](p843.md) subtracts $3,000 before
+  age 65, giving $67,000. [PA](p858.md) excludes the $10,000 qualified distribution, leaving $60,000.
+
+## Replay
+
+A partially answered benefit statement can span multiple [IRS sales table cells](p790.md).
+Preparing the original inputs for the chart used to reprice all states with the unanswered split, including
+New York's per-dollar disability trials. Keep the original parsed answers and home defaults. On an inputs
+request, compute the fixed-cell returns for that column alone. Compare both home and away inputs with
+a separate explicit calculation after editing the source scenario. The visitor totals use the same
+elections as before. The fixed-seed wage comparison also checks all 50 totals, withheld DC, chart notes
+and unchanged saved answers.
