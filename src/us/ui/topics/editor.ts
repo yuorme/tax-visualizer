@@ -804,11 +804,12 @@ export function topicEditor(
         // A default that is a sentence is the calculator's own reason, which the page says in its own words.
         el.placeholder = /[a-z]{3}/.test(f.effective) ? "" : f.effective;
         const raw = pending.get(f.id) ?? f.entry;
-        const text = isMoney(f)
-          ? grouped(raw)
-          : /^\d+\.\d{3,}$/.test(raw)
-            ? String(Math.round(Number(raw) * 10) / 10)
-            : raw;
+        const text =
+          isMoney(f) || f.id === "annualMiles"
+            ? grouped(raw)
+            : /^\d+\.\d{3,}$/.test(raw)
+              ? String(Math.round(Number(raw) * 10) / 10)
+              : raw;
         if (estimate && !f.entered && !pending.has(f.id)) prefills.set(el, text);
         // The worker's reply brings the default back. Blanking it until then would drop the visitor's selection.
         if (estimate || text || !el.value || el.value !== prefills.get(el)) boxes.show(el, text);

@@ -246,7 +246,7 @@ export function tipOf(id: string, hint: string | undefined) {
 export function choiceOf(id: string, text: string, value = text) {
   const base = baseOf(id);
   const choices = (ordinary[base] ?? rareWording[base])?.choices;
-  return choices?.[value] ?? choices?.[text] ?? plainNames(text);
+  return choices?.[value] ?? choices?.[text] ?? sentence(plainNames(text));
 }
 
 const internal = /https?:|#\d|\bp\d+-|[a-z]{2,}[A-Z][a-z]|\w\.\w+[A-Z]|materiality|launch|pinned|packet/;

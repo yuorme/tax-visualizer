@@ -44,6 +44,7 @@ const words: [RegExp, string][] = [
   [/Earner 2 must be/, "Your spouse must be"],
   [/at year end/, "on December 31"],
   [/Dependent (\d+)/, "Child $1"],
+  [/^Default(?: estimate)?$/, "Assumed"],
 ];
 const say = (reason: string) => words.reduce((text, [from, to]) => text.replace(from, to), reason);
 
@@ -63,7 +64,7 @@ function savedSettings(): Settings {
 
 function cell(text: string, note?: string) {
   const td = element("td", text);
-  if (note) td.append(element("small", note, "cp-origin"));
+  if (note) td.append(element("small", say(note), "cp-origin"));
   return td;
 }
 
@@ -109,7 +110,7 @@ function healthTable(model: PairModel) {
   caption.className = "cp-sr";
   const usCell = element("td", model.health.us);
   if (model.health.usDisplay) usCell.append(element("small", model.health.usDisplay));
-  const origin = element("small", model.health.usOrigin, "cp-origin");
+  const origin = element("small", say(model.health.usOrigin), "cp-origin");
   if (model.health.tip) origin.append(" ", info("Source for the US employee premium", model.health.tip));
   usCell.append(origin);
   const canadaCell = element("td", model.health.canada);
@@ -286,7 +287,7 @@ export function pairView(root: HTMLElement, landed: () => Promise<void>) {
       const dt = element("dt", item.label);
       if (item.tip) dt.append(" ", info(`Source for ${item.label.toLowerCase()}`, item.tip));
       const dd = element("dd", item.value);
-      dd.append(element("small", item.origin, "cp-origin"));
+      dd.append(element("small", say(item.origin), "cp-origin"));
       list.append(dt, dd);
     }
     const wages = element("p", `Pay used for the shares above: ${model.denominator}`, "cp-note");
