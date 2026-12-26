@@ -53,7 +53,7 @@ function entered<U extends Unit>(value: number, unit: U): ResolvedInput<U> {
 }
 
 /** These defaults follow the saved scenario's launch assumptions, independently of numeric data availability. */
-function assumptionInput<U extends Unit>(
+export function assumptionInput<U extends Unit>(
   value: number,
   unit: U,
   scenario: { year: number },

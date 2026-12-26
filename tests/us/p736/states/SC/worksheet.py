@@ -7,7 +7,7 @@ from pathlib import Path
 SOURCES = Path(__file__).resolve().parents[5] / "docs/verification/2026/sources"
 SCIAD = {"single": (15_000, 40_000, 55_000), "head-of-household": (22_500, 60_000, 82_500),
          "married-filing-jointly": (30_000, 80_000, 110_000)}
-# IRS Rev. Proc. 2025-32 §3.06 and IRC §32(b), ordered by qualifying-child count.
+# IRS Rev. Proc. 2025-32 §4.06 and IRC §32(b), ordered by qualifying-child count.
 EITC = ((664, 8_680, 10_860, 19_540, .0765, .0765),
         (4_427, 13_020, 23_890, 51_593, .34, .1598),
         (7_316, 18_290, 23_890, 58_629, .4, .2106))
@@ -30,8 +30,9 @@ def taxable_social_security(benefits, other_income, joint):
 def earned_income_credit(wages, agi, children, joint):
     maximum, full_at, starts, ends, increase, decrease = EITC[children]
     if joint:
-        starts += 7_270
-        ends += 7_270 if children else 7_280
+        increment = 7_270 if children else 7_280
+        starts += increment
+        ends += increment
     # The launch cases either give zero or enough to reach the SC cap, even
     # at the ends of a $50 federal EIC table band.
     if max(wages, agi) >= ends:

@@ -322,6 +322,7 @@ export const housingCredits: CreditRegistry = {
         }
         if (worst <= materiality.annualTaxUsd) return { amount: 0 };
       }
+      if (input.jurisdictionInputs.visitorDefaults?.has("nh-low-moderate-property-relief")) return { amount: 0 };
       throw new CoverageError(
         "nh-low-moderate-property-relief",
         "DP-8 requires the net assessment, qualifying homestead share, and the town's equalization ratio and state education tax rate",

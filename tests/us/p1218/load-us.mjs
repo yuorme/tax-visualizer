@@ -99,7 +99,7 @@ function tools(page) {
     waiting: () => status.filter({ hasText: "Loading the US view…" }).waitFor(),
     /** The US form with its first totals. */
     async usReady() {
-      await page.locator("#us-estimate .us-total").waitFor();
+      await page.locator("#us-results:not([data-busy]) #us-home-total:not(:empty)").waitFor();
       assert.equal(await status.count(), 0);
       assert.equal(await page.locator("#us-view").getAttribute("class"), "");
       assert.ok(await page.locator("#copy-link").isEnabled());
@@ -107,6 +107,12 @@ function tools(page) {
     /** What a Canadian visitor sees and shares. */
     async canadian() {
       await page.locator("#canada-view").waitFor({ state: "visible" });
+      // The hidden chart uses compact labels until its ResizeObserver measures the visible pane again.
+      await page.waitForFunction(() => {
+        const results = document.getElementById("results");
+        const height = results.offsetHeight;
+        return height > 0 && results.style.getPropertyValue("--results-height") === `${height}px`;
+      });
       await settle(page);
       return page.evaluate(() => ({
         // biome-ignore lint/performance/useDomNodeTextContent: hidden text must not count
@@ -604,6 +610,7 @@ const folderCases = {
     const before = await canadian();
     await toggle.click();
     await usReady();
+    await page.click('[data-view="pair"]');
     await page.locator('#us-pair[data-state="complete"], #us-pair[data-state="incomplete"]').waitFor();
     await toggle.click();
     assert.deepEqual(await canadian(), before);

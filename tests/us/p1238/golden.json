@@ -1,0 +1,38 @@
+{
+  "arkansas": [{ "pay": 60000, "children": [5], "total": 9117 }, { "pay": 80000, "children": [5, 9], "total": 12911 }],
+  "ohio": [
+    { "pay": [60000], "ages": [35], "children": [], "premium": 3000, "total": 11714.62, "line1": 11625.48 },
+    {
+      "pay": [60000, 40000],
+      "ages": [40, 38],
+      "children": [5, 9],
+      "premium": 6000,
+      "total": 14428.16,
+      "line1": 14258.84
+    }
+  ],
+  "newMexico": [
+    { "pension": 40000, "medical": 2000, "premium": 0, "bill": 2000, "total": 2000 },
+    { "pension": 41000, "medical": 26999, "premium": 1000, "bill": 2500, "total": 2585.5 },
+    { "pension": 41000, "medical": 27000, "premium": 1000, "bill": 2500, "total": -214.5 }
+  ],
+  "alabama": [[60000, 12016], [80000, 18039]],
+  "alabamaHead": { "age": 20, "pay": 60000, "total": 10924 },
+  "arkansasNewborn": { "months": 3, "total": 9117 },
+  "paPartial": { "gross": 30000, "taxable": 15750, "total": 726.17 },
+  "southCarolina": { "excluded": 7500, "total": 12921, "other": 12903 },
+  "california": [
+    { "excluded": 5001, "bill": 3000, "total": 15688 },
+    { "excluded": 7500, "bill": null, "total": 13187 }
+  ],
+  "massachusetts": { "age": 6, "total": -440 },
+  "newYorkCare": 440,
+  "vermont": [[1000, -935.57, -750], [1400, -935.57, -1050]],
+  "wyoming": [[200, 50], [300, 75]],
+  "michigan": [[1000, 2000, 0, 500], [1200, 2400, 0, 600]],
+  "pennsylvania": [[30000, 1382.28, 921], [40000, 1843.04, 1228]],
+  "oregon": [[68, 3000, 0, 8017.22, 8140.22], [65, 0, 1000, 8219.22, 8262.22]],
+  "nebraska": [[80000, 20000, 21432, 21341], [60000, 40000, 19902, 19811]],
+  "newJersey": [[0, 34614.6, 34423.5], [40000, 38386.65, 38195.55]],
+  "michiganCity": [[15000, 387], [20000, 992]]
+}

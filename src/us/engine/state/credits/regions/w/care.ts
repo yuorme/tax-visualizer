@@ -35,8 +35,14 @@ function california(env: CreditEnvironment, params: Fields) {
     careWorksheet(input, env.federalData, ["careTentativeCredit"]);
     return 0;
   }
-  // State PIT excludes less than federal. With multiple persons, Form 3506 Part IV can retain basis.
-  if (input.base.returnLines.dependentCareWageAddback && (lines.careQualifyingPersons ?? 2) > 1)
+  // For ordinary in-state care, Form 3506 Part IV line 32 (Form 2441 line 31)
+  // is no larger than lines 30 and 31. The federal tentative credit below
+  // therefore uses the same basis. Never apply this estimate to filed lines.
+  if (
+    input.base.returnLines.dependentCareWageAddback &&
+    (lines.careQualifyingPersons ?? 2) > 1 &&
+    (input.federalCareSource !== "household" || !input.jurisdictionInputs.visitorDefaults?.has("ca-dependent-care"))
+  )
     careGap("ca-dependent-care", "Reconcile the federal and California benefit and expense lines on Form 3506.");
   const award = careMatch(
     env,

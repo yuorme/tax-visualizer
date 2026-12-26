@@ -1,0 +1,85 @@
+Title: Massachusetts H.5679 (Governor Healey's September 23, 2026 filing letter proposing 2-month gas tax suspension)
+URL: https://malegislature.gov/Bills/194/H5679.pdf
+Fetched: 2026-12-26
+SHA-256 of the original: 21b6d077a4428d0a7d851baebebe587e635355a48b6a7bb983be9e26d451aa1b
+Publication date modified: 2026-09-24
+PDF pages: 1-2 of 100
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 100 ---
+
+1 of 4
+HOUSE DOCKET, NO. 6339 FILED ON: 9/23/2026
+HOUSE . . . . . . . . . . . . . No. 5679
+OFFICE OF THE GOVERNOR
+COMMONWEALTH OF MASSACHUSETTS
+STATE HOUSE · BOSTON, MA 02133
+(617) 725-4000
+MAURA T. HEALEY
+GOVERNOR
+KIMBERLEY DRISCOLL
+LIEUTENANT GOVERNOR
+September 23, 2026
+To the Honorable Senate and House of Representatives,
+I am filing for your consideration a bill entitled “An Act Making Appropriations for
+Fiscal Year 2026 to Provide for Supplementing Certain Existing Appropriations and for Certain
+Other Activities and Projects.”
+This legislation is necessary to meet critical spending needs, pay bills, build reserves and
+close Massachusetts’s Fiscal Year 2026 (FY26) in balance. In total, this bill proposes to
+appropriate $2.24 billion gross/$1.46 billion net to meet our obligations and added targeted
+resources to priority areas of our budget, including support for first responders and maternal
+health.
+This bill also presents an opportunity for us to act together to make life more affordable
+in Massachusetts. While the President continues to drive up costs with his war and tariffs, we
+have an opportunity to deliver relief for residents and businesses alike.
+That is why I am proposing here to suspend Massachusetts’ gas tax for two months,
+providing immediate relief for residents and truck drivers as President Trump continues to wage
+war in Iran with no end in sight. Today in Massachusetts, the average cost of a gallon of gas is
+$4.40 and the cost of a gallon of diesel is $6.38, up from $2.90 for regular and $4.20 for diesel in
+February 2026 before the war started. This has disrupted major shipping routes and energy
+infrastructure in the Middle East and has resulted in families and businesses across the country
+paying more for gas, diesel and the goods they rely on every day.
+While we cannot control the price of gas, we can control how much we tax it.
+
+--- PDF page 2 of 100 ---
+
+2 of 4
+Under this proposal, Massachusetts would suspend its 24-cent-per-gallon tax on gas and
+diesel for two months beginning seven days after the bill is signed, delivering an estimated $120
+million in relief. The legislation would require gas stations to lower prices to reflect the
+suspended tax so that drivers are able to see the savings at the pump, while also protecting station
+owners from absorbing the cost of the reduced-price gasoline. Because gas tax revenue is a
+primary source of funding to the Commonwealth Transportation Fund, we are also proposing to
+backfill this revenue with unbudgeted, surplus Fair Share surtax revenue in FY27, making this a
+fiscally responsible plan that will not disrupt any planned investments in our transportation
+infrastructure and remain compliant with our existing bond obligations. As I detailed earlier this
+summer, our administration is also filing language to lower sports and concert ticket resale prices
+and ensure that fans have a fair opportunity to enjoy the events they love without paying
+exorbitant prices on the secondary market. The legislation would establish some of the nation's
+strongest consumer protections for the secondary ticket marketplace, building on reforms
+recently adopted in states such as Vermont and Maine.
+We propose to cap the resale price of concert tickets at 110 percent of the price of the
+face value of the original ticket. This bill would also limit the service fees and charges that can
+be imposed by ticket resellers like StubHub and SeatGeek to no more than 10 percent of the total
+price of the ticket for resale and prohibit the sale of speculative tickets. There is similar language
+being considered as part of the Mass Wins economic development bill, and I urge you to enact
+these provisions as soon as possible.
+Overall, this supplemental budget proposal addresses costs incurred in FY26, which
+ended on June 30, and other critical needs that will allow our administration to advance key
+priorities. The MassHealth program accounts for the largest of these deficiencies, due in part to
+rising utilization rate for behavioral health services and pharmaceutical costs, as well as required
+payments to help stabilize premiums. This budget recommends $1.8 billion gross to pay for
+services provided through MassHealth in FY26, at a net cost to the state of $1.03 billion after
+federal reimbursements. We will continue to do everything in our power, in the face of federal
+funding reductions, to manage spending for this critical safety net program and adjust to the
+changing Medicaid landscape.
+This budget also includes a request for $41.5 M in total resources to support SNAP
+recipients, including $26.6 million for caseworkers at the Department of Transitional Assistance.
+This will augment funding currently in the budget and allow us to maintain the net new 78
+caseworkers hired last year and bring on 10 new caseworkers to operate with caseload ratios that
+are now near pre-pandemic levels. An additional $14.9 million will support strategic investments
+in our DTA system through technology and staff support to reduce error rates to comply with
+new federal guidelines. While President Trump is trying to force hundreds of thousands of
+people in Massachusetts off SNAP, we must keep doing everything we can to help people
+navigate federal changes and stay enrolled in this crucial program.

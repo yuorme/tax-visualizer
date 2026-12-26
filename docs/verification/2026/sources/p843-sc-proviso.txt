@@ -1,0 +1,14 @@
+Title: Act 259 Part IB, proviso 117.220 (Homestead Exemption)
+URL: https://www.scstatehouse.gov/sess126_2025-2026/appropriations2026/tap1b#117
+Fetched: 2026-12-25
+SHA-256 of the original: b4a919140b2d3bf6bc2af37153c3664a9d2403fb24bf14267eca5b45dbb97382
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+117.220. (GP: Homestead Exemption) (A) For the property tax year that ends in the current fiscal year, any person that is eligible for and claims the exemption pursuant to Section 12-37-250 may claim an additional exemption, in an amount set forth in subsection (B), if the person:
+(1) was eligible to claim the exemption pursuant to Section 12-37-250 in Property Tax Year 2025 and otherwise qualifies.
+(B) A person who qualifies for this exemption pursuant to subsection (A)(1) qualifies for an additional twenty-five thousand dollar exemption.
+(C) There is appropriated an amount sufficient to reimburse local taxing jurisdictions for this additional exemption in the same manner as the exemption allowed pursuant to Section 12-37-250 is reimbursed, mutatis mutandis.
+(D) For purposes of this proviso, this additional exemption applies to the same real property taxes to which Section 12-37-250 applies.
+(E) This proviso shall not take effect if the exemption amount set forth in Section 12-37-250 is increased or if another homestead exemption is enacted by September first of the current fiscal year.
+(F) If any subsection, paragraph, subparagraph, sentence, clause, phrase, or word of this proviso is for any reason held to be unconstitutional or invalid, the General Assembly hereby declares that it would not have passed this proviso, without the subsections, paragraphs, subparagraphs, sentences, clauses, phrases, or words declared to be unconstitutional, invalid, or otherwise ineffective.

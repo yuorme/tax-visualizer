@@ -1,6 +1,7 @@
-import type { UsScenario } from "../../contracts/household.ts";
+import { outsideWorkingAgeCoverage, type UsScenario } from "../../contracts/household.ts";
 import type { Evidence, Jurisdiction, ResolvedInput } from "../../contracts/values.ts";
 import type { NhDp8Town, UsYearData } from "../../data/schema.ts";
+import { seniorResidenceExample } from "../../data/senior-residences.ts";
 import { socialSecurityMaxTaxableRate } from "../../engine/federal/seniors.ts";
 import { disclosure } from "../../engine/household/senior-answers.ts";
 import { calculateHousehold, type HouseholdJurisdictionResult, type HouseholdOptions } from "../../engine/household.ts";
@@ -65,7 +66,7 @@ function maineCareQuestion(
     if (providerGap(me) && without?.incomeTax.status === "complete") return { replacement: without };
     me = without;
   }
-  if (!providerGap(me)) return;
+  if (!providerGap(me) && !me?.assumedAnswers?.some(a => a.control === "meStar5")) return;
   const credits = data.jurisdictions.find(j => j.jurisdiction === "US-ME")?.incomeTax.credits;
   const federal = data.federal.incomeTax;
   if (credits?.status !== "available" || federal.status !== "available") return;
@@ -95,7 +96,13 @@ function nhDp8Question(
     result.incomeTax.gaps.some(g => g.path === "nh-low-moderate-property-relief");
   const entered =
     scenario.nhHomesteadRelief ?? (scenario.home === "US-NH" ? scenario.homeOverrides?.nhHomesteadRelief : undefined);
-  const towns = data.jurisdictions.find(j => j.jurisdiction === "US-NH")?.nhDp8Towns ?? data.nhDp8Towns ?? [];
+  const lookup = data.jurisdictions.find(j => j.jurisdiction === "US-NH")?.nhDp8Towns ?? data.nhDp8Towns ?? [];
+  const ratio =
+    (nh.display ?? nh.inputs).seniorLaunchParcel && options.typicalSeniorHomes?.includes("US-NH")
+      ? seniorResidenceExample("US-NH")?.nhHomesteadRelief?.equalizationRatio
+      : undefined;
+  const towns =
+    ratio === undefined ? lookup : lookup.map(t => (t.id === "manchester" ? { ...t, equalizationRatio: ratio } : t));
   if (entered) {
     const withoutScenario: UsScenario = { ...scenario };
     delete withoutScenario.nhHomesteadRelief;
@@ -125,13 +132,14 @@ function nhDp8Question(
         r => r.jurisdiction === "US-NH",
       );
       // Never discard a personal parcel when removing it would silently restore the assumed senior launch residence.
-      if (without?.inputs.seniorLaunchParcel) return { state: { towns, incomplete: dp8Gap(nh) } as NhDp8TopicState };
+      if ((without?.display ?? without?.inputs)?.seniorLaunchParcel)
+        return { state: { towns, incomplete: dp8Gap(nh) } as NhDp8TopicState };
       return { replacement: without, clearStale: true };
     }
     return { state: { towns, incomplete: dp8Gap(nh) } as NhDp8TopicState };
   }
   if (dp8Gap(nh)) return { state: { towns, incomplete: true } as NhDp8TopicState };
-  if (nh.assumedAnswers?.some(a => a.control === "nhDp8Town"))
+  if (nh.assumedAnswers?.some(a => a.control.startsWith("nhDp8")))
     return { state: { towns, incomplete: false } as NhDp8TopicState };
 }
 
@@ -142,6 +150,17 @@ export function topicEstimate(
   data: UsYearData,
   withheld?: readonly Jurisdiction[],
 ) {
+  // Without visitor defaults the editor still checks PIT-RC on the billed
+  // amount. Keep this assumption out of the draft and filed calculations.
+  const bill = scenario.homeOverrides;
+  if (
+    !withheld &&
+    scenario.home === "US-NM" &&
+    bill?.annualPropertyBill !== undefined &&
+    bill.propertyReliefAlreadyIncluded === undefined &&
+    !scenario.filingUnit.adults.some(outsideWorkingAgeCoverage)
+  )
+    scenario = { ...scenario, homeOverrides: { ...bill, propertyReliefAlreadyIncluded: false } };
   const requested = new Set([scenario.home, destination, ...chartMembers]);
   const jurisdictions = data.jurisdictions.filter(j => requested.has(j.jurisdiction));
   const options = {
@@ -167,6 +186,21 @@ export function topicEstimate(
   const results = original.map(r => {
     if (me?.replacement && r.jurisdiction === "US-ME") return me.replacement;
     if (nh?.replacement && r.jurisdiction === "US-NH") return nh.replacement;
+    // No assessor reduction or Form PTC credit can change two explicit zeros.
+    if (
+      r.jurisdiction === "US-NE" &&
+      bill?.home === r.jurisdiction &&
+      bill.annualPropertyBill === 0 &&
+      bill.nePtcQualifiedPaid === 0
+    ) {
+      const relief = r.assumedAnswers?.find(a => a.control === "relief");
+      if (relief) {
+        const line = r.tax.lines.find(l => l.id === "state-income");
+        if (line?.amount !== undefined && line.assumption)
+          line.assumption = line.assumption.replace(relief.note, "").trim();
+        return { ...r, assumedAnswers: r.assumedAnswers?.filter(a => a !== relief) };
+      }
+    }
     return r;
   });
   // The owner editor shows one rent box, with Hawaii's label in either direction.
@@ -188,10 +222,14 @@ export function topicEstimate(
   const nmHousing = nm && jurisdictions.find(j => j.jurisdiction === "US-NM")?.housingCredits;
   // Ask for the next unresolved fact. Keep a granted claim editable, including
   // when a launch example supplied the answers implicitly.
-  const ok = results.find(r => r.jurisdiction === "US-OK")?.incomeTax;
+  const okRow = results.find(r => r.jurisdiction === "US-OK");
+  const ok = okRow?.incomeTax;
   const returns = ok?.status === "complete" ? ok.value.stateTaxes : [];
   const okRelief = {
-    gaps: ok?.status === "incomplete" ? ok.gaps.map(g => g.path) : [],
+    gaps: [
+      ...(ok?.status === "incomplete" ? ok.gaps.map(g => g.path) : []),
+      ...(okRow?.assumedAnswers ?? []).map(a => (a.control.startsWith("okReceived-") ? "okEitcReceived" : a.control)),
+    ],
     sales: returns.some(r => r.returnLines["credit:ok-sales-relief:applied"]),
     property: returns.some(r => r.returnLines["credit:ok-property-refund:applied"]),
   };
@@ -253,7 +291,11 @@ export function topicEstimate(
   }
   add("Taxable spending", quantities.annualTaxableSpending);
   if (scenario.tenure === "owner") add("Home value", quantities.homeValue);
-  else add("Qualifying rent", home?.inputs.dcLaunchLease ?? quantities.monthlyQualifyingRent);
+  else
+    add(
+      scenario.home === "US-ME" || destination === "US-ME" ? "Gross rent" : "Qualifying rent",
+      (home?.display ?? home?.inputs)?.dcLaunchLease ?? quantities.monthlyQualifyingRent,
+    );
   add("Driving distance", quantities.annualMiles);
   add("Fuel consumption", quantities.litresPer100Km);
   if (quantities.workers.status === "complete")
@@ -276,10 +318,11 @@ export function topicEstimate(
       : undefined;
   function column(result?: HouseholdJurisdictionResult) {
     if (!result) return { status: "missing" } as const;
-    for (const input of Object.values(result.inputs)) if (typeof input === "object") collect(input);
+    const inputs = result.display ?? result.inputs;
+    for (const input of Object.values(inputs)) if (typeof input === "object") collect(input);
     for (const line of result.tax.lines)
       if (line.householdLocal && line.amount !== undefined) line.evidence.forEach(collectEvidence);
-    if (result.inputs.miCityTax) collectEvidence(result.inputs.miCityTax.evidence);
+    if (inputs.miCityTax) collectEvidence(inputs.miCityTax.evidence);
     const wbf = wbfDisclosure(result.tax);
     if (wbf?.evidence) collectEvidence(wbf.evidence);
     return {
@@ -288,7 +331,7 @@ export function topicEstimate(
       wbf,
       assumedAnswers: result.assumedAnswers ?? [],
       ohioHistory: ohioHistory(result.tax),
-      inputs: result.inputs,
+      inputs,
       assumptions,
       gallons: quantities.annualGasolineUsGallons,
     } as const;
@@ -303,7 +346,10 @@ export function topicEstimate(
     destination: column(away),
     showNmRebateCounty:
       !!nmHousing &&
-      nmCountyEligible({ filingUnit: scenario.filingUnit, quantities, jurisdictionInputs: nm.inputs }, nmHousing),
+      nmCountyEligible(
+        { filingUnit: scenario.filingUnit, quantities, jurisdictionInputs: { ...nm.inputs, ...nm.display } },
+        nmHousing,
+      ),
     okRelief,
     meCare: me?.limits,
     clearStaleMeCare: !!me?.replacement,

@@ -175,7 +175,7 @@ with $13,328, $16,529 and $20,529 fall in the single, head and joint zero bands 
 wages of $15,000, $24,000 and $28,000 for the eligibility ceiling and adjusted income for lookup.
 Line 36 allows $60 through $26,500 per qualifying taxpayer, capped by remaining tax.
 [AR3 lines 1–16 and 31–35](../sources/p4-sc-ar-return.txt#L2003) use medical above 10%, property,
-eligible interest and cash gifts. [§26-51-419](https://law.justia.com/codes/arkansas/title-26/subtitle-5/chapter-51/subchapter-4/section-26-51-419/)
+eligible interest and cash gifts. [Act 870 §5 (§26-51-419)](../sources/p736-ar-act870.txt#L68)
 adopts 2019 §170. Allocate by whole-percent AGI. The high joint owner assigns 62% of $67,157
 to the first spouse, leaving $230,892 and $144,480 taxable.
 

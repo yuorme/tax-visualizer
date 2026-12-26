@@ -8,7 +8,7 @@
     {
       "fields": ["sales"],
       "file": "p4-w-ak-bls-manifest.txt",
-      "line": "Interview FINCBTXM and Diary FINCBEFM, separate FINLWT21-weighted annualized selected UCC costs; p771 assumes no Juneau sales card or hardship claim",
+      "line": "Interview FINCBTXM and Diary FINCBEFM, separate FINLWT21-weighted annualized selected UCC costs; lines 18-19 conservative taxability proxy categories; p771 assumes no Juneau sales card or hardship claim",
       "estimate": {
         "estimated": true,
         "derivation": "Carry nominal 2024 survey costs into 2026, sum the separate Interview and Diary weighted means after removing included tax, and apply the January Alaska rate by household-size and gross-income band.",
@@ -23,7 +23,7 @@
     {
       "fields": ["sales"],
       "file": "p4-w-ak-sales.txt",
-      "line": "DCRA municipal sales-tax inventory and selected categories in the BLS spending proxy"
+      "line": "DCRA municipal sales-tax authority and local-option inventory"
     },
     {
       "fields": ["sales"],
@@ -68,12 +68,12 @@
     {
       "fields": ["federal_gasoline", "state_gasoline"],
       "file": "p4-sa-eia-fuel.txt",
-      "line": "January and July 2026, federal gasoline E4 and Alaska total state gasoline in column D"
+      "line": "January and July 2026, federal gasoline E4, Alaska $0.0095/gal motor fuel surcharge in C10/L10, and total state gasoline in D10"
     },
     {
       "fields": ["state_gasoline"],
       "file": "p4-w-ak-fuel.txt",
-      "line": "2026 motor fuel tax and surcharge, $0.08 + $0.0095 per gallon"
+      "line": "AS 43.40.010 motor fuel tax, $0.08 per gallon"
     },
     {
       "fields": ["property"],
@@ -152,5 +152,5 @@
       "signedUSD": 13288.7375
     }
   ],
-  "digest": "b3fff9eb4a56ca27a67b395cff11c70f44da32f667ea757124ff9643057a3757"
+  "digest": "fddee7d7634b680152b07aabd7223812bf89c6f62a03ae94396d364113ec3db3"
 }

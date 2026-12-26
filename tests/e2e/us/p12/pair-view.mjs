@@ -75,6 +75,9 @@ const amount = text => {
 };
 
 async function ready(page, state) {
+  const pair = page.locator('[data-view="pair"]');
+  await pair.waitFor();
+  if ((await pair.getAttribute("aria-pressed")) === "false") await pair.click();
   await page.locator(`#us-pair[data-state="${state}"]`).waitFor({ timeout: 30000 });
 }
 
@@ -84,7 +87,7 @@ async function exercise(page, width, theme) {
   const currency = page.locator("#us-pair-currency");
   await page.goto(link(family));
   await ready(page, "complete");
-  await page.locator("#us-estimate .us-total").waitFor();
+  await page.locator("#us-results:not([data-busy]) #us-home-total:not(:empty)").waitFor({ state: "attached" });
 
   // Native columns: California in USD, the province in CAD, the six matched groups and three total rows.
   const head = await page.locator("#us-pair-table thead th").allInnerTexts();
@@ -102,7 +105,7 @@ async function exercise(page, width, theme) {
     "Credits and benefits",
     "Total tax",
     "Total in USD",
-    "Share of gross wages",
+    "Share of pay",
   ]);
   const cells = async label =>
     page
@@ -112,7 +115,7 @@ async function exercise(page, width, theme) {
 
   // The California column is the same engine result the US editor shows for this household.
   const [usTotal, onTotal] = await cells("Total tax");
-  assert.equal(amount(usTotal), amount(await page.locator("#us-estimate .us-total").textContent()));
+  assert.equal(amount(usTotal), amount(await page.locator("#us-home-total").textContent()));
   assert.match(usTotal, /^US\$/);
   assert.match(onTotal, /^C\$/);
   // In USD display, California's converted total is its native total.
@@ -127,16 +130,16 @@ async function exercise(page, width, theme) {
   assert.ok(Math.abs(signed - (amount(usDisplay) - amount(onDisplay))) <= 1, "difference = US − Canada (±$1 rounding)");
   const health = await page.locator("#us-pair-health tbody td").allInnerTexts();
   assert.match(health[0], /^US\$[\d,]+\n/);
-  assert.match(health[0], /Default/);
+  assert.match(health[0], /Assumed/);
   assert.match(health[1], /^C\$0\n.*Public coverage/s);
   assert.ok(!labels.some(l => /premium|health/i.test(l)), "health cost stays out of the tax table");
 
   // Shared inputs: both native units and their provenance.
   const shared = await page.locator("#us-pair-shared").textContent();
-  assert.match(shared, /Earner 1 gross wages\s*US\$90,000 · C\$[\d,]+\s*User-entered/);
-  assert.match(shared, /Taxable spending( i)?\s*US\$[\d,]+ · C\$[\d,]+ a year\s*Default/);
-  assert.match(shared, /Home value( i)?\s*US\$[\d,]+ · C\$[\d,]+\s*Default/);
-  assert.match(shared, /Driving( i)?\s*[\d,]+ miles · [\d,]+ km a year\s*Default/);
+  assert.match(shared, /Your pay\s*US\$90,000 · C\$[\d,]+\s*Your spouse’s pay\s*US\$60,000 · C\$[\d,]+/);
+  assert.match(shared, /Taxable spending( i)?\s*US\$[\d,]+ · C\$[\d,]+ a year\s*Assumed/);
+  assert.match(shared, /Home value( i)?\s*US\$[\d,]+ · C\$[\d,]+\s*Assumed/);
+  assert.match(shared, /Driving( i)?\s*[\d,]+ miles · [\d,]+ km a year\s*Assumed/);
   assert.match(await page.locator("#us-pair-denominator").textContent(), /US\$150,000/);
 
   // FX: dated, provisional, with its source in the tooltip.
@@ -208,16 +211,17 @@ async function exercise(page, width, theme) {
   // Households outside the profile are explained, not computed.
   await page.goto(link(outside));
   await ready(page, "outside");
-  assert.match(await card.textContent(), /Dependent 2 should be marked eligible for the other dependent credit/);
+  assert.match(await card.textContent(), /Child 2 should be marked eligible for the other dependent credit/);
   assert.equal(await page.locator("#us-pair-table").count(), 0);
   await page.goto(link(adultChild));
   await ready(page, "outside");
-  assert.match(await card.textContent(), /Dependent 2 must be 17 or younger at year end/);
+  assert.match(await card.textContent(), /Child 2 must be 17 or younger on December 31/);
   assert.equal(await page.locator("#us-pair-table").count(), 0);
   await page.goto(link(newYork));
   await ready(page, "outside");
-  assert.match(await card.textContent(), /Choose California as the home jurisdiction/);
+  assert.match(await card.textContent(), /Choose it as your home state/);
   // Changing the editor's home back to California brings the pair back.
+  await page.click('[data-view="states"]');
   await page.locator("#us-home").selectOption("US-CA");
   await ready(page, "complete");
 
@@ -229,10 +233,10 @@ async function exercise(page, width, theme) {
   assert.equal(await difference.locator(".cp-amount").count(), 0);
   assert.match(
     await difference.locator("li").first().textContent(),
-    /^Manitoba: earner 1's birth month is needed\. The MB result depends on the birth month at age 55$/,
+    /^Manitoba: your birth month is needed\. The MB result depends on the birth month at age 55$/,
   );
   // Every total built on Manitoba's subtotal is marked, and the marks wrap inside the phone width (both reviewers).
-  for (const label of ["Total tax", "Total in USD", "Share of gross wages"]) {
+  for (const label of ["Total tax", "Total in USD", "Share of pay"]) {
     const [us, mb] = await cells(label);
     assert.match(mb, /partial$/, label);
     assert.doesNotMatch(us, /partial/, label);
@@ -243,7 +247,7 @@ async function exercise(page, width, theme) {
     await card.scrollIntoViewIfNeeded();
     await card.screenshot({ path: fileURLToPath(new URL(`gap-${width}-${theme}.png`, screenshots)) });
   }
-  const month = page.getByRole("combobox", { name: "Earner 1 birth month" });
+  const month = page.getByRole("combobox", { name: "Your birth month" });
   await month.selectOption("3");
   await ready(page, "complete");
   const march = amount(await difference.locator(".cp-amount").textContent());
@@ -267,7 +271,7 @@ async function exercise(page, width, theme) {
   await ready(page, "complete");
   await page.reload();
   await ready(page, "incomplete");
-  assert.equal(await page.getByRole("combobox", { name: "Earner 1 birth month" }).inputValue(), "");
+  assert.equal(await page.getByRole("combobox", { name: "Your birth month" }).inputValue(), "");
 
   // A refused entry changes nothing here. The comparison stays with the last finished household, like the totals.
   const pairText = await card.textContent();
@@ -282,7 +286,7 @@ async function exercise(page, width, theme) {
   // home value left behind after switching to renting.
   await page.goto(link({ ...manitoba55, filingUnit: { ...manitoba55.filingUnit, filingStatus: "head-of-household" } }));
   await ready(page, "outside");
-  assert.match(await card.textContent(), /Head of household needs a dependent child/);
+  assert.match(await card.textContent(), /Head of household needs a child/);
   await page.goto(link({ ...manitoba55, household: { ...manitoba55.household, homeValue: 800000 } }));
   await ready(page, "incomplete");
   await page.evaluate(() => localStorage.removeItem("taxcmp-us-pair"));

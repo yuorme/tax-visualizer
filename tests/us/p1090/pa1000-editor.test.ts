@@ -245,6 +245,12 @@ test("PA chart-only senior owner uses a separate final bill and honors explicit 
   };
   const first = bill("3000");
   assert.ok(first !== null);
+  const replaced = bill("4500");
+  assert.ok(replaced !== null);
+  // The new bill gets the full $380 rebate. Change = $1,500 - ($380 - $100).
+  assert.equal((replaced - first).toFixed(2), "1220.00");
+  assert.equal(s.pa1000?.qualifyingPropertyTaxPaid, undefined);
+  applyTopicPending("Home", s, view, new Map([["qualifyingPropertyTaxPaid", "100"]]));
   const second = bill("4500");
   assert.ok(second !== null);
   // Standard deduction, fixed $100 eligible payment. Only the $1,500 bill difference changes tax.

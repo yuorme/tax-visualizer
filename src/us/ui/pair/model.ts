@@ -76,7 +76,7 @@ export function pairModel(answer: PairAnswer) {
   };
   const denominator = answer.grossAnnualWageDenominator;
   const shares: PairCell = {
-    label: "Share of gross wages",
+    label: "Share of pay",
     us: denominator > 0 ? share(answer.us.displayTotal / denominator) : "–",
     canada: denominator > 0 ? share(answer.canada.displayTotal / denominator) : "–",
     ...notes,
@@ -145,9 +145,9 @@ export function pairModel(answer: PairAnswer) {
   const { distance, litresPer100Km } = shared.driving;
   const sharedRows = [
     ...shared.grossAnnualWages.map((wage, i) => ({
-      label: shared.grossAnnualWages.length > 1 ? `Earner ${i + 1} gross wages` : "Gross wages",
+      label: i ? "Your spouse’s pay" : "Your pay",
       value: `${money(wage.usd, "USD")} · ${money(wage.cad, "CAD")}`,
-      origin: "User-entered",
+      origin: "",
       tip: "",
     })),
     {
@@ -224,7 +224,7 @@ export type PairModel = ReturnType<typeof pairModel>;
 /** "adults.1.birthMonth" names earner 2, so the reason reads as a question for that person. */
 function earner(path: string) {
   const match = /^adults\.(\d+)\.birthMonth$/.exec(path);
-  return match ? `earner ${Number(match[1]) + 1}'s birth month is needed. ` : "";
+  return match ? `${match[1] === "0" ? "your" : "your spouse’s"} birth month is needed. ` : "";
 }
 
 function origins(inputs: readonly { status: string; origin?: string }[]) {

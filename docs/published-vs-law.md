@@ -4,6 +4,31 @@ On December 20, 2026, the project adopted a policy for conflicts between statute
 instructions, calculators or examples. The engine follows the statute. We document the difference here because
 incorrect worksheets should be corrected. Copying the error into the calculator would make it harder to spot.
 
+## Arkansas and Indiana, 2026 — income of a supported relative
+
+For [#1232](verification/2026/us/p1232.md#state-income-and-support-tests), the
+[Arkansas instructions, p. 9](verification/2026/sources/p4-sc-ar-return.txt#L363)
+give a $5,200 limit for 2025 and exempt children and stepchildren under 19 or
+students under 24. [Ark. Code §26-51-501(a)(3)(A)–(B)](verification/2026/sources/p1232-ar-501.txt#L60)
+requires gross income below $3,000 for each dependent, separately from the
+[federal definition](verification/2026/sources/p1232-irc-152.txt#L44).
+[Subsection (e)](https://law.justia.com/codes/arkansas/title-26/subtitle-5/chapter-51/subchapter-5/section-26-51-501/)
+indexes the credit amounts only. At $3,000 of income for a 17-year-old stepchild,
+the $26,000 couple owes $34 in Arkansas under the statute and $5 under the form.
+At $28,000 with a younger child too, the same difference in eligibility changes
+the table choice. The statute gives $289 and the form gives zero, also true for a
+17-year-old sibling earning $3,000.
+
+The [Indiana IT-40 booklet, p. 25](verification/2026/sources/p672-in-exemptions.txt#L37)
+prints $4,400 for a qualifying relative. [IC 6-3-1-3.5(a)(4)(A)](verification/2026/sources/p672-in-code.txt#L64)
+incorporates the January 2017 version of IRC §151(c).
+[DOR Bulletin 117, p. 3](verification/2026/sources/p1232-in-ib117.txt#L19)
+explains that the gross income limit is indexed, giving $4,700 already for 2023.
+The [§152(d)(1)(B) cross-reference](verification/2026/sources/p669-irc-152-support.txt#L225)
+uses the [2026 exemption amount of $5,300](verification/2026/sources/p4-fed-irs-inflation.txt#L653).
+Retain that limit. At $5,000 of sibling income the printed step would deny the $1,000
+basic exemption, adding $29.50 before rounding at 2.95% plus any county effect.
+
 ## Oklahoma, 2026 — Form 538-S health salary reductions
 
 **User-ruled ambiguity, December 21, 2026.** The [decision on #913](https://github.com/yuorme/tax-visualizer/issues/913#issuecomment-7930492290)

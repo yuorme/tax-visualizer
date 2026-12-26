@@ -3,6 +3,7 @@ import { MAX_SCENARIO_HASH_LENGTH, supportedVersion } from "../../../ui/country/
 import { defaultUsScenario, readUsDraft, restoreUsScenario, usScenarioHash } from "../../../ui/country/us-scenario.ts";
 import { clearSouthAtlanticPension, newCareDaysProblem, type UsScenario } from "../../contracts/household.ts";
 import { type TopicView, viewSchema } from "../topics/view.ts";
+import { restoredDefaults } from "./credits.ts";
 
 export interface WageDraft {
   scenario: UsScenario;
@@ -13,10 +14,15 @@ export interface WageDraft {
   retired?: number;
 }
 
+/** The first visit shows an example, so that the page starts with a result. It says so until the pay is changed. */
+const examplePay = 75_000;
 export function startingDraft(): WageDraft {
+  const scenario = defaultUsScenario();
+  scenario.filingUnit.adults[0].grossAnnualWages = examplePay;
   return {
-    scenario: defaultUsScenario(),
-    defaults: ["home", "filing", "wages-1", "age-1", "ssn-1", "count", "tenure"],
+    scenario,
+    defaults: ["home", "filing", "wages-1", "age-1", "ssn-1", "tenure"],
+    view: viewSchema.parse({ destination: "US-TX" }),
   };
 }
 
@@ -152,7 +158,7 @@ export function linkedDraft(scenario: UsScenario, hash: string): WageDraft {
   if (!params.has("draft")) return startingDraft();
   const draft = {
     scenario,
-    defaults: params.get("defaults")?.split(",").filter(Boolean) ?? [],
+    defaults: restoredDefaults(scenario.filingUnit, params.get("defaults")?.split(",").filter(Boolean) ?? []),
     ...retiredId(Number(params.get("retired"))),
   };
   try {
@@ -176,7 +182,7 @@ export function savedDraft(): WageDraft {
     const view = viewSchema.safeParse(raw.view);
     const draft = {
       scenario,
-      defaults: raw.defaults,
+      defaults: restoredDefaults(scenario.filingUnit, raw.defaults),
       ...(view.success && { view: view.data }),
       ...retiredId(raw.retired),
     };

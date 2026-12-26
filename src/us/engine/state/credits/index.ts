@@ -96,6 +96,11 @@ function checkBenefitsSensitiveCredit(
     input.jurisdictionInputs.vtHomestead?.householdIncomeLineZ !== undefined
   )
     return;
+  if (
+    (program.program === "mt-property-tax-assistance" || program.program === "wa-senior-property-exemption") &&
+    input.jurisdictionInputs.visitorPropertyIncome !== undefined
+  )
+    return;
   const issue = program.program.startsWith("dc-schedule-h") ? "#702" : "#724";
   throw new CoverageError(
     program.id,
@@ -291,6 +296,7 @@ export function createStateCreditCalculator(
       let usedNonrefundable = 0;
       let usedRefundable = 0;
       let refundableIncomeTaxCredits = 0;
+      let cityCare = 0;
       for (const { program, component, id } of selected) {
         const used = new Set<Evidence>([program.evidence]);
         const trackedProgram = trackEvidence(program, used);
@@ -341,7 +347,17 @@ export function createStateCreditCalculator(
         const remaining = Math.max(0, liability - usedNonrefundable);
         const gap = result.unresolvedEntitlement;
         if (gap && (refundable || remaining > result.amount)) throw new CoverageError(gap.path, gap.reason);
-        const amount = refundable ? Math.max(0, result.amount - advance) : Math.min(result.amount, remaining);
+        // IT-216 with unknown residency belongs only to the full-year NYC
+        // calculation. A filed city award stays on the statewide ledger.
+        const weightedCare =
+          program.id === "nyc-dependent-care-inventory" &&
+          input.jurisdictionInputs.visitorDefaults?.has("nycCareResidence");
+        if (weightedCare) cityCare = result.amount;
+        const amount = weightedCare
+          ? 0
+          : refundable
+            ? Math.max(0, result.amount - advance)
+            : Math.min(result.amount, remaining);
         checkBenefitsSensitiveCredit(program, amount, input);
         // Earlier offsets are evidence dependencies only when they reduce this award below its own cap.
         if (!refundable && amount < Math.min(gap ? Infinity : result.amount, Math.max(0, liability)))
@@ -411,7 +427,7 @@ export function createStateCreditCalculator(
         input.schedule.taxBeforeCredits - usedNonrefundable - refundableIncomeTaxCredits;
       const nyLocal =
         input.data.jurisdiction === "US-NY"
-          ? newYorkLocal(input, [...nonrefundableCredits, ...refundableCredits])
+          ? newYorkLocal(input, [...nonrefundableCredits, ...refundableCredits], cityCare)
           : undefined;
       const orLocal = input.data.jurisdiction === "US-OR" ? oregonLocal(input) : undefined;
       if (orLocal) Object.assign(returnLines, orLocal.lines);

@@ -4,7 +4,8 @@ const tapDelay = 500;
 /**
  * When the visitor's edits count. Three rules hold for every control of the editor:
  *
- * 1. Text counts once, when the visitor leaves its box or presses Enter. Finishing a box records that box only.
+ * 1. Text counts when the visitor leaves its box or presses Enter. Finishing a box records that box only. An amount can
+ *    also count at a pause in the typing (`tryTyped`), but only if the household accepts it.
  * 2. What the visitor presses is found before anything is rebuilt. Rows keep their elements when they are renumbered
  *    (see the topic editor), so the action stays with the person or bill that was pressed.
  * 3. One event writes at most once, after all of its handlers have run.
@@ -14,6 +15,8 @@ const tapDelay = 500;
  * press or the tap to land too.
  *
  * Finishing can also lock the control that is being pressed. Whatever that press did to it is taken back.
+ *
+ * Dragging a slider isn't a press in this sense. It has no click to wait for, and the totals follow it as it moves.
  */
 export function textBoxes(
   root: HTMLElement,
@@ -36,8 +39,9 @@ export function textBoxes(
   let tapping = 0;
   /** This press has finished a box to unlock its control. The write waits, because its click may change more. */
   let unlocking = false;
+  let unlockedNumber: HTMLInputElement | undefined;
   /** The control of the last press, where it was, and how far its arrow moved its number. */
-  let pressed: { control?: HTMLElement; top: number; from: number; step: number } | undefined;
+  let pressed: { control?: HTMLElement; top: number; from: number; step: number; detail: number } | undefined;
   let landing = 0;
   let counting = false;
   /** The event whose handlers are running, and the write that waits for them. */
@@ -56,6 +60,7 @@ export function textBoxes(
   /** Clicks on these are followed by a change or submit event, which does the work. */
   const reportsNext = (target: EventTarget | null) =>
     !!within(target, "label, input:is([type=radio], [type=checkbox]), form button[type=submit]");
+  const isSlider = (target: EventTarget | null) => target instanceof HTMLInputElement && target.type === "range";
   const isLocked = (el: Element) => !el.isConnected || el.matches(":disabled");
 
   function count(box: HTMLInputElement | null) {
@@ -219,6 +224,7 @@ export function textBoxes(
   function settle() {
     if (busy()) return;
     root.style.paddingTop = "";
+    root.style.translate = "";
     const waiting = landed;
     landed = [];
     for (const run of waiting) run();
@@ -230,9 +236,9 @@ export function textBoxes(
     settle();
   }
   // The browser sends a tap's click after the finger lifts, to whatever is there by then.
-  on("touchstart", () => {
+  on("touchstart", ({ target }) => {
     clearTimeout(tapping);
-    touching = true;
+    touching = !isSlider(target);
   });
   on("touchend", ({ touches }) => {
     clearTimeout(tapping);
@@ -245,7 +251,9 @@ export function textBoxes(
   // A refused box locks these. If its new text is accepted, the press that left it should already work. A tap sends its
   // mouse events after it ends, to whatever is there by then, so the control has to stay in its place.
   for (const type of ["pointerdown", "pointerup"] as const)
-    on(type, ({ target, pointerType }) => {
+    on(type, event => {
+      const { target, pointerType } = event;
+      if (type === "pointerdown") unlockedNumber = undefined;
       // A locked control under the mouse sends no mouse up.
       if (type === "pointerup" && pointerType === "mouse" && busy()) lift();
       const pressedOn = within(target, "select, button, input, label");
@@ -259,6 +267,10 @@ export function textBoxes(
       else if (type === "pointerup" && !touching) lift();
       // The reason above it is gone. At the top of the page only this keeps the control under the pointer.
       root.style.paddingTop = `${Math.max(0, top - topOf(locked))}px`;
+      // At the bottom of a short page there may be no more room to scroll in the other direction.
+      const shift = top - topOf(locked);
+      if (shift) root.style.translate = `0 ${shift}px`;
+      if (locked instanceof HTMLInputElement && locked.type === "number" && !locked.disabled) unlockedNumber = locked;
     });
   const controlAt = (target: EventTarget | null) => {
     const el = within(target, "input, select, button, summary, label");
@@ -284,10 +296,17 @@ export function textBoxes(
       return;
     }
     const control = controlAt(event.target);
+    // The first press on a locked number finishes the preceding edit. Chromium can also step the now
+    // enabled spinner on that same press if the box hasn't moved, depending on the viewport.
+    if (control && control === unlockedNumber) {
+      unlockedNumber = undefined;
+      event.preventDefault();
+      control.focus({ preventScroll: true });
+    }
     const from = control instanceof HTMLInputElement ? control.valueAsNumber : Number.NaN;
-    pressed = { control, top: topOf(control), from, step: 0 };
+    pressed = { control, top: topOf(control), from, step: 0, detail: event.detail };
     const list = within(event.target, "select");
-    pressing = event.button === 0 && !list;
+    pressing = event.button === 0 && !list && !isSlider(event.target);
     if (!list) return;
     flush();
     if (!open) return;
@@ -307,7 +326,8 @@ export function textBoxes(
       // An arrow or checkbox moves once more. A button has already done its work, such as removing its row.
       if (!(control instanceof HTMLInputElement) || !control.isConnected) return;
       if (!commitOf(control)) control.click();
-      else if (step) {
+      // If this press reached the spinner and the page moved after input, the browser already took this step.
+      else if (step && pressed?.detail !== event.detail) {
         const to = control.valueAsNumber + step;
         control.valueAsNumber = Math.max(Number(control.min), control.max ? Math.min(Number(control.max), to) : to);
         control.dispatchEvent(new Event("input", { bubbles: true }));
@@ -321,8 +341,8 @@ export function textBoxes(
       open = left = null;
       return;
     }
-    // Buttons act on the finished household. Those with a tooltip only show it, and a form's own button submits next.
-    const button = within(event.target, "button:not([data-tip])");
+    // A bar both shows a tooltip and changes the comparison. Only info buttons act without changing anything.
+    const button = within(event.target, "button:not(.info)");
     if (!(button instanceof HTMLButtonElement) || (button.form && button.type === "submit")) return;
     finishUnder(button);
     if (button.disabled || !button.isConnected) stop(event);
@@ -345,6 +365,10 @@ export function textBoxes(
     bind(box: HTMLInputElement, commit: () => void) {
       commits.set(box, commit);
     },
+    /** What leaving the box would do. */
+    commit(box: HTMLInputElement) {
+      commitOf(box)?.();
+    },
     /** Show a box's text, unless it is being typed in. */
     show(box: HTMLInputElement, text: string) {
       shown.set(box, text);
@@ -364,6 +388,17 @@ export function textBoxes(
     typed() {
       const box = open ?? left;
       return box?.isConnected && arrived.get(box) !== textOf(box) ? box : undefined;
+    },
+    /** The text so far counts, although the visitor is still in the box. `commit` says whether it was accepted. */
+    tryTyped(commit: (box: HTMLInputElement) => boolean) {
+      const box = open;
+      if (!box?.isConnected || busy() || counting || running()) return;
+      counting = true;
+      try {
+        if (commit(box)) arrived.set(box, textOf(box));
+      } finally {
+        counting = false;
+      }
     },
     /** Put back text that was being typed before the page was reloaded. It still counts only once it is left. */
     retype(box: HTMLInputElement, text: string) {

@@ -38,7 +38,7 @@ open dist/index.html
 | `npm run check:us` | Lint, typecheck, US and cross-country Node tests, build and inventory. CI runs browser specs |
 | `npm run check:ca` | Full lint, typecheck, build and inventory with Canadian and cross-country Node tests and smoke |
 | `npm run test:shard -- timings` | Times every Node test file and rewrites `scripts/test-shard-timings.json`, which CI uses to balance its Node test shards. Refresh it when CI's Node shards finish far apart or new slow suites land; files not yet timed weigh the mean |
-| `npm run e2e:country-links [-- <shard>\|--plan\|timings]` | Runs all US and country-link browser specs serially by default, or one balanced CI shard (`e2e-features-1`–`e2e-features-8`). Pass `--plan` to print the shard split, or `timings` to refresh `scripts/e2e-shard-timings.json` |
+| `npm run e2e:country-links [-- <shard>\|--plan\|timings]` | Runs all US and country-link browser specs serially by default, or one balanced CI shard (`e2e-features-1`–`e2e-features-8`, `e2e-desktop`, `e2e-responsive`). Pass `--plan` for the US split or `--plan shared` for the split including smoke tests. Pass `timings` to refresh `scripts/e2e-shard-timings.json` |
 | `npm run lint` | Biome lint and formatting check, and no Markdown prose line over 120 characters |
 | `npm run format` | Applies Biome's formatting and safe lint fixes |
 | `npm run typecheck` | TypeScript checks for the engine, data schema, tests and scripts |

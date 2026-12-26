@@ -24,7 +24,7 @@
     {
       "fields": ["sales", "income_tax", "employee_social_security_tax", "employee_medicare_tax"],
       "file": "p4-fed-kff.txt",
-      "line": "2025 Employer Health Benefits Survey, Section 6 worker contributions, $1,672 single and $7,471 family",
+      "line": "2026 Summary of Findings, lines 195–196, worker contributions $1,672 single and $7,471 family",
       "estimate": {
         "estimated": true,
         "derivation": "Use the existing launch premium election and payer. The working senior probe supplies explicit zero premiums.",
@@ -139,7 +139,7 @@
     {
       "fields": ["county-income", "default-county-income", "state_income_tax"],
       "file": "p414-in-2026-return.txt",
-      "line": "IT-40 and Schedule 2 lines 1–2 and 6, paid housing deduction and taxable Social Security deduction. County schedule starts from IT-40 line 7."
+      "line": "IT-40 and Schedule 2 lines 1–2 and 5, paid housing deduction and taxable Social Security deduction (line 6 covers railroad retirement benefits). County schedule starts from IT-40 line 7."
     },
     {
       "fields": ["county-income", "default-county-income", "state_income_tax"],
@@ -214,5 +214,5 @@
       "signedUSD": 14226.7859
     }
   ],
-  "digest": "fc5cacc6f934d57aa126a39e43e494b4ffcaa05f4059af9a7f07cdccbdf4c6ec"
+  "digest": "bf2645b3d3f5dd092384d1b081237800e7c89a7d213ebd03f245a31b7e7a28b2"
 }

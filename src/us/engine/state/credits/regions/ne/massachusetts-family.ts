@@ -4,8 +4,13 @@ import { CoverageError, federalLines, number } from "../../shared.ts";
 import type { CreditComponentDefinition, CreditEnvironment } from "../../types.ts";
 import { claimed } from "./common.ts";
 
-function missing(detail: string): never {
-  throw new CoverageError("ma-child-family", `${detail} See https://github.com/yuorme/tax-visualizer/issues/707.`);
+// Only the estimate needs to distinguish a missing person fact from home
+// upkeep. Filed coverage keeps the Form 1 path and reason.
+function missing(detail: string, person?: string, fact: "person" | "incapacity" = "person"): never {
+  throw new CoverageError(
+    person === undefined ? "ma-child-family" : `ma-child-family:${fact}:${person}`,
+    `${detail} See https://github.com/yuorme/tax-visualizer/issues/707.`,
+  );
 }
 
 type Dependent = FilingUnit["dependents"][number];
@@ -25,6 +30,7 @@ function dependentQualifies(
   facts: PersonFacts | undefined,
   filedRecipient: boolean,
   { young, senior, months, newborn }: AgeTests,
+  visitorId?: string,
 ) {
   const status = facts?.dependency;
   if (d?.providedOverHalfOwnSupport || status === "released-to-other-parent" || status === "ineligible") return false;
@@ -70,6 +76,7 @@ function dependentQualifies(
   if (!d)
     missing(
       "Identify the unlisted recipient's year-end age, dependency, residence, household membership and release status.",
+      visitorId,
     );
   if (
     member === undefined &&
@@ -79,13 +86,16 @@ function dependentQualifies(
       youngest >= senior
         ? "Confirm year-end household membership for the senior dependent."
         : "Confirm year-end household membership for the dependent.",
+      visitorId,
     );
-  if (incapable === undefined) missing("Confirm year-end inability to provide self-care for the dependent.");
-  if (release === undefined && (youngest < young || incapable)) missing("Confirm the signed dependency release.");
-  missing("Confirm dependency without the federal custodial-parent exception and household residence.");
+  if (incapable === undefined)
+    missing("Confirm year-end inability to provide self-care for the dependent.", visitorId, "incapacity");
+  if (release === undefined && (youngest < young || incapable))
+    missing("Confirm the signed dependency release.", visitorId);
+  missing("Confirm dependency without the federal custodial-parent exception and household residence.", visitorId);
 }
 
-function spouseCount(unit: FilingUnit, filedIds: readonly string[]) {
+function spouseCount(unit: FilingUnit, filedIds: readonly string[], visitor: boolean) {
   if (unit.maForm1?.assessedSpouseCount !== undefined) return unit.maForm1.assessedSpouseCount;
   let count = 0;
   for (const adult of unit.adults) {
@@ -99,7 +109,7 @@ function spouseCount(unit: FilingUnit, filedIds: readonly string[]) {
     const resident = facts?.principalHomeOverHalfYear ?? p?.residenceTestMet ?? (p ? true : undefined);
     if (incapable === false || resident === false || facts?.memberAtYearEnd === false) continue;
     if (incapable === undefined || resident === undefined)
-      missing("Confirm year-end incapacity and residence for the spouse.");
+      missing("Confirm year-end incapacity and residence for the spouse.", visitor ? adult.id : undefined);
     count++;
   }
   if (count > 1) missing("Confirm DOR's treatment of both filers on the single spouse oval.");
@@ -163,7 +173,8 @@ export const massachusettsFamily: CreditComponentDefinition = {
     if (!claim?.allQualifyingPeopleIdentified) checkFiledRecipients(env, eligibleCare.length);
 
     const filedIds = claim?.allQualifyingPeopleIdentified ? [] : (claim?.filedCarePersonIds ?? []);
-    let count = input.base.filingStatus === "married-filing-jointly" ? spouseCount(unit, filedIds) : 0;
+    const visitor = input.federalCareSource === "household" && !!input.jurisdictionInputs.visitorDefaults;
+    let count = input.base.filingStatus === "married-filing-jointly" ? spouseCount(unit, filedIds, visitor) : 0;
     const ids = new Set([
       ...unit.dependents.map(d => d.id),
       ...Object.keys(claim?.people ?? {}),
@@ -178,6 +189,7 @@ export const massachusettsFamily: CreditComponentDefinition = {
           claim?.people?.[id],
           filedIds.includes(id),
           tests,
+          visitor ? id : undefined,
         )
       )
         count++;

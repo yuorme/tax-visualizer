@@ -102,5 +102,37 @@ class StatewideOracleTest(unittest.TestCase):
         self.assertNotIn("household_refundable_local_tax_credits", situation["households"]["vt"])
 
 
+class ScWorksheetTest(unittest.TestCase):
+    def test_childless_eitc_phaseout_endpoints_match_rev_proc_2025_32(self):
+        import importlib.util
+
+        spec = importlib.util.spec_from_file_location(
+            "sc_worksheet",
+            Path(__file__).resolve().parent / "states/SC/worksheet.py",
+        )
+        sc = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(sc)
+
+        # Rev. Proc. 2025-32 §4.06 (0 qualifying children):
+        # Single: phaseout start $10,860, completed phaseout $19,540.
+        # MFJ (+$7,280): phaseout start $18,140, completed phaseout $26,820.
+        # At $24,703 ($17,423 single), award_floor = 664 - 0.0765 * (x + 25 - starts) = 160.018 >= 160;
+        # at $24,704 ($17,424 single), award_floor = 159.9415 < 160, pinning starts to the exact dollar.
+        self.assertEqual(sc.earned_income_credit(17_423, 17_423, 0, False), 200)
+        with self.assertRaises(AssertionError):
+            sc.earned_income_credit(17_424, 17_424, 0, False)
+        self.assertEqual(sc.earned_income_credit(19_540, 19_540, 0, False), 0)
+        with self.assertRaises(AssertionError):
+            sc.earned_income_credit(19_539, 19_539, 0, False)
+
+        # Childless MFJ start ($18,140) and end ($26,820) endpoints.
+        self.assertEqual(sc.earned_income_credit(24_703, 24_703, 0, True), 200)
+        with self.assertRaises(AssertionError):
+            sc.earned_income_credit(24_704, 24_704, 0, True)
+        self.assertEqual(sc.earned_income_credit(26_820, 26_820, 0, True), 0)
+        with self.assertRaises(AssertionError):
+            sc.earned_income_credit(26_819, 26_819, 0, True)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -361,8 +361,8 @@ incomeTax:
           inventory-note: "Other narrow-population parameters are retained in separately flagged
             not-yet-modelled entries under #425. Launch assumes those special facts/expenses absent; this
             assumption does not erase the inventory."
-      - id: id-aged-disabled-family-care-credit-unmodelled
-        program: id-aged-disabled-family-care-credit-unmodelled
+      - id: id-elder-family
+        program: id-elder-family-v1
         stage: state-credit
         effective:
           from: 2026-01-01
@@ -371,42 +371,48 @@ incomeTax:
           - single
           - head-of-household
           - married-filing-jointly
-        evidence: *r3
+        evidence: &elderForm
+          sources: [p830-id-credit, p830-id-deduction, p4-w-id-tax-law, p4-w-id-care-credits]
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Carry Form 39R parts B and E monthly amounts forward from 2025 pending the 2026 return.
+            Assume the household maintains the shared home and provides over half the relative's annual support
+            unless contradicted. The credit beats the deduction even at the top rate. Developmental disability
+            claims are outside this estimate (https://github.com/yuorme/tax-visualizer/issues/830).
         params:
-          model-enabled: false
-          model-status: not-yet-modelled
-          inventory-category: narrow-population
-          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
-            #425; do not compute this entry."
+          refundable: true
+          maximum-members:
+            status: available
+            value: 3
+            unit: count
+            evidence: &elderLaw { sources: [p830-id-credit, p830-id-deduction], vintage: "2026", basis: published, estimated: false }
+          full-year-months: { status: available, value: 12, unit: months, evidence: *elderForm }
           per-family-member:
             status: available
             value: 100
             unit: USD/year
-            evidence: *r3
+            evidence: *elderLaw
           monthly-proration:
             status: available
             value: 8.33
             unit: USD/month
-            evidence: *r3
+            evidence: *elderForm
           alternative-deduction-per-member:
             status: available
             value: 1000
             unit: USD/year
-            evidence: *r3
+            evidence: *elderLaw
           alternative-monthly-deduction:
             status: available
             value: 83.33
             unit: USD/month
-            evidence: *r3
+            evidence: *elderForm
           minimum-aged-person-age:
             status: available
             value: 65
             unit: years
-            evidence: *r3
-          refundable: true
-          rule: Maintainhome andprovide>halfsupport for qualifyingfamilymember age65+orwithdevelopmentaldisability,
-            excludingtaxpayer/spouse; proratepartialmonths. Elect100creditOR1000deduction, neverboth.
-            Refundable resident credit may be claimed below filing threshold.
+            evidence: *elderLaw
       - id: id-live-organ-credit-unmodelled
         program: id-live-organ-credit-unmodelled
         stage: state-credit

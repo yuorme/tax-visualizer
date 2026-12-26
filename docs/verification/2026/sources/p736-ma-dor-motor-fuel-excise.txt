@@ -1,0 +1,174 @@
+Title: Massachusetts DOR Motor Fuel Excise
+URL: https://www.mass.gov/info-details/dor-motor-fuel-excise
+Fetched: 2026-12-26
+SHA-256 of the original: a5d67dfb85dd9f65053300a7962e2c4403261459cf6cc4c2b89ea8d8f761edf2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+- This page, DOR Motor Fuel Excise, is offered by
+- Massachusetts Department of Revenue
+
+# DOR Motor Fuel Excise
+
+Learn about the various types of motor fuel excise tax administered by the Massachusetts Department of Revenue (DOR).
+
+- MassTaxConnect
+- Register Your Business with MassTaxConnect
+
+Skip table of contents
+You skipped the table of contents section.
+
+## Overview & Registration
+
+Generally, motor fuels excise is due on fuel used on the highway. Effective July 31, 2013, the tax rate on gasoline and diesel is $.24 per gallon and the tax is included in the price charged at the retail level.
+
+To sell motor fuel or automotive lubricating oil you need to obtain a license.
+
+You also need to register with the Department of Revenue via MassTaxConnect.
+
+Fuel Excise printable forms, licensee Lists, and rate table can be found on the DOR website.
+
+Mandated Electronic Payment of Tax
+Gasoline Distributors and Importers and Special Fuel Suppliers are mandated to pay fuels excise electronically if their liability for the previous year for that particular tax was more than $5,000. Payment may be made via ACH Debit or via ACH Credit on MassTaxConnect (MTC).
+
+## Licensing Obligations
+
+Generally, motor fuels excise is collected and remitted to the MA Department of Revenue by licensed wholesalers. When making a sale, licensees are responsible for determining if it is a taxable sale. If the taxes are due, the licensee must collect and remit the tax in a timely manner, prior to the 20 th of the month following the month in which the activity took place. Licensees are required to file returns each month, whether or not taxes are due. Those who do not meet statutory requirements will not be licensed and must pay MA excise on all purchases. All fuel licenses expire on December 31 st and must be renewed on an annual basis.
+Licensing-Gasoline
+MA General Laws require any person qualified to do business in MA who produces, refines, manufactures or compounds gasoline, or who elects to qualify as a distributor by importing or receiving fuel in MA for resale in bulk to license with the Department of Revenue.
+
+Applicants who qualify may license as a Gasoline Distributor. Distributors may import and export fuel and sell fuel free of MA gasoline excise to other licensed Distributors or licensed Exporters. To qualify as a Distributor, a person must have at least 25,000 gallons storage of gasoline in MA (one location) and must sell at least 75% of the fuel received to others for resale. Persons who do not qualify as a Distributor may choose to become licensed as a Gasoline Importer and/or a Gasoline Exporter.
+
+A licensed Gasoline Importer imports gasoline for use or resale. Importers must pay MA fuels excise on all imported fuel. A licensed Gasoline Exporter exports gasoline for use or resale. Exporters are exempt from the MA fuels excise on all exported fuel. Exporters may not split loads. The complete load must be exported. A person licensed as a MA Importer and MA Exporter should file one return, reporting on combined activity.
+Licensing-Special Fuels
+MA General Laws require any person who imports, sells or delivers special fuels in bulk or who dispenses special fuels from bulk storage into a motor vehicle to license with the Department of Revenue. Special fuels are all fuels, except gasoline, used to propel motor vehicles on or over the highway. Special fuels include diesel and all liquefied gases (propane, CNG, LNG, etc.). Effective July 31, 2013, the tax rate on diesel is fixed at $.24 per gallon, while the tax rate on liquefied gases is set each quarter, recently fluctuating between $.16 and $.24 per gasoline gallon equivalent.
+
+Any person who sells or delivers special fuels to a user-seller (bulk sales) and any person who imports special fuels into MA is required to be licensed as a Supplier. Any person who dispenses fuel from bulk storage into motor vehicles is required to be licensed as a User-seller, unless they elect to license as a Supplier.
+
+Suppliers and User-sellers must file a monthly return by the 20 th day of the month following the month for which the return is due. Suppliers remit all tax due with their monthly returns (Form SFT-3-B). User-sellers pay the tax at the time of purchase to their Suppliers and file monthly informational returns (Form SFT-4). Licensees are required to file returns each month, whether or not taxes are due.
+
+## Exemptions & Refunds
+
+Exemptions
+Very few entities are exempt from the excise due on fuel used on MA highways. Exempt entities include:
+
+- Federal Government,
+- Regional Transit Authorities and
+- Three state agencies exempted by their enabling statutes
+
+- Water Resources Authority,
+- Port Authority and
+- MBTA.
+
+Heating Oil
+Heating oil is not subject to fuels excise. Home heating oil is also exempt from sales and use tax. The business use of heating oil, however, may be subject to sales and use tax. If you have questions, please call the Customer Services Bureau of the MA Department of Revenue at 617-887-6367.
+
+Massachusetts Turnpike Fuels Excise Refund Program
+Under Massachusetts General Laws, motorists and commercial motor carriers who consume fuel while traveling on the Massachusetts Turnpike generally are entitled to a reimbursement of any Massachusetts fuels excise paid that corresponds to actual Turnpike use. For example, if you purchase gasoline in Massachusetts and have 100 miles of Massachusetts Turnpike usage weekly, you are eligible for a reimbursement of the Massachusetts fuels excise paid for those 100 miles. More about the Turnpike Fuels Excise Refunds.
+
+Motor Fuel Refunds
+There are exempt uses of motor fuel. If an individual purchases motor fuel, pays the MA fuels excise and then uses that fuel on the Massachusetts Turnpike or for off-road purposes (such as in off-road equipment or in water craft), that individual may apply for a refund of MA fuels excise.
+
+### Motor fuel refund applications
+
+- All refund applications must include documentation that MA fuels excise was paid. Claims with insufficient supporting documentation and claims based on out-of-state purchases will be denied.
+- Claims based on estimates are not acceptable.
+- Generally, refund applications must be received within two years of the purchase of the fuel for which the refund claim is made. (Note: the refund application for use of gasoline in watercraft-Form GT-9M-must be filed within six months of purchase.)
+- Documentation is usually in the form of the original sales receipt. All sales receipts must state the supplier's name and address, the date of the purchase, the type of fuel, the number of gallons purchased and the cost of the fuel.
+- Separate applications must be prepared for claims from different years. Different applications must be prepared for different types of fuel.
+- Applications may be filed as often as quarterly. Claims should be broken down by calendar quarter. Each quarter can be claimed only once. Additional or amended claims for a particular quarter can only be filed with permission of the Excises Unit (617-887-5060). Additional or amended claims must include a complete copy of the original request.
+- Unless the fuel is exempt under the sales or use tax, use tax is due on any fuel purchased if the motor fuels excise was not paid or was refunded. Most refund applicants must complete the "Adjustment for Use Tax" section of the refund form. The effect will be to reduce the amount of their refund by the amount of the use tax due.
+- International Fuels Tax Agreement (IFTA) motor carriers are not allowed by statute to file a refund application for MA turnpike travel by qualified vehicles. This claim must be made as a deduction on the quarterly IFTA return. Motor carriers making this claim must file and pay the associated use tax (Form ST-10). Refund claims for travel on the MA turnpike by non-qualified vehicles must be made using form SFT-9T-B (special fuels) or form GT-9T-B (gasoline).
+
+There are seven different types of fuel refund forms. Some are general use and some are used for specific purposes. The following is a list of refund applications for transactions occurring on or after July 31, 2013.
+
+Form | Use
+GT-9-B | Off-road use of gasoline
+GT-9A-B | Gasoline used in farming
+GT-9M-B | Gasoline used in watercraft
+GT-9T-B | Gasoline used on the MA Turnpike
+JFT-9 | Aircraft (Jet) Fuel used in an untaxed manner
+SFT-9-B | Off-road use of Special Fuels (Diesel, Propane and Liquefied Gases)
+SFT-9T-B | Special Fuels (Diesel, Propane, etc.) used on the MA Turnpike
+
+## Jet Fuel
+
+The jet fuel excise is a local option tax. The imposition, collection and payment of jet fuel excise shall apply only in a municipality that has voted to accept the excise. Currently, jet fuel excise has been accepted in Bedford, Boston, Concord, Lawrence, Lexington, Lincoln, Marshfield, Norwood, and Worcester. The excise is collected by the state and returned to affected communities on a quarterly basis.
+Jet Fuel Licensing
+MA General Laws require any person who dispenses jet fuel into an aircraft to license as a User. MA General Laws also require any person who imports jet fuel in bulk into MA or any person who sells or delivers jet fuel in bulk or any User who elects to qualify as a Supplier to license as a Supplier.
+
+Jet fuel excise is collected and remitted to the Department of Revenue by licensed Suppliers. When making a sale, Suppliers are responsible for determining if it is a taxable sale. If the taxes are due, the Supplier must collect and remit the tax in a timely manner, prior to the 20 th of the month following the month in which the activity took place. Suppliers are required to file returns each month, whether or not taxes are due. Users must file an informational return. Jet fuel Suppliers are mandated to make payments electronically if their liability for the previous year was greater than $10,000. (See Mandated Electronic Payment of Tax for payment options.)
+Bonds
+Jet Fuel Suppliers are required to file with the Department of Revenue a surety bond issued by a surety company licensed to do business in the Commonwealth of Massachusetts. Generally, bonds are for one year and cover the period from January 1 (or the effective date of the license) through December 31 or the date that the license is suspended, revoked or otherwise cancelled. Jet fuel bonds must be equal to three months average tax liability but not less than $10,000. Failure to obtain the required bond will result in a denial of the license application.
+
+Note: Effective January 1, 2012, distributors, importers and exporters of gasoline are no longer required to furnish a bond with the Gasoline License Application.
+
+## Uniform Oil Response and Prevention Fee
+
+MA General Laws, Chapter 21M established the Oil Spill Prevention and Response Trust Fund. The purpose of this capped fund include the following: covering the costs of spill prevention, responding to and remediating oil spills, paying damage claims that can not otherwise be compensated, providing training and support to state and municipal responders, and paying for vessel navigational safety improvements. The fee is imposed on the owner of petroleum products at the time the petroleum products are received at a marine terminal within the Commonwealth by means of a vessel from a point of origin outside the Commonwealth. The marine terminal operator registered under Chapter 21M collects the fee from the owner of the petroleum product or crude oil upon receipt at the marine terminal. The current fee is five cents ($0.05) per barrel of petroleum product or crude oil.
+
+Ethanol can be produced from both agricultural products and petroleum. Pure (unblended) ethanol that is derived from agricultural products may be exempted from the Oil Spill and Prevention Response Fund fee if its source is properly documented. The marine terminal operator must obtain, and retain as part of its records, a copy of the bill of lading, or the certificate of origin that accompanies the shipment of ethanol. Either the bill of lading, or the certificate of origin, or both, must indicate that the ethanol is derived from agricultural sources.
+
+## Marine Terminal Operators
+
+Marine terminal operators collect the Uniform Oil Response and Prevention Fee and must remit the fee to the Department of Revenue ("DOR") by the 30 th of each month based upon the number of barrels received in the preceding month. Terminal operators are required to file returns each month whether or not taxes are due. The return, Form OR-1, is available on the DOR website or from the Excises Unit (617-887-5040). The Excises Unit will issue a license for the current year to a Marine Terminal Operator in good standing with the DOR upon receipt of the operator's initial return. Licenses for subsequent years will be issued at the beginning of each calendar year. There is no license fee.
+
+Below, is a list of the Massachusetts Based Marine Terminal locations required to pay the fee:
+
+- Chelsea
+- East Boston
+- East Braintree
+- Everett
+- Nantucket
+- New Bedford
+- Quincy
+- Revere
+- Salem
+
+## Underground Storage Tank Fee
+
+Massachusetts General Laws, Chapter 21J established the Petroleum Clean Up Fund. The purpose of this fund is as follows: (1) provide owners and operators of underground storage tanks reimbursement for costs they incur in remediating environmental releases and (2) provide up to 50% reimbursement to local jurisdictions for costs they incur in removing and/or replacing underground storage tanks.
+
+The program receives its revenue through tank and delivery load fees. Tank fees are collected from registered owners for each gasoline or diesel underground storage tank in service at the facility. Load fees are collected on each delivery load sold to customers who are not a gasoline distributor or unclassified importer licensee or a licensed supplier of special fuels or who do not have a valid exemption certificate.
+
+A fee is assessed on each delivery load of 10,000 gallons of petroleum motor fuel (or prorated to a per gallon rate if more or less than 10,000 gallons is delivered). This fee is adjusted each year based on the Consumer Price Index. Deliveries to federal, state and municipal governments and to aboveground storage tanks are exempt.
+
+For additional information, visit Underground Storage Tank Program.
+
+## International Fuels Tax Agreement for Motor Carriers (IFTA)
+
+IFTA is an agreement between the mainland U.S. states and the Canadian provinces requiring a carrier to register and report the fuel use of any qualified motor vehicle that operates in more than one jurisdiction. If Massachusetts is your base jurisdiction, you must renew your IFTA registration for each calendar year (January 1 through December 31) and file quarterly returns. More about IFTA for Motor Carriers.
+
+## Fuel Excise Forms, Licensee Lists, and Rate Table
+
+Learn more about fuel excise forms, licensee lists and rate table administered by the Mass. Department of Revenue (DOR).
+
+## Contact
+
+- 617-887-5040
+
+## Additional Resources
+
+DOR Fuel Excise Forms, Licensee Lists, and Rate Table
+
+### Administrative Procedures
+
+- AP 110: Gasoline Excise
+- AP 111: Special Fuels: G.L. c. 64E
+- AP 112: Motor Carrier Excise Tax: G.L. c. 64F
+- AP 113: Jet Fuel Tax
+
+### Massachusetts General Laws (MGL):
+
+- Chapter 64A: Taxation of Sales of Gasoline
+- Chapter 64E: Taxation of Special Fuels Used in the Propulsion of Motor Vehicles
+- Chapter 64F:Taxation of Fuel and Special Fuels Acquired Outside and Used within the Commonwealth
+- Chapter 64J: Taxation of Fuels Used in the Propulsion of Aircraft
+
+## Help Us Improve Mass.gov with your feedback
+
+Thank you for your website feedback! We will use this information to improve this page.
+
+If you need assistance, please contact us.
+
+If you would like to continue helping us improve Mass.gov, join our user panel to test new features for the site.

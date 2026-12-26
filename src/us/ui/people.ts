@@ -85,6 +85,24 @@ export function setFilingStatus(unit: FilingUnit, status: FilingUnit["filingStat
   delete unit.maForm1?.assessedSpouseCount;
 }
 
+/** Older claims give claim-year ages only. Resolve an unambiguous pair before either adult's details change. */
+function claimantId(claim: NonNullable<UsScenario["pa1000"]>, adults: FilingUnit["adults"]) {
+  if (claim.claimantId !== undefined) return claim.claimantId;
+  if (adults.length !== 2 || adults[0].age === adults[1].age) return;
+  return adults.find((adult, i) =>
+    claim.claimantAge !== undefined ? claim.claimantAge === adult.age : claim.coResidentSpouseAge === adults[1 - i].age,
+  )?.id;
+}
+
+export function rememberClaimant(s: UsScenario, updated: FilingUnit) {
+  const { adults } = s.filingUnit;
+  if (!adults.some(a => updated.adults.find(b => b.id === a.id)?.age !== a.age)) return;
+  const claim = s.pa1000 ?? s.homeOverrides?.pa1000;
+  if (!claim) return;
+  const id = claimantId(claim, adults);
+  if (id !== undefined) claim.claimantId = id;
+}
+
 /**
  * Take people out with every fact about them. An answer about someone who stays never changes. Where it can't be priced
  * without the leaver (DC's payers and claimant, a certificate, the insured) it stays whole and the calculator asks again.
@@ -110,10 +128,38 @@ export function removePeople(s: UsScenario, gone: readonly string[]) {
   // A past Ohio claim that only the leaver made isn't the history of the spouse who stays.
   if (before.adults.some(a => a.ohPriorDistributionRecipient) && !unit.adults.some(a => a.ohPriorDistributionRecipient))
     delete unit.ohPriorLumpSumDistributionCredit;
+  if (before.adults.some(a => a.ohPriorRetirementRecipient) && !unit.adults.some(a => a.ohPriorRetirementRecipient)) {
+    delete unit.ohPriorLumpSumRetirementCredit;
+    delete unit.ohAnnualLumpSumCarryforward;
+  }
+  if (unit.adults.length < before.adults.length) {
+    for (const holder of [s, home]) {
+      const claim = holder?.pa1000;
+      if (!holder || !claim) continue;
+      if (left(claimantId(claim, before.adults))) {
+        delete claim.claimantId;
+        delete claim.claimantAge;
+        delete claim.widowedDuringYear;
+        delete claim.widowedDays;
+        delete claim.permanentlyDisabledUnableToWork;
+      }
+      delete claim.coResidentSpouseAge;
+      if (!Object.keys(claim).length) delete holder.pa1000;
+    }
+  }
   if (left(unit.dcScheduleN?.claimantId)) delete unit.dcScheduleN;
   if (left(home?.dcScheduleH?.rentShare?.id)) delete home?.dcScheduleH?.rentShare;
   // The certificate goes on naming the leaver while it is also an answer about another child.
-  if (before.dependents.length && !unit.dependents.length) delete unit.neForm7203CertifiedChildIds;
+  const named = unit.neForm7203CertifiedChildIds;
+  if (
+    before.dependents.length > unit.dependents.length &&
+    (!unit.dependents.length || (named?.length && !unit.dependents.some(d => named.includes(d.id))))
+  ) {
+    if (named?.length) delete unit.neForm7203ReservedAmount;
+    delete unit.neForm7203CertifiedChildIds;
+  }
+  if (before.dependents.some(d => !d.monthsInHome && left(d.id)) && !unit.dependents.some(d => !d.monthsInHome))
+    delete unit.riPartialMonthMember;
   if (unit.adults.length < before.adults.length) setFilingStatus(unit, "single");
   syncDependentCareWithFilingUnit(before, unit);
   return Math.max(0, ...gone.map(numberOf));

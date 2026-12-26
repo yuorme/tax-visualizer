@@ -98,7 +98,12 @@ export function njPriorPayments(input: CreditInput, portion: "anchor" | "senior"
   if (!rule || !anchor) throw new CoverageError("nj-senior-property-programs", "Missing NJ payment parameters");
   const example = { ...njExample(), priorDisability: u.adults.some(a => a.njPriorDisability) };
   const award = njPayments(anchor.params, rule.params, example, Math.max(...u.adults.map(a => a.age)), owner);
+  // A visitor can report an embedded amount without replacing the prior
+  // claims. Settle it against ANCHOR and then Stay, leaving Freeze intact.
+  const embedded = owner && j.visitorDefaults && j.propertyReliefAlreadyIncluded ? (j.njEmbeddedRelief ?? 0) : 0;
+  const advance = portion === "anchor" ? Math.min(embedded, award.anchor) : Math.max(0, embedded - award.anchor);
   return {
+    ...(advance && { advanceAlreadyReceived: advance }),
     amount: portion === "anchor" ? award.anchor : decimalSum(award.freeze, award.stay),
     evidence: [rule.evidence, anchor.evidence],
     assumption: `${owner ? example.owner : example.renter} ANCHOR $${award.anchor}, Senior Freeze $${award.freeze}, Stay NJ $${award.stay} (#794).`,

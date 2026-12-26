@@ -1,0 +1,48 @@
+Title: Nebraska Neb. Rev. Stat. §77-2704.05 motor fuel exemption
+URL: https://nebraskalegislature.gov/laws/statutes.php?statute=77-2704.05
+Fetched: 2026-12-26
+SHA-256 of the original: e3b7e704dd550a27acba4dd12b674834a508f59304c08b60cdf0e0d8cd13df0a
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# NEBRASKA LEGISLATURE
+
+## The official site of the Nebraska Unicameral Legislature
+
+# Nebraska Revised Statute 77-2704.05
+
+- Revised Statutes
+
+- Chapter 77
+
+- 77-2704.05
+
+Print Friendly
+Chapter 77
+
+## 77-2704.05.
+
+### Motor vehicle fuels; diesel and compressed fuels; exemption.
+
+Sales and use taxes shall not be imposed on the gross receipts from the sale, lease, or rental of and the storage, use, or other consumption in this state of motor vehicle fuels as defined, taxed, or exempted under Chapter 66, article 4, diesel fuel as taxed for use on the highways under Chapter 66, article 4, compressed fuels as taxed for use on the highways under the Compressed Fuel Tax Act, diesel and compressed fuels used to provide motive power for railroad rolling stock, and diesel and compressed fuels delivered into the fuel supply tanks of other vehicles.
+
+## Source
+
+- Laws 1992, LB 871, § 29;
+- Laws 1993, LB 345, § 35;
+- Laws 1994, LB 1160, § 122;
+- Laws 1995, LB 182, § 66;
+- Laws 2004, LB 983, § 67.
+
+## Cross References
+
+- Compressed Fuel Tax Act, see section 66-697.
+
+Frequent Questions
+Americans with Disabilities Act Notice
+Privacy Policy
+Glossary of Terms
+Contact Us
+Disclaimer
+OFFICIAL NEBRASKA GOVERNMENT WEBSITE
+Copyright © Nebraska Legislature, all rights reserved.

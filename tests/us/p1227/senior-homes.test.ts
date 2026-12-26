@@ -79,6 +79,8 @@ test("all 1,530 visitor totals against the original explicit-bill path, with eve
             continue;
           }
           assert.equal(bar.total, row.netTax, label);
+          if (row.status === "blank") gaps.push(`${label} ${row.questions.map(q => q.path)}`);
+          assert.equal(row.status, "complete", label);
           if (tenure !== "owner" || !profile.id.includes("senior")) continue;
           owners++;
           if (old.tax.status === "incomplete") {
@@ -91,25 +93,11 @@ test("all 1,530 visitor totals against the original explicit-bill path, with eve
               );
             }
           }
-          if (row.status === "blank") {
-            assert.ok(row.questions.every(q => q.reason.length > 0));
-            gaps.push(`${profile.id} ${bar.jurisdiction} ${row.questions.map(q => q.path).join(",")}`);
-          }
         }
       }
   }
   assert.deepEqual({ count, complete, owners, before }, { count: 1530, complete: 1067, owners: 200, before: 193 });
-  assert.deepEqual(
-    gaps.sort(),
-    [
-      ...["single-senior-retired", "mfj-senior-retired", "single-senior-working-pension"].flatMap(id => [
-        `${id} US-KS annualQualifyingPension`,
-        `${id} US-MI miCityQualifiedPension`,
-      ]),
-      "single-senior-working-pension US-ND annualQualifyingPension",
-      "single-senior-working-pension US-NE annualQualifyingPension",
-    ].sort(),
-  );
+  assert.deepEqual(gaps, []);
 });
 
 test("California retirees aged 70 and 68 with a $30,000 pension, all other entries blank", () => {
@@ -124,14 +112,14 @@ test("California retirees aged 70 and 68 with a $30,000 pension, all other entri
       .filter(r => r.netTax === null)
       .map(r => r.jurisdiction)
       .sort(),
-    ["US-DC", "US-KS", "US-MI", "US-NM"],
+    ["US-DC"],
   );
   assert.deepEqual(
     result.states
       .filter(r => r.status === "blank")
       .flatMap(r => r.questions.map(q => q.path))
       .sort(),
-    ["annualQualifyingPension", "miCityQualifiedPension", "nmPitRc.pensionBasis"],
+    [],
   );
 });
 
@@ -148,7 +136,7 @@ test("one typical bill per home, including separate relief, limits and ceilings"
   }
 });
 
-test("year-end ages, January 1, either spouse blind and personal values select the ordinary bill", () => {
+test("year-end ages, January 1 and blindness select the parcel before scaling the assessment", () => {
   const rate = 0.00704061742948125;
   for (let age = 60; age <= 95; age++) {
     const s = owner("US-CA", age);
@@ -166,7 +154,8 @@ test("year-end ages, January 1, either spouse blind and personal values select t
   assert.equal(page(jan).home.tax.netYearlyTax?.toFixed(2), "5426.20");
   const wa = owner("US-WA", 70);
   wa.household.homeValue = 300000;
-  assert.equal(page(wa).home.tax.netYearlyTax?.toFixed(2), "2220.07");
+  // Frozen value $300,000 × (300,000 / 605,600), 40% taxable at six mills (#1239).
+  assert.equal(page(wa).home.tax.netYearlyTax?.toFixed(2), "356.67");
   wa.household.homeValue = 0;
   assert.equal(page(wa).home.tax.netYearlyTax, 0);
 });
@@ -214,9 +203,13 @@ test("an incompatible assessment or a withheld state cannot borrow the example's
   const s = owner("US-CO", 66);
   const early = page(s).home;
   assert.equal(early.inputs.seniorLaunchParcel, undefined);
-  assert.equal(early.inputs.coDisabilityBenefitsRuledOut, undefined);
+  assert.equal(early.inputs.coDisabilityBenefitsRuledOut, true);
+  assert.ok(early.assumedAnswers.some(a => a.note.includes("Not covered: Colorado disability assistance")));
   assert.equal(early.inputs.annualOwnerTax.status, "available");
-  assert.match(early.assumedAnswers[0].note, /without a senior discount/);
+  assert.match(
+    early.assumedAnswers.find(a => a.control === "annualPropertyBill")?.note ?? "",
+    /without a senior discount/,
+  );
   s.filingUnit.adults[0].januaryFirstBirthday = true;
   assert.equal(page(s).home.inputs.seniorLaunchParcel, true);
   const held = topicEstimate({ scenario: s }, data, ["US-CO"]);
@@ -276,8 +269,18 @@ test("100 seeded owners keep explicit bills identical to main and never save gue
       jurisdictions: data.jurisdictions.filter(j => j.jurisdiction === state),
     }).results[0];
     const edited = page(s).home;
-    assert.deepEqual(edited.tax, main.tax, state);
-    assert.deepEqual(edited.inputs, main.inputs, state);
+    if (main.tax.status === "complete") {
+      assert.equal(edited.tax.netYearlyTax, main.tax.netYearlyTax, state);
+      assert.deepEqual(
+        edited.tax.lines.map(l => l.amount),
+        main.tax.lines.map(l => l.amount),
+        state,
+      );
+    } else {
+      assert.equal(edited.tax.status, "complete", state);
+      assert.ok(edited.assumedAnswers.length, state);
+    }
+    assert.deepEqual(edited.inputs.annualOwnerTax, main.inputs.annualOwnerTax, state);
     assert.ok(!edited.assumedAnswers.some(a => a.control === "annualPropertyBill"), state);
   }
 });
@@ -290,7 +293,7 @@ test("a zero home or comparison bill stays personal when another answer is missi
   const { home, away } = page(s, "US-PA");
   assert.equal(away.status, "available");
   for (const column of [home, away]) {
-    assert.equal(column.tax.status, "incomplete");
+    assert.equal(column.tax.status, "complete");
     assert.equal(column.inputs.annualOwnerTax.status, "available");
     assert.equal(column.inputs.annualOwnerTax.value, 0);
     assert.ok(!column.assumedAnswers.some(a => /PropertyBill/.test(a.control)));
@@ -558,7 +561,9 @@ test("senior claim assumptions name the editable box or explain what is not cove
     if (["US-AK", "US-CO", "US-IL", "US-KS", "US-ME", "US-MI", "US-MO", "US-MT", "US-SD", "US-UT"].includes(home))
       assert.match(estimate.chart[0].assumption ?? "", /not covered:/i, home);
     const view = viewSchema.parse({});
-    const fields = (["Home", "Household", "Retirement"] as const).flatMap(topic => fieldsFor(topic, s, view, estimate));
+    const fields = (["Home", "Household", "Retirement", "Dependent care"] as const).flatMap(topic =>
+      fieldsFor(topic, s, view, estimate),
+    );
     for (const a of row.assumedAnswers) {
       assert.ok(estimate.chart[0].assumption?.includes(a.note), home);
       if (!a.control) {

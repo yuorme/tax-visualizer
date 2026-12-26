@@ -351,7 +351,11 @@ function marylandBase(context: BaseRuleContext, care: number): readonly StateTax
     ? Math.max(0, Math.min(...retirement.columns.map(c => c.agi)))
     : Math.min(...input.workers.map(w => w.federalIncomeWages));
   let twoIncome = joint ? Math.round(Math.min(lesser, number(p, "two-income-subtraction-cap", "USD/year"))) : 0;
-  if (joint && care > 0) {
+  if (joint && care > 0 && input.jurisdictionInputs.visitorDefaults?.has("mdDependentCarePayer")) {
+    // Worksheet 13D line 9 reduces the higher column, which can become the smaller one.
+    const higher = agi - excluded - Math.round(lesser);
+    twoIncome = Math.min(twoIncome, Math.max(0, higher - care));
+  } else if (joint && care > 0) {
     // Worksheet 13D attributes line 9 to its payer. The lowest line 14 charges it all to the lower earner.
     // Even with an optimal allocation, the lower column cannot exceed half the remaining combined income.
     const minimum = Math.min(twoIncome, Math.max(0, Math.round(lesser) - care));

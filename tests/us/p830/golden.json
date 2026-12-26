@@ -1,0 +1,16 @@
+[
+  { "name": "issue 830", "age": 68, "months": [12], "credit": 100, "state": 447, "annual": 7110.29 },
+  { "name": "before birthday", "age": 64, "months": [12], "credit": 0, "state": 547, "annual": 7210.29 },
+  { "name": "at birthday", "age": 65, "months": [12], "credit": 100, "state": 447 },
+  { "name": "separate home", "age": 65, "months": [0], "credit": 0, "state": 547 },
+  { "name": "one month", "age": 65, "months": [1], "credit": 8, "state": 539 },
+  { "name": "six months", "age": 65, "months": [6], "credit": 50, "state": 497 },
+  { "name": "eleven months", "age": 65, "months": [11], "credit": 92, "state": 455 },
+  { "name": "round total", "age": 65, "months": [1, 1], "credit": 17, "state": 375 },
+  { "name": "three relatives", "age": 65, "months": [12, 12, 12], "credit": 300, "state": -63 },
+  { "name": "best three", "age": 65, "months": [1, 12, 11, 10], "credit": 275, "state": -193 },
+  { "name": "joint cap", "age": 65, "months": [12, 12, 12, 12], "joint": true, "credit": 300, "state": -800 },
+  { "name": "self support", "age": 68, "months": [12], "self": true, "credit": 0, "state": 702 },
+  { "name": "no federal claim", "age": 68, "months": [12], "income": 6000, "credit": 100, "state": 602 },
+  { "name": "no liability", "age": 68, "months": [12], "wages": 0, "credit": 100, "state": -410 }
+]

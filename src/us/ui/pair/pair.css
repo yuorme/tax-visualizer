@@ -1,6 +1,4 @@
 #us-pair {
-  grid-column: 1 / -1;
-  border-top: 3px solid var(--accent);
   overflow-wrap: anywhere;
 }
 #us-pair h3 {

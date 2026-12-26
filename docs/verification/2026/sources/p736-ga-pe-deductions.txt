@@ -1,0 +1,38 @@
+Title: PolicyEngine US 2.162.1 ga_deductions.py
+URL: https://raw.githubusercontent.com/PolicyEngine/policyengine-us/d123302f303da76e45fcf14f4e39f4103c1c88fa/policyengine_us/variables/gov/states/ga/tax/income/deductions/ga_deductions.py
+Fetched: 2026-12-26
+SHA-256 of the original: daf25a8f765fe668330854c7d0ec5a002f2f4e4c6f7b327493de0d7632700d25
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+from policyengine_us.model_api import *
+
+
+class ga_deductions(Variable):
+    value_type = float
+    entity = TaxUnit
+    label = "Georgia deductions"
+    unit = USD
+    reference = (
+        # (a)(1) ties itemization to the federal choice.
+        "https://law.justia.com/codes/georgia/2022/title-48/chapter-7/article-2/section-48-7-27/",
+        # Page 12 states:
+        # "If you use the standard deduction on your Federal
+        #  return, you must use the Georgia standard deduction on
+        #  your Georgia return."
+        # Page 13 states:
+        # "If you itemize deductions on your Federal return, or if you
+        #  are married filing separate and your spouse itemizes deductions,
+        #  you must itemize deductions on your Georgia return."
+        "https://dor.georgia.gov/document/document/2022-it-511-individual-income-tax-booklet/download",
+    )
+    definition_period = YEAR
+    defined_for = StateCode.GA
+
+    def formula(tax_unit, period, parameters):
+        itemizes = tax_unit("tax_unit_itemizes", period)
+        sd = tax_unit("ga_standard_deduction", period)
+        itemized = tax_unit("itemized_taxable_income_deductions", period)
+        itemized = itemized - tax_unit("ga_itemized_deductions_adjustment", period)
+        itemized = max_(itemized, 0)
+        return where(itemizes, itemized, sd)

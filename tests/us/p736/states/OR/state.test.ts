@@ -1,6 +1,8 @@
+import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
 import {
   acceptsRun,
   type Captures,
@@ -413,4 +415,252 @@ test("OR rejects a rehashed $100 transfer from state withholding to local paymen
     tested.push(id);
   }
   assert.equal(tested.length, 4);
+});
+
+test("OR worksheet mutation sweep catches Social Security and Kids Credit formula faults", () => {
+  const targetProfiles = new Set([
+    "single-senior-retired",
+    "mfj-senior-retired",
+    "single-senior-working-pension",
+    "mfj-senior-working",
+    "hoh-eitc-two-children",
+    "mfj-eitc-two-children",
+    "hoh-child-care",
+  ]);
+  const sampleRows = cases.filter(c => c.input.tenure === "owner" && targetProfiles.has(c.input.profile));
+  assert.equal(sampleRows.length, 7);
+
+  type ExpectedError = {
+    id: string;
+    type: string;
+    message: string;
+    func: string;
+    line: string;
+    agi?: number;
+  };
+  type Mutation = {
+    name: string;
+    target: string;
+    replacement: string;
+    expectedError?: ExpectedError;
+    expectedDiffs?: {
+      field: "or-net" | "or-kids";
+      profiles: string[];
+    };
+  };
+  const mutations: Mutation[] = [
+    {
+      name: "ss-single-thresholds-for-joint",
+      target: "base, upper = (32_000, 44_000) if joint else (25_000, 34_000)",
+      replacement: "base, upper = (25_000, 34_000)",
+      expectedError: {
+        id: "OR/mfj-senior-retired/owner",
+        type: "KeyError",
+        message: "600",
+        func: "subtraction",
+        line: "tax = TAX[status][taxable // 50 * 50]",
+      },
+    },
+    {
+      name: "ss-full-benefits-in-provisional",
+      target: "provisional = income + benefits / 2",
+      replacement: "provisional = income + benefits",
+      expectedError: {
+        id: "OR/single-senior-retired/owner",
+        type: "KeyError",
+        message: "8850",
+        func: "subtraction",
+        line: "tax = TAX[status][taxable // 50 * 50]",
+      },
+    },
+    {
+      name: "ss-50-percent-cap-only",
+      target: "return whole(min(.85 * benefits, .5 * lower + .85 * max(0, provisional - upper)))",
+      replacement: "return whole(min(.5 * benefits, .5 * lower))",
+      expectedError: {
+        id: "OR/single-senior-working-pension/owner",
+        type: "AssertionError",
+        message: "",
+        func: "subtraction",
+        line: "assert agi < 125_000 and (not seniors or joint or agi <= 75_000)",
+        agi: 124_500,
+      },
+    },
+    {
+      name: "ss-omitted-from-agi",
+      target: "agi = income + social_security(income, benefits, joint)",
+      replacement: "agi = income",
+      expectedError: {
+        id: "OR/single-senior-working-pension/owner",
+        type: "AssertionError",
+        message: "",
+        func: "subtraction",
+        line: "assert agi < 125_000 and (not seniors or joint or agi <= 75_000)",
+        agi: 120_000,
+      },
+    },
+    {
+      name: "ss-taxed-by-oregon",
+      target: "base = income - max(standard, itemized + whole(local_paid))",
+      replacement: "base = agi - max(standard, itemized + whole(local_paid))",
+      expectedDiffs: {
+        field: "or-net",
+        profiles: [
+          "single-senior-retired",
+          "mfj-senior-retired",
+          "single-senior-working-pension",
+          "mfj-senior-working",
+        ],
+      },
+    },
+    {
+      name: "kids-unindexed-1000-amount",
+      target: 'result["or-kids"] = 1050 * sum(c["age"] < 6 for c in children) if income <= 27_250 else 0',
+      replacement: 'result["or-kids"] = 1000 * sum(c["age"] < 6 for c in children) if income <= 27_250 else 0',
+      expectedDiffs: {
+        field: "or-kids",
+        profiles: ["hoh-eitc-two-children", "mfj-eitc-two-children"],
+      },
+    },
+    {
+      name: "kids-all-children-not-under-6",
+      target: 'result["or-kids"] = 1050 * sum(c["age"] < 6 for c in children) if income <= 27_250 else 0',
+      replacement: 'result["or-kids"] = 1050 * len(children) if income <= 27_250 else 0',
+      expectedDiffs: {
+        field: "or-kids",
+        profiles: ["hoh-eitc-two-children", "mfj-eitc-two-children"],
+      },
+    },
+    {
+      name: "kids-wrong-income-cutoff",
+      target: 'result["or-kids"] = 1050 * sum(c["age"] < 6 for c in children) if income <= 27_250 else 0',
+      replacement: 'result["or-kids"] = 1050 * sum(c["age"] < 6 for c in children) if income <= 40_000 else 0',
+      expectedDiffs: {
+        field: "or-kids",
+        profiles: ["hoh-child-care"],
+      },
+    },
+  ];
+
+  const worksheetPath = fileURLToPath(new URL("./worksheet.py", import.meta.url));
+  const acceptanceDir = fileURLToPath(new URL("../../../../../scripts/us/acceptance", import.meta.url));
+  const runner = [
+    "import builtins, json, sys, traceback",
+    "from pathlib import Path",
+    "if sys.version_info < (3, 10):",
+    "    _zip = builtins.zip",
+    "    builtins.zip = lambda *args, strict=False: _zip(*args)",
+    "payload = json.load(sys.stdin)",
+    "sys.path.insert(0, payload['acceptanceDir'])",
+    "import worksheet as ws",
+    "path = Path(payload['worksheetPath'])",
+    "src = path.read_text()",
+    "keys = (*ws.KEY, 'year', 'filingUnit', 'county', 'seniorResidence', 'caseFacts', 'charity', 'medical', 'mortgageInterest')",
+    "def eval_source(code):",
+    "    ns = {'__file__': str(path)}",
+    "    exec(compile(code, str(path), 'exec'), ns)",
+    "    out = {}",
+    "    for row in payload['rows']:",
+    "        rid = f\"{row['state']}/{row['profile']}/{row['tenure']}\"",
+    "        facts = {k: row[k] for k in keys if k in row}",
+    "        cells, quantities = ws.common(facts)",
+    "        if facts.get('seniorResidence', {}).get('levies') and facts['tenure'] == 'owner':",
+    "            cells['property'] = None",
+    "        try:",
+    "            cells.update(ns['calculate'](facts, quantities, cells.copy()))",
+    "        except Exception as exc:",
+    "            tb = exc.__traceback__",
+    "            last_frame = None",
+    "            while tb is not None:",
+    "                if tb.tb_frame.f_code.co_filename == str(path):",
+    "                    last_frame = tb.tb_frame",
+    "                tb = tb.tb_next",
+    "            frames = [f for f in traceback.extract_tb(exc.__traceback__) if f.filename == str(path)]",
+    "            last = frames[-1] if frames else None",
+    "            err = {",
+    "                'id': rid,",
+    "                'type': type(exc).__name__,",
+    "                'message': str(exc),",
+    "                'func': last.name if last else '',",
+    "                'line': last.line if last else '',",
+    "            }",
+    "            if last_frame is not None and type(exc).__name__ == 'AssertionError' and 'agi' in last_frame.f_locals:",
+    "                err['agi'] = last_frame.f_locals['agi']",
+    "            return {'error': err}",
+    "        out[rid] = ws.numeric_row(facts, cells)",
+    "    return {'rows': out}",
+    "base_result = eval_source(src)",
+    "assert 'rows' in base_result, base_result",
+    "report = {'baseline': base_result['rows'], 'mutations': {}}",
+    "for m in payload['mutations']:",
+    "    assert src.count(m['target']) == 1, m['name']",
+    "    mutated = src.replace(m['target'], m['replacement'], 1)",
+    "    report['mutations'][m['name']] = eval_source(mutated)",
+    "json.dump(report, sys.stdout)",
+  ].join("\n");
+
+  const payload = JSON.stringify({
+    acceptanceDir,
+    worksheetPath,
+    rows: sampleRows.map(({ input, digest }) => ({ ...input, digest })),
+    mutations,
+  });
+  let replay = spawnSync("python3", ["-B", "-c", runner], { encoding: "utf8", input: payload });
+  if (replay.error && "code" in replay.error && replay.error.code === "EPERM") {
+    replay = spawnSync("/usr/bin/python3", ["-B", "-c", runner], { encoding: "utf8", input: payload });
+  }
+  assert.equal(replay.status, 0, replay.stderr || String(replay.error ?? "python3 failed"));
+  assert.equal(replay.stderr, "");
+  const report = JSON.parse(replay.stdout) as {
+    baseline: Record<string, Row>;
+    mutations: Record<string, { rows?: Record<string, Row>; error?: ExpectedError }>;
+  };
+
+  const checkedFields = [
+    "or-federal-subtraction",
+    "or-exemption",
+    "or-kids",
+    "or-net",
+    "default-or-net",
+    "state-payment",
+  ];
+  for (const sample of sampleRows) {
+    const id = `OR/${sample.input.profile}/${sample.input.tenure}`;
+    const expected = hand.get(id);
+    const actual = report.baseline[id];
+    assert.ok(expected && actual, id);
+    for (const field of checkedFields) assert.equal(actual[field], expected[field], `${id} ${field}`);
+  }
+
+  for (const { name, expectedError, expectedDiffs } of mutations) {
+    const outcome = report.mutations[name];
+    assert.ok(outcome, name);
+    if (expectedError) {
+      assert.equal(outcome.rows, undefined, name);
+      assert.deepEqual(outcome.error, expectedError, name);
+      continue;
+    }
+    assert.ok(expectedDiffs && !outcome.error && outcome.rows, name);
+    const mutatedRows = outcome.rows;
+    const affected = new Set(expectedDiffs.profiles);
+    for (const sample of sampleRows) {
+      const id = `OR/${sample.input.profile}/${sample.input.tenure}`;
+      const row: Row | undefined = mutatedRows[id];
+      const result = sample.result;
+      assert.ok(row && result.incomeTax.status === "complete", `${name} ${id}`);
+      const { stateTaxes } = result.incomeTax.value;
+      const kids = stateTaxes[0].refundableCredits.find(c => c.programId === "or-kids-credit")?.amount ?? 0;
+      const engineValue = expectedDiffs.field === "or-kids" ? kids : stateTaxes[0].netIncomeTax;
+      const compareTarget = () =>
+        assert.equal(engineValue, amount(row, expectedDiffs.field), `${name} ${id} ${expectedDiffs.field}`);
+      const compareNet = () => assert.equal(stateTaxes[0].netIncomeTax, amount(row, "or-net"), `${name} ${id} or-net`);
+      if (affected.has(sample.input.profile)) {
+        assert.throws(compareTarget, assert.AssertionError);
+        if (expectedDiffs.field === "or-kids") assert.throws(compareNet, assert.AssertionError);
+      } else {
+        compareTarget();
+        if (expectedDiffs.field === "or-kids") compareNet();
+      }
+    }
+  }
 });
