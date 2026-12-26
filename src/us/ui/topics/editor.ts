@@ -833,7 +833,7 @@ export function topicEditor(
   }
   function locate(path: string, state: UsScenario["home"], estimate = lastEstimate) {
     const names = boxesFor(path, state, lastScenario.home);
-    const ids = topicNames.flatMap(topic => askedBy(topic, lastScenario, estimate).map(f => f.id));
+    const ids = topicNames.flatMap(topic => askedBy(topic, lastScenario, estimate).flatMap(f => (f.set ? [f.id] : [])));
     return names.map(name => ids.find(id => id === name || baseOf(id) === name)).find(Boolean);
   }
 

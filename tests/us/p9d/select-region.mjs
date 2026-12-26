@@ -3,7 +3,7 @@ import { mkdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { AxeBuilder } from "@axe-core/playwright";
 import { chromium } from "playwright";
-import { card, finishEdits, more } from "../../e2e/helpers/finish-edits.mjs";
+import { card, finishEdits, more, settled } from "../../e2e/helpers/finish-edits.mjs";
 
 const file = new URL("../../../dist/index.html", import.meta.url).href;
 const [owner, family] = JSON.parse(readFileSync(new URL("../p8b/households.json", import.meta.url), "utf8"));
@@ -94,6 +94,17 @@ async function firstVisit(page, width) {
     assert.match(name, /^(?:[−\d]+k? )?[A-Z]{2} · [A-Z].*: (?:−?\$[\d,]+ a year|no total yet\..+)/);
   await fits();
   await axe();
+  if (width < 860) {
+    const tabs = page.locator("#us-cards");
+    await card(page, "home", false);
+    const top = (await tabs.boundingBox()).y;
+    await card(page, "household", false);
+    assert.ok(Math.abs((await tabs.boundingBox()).y - top) < 2, "Short cards keep the tabs in place");
+    const editor = await page.locator("#us-editor").boundingBox();
+    const panel = await page.locator("#us-panel").boundingBox();
+    assert.ok(editor.y + editor.height - panel.y - panel.height < 32, "No empty space inside Household");
+    await page.evaluate(() => scrollTo(0, 0));
+  }
   for (const [id, label] of [
     ["us-age-1", "Age 35"],
     ["us-ssn-1", "Has SSN"],
@@ -176,6 +187,12 @@ async function firstVisit(page, width) {
   await page.keyboard.press("Tab");
   await ready();
   assert.equal(draft().filingUnit.adults.length, 2);
+  if (width === 375) {
+    await keyboard(add("Start over"));
+    await ready();
+    await keyboard(add("Undo start over"));
+    await ready();
+  }
   await page.reload();
   await ready();
   await tabTo(add("Remove spouse"));
@@ -316,6 +333,147 @@ async function firstVisit(page, width) {
     await page.setViewportSize({ width, height: 850 });
   }
   await page.goto("about:blank");
+}
+
+async function restartEntries(page) {
+  await page.goto(file + "#s=1&country=US&year=2026");
+  const snapshot = async () => {
+    await settled(page);
+    return page.evaluate(() => ({
+      link: Array.from(new URLSearchParams(location.hash.slice(1)), ([key, value]) => [
+        key,
+        key === "draft" || key === "topics" ? JSON.parse(value) : value,
+      ]),
+      draft: JSON.parse(localStorage.getItem("taxcmp-us")),
+      benefits: JSON.parse(localStorage.getItem("taxcmp-us-benefits"))?.benefits,
+      linked: JSON.parse(localStorage.getItem("taxcmp-us-benefits"))?.link === location.hash,
+      joining: document.getElementById("us-joining").textContent,
+      notices: Array.from(document.querySelectorAll(".us-half"), el => el.textContent),
+      totals: Array.from(document.querySelectorAll("#us-home-total,#us-away-total"), el => el.textContent),
+    }));
+  };
+  async function roundTrip(entries) {
+    const before = await snapshot();
+    const url = page.url();
+    assert.ok(before.linked);
+    await page.click("#us-restart");
+    await settled(page);
+    assert.equal(await page.textContent("#us-restart"), "Undo start over");
+    assert.equal(await page.locator(".us-half").count(), 0);
+    await page.click("#us-restart");
+    for (const reload of [false, true]) {
+      if (reload) await page.reload();
+      assert.deepEqual(await snapshot(), before);
+      if (!reload) assert.equal(page.url(), url);
+      for (const [id, value] of Object.entries(entries)) assert.equal(await page.inputValue(`#us-${id}`), value);
+    }
+  }
+  await settled(page);
+  await card(page, "retirement", false);
+  const taxable = "topic-socialSecurityTaxable-1";
+  await page.fill(`#us-${taxable}`, "3200");
+  assert.match(await page.textContent(".us-half"), /\$3,200/);
+  await roundTrip({ [taxable]: "3,200" });
+  await page.getByRole("button", { name: "+ Spouse", exact: true }).click();
+  await page.fill("#us-wages-2", "48000");
+  await roundTrip({ "wages-2": "48,000", "age-2": "" });
+  await page.fill("#us-age-2", "37");
+  await card(page, "retirement", false);
+  await page.fill("#us-topic-socialSecurityTaxable-2", "4100");
+  assert.equal(await page.locator(".us-half").count(), 2);
+  await roundTrip({ [taxable]: "3,200", "topic-socialSecurityTaxable-2": "4,100" });
+  await page.getByRole("button", { name: "+ Child", exact: true }).click();
+  await roundTrip({ "dependent-age-1": "" });
+  // A refused edit locks Start over. Leaving a valid box by clicking Start over finishes it first.
+  const age = page.locator("#us-dependent-age-1");
+  await age.fill("300");
+  assert.ok(await page.isDisabled("#us-restart"));
+  await page.reload();
+  await settled(page);
+  assert.equal(await age.inputValue(), "300");
+  assert.ok(await page.isDisabled("#us-restart"));
+  await page.click("#us-undo");
+  await age.typeOnly("5");
+  await page.click("#us-restart");
+  await settled(page);
+  await page.click("#us-restart");
+  for (const reload of [false, true]) {
+    if (reload) await page.reload();
+    const { draft, notices } = await snapshot();
+    assert.equal(draft.scenario.filingUnit.dependents[0].age, 5);
+    assert.equal(notices.length, 2);
+  }
+}
+
+// Keep a missing answer reproducible even after the calculator fills today's gaps (#1238).
+async function missingAnswers(page) {
+  await page.addInitScript(() => {
+    const send = Worker.prototype.postMessage;
+    Worker.prototype.postMessage = function (message, ...args) {
+      const receive = this.onmessage;
+      this.onmessage = event => {
+        for (const state of event.data.answer.states) {
+          const paths = { "US-CA": ["annualPropertyBill"], "US-TX": ["unknownAnswer", "gallons"] }[state.jurisdiction];
+          if (paths)
+            Object.assign(state, {
+              status: "blank",
+              netTax: null,
+              canOrder: false,
+              questions: paths.map(path => ({ path, reason: "Enter an answer." })),
+            });
+        }
+        receive.call(this, event);
+      };
+      return send.call(this, message, ...args);
+    };
+  });
+  await page.goto(file + "#s=1&country=US&year=2026");
+  await settled(page);
+  const needs = page.locator("#us-needs");
+  const reason = "Texas has no total for this household yet.";
+  assert.equal(await needs.locator("p").last().textContent(), reason);
+  assert.equal(await page.getAttribute('#us-region-plot [data-state="US-TX"]', "data-tip"), reason);
+  assert.ok((await page.textContent("#us-breakdown-view")).includes(reason));
+  assert.equal(await needs.locator("button").count(), 1);
+  await needs.getByRole("button", { name: "Answer it" }).click();
+  assert.ok(await page.locator("#us-topic-annualPropertyBill").evaluate(el => el === document.activeElement));
+}
+
+async function comparedDefaults(page) {
+  await page.goto(file + "#s=1&country=US&year=2026");
+  await settled(page);
+  await card(page, "spending");
+  await page.fill("#us-topic-combinedSalesPercent", "0");
+  for (const code of Object.values(groups).join(" ").split(" ")) {
+    if (code === "DC") continue;
+    if (code === "CA") {
+      await page.selectOption("#us-home", "US-TX");
+      await settled(page);
+    }
+    await page.selectOption("#us-destination", `US-${code}`);
+    await settled(page);
+    const name = await page.locator("#us-destination option:checked").textContent();
+    const section = page.locator(`#us-assumed-list section[data-state="${name}"]`);
+    const expected = [];
+    for (const [id, label] of [
+      ["sales", "Sales tax"],
+      ["county-income", "County income tax"],
+      ["city-income", code === "WV" ? "City service fee" : "City income tax"],
+    ]) {
+      const text = await page.textContent(`#us-local-away [data-line="${id}"]`);
+      const amount = text.match(/^−?\$[\d,]+/)[0];
+      if (amount === "$0") continue;
+      const value = id === "sales" ? text.match(/[\d.]+%/)[0] : amount;
+      expected.push(`${label} (home only) ${value}`);
+    }
+    const rows = await section.locator("li > div").allTextContents();
+    assert.deepEqual(
+      rows.filter(text => /^(Sales tax|County income tax|City income tax|City service fee) /.test(text)),
+      expected,
+      code,
+    );
+    if (expected.length) assert.ok((await section.textContent()).includes(`with ${name} as your home state`));
+  }
 }
 
 // A burst can outrun a worker reply. Compare against the actions, never against the last rendered box.
@@ -782,6 +940,12 @@ try {
   const upgradePage = await browser.newPage({ offline: true });
   await checkLocalDraftUpgrade(upgradePage);
   await upgradePage.close();
+  for (const check of [restartEntries, missingAnswers, comparedDefaults]) {
+    const page = await browser.newPage({ offline: true });
+    finishEdits(page);
+    await check(page);
+    await page.close();
+  }
   for (const width of [375, 430, 1280]) {
     for (const theme of ["light", "dark"]) {
       const context = await browser.newContext({

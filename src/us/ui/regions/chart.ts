@@ -7,7 +7,6 @@ import { $, must, qs } from "../../../ui/dom.ts";
 import type { Jurisdiction } from "../../contracts/values.ts";
 import type { StateResult, UsLine } from "../../results.ts";
 import { shell } from "../shell.ts";
-import { needOf } from "../topics/cards.ts";
 import type { Region } from "../topics/view.ts";
 import css from "./regions.css" with { type: "text" };
 
@@ -53,9 +52,7 @@ export function whyNone(state: StateResult) {
   if (state.status === "withheld")
     return `We’re still checking our ${name === "District of Columbia" ? "DC" : name} numbers, so there’s no total yet.`;
   if (state.status === "complete") return "";
-  const [first, ...more] = state.questions;
-  const need = first ? needOf(first.path, first.reason) : "one more answer";
-  return `${name} needs ${need}${more.length ? `, and ${more.length} more ${more.length === 1 ? "answer" : "answers"}` : ""}.`;
+  return `${name} has no total for this household yet.`;
 }
 
 export function stateChart(root: HTMLElement, pin: HTMLElement, choose: (state: Jurisdiction) => void) {

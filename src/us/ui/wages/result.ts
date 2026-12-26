@@ -129,25 +129,17 @@ export function showTotals(
     total.classList.toggle("is-none", state?.status !== "complete");
     if (!state || state.status === "complete") continue;
     const line = element("p");
-    const boxes = [...new Set(state.questions.map(q => find(q.path, state.jurisdiction)))].filter(
-      id => id !== undefined,
-    );
-    line.append(
-      state.questions.length > 1 && state.status === "blank"
-        ? `${jurisdictionNames[state.jurisdiction]} needs ${new Intl.ListFormat("en-US").format([...new Set(state.questions.map(q => needOf(q.path, q.reason)))].slice(0, 3))}.`
-        : whyNone(state),
-    );
-    if (state.status === "blank" && boxes.length)
+    const boxes = state.questions.flatMap(q => {
+      const id = find(q.path, state.jurisdiction);
+      return id ? [{ id, need: needOf(q.path, q.reason) }] : [];
+    });
+    if (state.status === "blank" && boxes.length) {
+      const questions = [...new Set(boxes.map(box => box.need))].slice(0, 3);
       line.append(
-        " ",
-        link("Answer it", () => go(boxes[0])),
+        `${jurisdictionNames[state.jurisdiction]} needs ${new Intl.ListFormat("en-US").format(questions)}. `,
+        link("Answer it", () => go(boxes[0].id)),
       );
-    else if (
-      state.status === "blank" &&
-      state.jurisdiction !== scenario.home &&
-      !line.textContent?.includes("can’t ask")
-    )
-      line.append(` That can only be answered with ${jurisdictionNames[state.jurisdiction]} as your home state.`);
+    } else line.append(whyNone(state));
     needs.append(line);
   }
   const [home, other] = pair.map(({ state }) => (state?.status === "complete" ? state : undefined));
@@ -334,6 +326,7 @@ export function showAssumed(
     parent.append(element("p", value, "us-note"), line);
   }
   const states = typicalStates(results);
+  const homeRates: [string, string][] = [];
   if (states)
     list.append(
       element(
@@ -356,10 +349,28 @@ export function showAssumed(
         label: answer.label.replace(` (${name})`, "").replace(` for ${name}`, ""),
       })),
     ];
+    // A household calculation can replace the benchmark rate. Show the charge in this column.
+    if (column.status === "available") {
+      for (const [key, id, label] of [
+        ["combinedSalesPercent", "sales", "Sales tax"],
+        ["countyEffectivePercentOfGross", "county-income", "County income tax"],
+        ["cityEffectivePercentOfGross", "city-income", state === "US-WV" ? "City service fee" : "City income tax"],
+      ] as const) {
+        const amount = column.tax.lines.find(line => line.id === id)?.amount;
+        if (!amount) continue;
+        const rate = column.inputs[key];
+        const value = id === "sales" && rate.status === "available" ? `${quantity.format(rate.value)}%` : usd(amount);
+        const control = `us-topic-${key}`;
+        if (state !== scenario.home) answers.push({ id: "", label, value, where: "home" });
+        else if (names.has(control) && scenario.homeOverrides?.[key] === undefined)
+          homeRates.push([control, `${label} ${value}`]);
+      }
+    }
+    for (const answer of answers) if (answer.where === "home") answer.label += " (home only)";
     const reasons = new Set(answers.filter(({ id }) => !onPage(id)).map(({ where }) => where));
     const why = [
-      reasons.has("bill") && `Enter your property tax bill in ${name} to change the ones that aren’t links.`,
-      reasons.has("home") && `Some can only be changed with ${name} as your home state.`,
+      reasons.has("bill") && `Enter your property tax bill in ${name} to change the answers about that bill.`,
+      reasons.has("home") && `Change “home only” answers with ${name} as your home state.`,
       reasons.has("nowhere") && "This page can’t ask about some of these yet.",
     ].filter(text => text !== false);
     if (answers.length) groups.push({ name, answers, note: why.join(" ") });
@@ -411,29 +422,7 @@ export function showAssumed(
     }
     factsFor(joint ? (i ? "Your spouse" : "You") : "", answers);
   }
-  // Only the home column has editable local rates. A household calculation can replace the
-  // benchmark rate, so show the actual estimated charge for local income taxes.
-  const home = estimate.home;
-  if (home.status === "available") {
-    const local: [string, string][] = [];
-    for (const [key, id, label] of [
-      ["combinedSalesPercent", "sales", "Sales tax"],
-      ["countyEffectivePercentOfGross", "county-income", "County income tax"],
-      [
-        "cityEffectivePercentOfGross",
-        "city-income",
-        scenario.home === "US-WV" ? "City service fee" : "City income tax",
-      ],
-    ] as const) {
-      const control = `us-topic-${key}`;
-      const amount = home.tax.lines.find(line => line.id === id)?.amount;
-      if (!amount || !names.has(control) || scenario.homeOverrides?.[key] !== undefined) continue;
-      const rate = home.inputs[key];
-      const value = id === "sales" && rate.status === "available" ? `${quantity.format(rate.value)}%` : usd(amount);
-      local.push([control, `${label} ${value}`]);
-    }
-    factsFor(jurisdictionNames[scenario.home], local);
-  }
+  factsFor(jurisdictionNames[scenario.home], homeRates);
   const people = scenario.filingUnit.dependents.flatMap((child, i): Assumed[] => {
     const n = i + 1;
     const common: [string, string][] = [

@@ -7,6 +7,9 @@
 .us-pay-card {
   grid-area: pay;
 }
+.us-editor-wrap {
+  display: contents;
+}
 .us-editor {
   grid-area: editor;
 }
@@ -762,8 +765,8 @@ html:has(#us-unfinished) {
 
 @media (max-width: 859px) {
   /* Room to bring a short card to the top, under the bar with the totals. */
-  .us-editor {
-    align-content: start;
+  .us-editor-wrap {
+    display: block;
     min-height: calc(100dvh - 104px);
   }
   /* Pay, then the results, then the rest of the household. */

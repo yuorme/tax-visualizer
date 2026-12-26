@@ -112,7 +112,7 @@ export function wageEditor(
       <section id="us-breakdown-view" aria-label="Tax by type" hidden></section>
       <section id="us-pair" aria-labelledby="us-pair-title" hidden></section>
     </section>
-    <section class="control us-editor" id="us-editor" aria-label="Your household in detail">
+    <div class="us-editor-wrap"><section class="control us-editor" id="us-editor" aria-label="Your household in detail">
       <fieldset class="tabbar" id="us-cards" aria-label="What to edit">${cardNames
         .map(
           name =>
@@ -124,7 +124,7 @@ export function wageEditor(
       <div data-panel="children"><div id="us-dependents"></div>
         <button type="button" class="linkbtn" id="us-add-child"></button></div>
       <section id="us-topics" aria-labelledby="us-panel-title"></section></div>
-    </section></div>
+    </section></div></div>
     <button type="button" id="us-pin"></button>`;
   const form = $<HTMLFormElement>("us-form");
   const errorMessage = document.createElement("p");
@@ -213,7 +213,7 @@ export function wageEditor(
   let unwritten: ReturnType<typeof acceptDraft> | undefined;
   let defaults: Set<string>;
   /** Everything that Undo goes back to, with the link it was written to. Missing until a household is accepted. */
-  let finished: { hash: string; defaults: string[]; view: TopicView } | undefined;
+  let finished: (ReturnType<typeof acceptDraft> & { defaults: string[]; view: TopicView }) | undefined;
   const acceptedLink = () => finished?.hash;
   /** The link of the household that the calculator was last asked for, and its reply while the page shows it. */
   let asked: string | undefined;
@@ -617,7 +617,7 @@ export function wageEditor(
       base = unwritten.draft.scenario;
       if (topics.defaultTenure) defaults.add("tenure");
       else defaults.delete("tenure");
-      finished = { hash: unwritten.hash, defaults: [...defaults], view };
+      finished = { ...unwritten, defaults: [...defaults], view };
       unfinished = false;
       saved = savedEntries(base);
       roster.retired = retired;
@@ -793,8 +793,9 @@ export function wageEditor(
   /** Lock the page until the calculator replies, unless this work belongs to another household. */
   function expect(work: Unfinished | undefined) {
     if (!work || !finished || !sameLink(work.link, finished.hash)) return;
-    // People whose boxes are blank need nothing from the calculator.
-    if (!work.edits.length && !work.typed && !work.topics) return resume(work);
+    // Even a blank new row rechecks benefits set aside for the other people.
+    if (!work.edits.length && !work.typed && !work.topics && !Object.keys(topics.halfBenefits).length)
+      return resume(work);
     waiting = work;
     keepUnfinished(work);
     note(undefined, () => $("us-pay-card"), true);
@@ -1088,7 +1089,7 @@ export function wageEditor(
 
   const restart = $("us-restart");
   let previous:
-    | { draft: WageDraft; work?: Unfinished; benefits: typeof topics.halfBenefits; head: boolean }
+    | { draft: WageDraft; hash: string; work?: Unfinished; benefits: typeof topics.halfBenefits; head: boolean }
     | undefined;
   function forgetRestart() {
     previous = undefined;
@@ -1097,21 +1098,16 @@ export function wageEditor(
   function startOver() {
     flushPay();
     if (previous) {
-      const { draft, work, benefits, head } = previous;
-      const hash = wageHash(draft);
+      const { draft, hash, work, benefits, head } = previous;
       forgetRestart();
       keepUnfinished(work);
       keepBenefits(hash, benefits);
       rememberHead(hash, head);
-      restore(draft);
+      restore(draft, hash);
     } else {
       const before = finished && {
-        draft: {
-          scenario: base,
-          defaults: finished.defaults,
-          view: finished.view,
-          ...(roster.retired && { retired: roster.retired }),
-        },
+        draft: finished.draft,
+        hash: finished.hash,
         work: readUnfinished(),
         benefits: topics.halfBenefits,
         head: statusAlone === "head-of-household",
@@ -1127,7 +1123,7 @@ export function wageEditor(
     restart.focus();
   }
   restart.onclick = startOver;
-  function restore(draft: WageDraft) {
+  function restore(draft: WageDraft, acceptedHash?: string) {
     forgetRestart();
     boxes.discard();
     entered.clear();
@@ -1137,12 +1133,13 @@ export function wageEditor(
     finished = asked = shown = undefined;
     unfinished = false;
     guard.release();
-    base = openedScenario(draft.scenario);
+    // Undo already has the accepted draft. Parsing it again can reorder the fields in its link.
+    base = acceptedHash ? draft.scenario : openedScenario(draft.scenario);
     saved = savedEntries(base);
     roster = rosterOf(base.filingUnit, draft.retired);
     statusAlone =
       base.filingUnit.filingStatus === "head-of-household" ||
-      (base.filingUnit.filingStatus === married && (wasHead(location.hash) || wasHead(wageHash(draft))))
+      (base.filingUnit.filingStatus === married && (wasHead(location.hash) || wasHead(acceptedHash ?? wageHash(draft))))
         ? "head-of-household"
         : "single";
     defaults = new Set(draft.defaults);
