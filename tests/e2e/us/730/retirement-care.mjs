@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import AxeBuilder from "@axe-core/playwright";
 import { chromium } from "playwright";
-import { finishEdits } from "../../helpers/finish-edits.mjs";
+import { card, cardsByTopic, finishEdits, more, removeChild } from "../../helpers/finish-edits.mjs";
 
 const file = new URL("../../../../dist/index.html", import.meta.url).href;
 
@@ -80,18 +80,19 @@ const txMfjCare = baseScenario("US-TX", {
 });
 
 async function exercise(page, width, theme) {
+  page.setDefaultTimeout(5000);
   const field = id => page.locator(`#us-topic-${id}`);
   const origin = id => field(`${id}-origin`).textContent();
   const hash = () => new URLSearchParams(new URL(page.url()).hash.slice(1));
   const draft = () => JSON.parse(hash().get("draft"));
-  const settled = () => page.locator("#us-estimate .us-total").waitFor();
-  const total = () => page.locator("#us-estimate .us-total").textContent();
+  const settled = () => page.locator("#us-results:not([data-busy]) #us-home-total:not(:empty)").waitFor();
+  const total = () => page.locator("#us-results:not([data-busy]) #us-home-total:not(:empty)").textContent();
   const topic = async name => {
-    await page.selectOption("#us-topic", name);
+    await card(page, cardsByTopic[name]);
     await settled();
   };
   const level = async name => {
-    await page.selectOption("#us-level", name);
+    await more(page, name === "Advanced");
     await settled();
   };
   const open = async scenario => {
@@ -119,8 +120,15 @@ async function exercise(page, width, theme) {
       `Viewport overflow at ${width}px ${theme} (${label}): scrollWidth=${overflow.scrollWidth}, innerWidth=${overflow.innerWidth}, clipped=${overflow.clipped}`,
     );
   };
+  const row = id => page.locator(".us-topic-row", { has: field(id) });
+  const reset = id => row(id).locator(".linkbtn:visible");
   const checkTip = async (buttonName, pattern) => {
-    await page.getByRole("button", { name: buttonName, exact: true }).focus();
+    // Keep a previous click from hovering a second icon when keyboard focus scrolls the form.
+    await page.mouse.move(0, 0);
+    await (buttonName.startsWith("About")
+      ? page.getByRole("button", { name: buttonName, exact: true })
+      : row(buttonName).locator(".info")
+    ).focus();
     assert.match(await page.locator("#tip").textContent(), pattern, buttonName);
     await page.keyboard.press("Escape");
   };
@@ -131,9 +139,11 @@ async function exercise(page, width, theme) {
     assert.equal(saved, page.url());
     const before = draft();
     const view = hash().get("topics");
+    const selected = await page.locator("#us-cards [aria-expanded=true]").getAttribute("data-card");
     await page.goto("about:blank");
     await page.goto(saved);
     await settled();
+    if (selected) await card(page, selected);
     assert.deepEqual(draft(), before);
     assert.equal(hash().get("topics"), view);
     return before;
@@ -143,22 +153,22 @@ async function exercise(page, width, theme) {
   await open(ndSenior);
   assert.equal(await total(), "$0");
   await topic("Retirement");
-  assert.equal(await field("annualQualifyingPension-1").textContent(), "0");
-  assert.equal(await origin("annualQualifyingPension-1"), "Default");
-  assert.equal(await field("socialSecurityGross-1").textContent(), "0");
-  assert.equal(await origin("socialSecurityGross-1"), "Default");
+  assert.equal(await field("annualQualifyingPension-1").getAttribute("placeholder"), "0");
+  assert.equal(await origin("annualQualifyingPension-1"), "Assumed");
+  assert.equal(await field("socialSecurityGross-1").getAttribute("placeholder"), "0");
+  assert.equal(await origin("socialSecurityGross-1"), "Assumed");
   await fits("retirement-basic");
 
   await level("Advanced");
-  await checkTip("About earner 1 annual qualifying pension (usd)", /qualified retirement payments/i);
-  await checkTip("About earner 1 gross social security benefits (usd)", /this recipient's own.*SSA-1099/i);
-  await checkTip("About earner 1 taxable social security benefits (usd)", /split the joint line 6b/i);
-  await checkTip("About earner 1 nontaxable social security benefits (usd)", /Schedule R line 13a/i);
+  await checkTip("annualQualifyingPension-1", /qualified retirement payments/i);
+  await checkTip("socialSecurityGross-1", /this recipient's own.*SSA-1099/i);
+  await checkTip("socialSecurityTaxable-1", /split the joint line 6b/i);
+  await checkTip("socialSecurityNontaxable-1", /Schedule R line 13a/i);
 
   await field("annualQualifyingPension-1").fill("-5");
   assert.match(await page.locator("#us-form-error").textContent(), /nonnegative/i);
   assert.equal(await page.locator("#us-unfinished").count(), 1);
-  assert.equal(await page.locator("#us-estimate .us-total").count(), 1);
+  assert.equal(await page.locator("#us-results:not([data-busy]) #us-home-total:not(:empty)").count(), 1);
 
   await fill("annualQualifyingPension-1", "29999.60");
   assert.equal(draft().filingUnit.adults[0].annualQualifyingPension, 30000);
@@ -170,28 +180,38 @@ async function exercise(page, width, theme) {
   await fill("socialSecurityGross-1", "24000");
   assert.deepEqual(draft().filingUnit.adults[0].unfiledSocialSecurity, { gross: 24000 });
   assert.equal(await total(), "$1,813");
-  assert.equal(await origin("socialSecurityTaxable-1"), "Default");
-  assert.match(await page.locator("#us-estimate").textContent(), /federal worksheet/i);
-  assert.match(await page.locator("#us-estimate").textContent(), /no repayments/i);
+  assert.equal(await origin("socialSecurityTaxable-1"), "Assumed");
+  assert.match(await page.locator("#us-assumed-list").textContent(), /federal worksheet/i);
+  assert.match(await page.locator("#us-assumed-list").textContent(), /no repayments/i);
 
+  // Changing gross alone reruns the worksheet. At $48,000 provisional income it taxes $4,500 + 85% of $14,000.
+  await fill("socialSecurityGross-1", "36000");
+  const worksheet = page.locator('#us-assumed-list [data-control="us-topic-socialSecurityTaxable-1"]').first();
+  assert.match(await worksheet.textContent(), /\$16,400 .*federal worksheet/i);
+  assert.match(await page.textContent('[data-card="retirement"]'), /\$36,000 Social Security/);
+  await fill("socialSecurityGross-1", "24000");
+  assert.match(await worksheet.textContent(), /\$11,300 .*federal worksheet/i);
   await fill("socialSecurityTaxable-1", "11300");
-  assert.deepEqual(draft().filingUnit.adults[0].socialSecurityBenefits, { gross: 24000, taxable: 11300 });
+  // The page now fills the difference until a repayment is entered.
+  assert.deepEqual(draft().filingUnit.adults[0].socialSecurityBenefits, {
+    gross: 24000,
+    taxable: 11300,
+    nontaxable: 24000 - 11300,
+  });
   assert.equal(await total(), "$1,813");
   assert.equal(await origin("socialSecurityGross-1"), "User-entered");
   assert.equal(await origin("socialSecurityTaxable-1"), "User-entered");
-  assert.equal(await origin("socialSecurityNontaxable-1"), "Default");
+  assert.equal(await field("socialSecurityNontaxable-1").inputValue(), "12,700");
 
-  // The Social Security statement has ONE statement-level Clear (no separate Clear button on taxable).
-  assert.equal(
-    await page
-      .getByRole("button", { name: "Clear earner 1 taxable social security benefits (usd)", exact: true })
-      .count(),
-    0,
-  );
+  // Required gross/taxable pair has ONE statement-level Clear (no separate Clear button on taxable).
+  assert.equal(await reset("socialSecurityTaxable-1").count(), 0);
 
   // Taxable + nontaxable > gross is rejected.
   await field("socialSecurityNontaxable-1").fill("13000");
-  assert.match(await page.locator("#us-form-error").textContent(), /cannot exceed gross/i);
+  assert.match(
+    await page.locator("#us-form-error").textContent(),
+    /^The taxed part can’t be more than the yearly benefit\.$/,
+  );
   assert.equal(await page.locator("#us-unfinished").count(), 1);
 
   await fill("socialSecurityNontaxable-1", "12700");
@@ -214,8 +234,8 @@ async function exercise(page, width, theme) {
   assert.equal(await origin("annualQualifyingPension-1"), "User-entered");
   assert.equal(await origin("socialSecurityGross-1"), "User-entered");
   assert.equal(await total(), "$1,813");
-  await page.getByRole("button", { name: "Show earner 1 annual qualifying pension (usd)", exact: true }).click();
-  assert.equal(await page.inputValue("#us-level"), "Advanced");
+  await more(page);
+  await page.locator('label[for="us-topic-annualQualifyingPension-1"]').click();
   assert.equal(await field("annualQualifyingPension-1").evaluate(el => el === document.activeElement), true);
 
   // Share link round-trip preserves pension and Social Security.
@@ -229,23 +249,21 @@ async function exercise(page, width, theme) {
   assert.equal(await total(), "$1,813");
 
   // Clear nontaxable only, then clear entire SS statement cleanly without error or disabling Copy Link, then clear pension.
-  await page
-    .getByRole("button", { name: "Clear earner 1 nontaxable social security benefits (usd)", exact: true })
-    .click();
+  await reset("socialSecurityNontaxable-1").click();
   await settled();
   assert.deepEqual(draft().filingUnit.adults[0].socialSecurityBenefits, { gross: 24000, taxable: 11300 });
-  assert.equal(await origin("socialSecurityNontaxable-1"), "Default");
+  assert.equal(await origin("socialSecurityNontaxable-1"), "Assumed");
 
-  await page.getByRole("button", { name: "Clear earner 1 social security benefits", exact: true }).click();
+  await reset("socialSecurityGross-1").click();
   await settled();
   assert.equal(draft().filingUnit.adults[0].socialSecurityBenefits, undefined);
-  assert.equal(await origin("socialSecurityGross-1"), "Default");
-  assert.equal(await origin("socialSecurityTaxable-1"), "Default");
+  assert.equal(await origin("socialSecurityGross-1"), "Assumed");
+  assert.equal(await origin("socialSecurityTaxable-1"), "Assumed");
   assert.equal(await page.locator("#us-form-error").count(), 0);
   assert.equal(await page.locator("#copy-link").isDisabled(), false);
   assert.equal(await total(), "$588");
 
-  await page.getByRole("button", { name: "Clear earner 1 annual qualifying pension (usd)", exact: true }).click();
+  await reset("annualQualifyingPension-1").click();
   await settled();
   assert.equal(draft().filingUnit.adults[0].annualQualifyingPension, undefined);
   assert.equal(await total(), "$0");
@@ -258,7 +276,7 @@ async function exercise(page, width, theme) {
   await topic("Retirement");
   await level("Advanced");
   assert.equal(await total(), "$588");
-  await page.getByRole("button", { name: "Clear earner 1 annual qualifying pension (usd)", exact: true }).click();
+  await reset("annualQualifyingPension-1").click();
   await settled();
   assert.equal(draft().filingUnit.adults[0].annualQualifyingPension, undefined);
   assert.equal(draft().filingUnit.adults[0].ohRetirementIncome, undefined);
@@ -274,10 +292,10 @@ async function exercise(page, width, theme) {
   await open(workingSenior);
   await topic("Retirement");
   await level("Advanced");
-  assert.equal(await page.locator("#us-estimate h3").first().textContent(), "Estimated yearly tax");
+
   assert.equal(await total(), "$30,069");
-  assert.match(await page.locator("#us-estimate").textContent(), /No qualifying exclusions assumed/);
-  await checkTip("About earner 1 nd pension exclusions", /launch example assumes an ordinary private pension/);
+  assert.match(await page.locator("#us-assumed-list").textContent(), /No qualifying exclusions/);
+  await checkTip("ndPensionExclusions-1", /Choose No qualifying exclusions for an ordinary private pension/);
   await field("ndPensionExclusions-1").selectOption("none");
   await settled();
   assert.deepEqual(draft().filingUnit.adults[0].ndPensionExclusions, {});
@@ -317,25 +335,41 @@ async function exercise(page, width, theme) {
     military: 8000,
     peaceOfficer: 2000,
   });
-  assert.equal(await field("ndPension-military-1").inputValue(), "8000");
+  assert.equal(await field("ndPension-military-1").inputValue(), "8,000");
   await field("ndPensionExclusions-1").selectOption("");
   await settled();
   assert.equal(draft().filingUnit.adults[0].ndPensionExclusions, undefined);
-  assert.equal(await page.locator("#us-estimate h3").first().textContent(), "Estimated yearly tax");
+
   assert.equal(await total(), "$30,069");
-  assert.match(await page.locator("#us-estimate").textContent(), /No qualifying exclusions assumed/);
+  assert.match(await page.locator("#us-assumed-list").textContent(), /No qualifying exclusions/);
 
   // 2. MFJ ND senior couple (Sol's case): $30k gross each, $40k combined pension -> rejects double-counted $28,100, split -> $2,063.
   await open(ndSeniorCouple);
   await topic("Retirement");
   await level("Advanced");
+  // Taxable-only entries are held outside the link. Both the amount and the set of people can change.
+  await fill("socialSecurityTaxable-1", "1000");
+  await fill("socialSecurityTaxable-1", "2000");
+  await fill("socialSecurityTaxable-2", "3000");
+  const notices = page.locator("#us-needs .us-half");
+  assert.equal(await notices.count(), 2);
+  assert.match(await notices.nth(0).textContent(), /Your Social Security.*\$2,000/);
+  assert.match(await notices.nth(1).textContent(), /spouse’s Social Security.*\$3,000/);
+  await fill("socialSecurityTaxable-1", "");
+  assert.equal(await notices.count(), 1);
+  assert.match(await notices.textContent(), /spouse’s Social Security.*\$3,000/);
+  await fill("socialSecurityTaxable-2", "");
+  assert.equal(await notices.count(), 0);
   await fill("annualQualifyingPension-1", "25000");
   await fill("annualQualifyingPension-2", "15000");
   await field("socialSecurityGross-1").fill("30000");
   await field("socialSecurityGross-2").fill("30000");
   await field("socialSecurityTaxable-1").fill("28100");
   await field("socialSecurityTaxable-2").fill("28100");
-  assert.match(await page.locator("#us-form-error").textContent(), /85%/);
+  assert.match(
+    await page.locator("#us-form-error").textContent(),
+    /^The taxed part can’t be more than \$51,000\.00 for the two of you\.$/,
+  );
   assert.equal(await page.locator("#us-unfinished").count(), 1);
 
   await field("socialSecurityTaxable-1").fill("14050");
@@ -352,7 +386,7 @@ async function exercise(page, width, theme) {
   await settled();
   await fill("care-expenses-1", "3000");
   assert.equal(await total(), "$6,077");
-  await checkTip("About excluded employer dependent care benefits", /IRC §129/i);
+  await checkTip("About a dependent care account at work", /IRC §129/i);
   await fill("care-excluded", "5000");
   assert.equal(draft().filingUnit.dependentCare.excludedDependentCareBenefits, 5000);
   assert.equal(await origin("care-excluded"), "User-entered");
@@ -360,12 +394,12 @@ async function exercise(page, width, theme) {
   await fits("care-advanced-excluded");
 
   await level("Basic");
-  assert.match(await field("care-excluded-summary").textContent(), /\$5,000\/year/);
-  assert.equal(await origin("care-excluded-summary"), "User-entered");
-  await page.getByRole("button", { name: "Show excluded employer dependent care benefits", exact: true }).click();
-  assert.equal(await page.inputValue("#us-level"), "Advanced");
+  assert.equal(await field("care-excluded").inputValue(), "5,000");
+  assert.equal(await origin("care-excluded"), "User-entered");
+  await more(page);
+  await page.locator('label[for="us-topic-care-excluded"]').click();
   assert.equal(await field("care-excluded").evaluate(el => el === document.activeElement), true);
-  await page.getByRole("button", { name: "Clear excluded employer dependent care benefits", exact: true }).click();
+  await page.getByRole("button", { name: "Reset the dependent care account at work", exact: true }).click();
   await settled();
   assert.equal(draft().filingUnit.dependentCare.excludedDependentCareBenefits, undefined);
   assert.equal(await total(), "$6,077");
@@ -374,22 +408,22 @@ async function exercise(page, width, theme) {
   await open(txHohCare);
   assert.equal(await total(), "$6,341");
   await topic("Dependent care");
-  assert.equal(await field("dependentCare").textContent(), "None");
-  assert.equal(await origin("dependentCare"), "Default");
-  await checkTip("About dependent care", /under age 13.*Form 2441/i);
+  assert.equal(await origin("dependentCare"), "None");
+  assert.equal(draft().filingUnit.dependentCare, undefined);
+  await checkTip("About care costs", /under age 13.*Form 2441/i);
   await fits("care-basic-empty");
 
   await level("Advanced");
-  await checkTip("About dependent care claim", /Form 2441/i);
+  await checkTip("About care costs", /Form 2441/i);
   await field("care-add").click();
   await settled();
   assert.equal(await field("care-person-1").inputValue(), "dependent-1");
   assert.equal(await field("care-age-1").inputValue(), "4");
   assert.equal(await field("care-expenses-1").inputValue(), "0");
-  await checkTip("About care person 1 selection", /qualifying person/i);
-  await checkTip("About care person 1 age during care", /year-end age/i);
-  await checkTip("About care person 1 annual net care expenses", /work-related/i);
-  await checkTip("About care person 1 incapable of self-care", /age 13 or older/i);
+  await checkTip("About who was cared for, person 1", /children.*support.*spouse/i);
+  await checkTip("About their age when cared for, person 1", /age you entered above.*year younger/i);
+  await checkTip("About care costs, person 1", /paid so that you could work/i);
+  await checkTip("About not being able to look after themselves, person 1", /aged 13 or over/i);
 
   // Validation: out-of-range ageAtCare (committed on change/blur) and negative netExpenses are rejected.
   await field("care-age-1").fill("2");
@@ -401,7 +435,10 @@ async function exercise(page, width, theme) {
   await settled();
 
   await field("care-expenses-1").fill("-10");
-  assert.match(await page.locator("#us-form-error").textContent(), /nonnegative/i);
+  assert.equal(
+    await page.locator("#us-form-error").textContent(),
+    "Enter what the care cost for the year, or remove it.",
+  );
   assert.equal(await page.locator("#us-unfinished").count(), 1);
 
   await fill("care-expenses-1", "6000");
@@ -416,14 +453,15 @@ async function exercise(page, width, theme) {
     assert.deepEqual(axe.violations, [], `Axe violations on Dependent care Advanced (${width}px ${theme})`);
   }
 
-  // Basic shows summary and Show button; total stays $5,291.
+  // The entered care remains when the less common questions close.
   await level("Basic");
-  assert.match(await field("care-summary-1").textContent(), /Age at care 4 · \$6,000\/year/);
-  assert.equal(await origin("care-summary-1"), "User-entered");
+  assert.equal(await field("care-age-1").inputValue(), "4");
+  assert.equal(await field("care-expenses-1").inputValue(), "6,000");
+  assert.equal(await origin("care-person-1"), "User-entered");
   assert.equal(await total(), "$5,291");
   await fits("care-basic-entered");
-  await page.getByRole("button", { name: "Show care person 1", exact: true }).click();
-  assert.equal(await page.inputValue("#us-level"), "Advanced");
+  await more(page);
+  await page.locator('label[for="us-topic-care-expenses-1"]').click();
   assert.equal(await field("care-expenses-1").evaluate(el => el === document.activeElement), true);
 
   // Dependent care survives switching home jurisdiction (not a home-only override).
@@ -446,7 +484,8 @@ async function exercise(page, width, theme) {
   await page.click("#switch-country");
   await page.click("#switch-country");
   await settled();
-  assert.equal(await page.inputValue("#us-topic"), "Dependent care");
+  await card(page, "children");
+  assert.equal(await field("care-expenses-1").inputValue(), "6,000");
   assert.equal(await total(), "$5,291");
 
   // Sol's 12->13 typing case: typing "13" over "12" in year-end age commits on change/blur and preserves compatible care age 12 ($5,291).
@@ -522,7 +561,7 @@ async function exercise(page, width, theme) {
   // Selecting Other qualifying person resets ageAtCare to "" and assigns a unique external ID.
   await field("care-person-1").selectOption("__other__");
   assert.equal(await field("care-age-1").inputValue(), "");
-  assert.match(await page.locator("#us-form-error").textContent(), /age during care/i);
+  assert.match(await page.locator("#us-form-error").textContent(), /Enter their age when cared for, from 0 to 120\./);
   await field("care-age-1").fill("5");
   await field("care-age-1").blur();
   await settled();
@@ -540,12 +579,12 @@ async function exercise(page, width, theme) {
   await open(txLegacy);
   assert.equal(await total(), "$5,291");
   await topic("Dependent care");
-  assert.equal(await origin("care-legacy"), "User-entered");
-  assert.match(await field("care-legacy").textContent(), /1 person · \$3,000\/year/);
+  assert.equal(await origin("care-legacy-banner"), "User-entered");
+  assert.match(await field("care-legacy-banner-value").textContent(), /1 person · \$3,000\/year/);
   await fits("care-basic-legacy");
 
   await level("Advanced");
-  assert.equal(await origin("dependentCare"), "User-entered");
+  assert.equal(await origin("care-legacy-banner"), "User-entered");
   assert.match(await field("care-legacy-banner-value").textContent(), /1 person · \$3,000\/year/);
   await field("care-add").click();
   // Adding a blank draft row must NOT delete paScheduleDC or change total ($5,291).
@@ -553,7 +592,10 @@ async function exercise(page, width, theme) {
   assert.equal(draft().filingUnit.dependentCare, undefined);
   assert.equal(await total(), "$5,291");
   await field("care-expenses-1").fill("0");
-  assert.match(await page.locator("#us-form-error").textContent(), /above \$0/);
+  assert.match(
+    await page.locator("#us-form-error").textContent(),
+    /^Enter a care cost above \$0, or remove all care costs\.$/,
+  );
   assert.ok(draft().filingUnit.paScheduleDC);
   await fill("care-expenses-1", "3000");
   assert.equal(draft().filingUnit.paScheduleDC, undefined);
@@ -599,21 +641,24 @@ async function exercise(page, width, theme) {
   await fits("care-advanced-two-children");
 
   // Removing row 2 must keep child-1 ($4,000 -> $1,050 credit -> $11,808), not child-2 ($2,000 -> $700 credit -> $12,158).
-  await page.getByRole("button", { name: "Remove care person 2", exact: true }).click();
+  await page.locator(".us-care-head button").nth(1).click();
   await settled();
   assert.equal(draft().filingUnit.dependentCare.persons.length, 1);
   assert.equal(draft().filingUnit.dependentCare.persons[0].personId, "child-1");
   assert.equal(draft().filingUnit.dependentCare.persons[0].netExpenses, 4000);
   assert.equal(await total(), "$11,808");
 
-  // Reducing #us-count from 2 to 1 waits for child-2's refused care, then drops child-2 with it (and its $2,200 CTC -> $14,008).
+  // Removing child 2 waits for child-2's refused care, then drops child-2 with it (and its $2,200 CTC -> $14,008).
   await field("care-add").click();
   await settled();
   await field("care-expenses-2").fill("-10");
-  assert.match(await page.locator("#us-form-error").textContent(), /nonnegative/i);
-  assert.equal(await page.locator("#us-count").isDisabled(), true);
+  assert.equal(
+    await page.locator("#us-form-error").textContent(),
+    "Enter what the care cost for the year, or remove it.",
+  );
+  assert.equal(await removeChild(page, 2).isDisabled(), true);
   await page.click("#us-undo");
-  await page.fill("#us-count", "1");
+  await removeChild(page, 2).click();
   await settled();
   assert.equal(draft().filingUnit.dependentCare.persons.length, 1);
   assert.equal(draft().filingUnit.dependentCare.persons[0].personId, "child-1");
@@ -639,34 +684,34 @@ async function exercise(page, width, theme) {
     scenario.household = { annualTaxableSpending: 0, annualMiles: 0 };
     scenario.homeOverrides = { home, year: 2026, annualPropertyBill: 0, ...(ne && { nePtcQualifiedPaid: 0 }) };
     await open(scenario);
-    assert.equal(await page.locator("#us-estimate h3").first().textContent(), "Estimated yearly tax");
-    assert.equal(await total(), ne ? "-$5,193" : "-$5,849"); // Blank Form 7203 reservation matches the explicit zero below.
+
+    assert.equal(await total(), ne ? "−$5,193" : "−$5,849"); // Blank Form 7203 reservation matches the explicit zero below.
     await topic("Dependent care");
     await level("Advanced");
     if (ne) {
-      await checkTip("About nebraska form 7203 reservation (usd)", /proration/i);
+      await checkTip("neReservation", /proration/i);
       await fill("neReservation", 0);
-      assert.equal(await total(), "-$5,193");
+      assert.equal(await total(), "−$5,193");
       await field("neCertified-1").selectOption("yes");
       await field("neParent-1").selectOption("yes");
       await field("neEnrolled-1").selectOption("no");
       await fill("neReservation", 737);
-      assert.equal(await total(), "-$5,930");
+      assert.equal(await total(), "−$5,930");
       const saved = (await share()).filingUnit;
       assert.deepEqual(saved.neForm7203CertifiedChildIds, ["child-1"]);
       assert.equal(saved.dependents[0].neParentOrLegalGuardian, true);
       assert.equal(saved.dependents[0].neQualifyingCareProgram, false);
     } else {
-      await checkTip("About new mexico pit-cg statements", /public assistance/i);
+      await checkTip("nmCareClaim", /public assistance/i);
       await fill("nmPitRcIncome", 0);
       await field("nmCareClaim").selectOption("none");
       await settled();
-      assert.equal(await total(), "-$5,849");
+      assert.equal(await total(), "−$5,849");
       await field("nmDays-1-1").fill("100");
       await fill("nmFee-1-1", 7);
       await field("nmDays-1-2").fill("50");
       await fill("nmFee-1-2", 10);
-      assert.equal(await total(), "-$6,289");
+      assert.equal(await total(), "−$6,289");
       const saved = (await share()).filingUnit;
       assert.deepEqual(saved.nmPitRc.qualifyingCare, {
         "child-1": [
@@ -676,7 +721,7 @@ async function exercise(page, width, theme) {
       });
     }
     assert.equal(draft().filingUnit.dependentCare, undefined);
-    assert.equal(await page.locator("#us-estimate h3").first().textContent(), "Estimated yearly tax");
+    assert.match(await total(), /^−?\$[\d,]+$/);
     await fits(`${home} care statements`);
   }
 
@@ -692,15 +737,20 @@ async function exercise(page, width, theme) {
     },
   };
   await open(ca);
-  await topic("Household");
+  await topic("Home");
+  await page.click('[data-view="pair"]');
   const pairTotal = page.locator("#us-pair-table .cp-total td").first();
   await pairTotal.waitFor();
+  await page.click('[data-view="states"]');
   const blank = await pairTotal.textContent();
   await fits("California renter assumption");
   await field("caRenterEligible").selectOption("false");
   await settled();
   assert.equal(await total(), "$10,012");
+  await page.click('[data-view="pair"]');
+  await pairTotal.filter({ hasText: "US$10,012" }).waitFor();
   assert.equal(await pairTotal.textContent(), "US$10,012");
+  await page.click('[data-view="states"]');
   for (const [status, expected] of [
     ["head-of-household", "$8,403"],
     ["single", "$10,012"],
@@ -750,6 +800,7 @@ async function exercise(page, width, theme) {
   await settled();
   await page.reload();
   await settled();
+  await topic("Home");
   await field("tenure").selectOption("renter");
   await page.selectOption("#us-destination", "US-WV");
   await page.selectOption("#us-home", "US-CA");
