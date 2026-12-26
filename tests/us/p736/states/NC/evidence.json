@@ -181,9 +181,19 @@
       "line": "certified historic structure"
     },
     {
-      "fields": ["state-income", "nc-ordinary-wage-credit-default", "state-refund"],
+      "fields": ["state-income"],
       "file": "p4-sa-nc-estimates.txt",
       "line": "8. Multiply Line 7 by 0.0399."
+    },
+    {
+      "fields": ["nc-ordinary-wage-credit-default"],
+      "file": "p736-nc-d400tc.txt",
+      "line": "Total Tax Credits to be Taken for Tax Year 2025"
+    },
+    {
+      "fields": ["state-refund"],
+      "file": "p736-nc-gs-105-151-31.txt",
+      "line": "§ 105-151.31: Repealed pursuant to former subsection (c) of this section, effective for taxable years beginning on or after January 1, 2014."
     },
     {
       "fields": ["state-income"],
@@ -222,5 +232,5 @@
       "signedUSD": 2933.4053
     }
   ],
-  "digest": "d297ab7453bb9b71bf83d4bb879c26815ae7347acfb6a1891cdc75a02b5c6998"
+  "digest": "86fcf31538901be001454b8451a59a804ad684cde5a4b0122d7701a519809345"
 }

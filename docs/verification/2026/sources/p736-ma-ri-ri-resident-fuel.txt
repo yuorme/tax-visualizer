@@ -3,9 +3,8 @@ Rhode Island publisher excerpts, checked 2026-12-16. Entries are paraphrases of 
 Division of Taxation, 2026 RI-1040 resident instructions, final December 11, 2026
 https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-12/2026%201040R%20Instructions_FINAL.pdf
 Page I-6, Schedule I lines 19–22: credit is the lesser of RI tax and 25% of federal Schedule 3 line 2.
-Pages I-9–I-10, Schedule M lines 1q–1r: use the January 1, 1960 birth cutoff.
-The Social Security limit is under $110,500 ($138,100 joint) of federal AGI.
-Retirement income can qualify at those AGI limits, including equality, up to $50,000 per qualifying recipient.
+Pages I-9–I-10, Schedule M lines 1q–1r: line 1q redirects to the Taxable Social Security Income Worksheet (`p859-ri-social.txt` lines 5–7: born on or before 01/01/1960 and federal AGI less than $110,500 single/HoH/MFS or $138,100 joint).
+Line 1r retirement income uses the January 1, 1960 birth cutoff and can qualify at those AGI limits, including equality, up to $50,000 per qualifying recipient.
 
 Division of Taxation, Motor Fuel Tax
 https://tax.ri.gov/tax-sections/sales-excise-taxes/motor-fuel-tax
