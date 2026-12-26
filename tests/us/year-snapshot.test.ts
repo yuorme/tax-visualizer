@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
-import { spawn } from "node:child_process";
+import { execFile, spawn } from "node:child_process";
 import { createHash, randomBytes } from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { type TestContext, test } from "node:test";
 import { deserialize, serialize } from "node:v8";
-import { serveSnapshot } from "../../scripts/us/test-fixtures/year-snapshot.ts";
+import { serveSnapshot } from "../../scripts/snapshot-channel.ts";
 
 const repo = path.join(import.meta.dirname, "../..");
 const texas = "data/us/2026/south-central/TX.yaml";
@@ -22,18 +22,13 @@ const { name, incomeTax } = productionYear(2026).jurisdictions[0];
 console.log(usage.source, name, incomeTax.schedule.programs[0].params.amount.value);
 `;
 
-interface RunResult {
-  status: number | null;
-  stdout: string;
-  stderr: string;
-}
-
 // A checkout with the real loader, fixture and shard runner, and a one-state year that loads in milliseconds.
 function checkout(t: TestContext) {
   const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), "tax-year-snapshot-")));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   for (const item of [
     "package.json",
+    "scripts/snapshot-channel.ts",
     "scripts/test-shards.ts",
     "scripts/test-shard-timings.json",
     "scripts/us/test-fixtures",
@@ -56,23 +51,13 @@ function checkout(t: TestContext) {
   };
   write("probe.ts", probe);
   const env = { ...outside, TMPDIR: path.join(root, "tmp") };
-  const node = (args: string[], channel?: string): Promise<RunResult> =>
-    new Promise((resolve, reject) => {
-      const child = spawn(process.execPath, args, {
-        cwd: root,
-        env: channel === undefined ? env : { ...env, US_YEAR_SNAPSHOT: channel },
-        stdio: ["ignore", "pipe", "pipe"],
+  const node = (args: string[], channel?: string) =>
+    new Promise<{ status: number | null; stdout: string; stderr: string }>((resolve, reject) => {
+      const options = { cwd: root, env: channel === undefined ? env : { ...env, US_YEAR_SNAPSHOT: channel } };
+      execFile(process.execPath, args, options, (error, stdout, stderr) => {
+        if (error && typeof error.code !== "number") return reject(error);
+        resolve({ status: error ? Number(error.code) : 0, stdout, stderr });
       });
-      let stdout = "";
-      let stderr = "";
-      child.stdout.on("data", chunk => {
-        stdout += chunk;
-      });
-      child.stderr.on("data", chunk => {
-        stderr += chunk;
-      });
-      child.once("error", reject);
-      child.once("close", status => resolve({ status, stdout, stderr }));
     });
   const snapshot = async (name = "year.v8") => {
     const result = await node(["scripts/us/test-fixtures/year-snapshot.ts", path.join(root, name)]);
@@ -133,6 +118,22 @@ test("a snapshot can't stand in for another year", async t => {
   const result = await node(["--input-type=module-typescript", "--eval", source], serve(await snapshot()));
   assert.match(result.stderr, /the snapshot holds 2026/);
   assert.match(result.stderr, /US data supports tax year 2026 only/);
+});
+
+test("a broken default DATA_DIR cannot produce a snapshot", async t => {
+  const { edit, snapshot } = checkout(t);
+  edit("src/us/data/load.ts", "../../../data/us", "../../../missing");
+  await assert.rejects(snapshot(), /DATA_DIR.*missing/);
+});
+
+test("unexpected directories and links cannot disappear from a staged year", async t => {
+  const { root, snapshot } = checkout(t);
+  const extra = path.join(root, path.dirname(texas), "extra.yaml");
+  fs.mkdirSync(extra);
+  await assert.rejects(snapshot(), /Unexpected directory.*extra.yaml/);
+  fs.rmdirSync(extra);
+  fs.symlinkSync("TX.yaml", extra);
+  await assert.rejects(snapshot(), /Non-regular.*extra.yaml/);
 });
 
 test("a duplicate YAML key still fails in the strict loader", async t => {
@@ -484,6 +485,8 @@ test("body", () => {});
 `;
   write("tests/us/a.test.ts", trackedTest("ordinary", "../../"));
   for (const [label, rel] of [
+    ["ohio", "tests/us/p633/ohio.test.ts"],
+    ["midwest", "tests/us/p414-midwest/batch1.test.ts"],
     ["publication", "tests/us/p10/publication.test.ts"],
     ["acceptance", "tests/us/p736/acceptance.test.ts"],
     ["batch", "tests/us/p736/batch.test.ts"],
@@ -495,7 +498,7 @@ test("body", () => {});
   const result = await node(shard);
   assert.equal(result.status, 0, result.stdout + result.stderr);
   assert.match(result.stdout, /TRACKED ordinary snapshot false/);
-  for (const label of ["publication", "acceptance", "batch", "guard-lines"]) {
+  for (const label of ["publication", "acceptance", "batch", "guard-lines", "midwest", "ohio"]) {
     assert.match(result.stdout, new RegExp(`TRACKED ${label} files true`), result.stdout);
   }
   assert.doesNotMatch(result.stderr, /Not using the test run's US data snapshot/);

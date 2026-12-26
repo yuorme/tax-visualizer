@@ -202,7 +202,18 @@ export async function measureTimings(
 
 // Publication, evidence/acceptance, mutation and loader/source tests always read the real files.
 const snapshotExcluded = /^tests\/us\/(?:p10|p3|p3a|p589|p736|p956)\/|(?:publication|acceptance|evidence|mutation)/;
-export const canShareUsYear = (file: string) => !snapshotExcluded.test(file);
+// Mixed files that alter cloned production columns or federal parameters also need a cold load.
+const clonedData = new Set(
+  `flat-wage-share salt-row-edge p4-pa/households p8b/core p8b/pilot p555/elections p624/resident-tax
+   p628/credits p633/ohio p669-ne-ks-nm/care p669-northeast/care p683/schedule-h p703/north-dakota p771/senior-returns
+   p781/premium p798/wyoming-refund p826/returns p849/returns p852/returns p870/returns p882/returns p887/property-bill
+   p888/dc-renter p944/mo-earnings p961/local p962/mo-earnings-followups p974/levy p1017/housing
+   p1050/ohio-local p1172/oregon-local p1202/colorado-local p1203/oregon-city`
+    .split(/\s+/)
+    .map(name => `tests/us/${name}.test.ts`),
+);
+export const canShareUsYear = (file: string) =>
+  !snapshotExcluded.test(file) && !file.startsWith("tests/us/p414-") && !clonedData.has(file);
 
 function relativeTestPath(base: string, target: string) {
   if (!target) return "";
@@ -254,7 +265,7 @@ async function shareUsYear(files: readonly string[], cwd: string) {
   const start = performance.now();
   try {
     const reference = (await loaded).stdout;
-    const { serveSnapshot } = await import("./us/test-fixtures/year-snapshot.ts");
+    const { serveSnapshot } = await import("./snapshot-channel.ts");
     channel("child_process").subscribe(onChildProcess);
     server = serveSnapshot(folder, reference, (pid, argv1) => {
       for (const child of children) {

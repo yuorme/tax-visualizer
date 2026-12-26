@@ -1,9 +1,9 @@
-import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
+import { createHash, randomBytes } from "node:crypto";
 import fs from "node:fs";
+import { createRequire } from "node:module";
 import path from "node:path";
-import { pathToFileURL } from "node:url";
 import { deserialize, serialize } from "node:v8";
-import type { UsYearData } from "../../../src/us/data/schema.ts";
+import { assertPrivateDir } from "../../snapshot-channel.ts";
 import type { PackedYear } from "./year-copies.ts";
 
 const root = path.resolve(import.meta.dirname, "../../..");
@@ -11,7 +11,6 @@ const folders = ["data/us", "src/us/data", "src/us/contracts", "scripts/us/test-
 const sha256 = (bytes: Buffer) => createHash("sha256").update(bytes).digest("hex");
 const referencePattern = /^([0-9a-f]{64}) (.+)$/;
 const channelPattern = /^(\d+) ([0-9a-f]{32}) (.+)$/;
-const requestPattern = /^(\d+)\.([0-9a-f]{32})\.req$/;
 const channelTimeoutMs = 2000;
 
 interface Snapshot {
@@ -20,50 +19,36 @@ interface Snapshot {
   packed: PackedYear;
 }
 
-export interface SnapshotChannel {
-  env: string;
-  close: () => void;
-}
+// Only these directories belong in a US year. Empty or non-regular surprises must not vanish in staging.
+const yearFolder =
+  /^(?:northeast|midwest|south-atlantic|south-central|west|(?:base|credit|schedule|payroll)-parameters|publication|sources|local(?:\/(?:nh|nm|oh|pa))?)$/;
 
-function walkFiles() {
-  return folders
-    .flatMap(folder => fs.readdirSync(path.resolve(root, folder), { recursive: true, withFileTypes: true }))
-    .filter(entry => !entry.isDirectory())
-    .map(entry => path.join(entry.parentPath, entry.name))
-    .sort();
-}
-
-// The absolute path and digest of every data file and of the code that turns them into a packed year. Absolute
-// paths tie a snapshot to its checkout.
-function inventory() {
-  return walkFiles()
-    .map(file => `${sha256(fs.readFileSync(file))} ${file}`)
-    .join("\n");
-}
-
-// Read each inventoried file once, copy those exact bytes into a private staging tree, and import/parse only from it.
-function stageInputs(stage: string) {
-  const lines: string[] = [];
-  for (const source of walkFiles()) {
-    const bytes = fs.readFileSync(source);
-    lines.push(`${sha256(bytes)} ${source}`);
-    const copy = path.join(stage, path.relative(root, source));
-    fs.mkdirSync(path.dirname(copy), { recursive: true, mode: 0o700 });
-    fs.writeFileSync(copy, bytes, { mode: 0o600 });
+function inventory(stage?: string) {
+  const files: string[] = [];
+  for (const folder of folders) {
+    const base = path.resolve(root, folder);
+    for (const entry of fs.readdirSync(base, { recursive: true, withFileTypes: true })) {
+      const file = path.join(entry.parentPath, entry.name);
+      if (entry.isFile()) files.push(file);
+      else if (!entry.isDirectory()) throw new Error(`Non-regular snapshot input: ${file}`);
+      else if (folder === "data/us") {
+        const [, subdir] = /^\d{4}\/(.+)$/.exec(path.relative(base, file).split(path.sep).join("/")) ?? [];
+        if (subdir && !yearFolder.test(subdir)) throw new Error(`Unexpected directory in US data: ${file}`);
+      }
+    }
   }
-  fs.writeFileSync(path.join(stage, "package.json"), '{"type":"module"}\n', { mode: 0o600 });
-  fs.symlinkSync(fs.realpathSync(path.join(root, "node_modules")), path.join(stage, "node_modules"), "dir");
-  return lines.join("\n");
-}
-
-function assertPrivateDir(dir: string, label: string) {
-  const stat = fs.lstatSync(dir);
-  if (!stat.isDirectory() || (stat.mode & 0o777) !== 0o700) throw new Error(`${label} is not private`);
-  if (process.getuid && stat.uid !== process.getuid()) throw new Error(`${label} belongs to another user`);
-}
-
-function equalToken(actual: string, expected: string) {
-  return actual.length === expected.length && timingSafeEqual(Buffer.from(actual), Buffer.from(expected));
+  return files
+    .sort()
+    .map(file => {
+      const bytes = fs.readFileSync(file);
+      if (stage) {
+        const copy = path.join(stage, path.relative(root, file));
+        fs.mkdirSync(path.dirname(copy), { recursive: true, mode: 0o700 });
+        fs.writeFileSync(copy, bytes, { mode: 0o600 });
+      }
+      return `${sha256(bytes)} ${file}`;
+    })
+    .join("\n");
 }
 
 /** Load the year from its staged bytes, write it to a new file and return the reference that `openSnapshot` takes. */
@@ -71,14 +56,16 @@ export async function writeSnapshot(file: string, year: number) {
   const target = path.resolve(file);
   const stage = fs.mkdtempSync(path.join(path.dirname(target), ".stage-"));
   try {
-    const staged = stageInputs(stage);
-    const { loadYear } = (await import(pathToFileURL(path.join(stage, "src/us/data/load.ts")).href)) as {
-      loadYear: (year: number, root?: string) => UsYearData;
-    };
-    const { packYear } = (await import(
-      pathToFileURL(path.join(stage, "scripts/us/test-fixtures/year-copies.ts")).href
-    )) as { packYear: (data: UsYearData) => PackedYear };
-    const packed = packYear(loadYear(year, path.join(stage, "data/us")));
+    // We trust other processes under this account not to rewrite the private stage during parsing.
+    const staged = inventory(stage);
+    fs.writeFileSync(path.join(stage, "package.json"), '{"type":"module"}\n', { mode: 0o600 });
+    fs.symlinkSync(fs.realpathSync(path.join(root, "node_modules")), path.join(stage, "node_modules"), "dir");
+    const fromStage = createRequire(path.join(stage, "package.json"));
+    const { loadYear, DATA_DIR }: typeof import("../../../src/us/data/load.ts") = fromStage("./src/us/data/load.ts");
+    const { packYear }: typeof import("./year-copies.ts") = fromStage("./scripts/us/test-fixtures/year-copies.ts");
+    if (path.resolve(DATA_DIR) !== path.join(fs.realpathSync(stage), "data/us"))
+      throw new Error(`Unexpected staged DATA_DIR: ${DATA_DIR}`);
+    const packed = packYear(loadYear(year));
     if (inventory() !== staged) throw new Error("The US data or its loader changed during the load");
     const bytes = serialize({ year, inventory: staged, packed } satisfies Snapshot);
     fs.writeFileSync(target, bytes, { flag: "wx", mode: 0o600 });
@@ -111,65 +98,6 @@ export function openSnapshot(year: number, reference: string): PackedYear {
   if (snapshot.year !== year) throw new Error(`the snapshot holds ${snapshot.year}`);
   if (snapshot.inventory !== inventory()) throw new Error("the US data or its loader changed");
   return snapshot.packed;
-}
-
-/** Serve a snapshot reference over a live parent channel in `folder`. Never exposes the digest in the environment. */
-export function serveSnapshot(
-  folder: string,
-  reference: string,
-  authorize?: (pid: number, argv1: string) => boolean,
-): SnapshotChannel {
-  assertPrivateDir(folder, "snapshot folder");
-  const dir = fs.mkdtempSync(path.join(folder, "ch-"));
-  const token = randomBytes(16).toString("hex");
-  let closed = false;
-  const handleRequests = () => {
-    if (closed) return;
-    let names: string[];
-    try {
-      names = fs.readdirSync(dir);
-    } catch {
-      return;
-    }
-    for (const name of names) {
-      const match = requestPattern.exec(name);
-      if (!match) continue;
-      const [, pidText, challenge] = match;
-      const reqPath = path.join(dir, name);
-      let body: string;
-      try {
-        body = fs.readFileSync(reqPath, "utf8");
-        fs.rmSync(reqPath, { force: true });
-      } catch {
-        continue;
-      }
-      const newline = body.indexOf("\n");
-      const sentToken = newline === -1 ? body : body.slice(0, newline);
-      const argv1 = newline === -1 ? "" : body.slice(newline + 1);
-      if (!equalToken(sentToken, token)) continue;
-      const allowed = !authorize || authorize(Number(pidText), argv1);
-      const reply = allowed ? `ok ${challenge} ${reference}` : `deny ${challenge}`;
-      const tmp = path.join(dir, `${pidText}.${challenge}.res.tmp`);
-      const res = path.join(dir, `${pidText}.${challenge}.res`);
-      try {
-        fs.writeFileSync(tmp, reply, { flag: "wx", mode: 0o600 });
-        fs.renameSync(tmp, res);
-      } catch {
-        fs.rmSync(tmp, { force: true });
-      }
-    }
-  };
-  const watcher = fs.watch(dir, handleRequests);
-  watcher.unref();
-  const timer = setInterval(handleRequests, 10);
-  timer.unref();
-  const close = () => {
-    if (closed) return;
-    closed = true;
-    watcher.close();
-    clearInterval(timer);
-  };
-  return { env: `${process.pid} ${token} ${dir}`, close };
 }
 
 function requestFromParent(channel: string): string | "deny" {
