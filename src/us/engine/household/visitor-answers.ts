@@ -1,3 +1,4 @@
+import retirement from "../../../../data/us/2026/disability-retirement.json" with { type: "json" };
 import { attainedAge, type FilingUnit, type UsScenario } from "../../contracts/household.ts";
 import type { JurisdictionInputs, SharedHouseholdQuantities } from "../../contracts/stages.ts";
 
@@ -8,6 +9,7 @@ import { careEarnings, deemedCareAdults } from "../federal/care.ts";
 import { number } from "../federal/parameters.ts";
 import { benefitStatements } from "../federal/seniors.ts";
 import type { HouseholdJurisdictionResult } from "../household.ts";
+import { unlistedCarePeople } from "../state/credits/regions/mw/care.ts";
 import { byStatus, section24Dependent } from "../state/credits/shared.ts";
 import { roundProduct } from "../state/federal-deduction/rounding.ts";
 import { paRetirementCompensation } from "../state/local-income.ts";
@@ -470,6 +472,9 @@ export function answerVisitorGaps(
       (path === pension || path === "annualQualifyingPension") &&
       u.adults.some(a => a[pension] === "unclassified" && a.mixedPensions?.includes(state))
     ) {
+      // The NYC line 69 IRA question can surface before the state classification.
+      // Leave its path open until repricing asks for it on the classified return.
+      if (state === "US-NY") currentPath = pension;
       u.adults = u.adults.map((a, i) => {
         if (a[pension] !== "unclassified" || !a.mixedPensions?.includes(state)) return a;
         add(
@@ -605,6 +610,13 @@ export function answerVisitorGaps(
           "Other claimed relatives count from six months at home. No custody releases or related foster placements",
         );
         break;
+      case "orOnlyChild":
+        add(
+          "",
+          "Oregon care account recipient",
+          "Reimbursements for the only child at January 1 age, birthday later in the year unless entered",
+        );
+        break;
       case "orCareReimbursements":
         if (u.dependentCare?.excludedDependentCareBenefits)
           add("", "Oregon care account allocation", "Count reimbursements only when a listed recipient qualifies");
@@ -642,10 +654,25 @@ export function answerVisitorGaps(
       case "excludedDependentCareBenefits":
         if (state === "US-PA") add("", "Pennsylvania care account funding", "Employee payroll contributions only");
         break;
-      case "dependentCare.persons":
-        if (state === "US-WI")
-          add("", "Wisconsin additional care recipients", "Only confirmed qualifying people count");
+      case "dependentCare.persons": {
+        const care = u.dependentCare;
+        const credits = data.incomeTax.credits;
+        const rule = credits.status === "available" && credits.programs.find(p => p.id === "wi-dependent-care");
+        if (!care || !rule) break;
+        // Form 2441 and WI-2441 use the same qualifying people, even with no costs of their own.
+        const extra = unlistedCarePeople(u, rule.params, true).known.map(d => ({
+          personId: d.id,
+          ageAtCare: Math.max(0, d.age - Number(!d.januaryFirstBirthday)),
+          netExpenses: 0,
+        }));
+        u.dependentCare = { ...care, persons: [...care.persons, ...extra] };
+        add(
+          "",
+          "Wisconsin additional care recipients",
+          "Count qualifying children even without expenses if under the age limit for part of the year. Unanswered birthdays fall after January 1",
+        );
         break;
+      }
       case "wiPriorHomesteadRepayment":
         if (u.wiPriorHomesteadRepayment === undefined) {
           u.wiPriorHomesteadRepayment = 0;
@@ -720,14 +747,28 @@ export function answerVisitorGaps(
         );
         break;
       case "disabilityLine1h":
-        adult(
-          "disabilityLine1h",
-          0,
-          "Federal disability pay on Form 1040 line 1h (USD)",
-          "$0 (past minimum retirement age)",
-          "Retirement",
-          a => !!(a.nyDisabilityPay || a.nyDisabilityLine5),
-        );
+        u.adults = u.adults.map((a, i) => {
+          if (a.disabilityLine1h !== undefined || !(a.nyDisabilityPay || a.nyDisabilityLine5)) return a;
+          // IT-221 line 5 is capped. A blank line 1 uses the nonexempt pension.
+          const pay = a.nyDisabilityPay ?? decimalSum(a.annualQualifyingPension ?? 0, -(a.nyExemptPension ?? 0));
+          if (a.nyDisabilityPay === undefined)
+            add(
+              `nyDisabilityPay-${i + 1}`,
+              `Earner ${i + 1} NY disability pay, IT-221 line 1 (USD)`,
+              dollars(pay),
+              "Retirement",
+            );
+          const age = retirement.usualMinimumAge;
+          const birthdayYear = a.age === age && !a.januaryFirstBirthday;
+          const earned = a.age < age ? pay : birthdayYear ? pay / 2 : 0;
+          add(
+            `disabilityLine1h-${i + 1}`,
+            `Earner ${i + 1} Federal disability pay on Form 1040 line 1h (USD)`,
+            `${dollars(earned)} earned (minimum retirement age ${age}${birthdayYear ? ", six monthly payments before retirement" : ""})`,
+            "Retirement",
+          );
+          return { ...a, disabilityLine1h: earned };
+        });
         break;
       case "disabilityPayrollExempt":
         adult(

@@ -77,7 +77,7 @@ function januaryAges(unit: FilingUnit, person: CarePerson) {
 
 function oregon({ input, federalData }: CreditEnvironment, params: Fields) {
   const unit = input.filingUnit;
-  const care = unit.dependentCare;
+  let care = unit.dependentCare;
   const excluded = (care ?? unit.paScheduleDC)?.excludedDependentCareBenefits ?? 0;
   const months = care?.deemedEarningsMonths ?? [];
   const student = months.some(m => m.reason === "student") || unit.adults.some(a => a.careFullTimeStudent);
@@ -89,13 +89,19 @@ function oregon({ input, federalData }: CreditEnvironment, params: Fields) {
   // Oregon recomputes the earnings limit below, excluding student supplements.
   const lines = careWorksheet(input, federalData, ["careNetExpenses"]);
   if (!lines.careNetExpenses && !excluded) return 0;
+  const visitor = input.federalCareSource === "household" ? input.jurisdictionInputs.visitorDefaults : undefined;
+  const child = unit.dependents.length === 1 ? unit.dependents[0] : undefined;
+  if (visitor && excluded && care && !care.persons.length && child?.relationship === "child") {
+    if (!visitor.has("orOnlyChild")) careGap("orOnlyChild", "Identify the recipient of excluded care benefits.");
+    const age = Math.max(0, child.age - Number(!child.januaryFirstBirthday));
+    care = { ...care, persons: [{ personId: child.id, ageAtCare: age, orAgeOnJanuary1: age, netExpenses: 0 }] };
+  }
   if (!care?.persons.length || !federalData)
     careGap("or-working-family-dependent-care", "Identify the qualifying people and expenses for Schedule OR-WFHDC.");
   const rule = program(federalData, "incomeTax", "us-federal-child-dependent-care-credit-v1", unit.filingStatus);
   const persons = care.persons.filter(
     person => section21Expenses({ ...unit, dependentCare: { ...care, persons: [person] } }, rule.params).length > 0,
   );
-  const visitor = input.federalCareSource === "household" ? input.jurisdictionInputs.visitorDefaults : undefined;
   if (
     (!persons.length || (excluded && persons.length !== care.persons.length)) &&
     !visitor?.has("orCareReimbursements")

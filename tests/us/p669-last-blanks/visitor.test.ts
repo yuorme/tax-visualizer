@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import retirement from "../../../data/us/2026/disability-retirement.json" with { type: "json" };
 import type { UsScenario } from "../../../src/us/contracts/household.ts";
 import { answerVisitorGaps } from "../../../src/us/engine/household/visitor-answers.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
@@ -97,6 +98,23 @@ test("OR medical itemization does not duplicate expenses by default", () => {
   care.orCareAlsoClaimedAsMedical = false;
   assert.ok(!price(s).has(/medical and care/));
 });
+test("OR keeps the excluded payment for an only child after the last care row is removed", () => {
+  const s = caseFor("US-OR", [48000], [5], 0, 2500);
+  const care = s.filingUnit.dependentCare;
+  assert.ok(care);
+  const listed = price(s);
+  assert.equal(listed.credit(or), 825); // $2,500 × 33% for a family of two, January age four.
+  care.persons.pop();
+  assert.equal(run(s, s.home, true).results[0].tax.status, "incomplete");
+  const p = price(s);
+  assert.ok(p.has(/Oregon care account recipient/));
+  assert.equal(p.credit(or), 825);
+  assert.equal(p.result.tax.netYearlyTax, listed.result.tax.netYearlyTax);
+  care.excludedDependentCareBenefits = 0;
+  const cleared = price(s);
+  assert.ok(!cleared.has(/Oregon care account recipient/));
+  assert.equal(cleared.stateTax, listed.stateTax + 825);
+});
 test("A spouse needing care gets the monthly floor only for the months claimed", () => {
   const s = caseFor("US-OR", [21640, 0], []);
   const care: NonNullable<UsScenario["filingUnit"]["dependentCare"]> = {
@@ -138,15 +156,40 @@ test("AR and WI assign excess W-2 benefits to the larger wage only without a spl
   w.filingUnit.wiFirstSpouseCareWageAddition = 0;
   assert.equal(price(w).credit("wi-married-couple-credit"), g.WI.lower);
 });
-test("WI counts confirmed people with no net expenses, including an unlisted child under 13", () => {
+test("WI counts an unlisted child during the under-13 part of the year without expenses", () => {
   const s = caseFor("US-WI", [110000], [5], 22000);
   const extra = child(13);
   s.filingUnit.dependents.push(extra);
   const p = price(s);
   assert.ok(p.has(/additional care/));
-  assert.equal(p.credit("wi-dependent-care"), g.WI.one);
+  assert.ok(p.answers.some(a => a.effective.includes("after January 1")));
+  assert.equal(p.credit("wi-dependent-care"), g.WI.two);
+  assert.equal(p.income.federal.additionalLines.careExpenseBasis, 6000);
+  extra.januaryFirstBirthday = true;
+  const january = price(s);
+  assert.equal(january.credit("wi-dependent-care"), g.WI.one);
+  assert.equal(january.income.federal.additionalLines.careExpenseBasis, 3000);
   extra.age = 12;
   assert.equal(price(s).credit("wi-dependent-care"), g.WI.two);
+});
+test("WI-2441 counts a second qualifying person with or without a zero-dollar row", () => {
+  const s = caseFor("US-WI", [140000], [4], 14000, 6000);
+  s.household = { monthlyQualifyingRent: 1350 };
+  s.filingUnit.adults[0].age = 41;
+  const older = child(13);
+  s.filingUnit.dependents.push(older);
+  for (const januaryFirstBirthday of [undefined, false, true]) {
+    older.januaryFirstBirthday = januaryFirstBirthday;
+    const p = price(s);
+    // ($14,000 + $6,000 - $5,000) × 20%, limited to $10,000 of expenses for one person.
+    assert.equal(p.credit("wi-dependent-care"), januaryFirstBirthday ? 2000 : 3000);
+    assert.equal(p.result.tax.netYearlyTax?.toFixed(2), januaryFirstBirthday ? "30908.35" : "29908.35");
+  }
+  older.januaryFirstBirthday = false;
+  s.filingUnit.dependentCare?.persons.push({ personId: older.id, ageAtCare: 12, netExpenses: 0 });
+  const listed = price(s);
+  assert.equal(listed.credit("wi-dependent-care"), 3000);
+  assert.ok(!listed.has(/additional care/));
 });
 test("WI does not subtract prior benefits from Schedule H without a prior claim", () => {
   const s = caseFor("US-WI", [18000], []);
@@ -291,6 +334,23 @@ for (const [code, expected] of Object.entries(g.pension)) {
     assert.equal(price(s).result.tax.netYearlyTax, p.result.tax.netYearlyTax);
   });
 }
+
+test("NYC line 69 discloses the IRA share independently of the NY pension class", () => {
+  const s = caseFor("US-NY", [243000], []);
+  const a = s.filingUnit.adults[0];
+  Object.assign(a, { age: 67, annualQualifyingPension: 19000, nyPension: "unclassified", mixedPensions: [s.home] });
+  // $262,000 less $12,000 of IRA distributions would reach the $250,000 school credit limit.
+  for (const kind of ["unclassified", "ordinary", undefined] as const) {
+    a.nyPension = kind;
+    if (kind !== "unclassified") delete a.mixedPensions;
+    const p = price(s);
+    assert.equal(p.has(/mixed pension/), kind === "unclassified");
+    assert.equal(p.answers.filter(v => v.effective === "No IRA distributions").length, 1);
+    assert.equal(p.income.federal.adjustedGrossIncome, 262000);
+  }
+  a.grossAnnualWages = 231000;
+  assert.ok(!price(s).has(/school credit/));
+});
 
 test("NYC allocates the settled state credit using the other recipient's December age", () => {
   const s = caseFor("US-NY", [3000], [3], 4000);
@@ -563,6 +623,96 @@ test("NY a pension outside line 29 does not establish a disability claim or wage
   assert.equal(price(s).result.tax.netYearlyTax, wages.result.tax.netYearlyTax);
   a.disabilityPayrollExempt = false;
   assert.equal(run(s).results[0].tax.status, "incomplete");
+});
+
+test("Reported disability retirement before the plan minimum earns EIC unless line 1h is explicitly zero", () => {
+  const s = caseFor("US-NY", [0], []);
+  const a = s.filingUnit.adults[0];
+  Object.assign(a, {
+    age: 35,
+    annualQualifyingPension: 9400,
+    nyPension: "ineligible",
+    nyDisabilityPay: 9400,
+    nyDisabilityLine5: 5200,
+  });
+  const p = price(s);
+  assert.equal(p.income.federal.earnedIncomeCredit, 664);
+  assert.ok(p.answers.some(v => v.control === "disabilityLine1h-1" && /minimum retirement age 55/.test(v.note)));
+  assert.ok(p.answers.some(v => v.control === "disabilityPayrollExempt-1"));
+  // $664 federal, $199 − $45 state, $199 + $63 city weighted by population.
+  assert.equal(p.result.tax.netYearlyTax?.toFixed(2), "-930.44");
+  delete a.nyDisabilityPay;
+  const line5Only = price(s);
+  assert.ok(line5Only.answers.some(v => v.control === "nyDisabilityPay-1" && v.effective === "$9,400"));
+  assert.equal(line5Only.result.tax.netYearlyTax, p.result.tax.netYearlyTax);
+  a.nyDisabilityPay = 9400;
+  a.disabilityLine1h = 9400;
+  assert.equal(price(s).result.tax.netYearlyTax, p.result.tax.netYearlyTax);
+  a.disabilityLine1h = 0;
+  const zero = price(s);
+  assert.equal(zero.result.tax.netYearlyTax?.toFixed(2), "-27.04");
+  assert.ok(!zero.has(/line 1h/));
+  a.nyDisabilityLine5 = 0;
+  assert.equal(price(s, "US-FL").result.tax.netYearlyTax, 0);
+  delete a.disabilityLine1h;
+  assert.equal(price(s, "US-FL").result.tax.netYearlyTax, -664);
+});
+
+test("BLS median retirement age splits the birthday year only", () => {
+  assert.equal(retirement.usualMinimumAge, 55);
+  assert.ok(retirement.sources.some(source => source.startsWith("https://www.bls.gov/")));
+  const s = caseFor("US-NY", [0], []);
+  const a = s.filingUnit.adults[0];
+  Object.assign(a, {
+    annualQualifyingPension: 9400,
+    nyPension: "ineligible",
+    nyDisabilityPay: 9400,
+    nyDisabilityLine5: 0,
+  });
+  for (const [age, januaryFirstBirthday, amount] of [
+    [54, true, 9400],
+    [55, false, 4700],
+    [55, true, 0],
+    [56, false, 0],
+  ] as const) {
+    Object.assign(a, { age, januaryFirstBirthday });
+    assert.equal(price(s).income.federal.additionalLines.earnedIncome, amount);
+  }
+});
+
+test("A spouse's disability default preserves an entered zero in either order", () => {
+  const s = caseFor("US-NY", [0, 0], []);
+  const adults = s.filingUnit.adults;
+  for (const a of adults)
+    Object.assign(a, {
+      annualQualifyingPension: 4700,
+      nyPension: "ineligible",
+      nyDisabilityPay: 4700,
+      nyDisabilityLine5: 0,
+    });
+  adults[0].disabilityLine1h = 0;
+  for (const control of ["disabilityLine1h-2", "disabilityLine1h-1"]) {
+    const p = price(s);
+    assert.equal(p.income.federal.additionalLines.earnedIncome, 4700); // $0 + $4,700, both under 55.
+    assert.deepEqual(
+      p.answers.filter(v => v.control.startsWith("disabilityLine1h")).map(v => v.control),
+      [control],
+    );
+    adults.reverse();
+  }
+});
+
+test("NY with care also checks the payroll endpoints for an unclassified pension", () => {
+  const s = caseFor("US-NY", [3049], [11], 4852);
+  s.household.monthlyQualifyingRent = 184;
+  const a = s.filingUnit.adults[0];
+  Object.assign(a, { age: 54, annualQualifyingPension: 11011, nyPension: "unclassified", mixedPensions: [s.home] });
+  const p = price(s);
+  assert.ok(p.has(/mixed pension/));
+  assert.equal(p.income.stateReturn.bases[0].adjustedGrossIncome, 14060); // $3,049 + $11,011.
+  delete a.mixedPensions;
+  a.nyPension = "ordinary";
+  assert.equal(price(s).result.tax.netYearlyTax, p.result.tax.netYearlyTax);
 });
 
 test("NY tests the wage split with care and keeps a settled small pension", () => {

@@ -207,6 +207,7 @@ cases["2026 local estimates: New Jersey student status"] = async ({ page, open, 
   assert.match(await page.textContent("#us-assumed-list"), /at least half/);
 };
 
+const certificate = ["us-topic-neCertified-1", "Change Child 1: On DOR certificate Yes"];
 for (const [state, topic, id, exception, change, usual, more] of questions) {
   const scenario = start(state, more);
   cases[`home change: ${id}`] = async t => {
@@ -226,12 +227,14 @@ for (const [state, topic, id, exception, change, usual, more] of questions) {
     await wage("home").selectOption(state);
     await copyAndReopen();
     assert.equal((await box(id).inputValue()).replace(/,/g, ""), exception);
-    assert.deepEqual(await assumed(), []);
     if (state === "US-NE") {
-      // An approved amount without its child still has no total.
-      assert.equal(await total(), undefined);
+      assert.deepEqual(await assumed(), [certificate]);
+      assert.equal(await total(), 3968); // $4,968 less the $1,000 reservation.
+      assert.equal((await unit()).neForm7203CertifiedChildIds, undefined);
       await box("neCertified-1").selectOption("yes");
+      assert.deepEqual((await unit()).neForm7203CertifiedChildIds, ["dependent-1"]);
     }
+    assert.deepEqual(await assumed(), []);
     assert.equal(await total(), blank + change);
     // Clearing the answer brings the assumption back.
     if (state === "US-NE") await box("neCertified-1").selectOption("");
@@ -378,10 +381,19 @@ cases["a new child has no Nebraska reservation ($737)"] = async t => {
   assert.equal(await box("neReservation").inputValue(), "");
   assert.equal(await total(), -5193);
   assert.deepEqual(await assumed(), [["us-topic-neReservation", "Change Child care credit reserved for you $0"]]);
-  // A newly entered reservation still needs a certificate answer for the new child.
+  // The new reservation applies to this child without saving a certificate answer.
   await enter(box("neReservation"), "737");
-  assert.equal(await total(), undefined);
+  assert.equal(await total(), -5930);
+  assert.deepEqual(await assumed(), [
+    certificate,
+    ["us-topic-neEnrolled-1", "Change Child 1: Qualifying enrollment Yes"],
+  ]);
+  assert.equal((await unit()).neForm7203CertifiedChildIds, undefined);
+  await box("neCertified-1").selectOption("yes");
+  assert.equal(await total(), -5930);
+  assert.deepEqual((await unit()).neForm7203CertifiedChildIds, ["dependent-2"]);
   assert.deepEqual(await assumed(), []);
+  await box("neCertified-1").selectOption("");
   await enter(box("neReservation"), "");
   assert.equal(await total(), -5193);
   // Both the bill and Form PTC payment are explicitly zero. Neither relief choice changes this total.

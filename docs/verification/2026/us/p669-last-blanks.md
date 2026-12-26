@@ -4,7 +4,7 @@
 [Independent cases](../../../../tests/us/p669-last-blanks/golden.json) ·
 [Targeted tests](../../../../tests/us/p669-last-blanks/visitor.test.ts)
 
-These are assumptions for the 2026 comparison. No new law, parameters or captured returns enter the data.
+These are assumptions for the 2026 comparison. The year data includes a typical plan retirement age.
 The calculation tries the existing answers first. An incomplete visitor column can use the assumptions below.
 A known zero, No, complete month list or state-specific classification takes precedence. The original answers
 remain available to the filed calculation. For the dollar checks below, hold each disclosed assumption fixed.
@@ -20,7 +20,11 @@ remain available to the filed calculation. For the dollar checks below, hold eac
   and the share 79.2%, row H, so $1,000 × 63% = $630. Five months excludes the relative and seven includes
   them. Assume no duplication with a medical deduction. With $4,000 reimbursed, one eligible child and an
   unclaimed older child, min($1,000 + $4,000, $12,000 − $4,000) × 73% = $3,650.
-  With no eligible recipient there is no credit. [Matrix and worksheets](p669-west-care.md)
+  After removal of the last care row, assign remaining reimbursements to an only child on the Oregon
+  worksheet. At $48,000 of wages, a five-year-old is usually four on January 1. For two people,
+  $48,000 ÷ $21,640 is between 220% and 230%. Row S gives min($2,500, $12,000 − $2,500) × 33% = $825.
+  Clearing the exclusion removes the $825. With no eligible recipient there is no credit.
+  [Matrix and worksheets](p669-west-care.md)
 - **Massachusetts.** Assume no unlisted qualifying people. A capable 17-year-old produces zero people
   × $440 even with a care exclusion. [Chapter 62 §6(x), Form 1 and Schedule DI](p669-ma-care.md)
 - **Spouse needing care.** Under [IRC §21(d)(2) and Pub. 503](https://www.irs.gov/publications/p503), a
@@ -52,15 +56,27 @@ remain available to the filed calculation. For the dollar checks below, hold eac
   $39 + $1,300 − $116 − $40 − $60 = $1,123. Assigning it to the first spouse gives
   $89 + $1,207 − $116 − $40 − $60 = $1,080. With $100,000 and $7,000, [Wisconsin](p669-midwest-care.md)
   gives 3% × $7,000 = $210. An explicit first share of $0 gives 3% × $9,500 = $285.
-  WI-2441 counts confirmed people, including eligible children without expenses. At $110,000 of wages and
-  $22,000 net paid for a five-year-old, a second child aged 13 of uncertain eligibility leaves
-  $10,000 × 20% = $2,000. At age 12 the ceiling doubles and the award is $4,000.
+  [WI-2441 pp. 1 and 3](https://www.revenue.wi.gov/TaxForms2026/2026-ScheduleWI-2441-Inst.pdf)
+  counts a qualifying child under 13 during any part of the year even without expenses. Assume a birthday
+  after January 1 if unknown. At $110,000 of wages with $22,000 net paid for a five-year-old, a second
+  child turning 13 on January 1 leaves $10,000 × 20% = $2,000. A later birthday gives $20,000 × 20% = $4,000.
+  The same child increases the [federal expense ceiling](https://www.irs.gov/publications/p503) from
+  $3,000 to $6,000, increasing the credit at 20% from $600 to $1,200 when nothing was excluded.
+  For a head of household aged 41 with children aged 4 and 13, wages $140,000, no premiums, rent $1,350
+  monthly and a July birthday, $14,000 + $6,000 excluded − $5,000 allowed = $15,000. The credit is $3,000.
+  The exclusion exhausts the federal care ceiling. [Federal tax](p4-fed.md) is $16,155 + 24% ×
+  ($140,000 − $24,150 − $105,700) − $4,400 = $14,191. Payroll is 7.65% × $140,000 = $10,710.
+  [Form 1](../sources/p4-mw-wi-instructions.txt#L3958) gives round(5.3% × ($141,000 − $2,100) − $603.54)
+  − $300 school credit − $3,000 = $3,458. Add [sales and fuel](p736-ct-wi.md) of $1,119 × 5.72/5 and
+  13,715.103546 × 1.609344 × 0.09 ÷ 3.785411784 × $0.513 for **$29,908.35**, $1,000 less than on January 1.
 - **Nebraska.** Keep the existing no-claim default without a reservation or named child. With evidence of
   approval, assume qualifying enrollment and guardianship for otherwise eligible children. Apply reserved
   dollars to eligible children first. [Form 7203](https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/f_7203_instruction_only.pdf)
   and the [statutory tiers](p669-ne-ks-nm-care.md) give min($1, $2,000) = $1 at $75,000 with one child aged
   five. For a named child with an unknown reservation use the full $2,000. At $75,001 use $1,000. A denied
-  claim or no qualifying enrollment above the poverty exception gives $0.
+  claim or no qualifying enrollment above the poverty exception gives $0. The [browser replays](p1153.md)
+  now assume the eligible child is on the certificate. $4,968 − $1,000 = $3,968 and −$5,193 − $737 =
+  −$5,930. An explicit Yes keeps both totals. Clearing the reservation restores the original totals.
 - **Pennsylvania.** Assume an employee payroll contribution. [Schedule SP and Philadelphia](p1154-pa-care.md)
   use $24,000 + $5,000 = $29,000. For two children the last band ends at $6,500 + 2 × $9,500 + $2,250 =
   $27,750. Forgiveness on the $737 liability and the related petition refund are both zero.
@@ -132,11 +148,26 @@ remain available to the filed calculation. For the dollar checks below, hold eac
   With a $10 pension the original $225 AGI stands without a material split. In the no-wage example
   the $8,000 standard deduction leaves $6,000 taxable.
   A reported $5,200 on IT-221 lines 1 and 5 is below the $15,000 income threshold, leaving $800 taxable.
-  Assume payments after minimum retirement age unless Form 1040 line 1h is given. Entering $5,200 there
+  At 59, assume payments after minimum retirement age unless Form 1040 line 1h is given. Entering $5,200 there
   raises earned income from zero to $5,200 without adding it again to AGI. Assume those payments followed
   six full calendar months away from work. An explicit No still needs the payroll details under
   [#669](https://github.com/yuorme/tax-visualizer/issues/669).
   [IT-221, Pub. 596 and Pub. 15-A](p858.md)
+  [IRS Publication 596, Disability Benefits](https://www.irs.gov/publications/p596) treats employer
+  disability pay as earned through minimum retirement age. Use the [BLS table 4](https://www.bls.gov/opub/btn/volume-12/how-do-retirement-plans-for-private-industry-and-state-and-local-government-workers-compare.htm)
+  median early retirement age of 55 for both sectors as the usual plan minimum. For $9,400, age 54 gives
+  $9,400 earned, turning 55 gives six of twelve monthly payments ($4,700) and a January 1 birthday at 55
+  or age 56 gives zero. Use IT-221 line 1, or the nonexempt pension when only positive line 5 is supplied.
+  At 35, $9,400 on line 1 with $5,200 on line 5 leaves zero taxable income after deductions. The [EIC and
+  IT-215 calculation](p858.md#disability-retirement-and-earned-income) gives −$664 − (round($664 × 30%)
+  − $45) − ($199 + $63) × 8,584,629 ÷ 20,002,427 = **−$930.44**. Entering zero on 1h leaves just
+  −$63 × 8,584,629 ÷ 20,002,427 = −$27.04. Florida with zero on line 5 still has the federal −$664 or $0.
+- **New York City school credit.** [IT-201 line 69](https://www.tax.ny.gov/forms/html-instructions/2026/it/it201i-2026.htm)
+  uses federal AGI less line 9. At age 67, $243,000 wages + $19,000 pension − $0 IRA distributions =
+  $262,000, above $250,000. A $12,000 IRA share would qualify for $63. Disclose the zero share separately
+  from pension type. At $231,000 wages the full pension fits and no split is needed.
+  For the unclassified pension with care at 54, try payroll endpoints first as for a classified pension.
+  Ordinary pension treatment leaves $3,049 + $11,011 = $14,060 NY AGI.
 - **Mixed pensions.** Retain the mixed selection and disclose [ordinary private treatment](p1227-answers.md)
   of the unallocated amount only if the existing classification bounds leave a gap. At age 40 with no
   special status, $60,000 wages + $10,000 pension gives $70,000 adjusted income in

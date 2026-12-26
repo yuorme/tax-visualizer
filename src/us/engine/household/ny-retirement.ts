@@ -208,7 +208,7 @@ export function priceNyRetirement(
   // A blank wage split may settle the question on its own. Compare both
   // payroll endpoints before enumerating each NY deduction dollar for care.
   // If inconclusive, retain the original baseline and run the full search.
-  const probe = inputs.visitorDefaults && unit.dependentCare && state && open.has("disabilityLine1h");
+  const probe = inputs.visitorDefaults && unit.dependentCare && state && recipients.some(r => r.federal);
   for (const pass of probe ? ["endpoints", "deductions", "earnings"] : ["deductions", "earnings"]) {
     if (pass === "earnings") {
       if ((!split && !perDollar) || baseline?.incomeTax.status !== "complete") break;
