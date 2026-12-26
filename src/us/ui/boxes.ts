@@ -15,6 +15,8 @@ const tapDelay = 500;
  * press or the tap to land too.
  *
  * Finishing can also lock the control that is being pressed. Whatever that press did to it is taken back.
+ *
+ * Dragging a slider isn't a press in this sense. It has no click to wait for, and the totals follow it as it moves.
  */
 export function textBoxes(
   root: HTMLElement,
@@ -57,6 +59,7 @@ export function textBoxes(
   /** Clicks on these are followed by a change or submit event, which does the work. */
   const reportsNext = (target: EventTarget | null) =>
     !!within(target, "label, input:is([type=radio], [type=checkbox]), form button[type=submit]");
+  const isSlider = (target: EventTarget | null) => target instanceof HTMLInputElement && target.type === "range";
   const isLocked = (el: Element) => !el.isConnected || el.matches(":disabled");
 
   function count(box: HTMLInputElement | null) {
@@ -231,9 +234,9 @@ export function textBoxes(
     settle();
   }
   // The browser sends a tap's click after the finger lifts, to whatever is there by then.
-  on("touchstart", () => {
+  on("touchstart", ({ target }) => {
     clearTimeout(tapping);
-    touching = true;
+    touching = !isSlider(target);
   });
   on("touchend", ({ touches }) => {
     clearTimeout(tapping);
@@ -288,7 +291,7 @@ export function textBoxes(
     const from = control instanceof HTMLInputElement ? control.valueAsNumber : Number.NaN;
     pressed = { control, top: topOf(control), from, step: 0 };
     const list = within(event.target, "select");
-    pressing = event.button === 0 && !list;
+    pressing = event.button === 0 && !list && !isSlider(event.target);
     if (!list) return;
     flush();
     if (!open) return;

@@ -25,14 +25,15 @@ import {
   field,
   maxDependents,
   newEntry,
-  numberField,
-  peopleAskedFor,
   readFilingUnit,
   savedEntries,
   showPeople,
 } from "./fields.ts";
+import { paySliders, placeSlider } from "./pay-slider.ts";
+import { type Chip, peopleChips } from "./people-chips.ts";
 import {
   type Results,
+  seniorHome,
   showAssumed,
   showBasis,
   showBreakdown,
@@ -44,6 +45,10 @@ import { keepBenefits, keepUnfinished, readBenefits, readUnfinished, type Unfini
 import css from "./wages.css" with { type: "text" };
 
 const dependentSchema = filingUnitSchema.shape.dependents.element.shape;
+
+const married = "married-filing-jointly";
+/** What someone new needs before they count. The rest has a usual answer. */
+const needed = { adults: ["wages", "age"], dependents: ["dependent-age"] } as const;
 
 /** How long the typing has to stop before an amount counts. */
 const typingPause = 300;
@@ -73,6 +78,8 @@ export function wageEditor(
         <option value="married-filing-jointly">Married</option>
         <option value="head-of-household">Head of household</option></select>`,
       )}</div>
+      <div id="us-people" class="people" role="group" aria-label="People in your household"></div>
+      <p class="us-note" id="us-joining" role="status"></p>
     </section>
     <section class="results us-results" id="us-results" aria-label="Results">
       <div class="result-tools"><fieldset class="seg comparison-view" aria-label="Results to show">
@@ -105,8 +112,8 @@ export function wageEditor(
         .join("")}</fieldset>
       <div id="us-panel"><div class="lbl-row"><h3 id="us-panel-title"></h3>${info("About this card", "")}</div>
       <div data-panel="household"><div id="us-adults"></div></div>
-      <div data-panel="children">${numberField("count", "Children and others you support", maxDependents)}
-        <div id="us-dependents"></div></div>
+      <div data-panel="children"><div id="us-dependents"></div>
+        <button type="button" class="linkbtn" id="us-add-child"></button></div>
       <section id="us-topics" aria-labelledby="us-panel-title"></section></div>
     </section></div>
     <button type="button" id="us-pin" aria-label="Back to the chart"></button>`;
@@ -137,23 +144,62 @@ export function wageEditor(
   let drawnFrom: Results | undefined;
   /** The last accepted household. Only accepting another one changes it. */
   let base: UsScenario;
-  /** Finished entries of the wage form that aren't accepted yet, by control name. */
+  /** Finished entries of the wage form that aren't accepted yet, by `keyOf` their control. */
   const entered = new Map<string, { entry: Entry; text: string }>();
   /** What the accepted household holds for each control. */
   let saved: Record<string, Entry> = {};
   /** Who the rows of the form stand for. It differs from the accepted household while people are joining or leaving. */
   let roster: Roster = { adults: [], dependents: [] };
-  /** Whether a control belongs to someone who isn't in the accepted household, whatever that holds for its row. */
-  function isNew(name: string) {
+  /** Controls are numbered by row. This says who a control is about, so that an answer stays with its person. */
+  function personOf(name: string) {
     const [, field, n] = /^(.+)-(\d+)$/.exec(name) ?? [];
-    if (!n) return false;
+    if (!n) return;
     const list = /^(wages|age|ssn)$/.test(field) ? "adults" : "dependents";
-    return roster[list][Number(n) - 1] !== base.filingUnit[list][Number(n) - 1]?.id;
+    const id = roster[list][Number(n) - 1];
+    return { field, id, at: base.filingUnit[list].findIndex(person => person.id === id) };
+  }
+  const keyOf = (name: string) => {
+    const person = personOf(name);
+    return person ? `${person.field} ${person.id}` : name;
+  };
+  /** Whether a control belongs to someone who isn't in the accepted household. */
+  const isNew = (name: string) => personOf(name)?.at === -1;
+  /** What the accepted household holds for a control, or what someone new starts with. */
+  function savedFor(name: string) {
+    const person = personOf(name);
+    if (!person) return saved[name];
+    return person.at < 0 ? newEntry(name) : saved[`${person.field}-${person.at + 1}`];
   }
   const entries = (name: string) => {
-    const mine = entered.get(name);
-    return mine ? mine.entry : isNew(name) ? newEntry(name) : saved[name];
+    const mine = entered.get(keyOf(name));
+    return mine ? mine.entry : savedFor(name);
   };
+  /** Someone new whose boxes are still blank. They count once those are filled. Until then nothing is refused. */
+  const missing = (list: Chip["list"], at: number) =>
+    needed[list]
+      .filter(field => isNew(`${field}-${at + 1}`) && entries(`${field}-${at + 1}`) === undefined)
+      .map(field => (field === "wages" ? "pay" : "age"));
+  const isJoining = (list: Chip["list"], at: number) => missing(list, at).length > 0;
+  const joiners = () => ({
+    adults: roster.adults.filter((_, at) => isJoining("adults", at)),
+    dependents: roster.dependents.filter((_, at) => isJoining("dependents", at)),
+  });
+  /** Go back to the accepted household, with the people who are still joining it and what is known about them. */
+  function settle(joining: ReturnType<typeof joiners>) {
+    const ids = [...joining.adults, ...joining.dependents];
+    for (const key of [...entered.keys()]) {
+      const id = key.includes(" ") ? key.slice(key.indexOf(" ") + 1) : undefined;
+      if (id === undefined ? key !== "filing" || !joining.adults.length : !ids.includes(id)) entered.delete(key);
+    }
+    const { adults, dependents, retired } = rosterOf(base.filingUnit, roster.retired);
+    roster = {
+      adults: [...adults, ...joining.adults],
+      dependents: [...dependents, ...joining.dependents],
+      retired,
+    };
+  }
+  /** The status to go back to when a spouse leaves. */
+  let statusAlone = "single";
   /** The household to save and calculate once the current event is over. */
   let unwritten: ReturnType<typeof acceptDraft> | undefined;
   let defaults: Set<string>;
@@ -228,8 +274,9 @@ export function wageEditor(
         if (waiting) resume(waiting);
         // The reply can bring the box, default or limit that the unfinished work is about.
         else if (unfinished && finished) update();
-        // The typing went on while this was calculated.
+        // The typing or the slider went on while this was calculated.
         if (paused) countTyping();
+        if (sliders.moving) countSlide();
         showStale();
       }
     } catch (error) {
@@ -285,19 +332,31 @@ export function wageEditor(
     });
     showStale();
   }
-  function dropTrial() {
-    if (!finished) return;
-    entered.clear();
+  /** Take back the entries that were made since a household was last accepted. */
+  function dropEdits() {
+    for (const id of edits) entered.delete(keyOf(id.replace(/^us-/, "")));
+    settle(joiners());
     edits = [];
     refused = undefined;
+  }
+  function dropTrial() {
+    if (!finished) return;
+    dropEdits();
     unfinished = false;
-    roster = rosterOf(base.filingUnit, roster.retired);
     defaults = new Set(finished.defaults);
     errorMessage.remove();
     for (const el of root.querySelectorAll('[aria-invalid="true"]')) el.removeAttribute("aria-invalid");
     topics.undo(finished.view);
     topics.refuse();
     showForm();
+  }
+
+  const sliders = paySliders(root, countSlide, enter);
+  /** Count the pay that a slider shows. While the calculator is busy, its reply does this. */
+  function countSlide() {
+    const box = "busy" in results.dataset ? undefined : sliders.take();
+    if (box) enter(box);
+    showStale();
   }
 
   /** Say so whenever the totals aren't yet those of what is on the page. */
@@ -308,7 +367,7 @@ export function wageEditor(
       waiting ||
       (typed && (!follows(typed) || !typed.value.trim() || typed.value === stuck || guard.noted))
         ? "open"
-        : typed || "busy" in results.dataset
+        : typed || sliders.moving || "busy" in results.dataset
           ? "soon"
           : "";
     if (results.dataset.stale === kind || !drawnFrom) return;
@@ -399,7 +458,9 @@ export function wageEditor(
       home:
         scenario.tenure === "renter"
           ? `Rent${amount(q.monthlyQualifyingRent) && ` ${amount(q.monthlyQualifyingRent)} a month`}`
-          : `Own, ${amount(q.homeValue)}`,
+          : seniorHome(estimate.home)
+            ? "Own, typical senior’s home"
+            : `Own, ${amount(q.homeValue)}`,
       retirement:
         [
           pension && `${usd(pension)} pension`,
@@ -460,6 +521,9 @@ export function wageEditor(
   /** Accept the finished entries together with the last accepted household, or show why not. */
   function update(edited?: HTMLElement) {
     clearTimeout(typing);
+    // What a slider shows is an entry too, whatever is counted first.
+    const slid = sliders.take();
+    if (slid) record(slid);
     if (edited) edits = [...edits.filter(id => id !== edited.id), edited.id];
     const selectedHome = jurisdictionSchema.parse(entries("home"));
     const from = base.home === selectedHome ? base : changeHome(base, selectedHome);
@@ -470,13 +534,21 @@ export function wageEditor(
     try {
       // A refused edit may have been partly written, so it only ever touches a copy.
       const next = structuredClone(from);
-      const rows = [...roster.adults, ...roster.dependents];
+      const joining = joiners();
+      const counted: Roster = {
+        adults: roster.adults.filter(id => !joining.adults.includes(id)),
+        dependents: roster.dependents.filter(id => !joining.dependents.includes(id)),
+      };
+      const rows = [...counted.adults, ...counted.dependents];
       const { adults, dependents } = next.filingUnit;
       removePeople(
         next,
         [...adults, ...dependents].map(({ id }) => id).filter(id => !rows.includes(id)),
       );
-      const read = topics.read({ ...next, filingUnit: readFilingUnit(next.filingUnit, entries, roster) }, !!finished);
+      // A couple files together once both of them count.
+      const { filingStatus } = next.filingUnit;
+      const known = (name: string) => (name === "filing" && joining.adults.length ? filingStatus : entries(name));
+      const read = topics.read({ ...next, filingUnit: readFilingUnit(next.filingUnit, known, counted) }, !!finished);
       const problem = careAgeProblem(read.filingUnit);
       if (problem) throw new Error(problem);
       // Someone who was only on the care claim leaves with their card.
@@ -486,7 +558,9 @@ export function wageEditor(
         peopleIn(base.filingUnit).filter(id => !staying.includes(id)),
       );
       const retired = Math.max(roster.retired ?? 0, highest);
-      const seeded = controls.map(el => el.name).filter(key => defaults.has(key));
+      const seeded = controls
+        .map(el => el.name)
+        .filter(key => defaults.has(key) && !rowIsJoining(key, joining));
       if (topics.defaultTenure) seeded.push("tenure");
       const view = structuredClone(topics.view);
       const hasView =
@@ -498,9 +572,9 @@ export function wageEditor(
       base = unwritten.draft.scenario;
       finished = { hash: unwritten.hash, defaults: [...defaults], view };
       unfinished = false;
-      entered.clear();
       saved = savedEntries(base);
-      roster = rosterOf(base.filingUnit, retired);
+      roster.retired = retired;
+      settle(joining);
       guard.release();
       showForm();
       edits = [];
@@ -577,12 +651,9 @@ export function wageEditor(
     if (waiting) return { name: "Your last entry" };
     if (!control) return { name: "This change" };
     // A new person is unfinished as a whole.
-    if (control.dataset.group === "people") {
-      if (control.id === "us-count" || edits.includes("us-count")) {
-        return { name: "The number of children", ...(shown && { value: String(saved.count) }) };
-      }
-      control = $("us-filing");
-    }
+    const [, kind, n] = /^us-(.+)-(\d+)$/.exec(control.id) ?? [];
+    if (n && isNew(`${kind}-${n}`))
+      return { name: /^(wages|age|ssn)$/.test(kind) ? "Your spouse" : `Child ${n}` };
     const legend = (control.closest("fieldset") ?? control).querySelector("legend")?.textContent;
     const label = root.querySelector(`label[for="${CSS.escape(control.id)}"]`) ?? control.closest("label");
     const text = label?.textContent?.trim();
@@ -597,7 +668,7 @@ export function wageEditor(
     const money = "money" in control.dataset;
     let value: string | undefined;
     if (control.form === form) {
-      const entry = saved[control.name];
+      const entry = savedFor(control.name);
       if (typeof entry === "boolean") return entry ? "“yes”" : "“no”";
       const option =
         control instanceof HTMLSelectElement && Array.from(control.options).find(o => o.value === String(entry));
@@ -619,12 +690,9 @@ export function wageEditor(
   function undo() {
     const first = edits[0];
     boxes.discard();
-    entered.clear();
-    edits = [];
-    refused = undefined;
     waiting = undefined;
     if (!finished) return;
-    roster = rosterOf(base.filingUnit, roster.retired);
+    dropEdits();
     defaults = new Set(finished.defaults);
     guard.release();
     topics.undo(finished.view);
@@ -656,7 +724,7 @@ export function wageEditor(
     if (!finished) return;
     if (waiting) return keepUnfinished(waiting);
     const box = boxes.typed();
-    if (!unfinished && !box) return keepUnfinished(undefined);
+    if (!unfinished && !box && !anyJoining()) return keepUnfinished(undefined);
     keepUnfinished({
       link: finished.hash,
       entries: [...entered],
@@ -672,6 +740,8 @@ export function wageEditor(
   /** Lock the page until the calculator replies, unless this work belongs to another household. */
   function expect(work: Unfinished | undefined) {
     if (!work || !finished || !sameLink(work.link, finished.hash)) return;
+    // People whose boxes are blank need nothing from the calculator.
+    if (!work.edits.length && !work.typed && !work.topics) return resume(work);
     waiting = work;
     keepUnfinished(work);
     note(undefined, () => $("us-pay-card"), true);
@@ -793,47 +863,141 @@ export function wageEditor(
           (el instanceof HTMLInputElement || el instanceof HTMLSelectElement) && !!el.name,
       );
     const before = new Set(names().map(el => el.name));
-    resizeRoster(roster, peopleAskedFor(entries), base);
     showPeople(roster);
     const controls = names();
     const after = new Set(controls.map(el => el.name));
-    for (const name of before) {
-      if (after.has(name)) continue;
-      entered.delete(name);
-      defaults.delete(name);
-    }
+    for (const name of before) if (!after.has(name)) defaults.delete(name);
     for (const control of controls) {
       const { name } = control;
       const entry = entries(name);
       // A person who isn't in the household yet starts with the editor's defaults.
-      if (!before.has(name) && entry !== undefined && isNew(name) && !entered.has(name)) defaults.add(name);
+      if (!before.has(name) && entry !== undefined && isNew(name) && !entered.has(keyOf(name)))
+        defaults.add(name);
       if (control instanceof HTMLSelectElement) control.value = String(entry);
       else if (control.type === "checkbox") control.checked = entry === true;
       else {
-        boxes.show(control, entryText(control, entry) ?? entered.get(name)?.text ?? "");
+        boxes.show(control, entryText(control, entry) ?? entered.get(keyOf(name))?.text ?? "");
       }
       const origin = $(`us-origin-${name}`);
       control.setAttribute("aria-describedby", origin.id);
       control.dataset.group = groupOf(name);
       origin.textContent = name === "wages-1" && defaults.has(name) ? "Example" : "";
+      if (/^wages-/.test(name) && !(typeof entry === "number" && Number.isNaN(entry)))
+        placeSlider(control as HTMLInputElement, Number(entry ?? 0));
     }
     for (const n of roster.dependents.keys()) $(`us-counts-${n + 1}`).textContent = creditsLine(n + 1);
+    showChips();
     return controls;
+  }
+  const anyJoining = () => Object.values(joiners()).some(ids => ids.length > 0);
+  /** Whether a control's row stands for someone who is still joining. */
+  function rowIsJoining(name: string, { adults, dependents }: ReturnType<typeof joiners>) {
+    const id = personOf(name)?.id;
+    return id !== undefined && [...adults, ...dependents].includes(id);
+  }
+
+  function showChips() {
+    const chip = (list: Chip["list"]) => (id: string, at: number) => {
+      const box = `${list === "adults" ? "age" : "dependent-age"}-${at + 1}`;
+      const age = entries(box);
+      const [first] = missing(list, at);
+      return {
+        id,
+        list,
+        at,
+        joining: !!first,
+        // Someone new can be removed again while a box of theirs is refused.
+        group: isNew(box) ? "people" : undefined,
+        name: list === "dependents" ? `Child ${at + 1}` : at ? "Spouse" : "You",
+        detail: first ? `Add ${first}` : Number.isSafeInteger(age) ? `Age ${age}` : "Check age",
+      };
+    };
+    const people = [...roster.adults.map(chip("adults")), ...roster.dependents.map(chip("dependents"))];
+    const room = { adults: roster.adults.length < 2, dependents: roster.dependents.length < maxDependents };
+    chips.show(people, room);
+    const add = $("us-add-child");
+    add.hidden = !room.dependents;
+    add.textContent = roster.dependents.length ? "Add another" : "Add a child or someone else you support";
+    $("us-joining").textContent = people
+      .filter(({ joining }) => joining)
+      .map(({ list, at, name }) => {
+        const who = list === "adults" ? "Your spouse" : name;
+        return `${who} counts once you enter their ${missing(list, at).join(" and ")}.`;
+      })
+      .join(" ");
+  }
+  const chips = peopleChips($("us-people"), {
+    open({ list, at }) {
+      if (list === "dependents") showCards(`us-dependent-age-${at + 1}`);
+      else if (at) goTo(missing(list, at)[0] === "pay" ? "us-wages-2" : "us-age-2");
+      else showCards("us-age-1");
+    },
+    remove(chip) {
+      if (chip.list === "adults") setFiling(statusAlone);
+      else {
+        leave("dependents", chip.at);
+        update();
+      }
+      chips.focusAdder(chip.list);
+    },
+    add(list) {
+      if (list === "adults") {
+        setFiling(married);
+        goTo("us-wages-2");
+      } else addChild();
+    },
+  });
+  $("us-add-child").onclick = addChild;
+  /** One at a time: a child without an age comes first. */
+  function addChild() {
+    const blank = roster.dependents.findIndex((_, at) => isJoining("dependents", at));
+    if (blank < 0) {
+      resizeRoster(roster, { dependents: roster.dependents.length + 1 }, base);
+      update();
+    }
+    showCards(`us-dependent-age-${blank < 0 ? roster.dependents.length : blank + 1}`);
+  }
+  /** Take someone's row out. The rows after it move up, with the marks of their untouched controls. */
+  function leave(list: Chip["list"], at: number) {
+    const [gone] = roster[list].splice(at, 1);
+    for (const key of [...entered.keys()]) if (key.endsWith(` ${gone}`)) entered.delete(key);
+    const marks = [...defaults];
+    defaults.clear();
+    for (const name of marks) {
+      const [, field, n] = /^(.+)-(\d+)$/.exec(name) ?? [];
+      const mine = !!n && /^(wages|age|ssn)$/.test(field) === (list === "adults");
+      if (!mine || Number(n) <= at) defaults.add(name);
+      else if (Number(n) > at + 1) defaults.add(`${field}-${Number(n) - 1}`);
+    }
+  }
+  /** A spouse joins or leaves with the filing status, whichever of the two the visitor uses. */
+  function setFiling(status: string) {
+    const before = String(entries("filing"));
+    if (before !== married) statusAlone = before;
+    defaults.delete("filing");
+    entered.set("filing", { entry: status, text: status });
+    if (status === married) resizeRoster(roster, { adults: 2 }, base);
+    else if (roster.adults.length > 1) leave("adults", 1);
+    update($("us-filing"));
   }
 
   /** The group that a control of the wage form is finished with. */
   function groupOf(name: string) {
-    if (name === "count" || name === "filing" || isNew(name)) return "people";
-    const [, kind, n] = /^(age|dependent-age)-(\d+)$/.exec(name) ?? [];
-    const { adults, dependents } = base.filingUnit;
-    const person = kind && (kind === "age" ? adults : dependents)[Number(n) - 1];
-    return person ? `${name} ${personGroup("care", person.id)}` : name;
+    if (name === "filing" || isNew(name)) return "people";
+    return /^(age|dependent-age)-/.test(name) ? `${name} ${personGroup("care", personOf(name)?.id ?? "")}` : name;
   }
 
   /** Record what one control holds, and nothing else. */
-  function enter(control: HTMLInputElement | HTMLSelectElement) {
+  function record(control: HTMLInputElement | HTMLSelectElement) {
     defaults.delete(control.name);
-    entered.set(control.name, { entry: enteredIn(control), text: control.value });
+    // Emptying a new person's box again leaves it as it was.
+    const blank = control.value === "" && !control.validity.badInput && savedFor(control.name) === undefined;
+    if (blank) entered.delete(keyOf(control.name));
+    else entered.set(keyOf(control.name), { entry: enteredIn(control), text: control.value });
+  }
+  function enter(control: HTMLInputElement | HTMLSelectElement) {
+    if (control.name === "filing") return setFiling(control.value);
+    record(control);
     const [, child] = /^(?:dependent-age|relationship)-(\d+)$/.exec(control.name) ?? [];
     if (child) assumeCredits(child);
     update(control);
@@ -845,7 +1009,7 @@ export function wageEditor(
     if (typeof age !== "number" || !Number.isInteger(age)) return;
     const relationship = dependentSchema.relationship.parse(entries(`relationship-${n}`));
     for (const [key, entry] of Object.entries(usualCredits(age, relationship)))
-      if (defaults.has(`${key}-${n}`)) entered.set(`${key}-${n}`, { entry, text: "" });
+      if (defaults.has(`${key}-${n}`)) entered.set(keyOf(`${key}-${n}`), { entry, text: "" });
   }
 
   form.addEventListener("submit", e => e.preventDefault());
@@ -869,6 +1033,7 @@ export function wageEditor(
       base = openedScenario(draft.scenario);
       saved = savedEntries(base);
       roster = rosterOf(base.filingUnit, draft.retired);
+      statusAlone = "single";
       defaults = new Set(draft.defaults);
       topics.restore(draft.view, defaults.has("tenure"));
       showCard();
@@ -895,7 +1060,7 @@ export function wageEditor(
     /** Resolves once no press or tap is under way. */
     landed: boxes.landed,
     get unfinished() {
-      return unfinished || !!waiting || !!boxes.typed() || Object.keys(topics.halfBenefits).length > 0;
+      return unfinished || anyJoining() || !!waiting || !!boxes.typed() || Object.keys(topics.halfBenefits).length > 0;
     },
   };
 }

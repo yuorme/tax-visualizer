@@ -2,6 +2,7 @@ import { $, must } from "../../../ui/dom.ts";
 import { type FilingUnit, filingUnitSchema, type UsScenario } from "../../contracts/household.ts";
 import { type Roster, setFilingStatus } from "../people.ts";
 import { syncDependentCareWithFilingUnit } from "../topics/care.ts";
+import { paySlider } from "./pay-slider.ts";
 
 export const maxDependents = 6; // Editor capacity, independent of tax eligibility.
 const maximumEditorAge = 120;
@@ -27,7 +28,7 @@ export function field(key: string, label: string, control: string) {
     ${control.replace("CONTROL", `id="us-${key}" name="${key}" form="us-form" aria-describedby="us-origin-${key}"`)}</div>`;
 }
 
-export function numberField(key: string, label: string, max: number | null = null, money = false) {
+function numberField(key: string, label: string, max: number | null = null, money = false) {
   const limit = max === null ? "" : `max="${max}"`;
   const box = `<input CONTROL type="${money ? "text" : "number"}" min="0" ${limit} required autocomplete="off"
     inputmode="${money ? "decimal" : "numeric"}" step="${money ? "any" : "1"}" ${money ? "data-money" : ""}>`;
@@ -46,7 +47,7 @@ function check(key: string, label: string) {
 export const input = (key: string) => $<HTMLInputElement>(`us-${key}`);
 
 /** Accept plain and correctly grouped USD; malformed groups must not silently change pay. */
-export function wageDollars(text: string) {
+function wageDollars(text: string) {
   const raw = text.trim();
   return /^(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(raw)
     ? Math.round(Number(raw.replaceAll(",", "")))
@@ -76,7 +77,7 @@ const facts = [...Object.keys(creditFacts), ...Object.keys(otherFacts)] as Fact[
 
 /** The accepted household as the form's controls hold it. */
 export function savedEntries({ home, filingUnit: unit }: UsScenario) {
-  const saved: Record<string, Entry> = { home, filing: unit.filingStatus, count: unit.dependents.length };
+  const saved: Record<string, Entry> = { home, filing: unit.filingStatus };
   for (const [i, adult] of unit.adults.entries()) {
     saved[`wages-${i + 1}`] = Math.round(adult.grossAnnualWages);
     saved[`age-${i + 1}`] = adult.age;
@@ -110,7 +111,8 @@ function payRow(row: HTMLElement, n: number) {
   // A new spouse needs a pay and an age, so both are asked in the same place.
   row.innerHTML =
     numberField(`wages-${n}`, n === 1 ? "Yearly pay" : "Spouse’s yearly pay", null, true) +
-    (n === 1 ? "" : numberField(`age-${n}`, "Spouse’s age", maximumEditorAge));
+    (n === 1 ? "" : numberField(`age-${n}`, "Spouse’s age", maximumEditorAge)) +
+    paySlider(n);
 }
 
 function adultRow(row: HTMLElement, n: number) {
@@ -171,17 +173,6 @@ export function creditsLine(n: number) {
     : "Doesn’t count for a credit.";
 }
 
-const isCount = (entry: Entry): entry is number =>
-  typeof entry === "number" && Number.isInteger(entry) && entry >= 0 && entry <= maxDependents;
-
-/** How many people the entries ask for. While the count is invalid the current rows stay, however many a link asks for. */
-export function peopleAskedFor(entries: Entries) {
-  const count = entries("count");
-  return {
-    adults: entries("filing") === "married-filing-jointly" ? 2 : 1,
-    ...(isCount(count) && { dependents: count }),
-  };
-}
 /** Show a row for each person. */
 export function showPeople({ adults, dependents }: Roster) {
   resizeRows($("us-pay"), adults.length, payRow, "div");
@@ -200,7 +191,6 @@ export function readFilingUnit(base: FilingUnit, entries: Entries, roster: Roste
     );
   }
   const filingStatus = filingUnitSchema.shape.filingStatus.parse(entries("filing"));
-  readNumber("count", "how many children and others you support", maxDependents);
   const adults = roster.adults.map((id, i) => {
     const n = i + 1;
     return {

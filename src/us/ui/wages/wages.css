@@ -70,6 +70,128 @@
 .us-topic-row {
   min-width: 0;
 }
+/* Under its pay box. A finger that moves up or down on it scrolls the page. */
+.us-slider {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  margin-block: -8px;
+  font: 11.5px var(--font-num);
+  color: var(--muted);
+}
+.us-slider input {
+  --track: 7px;
+  --thumb: 24px;
+  appearance: none;
+  height: 40px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: pan-y pinch-zoom;
+}
+.us-slider input::-webkit-slider-runnable-track {
+  height: var(--track);
+  border-radius: 99px;
+  background: linear-gradient(var(--accent) 0 0) 0 / calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--at, 0)) 100%
+    no-repeat var(--rule);
+}
+.us-slider input::-moz-range-track {
+  height: var(--track);
+  border-radius: 99px;
+  background: var(--rule);
+}
+.us-slider input::-moz-range-progress {
+  height: var(--track);
+  border-radius: 99px;
+  background: var(--accent);
+}
+.us-slider input::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--thumb);
+  height: var(--thumb);
+  margin-top: calc((var(--track) - var(--thumb)) / 2);
+  border: 3px solid var(--accent);
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: 0 1px 3px #0004;
+}
+.us-slider input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 3px solid var(--accent);
+  border-radius: 50%;
+  background: var(--surface);
+}
+.us-slider input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -4px;
+  border-radius: 99px;
+}
+
+/* One chip for each person. */
+#us-people {
+  gap: 7px;
+  margin-top: 6px;
+}
+.us-person {
+  display: flex;
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+  background: var(--bg);
+}
+#us-people button {
+  min-height: 40px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+#us-people .us-person .person {
+  align-content: center;
+  gap: 0;
+  padding: 2px 10px;
+  border: 0;
+  line-height: 1.2;
+}
+#us-people .us-person .person:not(:last-child) {
+  padding-inline-end: 2px;
+}
+#us-people .person.add {
+  align-content: center;
+  padding: 2px 13px;
+  border-color: var(--accent);
+  color: var(--accent);
+  font-size: 13.5px;
+  font-weight: 650;
+}
+.us-person-x {
+  width: 34px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: 500 21px / 1 var(--font-body);
+}
+.us-person.is-joining {
+  border-color: var(--accent);
+}
+.us-person.is-joining small {
+  color: var(--accent);
+  font-weight: 700;
+}
+#us-joining {
+  margin-top: 6px;
+}
+#us-joining:empty {
+  display: none;
+}
+@media (hover: hover) {
+  #us-people button:not(:disabled):hover {
+    background: var(--track);
+    color: var(--ink);
+  }
+}
 .us-label {
   display: flex;
   flex-wrap: wrap;
@@ -176,7 +298,11 @@
 #us-dependents legend {
   padding-inline-end: 8px;
 }
-#us-dependents:not(:empty) {
+#us-dependents fieldset:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+#us-dependents:not(:empty) + #us-add-child {
   margin-top: 14px;
 }
 .us-check {
@@ -387,18 +513,33 @@
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+#us-assumed li small {
+  display: block;
+  margin: -4px 0 7px;
+  color: var(--muted);
+}
+#us-assumed .us-note {
+  margin-top: 7px;
+}
 .us-zero {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   margin: 6px 0 2px;
 }
-#us-assumed .us-zero .linkbtn {
+#us-assumed .us-zero > * {
+  display: flex;
+  align-items: center;
   min-height: 40px;
   padding: 4px 11px;
   border: 1px solid var(--rule);
-  border-radius: 999px;
+  border-radius: 20px;
+  text-align: start;
   text-decoration: none;
+}
+#us-assumed .us-zero span {
+  border-style: dashed;
+  color: var(--muted);
 }
 #us-states-view {
   margin-top: 8px;
@@ -615,14 +756,14 @@ html:has(#us-unfinished) {
   /* Pay, then the results, then the rest of the household. */
   .us-workspace .us-results {
     position: static;
-    margin-block: 8px 10px;
+    margin-block: 7px 10px;
     padding-bottom: 12px;
   }
   .us-results .chart-heading h2 {
     font-size: 22px;
   }
   .us-workspace .us-results {
-    padding-top: 10px;
+    padding-top: 8px;
   }
   .us-results .comparison-view {
     width: 100%;
@@ -631,17 +772,17 @@ html:has(#us-unfinished) {
     flex: auto;
   }
   .us-results .result-tools {
-    margin-bottom: 10px;
+    margin-bottom: 7px;
   }
   .us-results .comparison-view button {
-    min-height: 36px;
+    min-height: 32px;
   }
   .us-basis {
     margin-top: 1px;
     font-size: 13px;
   }
   .us-results .benchmarks {
-    margin: 9px 0 6px;
+    margin: 6px 0 4px;
   }
   .us-results .benchmarks > div {
     padding: 7px 9px;
@@ -656,7 +797,35 @@ html:has(#us-unfinished) {
   }
   .us-pay-card {
     position: relative;
-    padding: 12px 14px;
+    padding: 8px 14px 10px;
+  }
+  /* The slider and the chips took this much height, so that the chart of every state still fits a tall phone. */
+  .us-pay-card .us-label {
+    margin-bottom: 2px;
+  }
+  .us-workspace .us-pay-grid :is(select, input[type="number"], .money) {
+    min-height: 46px;
+  }
+  .us-workspace .us-pay-grid .money {
+    padding-block: 2px;
+  }
+  .us-slider {
+    margin-block: -11px;
+  }
+  #us-people {
+    margin-top: 2px;
+  }
+  #us-assumed {
+    margin-top: 0;
+  }
+  #us-assumed summary {
+    padding-block: 3px;
+  }
+  #us-states-view {
+    margin-top: 5px;
+  }
+  body:has(#us-view:not([hidden])) .masthead {
+    padding: 8px 0 6px;
   }
   #us-pay .money input {
     font-size: 24px;

@@ -8,7 +8,7 @@ import type { Jurisdiction } from "../../contracts/values.ts";
 import type { StateResult, UsLine } from "../../results.ts";
 import { shell } from "../shell.ts";
 import { needOf } from "../topics/cards.ts";
-import { type Region, regionSchema } from "../topics/view.ts";
+import type { Region } from "../topics/view.ts";
 import css from "./regions.css" with { type: "text" };
 
 const dollars = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
@@ -33,11 +33,6 @@ const regionNames: Record<Region, string> = {
   midwest: "Midwest",
   west: "West",
 };
-export const regionOf = (home: Jurisdiction) =>
-  must(
-    regionSchema.options.find(region => regions[region].some(code => code === home)),
-    "US region",
-  );
 const order: readonly Region[] = ["northeast", "south-atlantic", "south-central", "midwest", "west"];
 export const everyState = order.flatMap(region => [...regions[region]]);
 
@@ -58,7 +53,9 @@ export function whyNone(state: StateResult) {
 
 export function stateChart(root: HTMLElement, pin: HTMLElement, choose: (state: Jurisdiction) => void) {
   root.innerHTML = `<style>${css}</style>
+    <button type="button" class="linkbtn" id="us-show-amounts">Exact amounts</button>
     <div id="us-region-plot" role="group" aria-label="Yearly tax in every state, by region, lowest first"></div>
+    <div id="us-amounts" role="group" aria-label="Exact yearly tax in every state, by region, lowest first" hidden></div>
     <p id="us-chart-status" role="status"></p>
     <div class="legend us-types">${taxTypes
       .map(
@@ -67,14 +64,16 @@ export function stateChart(root: HTMLElement, pin: HTMLElement, choose: (state: 
       )
       .join("")}<span><i class="sw sw-ben"></i>Credits paid back to you</span></div>
     <div class="legend"><span><i class="sw us-home-colour"></i>Home</span><span><i class="sw us-away-colour"></i>Compared</span>
-      <span><i class="sw us-none"></i>No total yet</span><span>Tap a state to compare it</span></div>`;
+      <span class="us-key-none"><i class="sw us-none"></i>No total yet</span><span>Tap a state to compare it</span></div>`;
   pin.innerHTML = `<span class="us-pin-totals"></span><span class="us-pin-bars" aria-hidden="true"></span>`;
   const plot = $("us-region-plot");
   const status = $("us-chart-status");
   const pinBars = qs(pin, ".us-pin-bars");
   const columns = new Map<Jurisdiction, HTMLButtonElement>();
   const slivers = new Map<Jurisdiction, HTMLElement>();
-  const groups = new Map<Region, { row: HTMLElement; pinned: HTMLElement }>();
+  const amounts = $("us-amounts");
+  const lines = new Map<Jurisdiction, HTMLButtonElement>();
+  const groups = new Map<Region, { row: HTMLElement; pinned: HTMLElement; list: HTMLElement }>();
   for (const region of order) {
     const row = document.createElement("div");
     row.className = "us-region";
@@ -86,7 +85,21 @@ export function stateChart(root: HTMLElement, pin: HTMLElement, choose: (state: 
     row.append(name);
     const pinned = document.createElement("span");
     pinned.style.setProperty("--states", String(regions[region].length));
+    const heading = document.createElement("h3");
+    heading.textContent = regionNames[region];
+    const list = document.createElement("div");
+    const part = document.createElement("section");
+    part.append(heading, list);
+    amounts.append(part);
     for (const state of regions[region]) {
+      const line = document.createElement("button");
+      line.type = "button";
+      line.className = "code us-amount";
+      line.dataset.state = state;
+      line.append(document.createElement("span"), document.createElement("b"));
+      line.onclick = () => choose(state);
+      lines.set(state, line);
+      list.append(line);
       const button = document.createElement("button");
       button.type = "button";
       button.className = "code us-col";
@@ -103,15 +116,32 @@ export function stateChart(root: HTMLElement, pin: HTMLElement, choose: (state: 
       };
       columns.set(state, button);
       const sliver = document.createElement("i");
+      sliver.dataset.state = state;
       slivers.set(state, sliver);
       row.append(button);
       pinned.append(sliver);
     }
     plot.append(row);
     pinBars.append(pinned);
-    groups.set(region, { row, pinned });
+    groups.set(region, { row, pinned, list });
   }
   bindChartKeys(plot);
+  bindChartKeys(amounts);
+  // The amounts are a list, so the keys that go up and down move through it too.
+  amounts.addEventListener("keydown", event => {
+    const step = { ArrowUp: "ArrowLeft", ArrowDown: "ArrowRight" }[event.key];
+    if (!step) return;
+    event.preventDefault();
+    event.target?.dispatchEvent(new KeyboardEvent("keydown", { key: step, bubbles: true }));
+  });
+  const swap = $("us-show-amounts");
+  swap.onclick = () => {
+    const show = !plot.hidden;
+    amounts.hidden = !show;
+    plot.hidden = show;
+    root.classList.toggle("is-amounts", show);
+    swap.textContent = show ? "Back to the bars" : "Exact amounts";
+  };
 
   function clear(message: string) {
     if (plot.querySelector('[aria-describedby="tip"]')) shell().hideTip();
@@ -132,18 +162,22 @@ export function stateChart(root: HTMLElement, pin: HTMLElement, choose: (state: 
   /** Lowest total first. The states without one follow, in the order of their names. */
   function sort(states: ReadonlyMap<Jurisdiction, StateResult>) {
     const active = document.activeElement;
+    /** Put a region's places in order, unless they are in it already. */
+    const place = (parent: HTMLElement, places: Jurisdiction[], from: ReadonlyMap<Jurisdiction, HTMLElement>) => {
+      const now = Array.from(parent.querySelectorAll<HTMLElement>("[data-state]"), el => el.dataset.state);
+      if (now.join() !== places.join()) parent.append(...places.map(state => must(from.get(state), "place")));
+    };
     const total = (state: Jurisdiction) => states.get(state)?.netTax ?? Number.POSITIVE_INFINITY;
-    for (const [region, { row, pinned }] of groups) {
+    for (const [region, { row, pinned, list }] of groups) {
       const sorted = [...regions[region]].sort((a, b) => {
         const [x, y] = [total(a), total(b)];
         return x === y ? a.localeCompare(b) : x - y;
       });
-      const now = Array.from(row.querySelectorAll<HTMLElement>(".us-col"), el => el.dataset.state);
-      if (now.join() === sorted.join()) continue;
-      row.append(...sorted.map(state => must(columns.get(state), "chart column")));
-      pinned.append(...sorted.map(state => must(slivers.get(state), "pinned bar")));
+      place(row, sorted, columns);
+      place(pinned, sorted, slivers);
+      place(list, sorted, lines);
     }
-    if (active instanceof HTMLElement && active !== document.activeElement && plot.contains(active))
+    if (active instanceof HTMLElement && active !== document.activeElement && root.contains(active))
       active.focus({ preventScroll: true });
   }
 
@@ -165,9 +199,17 @@ export function stateChart(root: HTMLElement, pin: HTMLElement, choose: (state: 
         const sliver = must(slivers.get(code), "pinned bar");
         const name = jurisdictionNames[code];
         const role = code === home ? " (home)" : code === away ? " (compared)" : "";
-        const focused = document.activeElement?.classList.contains("us-col") && plot.contains(document.activeElement);
-        if (!focused) button.tabIndex = code === entry ? 0 : -1;
-        for (const el of [button, sliver]) {
+        const line = must(lines.get(code), "exact amount");
+        for (const [el, group] of [
+          [button, plot],
+          [line, amounts],
+        ])
+          if (!group.contains(document.activeElement)) el.tabIndex = code === entry ? 0 : -1;
+        qs(line, "span").textContent = code === "US-DC" ? "Washington, DC" : name;
+        const amount = state?.status === "complete" ? `${usd(state.netTax)} a year` : "no total yet";
+        qs(line, "b").textContent = state?.status === "complete" ? usd(state.netTax) : "No total";
+        line.setAttribute("aria-label", `${name}${role}: ${amount}`);
+        for (const el of [button, sliver, line]) {
           el.classList.toggle("is-home", code === home);
           el.classList.toggle("is-dest", code === away);
           el.classList.toggle("is-none", state?.status !== "complete");

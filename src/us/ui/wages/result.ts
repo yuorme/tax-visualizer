@@ -6,7 +6,7 @@ import { displayEfficiency } from "../../../ui/driving-units.ts";
 import type { UsScenario } from "../../contracts/household.ts";
 import type { Evidence, Jurisdiction, ResolvedInput } from "../../contracts/values.ts";
 import { fewTotals, taxTypes, usd, whyNone } from "../regions/chart.ts";
-import { labelOf, needOf, plain, plainNames } from "../topics/cards.ts";
+import { assumedAnswer, baseOf, labelOf, needOf, plain, plainNames } from "../topics/cards.ts";
 import type { HalfBenefits } from "../topics/editor.ts";
 import type { TopicEstimate } from "../topics/estimate.ts";
 import type { WageEstimate } from "./estimate.ts";
@@ -44,23 +44,30 @@ export interface Results {
   defaults: ReadonlySet<string>;
 }
 /** Open the card that a box is on, and go to the box. */
-export type GoTo = (id: string) => void;
+type GoTo = (id: string) => void;
 
 const stateIn = ({ estimate }: Results, code?: Jurisdiction) => estimate.states.find(s => s.jurisdiction === code);
 
-/** Whose totals these are, and the way to the visitor's own household. */
+/** What the calculator says about the home it assumed for an owner without a bill. */
+const homeNote = (column: WageEstimate) =>
+  column.status === "available"
+    ? column.assumedAnswers.find(({ effective }) => /^Typical (?:home|bill)/.test(effective))
+    : undefined;
+/** A typical senior's home differs from state to state, so it takes the place of the same home in each. */
+export const seniorHome = (column: WageEstimate) => !!homeNote(column)?.effective.startsWith("Typical home");
+
+/** The home that the totals are for, and the way to the visitor's own. The pay is right above. */
 export function showBasis({ estimate, scenario, away }: Results, example: boolean, change: () => void) {
   const { homeValue, monthlyQualifyingRent: rent } = estimate.quantities;
-  const pay = scenario.filingUnit.adults.reduce((sum, adult) => sum + adult.grossAnnualWages, 0);
-  const home =
-    scenario.tenure === "renter"
-      ? `rent${rent.status === "available" ? ` of ${usd(rent.value)} a month` : ""}`
-      : `${homeValue.status === "available" ? `${usd(homeValue.value)} ` : ""}home`;
-  const same = `the same ${home} in ${away ? "both states" : "every state"}`;
+  const renter = scenario.tenure === "renter";
+  const amount = renter ? rent : homeValue;
+  const home = `${amount.status === "available" ? `${usd(amount.value)} ` : ""}${renter ? "rent" : "home"}`;
   $("us-title").textContent = `Tax across the US, ${scenario.year}`;
   $("us-basis").replaceChildren(
-    example ? `Example: ${usd(pay)} of pay and ${same}. ` : `For ${pay ? `${usd(pay)} of pay and ` : ""}${same}. `,
-    link(example ? "Make it yours" : "Change household", change),
+    seniorHome(estimate.home) || seniorHome(estimate.destination)
+      ? "Typical senior’s home in each state. "
+      : `Same ${home} in ${away ? "both states" : "every state"}. `,
+    link(example ? "Make it yours" : "Change it", change),
   );
 }
 
@@ -77,7 +84,7 @@ export function showLowest({ estimate, scenario, away }: Results, compare: (stat
   const answer = `${jurisdictionNames[code]}, ${usd(lowest.netTax)}`;
   root.append(
     done.length > fewTotals
-      ? `Lowest of ${done.length} ${places} with totals: `
+      ? `Lowest of ${done.length} totals: `
       : done.length > 1
         ? `Only ${done.length} ${places} have a total so far, and another one could be lower. Lowest so far: `
         : "Only one state has a total so far: ",
@@ -169,6 +176,10 @@ interface Assumed {
   id: string;
   label: string;
   value: string;
+  /** More about it, under its line. */
+  note?: string;
+  /** Why it has no box: it needs its state as home or the property tax bill first, or nothing on this page asks it. */
+  where?: "home" | "bill" | "nowhere";
 }
 
 /** The calculator's own list, by the box that changes each one. */
@@ -190,6 +201,13 @@ function typicalAmounts({ estimate, scenario, defaults }: Results, name: (id: st
     list.push({ id: "us-topic-tenure", label: "Own or rent", value: scenario.tenure === "renter" ? "Rent" : "Own" });
   if (scenario.tenure === "owner") {
     add("homeValue", q.homeValue);
+    const seniors = [estimate.home, estimate.destination].filter(seniorHome).length;
+    const line = list.at(-1);
+    if (line?.id === "us-topic-homeValue" && seniors) {
+      const all = seniors === (estimate.destination.status === "available" ? 2 : 1);
+      if (all) line.value = "Typical in each state";
+      else line.note = "One of the two states uses a typical senior’s home instead.";
+    }
   } else add("monthlyQualifyingRent", q.monthlyQualifyingRent, " a month");
   add("annualTaxableSpending", q.annualTaxableSpending, " a year");
   add("annualMiles", q.annualMiles);
@@ -205,43 +223,52 @@ function typicalAmounts({ estimate, scenario, defaults }: Results, name: (id: st
   return { list, zero };
 }
 
-/** The bill for the same home in each state. It differs between them, so each one says whose it is. */
-function propertyBills(
-  { estimate, scenario, away }: Results,
-  find: (path: string, state: Jurisdiction) => string | undefined,
-) {
-  if (scenario.tenure !== "owner") return [];
-  return (
-    [
-      [scenario.home, estimate.home],
-      [away, estimate.destination],
-    ] as const
-  ).flatMap(([state, column]): Assumed[] => {
-    const bill = column.status === "available" ? column.inputs.annualOwnerTax : undefined;
-    if (!state || bill?.status !== "available" || bill.origin !== "Default") return [];
-    return [
-      {
-        id: find("annualPropertyBill", state) ?? "",
-        label: `Property tax bill in ${jurisdictionNames[state]}`,
-        value: `${usd(bill.value)} a year`,
-      },
-    ];
-  });
+/** The bill that a state's total uses until the visitor enters one. */
+function propertyBill(column: WageEstimate, { tenure }: UsScenario, id: string | undefined): Assumed[] {
+  if (tenure !== "owner" || column.status !== "available") return [];
+  const bill = column.inputs.annualOwnerTax;
+  const assumed = homeNote(column);
+  if (bill.status !== "available" || (bill.origin !== "Default" && !assumed)) return [];
+  return [
+    {
+      id: id ?? "",
+      label: "Property tax bill",
+      value: `${usd(bill.value)} a year`,
+      ...(assumed && !seniorHome(column) && { note: "A typical bill, without a senior discount." }),
+      ...(!id && { where: "home" }),
+    },
+  ];
 }
 
-/** What one state's total takes for granted because nobody has answered. */
-function stateAnswers(column: WageEstimate, scenario: UsScenario): Assumed[] {
+/** What one state's total takes for granted because nobody has answered. Its property tax bill is listed apart. */
+function stateAnswers(
+  column: WageEstimate,
+  state: Jurisdiction,
+  scenario: UsScenario,
+  names: ReadonlyMap<string, string>,
+): Assumed[] {
   if (column.status !== "available") return [];
-  const answers = column.assumedAnswers.map(({ control, label, effective }) => ({
-    id: `us-topic-${control}`,
-    label,
-    value: effective.replace(/^None$/, "Neither"),
-  }));
+  const joint = scenario.filingUnit.adults.length > 1;
+  const answers: Assumed[] = [];
+  for (const answer of column.assumedAnswers) {
+    if (answer === homeNote(column)) continue;
+    const id = answer.control && `us-topic-${answer.control}`;
+    const { label, value, where } = assumedAnswer(answer, state, joint, scenario.home);
+    // The same answer for both adults takes one line. It leads to the first one's box.
+    const first = answers.find(a => a.id && baseOf(a.id) === baseOf(id) && a.id !== id && a.value === value);
+    if (first && /^Your spouse’s /.test(label)) {
+      const what = first.label.replace(/^Your /, "").replace(/ \([^)]*\)$/, "");
+      first.label = `${what.charAt(0).toUpperCase()}${what.slice(1)}, for both of you`;
+      continue;
+    }
+    // Some boxes only appear once the bill they go with has been entered.
+    answers.push({ id, label, value, where: where ?? (names.has(id) ? undefined : "bill") });
+  }
   if (column.ohioHistory)
     answers.push({
       id: "us-topic-ohPriorLumpSumRetirementCredit",
-      label: "An earlier Ohio credit for a lump-sum pension",
-      value: "Never claimed",
+      label: names.get("us-topic-ohPriorLumpSumRetirementCredit") ?? "Earlier credit for a lump-sum pension",
+      value: "No",
     });
   /** One answer for each person that the calculator's note is about. */
   const each = (earners: string, id: string, label: string, value: string) => {
@@ -269,29 +296,72 @@ export function showAssumed(
   const list = $("us-assumed-list");
   list.replaceChildren();
   let count = 0;
+  const onPage = (id: string) => names.has(id) || !!document.getElementById(id);
   function group(title: string, answers: Assumed[]) {
     if (!answers.length) return;
     count += answers.length;
     const rows = element("ul");
-    for (const { id, label: called, value } of answers) {
-      const label = names.get(id) ?? called;
+    for (const { id, label, value, note } of answers) {
       const row = element("li");
-      const onPage = names.has(id) || document.getElementById(id);
-      const line = onPage ? link("", () => go(id)) : element("div");
-      if (onPage) line.setAttribute("aria-label", `Change ${label}, now ${value}`);
+      const line = onPage(id) ? link("", () => go(id)) : element("div");
+      if (onPage(id)) line.setAttribute("aria-label", `Change ${label}, now ${value}`);
       line.append(element("span", label), element("b", value));
       row.append(line);
+      if (note) row.append(element("small", note));
       rows.append(row);
     }
     list.append(element("h3", title), rows);
   }
-  const own = stateAnswers(estimate.home, scenario);
-  if (stateIn(results, scenario.home)?.status === "complete")
-    group(`Only for ${jurisdictionNames[scenario.home]}`, own);
-  if (away && stateIn(results, away)?.status === "complete")
-    group(`Only for ${jurisdictionNames[away]}`, stateAnswers(estimate.destination, scenario));
+  /** Answers that all say the same, side by side. */
+  function together(title: HTMLElement, answers: Assumed[], value: string) {
+    if (!answers.length) return;
+    const line = element("div", undefined, "us-zero");
+    for (const { id, label } of answers) {
+      const text = label.replace(/^Your /, "");
+      const shown = text.charAt(0).toUpperCase() + text.slice(1);
+      const change = onPage(id) ? link(shown, () => go(id)) : element("span", shown);
+      if (onPage(id)) change.setAttribute("aria-label", `Change ${label}, now ${value}`);
+      line.append(change);
+    }
+    list.append(title, line);
+  }
+  if (seniorHome(estimate.home) || seniorHome(estimate.destination))
+    list.append(
+      element(
+        "p",
+        "Each state’s bill is for a typical senior’s home there, after senior discounts. We also assume the usual income and claims of earlier years.",
+        "us-note",
+      ),
+    );
+  for (const [state, column] of [
+    [scenario.home, estimate.home],
+    [away, estimate.destination],
+  ] as const) {
+    if (!state || stateIn(results, state)?.status !== "complete") continue;
+    const name = jurisdictionNames[state];
+    // Everything here is about this state, so its name isn't repeated.
+    const answers = [
+      ...propertyBill(column, scenario, find("annualPropertyBill", state)),
+      ...stateAnswers(column, state, scenario, names).map(answer => ({
+        ...answer,
+        label: answer.label.replace(` (${name})`, "").replace(` for ${name}`, ""),
+      })),
+    ];
+    const no = answers.filter(({ value }) => value === "No" || value === "$0");
+    const others = answers.filter(answer => !no.includes(answer));
+    group(name, others);
+    together(others.length ? element("p", "“No” or $0:", "us-note") : element("h3", `${name}: “no” or $0`), no, "no or $0");
+    count += no.length;
+    const reasons = new Set(answers.filter(({ id }) => !onPage(id)).map(({ where }) => where));
+    const why = [
+      reasons.has("bill") && `Enter your property tax bill in ${name} to change the ones that aren’t links.`,
+      reasons.has("home") && `Some can only be changed with ${name} as your home state.`,
+      reasons.has("nowhere") && "This page can’t ask about some of these yet.",
+    ].filter(text => text !== false);
+    if (why.length) list.append(element("p", why.join(" "), "us-note"));
+  }
   const { list: typical, zero } = typicalAmounts(results, nameOf);
-  group("The same home, with each state’s own property tax", propertyBills(results, find));
+
   const people = scenario.filingUnit.dependents.flatMap((child, i): Assumed[] =>
     defaults.has(`childTaxCreditQualifyingChild-${i + 1}`) && child.childTaxCreditQualifyingChild
       ? [
@@ -303,17 +373,8 @@ export function showAssumed(
         ]
       : [],
   );
-  group("For every state", [...typical, ...people]);
-  if (zero.length) {
-    const line = element("p", undefined, "us-zero");
-    for (const { id, label } of zero) {
-      const text = label.replace(/^Your /, "");
-      const change = link(text.charAt(0).toUpperCase() + text.slice(1), () => go(id));
-      change.setAttribute("aria-label", `Change ${label}, now $0`);
-      line.append(change);
-    }
-    list.append(element("h3", "Left at $0"), line);
-  }
+  group("Every state", [...typical, ...people]);
+  together(element("p", "$0:", "us-note"), zero, "$0");
   root.hidden = !count;
   $("us-assumed-title").textContent = `Based on ${count} assumed ${count === 1 ? "answer" : "answers"}`;
 }

@@ -20,7 +20,7 @@ export function startingDraft(): WageDraft {
   scenario.filingUnit.adults[0].grossAnnualWages = examplePay;
   return {
     scenario,
-    defaults: ["home", "filing", "wages-1", "age-1", "ssn-1", "count", "tenure"],
+    defaults: ["home", "filing", "wages-1", "age-1", "ssn-1", "tenure"],
     view: viewSchema.parse({ destination: "US-TX" }),
   };
 }
