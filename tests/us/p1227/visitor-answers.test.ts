@@ -409,7 +409,7 @@ function signedState(scenario: UsScenario) {
   return amount;
 }
 
-test("MI assessment uses half the home value, preserving the capped $1,900 credit", () => {
+test("MI senior assessment scales before applying the capped $1,900 credit", () => {
   const s = retired("US-MI", 66, 0);
   s.tenure = "owner";
   s.household = { annualTaxableSpending: 0, annualMiles: 0, homeValue: 180000 };
@@ -418,7 +418,7 @@ test("MI assessment uses half the home value, preserving the capped $1,900 credi
   const { row } = read(s, s.home);
   assert.equal(row.netTax?.toFixed(2), "3775.64");
   assert.equal(signedState(s), -1301);
-  assert.ok(row.assumedAnswers.some(a => a.effective.includes("$90,000")));
+  assert.ok(row.assumedAnswers.some(a => a.effective.includes("$66,790")));
   s.homeOverrides.miHomesteadTaxableValueExcludingFarmland = 180000;
   assert.equal(signedState(s), 599);
 });

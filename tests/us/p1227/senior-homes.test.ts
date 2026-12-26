@@ -136,7 +136,7 @@ test("one typical bill per home, including separate relief, limits and ceilings"
   }
 });
 
-test("year-end ages, January 1, either spouse blind and personal values select the ordinary bill", () => {
+test("year-end ages, January 1 and blindness select the parcel before scaling the assessment", () => {
   const rate = 0.00704061742948125;
   for (let age = 60; age <= 95; age++) {
     const s = owner("US-CA", age);
@@ -154,7 +154,8 @@ test("year-end ages, January 1, either spouse blind and personal values select t
   assert.equal(page(jan).home.tax.netYearlyTax?.toFixed(2), "5426.20");
   const wa = owner("US-WA", 70);
   wa.household.homeValue = 300000;
-  assert.equal(page(wa).home.tax.netYearlyTax?.toFixed(2), "2220.07");
+  // Frozen value $300,000 × (300,000 / 605,600), 40% taxable at six mills (#1239).
+  assert.equal(page(wa).home.tax.netYearlyTax?.toFixed(2), "356.67");
   wa.household.homeValue = 0;
   assert.equal(page(wa).home.tax.netYearlyTax, 0);
 });

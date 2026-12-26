@@ -287,7 +287,7 @@ test("a Canadian birth-month gap hides the difference and names the earner; a mo
   const model = pairModel(unknown);
   assert.equal(model.difference.status, "incomplete");
   assert.deepEqual(model.difference.status === "incomplete" && model.difference.reasons, [
-    "Manitoba: earner 1's birth month is needed. The MB result depends on the birth month at age 55",
+    "Manitoba: your birth month is needed. The MB result depends on the birth month at age 55",
   ]);
   // Every total built on Manitoba's subtotal says so (reviewers' 375 px overflow case); California's are complete.
   for (const cell of [model.total, model.inDisplay, model.share]) {
