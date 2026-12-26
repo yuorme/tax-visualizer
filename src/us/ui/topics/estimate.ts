@@ -2,7 +2,8 @@ import type { UsScenario } from "../../contracts/household.ts";
 import type { Evidence, Jurisdiction, ResolvedInput } from "../../contracts/values.ts";
 import type { NhDp8Town, UsYearData } from "../../data/schema.ts";
 import { socialSecurityMaxTaxableRate } from "../../engine/federal/seniors.ts";
-import { calculateHousehold, type HouseholdJurisdictionResult } from "../../engine/household.ts";
+import { disclosure } from "../../engine/household/senior-answers.ts";
+import { calculateHousehold, type HouseholdJurisdictionResult, type HouseholdOptions } from "../../engine/household.ts";
 import { maineProviderLimits } from "../../engine/state/credits/regions/ne/maine-care.ts";
 import { nmCountyEligible } from "../../engine/state/credits/regions/w/housing.ts";
 import { ohioHistoryAssumption } from "../../engine/state/mi-oh-claims.ts";
@@ -38,7 +39,12 @@ export function federalTopicLimits(federal: UsYearData["federal"]): FederalTopic
   };
 }
 
-function maineCareQuestion(scenario: UsScenario, data: UsYearData, me?: HouseholdJurisdictionResult) {
+function maineCareQuestion(
+  scenario: UsScenario,
+  data: UsYearData,
+  options: HouseholdOptions,
+  me?: HouseholdJurisdictionResult,
+) {
   const unit = scenario.filingUnit;
   if (!me || (!unit.dependentCare?.persons.length && !unit.paScheduleDC)) return;
   const providerGap = (result?: HouseholdJurisdictionResult) =>
@@ -51,7 +57,7 @@ function maineCareQuestion(scenario: UsScenario, data: UsYearData, me?: Househol
     const jurisdictions = data.jurisdictions.filter(
       j => j.jurisdiction === scenario.home || j.jurisdiction === "US-ME",
     );
-    const without = calculateHousehold({ ...scenario, filingUnit }, { ...data, jurisdictions }).results.find(
+    const without = calculateHousehold({ ...scenario, filingUnit }, { ...data, jurisdictions }, options).results.find(
       r => r.jurisdiction === "US-ME",
     );
     // An older link can contain a split for bills that no longer qualify.
@@ -77,7 +83,12 @@ export interface NhDp8TopicState {
   incomplete: boolean;
 }
 
-function nhDp8Question(scenario: UsScenario, data: UsYearData, nh?: HouseholdJurisdictionResult) {
+function nhDp8Question(
+  scenario: UsScenario,
+  data: UsYearData,
+  options: HouseholdOptions,
+  nh?: HouseholdJurisdictionResult,
+) {
   if (!nh) return;
   const dp8Gap = (result?: HouseholdJurisdictionResult) =>
     result?.incomeTax.status === "incomplete" &&
@@ -110,7 +121,7 @@ function nhDp8Question(scenario: UsScenario, data: UsYearData, nh?: HouseholdJur
     const nhOnly = data.jurisdictions.filter(j => j.jurisdiction === "US-NH");
     const structural = calculateHousehold(structuralScenario, { ...data, jurisdictions: nhOnly }).results[0];
     if (!dp8Gap(structural)) {
-      const without = calculateHousehold(withoutScenario, { ...data, jurisdictions }).results.find(
+      const without = calculateHousehold(withoutScenario, { ...data, jurisdictions }, options).results.find(
         r => r.jurisdiction === "US-NH",
       );
       // Never discard a personal parcel when removing it would silently restore the assumed senior launch residence.
@@ -120,20 +131,27 @@ function nhDp8Question(scenario: UsScenario, data: UsYearData, nh?: HouseholdJur
     return { state: { towns, incomplete: dp8Gap(nh) } as NhDp8TopicState };
   }
   if (dp8Gap(nh)) return { state: { towns, incomplete: true } as NhDp8TopicState };
+  if (nh.assumedAnswers?.some(a => a.control === "nhDp8Town"))
+    return { state: { towns, incomplete: false } as NhDp8TopicState };
 }
 
-/** Resolve shared quantities from home and apply the relevant overrides to each column. */
+/** The page worker supplies the year's withheld list, even when empty. Without
+ * publication status the editor can still check which explicit answers are missing. */
 export function topicEstimate(
   { scenario, destination, chartMembers = [] }: EstimateRequest,
   data: UsYearData,
-  withheld: readonly Jurisdiction[] = [],
+  withheld?: readonly Jurisdiction[],
 ) {
   const requested = new Set([scenario.home, destination, ...chartMembers]);
   const jurisdictions = data.jurisdictions.filter(j => requested.has(j.jurisdiction));
-  const { quantities, results: original } = calculateHousehold(scenario, { ...data, jurisdictions });
+  const options = {
+    typicalSeniorHomes: withheld && jurisdictions.map(j => j.jurisdiction).filter(code => !withheld.includes(code)),
+  };
+  const { quantities, results: original } = calculateHousehold(scenario, { ...data, jurisdictions }, options);
   const me = maineCareQuestion(
     scenario,
     data,
+    options,
     original.find(
       r => r.jurisdiction === "US-ME" && (r.jurisdiction === scenario.home || r.jurisdiction === destination),
     ),
@@ -141,6 +159,7 @@ export function topicEstimate(
   const nh = nhDp8Question(
     scenario,
     data,
+    options,
     original.find(
       r => r.jurisdiction === "US-NH" && (r.jurisdiction === scenario.home || r.jurisdiction === destination),
     ),
@@ -150,6 +169,19 @@ export function topicEstimate(
     if (nh?.replacement && r.jurisdiction === "US-NH") return nh.replacement;
     return r;
   });
+  // The owner editor shows one rent box, with Hawaii's label in either direction.
+  if (scenario.home === "US-HI" || destination === "US-HI") {
+    const ca = results.find(r => r.jurisdiction === "US-CA");
+    const rent = ca?.assumedAnswers?.find(a => a.control === "monthlyQualifyingRent");
+    if (rent) {
+      const shared = disclosure(rent.control, "Monthly qualifying rent before purchase (USD)", rent.effective, "Home");
+      shared.note += " California uses this same entry for mobile-home pad rent.";
+      const line = ca?.tax.lines.find(l => l.id === "state-income");
+      if (line?.amount !== undefined && line.assumption)
+        line.assumption = line.assumption.replace(rent.note, shared.note);
+      Object.assign(rent, shared);
+    }
+  }
   const home = results.find(r => r.jurisdiction === scenario.home);
   const away = results.find(r => r.jurisdiction === destination);
   const nm = results.find(r => r.jurisdiction === "US-NM");
@@ -263,7 +295,10 @@ export function topicEstimate(
   }
   return {
     /** Every state in the request, for the layout's chart and table (#1211). */
-    states: results.map(r => stateResult(scenario, r, withheld.includes(r.jurisdiction))),
+    states: results.map(r => ({
+      ...stateResult(scenario, r, !!withheld?.includes(r.jurisdiction)),
+      assumedAnswers: r.assumedAnswers ?? [],
+    })),
     home: column(home),
     destination: column(away),
     showNmRebateCounty:

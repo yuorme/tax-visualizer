@@ -1231,9 +1231,12 @@ async function exercise(page) {
   await fill("householdIncomeLine13", 32000);
   await fill("qualifyingPropertyTaxPaid", 4000);
   await select("supplementalCityResident", "false");
-  assert.match(await page.textContent("#us-comparison"), /annualPropertyBill/);
+  // #1227 supplies the $3,000 PA bill. The separate $4,000 line 14 still determines the rebate.
+  assert.equal(await total("comparison"), "$3,587");
+  assert.match(await page.textContent("#us-comparison"), /Typical home for a senior owner assumed/);
   await fill("paComparisonPropertyBill", 4500);
   await page.locator("#us-comparison h3", { hasText: "Estimated yearly tax" }).waitFor();
+  assert.equal(await total("comparison"), "$5,087");
   const savedOwner = await share();
   assert.equal(savedOwner.paComparisonPropertyBill, 4500);
   assert.equal(savedOwner.pa1000.qualifyingPropertyTaxPaid, 4000);
@@ -1270,7 +1273,9 @@ async function exercise(page) {
   await topic("Home");
   await level("Advanced");
   await fill("annualPropertyBill", 6500);
-  assert.match(await okBar.getAttribute("aria-label"), /Coverage gap/);
+  // #1227 supplies the senior parcel until the visitor replaces its bill.
+  assert.match(await okBar.getAttribute("aria-label"), /Estimated yearly tax/);
+  assert.match(await okBar.getAttribute("data-tip"), /Typical home for a senior owner assumed/);
   const waTotal = await total();
   const okBill = "okComparisonPropertyBill";
   await field(okBill).fill("invalid");
@@ -1281,6 +1286,7 @@ async function exercise(page) {
   await region("South Central");
   assert.equal(await field(okBill).inputValue(), "");
   await fill(okBill, 4500);
+  assert.doesNotMatch((await okBar.getAttribute("data-tip")) ?? "", /Typical home/);
   assert.equal(await total(), waTotal);
   assert.match(await okBar.getAttribute("aria-label"), /Estimated yearly tax/);
   const shared = await share();
@@ -1305,7 +1311,7 @@ async function exercise(page) {
   assert.equal(await field(okBill).count(), 0);
   assert.equal(draft()[okBill], undefined);
 
-  // #1105 A post-freeze bill can complete NM from the West chart alone.
+  // #1105 and #1227 The post-freeze bill replaces the same $1,600 estimate on the West chart.
   const nmOwner = defaultUsScenario();
   nmOwner.home = "US-TX";
   nmOwner.filingUnit = profiles.find(p => p.id === "mfj-senior-working").filingUnit;
@@ -1314,7 +1320,9 @@ async function exercise(page) {
   await open(link(nmOwner));
   await topic("Home");
   await region("West");
-  assert.match(await nmBar.getAttribute("aria-label"), /Coverage gap/);
+  const nmEstimate = await nmBar.getAttribute("aria-label");
+  assert.match(nmEstimate, /Estimated yearly tax/);
+  assert.match(await nmBar.getAttribute("data-tip"), /Typical home for a senior owner assumed/);
   await field(nmBill).fill("invalid");
   assert.equal(await field(nmBill).getAttribute("aria-invalid"), "true");
   await page.click("#us-undo");
@@ -1323,7 +1331,9 @@ async function exercise(page) {
   await region("West");
   assert.equal(await field(nmBill).inputValue(), "");
   await fill(nmBill, 1600);
+  assert.equal((await nmBar.getAttribute("aria-label")).split(" · ")[2], nmEstimate.split(" · ")[2]);
   assert.match(await nmBar.getAttribute("aria-label"), /Estimated yearly tax/);
+  assert.doesNotMatch((await nmBar.getAttribute("data-tip")) ?? "", /Typical home/);
   const nmSaved = await share();
   assert.equal(nmSaved[nmBill], 1600);
   assert.equal(nmSaved.seniorResidence, undefined);
@@ -1336,7 +1346,8 @@ async function exercise(page) {
   await fill("annualPropertyBill", 6500);
   assert.equal(await total("comparison"), nmTotal);
   await fill(nmBill, "");
-  assert.match(await page.textContent("#us-comparison"), /annualPropertyBill/);
+  assert.equal(await total("comparison"), nmTotal);
+  assert.match(await page.textContent("#us-comparison"), /Typical home for a senior owner assumed/);
   await fill(nmBill, 1850);
   assert.notEqual(await total("comparison"), nmTotal);
   await fits();
