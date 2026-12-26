@@ -1,7 +1,7 @@
-# Dispatching Codex
+# Dispatching agents
 
-Codex uses `.codex/hooks.json` and the active sandbox and approvals. Files in `.claude/` do not configure
-its tools, isolation or permissions. Request escalation when needed and resume the assigned work after approval.
+Each provider uses its own hooks, sandbox and approvals (Codex uses `.codex/hooks.json`; `.claude/` configures
+Claude Code only). Request escalation when needed and resume the assigned work after approval.
 Workers can go straight to [Local validation](#local-validation).
 
 ## Planning and waits
@@ -85,15 +85,32 @@ with atomic `mkdir` (no `-p`). Record the session and PID inside. If both are oc
 is released. The holder removes its record and directory on exit, including failure. Only one designated session
 per host may reclaim stale slots after rechecking that the recorded PID and its suite have stopped.
 
-## Dispatching agy
+## Launching agy
 
-Use `<model>-<effort>` for agy dispatch and the exact model ID alone for planner exclusions.
-Set `--print-timeout 2h` or longer. Keep the [host slot](#local-validation) wait and checks in the foreground
-within the agy session so it waits for their exit status. Include slot contention in the time allowance.
+Use the same worktree, brief and background completion-notice steps as [Launching Codex](#launching-codex). Run agy
+from inside the worktree (it has no folder flag) with `<id>-<effort>` for `--model` and the exact model ID alone for
+planner exclusions: `timeout 9000 ~/.local/bin/agy --model <id>-<effort> --effort <effort> --sandbox --add-dir
+<scratchpad> --print-timeout 2h --output-format json -p "$(cat <scratchpad>/<name>.md)" > <scratchpad>/<name>.json
+2> <scratchpad>/<name>.err`. Read `"response"` and `"status"` from the JSON (`"usage"` gives tokens, `"conversation_id"`
+the session). Keep `--print-timeout` at `2h` or longer, run [host slot](#local-validation) waits and checks in the
+foreground and allow for slot contention. Resume (fix rounds or after a limit) with the same command plus
+`--conversation <id>`.
 
-Give the agent a writable scratch directory and a focused diff or file list. Use single commands and inspect
-denials when output is empty. Keep the original evidence accessible. After a denied tool call, confirm access
-with a small probe after the [access block](orchestrator.md) is cleared and before retrying the job.
+The sandbox blocks git writes, `gh`, the network and sometimes `rg` (use `grep`) even though
+`~/.gemini/antigravity-cli/settings.json` allows git writes, `gh` and the network; that owner-managed list is the real
+boundary. Tell the agent in the brief to run each alone outside the sandbox (`BypassSandbox`), or finished work stays
+uncommitted. A command sent inside the sandbox by mistake is no denial: send it once more outside. Give a focused diff
+or file list; `/private/tmp` and the worktree are writable. Inspect denials when output is empty and keep original
+evidence accessible.
+
+Agy shares a small five-hour pool and a weekly one (one high-effort engine job used ~40% of the five-hour pool on
+24 December 2026). Check `quota-router status` first, stay within the configured concurrency and have the agent commit
+after each point. If a job hits a limit, keep the worktree and schedule a resume one minute after the reset. Before the
+first job of a session or after an agy update, run one logged probe with the cheapest table model at low effort (cap:
+one run, 12 calls): `git fetch`, commit on a throwaway branch, dry-run push, `gh` read, `node` and a scratchpad file.
+After a denial ([access block](orchestrator.md)), stop, report the exact error and proposed fix, and wait until the
+owner clears the block; then run that probe, read its `"response"` line by line (`"status"` says `SUCCESS` even when
+commands were denied), and only then resume the job — if the probe fails, stay blocked.
 
 ## Worktree lifecycle
 

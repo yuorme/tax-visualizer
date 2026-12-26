@@ -353,7 +353,7 @@ orchestrator approval and merge. No other blocking interval was isolated.
    small samples and changing inventories can confound comparisons. Report the sample and elapsed time
    alongside runner-minutes, and flag missing controls.
 2. **Allow at least two hours for agy and keep checks in the foreground.** The
-   [dispatch rule](../agents/dispatch.md#dispatching-agy) addresses #1058's 85-minute timeout during a
+   [dispatch rule](../agents/dispatch.md#launching-agy) addresses #1058's 85-minute timeout during a
    background check. A longer limit can also tie up a slot when a task hangs. Foreground execution keeps
    the exit status visible, and the two-slot limit still applies.
 3. **Serialize ordinary branch refreshes.** The [queue rule](../agents/merge.md#merge-queue) already said
