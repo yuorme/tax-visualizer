@@ -174,6 +174,7 @@ const questions = [
   ["NM", "nmPitRcIncome", "20000", "single-eitc", "owner"],
   ["NY", "nyResidenceMonths", "0", "single-eitc", "owner"],
   ["NY", "nyRealPropertyValue", "1000", "single-eitc", "owner"],
+  ["OK", "okSalesResident-1", "false", "hoh-one-child", "owner"],
   ["OK", "okReceived-federal", "20000", "single-eitc"],
   ["OK", "okReceived-oklahoma", "20000", "single-eitc"],
   ["PA", "permanentlyDisabledUnableToWork", "true", "single-eitc"],
@@ -311,6 +312,16 @@ test("entered state answers still control the next question after a partial clai
   s.home = "US-IN";
   s.homeOverrides = { year: s.year, home: s.home, inCountyFips: "089", annualPropertyBill: 3000 };
   check("IN", s, "inLakeResidentialCreditClaimed", "false");
+  const de = defaultUsScenario();
+  de.home = "US-DE";
+  de.tenure = "renter";
+  Object.assign(de.filingUnit.adults[0], {
+    age: 59,
+    annualHealthPremium: 0,
+    annualQualifyingPension: 10000,
+    dePension: "ineligible",
+  });
+  check("DE", de, "deDisabled-1", "true");
   const nj = defaultUsScenario();
   nj.filingUnit.adults[0].age = 68;
   nj.filingUnit.njPropertyPayments = 1000;
