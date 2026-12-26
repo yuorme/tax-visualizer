@@ -159,6 +159,17 @@ button.us-col {
 body:has(.us-col[aria-describedby="tip"]) #tip {
   white-space: pre-line;
 }
+/* The stacks use the tax colours, so the two states are marked by the column behind them. */
+@container comparison (min-width: 620.02px) {
+  .legend .us-home-colour {
+    background: var(--prov-soft);
+    box-shadow: inset 0 0 0 1px var(--prov-text);
+  }
+  .legend .us-away-colour {
+    background: var(--tint);
+    box-shadow: inset 0 0 0 1px var(--accent);
+  }
+}
 @container comparison (max-width: 620px) {
   #us-region-plot {
     --plot: clamp(24px, 3.7vh, 40px);
