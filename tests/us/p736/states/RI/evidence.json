@@ -207,8 +207,8 @@
     },
     {
       "fields": ["state-income"],
-      "file": "p736-ma-ri-ri-resident-fuel.txt",
-      "line": "under $110,500 ($138,100 joint)"
+      "file": "p859-ri-social.txt",
+      "line": "7Is your Federal AGI on line 3 less than the filing status amount on line 6?"
     },
     {
       "fields": ["state-income"],
@@ -280,8 +280,8 @@
     {
       "id": "RI/single-senior-working-pension/owner",
       "source": {
-        "file": "p736-ma-ri-ri-resident-fuel.txt",
-        "line": "under $110,500 ($138,100 joint)"
+        "file": "p859-ri-social.txt",
+        "line": "7Is your Federal AGI on line 3 less than the filing status amount on line 6?"
       },
       "signedUSD": 40217.8181,
       "calculation": "Federal income 21439.7598 and FICA 7650, plus RI schedule tax 3076.88+.0475*(123950-82050) = 5067.125 before form rounding, TDI 1100, sales 979, net parcel 4000-229.20, and fuel 65.2697+145.8636. RI-1040H is zero on household income 144000."

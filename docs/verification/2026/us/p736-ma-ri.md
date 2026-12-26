@@ -8,15 +8,18 @@ existing PolicyEngine US 2.162.1 and Core 3.39.0 captures. Each jurisdiction has
 Neither launch calculation substitutes a county, city or payment. The statewide and aligned inputs and
 returns coincide for all 60 keys.
 
-| State | Complete and passing | Incomplete | Raw mismatches | Worst annual app minus expected | Key | Other publication blockers |
-| --- | ---: | ---: | ---: | ---: | --- | ---: |
-| MA | 30/30 | 0 | 0 | +$3.00 | `MA/mfj-senior-working/owner` | 0 |
-| RI | 30/30 | 0 | 0 | +$3.00 | `RI/mfj-senior-working/owner` | 0 |
+| State | Complete and passing | Incomplete | Raw mismatches | PE-based preview worst | Key | Full hand worst | Hand key | Other publication blockers |
+| --- | ---: | ---: | ---: | ---: | --- | ---: | --- | ---: |
+| MA | 30/30 | 0 | 0 | +$3.00 | `MA/mfj-senior-working/owner` | +$3.00 | `MA/mfj-senior-working/owner` | 0 |
+| RI | 30/30 | 0 | 0 | +$3.00 | `RI/mfj-senior-working/owner` | +$2.00 | `RI/hoh-eitc-two-children/renter` | 0 |
 
-Both renter cases for the joint working senior also round to +$3.00 in preview. Federal tax on $40,650
-of joint taxable income is $4,385 in the printed table and $4,382 at exact bracket rates. Each state
-preview exercised 30 home results, 30 comparison columns and 58 offered editor entries. Both states
-publish in [wave 1](p736.md). [Federal tax table](../sources/p672-tax-table.txt)
+Both renter cases for the joint working senior also round to +$3.00 in the PE-based preview. Federal tax
+on $40,650 of joint taxable income is $4,385 in the printed table and $4,382 at exact bracket rates.
+Summing the RI worksheet charge lines with matching PE federal tax and FICA gives RI's worst full-hand
+signed delta of +$2.00 at `RI/hoh-eitc-two-children/renter` (`RI/mfj-senior-working/owner` is +$1.75
+using the $830 worksheet state return). Each state preview exercised 30 home results, 30 comparison
+columns and 58 offered editor entries. Both states publish in [wave 1](p736.md).
+[Federal tax table](../sources/p672-tax-table.txt)
 
 ## Common inputs
 
@@ -42,7 +45,7 @@ publish in [wave 1](p736.md). [Federal tax table](../sources/p672-tax-table.txt)
   [DL-201](../sources/p4-mw-fhwa-drivers-2024.txt), [NRCan](../sources/nrcan-passenger-transportation-variables.txt),
   [EIA columns D and E](../sources/p4-sa-eia-fuel.txt), [MA DOR](../sources/p736-ma-ri-ma-fuel-ui.txt),
   [RI Division of Taxation](../sources/p736-ma-ri-ri-resident-fuel.txt),
-  [MA suspension disposition](https://www.nbcboston.com/news/local/massachusetts-gas-tax-relief-plan-rejected/4034302/).
+  [MA DOR Motor Fuel Excise](../sources/p736-ma-dor-motor-fuel-excise.txt).
 - **Local income.** County and city income are explicit zeros. MA uses Methuen's statement on taxing
   authority and a zero 2024 Census reconciliation, carried into 2026. RI's House Fiscal report
   states that municipalities have no income tax authority. [MA FY2027 report](../sources/p4-ne-fix-ma-local-report.txt),
