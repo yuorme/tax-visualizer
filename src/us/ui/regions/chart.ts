@@ -14,7 +14,7 @@ import css from "./regions.css" with { type: "text" };
 const dollars = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 export const whole = (n: number) => Math.sign(n) * Math.round(Math.abs(n)) || 0;
 export const usd = (n: number) => dollars.format(whole(n)).replace("-", "−");
-const compact = (n: number) => (Math.abs(n) < 1000 ? String(whole(n)) : `${whole(n / 1000)}k`).replace("-", "−");
+const compact = (n: number) => (Math.abs(n) < 1000 ? String(whole(n)) : Math.abs(n) < 999500 ? `${whole(n / 1000)}k` : `${Number((n / 1e6).toFixed(1))}M`).replace("-", "−");
 
 /** The types of tax in the order of the Canadian chart, with its colours. */
 export const taxTypes: readonly { line: UsLine; label: string; colour: string }[] = [
@@ -65,7 +65,7 @@ export function stateChart(root: HTMLElement, pin: HTMLElement, choose: (state: 
       )
       .join("")}<span><i class="sw sw-ben"></i>Credits paid back to you</span></div>
     <div class="legend"><span><i class="sw us-home-colour"></i>Home</span><span><i class="sw us-away-colour"></i>Compared</span>
-      <span class="us-key-none"><i class="sw us-none"></i>No total yet</span><span>Tap a state to compare it</span></div>`;
+      <span>Tap a state to compare it</span></div>`;
   pin.innerHTML = `<span class="us-pin-totals"></span><span class="us-pin-bars" aria-hidden="true"></span><span class="sr-only"> Back to the chart</span>`;
   const plot = $("us-region-plot");
   const status = $("us-chart-status");
@@ -265,18 +265,10 @@ export function stateChart(root: HTMLElement, pin: HTMLElement, choose: (state: 
       }
       followTip(tipAt);
       const last = [...done].sort((a, b) => a.netTax - b.netTax).at(-1);
-      const none = results.filter(state => state.status === "blank").length;
-      const text = [];
-      if (last && done.length > fewTotals)
-        text.push(`Highest: ${jurisdictionNames[last.jurisdiction]}, ${usd(last.netTax)}.`);
-      const waiting = results.filter(state => state.status === "withheld").map(whyNone);
-      if (none)
-        text.push(
-          none > 6
-            ? `${none} states need an answer first. Tap one to see what it needs.`
-            : `${new Intl.ListFormat("en-US").format(results.filter(s => s.status === "blank").map(s => jurisdictionNames[s.jurisdiction]))} ${none === 1 ? "needs" : "need"} an answer first.`,
-        );
-      status.textContent = [...text, ...waiting].join(" ");
+      status.textContent = [
+        last && done.length > fewTotals && `Highest: ${jurisdictionNames[last.jurisdiction]}, ${usd(last.netTax)}.`,
+        ...results.filter(state => state.status === "withheld").map(whyNone),
+      ].filter(Boolean).join(" ");
     },
     /** What the bar at the top of a phone says once the totals have scrolled away. `note` is the difference, or why the
      * totals aren't this household's yet. */

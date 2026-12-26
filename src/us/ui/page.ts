@@ -45,7 +45,10 @@ export function openUs(panel: HTMLElement, shell: Shell, link: string | null) {
       editor?.suspend();
       pair?.suspend();
     },
-    shareHash: () => (draft ? acceptDraft(draft).hash : null),
+    shareHash() {
+      editor?.flushPay();
+      return draft ? acceptDraft(draft).hash : null;
+    },
     get unfinished() {
       return editor?.unfinished ?? false;
     },

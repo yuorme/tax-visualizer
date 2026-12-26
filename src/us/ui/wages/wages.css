@@ -272,7 +272,8 @@
   display: none;
 }
 #us-pay .money input {
-  width: 9ch;
+  width: 100%;
+  min-width: 0;
   padding: 2px 0;
   border: 0;
   outline: none;
@@ -569,17 +570,6 @@
 #us-states-view {
   margin-top: 8px;
 }
-/* The next totals are on their way. A quick answer never shows this. */
-.us-results[data-stale="soon"]
-  :is(.benchmarks strong, #us-difference, #us-lowest, #us-states-view, #us-breakdown-view, #us-pair-result) {
-  opacity: 0.5;
-  transition: opacity 0.1s 0.25s;
-}
-/* These wait for the visitor, so they say so at once. */
-.us-results[data-stale="open"]
-  :is(.benchmarks strong, #us-difference, #us-lowest, #us-states-view, #us-breakdown-view, #us-pair-result) {
-  opacity: 0.5;
-}
 .us-results[data-stale="open"] #us-pair-result::before {
   content: "Not updated yet";
   font-weight: 650;
@@ -851,4 +841,8 @@ html:has(#us-unfinished) {
   #us-pay .money input {
     font-size: 24px;
   }
+}
+#us-pay .money input.us-long {
+  font-size: 16px;
+  letter-spacing: -0.03em;
 }

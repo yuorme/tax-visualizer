@@ -30,8 +30,9 @@ export function placeSlider(box: HTMLInputElement, amount: number) {
 export function paySliders(root: HTMLElement, count: () => void, putBack: (box: HTMLInputElement) => void) {
   let timer = 0;
   let last = 0;
-  /** The box whose new amount hasn't counted yet. */
-  let moved: HTMLInputElement | undefined;
+  // Invariant: the box, slider, link and total always describe the same pay once committed.
+  // Keep one pending amount per person during a drag. A later move can replace only that person's amount.
+  const moved = new Set<HTMLInputElement>();
   let pressed: { box: HTMLInputElement; text: string } | undefined;
   const boxOf = (target: EventTarget | null) =>
     target instanceof HTMLInputElement && target.type === "range"
@@ -57,7 +58,7 @@ export function paySliders(root: HTMLElement, count: () => void, putBack: (box: 
     const amount = (target as HTMLInputElement).valueAsNumber;
     box.value = amount.toLocaleString("en-US");
     placeSlider(box, amount);
-    moved = box;
+    moved.add(box);
     countSoon(between / 2);
   });
   root.addEventListener("pointerdown", ({ target }) => {
@@ -71,8 +72,8 @@ export function paySliders(root: HTMLElement, count: () => void, putBack: (box: 
     if (!pressed) return;
     const { box, text } = pressed;
     pressed = undefined;
-    stop();
-    moved = undefined;
+    moved.delete(box);
+    if (!moved.size) stop();
     if (!box.isConnected || box.value === text) return;
     box.value = text;
     putBack(box);
@@ -80,14 +81,13 @@ export function paySliders(root: HTMLElement, count: () => void, putBack: (box: 
   return {
     /** A slider has written an amount that doesn't count yet. */
     get moving() {
-      return !!moved;
+      return moved.size > 0;
     },
-    /** The box with that amount, which now counts. */
     take() {
-      const box = moved;
       stop();
-      moved = undefined;
-      return box?.isConnected ? box : undefined;
+      const boxes = [...moved].filter(box => box.isConnected);
+      moved.clear();
+      return boxes;
     },
   };
 }

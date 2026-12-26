@@ -148,7 +148,7 @@ export function wageEditor(
   const chart = stateChart($("us-states-view"), pin, state => {
     if (!guard.locked) topics.compare(state);
   });
-  /** What the results on the page were drawn from. They stay, dimmed, while the next ones are calculated. */
+  /** What the results on the page were drawn from. They stay visible while the next ones are calculated. */
   let drawnFrom: Results | undefined;
   /** The last accepted household. Only accepting another one changes it. */
   let base: UsScenario;
@@ -367,10 +367,17 @@ export function wageEditor(
   const sliders = paySliders(root, countSlide, enter);
   /** Count the pay that a slider shows. While the calculator is busy, its reply does this. */
   function countSlide() {
-    const box = "busy" in results.dataset ? undefined : sliders.take();
-    if (box) enter(box);
+    if (!("busy" in results.dataset)) finishPay();
     showStale();
   }
+
+  function finishPay() {
+    if (sliders.moving) update();
+  }
+  // A final change (including a keyboard step) must reach the URL before a reload starts.
+  for (const type of ["change", "focusout"]) root.addEventListener(type, event => {
+    if (event.target instanceof HTMLInputElement && event.target.type === "range") finishPay();
+  });
 
   /** Say so whenever the totals aren't yet those of what is on the page. */
   function showStale() {
@@ -465,7 +472,7 @@ export function wageEditor(
     const amount = (input: { status: string; value?: number }) =>
       input.status === "available" && input.value !== undefined ? usd(input.value) : "";
     const total = (key: "annualQualifyingPension") => adults.reduce((sum, adult) => sum + (adult[key] ?? 0), 0);
-    const benefits = adults.reduce((sum, adult) => sum + (adult.socialSecurityBenefits?.gross ?? 0), 0);
+    const benefits = adults.reduce((sum, adult) => sum + (adult.socialSecurityBenefits?.gross ?? adult.unfiledSocialSecurity?.gross ?? 0), 0);
     const pension = total("annualQualifyingPension");
     const premiums = q.workers.status === "complete" ? q.workers.value.map(worker => worker.healthPremium) : [];
     const premium = premiums.reduce((sum, input) => sum + (input.status === "available" ? input.value : 0), 0);
@@ -534,15 +541,20 @@ export function wageEditor(
     const { top, bottom } = visible();
     const cardsAt = $("us-cards").getBoundingClientRect();
     if (cardsAt.top >= top && box.getBoundingClientRect().bottom <= bottom - 8) return;
-    $("us-cards").scrollIntoView({ block: "start", behavior: "smooth" });
+    if (box.getBoundingClientRect().bottom - cardsAt.top > bottom - top - pin.offsetHeight - 24)
+      box.scrollIntoView({ block: "center", behavior: "instant" });
+    else $("us-cards").scrollIntoView({ block: "start", behavior: "instant" });
   }
 
   /** Accept the finished entries together with the last accepted household, or show why not. */
   function update(edited?: HTMLElement, restoredView?: TopicView) {
     clearTimeout(typing);
     // What a slider shows is an entry too, whatever is counted first.
-    const slid = sliders.take();
-    if (slid) record(slid);
+    for (const box of sliders.take()) {
+      if (!personOf(box.name)?.id) continue;
+      record(box);
+      if (!edits.includes(box.id)) edits.push(box.id);
+    }
     if (edited) edits = [...edits.filter(id => id !== edited.id), edited.id];
     const selectedHome = jurisdictionSchema.parse(entries("home"));
     const from = base.home === selectedHome ? base : changeHome(base, selectedHome);
@@ -612,7 +624,7 @@ export function wageEditor(
       keepBenefits(finished.hash, topics.halfBenefits);
       copy.disabled = false;
       // A benefit that isn't counted yet changes only what the page says about it.
-      if (same && shown && halfCounted !== Object.keys(topics.halfBenefits).length > 0) draw();
+      if (same && shown) draw();
     } catch (error) {
       unfinished = true;
       if (trying) return;
@@ -798,10 +810,15 @@ export function wageEditor(
     boxes.retype(box, work.typed.text);
     if (!unfinished) note(box, () => box, false);
   }
-  window.addEventListener("pagehide", () => {
+  function flushPay() {
     if (root.hidden) return;
+    finishPay();
     boxes.flush();
     keep();
+  }
+  window.addEventListener("pagehide", flushPay);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) flushPay();
   });
   // Closing a section would hide the note and Undo with the unfinished box.
   root.addEventListener("toggle", guard.follow, true);
@@ -844,10 +861,8 @@ export function wageEditor(
   function placePin() {
     if (root.hidden) return;
     const { top, bottom } = visible();
-    // The tab for California and Canada has totals of its own, so there only the scroll position counts.
-    const seen = comparison.hidden
-      ? results.getBoundingClientRect().top >= top
-      : ["us-home-total", "us-away-total"].every(id => {
+    // The state pair would be misleading while the province comparison is open.
+    const seen = comparison.hidden || ["us-home-total", "us-away-total"].every(id => {
           const at = $(id).getBoundingClientRect();
           return at.top >= top && at.bottom <= bottom;
         });
@@ -885,7 +900,8 @@ export function wageEditor(
     if (target === arriving && arriving?.selectionStart === arriving?.selectionEnd) arriving?.select();
     arriving = undefined;
   });
-  root.addEventListener("input", () => {
+  root.addEventListener("input", ({target}) => {
+    if (target instanceof HTMLInputElement && target.id.startsWith("us-wages-")) target.classList.toggle("us-long", target.value.length > 6);
     clearTimeout(typing);
     paused = false;
     typing = window.setTimeout(countTyping, typingPause);
@@ -916,6 +932,7 @@ export function wageEditor(
       else if (control.type === "checkbox") control.checked = entry === true;
       else {
         boxes.show(control, entryText(control, entry) ?? entered.get(keyOf(name))?.text ?? "");
+        if (name.startsWith("wages-")) control.classList.toggle("us-long", control.value.length > 6);
       }
       const origin = $(`us-origin-${name}`);
       control.setAttribute("aria-describedby", origin.id);
@@ -1091,8 +1108,9 @@ export function wageEditor(
       }
       expect(work);
     },
+    flushPay,
     suspend() {
-      keep();
+      flushPay();
       generation++;
       calculator.cancel();
       copy.disabled = false;
