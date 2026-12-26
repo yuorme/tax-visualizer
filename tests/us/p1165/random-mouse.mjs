@@ -500,6 +500,7 @@ function everyControl(m, locked) {
 async function play(page, seed, log) {
   const r = randomFrom(seed);
   const m = new Model(start(r));
+  let destination = "US-NM";
   const url = address({ kind: m.kind, basic: m.basic, h: m.accepted });
   await page.goto("about:blank");
   await page.goto(url);
@@ -585,12 +586,12 @@ async function play(page, seed, log) {
       );
     const all = controls(m);
     const ids = all.flatMap(c => (c.id ? [c.id] : []));
-    // Opening Children from a Home or Deductions sequence also shows one unused New Mexico row per child.
+    // Children has one unused row per child only while New Mexico is in the comparison.
     if (m.kind !== "care" && now.selected === "children")
       for (const [i] of m.shown.kids.entries()) {
         for (const part of ["Days", "Fee"]) {
           const id = `us-topic-nm${part}-${i + 1}-1`;
-          assert.equal(now.page[id], "", `${did}: blank ${id}`);
+          assert.equal(now.page[id], destination === "US-NM" ? "" : undefined, `${did}: ${id} for ${destination}`);
           ids.push(id);
         }
       }
@@ -670,6 +671,14 @@ async function play(page, seed, log) {
     await check(log.at(-1), 1);
   }
   async function press(control, times = 1, writes = times) {
+    // A new statement has no Reset button until its second box counts.
+    if (control.statement && !control.there(m.accepted)) {
+      assert.ok(m.open && !(await locate(control).isVisible()));
+      await page.keyboard.press("Enter");
+      m.finish();
+      await check("Enter before Reset", 1);
+      assert.ok(await locate(control).isVisible());
+    }
     log.push(`${times > 1 ? "double click" : "click"} ${control.id ?? control.name ?? `Clear ${control.beside}`}`);
     const box = await place(control);
     await page.mouse.click(...middle(box), { clickCount: times });
@@ -893,6 +902,12 @@ async function play(page, seed, log) {
         await page.locator("select:focus").selectOption(value);
       }
       if (name === "home") m.apply(h => Object.assign(h.fields, { annualPropertyBill: undefined }));
+      else {
+        destination = "US-NY";
+        assert.equal(await page.inputValue("#us-destination"), destination, "immediate comparison");
+        // The chart marks the comparison when the worker returns its totals.
+        await settled();
+      }
       const now = await locate(control).evaluate(el =>
         el.closest("#us-region-plot") ? el.classList.contains("is-dest") : el.value,
       );

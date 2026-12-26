@@ -315,9 +315,10 @@ export function wageEditor(
       scrollBy({ top: box.getBoundingClientRect().top - at, behavior: "instant" });
   }
 
-  /** Amounts whose totals can follow the typing. The others count together with another box. */
+  /** Care statements, benefits and premiums count with the answers that go with them, even after a pause. */
   const follows = (box: HTMLInputElement) =>
-    /^us-wages-/.test(box.id) || (!!box.closest(".us-topic-row") && !/socialSecurity|care-/.test(box.id));
+    /^us-wages-/.test(box.id) ||
+    (!!box.closest(".us-topic-row") && !/socialSecurity|care-|nmDays-|nmFee-|premium-/.test(box.id));
   let typing = 0;
   /** The typing has paused, but the last totals are still being calculated. */
   let paused = false;
