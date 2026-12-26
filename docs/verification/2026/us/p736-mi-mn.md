@@ -113,7 +113,7 @@ The filed federal table gives $2,343 and the app total is $14,128.6046.
 give $20,000 − round(1% × $298,328) = $17,017. Worksheet A and M1SA line 28
 reduce either deduction by round(3% × $53,928) = $1,618. PE `mn_itemizing.py` line 21
 selects $15,399 over $13,682 and `mn_charity_subtraction.py` then returns zero.
-Its continuous tax is $22,173.5098. [M1M line 13](../sources/p736-mn-m1m.txt#L147)
+Its continuous tax is $22,173.5098. [M1M line 13](../sources/p736-mn-m1m.txt#L162-L169)
 allows round(($17,017 − $500) × 50%) = $8,259 with the standard deduction.
 Together $21,941 beats $15,399. The [single schedule](../sources/p4-mw-mn-book.txt#L2076)
 gives round($14,315.27 + 9.85% × ($276,387 − $203,150)) = **$21,529**.
