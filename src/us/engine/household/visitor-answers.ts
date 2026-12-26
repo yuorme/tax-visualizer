@@ -8,6 +8,7 @@ import { number } from "../federal/parameters.ts";
 import type { HouseholdJurisdictionResult } from "../household.ts";
 import { section24Dependent } from "../state/credits/shared.ts";
 import { missingNyDisability, missingNyPayments } from "../state/northeast.ts";
+import { homeAnswers } from "./dependent-answers.ts";
 import { type AssumedAnswer, disclosure, pensionTypes } from "./senior-answers.ts";
 
 declare module "../../contracts/stages.ts" {
@@ -49,7 +50,7 @@ export function visitorColumn(s: VisitorScenario, data: JurisdictionData, answer
   const ny = state === "US-NY";
   if (state !== "US-MO" && s.seniorResidence && !ny) return s;
   let filingUnit = unit;
-  if (state === "US-MS") {
+  if (state === "US-MS" && missing.length) {
     // Even a private plan can pay early. Classify the payment itself.
     filingUnit = {
       ...unit,
@@ -92,7 +93,7 @@ export function visitorColumn(s: VisitorScenario, data: JurisdictionData, answer
     if (adults.some((a, i) => a !== unit.adults[i])) filingUnit = { ...unit, adults };
     if (s.seniorResidence && filingUnit === unit) return s;
   }
-  if (!missing.length && (filingUnit === unit || !ny)) return s;
+  if (!missing.length && filingUnit === unit) return s;
   if (key) {
     unit.adults.forEach((a, i) => {
       if (missing.includes(a))
@@ -342,7 +343,7 @@ export function answerVisitorGaps(
           (path === "ksHomestead.federalEitcReceived" || path === "ksPropertyClaim") &&
           k.federalEitcReceived === undefined
         )
-          unit("ksFederalEitcReceived", 0, "Federal EITC received for Kansas K-40H (USD)");
+          unit(...homeAnswers.ksFederalEitcReceived);
         if (!j.seniorLaunchParcel && path !== "ksHomestead.federalEitcReceived") inputs.ksHomestead = k;
         break;
       }
@@ -494,10 +495,10 @@ export function answerVisitorGaps(
         local("nePtcQualifiedPaid", "Qualifying community college property tax paid (USD)", "$0");
         break;
       case "wiAdditionalHomesteadIncome":
-        unit("wiAdditionalHomesteadIncome", 0, "Additional Wisconsin Schedule H receipts (USD)");
+        unit(...homeAnswers.wiAdditionalHomesteadIncome);
         break;
       case "wiRentIncludesHeat":
-        unit("wiRentIncludesHeat", true, "Wisconsin rent includes heat", "Yes");
+        unit(...homeAnswers.wiRentIncludesHeat);
         break;
       case "wiHomesteadDisabled":
         unit("wiHomesteadDisabled", false, "Wisconsin Schedule H disability", "No");

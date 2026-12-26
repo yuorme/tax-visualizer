@@ -31,15 +31,27 @@ function question(
   };
 }
 
-function home(key: "ksFederalEitcReceived" | "wiAdditionalHomesteadIncome" | "wiRentIncludesHeat", label: string) {
+// A child can expose these questions in the wage editor. The same
+// answers also apply to low-income adults without dependents.
+export const homeAnswers = {
+  ksFederalEitcReceived: ["ksFederalEitcReceived", 0, "Federal EITC received for Kansas K-40H (USD)", "$0"],
+  wiAdditionalHomesteadIncome: [
+    "wiAdditionalHomesteadIncome",
+    0,
+    "Additional Wisconsin Schedule H receipts (USD)",
+    "$0",
+  ],
+  wiRentIncludesHeat: ["wiRentIncludesHeat", true, "Wisconsin rent includes heat", "Yes"],
+} as const;
+
+function home([key, value, label, effective]: (typeof homeAnswers)[keyof typeof homeAnswers]) {
   const kansas = key === "ksFederalEitcReceived";
-  const heat = key === "wiRentIncludesHeat";
   return question(
     kansas ? "US-KS" : "US-WI",
     kansas ? "ksHomestead.federalEitcReceived" : key,
     label,
-    heat ? "Yes" : "$0",
-    unit => (unit[key] === undefined ? { ...unit, [key]: heat ? true : 0 } : unit),
+    effective,
+    unit => (unit[key] === undefined ? { ...unit, [key]: value } : unit),
     key,
   );
 }
@@ -76,7 +88,5 @@ export const dependentQuestions = [
         ? { ...unit, maForm1: { ...unit.maForm1, paidOverHalfHomeUpkeep: true } }
         : unit,
   ),
-  home("ksFederalEitcReceived", "Federal EITC received for Kansas K-40H (USD)"),
-  home("wiAdditionalHomesteadIncome", "Additional Wisconsin Schedule H receipts (USD)"),
-  home("wiRentIncludesHeat", "Wisconsin rent includes heat"),
+  ...Object.values(homeAnswers).map(home),
 ];
