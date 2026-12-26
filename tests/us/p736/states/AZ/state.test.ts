@@ -155,18 +155,32 @@ if (process.argv.includes("--export-edits")) {
       const sheet = changes.get(id);
       assert.ok(old && sheet, id);
       for (const [key, value] of Object.entries(old)) if (value !== "") assert.equal(sheet[key], value, `${id}/${key}`);
+      const cell = (name: string) => {
+        assert.ok(sheet[name]?.trim(), `${id}/${name}`);
+        return Number(sheet[name]);
+      };
       const { tax, incomeTax } = sample.result;
       assert.equal(incomeTax.status, "complete", id);
-      assert.equal(tax.lines.find(line => line.id === "state-income")?.amount, Number(sheet["review-az-care"]), id);
-      assert.equal(
-        incomeTax.value.federal.additionalLines.dependentCareCredit,
-        Number(sheet["az-federal-care-credit"]),
-        id,
-      );
+      const paid = sample.input.filingUnit.dependentCare!.persons.reduce((sum, person) => sum + person.netExpenses, 0);
+      assert.equal(cell("az-care-expenses"), paid, `${id}/az-care-expenses`);
+      const federalCareCredit = cell("az-federal-care-credit");
+      assert.equal(incomeTax.value.federal.additionalLines.dependentCareCredit, federalCareCredit, id);
+      // A.R.S. §43-1022(34) / Form 140 adjustment X: net qualifying care paid less federal Form 2441 credit.
+      const subtraction = cell("az-care-subtraction");
+      assert.equal(subtraction, Math.max(0, paid - federalCareCredit), `${id}/az-care-subtraction`);
+      // Recompute Form 140 net tax from the statute (2.5% flat rate, 2026 standard deduction, $125/dependent).
+      const agi = profile === "hoh-child-care" ? 34_529 : 102_529;
+      assert.equal(incomeTax.value.federal.adjustedGrossIncome, agi, `${id}/agi`);
+      const standardDeduction = sample.input.filingUnit.filingStatus === "head-of-household" ? 24_150 : 32_200;
+      const taxable = Math.max(0, agi - subtraction - standardDeduction);
+      const dependentCredit = 125 * sample.input.filingUnit.dependents.length;
+      const form140Net = Math.max(0, Math.floor(taxable * 0.025 + 0.5) - dependentCredit);
+      assert.equal(cell("review-az-care"), form140Net, `${id}/review-az-care`);
+      assert.equal(tax.lines.find(line => line.id === "state-income")?.amount, cell("review-az-care"), id);
       const { nonrefundableCredits, refundableCredits } = incomeTax.value.stateTaxes[0];
       for (const program of ["az-dependent-credit", "az-increased-excise-credit", "az-property-refund"]) {
         const actual = [...nonrefundableCredits, ...refundableCredits].find(credit => credit.programId === program);
-        assert.equal(actual?.amount ?? 0, Number(sheet[program]), `${id}/${program}`);
+        assert.equal(actual?.amount ?? 0, cell(program), `${id}/${program}`);
       }
       const staged = { ...tables, hand: new Map(tables.hand).set(id, sheet) };
       assert.ok(acceptsRun(scoreCase(sample, staged, evidence)), id);
