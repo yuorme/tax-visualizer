@@ -3,6 +3,7 @@ import type { StateTaxBase } from "../../../../../contracts/stages.ts";
 import type { StateFilingStatus } from "../../../../../contracts/values.ts";
 import type { JurisdictionData } from "../../../../../data/schema.ts";
 import { benefitStatements } from "../../../../federal/seniors.ts";
+import { assumeStateFilingStatus } from "../../../../household/dependent-answers.ts";
 import { splitCandidates } from "../../../../household/split-candidates.ts";
 import { decimalSum, totalIncomeWages } from "../../../../wage-arithmetic.ts";
 import { createStateCreditCalculator } from "../../../credits/index.ts";
@@ -240,7 +241,7 @@ function mississippiAmounts(context: BaseRuleContext) {
     );
   // Ordinary federal Head of Household filers are assumed unmarried or legally separated,
   // matching Alabama's applicant assumption and US launch scope (married filing separately is deferred).
-  if (federalStatus === "single" && residentDependent) {
+  if (federalStatus === "single" && residentDependent && !(assumeStateFilingStatus in input.filingUnit)) {
     throw new CoverageError(
       "filingUnit.headOfFamilyMaintenance",
       "Mississippi Head of Family may apply to this federal single unit; household maintenance is unknown",
@@ -251,6 +252,7 @@ function mississippiAmounts(context: BaseRuleContext) {
   if (
     federalStatus === "head-of-household" &&
     residentDependent &&
+    !(assumeStateFilingStatus in input.filingUnit) &&
     dependents.some(
       d =>
         d.relationship === "other" &&
@@ -284,7 +286,7 @@ function mississippiAmounts(context: BaseRuleContext) {
     dependents.some(d => (d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible) && d.age === 0)
   ) {
     // Household pricing replays each reading and applies the threshold to the whole household's tax (#755).
-    const forced = context.options.mississippiNewbornFullYear;
+    const forced = assumeStateFilingStatus in input.filingUnit ? true : context.options.mississippiNewbornFullYear;
     if (forced !== undefined)
       return mississippiAmountsForStatus(context, forced ? "head-of-household" : "single", itemized);
     const optionalItemized =

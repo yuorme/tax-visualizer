@@ -12,8 +12,9 @@ import { newPersonId, peopleIn, personGroup, type Roster, removePeople, resizeRo
 import { regionChart, regionLabel, regionOf } from "../regions/chart.ts";
 import { careAgeProblem, careDraftFromScenario } from "../topics/care.ts";
 import { topicEditor } from "../topics/editor.ts";
-import type { EstimateRequest, TopicEstimate } from "../topics/estimate.ts";
+import type { TopicEstimate } from "../topics/estimate.ts";
 import type { Region, TopicView } from "../topics/view.ts";
+import { usesChildDefaults } from "./credits.ts";
 import { acceptDraft, openedScenario, sameLink, type WageDraft } from "./draft.ts";
 import {
   type Entry,
@@ -27,13 +28,43 @@ import {
   readFilingUnit,
   savedEntries,
   showPeople,
+  withCreditDefaults,
 } from "./fields.ts";
 import { showEstimate } from "./result.ts";
 import { keepUnfinished, readUnfinished, type Unfinished } from "./unfinished.ts";
 import css from "./wages.css" with { type: "text" };
+import type { WageRequest } from "./worker.ts";
 
 function info(name: string, text: string) {
   return `<button type="button" class="info" aria-label="${name}" data-tip="${text}">i</button>`;
+}
+
+function creditAssumptions(panel: HTMLElement, scenario: UsScenario, defaults: readonly string[]) {
+  const line = document.createElement("p");
+  for (const [i, dependent] of scenario.filingUnit.dependents.entries()) {
+    if (!usesChildDefaults(dependent)) continue;
+    const n = i + 1;
+    const links = [];
+    for (const [key, label] of [
+      ["childTaxCreditQualifyingChild", "child tax credit"],
+      ["otherDependentCreditEligible", "other dependent credit"],
+      ["eitcQualifyingChild", "earned income credit"],
+    ] as const) {
+      const name = `${key}-${n}`;
+      if (!defaults.includes(name)) continue;
+      const link = document.createElement("button");
+      link.type = "button";
+      link.className = "linkbtn";
+      link.textContent = `${label} ${dependent[key] ? "yes" : "no"}`;
+      link.setAttribute("aria-label", `Dependent ${n} ${link.textContent}`);
+      link.onclick = () => $(`us-${name}`).focus();
+      links.push(link);
+    }
+    if (!links.length) continue;
+    line.append(line.childNodes.length ? " · " : "Assumed for ", `dependent ${n} — `);
+    for (const [index, link] of links.entries()) line.append(index ? ", " : "", link);
+  }
+  if (line.childNodes.length) panel.querySelector("dl")?.after(line);
 }
 
 export function wageEditor(
@@ -71,7 +102,7 @@ export function wageEditor(
   for (const code of jurisdictionSchema.options) home.add(new Option(jurisdictionNames[code], code));
   const results = $("us-estimate");
   const copy = $<HTMLButtonElement>("copy-link");
-  const calculator = new CalculationClient<EstimateRequest, TopicEstimate>(workerSource);
+  const calculator = new CalculationClient<WageRequest, TopicEstimate>(workerSource);
   const boxes = textBoxes(root, [form, $("us-topics")], box => (box.form === form ? () => enter(box) : undefined));
   const guard = editGuard([form, $("us-topics"), $("us-region-chart"), qs(root, ".us-destination")], undo, group =>
     topics.showCareAge(group),
@@ -156,6 +187,33 @@ export function wageEditor(
     );
   }
 
+  function showColumn(
+    panel: HTMLElement,
+    column: TopicEstimate["home"],
+    place: UsScenario["home"],
+    scenario: UsScenario,
+    answer: TopicEstimate,
+  ) {
+    showEstimate(panel, column, jurisdictionNames[place], answer.sources);
+    creditAssumptions(panel, scenario, finished?.defaults ?? []);
+    if (column.status !== "available") return;
+    for (const { control, label } of column.assumedAnswers) {
+      if (!["ksFederalEitcReceived", "wiAdditionalHomesteadIncome", "wiRentIncludesHeat"].includes(control)) continue;
+      const link = document.createElement("button");
+      link.type = "button";
+      link.className = "linkbtn";
+      link.textContent = `Edit ${label}`;
+      link.onclick = () => {
+        if (unfinished) return;
+        topics.view.topic = "Home";
+        if (!topics.view.advanced.includes("Home")) topics.view.advanced.push("Home");
+        update();
+        $(`us-topic-${control}`).focus();
+      };
+      panel.querySelector(".us-total")?.after(link);
+    }
+  }
+
   async function calculate(scenario: UsScenario, region: Region, current: number) {
     noteFocus();
     shown = undefined;
@@ -165,15 +223,21 @@ export function wageEditor(
       const { destination } = topics.view;
       const comparison = $("us-comparison");
       comparison.replaceChildren();
-      const answer = await calculator.calculate({ scenario, destination, chartMembers: regions[region] });
+      const defaults = finished?.defaults ?? [];
+      const assumedChild = scenario.filingUnit.dependents.some(
+        (d, i) =>
+          (d.childTaxCreditQualifyingChild && defaults.includes(`childTaxCreditQualifyingChild-${i + 1}`)) ||
+          (d.otherDependentCreditEligible && defaults.includes(`otherDependentCreditEligible-${i + 1}`)),
+      );
+      const answer = await calculator.calculate({ scenario, destination, chartMembers: regions[region], assumedChild });
       await boxes.landed();
       if (answer && current === generation) {
         shown = answer;
         chart.render(answer.chart, scenario.home, destination);
         topics.render(scenario, answer);
-        showEstimate(results, answer.home, jurisdictionNames[scenario.home], answer.sources);
+        showColumn(results, answer.home, scenario.home, scenario, answer);
         if (destination) {
-          showEstimate(comparison, answer.destination, jurisdictionNames[destination], answer.sources);
+          showColumn(comparison, answer.destination, destination, scenario, answer);
           const heading = document.createElement("h2");
           heading.textContent = jurisdictionNames[destination];
           comparison.prepend(heading);
@@ -202,7 +266,7 @@ export function wageEditor(
     shownHome = selectedHome;
     const from = base.home === selectedHome ? base : changeHome(base, selectedHome);
     topics.setHome(from);
-    const controls = showForm();
+    const { controls, answers } = showForm();
     errorMessage.remove();
     for (const el of root.querySelectorAll('[aria-invalid="true"]')) el.removeAttribute("aria-invalid");
     try {
@@ -214,7 +278,7 @@ export function wageEditor(
         next,
         [...adults, ...dependents].map(({ id }) => id).filter(id => !rows.includes(id)),
       );
-      const read = topics.read({ ...next, filingUnit: readFilingUnit(next.filingUnit, entries, roster) }, !!finished);
+      const read = topics.read({ ...next, filingUnit: readFilingUnit(next.filingUnit, answers, roster) }, !!finished);
       const problem = careAgeProblem(read.filingUnit);
       if (problem) throw new Error(problem);
       // Someone who was only on the care claim leaves with their card.
@@ -451,9 +515,10 @@ export function wageEditor(
       entered.delete(name);
       defaults.delete(name);
     }
+    const answers = withCreditDefaults(entries, defaults, roster, base.filingUnit);
     for (const control of controls) {
       const { name } = control;
-      const entry = entries(name);
+      const entry = answers(name);
       // A person who isn't in the household yet starts with the editor's defaults.
       if (!before.has(name) && entry !== undefined && isNew(name) && !entered.has(name)) defaults.add(name);
       if (control instanceof HTMLSelectElement) control.value = String(entry);
@@ -466,7 +531,7 @@ export function wageEditor(
       control.dataset.group = groupOf(name);
       origin.textContent = control.value === "" ? "" : defaults.has(name) ? "Default" : "User-entered";
     }
-    return controls;
+    return { controls, answers };
   }
 
   /** The group that a control of the wage form is finished with. */

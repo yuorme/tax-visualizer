@@ -12,6 +12,7 @@ import { type OwnerScenario, ordinaryOwnerBill, typicalSeniorHome } from "../../
 import { resolveJurisdictionInputs } from "../defaults/resolve.ts";
 import { number } from "../federal/parameters.ts";
 import type { HouseholdJurisdictionResult } from "../household.ts";
+import { dependentQuestions } from "./dependent-answers.ts";
 import { type AssumedAnswer, disclosure, seniorAnswers } from "./senior-answers.ts";
 import { resolveSeniorProperty, seniorHouseholdProgram } from "./senior-property.ts";
 
@@ -73,6 +74,7 @@ function household<K extends keyof FilingUnit>(
 // #1153. A coverage path is the authority for whether the question matters.
 // Do not infer eligibility from a second set of tax thresholds in this table.
 const questions = [
+  ...dependentQuestions,
   adult(
     "US-VA",
     "vaDisabilityIncome",
