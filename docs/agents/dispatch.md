@@ -96,17 +96,21 @@ the session). Keep `--print-timeout` at `2h` or longer, run [host slot](#local-v
 foreground and allow for slot contention. Resume (fix rounds or after a limit) with the same command plus
 `--conversation <id>`.
 
-The sandbox blocks git writes, `gh` and the network even though `~/.gemini/antigravity-cli/settings.json` allows them;
-that owner-managed list is the real boundary. Tell the agent in the brief to run each alone outside the sandbox
-(`BypassSandbox`), or finished work stays uncommitted. Give a focused diff or file list; `/private/tmp` and the
-worktree are writable. Inspect denials when output is empty and keep original evidence accessible.
+The sandbox blocks git writes, `gh`, the network and sometimes `rg` (use `grep`) even though
+`~/.gemini/antigravity-cli/settings.json` allows git writes, `gh` and the network; that owner-managed list is the real
+boundary. Tell the agent in the brief to run each alone outside the sandbox (`BypassSandbox`), or finished work stays
+uncommitted. A command sent inside the sandbox by mistake is no denial: send it once more outside. Give a focused diff
+or file list; `/private/tmp` and the worktree are writable. Inspect denials when output is empty and keep original
+evidence accessible.
 
 Agy shares a small five-hour pool and a weekly one (one high-effort engine job used ~40% of the five-hour pool on
 24 December 2026). Check `quota-router status` first, stay within the configured concurrency and have the agent commit
 after each point. If a job hits a limit, keep the worktree and schedule a resume one minute after the reset. Before the
-first job of a session, or after an agy update or a denial ([access block](orchestrator.md)), run one logged probe with
-the cheapest table model at low effort (cap: one run, 12 calls): `git fetch`, commit on a throwaway branch, dry-run
-push, `gh` read, `node` and a scratchpad file.
+first job of a session or after an agy update, run one logged probe with the cheapest table model at low effort (cap:
+one run, 12 calls): `git fetch`, commit on a throwaway branch, dry-run push, `gh` read, `node` and a scratchpad file.
+After a denial ([access block](orchestrator.md)), stop, report the exact error and proposed fix, and wait until the
+owner clears the block; then run that probe, read its `"response"` line by line (`"status"` says `SUCCESS` even when
+commands were denied), and only then resume the job — if the probe fails, stay blocked.
 
 ## Worktree lifecycle
 
