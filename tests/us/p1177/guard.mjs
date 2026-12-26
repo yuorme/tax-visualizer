@@ -329,6 +329,111 @@ const shown = page =>
   ]);
 
 const cases = {
+  async "old amounts leave with the bill, one Undo restores both, and pausing on a digit is safe"(t) {
+    const { open, box, draft, page, total, enter, reload, saved } = t;
+    const home = "US-MA";
+    const s = household(home, single, [adult(1, 70, 0)], [], {
+      homeOverrides: { home, year: 2026, annualPropertyBill: 3300 },
+      unit: { maEligiblePropertyTax: 0, maWaterSewer: 0, maAssessedValue: 300000, maAdditionalIncome: 10700 },
+    });
+    const notice = page.locator("#us-cleared");
+    await open(s, on("Home"));
+    const old = await draft();
+    assert.equal(await total(), "$3,300");
+    const bill = box("annualPropertyBill");
+    await bill.fill("3");
+    await page.waitForTimeout(500);
+    await bill.pressSequentially("300");
+    await bill.blur();
+    assert.deepEqual(await draft(), old);
+    assert.equal(await notice.count(), 0);
+    for (const [value, expected] of [
+      ["4000", "$1,110"],
+      ["", "$2,110"],
+    ]) {
+      await enter(bill, value);
+      assert.equal(await total(), expected);
+      assert.equal(await notice.count(), 1);
+      assert.match(await notice.textContent(), /MA eligible tax.*MA assessed value.*MA water and sewer/);
+      assert.equal((await saved()).filingUnit.maAdditionalIncome, 10700);
+      assert.equal((await saved()).filingUnit.maEligiblePropertyTax, undefined);
+      await notice.getByRole("button", { name: "Undo" }).click();
+      assert.equal(await total(), "$3,300");
+      assert.deepEqual(await draft(), old);
+    }
+    await box("tenure").selectOption("renter");
+    assert.match(await notice.textContent(), /MA property tax bill.*MA eligible tax/);
+    await box("tenure").selectOption("owner");
+    assert.equal(await total(), "$2,110");
+    await reload();
+    assert.equal(await total(), "$2,110");
+    assert.equal((await draft()).filingUnit.maAssessedValue, undefined);
+  },
+  async "moving retires the old amounts in both columns and leaves a third bill alone"(t) {
+    const { open, wage, page, draft, total, column } = t;
+    const home = "US-ME";
+    await open(
+      household(home, single, [adult(1, 70, 40000)], [], {
+        homeOverrides: { home, year: 2026, annualPropertyBill: 3300 },
+        unit: { meDeferredTax: 2000, meDisabledVeteran: false, maWaterSewer: 500 },
+        pa1000: { qualifyingPropertyTaxPaid: 0, householdIncomeLine13: 10000 },
+        paComparisonPropertyBill: 4000,
+        maComparisonPropertyBill: 3000,
+      }),
+      on("Home", { destination: "US-PA" }),
+    );
+    const old = await draft();
+    assert.equal(await total(), "$7,200");
+    const before = await column("PA");
+    await wage("home").selectOption("US-PA");
+    const moved = await draft();
+    assert.equal(moved.filingUnit.meDeferredTax, undefined);
+    assert.equal(moved.filingUnit.meDisabledVeteran, false);
+    assert.deepEqual(moved.pa1000, { householdIncomeLine13: 10000 });
+    assert.equal(moved.maComparisonPropertyBill, 3000);
+    assert.equal(moved.filingUnit.maWaterSewer, 500);
+    assert.match(await page.textContent("#us-cleared"), /ME deferred tax.*PA-1000 eligible tax/);
+    const fresh = await total();
+    await page.click("#us-undo-cleared");
+    assert.equal(await total(), "$7,200");
+    assert.equal(await column("PA"), before);
+    assert.deepEqual(await draft(), old);
+    await open(moved, on("Home"));
+    assert.equal(await total(), fresh);
+  },
+  async "the Ohio retirement claim and carryforward leave with the spouse and Undo restores both"(t) {
+    const { open, page, draft, total, reload } = t;
+    const home = "US-OH";
+    await open(
+      household(
+        home,
+        joint,
+        [
+          adult(1, 67, 20000, { annualQualifyingPension: 20000 }),
+          adult(2, 67, 0, { ohPriorRetirementRecipient: true }),
+        ],
+        [],
+        {
+          homeOverrides: { home, year: 2026, annualPropertyBill: 0 },
+          unit: { ohPriorLumpSumRetirementCredit: true, ohAnnualLumpSumCarryforward: 75 },
+        },
+      ),
+      on("Retirement"),
+    );
+    const old = await draft();
+    assert.equal(await total(), "$2,296");
+    const remove = page.getByRole("button", { name: "Remove spouse", exact: true });
+    await remove.click();
+    assert.equal(await total(), "$3,897");
+    assert.match(await page.textContent("#us-cleared"), /OH prior retirement credit.*OH annual carryforward/);
+    await page.click("#us-undo-cleared");
+    assert.equal(await total(), "$2,296");
+    assert.deepEqual(await draft(), old);
+    await remove.click();
+    await reload();
+    assert.equal(await total(), "$3,897");
+    assert.equal((await draft()).filingUnit.ohAnnualLumpSumCarryforward, undefined);
+  },
   // Section 1 of the plan, and the replays behind it.
   async "a bill edited beside an unfinished box isn't lost ($1,000)"(t) {
     const { box, wage, open, enter, attempt, region, draft, column } = t;

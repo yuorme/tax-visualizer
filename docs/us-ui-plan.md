@@ -23,6 +23,11 @@ US launch, US page PRs, including Complex ones, merge automatically after indepe
 4. Step 15 moves people, children, care and home. Keep each child's care with that child.
 5. Step 16 moves the remaining cards, results table and assumed answers.
 
+Steps 14–16 landed in [#1235](https://github.com/yuorme/tax-visualizer/pull/1235). The
+[December 24 order](https://github.com/yuorme/tax-visualizer/issues/1201#issuecomment-8059393432)
+moved the layout ahead of the remaining questions. After the layout and bill defaults, finish step 3,
+then 8, 5, 6, 32, 7, 30, 31, 19 and 20.
+
 Check all 1,500 non-DC launch comparisons and 200 random ordinary households. Require totals for every non-DC
 comparison in both sets and 50 of 51 for each of #1227’s three examples. Preserve existing complete totals.
 The combined PR needs two blind Astra high reviews on the same head. The prototype reviews do not count.
@@ -132,17 +137,18 @@ halves of steps 5, 6, 7, 19, 21, 22, 24 and 25 to 29.
 | 1 | Check before accepting | **Done** in [#1169](https://github.com/yuorme/tax-visualizer/pull/1169). No more $2 bills or links that open Canada | | |
 | 2 | Guard ([#1177](https://github.com/yuorme/tax-visualizer/issues/1177)): lock around one group, identities while editing, recover half-finished people | Totals stay while editing. The $280 to $1,050 errors are gone, and the three in G ($863, $398, $737) | Complex | Pair |
 | [#1164](https://github.com/yuorme/tax-visualizer/pull/1164) | Usual answers | Blank columns fall from 541 to 463 | Normal | Two rounds done |
-| 3 | Clear old credit amounts when a bill is replaced, cleared or moved | MA, RI and ME are right after a new bill | Normal | One |
+| 3 | [Clear old property amounts](https://github.com/yuorme/tax-visualizer/issues/1201) and [former claimants](https://github.com/yuorme/tax-visualizer/issues/1222) | One notice names the cleared answers. Undo restores the previous household | Normal | One |
+| 13 | Calculator sends amounts by type, applied credits, assumed answers and which states can be ordered | Nothing | Normal | One |
+| 14–16 | Household cards, results, pinned chart and assumed answers | **Done** in [#1235](https://github.com/yuorme/tax-visualizer/pull/1235) | Complex | Pair |
 | 4 | Maine and Illinois tax rule | **Done** in [#1127](https://github.com/yuorme/tax-visualizer/pull/1127) | | |
+| 8 | DC shows no number, blank states say why, New Mexico's two-quarter assumption is explained | DC is hatched | Normal | One |
 | 5 | The bill and qualifying-share boxes for that rule. Closes #1113 | ME and IL owners say how much of a bill counts | Normal | One |
 | 6 | New Jersey student exemption, with its question ([#1152](https://github.com/yuorme/tax-visualizer/issues/1152)) | $25 to $55 less for those families | Normal | One |
 | 32 | Louisiana's care provider rating, 0 to 5 stars for each child. The engine has the rule | Families paying for care can finish Louisiana. A blank leaves a $100 range | Normal | One |
 | 7 | Iowa and Utah assumed answers, with one box each ([#1153](https://github.com/yuorme/tax-visualizer/issues/1153)) | Both fill for working-age households | Normal | One |
 | 30 | Refine usual answers, finish fixes deferred from #1164 and disclose Pennsylvania’s limit. | More states fill, each marked as assumed. Pennsylvania shows the $460 risk | Normal | Pair |
-| 8 | DC shows no number, blank states say why, New Mexico's two-quarter assumption is explained | DC is hatched | Normal | One |
 | 31 | Does someone claim you as a dependent, or could they? Three answers, below | No wrong total for a claimed ($393) or claimable ($580) adult | Normal | Pair |
 | 19 | DC: rent, who pays it, child care when comparing, and the four senior bills | DC gets answers, still hatched | Normal | Pair |
-| 13 | Calculator sends amounts by type, applied credits, assumed answers and which states can be ordered | Nothing | Normal | One |
 | 20 | DC evidence and publication ([#916](https://github.com/yuorme/tax-visualizer/issues/916)) | 51 of 51 published | Complex | Pair |
 | 17 | The three facts: a. how states use them, b. the card | Real answers replace assumed ones | Normal | Pair for a, one for b |
 | 18 | One pension question, one rental question, one on other income | About 84 columns can fill with fewer questions | Normal | Pair |
@@ -193,8 +199,8 @@ Steps sharing a file run one after another, including open PRs. The table record
 
 | While this runs | This can run beside it |
 | --- | --- |
-| 1, 2, #1164, 3, 5, 6, 32, 7, 30, 8, 31, 19, one at a time in that order | 9 in its own folder, and drafting #916 evidence |
-| 13 | 20 |
+| 1, 2, #1164, 3 | 13 beside 3 if the files are separate |
+| 14–16, 8, 5, 6, 32, 7, 30, 31, 19, 20, one at a time in that order | 9 in its own folder, and drafting #916 evidence before 20 |
 | 17a | 9 |
 | 17b, 18, 23, 10, 11, 12, 22, 24, one at a time | 21, except beside 22 and 24 |
 
@@ -406,7 +412,7 @@ single yes or no can't describe a part-year plan. The amounts are the largest fo
 | ---: | --- | --- |
 | 1 | `src/us/contracts/household.ts` | Typing, 365-day, field-limit and link-size cases, failing on main first |
 | 2 | `src/us/ui/wages/fields.ts` | A browser test for each row of section 1 it fixes, and the three named tests below. Every group finished and undone, including linked boxes on two cards |
-| 3 | | Clear, replace, move, own to rent to own, hidden box |
+| 3 | `src/us/contracts/property-amounts.ts`, `src/us/ui/people.ts`, `src/us/ui/cleared.ts` | [Inventory and totals](verification/2026/us/p1201.md), clear, replace, move, own to rent to own, hidden box, same bill, departing people and Undo |
 | 5 | `src/us/contracts/household.ts`: move ME and IL from the saved list to `comparisonBills`, remove their gate | All #1120 cases, with $150, $175 and $650 for the $19 one. Rejected share, first digit, newer valid $500, hidden age. Bill and share box appear together |
 | 6, 7 | IA already has a home-only field. UT has none. NJ needs one per child | New golden cases for each state, at home and compared. Assumed, typed and cleared |
 | 8 | Publication status bundled by `scripts/build.ts` | No withheld amount in text, labels, table, order or pair. Every gap has plain wording. Engine comparisons don't change |
