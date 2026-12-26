@@ -736,7 +736,14 @@ test("WA adds back the exempt $20,400 while MT keeps only the taxable $9,600", (
     scenario.filingUnit.adults[0].unfiledSocialSecurity = { gross: 30000 };
     const result = topicEstimate({ scenario }, data, withheld).home;
     assert.equal(result.status, "available");
-    assert.equal(result.inputs.visitorPropertyIncome, home === "US-WA" ? 55000 : 34600);
+    const income = result.assumedAnswers.find(a => a.label.endsWith("prior income for property relief"));
+    assert.equal(
+      income?.effective,
+      home === "US-WA"
+        ? "$55,000 from current taxable wages, pensions and net benefits"
+        : "$34,600 from current taxable wages, pensions and taxable benefits",
+    );
+    assert.ok(!("visitorPropertyIncome" in result.inputs));
   }
 });
 

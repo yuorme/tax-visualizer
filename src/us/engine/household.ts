@@ -62,9 +62,33 @@ export interface HouseholdJurisdictionResult extends UsJurisdictionResult {
   inputs: JurisdictionInputs & { eligibleGeneralSalesTax: ResolvedInput<"USD/year"> };
   incomeTax: Covered<ScoredElection>;
   assumedAnswers?: readonly AssumedAnswer[];
+  /** Values shown beside a visitor total. Never pass the assumed bill or parcel to a filed return. */
+  display?: ReturnType<typeof estimateDetails>;
 }
 export interface HouseholdResult extends UsComparisonResult {
   results: readonly HouseholdJurisdictionResult[];
+}
+
+function estimateDetails(j: JurisdictionInputs) {
+  return {
+    annualOwnerTax: j.annualOwnerTax,
+    propertyReliefAlreadyIncluded: j.propertyReliefAlreadyIncluded,
+    seniorLaunchParcel: j.seniorLaunchParcel,
+    northeastLaunchClaims: j.northeastLaunchClaims,
+    nePtcQualifiedPaid: j.nePtcQualifiedPaid,
+    maExampleAssessment: j.maExampleAssessment,
+    nhHomesteadRelief: j.nhHomesteadRelief,
+    vtHomestead: j.vtHomestead,
+    wvSctcTax: j.wvSctcTax,
+    ksHomestead: j.ksHomestead,
+    coDisabilityBenefitsRuledOut: j.coDisabilityBenefitsRuledOut,
+    inCountyTax: j.inCountyTax,
+    miCityTax: j.miCityTax,
+    combinedSalesPercent: j.combinedSalesPercent,
+    countyEffectivePercentOfGross: j.countyEffectivePercentOfGross,
+    cityEffectivePercentOfGross: j.cityEffectivePercentOfGross,
+    dcLaunchLease: j.dcLaunchLease,
+  };
 }
 
 function salesDeduction(sales: TaxLine, year: UsScenario["year"], actual?: number): ResolvedInput<"USD/year"> {
@@ -643,12 +667,7 @@ function calculateBar(
 
 const resolveQuantities = createHouseholdDefaultsResolver(calculateWageBases);
 
-/** Resolve the home household once, then compare each supplied jurisdiction for the same tax year. */
-export function calculateHousehold(
-  raw: ExampleScenario,
-  data: UsYearData,
-  options: HouseholdOptions = {},
-): HouseholdResult {
+function prepareHousehold(raw: ExampleScenario, data: UsYearData, options: HouseholdOptions) {
   let scenario: ExampleScenario = parseScenario(raw);
   if (raw[ohioPublicationFacts]) scenario[ohioPublicationFacts] = raw[ohioPublicationFacts];
   const sharedAnswers = visitorBenefits(
@@ -709,6 +728,23 @@ export function calculateHousehold(
           ...overrideClaim,
         })
       : undefined;
+  return { scenario, quantities, sharedAnswers, actual, ksClaim };
+}
+
+/** Resolve the home household once, then compare each supplied jurisdiction for the same tax year. */
+export function calculateHousehold(
+  raw: ExampleScenario,
+  data: UsYearData,
+  options: HouseholdOptions = {},
+): HouseholdResult {
+  const prepared = prepareHousehold(raw, data, options);
+  const { scenario, quantities, sharedAnswers, actual, ksClaim } = prepared;
+  // Shared visitor answers (benefits and NJ recoveries) can change the
+  // spending band before any state is priced. Keep a clean copy for replay.
+  const submitted =
+    sharedAnswers.length && options.typicalSeniorHomes?.length && !options.requireExplicitAnswers
+      ? prepareHousehold(raw, data, { ...options, requireExplicitAnswers: true })
+      : prepared;
   const healthCost = health(quantities.workers);
   const median = data.jurisdictions.find(j => j.jurisdiction === scenario.home)?.housing.medianOwnerValue;
   return {
@@ -716,12 +752,12 @@ export function calculateHousehold(
     home: scenario.home,
     quantities,
     results: data.jurisdictions.map(column => {
-      const price = (variant: VisitorScenario) =>
+      const price = (variant: VisitorScenario, shared = quantities) =>
         calculateBar(
           variant,
           data.federal,
           column,
-          variant[visitor] ? { ...quantities, ...variant[visitor].quantities } : quantities,
+          variant[visitor] ? { ...shared, ...variant[visitor].quantities } : shared,
           column.jurisdiction === scenario.home ? actual : undefined,
           column.jurisdiction === "US-KS" ? ksClaim : undefined,
         );
@@ -729,7 +765,20 @@ export function calculateHousehold(
       const result = options.requireExplicitAnswers
         ? price(scenario)
         : withUsualAnswers(scenario, column, price, published ? quantities : undefined, sharedAnswers, median);
-      return { ...result, healthCost };
+      if (!published || options.requireExplicitAnswers) return { ...result, healthCost };
+      // A filed replay must start before visitorColumn, billDefaults and property trials.
+      // Resolve the original inputs only for callers that request them. The chart
+      // reads display values and should not price a second return for every state.
+      let original: HouseholdJurisdictionResult["inputs"] | undefined;
+      return {
+        ...result,
+        healthCost,
+        display: estimateDetails(result.inputs),
+        get inputs() {
+          original ??= price(submitted.scenario, submitted.quantities).inputs;
+          return original;
+        },
+      };
     }),
   };
 }

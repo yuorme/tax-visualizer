@@ -98,7 +98,7 @@ function nhDp8Question(
     scenario.nhHomesteadRelief ?? (scenario.home === "US-NH" ? scenario.homeOverrides?.nhHomesteadRelief : undefined);
   const lookup = data.jurisdictions.find(j => j.jurisdiction === "US-NH")?.nhDp8Towns ?? data.nhDp8Towns ?? [];
   const ratio =
-    nh.inputs.seniorLaunchParcel && options.typicalSeniorHomes?.includes("US-NH")
+    (nh.display ?? nh.inputs).seniorLaunchParcel && options.typicalSeniorHomes?.includes("US-NH")
       ? seniorResidenceExample("US-NH")?.nhHomesteadRelief?.equalizationRatio
       : undefined;
   const towns =
@@ -132,7 +132,8 @@ function nhDp8Question(
         r => r.jurisdiction === "US-NH",
       );
       // Never discard a personal parcel when removing it would silently restore the assumed senior launch residence.
-      if (without?.inputs.seniorLaunchParcel) return { state: { towns, incomplete: dp8Gap(nh) } as NhDp8TopicState };
+      if ((without?.display ?? without?.inputs)?.seniorLaunchParcel)
+        return { state: { towns, incomplete: dp8Gap(nh) } as NhDp8TopicState };
       return { replacement: without, clearStale: true };
     }
     return { state: { towns, incomplete: dp8Gap(nh) } as NhDp8TopicState };
@@ -293,7 +294,7 @@ export function topicEstimate(
   else
     add(
       scenario.home === "US-ME" || destination === "US-ME" ? "Gross rent" : "Qualifying rent",
-      home?.inputs.dcLaunchLease ?? quantities.monthlyQualifyingRent,
+      (home?.display ?? home?.inputs)?.dcLaunchLease ?? quantities.monthlyQualifyingRent,
     );
   add("Driving distance", quantities.annualMiles);
   add("Fuel consumption", quantities.litresPer100Km);
@@ -317,10 +318,11 @@ export function topicEstimate(
       : undefined;
   function column(result?: HouseholdJurisdictionResult) {
     if (!result) return { status: "missing" } as const;
-    for (const input of Object.values(result.inputs)) if (typeof input === "object") collect(input);
+    const inputs = result.display ?? result.inputs;
+    for (const input of Object.values(inputs)) if (typeof input === "object") collect(input);
     for (const line of result.tax.lines)
       if (line.householdLocal && line.amount !== undefined) line.evidence.forEach(collectEvidence);
-    if (result.inputs.miCityTax) collectEvidence(result.inputs.miCityTax.evidence);
+    if (inputs.miCityTax) collectEvidence(inputs.miCityTax.evidence);
     const wbf = wbfDisclosure(result.tax);
     if (wbf?.evidence) collectEvidence(wbf.evidence);
     return {
@@ -329,7 +331,7 @@ export function topicEstimate(
       wbf,
       assumedAnswers: result.assumedAnswers ?? [],
       ohioHistory: ohioHistory(result.tax),
-      inputs: result.inputs,
+      inputs,
       assumptions,
       gallons: quantities.annualGasolineUsGallons,
     } as const;
@@ -344,7 +346,10 @@ export function topicEstimate(
     destination: column(away),
     showNmRebateCounty:
       !!nmHousing &&
-      nmCountyEligible({ filingUnit: scenario.filingUnit, quantities, jurisdictionInputs: nm.inputs }, nmHousing),
+      nmCountyEligible(
+        { filingUnit: scenario.filingUnit, quantities, jurisdictionInputs: { ...nm.inputs, ...nm.display } },
+        nmHousing,
+      ),
     okRelief,
     meCare: me?.limits,
     clearStaleMeCare: !!me?.replacement,

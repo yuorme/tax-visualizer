@@ -47,6 +47,26 @@ function unavailable(label: string, effective: string): AssumedAnswer {
   return { control: "", label, effective, note: `${effective} assumed. Not covered: ${label}.` };
 }
 
+// The state return and the employee payroll caps can each need a W-2 split.
+// A couple entirely below (or above) the caps often needs neither.
+export function njCareAllocation(s: VisitorScenario, result: Result, answers: AssumedAnswer[]) {
+  const unit = s.filingUnit;
+  const excluded = (unit.dependentCare ?? unit.paScheduleDC)?.excludedDependentCareBenefits;
+  if (!excluded || unit.adults.length !== 2 || unit.njFirstWorkerExcludedCareBenefits !== undefined) return;
+  const income = result.incomeTax;
+  const worksheet =
+    income.status === "incomplete" && income.gaps.some(g => g.path === "njFirstWorkerExcludedCareBenefits");
+  const payroll = result.tax.lines.some(
+    l => l.category === "employee-payroll" && l.status === "missing" && l.id.startsWith("nj-"),
+  );
+  if (!worksheet && !payroll) return;
+  const first = unit.adults[0].grossAnnualWages >= unit.adults[1].grossAnnualWages;
+  answers.push(
+    unavailable("New Jersey care benefit allocation", `Earner ${first ? 1 : 2} received all excluded benefits`),
+  );
+  return { ...s, filingUnit: { ...unit, njFirstWorkerExcludedCareBenefits: first ? excluded : 0 } };
+}
+
 function visitorCare(
   unit: FilingUnit,
   data: JurisdictionData,
@@ -78,25 +98,15 @@ function visitorCare(
       ),
     );
   }
-  // New Jersey needs both the state add-back and the W-2 allocation.
-  // The payroll cap alone can require the latter, even with no net care bill.
-  if (state === "US-NJ" && excluded) {
-    if (unit.njTaxableCareBenefits === undefined) {
-      unit.njTaxableCareBenefits = excluded;
-      answers.push(
-        unavailable(
-          "New Jersey employer-funded care exclusions",
-          "All excluded care benefits are taxable salary reductions",
-        ),
-      );
-    }
-    if (unit.adults.length === 2 && unit.njFirstWorkerExcludedCareBenefits === undefined) {
-      const first = unit.adults[0].grossAnnualWages >= unit.adults[1].grossAnnualWages;
-      unit.njFirstWorkerExcludedCareBenefits = first ? excluded : 0;
-      answers.push(
-        unavailable("New Jersey care benefit allocation", `Earner ${first ? 1 : 2} received all excluded benefits`),
-      );
-    }
+  // The state add-back is separate from the W-2 split.
+  if (state === "US-NJ" && excluded && unit.njTaxableCareBenefits === undefined) {
+    unit.njTaxableCareBenefits = excluded;
+    answers.push(
+      unavailable(
+        "New Jersey employer-funded care exclusions",
+        "All excluded care benefits are taxable salary reductions",
+      ),
+    );
   }
   if (!care?.persons.length && !unit.paScheduleDC) return;
   switch (state) {
@@ -381,16 +391,17 @@ export function answerVisitorGaps(
   }
   for (const gap of result.incomeTax.gaps) {
     const line = result.tax.lines.find(l => l.id === gap.path);
-    const path = gap.path.endsWith(".inPension")
-      ? "inPension"
-      : ((line?.status === "missing" ? line.gaps?.[0]?.path : undefined) ?? gap.path);
+    const path =
+      state === "US-IN" && gap.path.endsWith(".inPension")
+        ? "inPension"
+        : ((line?.status === "missing" ? line.gaps?.[0]?.path : undefined) ?? gap.path);
     if (paths.has(path)) continue;
     currentPath = path;
     if (state === "US-NY" && path === "annualQualifyingPension") {
       add("", "New York City school credit for individual retirement accounts", "No IRA distributions");
       continue;
     }
-    if (path.endsWith(".inElderlyClaim")) {
+    if (state === "US-IN" && path.endsWith(".inElderlyClaim")) {
       u.adults = u.adults.map((a, i) => {
         if (path !== `${a.id}.inElderlyClaim`) return a;
         const claim = { ...a.inElderlyClaim };
@@ -409,6 +420,44 @@ export function answerVisitorGaps(
         }
         return { ...a, inElderlyClaim: claim };
       });
+      continue;
+    }
+    if (path.startsWith("ma-child-family:")) {
+      const people = { ...u.maForm1?.people };
+      const care = u.dependentCare?.persons ?? [];
+      const incapacityOnly = path.startsWith("ma-child-family:incapacity:");
+      const id = path.slice(incapacityOnly ? "ma-child-family:incapacity:".length : "ma-child-family:person:".length);
+      const d = u.dependents.find(d => d.id === id);
+      const p = care.find(p => p.personId === id);
+      const spouse = u.adults.some(a => a.id === id);
+      const facts = { ...people[id] };
+      const home = d && ordinaryDependent(d);
+      const assumed: string[] = [];
+      if (!incapacityOnly && !spouse && !facts.dependency) {
+        facts.dependency = !d || section24Dependent(d) || d.ohDependentExemption ? "dependent" : "section-21-only";
+        assumed.push(
+          facts.dependency === "dependent" ? "dependent without a custody release" : "care only, no dependency release",
+        );
+      }
+      if (!d && !spouse && p && facts.ageAtYearEnd === undefined) {
+        facts.ageAtYearEnd = u.nmPitRc?.custodialYearEndAges?.[id] ?? p.nyAgeAtYearEnd ?? p.ageAtCare;
+        assumed.push(`December age ${facts.ageAtYearEnd}`);
+      }
+      if (!incapacityOnly && facts.memberAtYearEnd === undefined) {
+        facts.memberAtYearEnd = home?.member ?? p?.residenceTestMet ?? true;
+        assumed.push(facts.memberAtYearEnd ? "at home at year end" : "away at year end");
+      }
+      if (facts.incapableAtYearEnd === undefined) {
+        facts.incapableAtYearEnd = p?.incapableOfSelfCare ?? false;
+        assumed.push(facts.incapableAtYearEnd ? "still needs care" : "no year-end incapacity");
+      }
+      if (!assumed.length) continue;
+      people[id] = facts;
+      const who = d
+        ? `dependent ${u.dependents.indexOf(d) + 1}`
+        : `care person ${care.findIndex(person => person.personId === id) + 1}`;
+      add("", `Massachusetts child and family credit for ${who}`, assumed.join(", "));
+      u.maForm1 = { ...u.maForm1, people };
       continue;
     }
     switch (path) {
@@ -467,47 +516,6 @@ export function answerVisitorGaps(
           add("", "Maine adult day care, hospice or respite", "No separate qualifying expenses outside Form 2441");
         }
         break;
-      case "ma-child-family": {
-        const people = { ...u.maForm1?.people };
-        const care = u.dependentCare?.persons ?? [];
-        const ids = new Set([...u.dependents.map(d => d.id), ...care.map(p => p.personId)]);
-        for (const id of ids) {
-          const d = u.dependents.find(d => d.id === id);
-          const p = care.find(p => p.personId === id);
-          const spouse = u.adults.some(a => a.id === id);
-          const facts = { ...people[id] };
-          const home = d && ordinaryDependent(d);
-          const assumed: string[] = [];
-          if (!spouse && !facts.dependency) {
-            facts.dependency = !d || section24Dependent(d) || d.ohDependentExemption ? "dependent" : "section-21-only";
-            assumed.push(
-              facts.dependency === "dependent"
-                ? "dependent without a custody release"
-                : "care only, no dependency release",
-            );
-          }
-          if (!d && !spouse && p && facts.ageAtYearEnd === undefined) {
-            facts.ageAtYearEnd = u.nmPitRc?.custodialYearEndAges?.[id] ?? p.nyAgeAtYearEnd ?? p.ageAtCare;
-            assumed.push(`December age ${facts.ageAtYearEnd}`);
-          }
-          if (facts.memberAtYearEnd === undefined) {
-            facts.memberAtYearEnd = home?.member ?? p?.residenceTestMet ?? true;
-            assumed.push(facts.memberAtYearEnd ? "at home at year end" : "away at year end");
-          }
-          if (facts.incapableAtYearEnd === undefined) {
-            facts.incapableAtYearEnd = p?.incapableOfSelfCare ?? false;
-            assumed.push(facts.incapableAtYearEnd ? "still needs care" : "no year-end incapacity");
-          }
-          if (!assumed.length) continue;
-          people[id] = facts;
-          const who = d
-            ? `dependent ${u.dependents.indexOf(d) + 1}`
-            : `care person ${care.findIndex(person => person.personId === id) + 1}`;
-          add("", `Massachusetts child and family credit for ${who}`, assumed.join(", "));
-        }
-        u.maForm1 = { ...u.maForm1, people };
-        break;
-      }
       case "filingUnit.adults":
         if (state === "US-WY" && u.adults.some(a => a.eligibleSsn) && u.adults.some(a => !a.eligibleSsn))
           add("", "Wyoming property refund applicant selection", "The spouse with an eligible SSN applies");
@@ -639,9 +647,7 @@ export function answerVisitorGaps(
         add(
           "",
           `${wa ? "Washington" : "Montana"} prior income for property relief`,
-          wa
-            ? "Current taxable wages, pensions and net benefits"
-            : "Current taxable wages, pensions and taxable benefits",
+          `${dollars(inputs.visitorPropertyIncome)} from current taxable wages, pensions and ${wa ? "net" : "taxable"} benefits`,
         );
         break;
       }

@@ -307,6 +307,34 @@ for (const [second, total, exempt] of golden.newJersey)
     }
   });
 
+test("NJ needs no split when both workers have room for the full exclusion", () => {
+  const s = household([12000, 12000], [40, 38], [9]);
+  s.home = "US-NJ";
+  const u = s.filingUnit;
+  u.dependentCare = {
+    persons: [{ personId: u.dependents[0].id, ageAtCare: 9, netExpenses: 0 }],
+    excludedDependentCareBenefits: 3000,
+  };
+  u.njTaxableCareBenefits = 0;
+  const row = () => topicEstimate({ scenario: s }, data, withheld).states[0];
+  for (const tenure of ["owner", "renter"] as const) {
+    s.tenure = tenure;
+    delete u.njFirstWorkerExcludedCareBenefits;
+    const both = row();
+    assert.equal(both.status, "complete");
+    // The unconfirmed rental triggers a retry. It still cannot make the split matter.
+    assert.equal(
+      both.assumedAnswers.some(a => a.control === "njTaxableRental"),
+      tenure === "renter",
+    );
+    assert.ok(!both.assumedAnswers.some(a => /New Jersey (care benefit allocation|employer-funded)/.test(a.label)));
+    for (const split of [0, 1500, 3000]) {
+      u.njFirstWorkerExcludedCareBenefits = split;
+      assert.equal(row().netTax, both.netTax);
+    }
+  }
+});
+
 for (const [pension, total] of golden.michiganCity)
   test(`Michigan state taxable and separate city classification at ${pension}`, () => {
     const s = household([0], [60], []);
@@ -472,6 +500,29 @@ test("Massachusetts counts an unlisted care child once and respects the December
   read(s, 0, label, false);
 });
 
+test("MA names just the unanswered care question, leaving the other child and upkeep alone", () => {
+  const s = household([61382], [39], [15, 5]);
+  s.home = "US-MA";
+  s.household = { annualMiles: 0, annualTaxableSpending: 0 };
+  const u = s.filingUnit;
+  u.adults[0].annualHealthPremium = 0;
+  u.filingStatus = "head-of-household";
+  u.dependentCare = { persons: [{ personId: "child-1", ageAtCare: 15, residenceTestMet: true, netExpenses: 0 }] };
+  u.maForm1 = { filedCarePersonIds: ["child-1"] };
+  const row = () => topicEstimate({ scenario: s }, data, withheld).states[0];
+  const result = row();
+  assert.equal(result.status, "complete");
+  assert.deepEqual(
+    result.assumedAnswers.map(a => [a.label, a.effective]),
+    [["Massachusetts child and family credit for dependent 1", "no year-end incapacity"]],
+  );
+  u.dependentCare.persons[0].incapableOfSelfCare = false;
+  assert.equal(row().netTax, result.netTax);
+  assert.deepEqual(row().assumedAnswers, []);
+  u.dependentCare.persons[0].incapableOfSelfCare = true;
+  assert.equal(row().netTax, result.netTax - 440);
+});
+
 test("No extra Maine adult expenses and no early Oregon service match explicit zero", () => {
   for (const home of ["US-ME", "US-OR"] as const) {
     const s = home === "US-ME" ? examples().family : examples().retired;
@@ -608,14 +659,49 @@ function replay(s: UsScenario, states: UsScenario["home"][], path?: string) {
       );
     }
     assert.deepEqual(result, filed(clean[index].inputs), jurisdiction);
+    assert.deepEqual(row.inputs, clean[index].inputs, jurisdiction);
+    assert.equal(row.inputs.visitorDefaults, undefined, jurisdiction);
+    assert.equal(row.inputs.vtAnnualUnitNetRent, clean[index].inputs.vtAnnualUnitNetRent, jurisdiction);
   }
 }
 
-test("Filed state status still needs the upkeep and claim facts after estimation", () => {
+test("Filed replays of all 50 visitor columns match clean inputs", () => {
+  const states = data.jurisdictions.map(j => j.jurisdiction).filter(j => !withheld.includes(j));
+  assert.equal(states.length, 50);
+  const s = examples().parent;
+  s.filingUnit.adults[0].annualHealthPremium = 0;
+  replay(s, states);
+  const family = examples().family;
+  const retired = examples().retired;
+  replay(retired, states);
+  retired.filingUnit.adults[0].socialSecurityBenefits = { gross: 20000, taxable: 8000 };
+  replay(retired, states);
+  replay(family, states);
+  family.tenure = "renter";
+  family.filingUnit.dependentCare = {
+    persons: [{ personId: "child-1", ageAtCare: 5, netExpenses: 1100 }],
+    excludedDependentCareBenefits: 7500,
+  };
+  replay(family, states);
+});
+
+test("Filed status, refund applicant and shared rental still need answers after estimation", () => {
   const s = examples().parent;
   s.home = "US-AR";
   s.filingUnit.adults[0].annualHealthPremium = 0;
   replay(s, [s.home], "filingUnit.arkansasHomeMaintenance");
   const al = unclaimed("US-AL", 60000);
   replay(al, [al.home], "filingUnit.alabamaHeadOfFamilyEligibility");
+  const wy = household([0, 0], [37, 38], []);
+  wy.home = "US-WY";
+  wy.filingUnit.adults[0].eligibleSsn = false;
+  wy.homeOverrides = { home: wy.home, year: wy.year, annualPropertyBill: 400, propertyReliefAlreadyIncluded: false };
+  replay(wy, [wy.home], "filingUnit.adults");
+  const vt = unclaimed("US-VT", 0);
+  vt.filingUnit.adults[0].vtVeteran = false;
+  vt.housingSubsidyStatus = "subsidized";
+  vt.household.monthlyQualifyingRent = 1050;
+  replay(vt, [vt.home], "jurisdictionInputs.vtAnnualUnitNetRent");
+  vt.homeOverrides = { home: vt.home, year: vt.year, vtAnnualUnitNetRent: 0 };
+  replay(vt, [vt.home]);
 });
