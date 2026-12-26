@@ -85,6 +85,24 @@ export function setFilingStatus(unit: FilingUnit, status: FilingUnit["filingStat
   delete unit.maForm1?.assessedSpouseCount;
 }
 
+/** Older claims give claim-year ages only. Resolve an unambiguous pair before either adult's details change. */
+function claimantId(claim: NonNullable<UsScenario["pa1000"]>, adults: FilingUnit["adults"]) {
+  if (claim.claimantId !== undefined) return claim.claimantId;
+  if (adults.length !== 2 || adults[0].age === adults[1].age) return;
+  return adults.find((adult, i) =>
+    claim.claimantAge !== undefined ? claim.claimantAge === adult.age : claim.coResidentSpouseAge === adults[1 - i].age,
+  )?.id;
+}
+
+export function rememberClaimant(s: UsScenario, updated: FilingUnit) {
+  const { adults } = s.filingUnit;
+  if (!adults.some(a => updated.adults.find(b => b.id === a.id)?.age !== a.age)) return;
+  const claim = s.pa1000 ?? s.homeOverrides?.pa1000;
+  if (!claim) return;
+  const id = claimantId(claim, adults);
+  if (id !== undefined) claim.claimantId = id;
+}
+
 /**
  * Take people out with every fact about them. An answer about someone who stays never changes. Where it can't be priced
  * without the leaver (DC's payers and claimant, a certificate, the insured) it stays whole and the calculator asks again.
@@ -115,16 +133,11 @@ export function removePeople(s: UsScenario, gone: readonly string[]) {
     delete unit.ohAnnualLumpSumCarryforward;
   }
   if (unit.adults.length < before.adults.length) {
-    // Older PA-1000 saves identify the claimant by age, or by the other spouse's age. Either can be the senior.
     for (const holder of [s, home]) {
       const claim = holder?.pa1000;
       if (!holder || !claim) continue;
-      const staying = unit.adults[0]?.age;
-      const leaving = before.adults.find(a => left(a.id))?.age;
-      if (
-        staying !== leaving &&
-        (claim.claimantAge === leaving || (claim.claimantAge === undefined && claim.coResidentSpouseAge === staying))
-      ) {
+      if (left(claimantId(claim, before.adults))) {
+        delete claim.claimantId;
         delete claim.claimantAge;
         delete claim.widowedDuringYear;
         delete claim.widowedDays;
@@ -137,8 +150,12 @@ export function removePeople(s: UsScenario, gone: readonly string[]) {
   if (left(unit.dcScheduleN?.claimantId)) delete unit.dcScheduleN;
   if (left(home?.dcScheduleH?.rentShare?.id)) delete home?.dcScheduleH?.rentShare;
   // The certificate goes on naming the leaver while it is also an answer about another child.
-  if (before.dependents.length && !unit.dependents.length) {
-    if (unit.neForm7203CertifiedChildIds?.length) delete unit.neForm7203ReservedAmount;
+  const named = unit.neForm7203CertifiedChildIds;
+  if (
+    before.dependents.length > unit.dependents.length &&
+    (!unit.dependents.length || (named?.length && !unit.dependents.some(d => named.includes(d.id))))
+  ) {
+    if (named?.length) delete unit.neForm7203ReservedAmount;
     delete unit.neForm7203CertifiedChildIds;
   }
   if (before.dependents.some(d => !d.monthsInHome && left(d.id)) && !unit.dependents.some(d => !d.monthsInHome))

@@ -3,19 +3,28 @@ import { ZodError } from "zod";
 import { CalculationClient } from "../../../ui/calculation-client.ts";
 import { jurisdictionNames } from "../../../ui/country/jurisdiction-names.ts";
 import { $, qs } from "../../../ui/dom.ts";
-import { changeHome, comparisonBills, propertyBill, type UsScenario } from "../../contracts/household.ts";
-import { propertyAmounts } from "../../contracts/property-amounts.ts";
+import { changeHome, type UsScenario } from "../../contracts/household.ts";
 import { jurisdictionSchema } from "../../contracts/values.ts";
 import { textBoxes } from "../boxes.ts";
-import { clearedAnswers } from "../cleared.ts";
+import { undoableChange } from "../cleared.ts";
 import { editGuard, putAfter } from "../guard.ts";
-import { newPersonId, peopleIn, personGroup, type Roster, removePeople, resizeRoster, rosterOf } from "../people.ts";
+import {
+  newPersonId,
+  peopleIn,
+  personGroup,
+  type Roster,
+  rememberClaimant,
+  removePeople,
+  resizeRoster,
+  rosterOf,
+} from "../people.ts";
 import { everyState, stateChart, usd } from "../regions/chart.ts";
 import { shell } from "../shell.ts";
 import { type Card, cardNames, cards } from "../topics/cards.ts";
 import { careAgeProblem, careDraftFromScenario } from "../topics/care.ts";
 import { topicEditor } from "../topics/editor.ts";
 import type { TopicEstimate } from "../topics/estimate.ts";
+import { continueBillSwitch } from "../topics/fields.ts";
 import type { TopicView } from "../topics/view.ts";
 import { acceptDraft, openedScenario, sameLink, startingDraft, type WageDraft, wageHash } from "./draft.ts";
 import {
@@ -218,7 +227,12 @@ export function wageEditor(
   let unwritten: ReturnType<typeof acceptDraft> | undefined;
   let defaults: Set<string>;
   /** Everything that Undo goes back to, with the link it was written to. Missing until a household is accepted. */
-  let finished: (ReturnType<typeof acceptDraft> & { defaults: string[]; view: TopicView }) | undefined;
+  type Snapshot = ReturnType<typeof acceptDraft> & {
+    work?: Unfinished;
+    benefits: typeof topics.halfBenefits;
+    head: boolean;
+  };
+  let finished: (Omit<Snapshot, "benefits"> & { defaults: string[]; view: TopicView }) | undefined;
   const acceptedLink = () => finished?.hash;
   /** The link of the household that the calculator was last asked for, and its reply while the page shows it. */
   let asked: string | undefined;
@@ -323,10 +337,7 @@ export function wageEditor(
   /** Care statements, benefits and premiums count with the answers that go with them, even after a pause. */
   const follows = (box: HTMLInputElement) => {
     // Pausing partway through retyping the same bill must not retire the answers for it.
-    if (box.id.endsWith("PropertyBill")) {
-      const state = comparisonBills.find(b => box.id.endsWith(b.key))?.state ?? base.home;
-      if (propertyBill(base, state) !== undefined && propertyAmounts(base).some(a => a.state === state)) return false;
-    }
+    if (box.id.endsWith("PropertyBill")) return false;
     return (
       /^us-wages-/.test(box.id) ||
       (!!box.closest(".us-topic-row") && !/socialSecurity|care-|nmDays-|nmFee-|premium-/.test(box.id))
@@ -570,6 +581,7 @@ export function wageEditor(
   /** Accept the finished entries together with the last accepted household, or show why not. */
   function update(edited?: HTMLElement, restoredView?: TopicView) {
     clearTimeout(typing);
+    if (edited || topics.edits) cleared.remove();
     // What a slider shows is an entry too, whatever is counted first.
     for (const box of sliders.take()) {
       if (!personOf(box.name)?.id) continue;
@@ -604,7 +616,10 @@ export function wageEditor(
       // A couple files together once both of them count.
       const { filingStatus } = next.filingUnit;
       const known = (name: string) => (name === "filing" && joining.adults.length ? filingStatus : answers(name));
-      const read = topics.read({ ...next, filingUnit: readFilingUnit(next.filingUnit, known, counted) }, !!finished);
+      const filingUnit = readFilingUnit(next.filingUnit, known, counted);
+      rememberClaimant(next, filingUnit);
+      if (edited?.id === "us-topic-annualPropertyBill") continueBillSwitch(base, next);
+      const read = topics.read({ ...next, filingUnit }, !!finished);
       const problem = careAgeProblem(read.filingUnit);
       if (problem) throw new Error(problem);
       // Someone who was only on the care claim leaves with their card.
@@ -628,17 +643,21 @@ export function wageEditor(
         { scenario: read, defaults: seeded, ...(hasView && { view }), ...(retired && { retired }) },
         base,
       );
+      if (edited?.id === "us-topic-relief") continueBillSwitch(read, unwritten.draft.scenario);
       if (finished) {
-        const next = unwritten.draft.scenario;
-        const names = clearedAnswers(base, next);
-        if (names.length) offerUndo(finished, names);
-        else if (cleared.isConnected && (JSON.stringify(base) !== JSON.stringify(next) || anyJoining()))
-          cleared.remove();
+        const change = undoableChange({ ...finished, benefits: topics.halfBenefits }, unwritten.draft.scenario);
+        if (change) offerUndo(change.snapshot, change.message);
+        else if (anyJoining() || unwritten.hash !== finished.hash) cleared.remove();
       }
       base = unwritten.draft.scenario;
       if (topics.defaultTenure) defaults.add("tenure");
       else defaults.delete("tenure");
-      finished = { ...unwritten, defaults: [...defaults], view };
+      finished = {
+        ...unwritten,
+        defaults: [...defaults],
+        view,
+        head: statusAlone === "head-of-household",
+      };
       unfinished = false;
       saved = savedEntries(base);
       roster.retired = retired;
@@ -652,6 +671,7 @@ export function wageEditor(
       if (!same && previous) forgetRestart();
       if (same) unwritten = undefined;
       topics.accept(base, same ? shown : undefined);
+      if (anyJoining()) finished.work = structuredClone(currentWork(finished.hash));
       keepBenefits(finished.hash, topics.halfBenefits);
       copy.disabled = false;
       // A benefit that isn't counted yet changes only what the page says about it.
@@ -757,16 +777,11 @@ export function wageEditor(
   }
 
   /** Undo the accepted change as a whole, including the previous bill or spouse, link and unfinished benefits. */
-  function offerUndo({ draft, hash }: NonNullable<typeof finished>, names: string[]) {
-    const benefits = topics.halfBenefits;
-    const head = statusAlone === "head-of-household";
-    qs(cleared, "p").textContent = `Cleared ${names.join(", ")}.`;
+  function offerUndo(snapshot: Snapshot, message: string) {
+    qs(cleared, "p").textContent = message;
     qs<HTMLButtonElement>(cleared, "button").onclick = () => {
       if (unfinished || !cleared.isConnected) return;
-      keepUnfinished(undefined);
-      keepBenefits(hash, benefits);
-      rememberHead(hash, head);
-      restore(draft, hash);
+      restoreSnapshot(snapshot);
     };
     root.append(cleared);
   }
@@ -813,8 +828,11 @@ export function wageEditor(
     if (waiting) return keepUnfinished(waiting);
     const box = boxes.typed();
     if (!unfinished && !box && !anyJoining()) return keepUnfinished(undefined);
-    keepUnfinished({
-      link: finished.hash,
+    keepUnfinished(currentWork(finished.hash, box));
+  }
+  function currentWork(link: string, box?: HTMLInputElement): Unfinished {
+    return {
+      link,
       entries: [...entered],
       roster,
       defaults: [...defaults],
@@ -823,7 +841,7 @@ export function wageEditor(
       card: topics.card,
       edits,
       ...(box && { typed: { id: box.id, text: box.value } }),
-    });
+    };
   }
 
   /** Lock the page until the calculator replies, unless this work belongs to another household. */
@@ -950,6 +968,7 @@ export function wageEditor(
     arriving = undefined;
   });
   root.addEventListener("input", ({ target }) => {
+    cleared.remove();
     if (target instanceof HTMLInputElement && target.id.startsWith("us-wages-"))
       target.classList.toggle("us-long", target.value.length > 6);
     clearTimeout(typing);
@@ -1124,9 +1143,13 @@ export function wageEditor(
   });
 
   const restart = $("us-restart");
-  let previous:
-    | { draft: WageDraft; hash: string; work?: Unfinished; benefits: typeof topics.halfBenefits; head: boolean }
-    | undefined;
+  let previous: Snapshot | undefined;
+  function restoreSnapshot({ draft, hash, work, benefits, head }: Snapshot) {
+    keepUnfinished(work);
+    keepBenefits(hash, benefits);
+    rememberHead(hash, head);
+    restore(draft, hash);
+  }
   function forgetRestart() {
     previous = undefined;
     restart.textContent = "Start over";
@@ -1134,12 +1157,7 @@ export function wageEditor(
   function startOver() {
     flushPay();
     if (previous) {
-      const { draft, hash, work, benefits, head } = previous;
-      forgetRestart();
-      keepUnfinished(work);
-      keepBenefits(hash, benefits);
-      rememberHead(hash, head);
-      restore(draft, hash);
+      restoreSnapshot(previous);
     } else {
       const before = finished && {
         draft: finished.draft,

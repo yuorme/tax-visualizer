@@ -1,41 +1,88 @@
 import { savedComparisonBills, type UsScenario } from "../contracts/household.ts";
 import { propertyAmounts } from "../contracts/property-amounts.ts";
 
+const labels = new Map(
+  Object.entries({
+    ksPriorYearRefundAwarded: "KS prior-year refund award",
+    ksPriorYearRefundReceived: "KS prior-year refund received",
+    propertyReliefAlreadyIncluded: "property relief included in bill",
+    annualMortgageInterest: "mortgage interest",
+    ohPriorLumpSumRetirementCredit: "OH prior retirement credit",
+    ohAnnualLumpSumCarryforward: "OH annual carryforward",
+    ohPriorLumpSumDistributionCredit: "OH prior distribution credit",
+    neForm7203ReservedAmount: "NE Form 7203 reservation",
+    neForm7203CertifiedChildIds: "NE certified children",
+    riPartialMonthMember: "RI partial-month dependent",
+    claimantId: "PA-1000 claimant",
+    claimantAge: "PA-1000 claimant age",
+    coResidentSpouseAge: "PA-1000 spouse age",
+    dependentCare: "dependent care expenses",
+  }),
+);
+
+// Compare by question, including answers outside the visible card. A person's own row visibly leaves
+// with them. Separate records keyed by person (care, pensions, etc.) can also lose just one entry.
+function lost(old: unknown, next: unknown): boolean {
+  if (old === undefined) return false;
+  if (next === undefined) return true;
+  if (Array.isArray(old)) return Array.isArray(next) && old.length > next.length;
+  if (!old || typeof old !== "object") return false;
+  return Object.entries(old).some(([key, value]) => lost(value, get(next, key)));
+}
+const get = (o: unknown, key: string) =>
+  o && typeof o === "object" && Object.hasOwn(o, key) ? Reflect.get(o, key) : undefined;
+
+function answers(s: UsScenario) {
+  const { adults, dependents, ...unit } = s.filingUnit;
+  const { pa1000, ksHomestead, vtHomestead, annualPropertyBill, ...home } = s.homeOverrides ?? {};
+  const { filingUnit, household, homeOverrides, pa1000: claim, ...other } = s;
+  return { ...other, ...household, ...home, ...ksHomestead, ...vtHomestead, ...(claim ?? pa1000), ...unit };
+}
+
 /** Name only saved answers that actually disappeared. A zero payment is an answer too. */
 export function clearedAnswers(before: UsScenario, after: UsScenario) {
-  const names: string[] = [];
+  const names = new Set<string>();
+  if (
+    before.homeOverrides?.annualPropertyBill !== undefined &&
+    (before.home !== after.home || after.homeOverrides?.annualPropertyBill === undefined)
+  )
+    names.add(`${before.home.slice(3)} property tax bill`);
+  const named = new Set<string>();
+  for (const { state, key } of savedComparisonBills) {
+    named.add(key);
+    if (before[key] !== undefined && after[key] === undefined) names.add(`${state.slice(3)} comparison bill`);
+  }
+  const kept = new Set(propertyAmounts(after).map(a => a.key));
+  for (const { key, name } of propertyAmounts(before)) {
+    named.add(key);
+    if (!kept.has(key)) names.add(name);
+  }
+  const remaining = answers(after);
+  for (const [key, old] of Object.entries(answers(before))) {
+    if (named.has(key) || !lost(old, get(remaining, key))) continue;
+    if (key === "federalEitcReceived" && old === remaining.ksFederalEitcReceived) continue;
+    names.add(labels.get(key) ?? key.replace(/([A-Z])/g, " $1").toLowerCase());
+  }
+  return [...names];
+}
+
+/** The action decides when Undo is available. Its scope never depends on the wording of the notice. */
+export function undoableChange<T extends { draft: { scenario: UsScenario } }>(snapshot: T, after: UsScenario) {
+  const before = snapshot.draft.scenario;
   const old = before.filingUnit;
   const unit = after.filingUnit;
-  if (old.adults.length > unit.adults.length) {
-    if (old.ohPriorLumpSumRetirementCredit && !unit.ohPriorLumpSumRetirementCredit)
-      names.push("OH prior retirement credit");
-    if (old.ohAnnualLumpSumCarryforward !== undefined && unit.ohAnnualLumpSumCarryforward === undefined)
-      names.push("OH annual carryforward");
-    if (old.ohPriorLumpSumDistributionCredit && !unit.ohPriorLumpSumDistributionCredit)
-      names.push("OH prior distribution credit");
-    const pa = before.pa1000 ?? before.homeOverrides?.pa1000;
-    const next = after.pa1000 ?? after.homeOverrides?.pa1000;
-    if (pa?.coResidentSpouseAge !== undefined || (pa?.claimantAge !== undefined && next?.claimantAge === undefined))
-      names.push("PA-1000 former spouse details");
-  }
-  if (old.neForm7203ReservedAmount !== undefined && unit.neForm7203ReservedAmount === undefined)
-    names.push("NE Form 7203 reservation");
-  if (old.riPartialMonthMember !== undefined && unit.riPartialMonthMember === undefined)
-    names.push("RI partial-month dependent");
-  const moved = before.home !== after.home;
-  const switched = before.tenure !== after.tenure;
-  const oldBill = before.homeOverrides?.annualPropertyBill;
-  const newBill = after.homeOverrides?.annualPropertyBill;
-  if (moved || switched) {
-    if (oldBill !== undefined) names.push(`${before.home.slice(3)} property tax bill`);
-    for (const { state, key } of savedComparisonBills)
-      if (before[key] !== undefined && after[key] === undefined) names.push(`${state.slice(3)} comparison bill`);
-    if (before.household.annualMortgageInterest !== undefined && after.household.annualMortgageInterest === undefined)
-      names.push("mortgage interest");
-  }
-  if (moved || switched || oldBill !== newBill || savedComparisonBills.some(({ key }) => before[key] !== after[key])) {
-    const kept = new Set(propertyAmounts(after).map(entry => entry.name));
-    for (const { name } of propertyAmounts(before)) if (!kept.has(name)) names.push(name);
-  }
-  return [...new Set(names)];
+  const child = old.dependents.findIndex(d => !unit.dependents.some(p => p.id === d.id));
+  const bill = before.homeOverrides?.annualPropertyBill;
+  const comparison = savedComparisonBills.find(({ key }) => before[key] !== undefined && before[key] !== after[key]);
+  let action: string;
+  if (old.adults.length > unit.adults.length) action = "Removed spouse";
+  else if (child >= 0) action = `Removed child ${child + 1}`;
+  else if (before.home !== after.home) action = "Changed home state";
+  else if (before.tenure !== after.tenure)
+    action = after.tenure === "owner" ? "Switched to owning" : "Switched to renting";
+  else if (bill !== undefined && bill !== after.homeOverrides?.annualPropertyBill) action = "Changed property tax bill";
+  else if (comparison) action = `Changed ${comparison.state.slice(3)} comparison bill`;
+  else return;
+  const names = clearedAnswers(before, after);
+  return { snapshot, message: `${action}.${names.length ? ` Cleared ${names.join(", ")}.` : ""}` };
 }

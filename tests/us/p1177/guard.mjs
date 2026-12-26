@@ -329,6 +329,120 @@ const shown = page =>
   ]);
 
 const cases = {
+  async "bill edits keep Indiana's Lake County answer until a different amount is finished"(t) {
+    const { page, open, box, draft, total, enter, reload } = t;
+    const home = "US-IN";
+    await open(
+      household(home, single, [adult(1, 70, 10000)], [], {
+        homeOverrides: { home, year: 2026, annualPropertyBill: 3000, inLakeResidentialCreditClaimed: true },
+      }),
+      on("Home"),
+    );
+    const original = await draft();
+    const bill = box("annualPropertyBill");
+    assert.equal(await total(), "$3,818");
+    await bill.fill("3");
+    await page.waitForTimeout(900);
+    assert.deepEqual(await draft(), original);
+    await bill.pressSequentially("000");
+    await bill.blur();
+    assert.deepEqual(await draft(), original);
+    assert.equal(await total(), "$3,818");
+    await enter(bill, "3200");
+    assert.match(await page.textContent("#us-cleared"), /Lake County/);
+    assert.equal((await draft()).homeOverrides.inLakeResidentialCreditClaimed, undefined);
+    await page.click("#us-undo-cleared");
+    await reload();
+    assert.deepEqual(await draft(), original);
+    assert.equal(await total(), "$3,818");
+  },
+  async "bill edits need a real Kansas switch and Undo restores even an award without amounts"(t) {
+    const { open, page, draft, total, box, enter, reload } = t;
+    const home = "US-KS";
+    const owner = more =>
+      household(home, single, [adult(1, 70, 10000)], [], {
+        homeOverrides: { home, year: 2026, annualPropertyBill: 3000, ...more },
+      });
+    await open(
+      owner({
+        propertyReliefAlreadyIncluded: true,
+        ksRefundAdvance: 500,
+        ksHomestead: { eligibleGeneralPropertyTax: 1200 },
+      }),
+      on("Home"),
+    );
+    const bill = box("annualPropertyBill");
+    const before = await draft();
+    await enter(bill, "2500");
+    assert.equal(await total(), "$1,390");
+    assert.match(await page.textContent("#us-cleared"), /refund advance.*general property tax/);
+    await page.click("#us-undo-cleared");
+    assert.deepEqual(await draft(), before);
+    await enter(bill, "2500");
+    await reload();
+    assert.equal(await total(), "$1,390");
+    await open(owner({ ksPriorYearRefundAwarded: true }), on("Home"));
+    const award = await draft();
+    await enter(bill, "");
+    assert.match(await page.textContent("#us-cleared"), /prior-year refund award/);
+    await page.click("#us-undo-cleared");
+    assert.deepEqual(await draft(), award);
+    await enter(bill, "");
+    await t.wage("wages-1").fill("12");
+    assert.equal(await page.locator("#us-cleared").count(), 0);
+    await t.wage("wages-1").blur();
+  },
+  async "the PA claimant follows the spouse through an age correction, reload and Undo"(t) {
+    const { open, wage, enter, draft, page, reload, total } = t;
+    const home = "US-PA";
+    await open(
+      household(home, joint, [adult(1, 35, 10000), adult(2, 70, 0)], [], {
+        homeOverrides: { home, year: 2026, annualPropertyBill: 4000 },
+        pa1000: { claimantAge: 70, coResidentSpouseAge: 35, householdIncomeLine13: 10000 },
+      }),
+      on("Household"),
+    );
+    await enter(wage("age-2"), "71");
+    await reload();
+    const before = await draft();
+    assert.equal(before.pa1000.claimantId, "adult-2");
+    await wage("filing").selectOption(single);
+    assert.equal(await total(), "$4,504");
+    assert.deepEqual((await draft()).pa1000, { householdIncomeLine13: 10000 });
+    assert.match(await page.textContent("#us-cleared"), /PA-1000 claimant/);
+    await page.click("#us-undo-cleared");
+    assert.deepEqual(await draft(), before);
+    await wage("filing").selectOption(single);
+    await reload();
+    assert.equal(await total(), "$4,504");
+  },
+  async "Undo a simple spouse removal and a child's separate care expenses"(t) {
+    const { open, page, draft, total, saved } = t;
+    const care = texasCare(4, 4);
+    care.filingUnit.dependentCare.persons[0].netExpenses = 2750;
+    for (const [scenario, button, pattern] of [
+      [care, removeChild(page, 1), /child 1.*care expenses/],
+      [
+        household("US-TX", joint, [adult(1, 35, 60000), adult(2, 35, 33201)]),
+        page.getByRole("button", { name: "Remove spouse", exact: true }),
+        /Removed spouse/,
+      ],
+    ]) {
+      await open(scenario, on("Household"));
+      const before = await draft();
+      const device = await saved();
+      const amount = await total();
+      const url = page.url();
+      await button.click();
+      assert.match(await page.textContent("#us-cleared"), pattern);
+      assert.notDeepEqual(await saved(), device);
+      await page.click("#us-undo-cleared");
+      assert.equal(await total(), amount);
+      assert.deepEqual(await draft(), before);
+      assert.deepEqual(await saved(), device);
+      assert.equal(page.url(), url);
+    }
+  },
   async "old amounts leave with the bill, one Undo restores both, and pausing on a digit is safe"(t) {
     const { open, box, draft, page, total, enter, reload, saved } = t;
     const home = "US-MA";

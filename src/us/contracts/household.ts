@@ -917,6 +917,7 @@ const daysInYear = (year: number) => ((year % 4 === 0 && year % 100 !== 0) || ye
 
 // Claim-year facts for the PA-1000 applicant, independent of the federal worker age limits.
 const pa1000Schema = z.strictObject({
+  claimantId: z.string().min(1).optional(),
   claimantAge: nonnegativeSchema.int().optional(),
   coResidentSpouseAge: nonnegativeSchema.int().optional(),
   widowedDuringYear: z.boolean().optional(),

@@ -5,12 +5,13 @@ type State = UsScenario["home"];
 /** The amounts attached to a particular owner's bill or parcel, including old saves and hidden questions.
  * The same inventory supplies the names for Undo. Never infer ownership from which controls are on screen. */
 export function propertyAmounts(s: UsScenario) {
-  const entries: { state: State; name: string; remove: () => void }[] = [];
+  const entries: { state: State; key: string; name: string; remove: () => void }[] = [];
   function amount<T extends object>(state: State, holder: T | undefined, key: keyof T, label: string) {
     if (!holder || holder[key] === undefined) return;
-    entries.push({ state, name: `${state.slice(3)} ${label}`, remove: () => delete holder[key] });
+    entries.push({ state, key: String(key), name: `${state.slice(3)} ${label}`, remove: () => delete holder[key] });
   }
   const { filingUnit: unit, homeOverrides: home } = s;
+  amount("US-IN", home, "inLakeResidentialCreditClaimed", "Lake County residential credit");
   amount("US-AZ", unit, "azLotForm201", "Form 201 lot tax");
   amount("US-IL", unit, "ilEligiblePropertyTax", "eligible tax");
   amount("US-MA", unit, "maEligiblePropertyTax", "eligible tax");
