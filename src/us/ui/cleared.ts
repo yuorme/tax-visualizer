@@ -77,11 +77,50 @@ export function clearedAnswers(before: UsScenario, after: UsScenario) {
   return [...names];
 }
 
+/** A choice can discard another answer even when the choice itself was only inferred. */
+function clearedByChoice(before: UsScenario, after: UsScenario, control: string) {
+  const old = before.homeOverrides?.dcScheduleH;
+  const next = after.homeOverrides?.dcScheduleH;
+  if (control === "dcEligible" && old?.rentShare && !next?.rentShare) return "DC monthly rent share";
+  if (control === "subsidy" && old?.annualRentalSupplement !== undefined && next?.annualRentalSupplement === undefined)
+    return "DC annual Title III supplement";
+  const [question, n] = control.split("-");
+  const unit = before.filingUnit;
+  if (
+    control === "nmCareClaim" &&
+    Object.values(unit.nmPitRc?.qualifyingCare ?? {}).some(rows => rows.length) &&
+    lost(unit.nmPitRc?.qualifyingCare, after.filingUnit.nmPitRc?.qualifyingCare)
+  )
+    return "NM signed days and daily fees";
+  if (
+    question === "neCertified" &&
+    unit.neForm7203CertifiedChildIds?.length &&
+    !after.filingUnit.neForm7203CertifiedChildIds
+  )
+    return "NE certified children";
+  const adult = unit.adults[Number(n) - 1];
+  if (!adult) return;
+  const remaining = after.filingUnit.adults.find(a => a.id === adult.id);
+  if (
+    (question === "treatment" || question === "neRetiredPublicSafety") &&
+    adult.neEligibleHealthPremium !== undefined &&
+    remaining?.neEligibleHealthPremium === undefined
+  )
+    return "NE eligible health premium";
+  if (question === "orWbfMethod") {
+    const hours = before.orWbfHours?.[adult.id];
+    const now = after.orWbfHours?.[adult.id];
+    if ((typeof hours === "number" || Array.isArray(hours)) && (now === undefined || now === "untracked-flat"))
+      return "OR assessable hours";
+  }
+}
+
 /** The action decides when Undo is available. Its scope never depends on the wording of the notice. */
 export function undoableChange<T extends { draft: { scenario: UsScenario }; work?: { roster: Roster } }>(
   snapshot: T,
   after: UsScenario,
   roster?: Roster,
+  edited?: string,
 ) {
   const before = snapshot.draft.scenario;
   const old = before.filingUnit;
@@ -121,10 +160,14 @@ export function undoableChange<T extends { draft: { scenario: UsScenario }; work
   else if (
     old.miPreviousMonthlyRent !== undefined &&
     unit.miPreviousMonthlyRent === undefined &&
-    unit.miNoMove !== old.miNoMove
+    (unit.miNoMove !== old.miNoMove || edited === "us-topic-miNoMove")
   )
     action = "Changed MI rental history";
-  else return;
+  else {
+    const lost = edited && clearedByChoice(before, after, edited.replace(/^us-topic-/, ""));
+    if (lost) return { snapshot, message: `Cleared ${lost}.` };
+    return;
+  }
   const names = clearedAnswers(before, after);
   return { snapshot, message: `${action}.${names.length ? ` Cleared ${names.join(", ")}.` : ""}` };
 }

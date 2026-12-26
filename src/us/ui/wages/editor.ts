@@ -443,6 +443,34 @@ export function wageEditor(
     chart.pinned([], "");
   }
 
+  /** The generic city and county slots also carry two different levies. Keep rate overrides generic. */
+  function nameLocalLevies({ scenario, away }: Results) {
+    const list = $("us-assumed-list");
+    for (const [state, slot, label] of [
+      ["US-CO", "city", "Occupational privilege tax"],
+      ["US-OH", "county", "School district income tax"],
+    ] as const) {
+      const home = state === scenario.home;
+      if (!home && state !== away) continue;
+      const key = `${slot}EffectivePercentOfGross` as const;
+      if (home && scenario.homeOverrides?.[key] !== undefined) continue;
+      const amount = document.querySelector(`#us-local-${home ? "home" : "away"} [data-line="${slot}-income"]`);
+      const term = amount?.previousElementSibling?.firstChild;
+      if (term) term.textContent = label;
+      const name = jurisdictionNames[state];
+      if (home) {
+        const change = list.querySelector(`button[data-control="us-topic-${key}"]`);
+        if (!change) continue;
+        change.textContent = change.textContent.replace(/^(City|County) income tax/, label);
+        change.setAttribute("aria-label", `Change ${name} ${change.textContent}`);
+      } else {
+        const generic = slot === "city" ? "City income tax" : "County income tax";
+        for (const text of list.querySelectorAll(`section[data-state="${name}"] li > div > span`))
+          if (text.textContent === `${generic} (home only)`) text.textContent = `${label} (home only)`;
+      }
+    }
+  }
+
   function draw() {
     if (!drawnFrom) return;
     const { estimate, scenario, away } = drawnFrom;
@@ -465,6 +493,7 @@ export function wageEditor(
     });
     showAssumed(drawnFrom, topics.names(), find, goTo);
     showBreakdown($("us-breakdown-view"), drawnFrom);
+    nameLocalLevies(drawnFrom);
     const example = drawnFrom.defaults.has("wages-1") && scenario.filingUnit.adults.length === 1;
     showBasis(drawnFrom, example, () => showCards("us-topic-tenure"));
     pinNote();
@@ -624,15 +653,17 @@ export function wageEditor(
       if (problem) throw new Error(problem);
       // Someone who was only on the care claim leaves with their card.
       const staying = peopleIn(read.filingUnit);
-      const highest = removePeople(
+      const retired = removePeople(
         read,
         peopleIn(base.filingUnit).filter(id => !staying.includes(id)),
+        roster.retired,
       );
-      const retired = Math.max(roster.retired ?? 0, highest);
       const seeded = controls.map(el => el.name).filter(key => defaults.has(key) && !rowIsJoining(key, joining));
       if (topics.defaultTenure) seeded.push("tenure");
       const view = structuredClone(restoredView ?? topics.view);
+      if (typeof retired === "string") view.retiredThrough = retired;
       const hasView =
+        view.retiredThrough ||
         view.card ||
         view.region ||
         view.destination ||
@@ -640,12 +671,22 @@ export function wageEditor(
         view.units !== "us" ||
         view.advanced.length;
       unwritten = acceptDraft(
-        { scenario: read, defaults: seeded, ...(hasView && { view }), ...(retired && { retired }) },
+        {
+          scenario: read,
+          defaults: seeded,
+          ...(hasView && { view }),
+          ...(typeof retired === "number" && retired && { retired }),
+        },
         base,
       );
       if (edited?.id === "us-topic-relief") continueBillSwitch(read, unwritten.draft.scenario);
       if (finished) {
-        const change = undoableChange({ ...finished, benefits: topics.halfBenefits }, unwritten.draft.scenario, roster);
+        const change = undoableChange(
+          { ...finished, benefits: topics.halfBenefits },
+          unwritten.draft.scenario,
+          roster,
+          edited?.id,
+        );
         if (change) offerUndo(change.snapshot, change.message);
         else if (anyJoining() || unwritten.hash !== finished.hash) cleared.remove();
       }
@@ -668,6 +709,7 @@ export function wageEditor(
       refused = undefined;
       // The page has the totals of this household already, or waits for them.
       const same = finished.hash === asked;
+      if (!same) shown = undefined;
       if (!same && previous) forgetRestart();
       if (same) unwritten = undefined;
       topics.accept(base, same ? shown : undefined);
@@ -757,6 +799,12 @@ export function wageEditor(
     const money = "money" in control.dataset;
     let value: string | undefined;
     if (control.form === form) {
+      const wage = /^wages-(\d+)$/.exec(control.name);
+      if (wage) {
+        const workers = shown?.quantities.workers;
+        const worker = workers?.status === "complete" && workers.value[Number(wage[1]) - 1];
+        return worker && shown?.home.status === "available" ? show(String(worker.grossAnnualWages), true) : undefined;
+      }
       const entry = savedFor(control.name);
       if (typeof entry === "boolean") return entry ? "“yes”" : "“no”";
       const option =
@@ -1191,7 +1239,7 @@ export function wageEditor(
     // Undo already has the accepted draft. Parsing it again can reorder the fields in its link.
     base = acceptedHash ? draft.scenario : openedScenario(draft.scenario);
     saved = savedEntries(base);
-    roster = rosterOf(base.filingUnit, draft.retired);
+    roster = rosterOf(base.filingUnit, draft.view?.retiredThrough ?? draft.retired);
     statusAlone =
       base.filingUnit.filingStatus === "head-of-household" ||
       (base.filingUnit.filingStatus === married && (wasHead(location.hash) || wasHead(acceptedHash ?? wageHash(draft))))

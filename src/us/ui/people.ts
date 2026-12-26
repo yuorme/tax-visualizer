@@ -9,8 +9,16 @@ export const peopleIn = ({ adults, dependents, dependentCare }: FilingUnit) => [
   ...new Set([...adults, ...dependents].map(({ id }) => id).concat(dependentCare?.persons.map(p => p.personId) ?? [])),
 ];
 
-/** Only a number that this page could have given out. */
-const numberOf = (id: string) => Number(/-(\d{1,6})$/.exec(id)?.[1] ?? 0);
+/** Preserve the original six-digit draft format. Longer counters travel as exact decimal text. */
+type Retired = number | string;
+function retireIds(previous: Retired = 0, gone: readonly string[]): Retired {
+  let highest = BigInt(previous);
+  for (const id of gone) {
+    const number = BigInt(/^(?:adult|dependent|care-person)-(\d+)$/.exec(id)?.[1] ?? 0);
+    if (number > highest) highest = number;
+  }
+  return highest < 1_000_000n ? Number(highest) : String(highest);
+}
 
 /** The name of a person's group of controls. Names are listed with spaces between them, so an id's own are escaped. */
 export const personGroup = (kind: "care" | "dc-care", id: string) =>
@@ -24,9 +32,9 @@ export interface Roster {
   adults: string[];
   dependents: string[];
   /** The highest number that a removed person's id had. New people get a higher one. */
-  retired?: number;
+  retired?: Retired;
 }
-export const rosterOf = ({ adults, dependents }: FilingUnit, retired?: number): Roster => ({
+export const rosterOf = ({ adults, dependents }: FilingUnit, retired?: Retired): Roster => ({
   adults: adults.map(({ id }) => id),
   dependents: dependents.map(({ id }) => id),
   retired,
@@ -36,10 +44,11 @@ export const rosterOf = ({ adults, dependents }: FilingUnit, retired?: number): 
 export function newPersonId(
   prefix: "adult" | "dependent" | "care-person",
   household: unknown,
-  { from = 1, retired = 0, used = [] }: { from?: number; retired?: number; used?: readonly string[] } = {},
+  { from = 1, retired = 0, used = [] }: { from?: number; retired?: Retired; used?: readonly string[] } = {},
 ) {
   const mentioned = JSON.stringify(household);
-  let n = retired ? Math.max(from, retired + 1) : from;
+  let n = BigInt(retired) + 1n;
+  if (n < from) n = BigInt(from);
   while (used.includes(`${prefix}-${n}`) || mentioned.includes(`"${prefix}-${n}"`)) n++;
   return `${prefix}-${n}`;
 }
@@ -108,7 +117,7 @@ export function rememberClaimant(s: UsScenario, updated: FilingUnit) {
  * without the leaver (DC's payers and claimant, a certificate, the insured) it stays whole and the calculator asks again.
  * Returns the highest number in the ids. tests/us/p1177/people.test.ts lists every place that can name a person.
  */
-export function removePeople(s: UsScenario, gone: readonly string[]) {
+export function removePeople(s: UsScenario, gone: readonly string[], retired?: Retired) {
   const { filingUnit: unit, homeOverrides: home } = s;
   const { maForm1: form, nmPitRc } = unit;
   const before = { ...unit };
@@ -162,5 +171,5 @@ export function removePeople(s: UsScenario, gone: readonly string[]) {
     delete unit.riPartialMonthMember;
   if (unit.adults.length < before.adults.length) setFilingStatus(unit, "single");
   syncDependentCareWithFilingUnit(before, unit);
-  return Math.max(0, ...gone.map(numberOf));
+  return retireIds(retired, gone);
 }

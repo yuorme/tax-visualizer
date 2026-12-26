@@ -748,6 +748,65 @@ cases["reload: the note names what the page shows for the finished household ($9
     assert.equal(page.url(), link);
   }
 };
+cases["page points: reload names the premium and 401(k) amounts used for each worker"] = async t => {
+  const { page, open, wage, box, reload, bar, undo, total, draft, saved } = t;
+  for (const [scenario, control, expected] of [
+    [household("US-NV", single, [adult(1, 40, 40200, { annualHealthPremium: 62100 })]), box("premium-1"), "$40,200"],
+    [
+      household("US-NV", joint, [adult(1, 40, 50000), adult(2, 40, 10000, { annualHealthPremium: 25000 })]),
+      box("premium-2"),
+      "$10,000",
+    ],
+    [household("US-NV", joint, [adult(1, 40, 50000), adult(2, 40, 10000)]), wage("wages-2"), "$10,000"],
+    [
+      household("US-NV", single, [adult(1, 35, 40200, { traditional401kAnnual: 50000 })]),
+      box("traditional401kAnnual-1"),
+      "$24,500",
+    ],
+    [household("US-NV", single, [adult(1, 35, 12000, { roth401kAnnual: 15000 })]), box("roth401kAnnual-1"), "$12,000"],
+  ]) {
+    await open(scenario);
+    await card(page, "deductions");
+    const before = [await total(), await draft(), await saved(), await control.inputValue()];
+    await control.fill("12");
+    await reload();
+    assert.ok((await bar.textContent()).includes(`The totals still use ${expected}.`), await bar.textContent());
+    await undo.click();
+    assert.deepEqual([await total(), await draft(), await saved(), await control.inputValue()], before);
+  }
+};
+cases["page points: removing a child never reissues a seven-digit or wrapped id"] = async t => {
+  const { page, open, wage, enter, reload, unit, saved, settled } = t;
+  for (const number of ["999999", "999999999999998"]) {
+    const id = `dependent-${number}`;
+    await open(household("US-NV", head, [adult(1, 40, 60000)], [child(id, 8)]));
+    const seen = new Set([id]);
+    for (const count of number === "999999" ? [0, 1, 0, 1] : [0, 1, 2, 1, 2]) {
+      const adding = count > (await unit()).dependents.length;
+      if (adding) {
+        await addChild(page).click();
+        await enter(wage(`dependent-age-${count}`), "5");
+      } else await removeChild(page, count + 1).click();
+      await reload();
+      if (!adding && seen.size > 1) {
+        // Open from device storage without the link.
+        await page.goto("about:blank");
+        await page.goto(PAGE_URL);
+        if (!(await wage("filing").isVisible())) await page.click("#switch-country");
+        await settled();
+      }
+      const { dependents } = await unit();
+      assert.equal(dependents.length, count);
+      assert.deepEqual((await saved()).filingUnit.dependents, dependents);
+      if (adding) {
+        const next = dependents.at(-1).id;
+        assert.ok(!seen.has(next), `reissued ${next}`);
+        assert.equal(next, `dependent-${BigInt(number) + BigInt(seen.size)}`);
+        seen.add(next);
+      }
+    }
+  }
+};
 cases["benefits entered before the first reply are checked against its limit"] = async t => {
   const { page } = t;
   const early = await page.context().newPage();

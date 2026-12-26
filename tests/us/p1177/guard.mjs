@@ -328,7 +328,83 @@ const shown = page =>
     ),
   ]);
 
+async function checkChoice(t, id, value, name) {
+  const amount = await t.total();
+  const before = await t.draft();
+  await t.box(id).selectOption(value);
+  assert.notDeepEqual(await t.draft(), before);
+  assert.ok((await t.page.locator("#us-cleared").allTextContents()).join().includes(name), name);
+  await t.page.click("#us-undo-cleared");
+  await t.reload();
+  assert.deepEqual(await t.draft(), before);
+  assert.deepEqual(await t.saved(), { country: "US", year: 2026, ...before });
+  assert.equal(await t.total(), amount);
+}
+
 const cases = {
+  async "page points: clearing inferred Michigan rental history restores previous rent with Undo"(t) {
+    await t.open(household("US-MI", single, [adult(1, 70, 10000)], [], { tenure: "renter" }), on("Retirement"));
+    await t.enter(t.box("miPreviousMonthlyRent"), "850");
+    assert.equal((await t.unit()).miNoMove, undefined);
+    assert.equal(await t.box("miNoMove").inputValue(), "false");
+    await checkChoice(t, "miNoMove", "", "MI previous monthly rent");
+    await t.enter(t.box("miPreviousMonthlyRent"), "");
+    assert.equal(await t.page.locator("#us-cleared").count(), 0);
+  },
+  async "page points: Nebraska premium and certificate choices offer Undo"(t) {
+    const retiree = adult(1, 70, 20000, {
+      annualHealthPremium: 2000,
+      healthPremiumTreatment: "after-tax",
+      neRetiredPublicSafety: true,
+      neEligibleHealthPremium: 1200,
+    });
+    await t.open(household("US-NE", single, [retiree]), on("Retirement"));
+    await checkChoice(t, "neRetiredPublicSafety-1", "false", "NE eligible health premium");
+    await card(t.page, "deductions");
+    await checkChoice(t, "treatment-1", "section125", "NE eligible health premium");
+    await t.open(
+      household("US-NE", head, [adult(1, 40, 25000)], [child("one", 5), child("two", 4)], {
+        unit: { neForm7203CertifiedChildIds: ["one", "two"], neForm7203ReservedAmount: 737 },
+      }),
+      on("Dependent care"),
+    );
+    await checkChoice(t, "neCertified-1", "", "NE certified children");
+  },
+  async "page points: DC payer and subsidy choices offer Undo"(t) {
+    const home = "US-DC";
+    await t.open(
+      household(home, joint, [adult(1, 70, 10000), adult(2, 65, 0)], [], {
+        tenure: "renter",
+        housingSubsidyStatus: "subsidized",
+        household: { monthlyQualifyingRent: 1500, qualifyingRentMonths: 12 },
+        homeOverrides: {
+          home,
+          year: 2026,
+          dcScheduleH: {
+            eligibleClaimantIds: ["adult-1", "adult-2"],
+            rentShare: { id: "adult-1", monthly: 500 },
+            annualRentalSupplement: 200,
+          },
+        },
+      }),
+      on("Home"),
+    );
+    await checkChoice(t, "dcEligible", "adult:adult-1", "DC monthly rent share");
+    await checkChoice(t, "subsidy", "unsubsidized", "DC annual Title III supplement");
+  },
+  async "page points: Oregon flat reporting offers Undo for zero hours"(t) {
+    await t.open(
+      household("US-OR", single, [adult(1, 40, 30000)], [], { orWbfHours: { "adult-1": 0 } }),
+      on("Household"),
+    );
+    await checkChoice(t, "orWbfMethod-1", "untracked-flat", "OR assessable hours");
+  },
+  async "page points: dropping New Mexico statements offers Undo for signed days and fees"(t) {
+    for (const answer of ["none", ""]) {
+      await t.open(newMexico, on("Dependent care"));
+      await checkChoice(t, "nmCareClaim", answer, "NM signed days and daily fees");
+    }
+  },
   async "parent choices name NJ relief and OH retirement answers and Undo restores them through reload"(t) {
     const { open, box, draft, page, total, reload } = t;
     const home = "US-NJ";

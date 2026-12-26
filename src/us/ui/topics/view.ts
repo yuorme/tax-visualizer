@@ -14,5 +14,10 @@ export const viewSchema = z.object({
   units: z.enum(["us", "metric"]).default("us"),
   destination: jurisdictionSchema.optional(),
   region: regionSchema.optional(),
+  /** Overflow of the six-digit retired person counter in older links and saves. */
+  retiredThrough: z
+    .string()
+    .regex(/^[1-9]\d{6,}$/)
+    .optional(),
 });
 export type TopicView = z.infer<typeof viewSchema>;
