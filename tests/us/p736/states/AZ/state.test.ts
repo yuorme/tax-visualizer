@@ -161,7 +161,12 @@ if (process.argv.includes("--export-edits")) {
       };
       const { tax, incomeTax } = sample.result;
       assert.equal(incomeTax.status, "complete", id);
-      const paid = sample.input.filingUnit.dependentCare!.persons.reduce((sum, person) => sum + person.netExpenses, 0);
+      const care = sample.input.filingUnit.dependentCare;
+      assert.ok(care, id);
+      const paid = care.persons.reduce((sum, person) => {
+        assert.equal(typeof person.netExpenses, "number", id);
+        return sum + (person.netExpenses as number);
+      }, 0);
       assert.equal(cell("az-care-expenses"), paid, `${id}/az-care-expenses`);
       const federalCareCredit = cell("az-federal-care-credit");
       assert.equal(incomeTax.value.federal.additionalLines.dependentCareCredit, federalCareCredit, id);

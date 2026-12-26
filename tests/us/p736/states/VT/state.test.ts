@@ -332,9 +332,7 @@ test("VT payroll withholding alternative removes the $486.78 employee CCC charge
 test("VT/worksheet.py enforces renter proration, zero rent, sharing, subsidy, CCC and gift floor (#967)", () => {
   const worksheetPath = fileURLToPath(new URL("./worksheet.py", import.meta.url));
   const acceptancePath = fileURLToPath(new URL("../../../../../scripts/us/acceptance", import.meta.url));
-  const byKey = Object.fromEntries(
-    cases.map(({ input }) => [`${input.profile}/${input.tenure}`, input]),
-  );
+  const byKey = Object.fromEntries(cases.map(({ input }) => [`${input.profile}/${input.tenure}`, input]));
   const py = [
     "import json, runpy, sys",
     `sys.path.insert(0, ${JSON.stringify(acceptancePath)})`,

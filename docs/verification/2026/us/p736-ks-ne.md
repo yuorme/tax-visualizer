@@ -33,7 +33,8 @@ all year, with the listed qualifying children, no other residents or receipts, s
 disability or competing claims. Their federal EITC payments received during 2026 across **all** earlier
 returns are the amounts in the second numeric column. The care owner received nothing. The others
 each received a single 2025 two-child maximum payment. This is neither a receipt ceiling nor the
-current EITC. [K-40H lines 4–15](../sources/p810-ks-claim.txt) · [2025 maximum, §3.06](../sources/p736-fed-rp-24-40-eitc.txt#L19)
+current EITC. [K-40H lines 4–15](../sources/p810-ks-claim.txt) ·
+[2025 maximum, §3.06](../sources/p736-fed-rp-24-40-eitc.txt#L19)
 
 | Owner | Kansas AGI | Received | Line 10 | Line 14 | Award | Award with $0 received | First receipt yielding $0 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
