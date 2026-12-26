@@ -329,6 +329,51 @@ const shown = page =>
   ]);
 
 const cases = {
+  async "parent choices name NJ relief and OH retirement answers and Undo restores them through reload"(t) {
+    const { open, box, draft, page, total, reload } = t;
+    const home = "US-NJ";
+    await open(
+      household(home, single, [adult(1, 70, 10000)], [], {
+        homeOverrides: { home, year: 2026, annualPropertyBill: 3000, propertyReliefAlreadyIncluded: true },
+      }),
+      on("Home"),
+    );
+    const fresh = await draft();
+    await t.enter(box("njEmbeddedRelief"), "650");
+    async function check(id, names, amount) {
+      assert.equal(await total(), amount);
+      const original = await draft();
+      await box(id).selectOption("false");
+      assert.match(await page.textContent("#us-cleared"), names);
+      await page.click("#us-undo-cleared");
+      await reload();
+      assert.deepEqual(await draft(), original);
+      assert.equal(await total(), amount);
+    }
+    await check("relief", /NJ relief included in the bill/, "$446");
+    await box("relief").selectOption("false");
+    await box("relief").selectOption("true");
+    await reload();
+    assert.deepEqual(await draft(), fresh);
+    assert.equal(await total(), "$3,534");
+    await open(
+      household(
+        "US-OH",
+        joint,
+        [
+          adult(1, 67, 20000, { annualQualifyingPension: 20000 }),
+          adult(2, 67, 0, { ohPriorRetirementRecipient: true }),
+        ],
+        [],
+        {
+          homeOverrides: { home: "US-OH", year: 2026, annualPropertyBill: 0 },
+          unit: { ohPriorLumpSumRetirementCredit: true, ohAnnualLumpSumCarryforward: 75 },
+        },
+      ),
+      on("Retirement"),
+    );
+    await check("ohPriorLumpSumRetirementCredit", /OH annual carryforward.*OH retirement credit recipient/, "$2,296");
+  },
   async "bill edits keep Indiana's Lake County answer until a different amount is finished"(t) {
     const { page, open, box, draft, total, enter, reload } = t;
     const home = "US-IN";

@@ -1586,11 +1586,12 @@ export function changeHome(scenario: UsScenario, home: UsScenario["home"]): UsSc
   if (valid.home === home) return valid;
   retainKansasReceipt(valid);
   clearPropertyAmounts(valid, valid.home);
-  // Old PA links store personal answers beside the parcel. Carry them over as the editor does on a PA edit.
-  if (!valid.pa1000 && valid.homeOverrides?.pa1000) {
-    const { qualifyingRentPaid, landlordPaidTaxOrPilt, supplementalCityResident, ...person } =
-      valid.homeOverrides.pa1000;
+  // Both current and legacy PA-1000 claims keep only personal answers when the PA home changes.
+  const claim = valid.pa1000 ?? valid.homeOverrides?.pa1000;
+  if (claim && (valid.home === "US-PA" || home === "US-PA")) {
+    const { qualifyingRentPaid, landlordPaidTaxOrPilt, supplementalCityResident, ...person } = claim;
     if (Object.keys(person).length) valid.pa1000 = person;
+    else delete valid.pa1000;
   }
   clearPropertyAmounts(valid, home);
   for (const { state, key } of savedComparisonBills) if (home === state) delete valid[key];

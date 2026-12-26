@@ -11,6 +11,7 @@ const labels = new Map(
     ohPriorLumpSumRetirementCredit: "OH prior retirement credit",
     ohAnnualLumpSumCarryforward: "OH annual carryforward",
     ohPriorLumpSumDistributionCredit: "OH prior distribution credit",
+    miPreviousMonthlyRent: "MI previous monthly rent",
     neForm7203ReservedAmount: "NE Form 7203 reservation",
     neForm7203CertifiedChildIds: "NE certified children",
     riPartialMonthMember: "RI partial-month dependent",
@@ -64,6 +65,15 @@ export function clearedAnswers(before: UsScenario, after: UsScenario) {
     if (key === "federalEitcReceived" && old === remaining.ksFederalEitcReceived) continue;
     names.add(labels.get(key) ?? key.replace(/([A-Z])/g, " $1").toLowerCase());
   }
+  // A recipient can disappear from a continuing earner's row when the prior credit changes.
+  for (const adult of before.filingUnit.adults) {
+    const next = after.filingUnit.adults.find(a => a.id === adult.id);
+    if (!next) continue;
+    if (adult.ohPriorRetirementRecipient && !next.ohPriorRetirementRecipient)
+      names.add("OH retirement credit recipient");
+    if (adult.ohPriorDistributionRecipient && !next.ohPriorDistributionRecipient)
+      names.add("OH distribution credit recipient");
+  }
   return [...names];
 }
 
@@ -90,6 +100,30 @@ export function undoableChange<T extends { draft: { scenario: UsScenario }; work
     action = after.tenure === "owner" ? "Switched to owning" : "Switched to renting";
   else if (bill !== undefined && bill !== after.homeOverrides?.annualPropertyBill) action = "Changed property tax bill";
   else if (comparison) action = `Changed ${comparison.state.slice(3)} comparison bill`;
+  else if (
+    before.homeOverrides?.njEmbeddedRelief !== undefined &&
+    after.homeOverrides?.njEmbeddedRelief === undefined &&
+    after.homeOverrides?.propertyReliefAlreadyIncluded === false
+  )
+    action = "Changed NJ property relief";
+  else if (
+    old.ohPriorLumpSumRetirementCredit &&
+    !unit.ohPriorLumpSumRetirementCredit &&
+    (old.ohAnnualLumpSumCarryforward !== undefined || old.adults.some(a => a.ohPriorRetirementRecipient))
+  )
+    action = "Changed OH prior retirement credit";
+  else if (
+    old.ohPriorLumpSumDistributionCredit &&
+    !unit.ohPriorLumpSumDistributionCredit &&
+    old.adults.some(a => a.ohPriorDistributionRecipient)
+  )
+    action = "Changed OH prior distribution credit";
+  else if (
+    old.miPreviousMonthlyRent !== undefined &&
+    unit.miPreviousMonthlyRent === undefined &&
+    unit.miNoMove !== old.miNoMove
+  )
+    action = "Changed MI rental history";
   else return;
   const names = clearedAnswers(before, after);
   return { snapshot, message: `${action}.${names.length ? ` Cleared ${names.join(", ")}.` : ""}` };

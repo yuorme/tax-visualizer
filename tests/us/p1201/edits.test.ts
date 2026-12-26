@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { defaultUsScenario, readUsDraft, usScenarioHash } from "../../../src/ui/country/us-scenario.ts";
 import { changeHome, parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
 import { loadYear } from "../../../src/us/data/load.ts";
-import { clearedAnswers } from "../../../src/us/ui/cleared.ts";
+import { clearedAnswers, undoableChange } from "../../../src/us/ui/cleared.ts";
 import { rememberClaimant, removePeople } from "../../../src/us/ui/people.ts";
 import { topicEstimate } from "../../../src/us/ui/topics/estimate.ts";
 import { applyTopicPending } from "../../../src/us/ui/topics/fields.ts";
@@ -96,6 +96,86 @@ for (const [state, wages, bill, details, personal, start, wrong, right, fallback
     }
   });
 }
+
+for (const renter of [false, true]) {
+  test(`PA ${renter ? "renter" : "owner"} moves clear the old PA-1000 property in either direction`, () => {
+    const s = owner("US-PA", 3000, 10000);
+    const person = { householdIncomeLine13: 10000 };
+    if (renter) {
+      edit(s, "tenure", "renter");
+      Object.assign(s.household, { monthlyQualifyingRent: 1000, qualifyingRentMonths: 12 });
+      s.pa1000 = { ...person, qualifyingRentPaid: 300, landlordPaidTaxOrPilt: true };
+    } else s.pa1000 = { ...person, qualifyingPropertyTaxPaid: 300, supplementalCityResident: true };
+    const away = changeHome(s, "US-TX");
+    assert.deepEqual(away.pa1000, person);
+    // A comparison can also have its own PA answers before the move home.
+    away.pa1000 = s.pa1000;
+    assert.deepEqual(changeHome(away, "US-NV").pa1000, s.pa1000);
+    const back = changeHome(away, "US-PA");
+    assert.deepEqual(back.pa1000, person);
+    if (!renter) edit(back, "annualPropertyBill", "1200");
+    assert.equal(total(back), renter ? 463.55 : 1663.55);
+  });
+}
+
+test("NJ relief No names the embedded payment and Undo restores the original bill on reload", () => {
+  const s = owner("US-NJ", 3000, 10000);
+  edit(s, "relief", "true");
+  const fresh = structuredClone(s);
+  edit(s, "njEmbeddedRelief", "650");
+  const before = structuredClone(s);
+  edit(s, "relief", "false");
+  assert.equal(s.homeOverrides?.njEmbeddedRelief, undefined);
+  const undo = undoableChange({ draft: { scenario: before } }, s);
+  assert.ok(undo);
+  assert.match(undo.message, /NJ relief included in the bill/);
+  assert.equal(total(undo.snapshot.draft.scenario), 446);
+  edit(s, "relief", "true");
+  assert.deepEqual(s, fresh);
+  assert.equal(total(s), 3533.5);
+});
+
+test("Ohio prior credit No names the recipient even without a carryforward and offers Undo", () => {
+  const fresh = owner("US-OH", 0, 20000, 67);
+  const unit = fresh.filingUnit;
+  unit.filingStatus = "married-filing-jointly";
+  unit.adults[0].annualQualifyingPension = 20000;
+  unit.adults.push({ id: "second", age: 67, grossAnnualWages: 0, annualHealthPremium: 0, eligibleSsn: true });
+  for (const retirement of [true, false]) {
+    const key = retirement ? "ohPriorLumpSumRetirementCredit" : "ohPriorLumpSumDistributionCredit";
+    const recipient = retirement ? "ohPriorRetirementRecipient" : "ohPriorDistributionRecipient";
+    for (const carry of retirement ? [75, 0, undefined] : [undefined]) {
+      const before = structuredClone(fresh);
+      before.filingUnit[key] = true;
+      before.filingUnit.adults[1][recipient] = true;
+      if (carry !== undefined) before.filingUnit.ohAnnualLumpSumCarryforward = carry;
+      const s = structuredClone(before);
+      applyTopicPending("Retirement", s, viewSchema.parse({}), new Map([[key, "false"]]));
+      assert.equal(s.filingUnit.adults[1][recipient], undefined);
+      assert.equal(s.filingUnit.ohAnnualLumpSumCarryforward, undefined);
+      const undo = undoableChange({ draft: { scenario: before } }, s);
+      assert.ok(undo);
+      assert.match(undo.message, retirement ? /OH retirement credit recipient/ : /OH distribution credit recipient/);
+      assert.equal(undo.message.includes("OH annual carryforward"), carry !== undefined);
+      if (carry === 75) assert.equal(total(undo.snapshot.draft.scenario), 2296.45);
+    }
+  }
+});
+
+test("MI rental history offers Undo only when it drops a previous payment", () => {
+  const s = owner("US-MI");
+  edit(s, "tenure", "renter");
+  for (const rent of [undefined, 0]) {
+    const before = structuredClone(s);
+    before.filingUnit.miNoMove = false;
+    if (rent !== undefined) before.filingUnit.miPreviousMonthlyRent = rent;
+    const next = structuredClone(before);
+    applyTopicPending("Retirement", next, viewSchema.parse({}), new Map([["miNoMove", "true"]]));
+    const undo = undoableChange({ draft: { scenario: before } }, next);
+    if (rent === undefined) assert.equal(undo, undefined);
+    else assert.match(undo?.message ?? "", /MI previous monthly rent/);
+  }
+});
 
 test("hidden MA share, a different state's bill, and a new adjustment entered before its bill", () => {
   const s = owner("US-NV");
