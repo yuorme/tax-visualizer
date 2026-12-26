@@ -1,3 +1,4 @@
+import limits from "../../../../../data/us/2026/dependent-defaults.json" with { type: "json" };
 import type { FilingUnit } from "../../../contracts/household.ts";
 import { number, type Program, requiredTable, rows, ScheduleGap } from "./parameters.ts";
 import type { ScheduleInput } from "./worksheets.ts";
@@ -5,15 +6,33 @@ import type { ScheduleInput } from "./worksheets.ts";
 type Dependent = FilingUnit["dependents"][number];
 
 // Attached only to a visitor's copy, shared by the low-income table, personal credit and care.
-const assumedLine7B = Symbol("Arkansas dependent documentation");
+const assumedLine7B = Symbol("Arkansas dependent claim");
 
-export function ordinaryArkansasClaim(person: Dependent) {
-  return typeof line7BClaim(person) === "string" ? { ...person, [assumedLine7B]: true } : person;
+export function arkansasClaimedDependent(person: Dependent) {
+  if (assumedLine7B in person) return person[assumedLine7B] === true;
+  return person.childTaxCreditQualifyingChild || person.otherDependentCreditEligible;
 }
 
-// AR1000F line 7B. Federal CTC/ODC flags attest to the claim and ordinary support/income facts.
+export function ordinaryArkansasClaim(person: Dependent) {
+  // §26-51-501(a)(3). AR1000F p. 9 limits the age/student exception to children and stepchildren.
+  const exempt =
+    (person.relationship === "child" || person.relationship === "stepchild") &&
+    person.age < (person.fullTimeStudent ? limits.studentAgeUnder : limits.earnedIncomeAgeUnder);
+  const claim = line7BClaim(person);
+  if (!claim) return { person };
+  if (!exempt && (person.grossIncome ?? 0) >= limits.arkansasDependentIncomeUnder)
+    return { person: { ...person, [assumedLine7B]: false } };
+  const documentation = typeof claim === "string";
+  return {
+    person: documentation ? { ...person, [assumedLine7B]: true } : person,
+    documentation,
+    assumeIncome: !exempt && person.grossIncome === undefined,
+  };
+}
+
+// Filed returns retain their original claim attestations.
 function line7BClaim(person: Dependent): boolean | string {
-  if (!person.childTaxCreditQualifyingChild && !person.otherDependentCreditEligible) return false;
+  if (!arkansasClaimedDependent(person)) return false;
   if (assumedLine7B in person) return true;
   if (person.monthsInHome < 12) {
     if (person.relationship === "foster-child") {

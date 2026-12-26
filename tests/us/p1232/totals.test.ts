@@ -39,6 +39,29 @@ function strict(s: UsScenario, state: State) {
   return row.incomeTax.gaps;
 }
 
+function couple(pay: number, ages: number[], changes: Record<string, string | number | boolean>) {
+  const s = household([pay, 0], [40, 38], ages);
+  s.tenure = "renter";
+  s.household = { annualTaxableSpending: 0, annualMiles: 0, monthlyQualifyingRent: 0 };
+  for (const a of s.filingUnit.adults) a.annualHealthPremium = 0;
+  return wageEdit(s, changes);
+}
+
+test("filed dependency attestations survive a visitor calculation with income", () => {
+  for (const [home, scenario, filed, visitor] of [
+    ["US-AR", couple(28000, [5, 17], { "relationship-2": "sibling", "dependent-income-2": 9000 }), 0, 289],
+    ["US-AL", couple(36000, [24], { "relationship-1": "sibling", "dependent-income-1": 6000 }), 1303, 1253],
+  ] as const) {
+    const year = { ...data, jurisdictions: data.jurisdictions.filter(j => j.jurisdiction === home) };
+    for (const estimate of [false, true, false]) {
+      const options = estimate ? { typicalSeniorHomes: [home] } : { requireExplicitAnswers: true };
+      const { incomeTax } = calculateHousehold({ ...scenario, home }, year, options).results[0];
+      assert.equal(incomeTax.status, "complete");
+      assert.equal(incomeTax.value.stateTaxes[0].netIncomeTax, estimate ? visitor : filed);
+    }
+  }
+});
+
 for (const away of [false, true]) {
   const side = away ? "compared" : "home";
   function price(s: UsScenario, state: State) {
@@ -95,6 +118,59 @@ for (const away of [false, true]) {
     }
     const parent = family("other", 70, 60000, { filing: "head-of-household" });
     assert.equal(price(parent, "US-MS").total, golden.mississippiParent);
+  });
+  test(`Arkansas line 7B tests income before the table and personal credits, ${side}`, () => {
+    for (const income of [undefined, 0, 2999, 3000, 9000]) {
+      const s = couple(28000, [5, 17], {
+        "relationship-2": "sibling",
+        ...(income !== undefined && { "dependent-income-2": income }),
+      });
+      const ar = price(s, "US-AR");
+      assert.equal(ar.credit("federal-earned-income-credit"), 7316);
+      assert.equal(ar.total, (income ?? 0) < 3000 ? golden.arkansasTwoClaims : golden.arkansasOneClaim);
+      assert.equal(ar.notes.includes("gross income for dependent 2"), income === undefined);
+    }
+    for (const relationship of ["child", "stepchild", "descendant", "foster-child"]) {
+      const s = couple(28000, [5, 17], { "relationship-2": relationship, "dependent-income-2": 9000 });
+      const exempt = relationship === "child" || relationship === "stepchild";
+      assert.equal(price(s, "US-AR").total, exempt ? golden.arkansasTwoClaims : golden.arkansasOneClaim);
+    }
+    // Regular schedule at $60k, $1,762 less only the taxpayer's $29.
+    const sibling = family("sibling", 17, 60000, { "dependent-income-1": 9000, "eligibleSsn-1": false });
+    assert.equal(price(sibling, "US-AR").state, 1733);
+    sibling.filingUnit.filingStatus = "head-of-household";
+    assert.equal(price(sibling, "US-AR").state, 1733);
+    for (const [age, student, state] of [
+      [18, false, 1704],
+      [19, false, 1733],
+      [23, true, 1704],
+      [24, true, 1733],
+    ] as const) {
+      const s = family("stepchild", age, 60000, {
+        "dependent-income-1": 3000,
+        "fullTimeStudent-1": student,
+        "otherDependentCreditEligible-1": true,
+      });
+      assert.equal(price(s, "US-AR").state, state);
+    }
+  });
+  test(`Alabama line 14 allows a supported relative above the federal income limit, ${side}`, () => {
+    for (const relationship of ["sibling", "other", "foster-child"]) {
+      const s = couple(36000, [24], { "relationship-1": relationship, "dependent-income-1": 6000 });
+      if (!away)
+        s.homeOverrides = {
+          home: "US-AL",
+          year: 2026,
+          cityEffectivePercentOfGross: 0,
+          countyEffectivePercentOfGross: 0,
+        };
+      const al = price(s, "US-AL");
+      assert.equal(al.state, relationship === "foster-child" ? 1303 : 1253);
+      assert.equal(al.notes.includes("Alabama support exceptions"), relationship !== "foster-child");
+      if (!away && relationship === "sibling") assert.equal(al.total, golden.alabamaSupportedSibling);
+      s.filingUnit.dependents[0].providedOverHalfOwnSupport = true;
+      assert.equal(price(s, "US-AL").state, 1303);
+    }
   });
   test(`Arkansas 7B documentation and household membership, ${side}`, () => {
     for (const [s, total] of [

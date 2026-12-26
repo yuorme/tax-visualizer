@@ -13,7 +13,13 @@ import { paRetirementCompensation } from "../state/local-income.ts";
 import { missingNyDisability, missingNyPayments } from "../state/northeast.ts";
 import { ordinaryArkansasClaim } from "../state/schedules/arkansas.ts";
 import { decimalSum, totalIncomeWages } from "../wage-arithmetic.ts";
-import { assumeStateFilingStatus, dependentDescription, homeAnswers, ordinaryDependent } from "./dependent-answers.ts";
+import {
+  alabamaSupport,
+  assumeStateFilingStatus,
+  dependentDescription,
+  homeAnswers,
+  ordinaryDependent,
+} from "./dependent-answers.ts";
 import {
   type AssumedAnswer,
   californiaSenior,
@@ -268,6 +274,18 @@ export function visitorColumn(
     return a;
   });
   const filingUnit = { ...unit, adults };
+  // An entered amount can turn off federal ODC without changing who provides support.
+  // Leave the original claim attestations on filed returns and older, unpriced claims.
+  if (state === "US-AL") {
+    filingUnit.dependents = unit.dependents.map((d, i) => {
+      if (d.relationship === "foster-child" || d.grossIncome === undefined) return d;
+      if (!d.providedOverHalfOwnSupport && !section24Dependent(d))
+        answers.push(
+          unavailable(`Alabama support exceptions for dependent ${i + 1}`, ordinaryDependent(d).description),
+        );
+      return { ...d, [alabamaSupport]: !d.providedOverHalfOwnSupport };
+    });
+  }
   // Schedule SP and the Philadelphia refund both need the same kinship.
   if (state === "US-PA") {
     for (const [i, d] of unit.dependents.entries()) {
@@ -286,7 +304,11 @@ export function visitorColumn(
   if (state === "US-AR") {
     filingUnit.dependents = unit.dependents.map((d, i) => {
       const claim = ordinaryArkansasClaim(d);
-      if (claim !== d) {
+      if (claim.assumeIncome)
+        answers.push(
+          disclosure(`dependent-income-${i + 1}`, `Arkansas gross income for dependent ${i + 1}`, "$0", "Household"),
+        );
+      if (claim.documentation) {
         const id = d.eligibleSsn ? "" : " with a timely ITIN accepted for a US resident";
         answers.push(
           unavailable(
@@ -295,7 +317,7 @@ export function visitorColumn(
           ),
         );
       }
-      return claim;
+      return claim.person;
     });
   }
   visitorCare(filingUnit, data, home?.cityEffectivePercentOfGross !== undefined, paths, answers);

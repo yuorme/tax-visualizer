@@ -251,7 +251,9 @@ function stateAnswers(
   const answers: Assumed[] = [];
   for (const answer of column.assumedAnswers) {
     if (answer === homeNote(column)) continue;
-    const id = answer.control && `us-topic-${answer.control}`;
+    const id =
+      answer.control &&
+      (answer.control.startsWith("dependent-income-") ? `us-${answer.control}` : `us-topic-${answer.control}`);
     const { label, value, where } = assumedAnswer(answer, state, joint, scenario.home);
     // Keep separate links even when both adults have the same answer.
     // Some boxes only appear once the bill they go with has been entered.

@@ -7,6 +7,7 @@ import type { AssumedAnswer } from "./usual-answers.ts";
 // Only a temporary filing unit for the wage editor or visitor enables these retries.
 // Symbols stay out of saved households, filed returns and links.
 export const assumeStateFilingStatus = Symbol("Use federal filing status");
+export const alabamaSupport = Symbol("Alabama line 14 support");
 
 type Dependent = FilingUnit["dependents"][number];
 type Facts = Pick<
