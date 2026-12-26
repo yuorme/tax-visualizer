@@ -304,6 +304,7 @@ export function labelOf(id: string, calculator: string, joint: boolean, home: Us
   // An owner's box for rent is about something else in each of these states.
   if (/mobile-home pad/.test(calculator)) return "Rent for the land under a mobile home (California)";
   if (/rent before purchase/.test(calculator)) return "Monthly rent before you bought your home (Hawaii)";
+  if (base === "monthlyQualifyingRent" && calculator === "Monthly gross rent (USD)") return "Gross rent";
   const known = (ordinary[base] ?? rareWording[base])?.label;
   if (known && /^Dependent \d/.test(calculator)) return `Child ${n}: ${known.replace(/^Your /, "")}`;
   if (known && joint && n && /^Earner /.test(calculator) && !/\byour\b/i.test(known))

@@ -331,7 +331,8 @@ cases["a new child has no Nebraska reservation ($737)"] = async t => {
   assert.deepEqual(await assumed(), []);
   await enter(box("neReservation"), "");
   assert.equal(await total(), -5193);
-  assert.equal((await assumed()).length, 1);
+  // Both the bill and Form PTC payment are explicitly zero. Neither relief choice changes this total.
+  assert.deepEqual(await assumed(), [["us-topic-neReservation", "Change Child care credit reserved for you $0"]]);
 };
 
 cases["an entered California Yes or No stays between single and head"] = async t => {
