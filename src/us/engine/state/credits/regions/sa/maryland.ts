@@ -274,7 +274,13 @@ export const renter: CreditDefinition = {
     // family lease needs prior income even after No to the senior/disability route.
     const family = !subsidized && residentChildren.length > 0 && unit.adults.some(a => a.age - lookback < age);
     const claim = personal || (seniorClaim && !input.jurisdictionInputs.mdLaunchRtc);
-    const income = priorIncome !== undefined ? decimal(priorIncome) : claim ? decimal(0) : housingIncome(input);
+    const defaults = input.jurisdictionInputs.visitorDefaults;
+    const income =
+      priorIncome !== undefined
+        ? decimal(priorIncome)
+        : claim && !defaults?.has("mdRtcIncome")
+          ? decimal(0)
+          : housingIncome(input);
     const householdSize = unit.adults.length + priorResidents.length;
     const incomeLimit =
       number(params, "income-first-person", "USD/year") +
@@ -284,10 +290,15 @@ export const renter: CreditDefinition = {
     // granting a family award on an actual lease, confirm last year's income.
     const needsIncome =
       priorIncome === undefined &&
+      !defaults?.has("mdRtcIncome") &&
       (claim || (personalClaims && chart2 && input.quantities.rentBasis === "actual-qualifying-rent"));
     const needsSubsidy = owner && eligible !== true && chart2 && input.quantities.housingSubsidyStatus === "unknown";
     // If the family already qualifies, the answer to the other route cannot change the award.
-    const needsRoute = claim && eligible === undefined && !(chart2 && residentChildren.some(d => d.eligibleSsn));
+    const needsRoute =
+      !defaults?.has("mdRtcEligible") &&
+      claim &&
+      eligible === undefined &&
+      !(chart2 && residentChildren.some(d => d.eligibleSsn));
     if (!older && !needsRoute && !chart2) return { amount: 0 };
     const months = input.quantities.qualifyingRentMonths;
     if (months.status === "available" && months.value < number(params, "minimum-rental-months", "months"))

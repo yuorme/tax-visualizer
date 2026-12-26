@@ -743,6 +743,13 @@ const cases = {
     gap.homeOverrides = { home: "US-NH", year: 2026, annualPropertyBill: 4000 };
     await open(gap);
     await total();
+    assert.match(await page.textContent("#us-estimate"), /No relief without a town/);
+    // Investment income needs return amounts that the city calculation cannot infer.
+    gap.home = "US-MI";
+    delete gap.homeOverrides;
+    gap.filingUnit.miCityOtherIncome = "investment";
+    await open(gap);
+    await total();
     await retype(wages, "15500");
     const gaps = page.locator("#us-estimate summary", { hasText: "Coverage gaps" });
     await press(page, gaps);

@@ -781,6 +781,19 @@ try {
         await page.locator("#us-estimate h3", { hasText: "Known yearly tax subtotal" }).waitFor();
         assert.ok((await page.textContent("#us-estimate")).includes(path), path);
       };
+      const assumed = async (amount, answers, root = "#us-estimate") => {
+        await page.locator(`${root} h3`, { hasText: "Estimated yearly tax" }).waitFor();
+        assert.equal(await page.textContent(`${root} .us-total`), amount);
+        for (const [label, value] of answers) {
+          const term = page.locator(`${root} dt`, { hasText: label });
+          assert.equal(await term.evaluate(el => el.nextElementSibling.textContent), `${value} assumed`, label);
+        }
+      };
+      const federalZero = ["Federal EITC received (USD)", "$0"];
+      const stateZero = ["Oklahoma EITC received (USD)", "$0"];
+      const otherZero = ["Oklahoma other receipts (USD)", "$0"];
+      const ordinary = ["Oklahoma 538-S eligibility", "Ordinary claim"];
+      const receipts = [otherZero, federalZero, stateZero];
       const federal = page.locator("#us-topic-okReceived-federal");
       const state = page.locator("#us-topic-okReceived-oklahoma");
       await open({
@@ -790,17 +803,20 @@ try {
           adults: [{ ...ok.filingUnit.adults[0], grossAnnualWages: 15000 }],
         },
       });
-      await withheld("okEitcReceived");
+      await assumed("$891", [ordinary, ...receipts]);
       await page.selectOption("#us-topic-okSalesClaim", "excluded");
       await total("$931");
       assert.equal(draft().filingUnit.okEitcReceived, undefined);
       assert.equal(await federal.count(), 0);
 
       await open(ok);
-      await withheld("okSalesClaim");
+      await assumed("$9,345", [ordinary, ...receipts]);
       assert.equal(await federal.count(), 1);
       assert.equal(await state.count(), 1);
       await page.selectOption("#us-topic-okSalesClaim", "ordinary");
+      // #1227 discloses even a zero award. Exclusion rules out the claim entirely.
+      await assumed("$9,345", receipts);
+      await page.selectOption("#us-topic-okSalesClaim", "excluded");
       await total("$9,345");
       assert.equal(await federal.count(), 0);
       const claim = page.locator("#us-topic-okSalesClaim");
@@ -811,17 +827,17 @@ try {
       await fits();
       await page.keyboard.press("Escape");
       await page.selectOption("#us-topic-okSalesClaim", "disability");
-      await withheld("okOtherReceipts");
+      await assumed("$9,305", receipts);
       await federal.fill("2");
       await total("$9,345");
       assert.deepEqual(draft().filingUnit.okEitcReceived, { federal: 2 });
       assert.equal(draft().filingUnit.okOtherReceipts, undefined);
       await federal.fill("");
-      await withheld("okOtherReceipts");
+      await assumed("$9,305", receipts);
       await page.fill("#us-topic-okOtherReceipts", "0");
-      await withheld("okEitcReceived");
+      await assumed("$9,305", [federalZero, stateZero]);
       await federal.fill("0.24");
-      await withheld("okEitcReceived");
+      await assumed("$9,305", [stateZero]);
       await state.fill("1.25");
       await total("$9,305");
       await page.reload();
@@ -837,8 +853,10 @@ try {
         await page.screenshot({ path: fileURLToPath(new URL(`ok-${width}-${colorScheme}.png`, dir)) });
       }
       await state.fill("");
-      await withheld("okEitcReceived");
+      await assumed("$9,305", [stateZero]);
       await page.selectOption("#us-topic-okSalesClaim", "ordinary");
+      await assumed("$9,345", [stateZero]);
+      await page.selectOption("#us-topic-okSalesClaim", "excluded");
       await total("$9,345");
       assert.equal(await state.count(), 0);
       await fits();
@@ -853,11 +871,11 @@ try {
           okSalesClaim: "excluded",
         },
       });
-      await withheld("okPropertyClaim");
+      await assumed("$116", [["Oklahoma 538-H eligibility", "Use age test, no disability"]]);
       await page.selectOption("#us-topic-okPropertyClaim", "eligible");
       await page.fill("#us-topic-okOtherReceipts", "10000");
       await state.fill("0");
-      await withheld("okEitcReceived");
+      await assumed("$100", [federalZero]);
       await federal.fill("0");
       await total("$100");
       await fits();
@@ -921,11 +939,13 @@ try {
       me.filingUnit.dependentCare = { persons: [{ personId: "child", ageAtCare: 8, netExpenses: 6000 }] };
       const star = page.locator("#us-topic-meStar5");
       const regular = page.locator("#us-topic-meRegular");
+      const regularCare = [["Maine Star 5 care (USD)", "$0"]];
       await open(me);
-      await withheld("me-child-dependent-care");
+      await assumed("$15,099", regularCare);
       await page.selectOption("#us-topic", "Dependent care");
       await star.fill("0");
       await page.locator("#us-estimate h3", { hasText: "Estimated yearly tax" }).waitFor();
+      await total("$15,099");
       assert.deepEqual(draft().filingUnit.meCareProviderExpenses, { regular: 6000, star5: 0 });
       await star.fill("6001");
       assert.equal(await star.getAttribute("aria-invalid"), "true");
@@ -944,7 +964,7 @@ try {
         await page.screenshot({ path: fileURLToPath(new URL(`me-${width}-${colorScheme}.png`, dir)) });
       }
       await page.getByRole("button", { name: "Clear maine star 5 care (usd)" }).click();
-      await withheld("me-child-dependent-care");
+      await assumed("$15,099", regularCare);
       assert.equal(draft().filingUnit.meCareProviderExpenses, undefined);
       await page.selectOption("#us-level", "Advanced");
       await star.fill("6000");
@@ -960,10 +980,10 @@ try {
       await page.locator("#us-estimate .us-total").waitFor();
       assert.equal(await star.count(), 0);
       await page.selectOption("#us-destination", "US-ME");
-      await page.locator("#us-comparison h3", { hasText: "Known yearly tax subtotal" }).waitFor();
-      assert.match(await page.textContent("#us-comparison"), /me-child-dependent-care/);
+      await assumed("$15,099", regularCare, "#us-comparison");
       await star.fill("0");
       await page.locator("#us-comparison h3", { hasText: "Estimated yearly tax" }).waitFor();
+      assert.equal(await page.textContent("#us-comparison .us-total"), "$15,099");
       await fits();
       await page.selectOption("#us-destination", "");
       await star.waitFor({ state: "detached" });
@@ -1033,7 +1053,14 @@ try {
       const nhAssessment = page.locator("#us-topic-nhDp8Assessment");
       const nhShare = page.locator("#us-topic-nhDp8Share");
       await open(nh);
-      await withheld("nh-low-moderate-property-relief");
+      // No DP-8: $6,653.13 property + $189.89 fuel + $1,019.59 payroll − $475 EITC.
+      const townMissing = ["New Hampshire DP-8 town", "No relief without a town"];
+      const noParcel = [
+        townMissing,
+        ["NH DP-8 net assessed value (USD)", "No relief without an assessment"],
+        ["NH DP-8 qualifying ownership share (%)", "No relief without an ownership share"],
+      ];
+      await assumed("$7,388", noParcel);
       await page.selectOption("#us-topic", "Home");
       await nhTown.selectOption("manchester");
       await nhRates.waitFor();
@@ -1068,7 +1095,7 @@ try {
         await page.screenshot({ path: fileURLToPath(new URL(`nh-${width}-${colorScheme}.png`, dir)) });
       }
       await page.getByRole("button", { name: "Clear new hampshire dp-8 town" }).click();
-      await withheld("nh-low-moderate-property-relief");
+      await assumed("$7,388", [townMissing]);
       assert.deepEqual(draft().nhHomesteadRelief, {
         assessedValueAfterExemptions: 487100,
         qualifyingHomesteadPercent: 10,
@@ -1086,12 +1113,13 @@ try {
       await page.locator("#us-estimate .us-total").waitFor();
       assert.equal(await nhTown.count(), 0);
       await page.selectOption("#us-destination", "US-NH");
-      await page.locator("#us-comparison h3", { hasText: "Known yearly tax subtotal" }).waitFor();
-      assert.match(await page.textContent("#us-comparison"), /nh-low-moderate-property-relief/);
+      // MA defaults change the property and gas amounts. Manchester then pays $215.62 (p1053).
+      await assumed("$9,295", noParcel, "#us-comparison");
       await nhTown.selectOption("manchester");
       await nhAssessment.fill("487100");
       await nhShare.fill("100");
       await page.locator("#us-comparison h3", { hasText: "Estimated yearly tax" }).waitFor();
+      assert.equal(await page.textContent("#us-comparison .us-total"), "$9,079");
       await fits();
       await page.selectOption("#us-destination", "");
       await nhTown.waitFor({ state: "detached" });

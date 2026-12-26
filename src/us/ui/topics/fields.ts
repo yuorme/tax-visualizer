@@ -51,6 +51,14 @@ const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", curren
 const validNumber = /^(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i;
 type NumericKind = "age" | "days" | "money" | "percent" | "months" | "distance" | "efficiency";
 
+function markMixed(adult: UsScenario["filingUnit"]["adults"][number], state: UsScenario["home"], mixed: boolean) {
+  const states = new Set(adult.mixedPensions);
+  if (mixed) states.add(state);
+  else states.delete(state);
+  if (states.size) adult.mixedPensions = [...states];
+  else delete adult.mixedPensions;
+}
+
 function parseCents(raw: string, label: string, fieldId: string): number {
   const n = Number(raw);
   if (!validNumber.test(raw) || !Number.isFinite(n) || !Number.isSafeInteger(Math.round(n * 100))) {
@@ -69,14 +77,16 @@ export function applySocialSecurity(
 ) {
   const [grossId, taxableId, nontaxableId] = socialSecurityIds(n);
   if (!pending.has(grossId) && !pending.has(taxableId) && !pending.has(nontaxableId)) return;
-  const existing = adult.socialSecurityBenefits;
+  const existing = adult.socialSecurityBenefits ?? adult.unfiledSocialSecurity;
   const rawGross = pending.get(grossId) ?? (existing === undefined ? "" : formatCents(existing.gross));
-  const rawTaxable = pending.get(taxableId) ?? (existing === undefined ? "" : formatCents(existing.taxable));
+  const rawTaxable =
+    pending.get(taxableId) ?? (adult.socialSecurityBenefits ? formatCents(adult.socialSecurityBenefits.taxable) : "");
   const rawNontaxable =
     pending.get(nontaxableId) ?? (existing?.nontaxable === undefined ? "" : formatCents(existing.nontaxable));
 
   if (rawGross === "" && rawTaxable === "" && rawNontaxable === "") {
     delete adult.socialSecurityBenefits;
+    delete adult.unfiledSocialSecurity;
     return;
   }
   if (rawGross === "") {
@@ -86,13 +96,8 @@ export function applySocialSecurity(
     );
   }
   const gross = parseCents(rawGross, `earner ${n} gross Social Security benefits`, grossId);
-  if (rawTaxable === "") {
-    throw new FieldError(
-      taxableId,
-      `Enter earner ${n} taxable Social Security benefits (Form 1040 line 6b), or clear gross benefits.`,
-    );
-  }
-  const taxable = parseCents(rawTaxable, `earner ${n} taxable Social Security benefits`, taxableId);
+  const taxable =
+    rawTaxable === "" ? 0 : parseCents(rawTaxable, `earner ${n} taxable Social Security benefits`, taxableId);
   const nontaxable =
     rawNontaxable === ""
       ? undefined
@@ -117,6 +122,14 @@ export function applySocialSecurity(
       `Earner ${n} taxable and nontaxable Social Security benefits cannot exceed gross benefits.`,
     );
   }
+  if (rawTaxable === "") {
+    if (nontaxable !== undefined && nontaxable < 0)
+      throw new FieldError(taxableId, "Enter zero taxable benefits for a statement with a negative Box 5.");
+    delete adult.socialSecurityBenefits;
+    adult.unfiledSocialSecurity = nontaxable === undefined ? { gross } : { gross, nontaxable };
+    return;
+  }
+  delete adult.unfiledSocialSecurity;
   adult.socialSecurityBenefits = nontaxable === undefined ? { gross, taxable } : { gross, taxable, nontaxable };
 }
 
@@ -129,6 +142,7 @@ export function validateCombinedSocialSecurity(
   let totalGrossCents = 0;
   let totalTaxableCents = 0;
   for (const adult of adults) {
+    totalGrossCents += Math.round((adult.unfiledSocialSecurity?.gross ?? 0) * 100);
     for (const statement of [adult.socialSecurityBenefits, adult.railroadEquivalentBenefits]) {
       if (!statement) continue;
       totalGrossCents += Math.round(statement.gross * 100);
@@ -1251,6 +1265,10 @@ export function fieldsFor(
         s.nhHomesteadRelief ??= {};
         return s.nhHomesteadRelief;
       };
+      const clearEmptyParcel = () => {
+        if (s.nhHomesteadRelief && Object.values(s.nhHomesteadRelief).every(v => v === undefined))
+          delete s.nhHomesteadRelief;
+      };
       const emptyOrigin = nhDp8.incomplete ? "Required" : "Optional";
       const matchedTown =
         parcel?.equalizationRatio !== undefined && parcel?.stateEducationTaxPerThousand !== undefined
@@ -1283,6 +1301,7 @@ export function fieldsFor(
             delete target.town;
             delete target.equalizationRatio;
             delete target.stateEducationTaxPerThousand;
+            clearEmptyParcel();
             return;
           }
           if (raw === "custom") return;
@@ -1322,6 +1341,7 @@ export function fieldsFor(
           if (!raw) {
             if (s.nhHomesteadRelief || (s.home === "US-NH" && s.homeOverrides?.nhHomesteadRelief))
               delete editParcel().assessedValueAfterExemptions;
+            clearEmptyParcel();
             return;
           }
           const value = parseCents(raw, "NH DP-8 net assessed value", "nhDp8Assessment");
@@ -1341,6 +1361,7 @@ export function fieldsFor(
           if (!raw) {
             if (s.nhHomesteadRelief || (s.home === "US-NH" && s.homeOverrides?.nhHomesteadRelief))
               delete editParcel().qualifyingHomesteadPercent;
+            clearEmptyParcel();
             return;
           }
           const value = Number(raw);
@@ -2800,6 +2821,7 @@ export function fieldsFor(
               delete adult.njGrossPension;
             }
             delete adult.annualQualifyingPension;
+            delete adult.mixedPensions;
             delete adult.inPension;
             delete adult.hiExemptPension;
             delete adult.dcGovernmentSurvivorBenefits;
@@ -2890,6 +2912,7 @@ export function fieldsFor(
           if (!rounded || rounded !== adult.annualQualifyingPension) {
             if (rounded && s.seniorResidence) adult.inPension = "unclassified";
             else delete adult.inPension;
+            delete adult.mixedPensions;
             delete adult.miPension;
             delete adult.ohLumpSum;
             delete adult.ksPension;
@@ -2930,7 +2953,10 @@ export function fieldsFor(
         },
       });
       if (pension && indiana) {
-        const parts = adult.inPension;
+        const parts =
+          s.seniorResidence && adult.inPension === "unclassified" && !adult.mixedPensions?.includes("US-IN")
+            ? undefined
+            : adult.inPension;
         choice(
           "inPension-" + n,
           "Earner " + n + " Indiana pension",
@@ -2946,6 +2972,7 @@ export function fieldsFor(
           ],
           v => {
             if (adult.annualQualifyingPension !== pension) return;
+            markMixed(adult, "US-IN", v === "parts");
             if (v === "ordinary") adult.inPension = {};
             else if (v === "parts" || s.seniorResidence) adult.inPension = "unclassified";
             else delete adult.inPension;
@@ -3343,7 +3370,9 @@ export function fieldsFor(
           choice(
             `${key}-${n}`,
             `Earner ${n} ${state.slice(3)} pension type`,
-            adult[key],
+            s.seniorResidence && adult[key] === "unclassified" && !adult.mixedPensions?.includes(state)
+              ? undefined
+              : adult[key],
             assumedSeniorResidence(s, state)?.ordinaryPrivatePension ? ordinary : "Unclassified",
             options,
             v => {
@@ -3371,6 +3400,7 @@ export function fieldsFor(
                 delete adult.idRailroadNet;
                 delete adult.idRailroadDisabilityWages;
               }
+              if (regional) markMixed(adult, state, v === "unclassified");
               if (!v && regional && s.seniorResidence) adult[key] = "unclassified";
               else if (!v) delete adult[key];
               else if (options.some(([id]) => id === v)) Object.assign(adult, { [key]: v });
@@ -3651,7 +3681,8 @@ export function fieldsFor(
         (s.home === "US-ND" || view.destination === "US-ND" || adult.ndPensionExclusions)
       )
         fields.push(...ndPensionFields(adult, n));
-      const ss = adult.socialSecurityBenefits;
+      const ss = adult.socialSecurityBenefits ?? adult.unfiledSocialSecurity;
+      const filed = adult.socialSecurityBenefits;
       const [grossId, taxableId, nontaxableId] = socialSecurityIds(n);
       fields.push(
         {
@@ -3660,7 +3691,7 @@ export function fieldsFor(
           entered: ss !== undefined,
           entry: ss === undefined ? "" : formatCents(ss.gross),
           effective: ss === undefined ? "0" : formatCents(ss.gross),
-          hint: "This recipient's own annual gross Social Security benefits from SSA-1099 before Medicare premiums and repayments, including workers' compensation offsets. Enter their share of Form 1040 line 6b taxable benefits below; leave blank if this earner has no Social Security benefits.",
+          hint: "This recipient's own annual gross Social Security benefits from SSA-1099 before Medicare premiums and repayments, including workers' compensation offsets. Leave the split blank to use the federal worksheet.",
           clearGroup: socialSecurityIds(n),
           clearLabel: `Clear earner ${n} social security benefits`,
           set(raw) {
@@ -3670,10 +3701,10 @@ export function fieldsFor(
         {
           id: taxableId,
           label: `Earner ${n} taxable Social Security benefits (USD)`,
-          entered: ss !== undefined,
-          entry: ss === undefined ? "" : formatCents(ss.taxable),
-          effective: ss === undefined ? "0" : formatCents(ss.taxable),
-          hint: "This recipient's share of federally taxable Social Security benefits from Form 1040 line 6b (IRS Social Security Benefits Worksheet). On a joint return, split the joint line 6b total between spouses so both shares add up to line 6b—do not enter the joint total twice. Required whenever gross benefits are entered.",
+          entered: filed !== undefined,
+          entry: filed ? formatCents(filed.taxable) : "",
+          effective: filed ? formatCents(filed.taxable) : ss ? "Federal worksheet" : "0",
+          hint: "This recipient's share of federally taxable Social Security benefits from Form 1040 line 6b (IRS Social Security Benefits Worksheet). On a joint return, split the joint line 6b total between spouses so both shares add up to line 6b—do not enter the joint total twice. Leave blank for the federal worksheet.",
           clearGroup: socialSecurityIds(n),
           hideClear: true,
           set(raw) {
@@ -3686,7 +3717,7 @@ export function fieldsFor(
           entered: ss?.nontaxable !== undefined,
           entry: ss?.nontaxable === undefined ? "" : formatCents(ss.nontaxable),
           effective: ss?.nontaxable !== undefined ? formatCents(ss.nontaxable) : ss ? "Not entered" : "0",
-          hint: "Enter SSA-1099 Box 5 minus this recipient's taxable share. If Box 5 is negative, enter the signed amount here and zero taxable benefits. Joint returns combine both statements for Schedule R line 13a and the IRS sales tax table. For railroad repayments, you can override Annual taxable spending under Household. With positive taxable benefits, the sales estimate assumes no additional repayments when the possible annual tax totals after elections and credits are within the materiality threshold. With zero taxable benefits, enter the split so the federal estimate can check for excess repayments.",
+          hint: "Enter SSA-1099 Box 5 minus this recipient's taxable share. If Box 5 is negative, enter the signed amount here and zero taxable benefits. Joint returns combine both statements for Schedule R line 13a and the IRS sales tax table. For railroad repayments, you can override Annual taxable spending under Household. A blank assumes no repayments, so nontaxable benefits equal gross minus taxable benefits.",
           set(raw) {
             applySocialSecurity(adult, n, new Map([[nontaxableId, raw]]));
           },

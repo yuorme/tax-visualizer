@@ -42,7 +42,18 @@ export function seniorHouseholdProgram(data: JurisdictionData, unit: FilingUnit)
 }
 
 // Separate rebate payments can reach renters and owners, even after an owner enters a net bill.
-export function checkSeniorRebates(scenario: UsScenario, data: JurisdictionData, program: Program) {
+export function checkSeniorRebates(
+  scenario: UsScenario,
+  data: JurisdictionData,
+  program: Program,
+  defaults?: ReadonlySet<string>,
+) {
+  if (
+    defaults?.has("akSeniorSalesTax") ||
+    defaults?.has("coPropertyRentHeat") ||
+    defaults?.has("sdSeniorSalesTaxRefund")
+  )
+    return;
   const residence = assumedSeniorResidence(scenario, data.jurisdiction);
   if (
     data.jurisdiction === "US-CO" &&
