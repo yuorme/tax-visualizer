@@ -590,6 +590,7 @@ export const filingUnitSchema = z
           januaryFirstBirthday: z.boolean().optional(),
           // Calendar age on the last day of the year, including adult dependents.
           age: nonnegativeSchema.int(),
+          grossIncome: nonnegativeSchema.int().optional(),
           eligibleSsn: z.boolean(),
           // Domicile can differ from months spent with the filer, e.g. an adult child living elsewhere.
           okSalesResident: z.boolean().optional(),
