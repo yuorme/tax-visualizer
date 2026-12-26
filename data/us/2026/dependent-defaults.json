@@ -1,0 +1,11 @@
+{
+  "childTaxCreditAgeUnder": 17,
+  "earnedIncomeAgeUnder": 19,
+  "studentAgeUnder": 24,
+  "monthsAtHomeOver": 6,
+  "sources": [
+    "docs/verification/2026/sources/p4-fed-irs-ctc.txt",
+    "docs/verification/2026/sources/p6c-mw-child-birth.txt",
+    "docs/verification/2026/sources/p414-ok-2020-eic-rule-8.txt"
+  ]
+}

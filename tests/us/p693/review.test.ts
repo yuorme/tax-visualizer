@@ -285,7 +285,8 @@ for (const code of ["NE", "NM"] as const)
       tenure: "owner",
       overrides: { annualPropertyBill: 0, ...(ne && { nePtcQualifiedPaid: 0 }) },
     });
-    assert.ok(incomplete(s, data(s)).length);
+    if (ne) assert.equal(estimate(s).annual, g.before);
+    else assert.ok(incomplete(s, data(s)).length);
     const zero = ne ? edit(s, { neReservation: "0" }) : edit(s, { nmPitRcIncome: "0", nmCareClaim: "none" });
     assert.equal(zero.bar.tax.netYearlyTax, g.before);
     if (!ne) edit(s, { "nmDays-1-1": "100", "nmFee-1-1": "7" });

@@ -19,6 +19,42 @@ import type { FederalTopicLimits, TopicEstimate } from "./estimate.ts";
 import { evidenceText } from "./evidence.ts";
 import type { Topic, TopicView } from "./view.ts";
 
+// These payments can reduce the year's cost without appearing on the assessor's bill.
+const separateRelief: Partial<Record<UsScenario["home"], string>> = {
+  "US-AZ": "Form 140PTC refund",
+  "US-CT": "Schedule 3 property tax credit",
+  "US-IL": "Schedule ICR property tax credit",
+  "US-KS": "Homestead, SAFESR or property tax freeze refund",
+  "US-MA": "Senior Circuit Breaker credit",
+  "US-ME": "Property Tax Fairness Credit",
+  "US-MI": "Homestead Property Tax Credit",
+  "US-MN": "M1PR homestead refund",
+  "US-MO": "Missouri Property Tax Credit",
+  "US-MT": "Form 2EC elderly homeowner credit",
+  "US-NE": "Form PTC community college credit",
+  "US-NH": "DP-8 property tax relief",
+  "US-NJ": "ANCHOR, Senior Freeze or Stay NJ payment",
+  "US-NM": "PIT-RC county or senior rebate",
+  "US-NY": "IT-214 real property tax credit",
+  "US-OK": "Form 538-H refund",
+  "US-PA": "PA-1000 rebate",
+  "US-RI": "RI-1040H property tax relief",
+  "US-WI": "school property tax or homestead credit",
+  "US-WV": "senior citizens or homestead excess property tax credit",
+  "US-WY": "Wyoming property tax refund",
+};
+
+// Only these refunds can be included in the entered amount instead of calculated
+// on the return. The Home tests compare gross and net bills for every program.
+function reliefHint(home: UsScenario["home"], payment: string) {
+  const assessor = "On the bill only means the assessor’s reductions are included. ";
+  if (["US-MN", "US-NJ", "US-NM", "US-WY"].includes(home))
+    return `${assessor}We calculate the separately paid ${payment}. Choose Yes if you already took that off too. Choose No for a bill before any reductions.`;
+  const before = `Enter the bill before the ${payment}. We calculate it separately. If you subtracted it, add it back.`;
+  if (home === "US-WI") return `${assessor}${before}`;
+  return `${assessor}${before} Choose No for a bill before assessor reductions.`;
+}
+
 export class FieldError extends Error {
   readonly fieldId: string;
   constructor(fieldId: string, message: string) {
@@ -51,6 +87,14 @@ const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", curren
 const validNumber = /^(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i;
 type NumericKind = "age" | "days" | "money" | "percent" | "months" | "distance" | "efficiency";
 
+function markMixed(adult: UsScenario["filingUnit"]["adults"][number], state: UsScenario["home"], mixed: boolean) {
+  const states = new Set(adult.mixedPensions);
+  if (mixed) states.add(state);
+  else states.delete(state);
+  if (states.size) adult.mixedPensions = [...states];
+  else delete adult.mixedPensions;
+}
+
 function parseCents(raw: string, label: string, fieldId: string): number {
   const n = Number(raw);
   if (!validNumber.test(raw) || !Number.isFinite(n) || !Number.isSafeInteger(Math.round(n * 100))) {
@@ -69,14 +113,16 @@ export function applySocialSecurity(
 ) {
   const [grossId, taxableId, nontaxableId] = socialSecurityIds(n);
   if (!pending.has(grossId) && !pending.has(taxableId) && !pending.has(nontaxableId)) return;
-  const existing = adult.socialSecurityBenefits;
+  const existing = adult.socialSecurityBenefits ?? adult.unfiledSocialSecurity;
   const rawGross = pending.get(grossId) ?? (existing === undefined ? "" : formatCents(existing.gross));
-  const rawTaxable = pending.get(taxableId) ?? (existing === undefined ? "" : formatCents(existing.taxable));
+  const rawTaxable =
+    pending.get(taxableId) ?? (adult.socialSecurityBenefits ? formatCents(adult.socialSecurityBenefits.taxable) : "");
   const rawNontaxable =
     pending.get(nontaxableId) ?? (existing?.nontaxable === undefined ? "" : formatCents(existing.nontaxable));
 
   if (rawGross === "" && rawTaxable === "" && rawNontaxable === "") {
     delete adult.socialSecurityBenefits;
+    delete adult.unfiledSocialSecurity;
     return;
   }
   if (rawGross === "") {
@@ -86,13 +132,8 @@ export function applySocialSecurity(
     );
   }
   const gross = parseCents(rawGross, `earner ${n} gross Social Security benefits`, grossId);
-  if (rawTaxable === "") {
-    throw new FieldError(
-      taxableId,
-      `Enter earner ${n} taxable Social Security benefits (Form 1040 line 6b), or clear gross benefits.`,
-    );
-  }
-  const taxable = parseCents(rawTaxable, `earner ${n} taxable Social Security benefits`, taxableId);
+  const taxable =
+    rawTaxable === "" ? 0 : parseCents(rawTaxable, `earner ${n} taxable Social Security benefits`, taxableId);
   const nontaxable =
     rawNontaxable === ""
       ? undefined
@@ -117,6 +158,14 @@ export function applySocialSecurity(
       `Earner ${n} taxable and nontaxable Social Security benefits cannot exceed gross benefits.`,
     );
   }
+  if (rawTaxable === "") {
+    if (nontaxable !== undefined && nontaxable < 0)
+      throw new FieldError(taxableId, "Enter zero taxable benefits for a statement with a negative Box 5.");
+    delete adult.socialSecurityBenefits;
+    adult.unfiledSocialSecurity = nontaxable === undefined ? { gross } : { gross, nontaxable };
+    return;
+  }
+  delete adult.unfiledSocialSecurity;
   adult.socialSecurityBenefits = nontaxable === undefined ? { gross, taxable } : { gross, taxable, nontaxable };
 }
 
@@ -129,6 +178,7 @@ export function validateCombinedSocialSecurity(
   let totalGrossCents = 0;
   let totalTaxableCents = 0;
   for (const adult of adults) {
+    totalGrossCents += Math.round((adult.unfiledSocialSecurity?.gross ?? 0) * 100);
     for (const statement of [adult.socialSecurityBenefits, adult.railroadEquivalentBenefits]) {
       if (!statement) continue;
       totalGrossCents += Math.round(statement.gross * 100);
@@ -309,6 +359,12 @@ function pitCgRecipients(unit: UsScenario["filingUnit"]) {
     }));
 }
 
+/** The id of the person whose New Mexico care a field holds. */
+export function pitCgPerson(id: string, unit: UsScenario["filingUnit"]) {
+  const n = /^nm(?:Days|Fee|Age)-(\d+)/.exec(id)?.[1];
+  return n && pitCgRecipients(unit).find(person => person.n === Number(n))?.id;
+}
+
 /** The same person's field after the roster changes. Undefined once that person has left. */
 export function pitCgFieldId(id: string, from: UsScenario["filingUnit"], to: UsScenario["filingUnit"]) {
   const [, kind, n, row] = /^(nm(?:Days|Fee|Age)-)(\d+)(.*)$/.exec(id) ?? [];
@@ -403,7 +459,7 @@ export function showsState(home: UsScenario["home"], view: TopicView, state: UsS
   return chart?.some(code => code === state) ?? false;
 }
 
-export function showsComparisonBill(s: UsScenario, view: TopicView, state: UsScenario["home"]) {
+function showsComparisonBill(s: UsScenario, view: TopicView, state: UsScenario["home"]) {
   return s.tenure === "owner" && s.home !== state && showsState(s.home, view, state);
 }
 
@@ -421,6 +477,23 @@ export function fieldsFor(
   const q = estimate?.quantities;
   const home = estimate?.home.status === "available" ? estimate.home : undefined;
   const inputs = home?.inputs;
+  const away = estimate?.destination.status === "available" ? estimate.destination : undefined;
+  const assumed = [...(home?.assumedAnswers ?? []), ...(away?.assumedAnswers ?? [])];
+  function disclosedFields() {
+    for (const answer of assumed) {
+      const field = fields.find(f => f.id === answer.control);
+      if (!field || answer.control === "relief") continue;
+      if (field.entered) {
+        // Entering gross rent still leaves Maine's utility deduction estimated.
+        if (answer.control === "monthlyQualifyingRent" && answer.label === "Monthly gross rent (USD)")
+          field.hint = `${answer.note} ${field.hint}`;
+        continue;
+      }
+      field.effective = `${answer.effective} assumed`;
+      field.hint = [answer.note, field.hint].filter(Boolean).join(" ");
+    }
+    return fields;
+  }
   const nmBeforeRebate = s.home === "US-NM" && !s.filingUnit.adults.some(outsideWorkingAgeCoverage);
   const metric = view.units === "metric";
   function numeric(
@@ -530,8 +603,6 @@ export function fieldsFor(
         if (n !== undefined) {
           s.homeOverrides ??= { home: s.home, year: s.year };
           if (key === "annualPropertyBill" && n !== s.homeOverrides.annualPropertyBill) {
-            // Line 18a uses the tax billed before the county rebate. Keep an explicit net bill.
-            if (nmBeforeRebate) s.homeOverrides.propertyReliefAlreadyIncluded ??= false;
             delete s.homeOverrides.njEmbeddedRelief;
             delete s.homeOverrides.wvSctcTax;
             delete s.homeOverrides.inLakeResidentialCreditClaimed;
@@ -740,7 +811,7 @@ export function fieldsFor(
         }
       }
     }
-    return fields;
+    return disclosedFields();
   }
   // Without an estimate, applyTopicPending needs all bindings to write the
   // edited values. In the editor, keep saved answers available for correction.
@@ -1195,8 +1266,6 @@ export function fieldsFor(
           delete s.homeOverrides?.annualPropertyBill;
           delete s.homeOverrides?.propertyReliefAlreadyIncluded;
         }
-        // Preserve the entered rent across tenure switches, but never reuse the other residence's attestation.
-        if (next !== s.tenure) delete s.filingUnit.caRenterEligible;
         s.tenure = next;
         if (s.tenure === "renter") {
           delete s.household.annualMortgageInterest;
@@ -1236,6 +1305,10 @@ export function fieldsFor(
         s.nhHomesteadRelief ??= {};
         return s.nhHomesteadRelief;
       };
+      const clearEmptyParcel = () => {
+        if (s.nhHomesteadRelief && Object.values(s.nhHomesteadRelief).every(v => v === undefined))
+          delete s.nhHomesteadRelief;
+      };
       const emptyOrigin = nhDp8.incomplete ? "Required" : "Optional";
       const matchedTown =
         parcel?.equalizationRatio !== undefined && parcel?.stateEducationTaxPerThousand !== undefined
@@ -1268,6 +1341,7 @@ export function fieldsFor(
             delete target.town;
             delete target.equalizationRatio;
             delete target.stateEducationTaxPerThousand;
+            clearEmptyParcel();
             return;
           }
           if (raw === "custom") return;
@@ -1307,6 +1381,7 @@ export function fieldsFor(
           if (!raw) {
             if (s.nhHomesteadRelief || (s.home === "US-NH" && s.homeOverrides?.nhHomesteadRelief))
               delete editParcel().assessedValueAfterExemptions;
+            clearEmptyParcel();
             return;
           }
           const value = parseCents(raw, "NH DP-8 net assessed value", "nhDp8Assessment");
@@ -1326,6 +1401,7 @@ export function fieldsFor(
           if (!raw) {
             if (s.nhHomesteadRelief || (s.home === "US-NH" && s.homeOverrides?.nhHomesteadRelief))
               delete editParcel().qualifyingHomesteadPercent;
+            clearEmptyParcel();
             return;
           }
           const value = Number(raw);
@@ -1681,7 +1757,7 @@ export function fieldsFor(
           ? `2026 senior launch example (#794). ${ownerDescription(parcel)}`
           : "") +
           (s.home === "US-CT"
-            ? " Enter the final bill after all property tax relief, including the Connecticut Circuit Breaker credit, local freezes and any personal exemptions or abatements. Choose Yes for relief included. Use the amount before the Schedule 3 income tax credit. Enter any prior renter grant separately."
+            ? " Enter the final bill after all property tax relief, including the Connecticut Circuit Breaker credit, local freezes and any personal exemptions or abatements. Use the amount before the Schedule 3 income tax credit. Enter any prior renter grant separately."
             : s.home === "US-WI"
               ? " Enter the “Net Property Tax” on your December bill, after the school levy, First Dollar and Lottery and Gaming credits. Exclude special assessments and charges. Subtract any Lottery and Gaming credit received separately once."
               : "") +
@@ -1760,52 +1836,54 @@ export function fieldsFor(
           );
         // A saved Wisconsin gross bill stays gross until the owner corrects or clears it.
         const reliefChoices: [string, string][] = [["true", "Yes"]];
+        const included = o.propertyReliefAlreadyIncluded ?? inputs?.propertyReliefAlreadyIncluded ?? true;
+        const separate = separateRelief[s.home];
         if (s.home !== "US-WI") reliefChoices.push(["false", "No"]);
         else if (o.propertyReliefAlreadyIncluded === false) reliefChoices.push(["false", "No (saved)"]);
         choice(
           "relief",
           "Property relief included in bill",
           o.propertyReliefAlreadyIncluded?.toString(),
-          (o.propertyReliefAlreadyIncluded ?? inputs?.propertyReliefAlreadyIncluded ?? true) ? "Yes" : "No",
+          separate ? "On the bill only" : "Yes",
           reliefChoices,
           v => {
-            if (v === "" && !nmBeforeRebate) {
+            if (v === "") {
               if (s.home === "US-WI" && o.propertyReliefAlreadyIncluded === false) delete o.annualPropertyBill;
               delete o.propertyReliefAlreadyIncluded;
             } else o.propertyReliefAlreadyIncluded = v === "true";
             if (v === "false") delete o.njEmbeddedRelief;
           },
-          (nmBeforeRebate
-            ? "Choose No for the tax billed before the PIT-RC county rebate. Choose Yes only if the amount already reflects the rebate."
-            : s.home === "US-CT"
-              ? "Choose Yes for the final bill after all property tax relief, including the Circuit Breaker credit, local freezes and personal exemptions or abatements. The estimate treats this amount as paid and does not subtract bill relief again."
-              : s.home === "US-WI"
-                ? o.propertyReliefAlreadyIncluded === false
-                  ? `Your saved bill is before credits. Enter the Net Property Tax from your December bill and choose Yes. Until then, we use this bill only if possible annual totals differ by at most $${materiality.annualTaxUsd}.`
-                  : "Use the Net Property Tax from your December bill. It already includes assessor credits."
-                : "An actual bill is assumed to include property relief. Choose No if eligible relief still needs to be applied.") +
+          (s.home === "US-WI" && o.propertyReliefAlreadyIncluded === false
+            ? "Your saved bill is before assessor credits. We assume $0 in additional credits. Enter the Net Property Tax from your December bill. "
+            : "") +
+            (separate
+              ? reliefHint(s.home, separate)
+              : "Choose Yes if your bill already includes the assessor’s exemptions and credits. Choose No for a bill before those reductions.") +
+            (s.home === "US-CT"
+              ? " Use the final bill after all local relief, including the Circuit Breaker, freezes and personal exemptions or abatements."
+              : "") +
+            (s.home === "US-NJ" ? " Enter any ANCHOR or Stay NJ amount included." : "") +
+            (s.home === "US-MT" && parcel
+              ? ` PTAP can reduce even a gross bill of $${materiality.annualTaxUsd} or less.`
+              : "") +
             (s.home === "US-NE"
-              ? ` Enter the net bill after Form 458. A gross bill is treated as paid without relief only if the combined annual tax range after deductions is at most $${materiality.annualTaxUsd}.`
+              ? " Enter the net bill after Form 458. For a gross bill we estimate the credits before counting the amount paid."
               : "") +
             (s.home === "US-KS"
-              ? " The estimate assumes general tax was paid timely when the possible refund difference is immaterial. Exclude specials from the eligible payment."
+              ? " Enter any refund advance separately. We assume timely payment of general tax, excluding special assessments."
               : "") +
-            (["US-IN", "US-DE", "US-MD", "US-GA", "US-NC", "US-SC", "US-VA", "US-WV"].includes(s.home)
-              ? ` We use the gross bill only when the annual tax range including pension and deduction effects is at most $${materiality.annualTaxUsd}. Otherwise enter the bill after relief.`
-              : s.home === "US-DC"
-                ? ` A gross bill of $${materiality.annualTaxUsd} or less is used as the net bill if the combined uncertainty stays within that limit.`
-                : "") +
-            (s.home === "US-MN"
-              ? " Enter the net bill after any M1PR refund. A deferral loan does not reduce tax."
+            (s.home === "US-DC"
+              ? ` A gross bill of $${materiality.annualTaxUsd} or less is used as the net bill if the combined uncertainty stays within that limit.`
               : "") +
+            (s.home === "US-MN" ? " A deferral loan does not reduce tax." : "") +
             (s.home === "US-CA" || s.home === "US-OR"
-              ? ` Enter the final bill after all exemptions and assessment limits. The estimate uses a gross bill without additional relief only if all missing facts together change annual tax by at most $${materiality.annualTaxUsd}.`
+              ? " Use the final bill after all exemptions and assessment limits."
               : "") +
-            (parcel && ["US-TX", "US-CO", "US-MT", "US-UT", "US-AZ", "US-ID", "US-NM"].includes(s.home)
+            (parcel && ["US-TX", "US-CO", "US-UT", "US-AZ", "US-ID", "US-NM"].includes(s.home)
               ? ` For a gross ${s.home === "US-TX" ? "Texas " : ""}bill of $${materiality.annualTaxUsd} or less, the estimate uses the entered bill with no additional relief.`
               : ""),
         );
-        if (s.home === "US-NJ" && o.propertyReliefAlreadyIncluded !== false)
+        if (s.home === "US-NJ" && included)
           numeric(
             "njEmbeddedRelief",
             "ANCHOR and Stay NJ included in bill (USD)",
@@ -1910,7 +1988,9 @@ export function fieldsFor(
       const example = s.filingUnit.adults.some(outsideWorkingAgeCoverage) && seniorResidenceExample(s.home)?.renter;
       numeric(
         "monthlyQualifyingRent",
-        "Monthly qualifying rent (USD)",
+        s.home === "US-ME" || view.destination === "US-ME"
+          ? "Monthly gross rent (USD)"
+          : "Monthly qualifying rent (USD)",
         "money",
         s.household.monthlyQualifyingRent,
         inputs?.dcLaunchLease ?? q?.monthlyQualifyingRent,
@@ -2416,7 +2496,7 @@ export function fieldsFor(
           v => setOptional(unit, "nmRebateCounty", v === "true" || v === "false" ? v === "true" : v || undefined),
           "Choose the county of your principal residence for PIT-RC line 18c. Blank uses the population-weighted statewide rebate." +
             (nmBeforeRebate
-              ? " For a bill before the PIT-RC rebate, leave property relief included in the bill set to No."
+              ? " For a bill before the PIT-RC rebate, leave property relief set to On the bill only."
               : s.home === "US-NM"
                 ? " Enter the tax after valuation relief and before PIT-RC rebates."
                 : ""),
@@ -2785,6 +2865,7 @@ export function fieldsFor(
               delete adult.njGrossPension;
             }
             delete adult.annualQualifyingPension;
+            delete adult.mixedPensions;
             delete adult.inPension;
             delete adult.hiExemptPension;
             delete adult.dcGovernmentSurvivorBenefits;
@@ -2875,6 +2956,7 @@ export function fieldsFor(
           if (!rounded || rounded !== adult.annualQualifyingPension) {
             if (rounded && s.seniorResidence) adult.inPension = "unclassified";
             else delete adult.inPension;
+            delete adult.mixedPensions;
             delete adult.miPension;
             delete adult.ohLumpSum;
             delete adult.ksPension;
@@ -2915,7 +2997,10 @@ export function fieldsFor(
         },
       });
       if (pension && indiana) {
-        const parts = adult.inPension;
+        const parts =
+          s.seniorResidence && adult.inPension === "unclassified" && !adult.mixedPensions?.includes("US-IN")
+            ? undefined
+            : adult.inPension;
         choice(
           "inPension-" + n,
           "Earner " + n + " Indiana pension",
@@ -2931,6 +3016,7 @@ export function fieldsFor(
           ],
           v => {
             if (adult.annualQualifyingPension !== pension) return;
+            markMixed(adult, "US-IN", v === "parts");
             if (v === "ordinary") adult.inPension = {};
             else if (v === "parts" || s.seniorResidence) adult.inPension = "unclassified";
             else delete adult.inPension;
@@ -3328,7 +3414,9 @@ export function fieldsFor(
           choice(
             `${key}-${n}`,
             `Earner ${n} ${state.slice(3)} pension type`,
-            adult[key],
+            s.seniorResidence && adult[key] === "unclassified" && !adult.mixedPensions?.includes(state)
+              ? undefined
+              : adult[key],
             assumedSeniorResidence(s, state)?.ordinaryPrivatePension ? ordinary : "Unclassified",
             options,
             v => {
@@ -3356,6 +3444,7 @@ export function fieldsFor(
                 delete adult.idRailroadNet;
                 delete adult.idRailroadDisabilityWages;
               }
+              if (regional) markMixed(adult, state, v === "unclassified");
               if (!v && regional && s.seniorResidence) adult[key] = "unclassified";
               else if (!v) delete adult[key];
               else if (options.some(([id]) => id === v)) Object.assign(adult, { [key]: v });
@@ -3636,7 +3725,8 @@ export function fieldsFor(
         (s.home === "US-ND" || view.destination === "US-ND" || adult.ndPensionExclusions)
       )
         fields.push(...ndPensionFields(adult, n));
-      const ss = adult.socialSecurityBenefits;
+      const ss = adult.socialSecurityBenefits ?? adult.unfiledSocialSecurity;
+      const filed = adult.socialSecurityBenefits;
       const [grossId, taxableId, nontaxableId] = socialSecurityIds(n);
       fields.push(
         {
@@ -3645,7 +3735,7 @@ export function fieldsFor(
           entered: ss !== undefined,
           entry: ss === undefined ? "" : formatCents(ss.gross),
           effective: ss === undefined ? "0" : formatCents(ss.gross),
-          hint: "This recipient's own annual gross Social Security benefits from SSA-1099 before Medicare premiums and repayments, including workers' compensation offsets. Enter their share of Form 1040 line 6b taxable benefits below; leave blank if this earner has no Social Security benefits.",
+          hint: "This recipient's own annual gross Social Security benefits from SSA-1099 before Medicare premiums and repayments, including workers' compensation offsets. Leave the split blank to use the federal worksheet.",
           clearGroup: socialSecurityIds(n),
           clearLabel: `Clear earner ${n} social security benefits`,
           set(raw) {
@@ -3655,10 +3745,10 @@ export function fieldsFor(
         {
           id: taxableId,
           label: `Earner ${n} taxable Social Security benefits (USD)`,
-          entered: ss !== undefined,
-          entry: ss === undefined ? "" : formatCents(ss.taxable),
-          effective: ss === undefined ? "0" : formatCents(ss.taxable),
-          hint: "This recipient's share of federally taxable Social Security benefits from Form 1040 line 6b (IRS Social Security Benefits Worksheet). On a joint return, split the joint line 6b total between spouses so both shares add up to line 6b—do not enter the joint total twice. Required whenever gross benefits are entered.",
+          entered: filed !== undefined,
+          entry: filed ? formatCents(filed.taxable) : "",
+          effective: filed ? formatCents(filed.taxable) : ss ? "Federal worksheet" : "0",
+          hint: "This recipient's share of federally taxable Social Security benefits from Form 1040 line 6b (IRS Social Security Benefits Worksheet). On a joint return, split the joint line 6b total between spouses so both shares add up to line 6b—do not enter the joint total twice. Leave blank for the federal worksheet.",
           clearGroup: socialSecurityIds(n),
           hideClear: true,
           set(raw) {
@@ -3671,7 +3761,7 @@ export function fieldsFor(
           entered: ss?.nontaxable !== undefined,
           entry: ss?.nontaxable === undefined ? "" : formatCents(ss.nontaxable),
           effective: ss?.nontaxable !== undefined ? formatCents(ss.nontaxable) : ss ? "Not entered" : "0",
-          hint: "Enter SSA-1099 Box 5 minus this recipient's taxable share. If Box 5 is negative, enter the signed amount here and zero taxable benefits. Joint returns combine both statements for Schedule R line 13a and the IRS sales tax table. For railroad repayments, you can override Annual taxable spending under Household. With positive taxable benefits, the sales estimate assumes no additional repayments when the possible annual tax totals after elections and credits are within the materiality threshold. With zero taxable benefits, enter the split so the federal estimate can check for excess repayments.",
+          hint: "Enter SSA-1099 Box 5 minus this recipient's taxable share. If Box 5 is negative, enter the signed amount here and zero taxable benefits. Joint returns combine both statements for Schedule R line 13a and the IRS sales tax table. For railroad repayments, you can override Annual taxable spending under Household. A blank assumes no repayments, so nontaxable benefits equal gross minus taxable benefits.",
           set(raw) {
             applySocialSecurity(adult, n, new Map([[nontaxableId, raw]]));
           },
@@ -3679,7 +3769,7 @@ export function fieldsFor(
       );
     }
   }
-  return fields;
+  return disclosedFields();
 }
 
 export function applyTopicPending(
@@ -3708,6 +3798,16 @@ export function applyTopicPending(
     }
     if (ssTouched) validateCombinedSocialSecurity(s.filingUnit.adults, pending, limits?.socialSecurityMaxTaxableRate);
   }
+  const apply = ({ id, set }: TopicField, text: string) => {
+    try {
+      set?.(text);
+    } catch (error) {
+      if (error instanceof FieldError) throw error;
+      throw new FieldError(id, error instanceof Error ? error.message : "Check the household entries.");
+    }
+  };
+  /** Linked boxes can limit each other, so a refused one is tried again once the others are in. */
+  const again: [TopicField, string][] = [];
   for (const field of fields) {
     if (ssFieldIds.has(field.id)) continue;
     if (field.id.startsWith("annualQualifyingPension-") && pending.has(field.id)) {
@@ -3759,12 +3859,12 @@ export function applyTopicPending(
     )
       continue;
     try {
-      field.set?.(text);
-    } catch (error) {
-      if (error instanceof FieldError) throw error;
-      throw new FieldError(field.id, error instanceof Error ? error.message : "Check the household entries.");
+      apply(field, text);
+    } catch {
+      again.push([field, text]);
     }
   }
+  for (const [field, text] of again) apply(field, text);
   if (
     topic === "Home" &&
     s.homeOverrides?.dcScheduleH &&

@@ -87,7 +87,7 @@ export function pairEstimate({ pair, canada, childCredits }: PairRequest, us: Us
       housing: inputs.housing,
       driving: inputs.driving,
     },
-    us: side(result.us),
+    us: { ...side(result.us), assumedAnswers: result.us.result.assumedAnswers ?? [] },
     canada: side(result.canada),
     usGaps,
     canadaGaps: result.canada.gaps,

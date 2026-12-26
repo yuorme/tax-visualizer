@@ -1,0 +1,62 @@
+Title: RCW 50B.04.080 — Long-Term Services and Supports Trust Program premium assessment
+URL: https://app.leg.wa.gov/RCW/default.aspx?cite=50B.04.080
+Fetched: 2026-12-24
+SHA-256 of the original: 6b125de93f7f09b848c1088fe4c68058478ed1d146487cb3430442bbbe066a9b
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+[image: Washington State Legistlature logo of a ring surrounding the capital building dome and oculus]
+Website Search Term
+
+Home / State laws and rules / RCWs / Title 50B / Chapter 50B.04 / Section 50B.04.080
+Print
+50B.04.070 << 50B.04.080 >> 50B.04.085
+PDF
+
+# RCW 50B.04.080
+
+## Premium assessment—Rate—Collection.
+
+(1) Unless otherwise exempted pursuant to this chapter, beginning July 1, 2023, the employment security department shall assess for each individual in employment with an employer a premium based on the amount of the individual's wages. The initial premium rate is .58 percent of the individual's wages. Beginning January 1, 2026, and biennially thereafter, the premium rate shall be set by the pension funding council at a rate no greater than .58 percent. In addition, the pension funding council must set the premium rate at the lowest amount necessary to maintain the actuarial solvency of the long-term services and supports trust account created in RCW 50B.04.100 in accordance with recognized insurance principles and designed to attempt to limit fluctuations in the premium rate. To facilitate the premium rate setting the office of the state actuary must perform a biennial actuarial audit and valuation of the fund and make recommendations to the pension funding council.
+(2)(a) The employer must collect from the employees the premiums provided under this section through payroll deductions and remit the amounts collected to the employment security department.
+(b) In collecting employee premiums through payroll deductions, the employer shall act as the agent of the employees and shall remit the amounts to the employment security department as required by this chapter.
+(3)(a) Premiums shall be collected in the manner and at such intervals as provided in this chapter and directed by the employment security department.
+(b) To the extent feasible, the employment security department shall use the premium assessment, collection, and reporting procedures in Title 50A RCW.
+(4) The employment security department shall deposit all premiums collected in this section in the long-term services and supports trust account created in RCW 50B.04.100.
+(5) Premiums collected in this section are placed in the trust account for the individuals who become eligible for the program.
+(6) If the premiums established in this section are increased, the legislature shall notify each qualified individual by mail that the person's premiums have been increased, describe the reason for increasing the premiums, and describe the plan for restoring the funds so that premiums are returned to .58 percent of the individual's wages.
+[ 2025 c 380 s 10. Prior: 2022 c 2 s 1; 2022 c 1 s 5; 2020 c 98 s 4; 2019 c 363 s 9.]
+
+### Notes:
+
+Effective date—2025 c 380 ss 1-11, 15, 16, and 40-46: See note following RCW 50B.04.180.
+Effective date—2022 c 1: See note following RCW 50B.04.020.
+
+## Legislative questions or comments
+
+Call the Legislative Hotline
+1-800-562-6000
+TTY for deaf/hard of hearing: 1-800-833-6388
+
+Learn more about the Legislative Hotline
+
+- Studies, audits, and reports
+
+- Performance audits
+- Actuarial reporting
+- Transportation studies and reports
+- Reports from outside organizations
+- Investigation reports
+
+- Accessibility
+- Jobs
+- Public records requests
+- Site help
+- Contact us
+- Email updates (GovDelivery)
+
+- [image: Washington State Legistlature logo of a ring surrounding the capital building dome and oculus]
+- Disclaimer
+- Privacy Notice
+
+Copyright 2025. All Rights Reserved.

@@ -6,7 +6,7 @@ import path from "node:path";
 import { type TestContext, test } from "node:test";
 import vm from "node:vm";
 import { parse } from "yaml";
-import { e2eFeatureShardNames } from "../scripts/e2e-shards.ts";
+import { e2eFeatureShardNames, planBrowserJobs } from "../scripts/e2e-shards.ts";
 import { discoverTests, planShards, shardNames } from "../scripts/test-shards.ts";
 import "./us-source-capture-guard.ts";
 
@@ -388,6 +388,7 @@ test("the local US check runs Node and inventory checks without launching browse
     "npm run typecheck",
     "npm run test:shard -- all us",
     "npm run build",
+    "npm run size",
     "npm run e2e:inventory",
   ]);
 });
@@ -719,19 +720,24 @@ const ci = parse(fs.readFileSync(new URL("../.github/workflows/ci.yml", import.m
 };
 const e2eFeatureJobs = [...e2eFeatureShardNames];
 const smokeShards = ["features", "desktop", "responsive"];
-const browserShards = ["desktop", "responsive"];
-const e2eBrowserJobs = browserShards.map(shard => `e2e-${shard}`);
 const nodeShardJobs = shardNames;
-const appJobs = ["node-static", ...nodeShardJobs, ...e2eFeatureJobs, ...e2eBrowserJobs];
+const appJobs = ["node-static", ...nodeShardJobs, ...e2eFeatureJobs];
 const dependencies = ["scope", "docs", ...appJobs];
 const mainRef = "refs/heads/main";
 const prRef = "refs/pull/1/merge";
-const browserScopes = ["ca", "shared"];
-const appScopes = ["us", ...browserScopes];
+const smokeScopes = ["ca", "shared"];
+const appScopes = ["us", ...smokeScopes];
 const allScopes = ["docs", "labeler", ...appScopes];
 const scopeCommand = "node scripts/check-scope.mjs --event";
 const docsCommand = "node scripts/check-docs.mjs";
-const staticCommands = ["npm ci", "npm run lint", "npm run typecheck", "npm run build", "npm run e2e:inventory"];
+const staticCommands = [
+  "npm ci",
+  "npm run lint",
+  "npm run typecheck",
+  "npm run build",
+  "npm run size",
+  "npm run e2e:inventory",
+];
 const labelerCommand = "node --import tsx --test tests/needs-human.test.ts";
 const firstShardCommand = `if [[ "$TEST_SCOPE" == labeler ]]; then
   ${labelerCommand}
@@ -740,9 +746,7 @@ else
 fi
 `;
 const nodeShardCommands = ["npm ci", 'npm run test:shard -- "$GITHUB_JOB" "$TEST_SCOPE"'];
-const countryLinksCommand = 'npm run e2e:country-links -- "$GITHUB_JOB"';
-const smokeCommand = 'npm run e2e -- --shard "$E2E_SHARD"';
-const smokeFeaturesCommand = "npm run e2e -- --shard features";
+const countryLinksCommand = 'npm run e2e:country-links -- "$GITHUB_JOB" "$TEST_SCOPE"';
 const installCommand = "npx playwright install --with-deps --only-shell chromium";
 
 const shardExpression = ci.jobs.scope.outputs?.scope;
@@ -806,7 +810,12 @@ function assertRequiredStepsRun(jobs: Record<string, Job>) {
     assert.ok(step, `${jobId}: missing ${commandOrId}`);
     assert.equal(step["continue-on-error"], undefined, label);
     if (commandOrId === countryLinksCommand) {
-      assert.deepEqual(step, { if: "startsWith(github.job, 'e2e-features-')", run: countryLinksCommand }, label);
+      const expected: Step = {
+        run: countryLinksCommand,
+        // biome-ignore lint/suspicious/noTemplateCurlyInString: GitHub Actions expression.
+        env: { TEST_SCOPE: "${{ needs.scope.outputs.validation_scope }}" },
+      };
+      assert.deepEqual(step, expected, label);
     }
     for (const ref of [prRef, mainRef]) {
       for (const scope of allScopes) {
@@ -830,38 +839,32 @@ function assertRequiredStepsRun(jobs: Record<string, Job>) {
     for (const command of nodeShardCommands) requireStep(job, command, appScopes);
   }
   for (const jobId of e2eFeatureJobs) {
-    for (const command of ["npm ci", "npm run build", "playwright", "browser-cache"]) {
+    for (const command of ["npm ci", "npm run build", "playwright", "browser-cache", countryLinksCommand]) {
       requireStep(jobId, command, appScopes);
     }
     requireStep(jobId, installCommand, appScopes, true);
-    requireStep(jobId, countryLinksCommand, appScopes);
-    requireStep(jobId, smokeFeaturesCommand, []);
-    requireStep(jobId, smokeCommand, []);
-  }
-  for (const jobId of e2eBrowserJobs) {
-    for (const command of ["npm ci", "npm run build", "playwright", "browser-cache"]) {
-      requireStep(jobId, command, browserScopes);
-    }
-    requireStep(jobId, installCommand, browserScopes, true);
-    requireStep(jobId, countryLinksCommand, []);
-    requireStep(jobId, smokeFeaturesCommand, jobId === "e2e-responsive" ? browserScopes : []);
-    requireStep(jobId, smokeCommand, browserScopes);
   }
   for (const scope of allScopes) {
-    const ran = Object.entries(jobs).flatMap(([jobId, job]) =>
-      job.steps
-        .filter(step => step.run?.startsWith("npm run e2e -- "))
-        .filter(step => active(job.if, { scope, jobId }) && active(step.if, { scope, jobId }, job.env))
-        .map(step =>
-          step.run
-            ?.split(" ")
-            .at(-1)
-            ?.replace('"$E2E_SHARD"', job.env?.E2E_SHARD ?? "missing"),
-        ),
-    );
-    const expected = browserScopes.includes(scope) ? smokeShards : [];
-    assert.deepEqual(ran.sort(), expected.toSorted(), `${scope} must run each smoke shard exactly once`);
+    const plan = appScopes.includes(scope) ? planBrowserJobs(scope) : [];
+    const activeJobs = e2eFeatureJobs.filter(jobId => active(jobs[jobId].if, { scope, jobId }));
+    assert.deepEqual(plan.map(job => job.name).sort(), activeJobs.sort(), scope);
+    assertSmokeCommands(plan, scope);
   }
+}
+
+function assertSmokeCommands(plan: ReturnType<typeof planBrowserJobs>, scope: string) {
+  const ran = plan.flatMap(job =>
+    job.commands.filter(([path]) => path === "tests/e2e/smoke.mjs").map(command => [job.name, ...command]),
+  );
+  const expected = smokeScopes.includes(scope)
+    ? smokeShards.map(shard => [
+        shard === "desktop" ? "e2e-desktop" : "e2e-responsive",
+        "tests/e2e/smoke.mjs",
+        "--shard",
+        shard,
+      ])
+    : [];
+  assert.deepEqual(ran.sort(), expected.sort(), `${scope} must run each smoke shard exactly once`);
 }
 
 test("local and CI labeler checks run static validation and just the labeler test", () => {
@@ -922,14 +925,12 @@ test("docs and application jobs are gated by scope, with static checks and paral
     assert.equal(job.env?.E2E_COUNTRY_SHARD, undefined, jobId);
     assert.equal(job.env?.E2E_SHARD, undefined, jobId);
     const commands = job.steps.flatMap(step => step.run ?? []);
-    assert.deepEqual(commands.slice(-3), [countryLinksCommand, smokeFeaturesCommand, smokeCommand], jobId);
-  }
-  for (const shard of browserShards) {
-    const job = ci.jobs[`e2e-${shard}`];
-    assert.equal(job.env?.E2E_COUNTRY_SHARD, undefined, shard);
-    assert.equal(job.env?.E2E_SHARD, shard);
-    const commands = job.steps.flatMap(step => step.run ?? []);
-    assert.equal(commands.at(-1), smokeCommand, shard);
+    assert.deepEqual(
+      commands.filter(run => run.includes("npm run e2e")),
+      [countryLinksCommand],
+      jobId,
+    );
+    assert.equal(commands.at(-1), countryLinksCommand, jobId);
   }
   assertRequiredStepsRun(ci.jobs);
 
@@ -1200,41 +1201,40 @@ for (const [description, condition] of [
   // biome-ignore lint/suspicious/noTemplateCurlyInString: GitHub Actions expression, not JavaScript interpolation.
   ["guarded off on PRs", "${{ github.ref == 'refs/heads/main' }}"],
 ] as const) {
-  test(`workflow step validation rejects a shard with its smoke step ${description}`, () => {
+  test(`workflow step validation rejects a shard with its browser step ${description}`, () => {
     const jobs = structuredClone(ci.jobs);
     const job = jobs["e2e-desktop"];
-    const index = job.steps.findIndex(step => step.run === smokeCommand);
+    const index = job.steps.findIndex(step => step.run === countryLinksCommand);
     assert.ok(index >= 0);
     const replacement = condition === undefined ? [] : [{ ...job.steps[index], if: condition }];
     job.steps = job.steps.toSpliced(index, 1, ...replacement);
     assert.throws(() => assertRequiredStepsRun(jobs), {
       name: "AssertionError",
-      message:
-        condition === undefined
-          ? /e2e-desktop: missing npm run e2e/
-          : /e2e-desktop: npm run e2e .* must run on refs\/pull\/1\/merge/,
+      message: condition === undefined ? /e2e-desktop: missing npm run e2e/ : /e2e-desktop: npm run e2e:country-links/,
     });
   });
 }
 
 for (const [description, change] of [
-  ["dropped", step => ({ ...step, if: "false" })],
-  ["masked", step => ({ ...step, run: `${smokeFeaturesCommand} || true` })],
-  ["also run by the desktop job", step => ({ ...step, if: "env.E2E_SHARD" })],
-] as [string, (step: Step) => Step][]) {
+  ["dropped", () => []],
+  ["masked", command => [[...command, "||", "true"]]],
+  ["duplicated", command => [command, command]],
+] as [string, (command: string[]) => string[][]][]) {
   test(`workflow step validation rejects the features smoke shard ${description}`, () => {
-    const jobs = structuredClone(ci.jobs);
-    for (const id of e2eBrowserJobs) {
-      jobs[id].steps = jobs[id].steps.map(step => (step.run === smokeFeaturesCommand ? change(step) : step));
+    const plan = planBrowserJobs("shared");
+    for (const job of plan) {
+      job.commands = job.commands.flatMap(command => (command[2] === "features" ? change(command) : [command]));
     }
-    assert.throws(() => assertRequiredStepsRun(jobs), /e2e-(desktop|responsive): .*npm run e2e -- --shard features/);
+    assert.throws(() => assertSmokeCommands(plan, "shared"), /must run each smoke shard exactly once/);
   });
 }
 
 test("a smoke shard repeated by another job is rejected", () => {
-  const jobs = structuredClone(ci.jobs);
-  jobs["e2e-desktop"].env = { E2E_SHARD: "responsive" };
-  assert.throws(() => assertRequiredStepsRun(jobs), /must run each smoke shard exactly once/);
+  const plan = planBrowserJobs("shared");
+  const desktop = plan.find(job => job.name === "e2e-desktop");
+  assert.ok(desktop);
+  desktop.commands[0] = ["tests/e2e/smoke.mjs", "--shard", "responsive"];
+  assert.throws(() => assertSmokeCommands(plan, "shared"), /must run each smoke shard exactly once/);
 });
 
 test("a full run starts at most 20 jobs at once, GitHub's limit for this account", () => {
@@ -1245,6 +1245,7 @@ for (const [description, override] of [
   ["continue-on-error", { "continue-on-error": true }],
   ["masked exit", { run: `${countryLinksCommand} || true` }],
   ["always", { if: "always()" }],
+  ["wrong scope", { env: { TEST_SCOPE: "us" } }],
   ["duplicate shard", { env: { E2E_COUNTRY_SHARD: "e2e-features-2" } }],
 ] as const) {
   test(`feature contract rejects ${description}`, () => {
@@ -1297,8 +1298,7 @@ test("the required check reports and requires exactly the successful jobs for th
     else if (scope === "labeler") required.add("node-static").add("node-tests-1");
     else {
       for (const job of ["node-static", ...nodeShardJobs]) required.add(job);
-      if (scope === "us") for (const job of e2eFeatureJobs) required.add(job);
-      if (browserScopes.includes(scope)) for (const job of [...e2eFeatureJobs, ...e2eBrowserJobs]) required.add(job);
+      for (const job of e2eFeatureJobs) required.add(job);
     }
     const expected = Object.fromEntries(dependencies.map(job => [job, required.has(job) ? "success" : "skipped"]));
     assert.equal(verify(scope, expected).status, 0);
@@ -1484,7 +1484,7 @@ test("CI reports browser selection to the job summary in reporting-only mode wit
   assert.equal(reportStep["continue-on-error"], undefined);
 
   // Confirm no browser job references the browser-selection output in reporting-only mode.
-  for (const jobId of [...e2eFeatureJobs, ...e2eBrowserJobs]) {
+  for (const jobId of e2eFeatureJobs) {
     assert.ok(!String(ci.jobs[jobId].if ?? "").includes("browser"), `${jobId} must not skip in reporting-only mode`);
   }
 

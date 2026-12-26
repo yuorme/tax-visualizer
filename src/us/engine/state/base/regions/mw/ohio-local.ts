@@ -40,14 +40,18 @@ export function weightedDistrict(
   const { population, schools, year } = schedules;
   used.add(population.evidence);
   let total = 0;
+  let applied = 0;
   for (const { residents, school } of Object.values(population.areas)) {
     const district = schools[school];
     used.add(district.evidence);
     if (district.base === "no-tax") continue;
     const base = district.base === "traditional" ? traditional : earned;
-    total += residents * Math.max(0, levyTax(base, district, year) - credit);
+    const tax = levyTax(base, district, year);
+    const credited = Math.min(tax, credit);
+    total += residents * (tax - credited);
+    applied += residents * credited;
   }
-  return total / population.total;
+  return { tax: total / population.total, credit: applied / population.total };
 }
 
 // Employer disability retirement on 1040 line 1h is part of the pension, not an extra receipt.
@@ -97,6 +101,7 @@ export function weightedMunicipal(schedules: Schedules, wages: number, ohioAgiBa
   used.add(population.evidence);
   used.add(schedules.retirement.evidence);
   let total = 0;
+  let applied = 0;
   for (const { residents, municipal, workplace } of Object.values(population.areas)) {
     const city = municipal && municipalities[municipal];
     const district = workplace && workplaces[workplace];
@@ -118,11 +123,13 @@ export function weightedMunicipal(schedules: Schedules, wages: number, ohioAgiBa
         const offset = credit.evidence.sources.includes("p420-rita-credits")
           ? Math.round(decimalProduct(Math.min(workplaceTax, cap), credit.factor))
           : Math.min(Math.round(decimalProduct(workplaceTax, credit.factor)), cap);
-        bill -= Math.min(bill, offset);
+        const credited = Math.min(bill, offset);
+        bill -= credited;
+        applied += residents * credited;
       }
       bill += workplaceTax;
     }
     total += residents * bill;
   }
-  return total / population.total;
+  return { tax: total / population.total, credit: applied / population.total };
 }

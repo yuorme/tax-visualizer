@@ -1,0 +1,126 @@
+Title: tag, as divs are not allowed in 's --> Oregon Minimum Wage
+URL: https://www.oregon.gov/boli/workers/pages/minimum-wage.aspx
+Fetched: 2026-12-24
+SHA-256 of the original: 52f21b15c7fd1a557ca22a7acadf0676b84b8d395be6d2f1e1b53dccb1931999
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Oregon Minimum Wage
+
+## Oregon workers must make minimum wage.
+
+Oregon's minimum wage depends on work location. For July 1, 2026, through June 30, 2027, those rates are:
+
+### $16.80 per hour - Portland metro
+
+Within the urban growth boundary, including parts of Clackamas, Multnomah, and Washington Counties
+
+### $15.55 per hour - Standard
+
+Benton, Clatsop, Columbia, Deschutes, Hood River, Jackson, Josephine, Lane, Lincoln, Linn, Marion, Polk, Tillamook, Wasco, Yamhill, and parts of Clackamas, Multnomah, & Washington outside the urban growth boundary.
+
+### $14.55 per hour - Non-urban
+
+Baker, Coos, Crook, Curry, Douglas, Gilliam, Grant, Harney, Jefferson, Klamath, Lake, Malheur, Morrow, Sherman, Umatilla, Union, Wallowa, and Wheeler Counties
+
+Increases to the minimum wage are based on inflation (if applicable) and take effect on July 1st of each year.
+
+See historic, current and future minimum wage rates here.
+
+Download required worksite posters in 7 languages here.
+
+## Which minimum wage is correct?
+
+Use the interactive map to find the minimum wage for your county or metropolitan area. Typically, workers should be paid the wage for the county where you work 50% or more of your hours each week. If you travel for work, your employer can pay you the rate in each county worked.
+
+*If your work location is within the urban growth boundary, you must be paid at least the "Portland Metro" rate.
+
+Interested in periodic updates on employment law and BOLI training opportunities? Submit your email address from the "Subscribe for Updates" box at the bottom of this page.
+
+## Frequently asked questions
+
+- FOR WORKERS
+- FOR EMPLOYERS
+
+### For workers
+
+The law requires that you be paid at least Oregon’s minimum wage, with few exceptions.
+
+If you are paid by piece rate, per hour, by commission, or paid by the day, your wages still have to add up to at least minimum wage for each hour you worked.
+
+- Tips are separate and cannot be counted as wages. Tip credits are illegal in Oregon.
+- Please see above for the minimum wage rate you should be earning.
+- You cannot agree to make less than the minimum wage. The minimum wage is the same for adults and for minors.
+- If you make close to minimum wage, you likely qualify for the Earned Income Tax Credit which could give you up to $7,830 back on your taxes. Learn more here.
+
+I am paid on commission. Am I still supposed to get minimum wage?
+
+Yes, your wages still have to add up to at least minimum wage for each hour you worked.
+
+I am a delivery driver and work in many counties – how much should I make?
+
+You should make the minimum wage for the county where you start and end your day.
+
+I am under 18. Can my employer pay me less than minimum wage?
+
+No. The minimum wage is the same for adults and for minors.
+
+Can my employer use any tips I get toward my hourly pay?
+
+No. Tip credits are illegal in Oregon. Your tips are yours and cannot be counted against your hourly pay. Your employer can require you to pool tips with other workers, but under federal regulations, management or the house cannot share in the pool.
+
+### For employers
+
+Oregon's minimum wage is tied to inflation. Annual increases in inflation (as measured by the Consumer Price Index) result in an increase to the minimum wage which becomes effective July 1 of each year.
+
+Note: For a minimum wage employee whose work period or work day straddles June 30 and July 1, there will be two different rates of pay. The hours worked on or after 12:01 a.m. on July 1 must be paid at the newest applicable rate.
+
+What is the federal minimum wage?
+
+The current federal minimum wage remains $7.25 per hour.
+
+So which minimum wage am I required to pay my employee – the state or the federal?
+
+When federal and state employment laws conflict, employers must apply whichever standard is most beneficial to the employee. Therefore, Oregon employers must pay the higher state minimum wage.
+
+I am a Portland employer who has several exempt employees who make salaries near the minimum wage. Will the July 1 increase affect my employees' exempt status?
+
+Not yet. Salaried exempt employees (executive, administrative and professional “white collar” employees) must receive a minimum salary. Oregon’s minimum salary for exempt employees working within the Metro Urban Growth Boundary briefly exceeded the federal requirement, but beginning January 1, 2020, the federal minimum salary increased to $684 per week. Currently, exempt employees must receive the more generous federal amount to be exempt under both state and federal law.
+
+Note that a salary is an agreed upon amount representing compensation for a period not less than a week, exclusive of board, lodging, or other facilities. Almost all Oregon employers are subject to the Fair Labor Standards Act (FLSA), and the minimum salary to qualify for exemption under that law is $684 per week or $35,568 annually (allowing up to 10% of the salary basis threshold to be met with nondiscretionary bonuses/incentives, including commissions, paid at least annually). Visit the US DOL website on this topic.
+
+May I pay my new employees a training wage which is below the minimum wage?
+
+No. Unlike federal law, Oregon law requires that employees receive at least minimum wage during all stages of employment. This includes any period of on-the-job training.
+
+May I count an employee's tips against the minimum wage?
+
+No. Oregon law does not allow for tip credits.
+
+If I hire minors, do I need to pay them minimum wage?
+
+Yes. Under Oregon law, the minimum wage applies to minors.
+
+I provide meals and lodging for my employee. May I count the fair market value of the meals and lodging towards the minimum wage obligation?
+
+Employers may make an authorized deduction for meals and lodging so long as they are provided for the “private benefit” of the employee. However, if you require your employee to live on-site, or if you derive a mutual benefit from the employee living on the premises, you must pay minimum wage in addition to the value of meals and lodging. OAR 839-020-0025
+
+Note that employers may not require an employee to pay (e.g., by direct charge) amounts that could not have been lawfully deducted from wages under the minimum wage law, if to do so would reduce that employee's minimum wage earnings.
+
+I have minimum wage employees working across multiple minimum wage zones. What do I do?
+
+Employers with a fixed location pay the regional rate applicable to that location whenever an employee works on site at least 50% of the pay period. Delivery drivers who start and finish their day at their employer's location are due the minimum wage for that location.
+
+Employees who do not work at least 50% of the pay period at the employer’s fixed location in Oregon need to be paid the rate applicable to the region where the work was performed. If such an employee performs work in more than one region, an employer may track the hours worked in each region and pay the corresponding regional rates. Alternatively, employers may pay all hours at the highest of the regional rates applicable to the employee’s work in that pay period.
+
+I currently pay my employee $1.50 above the metro minimum wage. An employee claims that as of July 1, I will be legally obligated to provide a them with a raise in order to maintain their wage at $1.50 above the new minimum wage. Is that right?
+
+No. The law only requires you to pay the minimum wage, unless you have a contract or policy requiring you to pay more. Only those employees who would be working for less than the applicable minimum wage are legally entitled to a raise - one that brings them up to at least the new minimum wage.
+
+If I pay my employee on a commission, does the minimum wage law still apply?
+
+Yes. Unless your employee falls into an exempt category, you must pay the employee at least minimum wage for all hours actually worked. This means that even with a commissioned employee, you must track all daily and weekly hours worked to determine whether the average hourly rate meets the minimum wage. If the average hourly rate is less than the minimum wage in any pay period, you must boost the employee's wages up to the minimum wage.
+
+My employee, who normally earns $18.00 per hour, travels as part of her job duties. May I pay her at a lower hourly rate for the travel time?
+
+Yes, as long as each rate you pay is at least the applicable minimum wage for each hour worked and track the hours worked at each rate. Also, keep in mind that you will need to provide the employee with advance notice of any reduction to their hourly rate, such as for travel time.

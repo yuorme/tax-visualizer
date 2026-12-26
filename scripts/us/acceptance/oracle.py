@@ -9,7 +9,7 @@ import os
 import sys
 from copy import deepcopy
 from functools import cache
-from worksheet import KEY, generate, keyed
+from worksheet import KEY, STATES, generate, keyed
 from importlib.metadata import version
 
 
@@ -259,12 +259,20 @@ def capture_supplement(rows, worksheet, region):
         # The regional CSV records charges only. Rebuild Oregon's Schedule A payments
         # from the same household facts as the full state worksheet.
         oregon = keyed(generate("OR", rows))
+        # The pinned capture priced Colorado's city charge as a share of gross wages, deducted on Schedule A.
+        # Later worksheets price it per worker outside Schedule A, so keep the captured input.
+        sys.path.insert(0, str(STATES.parent))
+        from west_worksheet import default_city_rates, or_eugene_payroll
+        from worksheet import worker_payments
+        co_rate = default_city_rates()["CO"]
     for key, row in zip(keys, rows, strict=True):
         state = row["state"]
         if state == "NM":
             continue
         sheet = hand[state, row["profile"], row["tenure"]]
         local = sum(float(sheet[f"default-{level}-income"]) for level in ("county", "city"))
+        if state == "CO":
+            local = round(sum(a["grossAnnualWages"] for a in row["filingUnit"]["adults"]) * co_rate, 4)
         paid = local
         if state == "OR":
             payment = oregon[state, row["profile"], row["tenure"]].get("default-local-payment")
@@ -272,8 +280,8 @@ def capture_supplement(rows, worksheet, region):
                 paid = float(payment)
         situation["tax_units"][key]["local_income_tax"] = {year: paid}
         if preliminary is not None:
-            # Oregon's preliminary state tax precedes the income-based Metro and Multnomah local estimate.
-            prelim_local = float(sheet["default-city-income"]) if state == "OR" else local
+            # Oregon paychecks withhold only Eugene's payroll tax. Portland, Metro and Multnomah bill later.
+            prelim_local = or_eugene_payroll(worker_payments("OR", row["filingUnit"])) if state == "OR" else local
             preliminary["tax_units"][key]["local_income_tax"] = {year: prelim_local}
     if preliminary is not None:
         # Reprice the preliminary state payment for the West locality change.

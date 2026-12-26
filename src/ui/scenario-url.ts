@@ -1,10 +1,8 @@
 // Versioned scenario fragments. Fragments stay on the device; no server or account stores the inputs.
 import type { PortfolioAssumptions } from "../data/schema.ts";
 import { blank, type Person } from "../engine/types.ts";
-import type { UsScenario } from "../us/contracts/household.ts";
 import { chartMetricOf } from "./chart-model.ts";
 import { supportedVersion } from "./country/fragment.ts";
-import { readUsDraft } from "./country/us-scenario.ts";
 
 export { type ChartMetric, chartMetricOf, chartMetrics } from "./chart-model.ts";
 
@@ -226,16 +224,17 @@ export function normalizeScenario(value: unknown, context: ScenarioContext): Sta
 }
 
 /** Route the fragment before consulting either device draft. Unmarked visits retain Canadian restore semantics. */
-export function readCountryScenario(
+export function readCountryScenario<Us>(
   hash: string,
   readCanada: (hash: string) => State | null,
-): { country: "CA"; state: State } | { country: "US"; state: UsScenario } | null {
+  readUs: (params: URLSearchParams) => Us | null,
+): { country: "CA"; state: State } | { country: "US"; state: Us } | null {
   const params = new URLSearchParams(hash.replace(/^#/, ""));
   if (params.has("country")) {
     const countries = params.getAll("country");
     const valid = countries.length === 1 && supportedVersion(params, hash);
     if (valid && countries[0] === "US") {
-      const state = readUsDraft(params);
+      const state = readUs(params);
       if (state) return { country: "US", state };
     }
     // A bad envelope is an explicit default. Never borrow a recipient's saved household.

@@ -2,7 +2,13 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { loadYear } from "../../../src/data/load.ts";
-import { defaultUsScenario, restoreUsScenario, usScenarioHash } from "../../../src/ui/country/us-scenario.ts";
+import { readUsEntries } from "../../../src/ui/country/fragment.ts";
+import {
+  defaultUsScenario,
+  readUsDraft,
+  restoreUsScenario,
+  usScenarioHash,
+} from "../../../src/ui/country/us-scenario.ts";
 import { portfolioAssumptions } from "../../../src/ui/portfolio.ts";
 import { readCountryScenario, readScenario, scenarioDefaults } from "../../../src/ui/scenario-url.ts";
 import { parseScenario } from "../../../src/us/contracts/household.ts";
@@ -15,7 +21,7 @@ const context = {
   portfolioDefaults: portfolioAssumptions([year]),
 };
 const readCanada = (hash: string) => readScenario(hash, context);
-const read = (hash: string) => readCountryScenario(hash, readCanada);
+const read = (hash: string) => readCountryScenario(hash, readCanada, readUsDraft);
 const fallback = { country: "CA", state: scenarioDefaults(context) };
 const household = parseScenario(JSON.parse(readFileSync(new URL("../p3/scenario.json", import.meta.url), "utf8")));
 
@@ -86,5 +92,31 @@ test("links reject mismatched home overrides and invalid household entries befor
   ]) {
     params.set("draft", JSON.stringify({ ...draft, ...invalid }));
     assert.deepEqual(read(`#${params}`), fallback);
+  }
+});
+
+test("the page tells a US link from a bad one before it has the US rules, and leaves the household to them (#1218)", () => {
+  const before = (hash: string) => readCountryScenario(hash, readCanada, params => readUsEntries(params, 2026));
+  const link = usScenarioHash(household);
+  const entries = JSON.parse(new URLSearchParams(link.slice(1)).get("draft") ?? "");
+  assert.deepEqual(before(link), { country: "US", state: { draft: entries } });
+  assert.deepEqual(before("#s=1&country=US&year=2026"), { country: "US", state: {} });
+  const unusable = `#${new URLSearchParams({ s: "1", country: "US", year: "2026", draft: '{"home":"US-XX"}' })}`;
+  assert.equal(before(unusable)?.country, "US");
+  assert.deepEqual(read(unusable), fallback);
+  for (const hash of [
+    "#s=1&country=US&year=2025",
+    "#s=1&country=US",
+    "#s=1&country=US&year=2026&year=2026",
+    "#s=1&country=US&year=2026&draft=%7Bbad",
+    "#s=1&country=US&year=2026&draft=null",
+    "#s=1&country=US&year=2026&draft=%5B%5D",
+    "#s=1&country=US&year=2026&draft=%7B%7D&draft=%7B%7D",
+    "#s=1&country=US&year=2026&draft=%7B%22country%22%3A%22CA%22%7D",
+    "#s=8&country=US&year=2026",
+    "#s=1&country=US&country=US&year=2026",
+  ]) {
+    assert.deepEqual(before(hash), fallback, hash);
+    assert.deepEqual(read(hash), fallback, hash);
   }
 });

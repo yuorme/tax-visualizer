@@ -1,10 +1,11 @@
 // Standalone offline browser check after npm run build.
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
+import { card, more } from "../../e2e/helpers/finish-edits.mjs";
 
 const file = new URL("../../../dist/index.html", import.meta.url).href;
 
-async function wisconsinBills(page, fits) {
+async function homeEstimates(page, fits) {
   const home = "US-WI";
   const draft = {
     home,
@@ -31,29 +32,132 @@ async function wisconsinBills(page, fits) {
   const overrides = () => JSON.parse(new URLSearchParams(new URL(page.url()).hash.slice(1)).get("draft")).homeOverrides;
   const bill = page.locator("#us-topic-annualPropertyBill");
   const relief = page.locator("#us-topic-relief");
-  const settled = () => page.locator("#us-estimate .us-total").waitFor();
+  const settled = () => page.locator("#us-results:not([data-busy]) #us-home-total:not(:empty)").waitFor();
+  const tooltip = async (name, expected) => {
+    await page.getByRole("button", { name, exact: true }).focus();
+    const tip = page.locator("#tip:visible");
+    assert.match(await tip.textContent(), expected);
+    assert.ok(
+      await tip.evaluate(el => {
+        const rect = el.getBoundingClientRect();
+        return (
+          rect.left >= 0 &&
+          rect.right <= innerWidth &&
+          rect.top >= 0 &&
+          rect.bottom <= innerHeight &&
+          el.scrollWidth <= el.clientWidth &&
+          el.scrollHeight <= el.clientHeight
+        );
+      }),
+      name,
+    );
+    await page.keyboard.press("Escape");
+    await fits();
+  };
   const enter = async value => {
     await bill.fill(value);
     await bill.blur();
     await settled();
   };
   const gross = async () => {
-    await page.locator("#us-estimate h3", { hasText: "Known yearly tax subtotal" }).waitFor();
-    assert.match(await page.textContent("#us-estimate"), /annualPropertyBill/);
+    await settled();
+    // p887: $11,938.58 outside the bill, including the capped $300 school credit.
+    assert.equal(await page.textContent("#us-home-total"), "$17,939");
+    assert.equal(await page.textContent("#us-needs"), "");
+    const credits = page.locator('#us-assumed-list [data-control="us-topic-relief"]');
+    assert.equal(await credits.textContent(), "Property relief included in bill");
+    assert.equal(await credits.getAttribute("aria-label"), "Change Property relief included in bill $0");
     assert.equal(await relief.inputValue(), "false");
-    assert.equal(await bill.inputValue(), "6000");
+    assert.equal(await bill.inputValue(), "6,000");
     assert.deepEqual(overrides(), draft.homeOverrides);
     await fits();
   };
   const net = async () => {
-    await page.locator("#us-estimate h3", { hasText: "Estimated yearly tax" }).waitFor();
+    await settled();
+    const payment = overrides().annualPropertyBill;
+    assert.ok(payment === 5481 || payment === 6000);
+    assert.equal(await page.textContent("#us-home-total"), payment === 5481 ? "$17,420" : "$17,939");
     assert.deepEqual(await relief.locator("option").evaluateAll(options => options.map(o => o.value)), ["", "true"]);
     assert.notEqual(overrides()?.propertyReliefAlreadyIncluded, false);
     await fits();
   };
+  const maine = { ...draft, home: "US-ME", tenure: "renter", homeOverrides: undefined };
+  for (const household of [{}, { monthlyQualifyingRent: 1329 }]) {
+    await page.goto("about:blank");
+    await page.goto(link({ ...maine, household }));
+    await settled();
+    assert.equal(await page.inputValue("#us-topic-monthlyQualifyingRent"), "1,329");
+    await tooltip("About Gross rent", /gross rent of \$1,329.*\$2,392 for utilities.*15%.*\$13,556 qualifies/);
+  }
+  for (const [state, expected] of [
+    ["US-IL", /Enter the bill before the Schedule ICR property tax credit.*calculate it separately.*add it back/],
+    ["US-MT", /Enter the bill before the Form 2EC elderly homeowner credit.*calculate it separately.*add it back/],
+    ["US-MN", /assessor.*separately paid M1PR homestead refund.*Choose Yes.*Choose No/],
+    ["US-NJ", /assessor.*separately paid ANCHOR, Senior Freeze or Stay NJ.*Choose Yes.*Choose No/],
+  ]) {
+    await page.goto("about:blank");
+    await page.goto(
+      link({ ...draft, home: state, homeOverrides: { home: state, year: 2026, annualPropertyBill: 4000 } }),
+    );
+    await settled();
+    await tooltip("About property relief included in bill", expected);
+    assert.equal(await relief.locator("option:checked").textContent(), "Assumed: On the bill only");
+    const before = await page.textContent("#us-home-total");
+    await relief.selectOption("");
+    await settled();
+    assert.equal(overrides().propertyReliefAlreadyIncluded, undefined);
+    assert.equal(await page.textContent("#us-home-total"), before);
+    if (state === "US-NJ") {
+      assert.equal(await page.locator("#us-topic-njEmbeddedRelief").count(), 0);
+      await relief.selectOption("true");
+      await settled();
+      await page.locator("#us-topic-njEmbeddedRelief").waitFor();
+    }
+  }
+  if (page.viewportSize().width === 375) {
+    for (const [home, age, grossAnnualWages, gross, net, total] of [
+      ["US-NM", 35, 16000, 1550, 1200, "$1,973"],
+      ["US-WY", 35, 40000, 304, 76, "$5,759"],
+      ["US-MN", 70, 42000, 4000, 1578, "$8,789"],
+    ]) {
+      const scenario = structuredClone(draft);
+      scenario.home = home;
+      delete scenario.homeOverrides;
+      const adult = scenario.filingUnit.adults[0];
+      Object.assign(adult, { age, grossAnnualWages });
+      if (home !== "US-MN") {
+        adult.annualHealthPremium = 0;
+        scenario.household = { annualMiles: 0, annualTaxableSpending: 0 };
+      }
+      if (home === "US-NM") scenario.filingUnit.nmRebateCounty = "Bernalillo";
+      await page.goto("about:blank");
+      await page.goto(link(scenario));
+      await settled();
+      await enter(String(gross));
+      assert.equal(await relief.inputValue(), "");
+      assert.equal(overrides().propertyReliefAlreadyIncluded, undefined);
+      assert.equal(await page.textContent("#us-home-total"), total);
+      for (const [choice, amount] of [
+        ["false", gross],
+        ["true", net],
+      ]) {
+        await relief.selectOption(choice);
+        await settled();
+        await enter(String(amount));
+        assert.equal(await page.textContent("#us-home-total"), total);
+        await page.reload();
+        await settled();
+        assert.equal(await relief.inputValue(), choice);
+        assert.equal(overrides().annualPropertyBill, amount);
+        assert.equal(await page.textContent("#us-home-total"), total);
+        await fits();
+      }
+    }
+  }
   await page.goto("about:blank");
   await page.goto(link(draft));
   await gross();
+  await tooltip("About property relief included in bill", /assessor credits.*\$0.*Net Property Tax.*homestead credit/);
   await page.reload();
   await gross();
   // Reopen the device draft with no incoming scenario in the address.
@@ -75,20 +179,18 @@ async function wisconsinBills(page, fits) {
   await page.goBack();
   await gross();
   if (page.viewportSize().width === 375) {
-    const clearRelief = page.getByRole("button", { name: "Clear property relief included in bill" });
-    const clearBill = page.getByRole("button", { name: /Clear annual property tax after assessor credits/i });
+    const clearRelief = page.getByRole("button", { name: "Reset Property relief included in bill" });
+    const clearBill = page.getByRole("button", { name: /Reset property tax bill in Wisconsin/i });
     for (const destination of [null, "US-WA"]) {
-      for (const reset of [
-        () => clearRelief.click(),
-        () => relief.selectOption({ label: "Use default" }),
-        () => clearBill.click(),
-      ]) {
+      for (const reset of [() => clearRelief.click(), () => relief.selectOption(""), () => clearBill.click()]) {
         await page.goto(link(draft, destination));
         await gross();
         assert.equal(await page.inputValue("#us-destination"), destination ?? "");
         await reset();
         await relief.waitFor({ state: "detached" });
-        assert.equal(await bill.inputValue(), "");
+        await settled();
+        assert.equal(await bill.inputValue(), "3,624");
+        assert.equal(await page.textContent("#us-topic-annualPropertyBill-origin"), "Assumed");
         assert.equal(overrides()?.annualPropertyBill, undefined);
         assert.equal(overrides()?.propertyReliefAlreadyIncluded, undefined);
         await enter("5481");
@@ -119,7 +221,7 @@ async function wisconsinBills(page, fits) {
   await relief.selectOption("true");
   await net();
   assert.equal(overrides().annualPropertyBill, 5481);
-  await page.getByRole("button", { name: /About annual property tax after assessor credits/i }).focus();
+  await page.getByRole("button", { name: /About property tax bill in Wisconsin/i }).focus();
   await page.locator("#tip").waitFor();
   assert.match(await page.textContent("#tip"), /Net Property Tax.*December bill.*special assessments/i);
   await fits();
@@ -146,7 +248,7 @@ async function wisconsinBills(page, fits) {
   assert.equal(await page.inputValue("#us-destination"), home);
   assert.equal(overrides()?.annualPropertyBill, undefined);
   await enter("6000");
-  const comparison = page.locator("#us-comparison .us-total");
+  const comparison = page.locator("#us-results:not([data-busy]) #us-away-total:not(:empty)");
   const before = await comparison.textContent();
   await relief.selectOption("false");
   await settled();
@@ -212,9 +314,9 @@ try {
         await page.goto(
           `${file}#${new URLSearchParams({ s: "1", country: "US", year: "2026", draft: JSON.stringify(scenario) })}`,
         );
-        await page.locator("#us-estimate .us-total").waitFor();
-        await page.selectOption("#us-topic", "Retirement");
-        await page.selectOption("#us-level", "Advanced");
+        await page.locator("#us-results:not([data-busy]) #us-home-total:not(:empty)").waitFor();
+        await card(page, "retirement");
+        await more(page);
         await page.selectOption(`#us-topic-${pension}-1`, "military");
         await page.waitForFunction(
           key =>
@@ -231,6 +333,7 @@ try {
         };
         if (home === "US-KS" || home === "US-NE") {
           await page.reload();
+          await card(page, "retirement");
           await page.locator(`#us-topic-${pension}-1`).waitFor();
           assert.equal(draft().adults[0][pension], "military");
           await page.selectOption(`#us-topic-${pension}-1`, "public");
@@ -246,6 +349,7 @@ try {
           await page.waitForFunction(key => !location.hash.includes(key), pension);
           await enter(`${portion}-1`, 10000);
           await page.reload();
+          await card(page, "retirement");
           await page.locator(`#us-topic-${portion}-1`).waitFor();
           assert.equal(draft().adults[0][portion], 10000);
           if (home === "US-NE") {
@@ -254,6 +358,7 @@ try {
             assert.equal(draft().adults[0].neRetiredPublicSafety, true);
             await enter("neEligibleHealthPremium-1", 0);
             await page.reload();
+            await card(page, "retirement");
             await page.locator("#us-topic-neEligibleHealthPremium-1").waitFor();
             assert.equal(draft().adults[0].neEligibleHealthPremium, 0);
           }
@@ -262,23 +367,25 @@ try {
           await page.waitForFunction(key => !location.hash.includes(key), portion);
           assert.equal(draft().adults[0][pension], undefined);
           if (home === "US-NE") {
-            await page.selectOption("#us-topic", "Home");
-            await page.selectOption("#us-level", "Advanced");
+            await card(page, "home");
+            await more(page);
             await enter("nePtcQualifiedPaid", 52);
             await page.reload();
+            await card(page, "home");
             await page.locator("#us-topic-nePtcQualifiedPaid").waitFor();
             assert.equal(await page.inputValue("#us-topic-nePtcQualifiedPaid"), "52");
           } else {
-            await page.selectOption("#us-topic", "Home");
-            await page.selectOption("#us-level", "Advanced");
+            await card(page, "home");
+            await more(page);
             await page.selectOption("#us-topic-tenure", "owner");
             await enter("annualPropertyBill", 3000);
             await enter("eligibleGeneralPropertyTax", 2700);
             await enter("deductiblePropertyTaxPaid", 2800);
             await page.reload();
+            await card(page, "home");
             await page.locator("#us-topic-deductiblePropertyTaxPaid").waitFor();
-            assert.equal(await page.inputValue("#us-topic-eligibleGeneralPropertyTax"), "2700");
-            assert.equal(await page.inputValue("#us-topic-deductiblePropertyTaxPaid"), "2800");
+            assert.equal(await page.inputValue("#us-topic-eligibleGeneralPropertyTax"), "2,700");
+            assert.equal(await page.inputValue("#us-topic-deductiblePropertyTaxPaid"), "2,800");
           }
           await fits();
           continue;
@@ -293,8 +400,8 @@ try {
               JSON.parse(new URLSearchParams(location.hash.slice(1)).get("draft")).filingUnit.adults[0][key] === 300,
             amount,
           );
-          await page.selectOption("#us-topic", "Home");
-          await page.selectOption("#us-level", "Advanced");
+          await card(page, "home");
+          await more(page);
           const claim = home === "US-WI" ? "wiRentIncludesHeat" : "mnRenterDisabled";
           await page.selectOption(`#us-topic-${claim}`, "false");
           await page.waitForFunction(key => location.hash.includes(key), claim);
@@ -305,7 +412,8 @@ try {
           }
           await fits();
           await page.reload();
-          await page.locator("#us-estimate .us-total").waitFor();
+          await page.locator("#us-results:not([data-busy]) #us-home-total:not(:empty)").waitFor();
+          await card(page, "home");
           assert.equal(draft()[claim], false);
           assert.equal(draft().adults[0][pension], "military");
           assert.equal(draft().adults[0][amount], 300);
@@ -316,6 +424,7 @@ try {
             await enter("annualPropertyBill", 1000);
             await enter("wiPropertyTaxPaid", 0);
             await page.reload();
+            await card(page, "home");
             await page.locator("#us-topic-wiPropertyTaxPaid").waitFor();
             const overrides = () =>
               JSON.parse(new URLSearchParams(new URL(page.url()).hash.slice(1)).get("draft")).homeOverrides;
@@ -339,8 +448,8 @@ try {
           await page.waitForFunction(() => !location.hash.includes("idRailroadNet"));
           assert.equal(draft().adults[0].idRailroadDisabilityWages, undefined);
         }
-        await page.selectOption("#us-topic", "Household");
-        await page.selectOption("#us-level", "Advanced");
+        await card(page, "household");
+        await more(page);
         if (home === "US-ID") {
           await enter("idFoodMonths-1", 0);
           await page.waitForFunction(
@@ -350,12 +459,13 @@ try {
           );
         }
         if (home === "US-NM") {
+          await card(page, "deductions");
           await enter("nmMedical", 27000);
           assert.equal(draft().nmMedical, 27000);
         }
         await fits();
-        await page.selectOption("#us-topic", "Home");
-        await page.selectOption("#us-level", "Advanced");
+        await card(page, "home");
+        await more(page);
         if (home === "US-AZ") {
           await page.selectOption("#us-topic-azTitleXvi", "true");
           await enter("azPtcHouseholdIncome", 0);
@@ -386,7 +496,7 @@ try {
           await fits();
         }
       }
-      await wisconsinBills(page, fits);
+      await homeEstimates(page, fits);
       assert.deepEqual(errors, []);
       await page.close();
     }

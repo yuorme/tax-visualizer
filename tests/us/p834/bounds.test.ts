@@ -422,7 +422,8 @@ for (const path of ["household", "saved", "filed"] as const) {
         delete u.wiAdditionalHomesteadIncome;
         const fields = wi ? [key, "wiAdditionalHomesteadIncome"] : [key];
         if (path === "filed") for (const field of fields) creditGap(input, field);
-        else missing(restore(s), ...fields);
+        else if (wi) missing(restore(s), ...fields);
+        else assert.equal(result(restore(s)).bar.tax.netYearlyTax?.toFixed(2), totals[0].toFixed(2));
         u.adults.reverse();
       }
     });

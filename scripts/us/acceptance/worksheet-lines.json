@@ -185,7 +185,7 @@
     "credits": {}
   },
   "CO": {
-    "hand": "p736-hand",
+    "hand": "hand.csv",
     "required": [
       "city-income",
       "co-famli",

@@ -36,7 +36,9 @@ import { renderChart } from "./chart.ts";
 import { type ChartMetric, chartMetricOf, chartMetrics, chartValue } from "./chart-model.ts";
 import { ChildcareEditor, childcareComparison } from "./childcare.ts";
 import { comparisonTable, differenceCell, formatCell, comparisonRow as row } from "./comparison-ledger.ts";
+import { readUsEntries } from "./country/fragment.ts";
 import { countrySwitcher, updateAddress } from "./country/switcher.ts";
+import { usYear } from "./country/us-script.ts";
 import { DEFAULT_INCOME, spendEst } from "./defaults.ts";
 import { $, closest, must, qs } from "./dom.ts";
 import {
@@ -131,8 +133,10 @@ import {
 import { hideTip, refreshChartTip } from "./tooltips.ts";
 import { type AdvancedValues, isTopic, noAdvancedValues, type Topic, TopicEditor, valueKey } from "./topics.ts";
 
-const link = readCountryScenario(location.hash, readCanadaScenario);
-const countries = countrySwitcher(link?.country === "US" ? link.state : null);
+// A US link's household is checked once the US script is here.
+const readLink = () => readCountryScenario(location.hash, readCanadaScenario, params => readUsEntries(params, usYear));
+const link = readLink();
+const countries = countrySwitcher(link?.country === "US" ? location.hash : null);
 const linked = link?.country === "CA" ? link.state : null;
 let initialState: Record<string, unknown> = linked ?? {};
 if (!linked) {
@@ -700,20 +704,28 @@ function save() {
 
 $("copy-link").addEventListener("click", async () => {
   const url = shareUrl();
+  const note = countries.shareNote;
+  const { visit } = countries;
+  let copied = true;
   try {
     await navigator.clipboard.writeText(url);
-    $("share-status").textContent = "Link copied";
   } catch {
+    copied = false;
+  }
+  // The browser may answer after a switch to the other country.
+  if (visit !== countries.visit) return;
+  if (copied) $("share-status").textContent = `Link copied${note}`;
+  else {
     $("share-fallback").hidden = false;
     const input = $<HTMLInputElement>("share-url");
     input.value = url;
     input.focus();
     input.select();
-    $("share-status").textContent = "Select and copy the link";
+    $("share-status").textContent = `Select and copy the link${note && `. It is${note}`}`;
   }
 });
 window.addEventListener("hashchange", () => {
-  if (countries.showingUs || readCountryScenario(location.hash, readCanadaScenario)) location.reload();
+  if (countries.showingUs || readLink()) location.reload();
 });
 
 // Text that quotes the year's figures: footer notes, info tooltips and the withholding presets (see notes.ts)

@@ -29,18 +29,27 @@ export function northDakotaPropertyTax(
       throw new CoverageError(program.id, "Partial-year North Dakota property relief is unsupported");
     const rule = northDakotaCredits[program.program as keyof typeof northDakotaCredits];
     const evidence = new Set<Evidence>([program.evidence]);
-    const relief = rule.propertyAward(trackEvidence(inputs, evidence), trackEvidence(program, evidence).params);
-    if (!relief) return bill;
+    const awards = rule.propertyAwards(trackEvidence(inputs, evidence), trackEvidence(program, evidence).params);
+    if (!awards.bill && !awards.refund) return bill;
     if (bill.origin === "Default") evidence.add(bill.evidence);
     return {
       status: "available",
       origin: "Default",
-      value: decimalSum(bill.value, -relief),
+      value: decimalSum(bill.value, -awards.bill, -awards.refund),
       unit: bill.unit,
       evidence: combineEvidence([...evidence]),
+      credits: [
+        { programId: program.id, refundable: false, amount: awards.bill },
+        { programId: program.id, refundable: true, amount: awards.refund },
+      ],
     } as const;
   });
   return award.status === "complete"
     ? award.value
-    : { status: "missing", unit: bill.unit, reason: award.gaps.map(g => `${g.path}: ${g.reason}`).join("; ") };
+    : {
+        status: "missing",
+        unit: bill.unit,
+        reason: award.gaps.map(g => `${g.path}: ${g.reason}`).join("; "),
+        gaps: award.gaps,
+      };
 }

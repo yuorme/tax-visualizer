@@ -983,6 +983,16 @@ table.cmp .worse {
   text-decoration: none;
   cursor: default;
 }
+/* While the US script loads. As tall as the screen, so that nothing below moves when the form arrives. */
+.us-waiting {
+  min-height: 100vh;
+}
+.us-waiting [role="status"] {
+  margin: 0;
+}
+#us-view:focus {
+  outline: none;
+}
 .linkbtn {
   border: 0;
   background: none;
@@ -993,6 +1003,9 @@ table.cmp .worse {
   text-decoration: underline;
   text-underline-offset: 2px;
   padding: 4px;
+}
+.us-waiting .linkbtn {
+  padding: 4px 0;
 }
 .senior-row .linkbtn {
   justify-self: start;
@@ -2611,6 +2624,11 @@ body[data-calculating="true"] :is(.benchmarks strong, #pin-scores, #credit-notic
 /* One column: the comparison first, its heading scrolling away while the plot and its axis stay pinned above the
    field being edited (app.ts measures the results pane and its plot). */
 @media (max-width: 859px) {
+  /* Use the compact US header even while the US script is loading. */
+  body:has(#us-view:not([hidden])) .masthead {
+    padding: 8px 0 6px;
+    margin-bottom: 8px;
+  }
   .workspace {
     display: block;
   }
@@ -2689,6 +2707,7 @@ body[data-calculating="true"] :is(.benchmarks strong, #pin-scores, #credit-notic
   }
   .mast-actions {
     flex: none;
+    max-width: 100%;
     flex-wrap: nowrap;
     justify-content: flex-start;
     gap: 4px;

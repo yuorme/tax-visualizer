@@ -1,0 +1,464 @@
+// Standalone offline browser check after npm run build: an exception to any of the ten assumed answers survives a home
+// change, a new spouse or child starts unanswered, and the page names each assumption with its control (#1153).
+// An optional path tests another build: replays.mjs old/index.html. A second argument picks cases by name.
+import assert from "node:assert/strict";
+import { chromium } from "playwright";
+import {
+  addChild,
+  assumptions,
+  cardsByTopic,
+  childDetails,
+  card as openCard,
+  removeChild,
+} from "../../e2e/helpers/finish-edits.mjs";
+import { BUILT_HTML, openPage, PAGE_URL, readBuild } from "../../e2e/page.mjs";
+
+const [path, only = ""] = process.argv.slice(2);
+const html = path ? readBuild(path) : BUILT_HTML;
+const single = "single";
+const head = "head-of-household";
+const joint = "married-filing-jointly";
+const adult = (n, more) => ({
+  id: `adult-${n}`,
+  age: 35,
+  eligibleSsn: true,
+  grossAnnualWages: 50000,
+  annualHealthPremium: 0,
+  ...more,
+});
+const child = (age, more) => ({
+  id: "dependent-1",
+  age,
+  relationship: "child",
+  eligibleSsn: true,
+  eitcQualifyingChild: true,
+  childTaxCreditQualifyingChild: true,
+  otherDependentCreditEligible: false,
+  monthsInHome: 12,
+  fullTimeStudent: false,
+  permanentlyDisabled: false,
+  ...more,
+});
+const renter = (home, filingStatus, adults, unit = {}, household = {}) => ({
+  home,
+  residenceAndWork: "full-year-same-jurisdiction",
+  employment: "ordinary-covered-private-sector",
+  tenure: "renter",
+  household: { annualTaxableSpending: 0, annualMiles: 0, ...household },
+  filingUnit: { filingStatus, eligibleForFilingStatus: true, adults, dependents: [], ...unit },
+});
+const rent = { monthlyQualifyingRent: 1500, qualifyingRentMonths: 12 };
+
+/**
+ * State, topic, control, the exception, how much it moves the total and the assumed answer in words. The amounts are the
+ * differences between the worked totals in docs/verification/2026/us/p1153.md. A flat city rate leaves them as they are.
+ */
+const questions = [
+  ["US-VA", "Retirement", "vaDisabilityIncome-1", "15000", -863, "$0"],
+  ["US-WV", "Retirement", "wvSurvivor-1", "first-qualified", -402, "None", { wvDisabled: false }],
+  ["US-WV", "Retirement", "wvDisabled-1", "true", -337, "No", { wvSurvivor: "none" }],
+  ["US-HI", "Household", "hiDisability-1", "true", -417, "No"],
+  ["US-OR", "Household", "orSevereDisability-1", "true", -263, "No"],
+  ["US-MN", "Home", "mnRenterDisabled", "true", -177, "No"],
+  ["US-NE", "Dependent care", "neReservation", "1000", -1000, "No reservation ($0)"],
+  ["US-NJ", "Home", "njTaxableRental", "false", 676, "Yes"],
+  ["US-CA", "Household", "caRenterEligible", "false", 60, "Yes"],
+  ["US-OH", "Retirement", "ohPriorLumpSumDistributionCredit", "true", 50, "No past claim"],
+];
+function start(state, more) {
+  if (state === "US-NE")
+    return renter(state, head, [adult(1)], { dependents: [child(4, { neQualifyingCareProgram: true })] });
+  if (state === "US-OH")
+    return renter(state, single, [adult(1, { age: 65, grossAnnualWages: 70000 })], {
+      ohPriorLumpSumRetirementCredit: false,
+    });
+  return renter(state, single, [adult(1, more)], {}, state === "US-NJ" ? {} : rent);
+}
+
+const usualPremium = { annualHealthPremium: undefined };
+const dollars = text => Number(text.replace(/[$,]/g, ""));
+const address = (scenario, topic, destination) =>
+  `${PAGE_URL}#${new URLSearchParams({
+    s: "1",
+    country: "US",
+    year: "2026",
+    draft: JSON.stringify(scenario),
+    topics: JSON.stringify({ topic, advanced: [topic], units: "us", ...(destination && { destination }) }),
+  })}`;
+
+function tools(page) {
+  const wage = id => page.locator(`#us-${id}`);
+  const box = id => page.locator(`#us-topic-${id}`);
+  const settled = () =>
+    page.waitForFunction(
+      () =>
+        document.querySelector("#us-results:not([data-busy]) #us-home-total:not(:empty)") &&
+        document.querySelector("#us-region-plot button"),
+    );
+  const draft = () => page.evaluate(() => JSON.parse(new URLSearchParams(location.hash.slice(1)).get("draft")));
+  let selected;
+  const go = async url => {
+    await page.goto("about:blank");
+    await page.goto(url);
+    await settled();
+    await openCard(page, selected);
+  };
+  return {
+    page,
+    wage,
+    box,
+    settled,
+    unit: async () => (await draft()).filingUnit,
+    /** The full yearly total, or undefined while a question is open. */
+    async total(panel = "home") {
+      await settled();
+      const amount = await page.textContent(`#us-${panel}-total`);
+      return amount === "No total yet" ? undefined : dollars(amount.replace("−", "-"));
+    },
+    open: (scenario, topic, destination) => {
+      selected = (destination ?? scenario.home) === "US-CA" ? "home" : cardsByTopic[topic];
+      return go(address(scenario, topic, destination));
+    },
+    async copyAndReopen() {
+      await page.click("#copy-link");
+      await page.getByText("Link copied", { exact: true }).waitFor();
+      await go(await page.evaluate(() => window.copied));
+    },
+    async reload() {
+      await page.reload();
+      await settled();
+      await openCard(page, selected);
+    },
+    async enter(locator, text) {
+      await locator.fill(text);
+      await locator.blur();
+    },
+    /** Answer a question. An amount is left as typed: whatever comes next has to finish it. */
+    answer: async (id, value) =>
+      (await box(id).evaluate(el => el.tagName)) === "SELECT" ? box(id).selectOption(value) : box(id).fill(value),
+    // The list separates state-specific answers from the assumptions common to every state.
+    async assumed(panel = "home") {
+      await settled();
+      const name = await page
+        .locator(panel === "home" ? "#us-home option:checked" : "#us-destination option:checked")
+        .textContent();
+      const group = page
+        .locator("#us-assumed-list section")
+        .filter({ has: page.getByRole("heading", { name, exact: true, includeHidden: true }) });
+      const answers = await group
+        .locator("button[data-control]")
+        .evaluateAll(buttons => buttons.map(button => [button.dataset.control, button.getAttribute("aria-label")]));
+      if (name !== "Oregon") return answers;
+      // Full-time hours are disclosed alongside the disability question on the new page.
+      const hours = answers.filter(([id]) => id.startsWith("us-topic-orWbfHours-"));
+      assert.deepEqual(
+        hours,
+        (await draft()).filingUnit.adults.map((_, i, adults) => [
+          `us-topic-orWbfHours-${i + 1}`,
+          `Change ${adults.length === 1 ? "" : i ? "Your spouse · " : "You · "}Hours worked in the year Full time`,
+        ]),
+      );
+      return answers.filter(([id]) => !id.startsWith("us-topic-orWbfHours-"));
+    },
+  };
+}
+
+const cases = {};
+for (const [state, topic, id, exception, change, usual, more] of questions) {
+  const scenario = start(state, more);
+  cases[`home change: ${id}`] = async t => {
+    const { page, open, wage, box, total, answer, enter, copyAndReopen, assumed, unit } = t;
+    await open(scenario, topic);
+    const blank = await total();
+    assert.ok(blank);
+    assert.equal((await assumed()).length, 1);
+    // While the wage is unfinished neither the question nor the home can change.
+    await enter(wage("wages-1"), "");
+    assert.ok(await box(id).isDisabled());
+    assert.ok(await wage("home").isDisabled());
+    assert.equal(await total(), blank);
+    await enter(wage("wages-1"), String(scenario.filingUnit.adults[0].grossAnnualWages));
+    await answer(id, exception);
+    await wage("home").selectOption("US-TX");
+    await wage("home").selectOption(state);
+    await copyAndReopen();
+    assert.equal((await box(id).inputValue()).replace(/,/g, ""), exception);
+    assert.deepEqual(await assumed(), []);
+    if (state === "US-NE") {
+      // An approved amount without its child still has no total.
+      assert.equal(await total(), undefined);
+      await box("neCertified-1").selectOption("yes");
+    }
+    assert.equal(await total(), blank + change);
+    // Clearing the answer brings the assumption back.
+    if (state === "US-NE") await box("neCertified-1").selectOption("");
+    await answer(id, "");
+    await page.keyboard.press("Tab");
+    await page.waitForFunction(() => !document.querySelector("#us-unfinished"));
+    assert.equal(await total(), blank);
+    assert.equal((await assumed()).length, 1);
+    assert.equal(JSON.stringify(await unit()).includes(id.replace(/-1$/, "")), false);
+  };
+  cases[`disclosure: ${id}`] = async t => {
+    const { page, open, total, assumed, box, answer } = t;
+    for (const away of [false, true]) {
+      const panel = away ? "away" : "home";
+      await open(away ? { ...scenario, home: "US-TX" } : scenario, topic, away ? state : undefined);
+      await t.settled();
+      assert.ok(await total(panel));
+      await assumptions(page);
+      const [[control, name], ...others] = await assumed(panel);
+      assert.deepEqual(others, []);
+      assert.equal(control, `us-topic-${id}`);
+      const value =
+        usual === "No reservation ($0)"
+          ? "$0"
+          : usual === "No past claim"
+            ? "No"
+            : usual === "None"
+              ? "Neither"
+              : usual;
+      assert.ok(name.endsWith(` ${value}`), name);
+      const label = await box(id).evaluate(el => el.labels[0].textContent.replace(/ \([^)]+\)$/, ""));
+      assert.equal(name, `Change ${label} ${value}`);
+      assert.ok(await box(id).isVisible());
+      assert.equal(label.includes("assumed"), false);
+      const link = page.locator(`#us-assumed-list button[data-control="${control}"]`);
+      await link.click();
+      assert.equal(await page.evaluate(() => document.activeElement.id), control);
+      const bar = page.locator(`#us-region-plot [data-state="${state}"]`);
+      assert.ok((await bar.getAttribute("data-tip")).includes(`${usual} assumed`));
+      // Texas has no such question, so nothing is assumed there.
+      if (away) assert.deepEqual(await assumed(), []);
+      await answer(id, usual === "Yes" ? "true" : usual === "None" ? "none" : /\$0/.test(usual) ? "0" : "false");
+      await page.keyboard.press("Tab");
+      assert.deepEqual(await assumed(panel), []);
+    }
+  };
+}
+
+// A new spouse is asked again, whether or not the household was accepted between the two. Couples aren't asked about a
+// late spouse.
+for (const [state, topic, id, exception] of questions.filter(([, , id]) => /^(va|wvDis|hi|or)/.test(id)))
+  for (const together of [false, true])
+    cases[`new spouse: ${id.replace("-1", "-2")}${together ? " in one edit" : ""}`] = async t => {
+      const { page, open, wage, box, total, enter, assumed, unit, copyAndReopen } = t;
+      const key = id.replace("-1", "");
+      const value = exception === "true" ? true : exception === "15000" ? 15000 : exception;
+      // Premiums, rent, spending and miles are the page's own, as in the review of #1164 that found the $398.
+      const couple = (n, spouse) => ({
+        ...renter(state, joint, [adult(1, usualPremium), adult(n, { ...usualPremium, ...spouse })]),
+        household: {},
+      });
+      const expected = {};
+      for (const [name, more] of [
+        ["fresh", {}],
+        ["inherited", { [key]: value }],
+      ]) {
+        await open(couple(3, { age: 42, grossAnnualWages: 40000, ...more }), topic);
+        expected[name] = await total();
+      }
+      assert.ok(expected.fresh > expected.inherited);
+      if (key === "hiDisability") assert.deepEqual(expected, { fresh: 16749, inherited: 16351 });
+      await open(couple(2, { [key]: value }), topic);
+      await openCard(page, "spending");
+      await enter(wage("wages-1"), "");
+      assert.ok(await wage("filing").isDisabled());
+      await enter(wage("wages-1"), "50000");
+      if (together) await addChild(page).click();
+      await wage("filing").selectOption(single);
+      assert.equal((await unit()).adults.length, 1);
+      if (together) assert.equal((await unit()).dependents.length, 0);
+      await wage("filing").selectOption(joint);
+      if (together) await removeChild(page, 1).click();
+      await enter(wage("wages-2"), "40000");
+      await enter(wage("age-2"), "42");
+      await openCard(page, cardsByTopic[topic]);
+      await copyAndReopen();
+      const [, spouse] = (await unit()).adults;
+      assert.deepEqual(
+        [spouse.id, spouse.age, spouse.grossAnnualWages, spouse[key]],
+        ["adult-3", 42, 40000, undefined],
+      );
+      assert.equal(await box(`${key}-2`).inputValue(), "");
+      assert.equal(await total(), expected.fresh);
+      const checkEarnerNotes = async panel => {
+        const notes = await assumed(panel);
+        assert.equal(notes.length, 2);
+        for (const n of [1, 2]) {
+          const [field, note] = notes[n - 1];
+          const control = box(`${key}-${n}`);
+          assert.ok(await control.isVisible());
+          const controlLabel = await control.evaluate(
+            el => el.labels[0]?.textContent?.trim().replace(/ \([^)]+\)$/, "") ?? "",
+          );
+          assert.equal(field, `us-topic-${key}-${n}`, `${panel} earner ${n}`);
+          assert.ok(note.startsWith(`Change ${controlLabel} `), `${panel} earner ${n}: ${note}`);
+        }
+      };
+      await checkEarnerNotes("home");
+      if (!together) {
+        await open({ ...couple(3, { age: 42, grossAnnualWages: 40000 }), home: "US-TX" }, topic, state);
+        await page.locator("#us-results:not([data-busy]) #us-away-total:not(:empty)").waitFor();
+        await checkEarnerNotes("away");
+      }
+    };
+
+cases["a new child has no Nebraska reservation ($737)"] = async t => {
+  const { page, open, wage, box, total, enter, unit, reload, assumed } = t;
+  const nebraska = {
+    ...renter("US-NE", head, [adult(1, { age: 40, grossAnnualWages: 18000 })], {
+      dependents: [child(5, { neParentOrLegalGuardian: true, neQualifyingCareProgram: false })],
+      neForm7203ReservedAmount: 737,
+      neForm7203CertifiedChildIds: ["dependent-1"],
+    }),
+    tenure: "owner",
+    homeOverrides: { home: "US-NE", year: 2026, annualPropertyBill: 0, nePtcQualifiedPaid: 0 },
+  };
+  await open(nebraska, "Dependent care");
+  assert.equal(await total(), -5930);
+  await removeChild(page, 1).click();
+  await reload();
+  await addChild(page).click();
+  await enter(wage("dependent-age-1"), "2");
+  await childDetails(page);
+  await page.check("#us-eitcQualifyingChild-1");
+  await page.check("#us-childTaxCreditQualifyingChild-1");
+  assert.equal((await unit()).dependents[0].id, "dependent-2");
+  assert.equal(await box("neCertified-1").inputValue(), "");
+  // The $737 stays, but nobody has said that it is for this child. The total waits for that instead of assuming.
+  assert.equal(await total(), undefined);
+  assert.deepEqual(await assumed(), []);
+  await enter(box("neReservation"), "");
+  assert.equal(await total(), -5193);
+  // Both the bill and Form PTC payment are explicitly zero. Neither relief choice changes this total.
+  assert.deepEqual(await assumed(), [["us-topic-neReservation", "Change Child care credit reserved for you $0"]]);
+};
+
+cases["an entered California Yes or No stays between single and head"] = async t => {
+  const { open, wage, box, total, page, assumed } = t;
+  for (const [answer, singleTotal] of [
+    [false, 9271],
+    [true, 9211],
+  ]) {
+    await open(renter("US-CA", single, [adult(1)], { caRenterEligible: answer }, rent), "Household");
+    assert.equal(await total(), singleTotal);
+    assert.deepEqual(await assumed(), []);
+    for (const [status, amount] of [
+      [head, undefined],
+      [single, singleTotal],
+    ]) {
+      await wage("filing").selectOption(status);
+      assert.equal(await box("caRenterEligible").inputValue(), String(answer));
+      assert.deepEqual(await assumed(), []);
+      if (amount) assert.equal(await total(), amount);
+    }
+  }
+  // The card with a province names the same control.
+  const card = page.locator("#us-pair-table .cp-total td").first();
+  await box("caRenterEligible").selectOption("");
+  await page.click("[data-view=pair]");
+  await page.waitForFunction(() =>
+    /Yes assumed\. Change “California renter’s credit housing requirements met” under Household\./.test(
+      document.querySelector("#us-pair-table .cp-total td")?.textContent,
+    ),
+  );
+  assert.match(await card.textContent(), /US\$9,211/);
+};
+
+cases["California drops a couple's No when a spouse leaves or is replaced ($4,219 and $7,405)"] = async t => {
+  const { open, wage, box, total, enter, unit, reload, assumed, page } = t;
+  const note = /Yes assumed\. Change “California renter’s credit housing requirements met” under Household\./;
+  const couple = renter(
+    "US-CA",
+    joint,
+    [adult(1, { age: 40, grossAnnualWages: 30000 }), adult(2, { age: 41, grossAnnualWages: 20000 })],
+    { caRenterEligible: false },
+    rent,
+  );
+  const card = page.locator("#us-pair-table .cp-total td").first();
+  const expectFreshCouple = async () => {
+    assert.equal((await unit()).caRenterEligible, undefined);
+    assert.equal(await box("caRenterEligible").inputValue(), "");
+    assert.equal(await total(), 7405);
+    const notes = await assumed();
+    assert.equal(notes.length, 1);
+    assert.deepEqual(notes[0], [
+      "us-topic-caRenterEligible",
+      "Change Meets California's rules for the renter's credit Yes",
+    ]);
+    await page.click("[data-view=pair]");
+    await page.waitForFunction(() =>
+      /US\$7,405/.test(document.querySelector("#us-pair-table .cp-total td")?.textContent ?? ""),
+    );
+    const pairText = await card.textContent();
+    assert.match(pairText, /US\$7,405/);
+    assert.match(pairText, note);
+    await page.click("[data-view=states]");
+  };
+
+  // Couple with No -> single -> reload ($4,219) -> add eligible spouse aged 37 earning $25,000 ($7,405).
+  await open(couple, "Household");
+  await wage("filing").selectOption(single);
+  await reload();
+  assert.equal((await unit()).caRenterEligible, undefined);
+  assert.equal(await box("caRenterEligible").inputValue(), "");
+  assert.equal(await total(), 4219);
+  assert.deepEqual((await assumed())[0], [
+    "us-topic-caRenterEligible",
+    "Change Meets California's rules for the renter's credit Yes",
+  ]);
+  await wage("filing").selectOption(joint);
+  await enter(wage("wages-2"), "25000");
+  await enter(wage("age-2"), "37");
+  await expectFreshCouple();
+
+  // Replacing the spouse with a child waiting for an age across reload also drops the No ($7,405).
+  await open(couple, "Household");
+  await addChild(page).click();
+  await wage("filing").selectOption(single);
+  assert.equal((await unit()).adults.length, 1);
+  await wage("filing").selectOption(joint);
+  await removeChild(page, 1).click();
+  await enter(wage("wages-2"), "25000");
+  await enter(wage("age-2"), "37");
+  await reload();
+  await expectFreshCouple();
+};
+
+const passed = [];
+const failed = [];
+const browser = await chromium.launch();
+try {
+  // Side by side, because most of the time goes on opening the page.
+  await Promise.all(
+    [375, 1280].map(async width => {
+      const { page, errors, close } = await openPage(browser, { width, html });
+      await page.addInitScript(() => {
+        if (!navigator.clipboard) Object.defineProperty(navigator, "clipboard", { value: {} });
+        navigator.clipboard.writeText = async copied => {
+          window.copied = copied;
+        };
+      });
+      page.setDefaultTimeout(8_000);
+      for (const [name, run] of Object.entries(cases).filter(([name]) => name.includes(only))) {
+        const label = `${name} (${width} px)`;
+        try {
+          await run(tools(page));
+          assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "Page overflow");
+          assert.deepEqual(errors.splice(0), []);
+          passed.push(label);
+        } catch (error) {
+          errors.length = 0;
+          failed.push(`${label}\n    ${String(error.stack).split("\n").slice(0, 14).join("\n    ")}`);
+        }
+      }
+      await close();
+    }),
+  );
+} finally {
+  await browser.close();
+}
+for (const name of failed) console.error(`FAILED ${name}`);
+assert.equal(failed.length, 0, `${failed.length} of ${failed.length + passed.length} cases failed`);
+console.log(`${passed.length} assumed-answer cases passed offline at 375 and 1280 px.`);

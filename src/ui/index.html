@@ -5,6 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Provincial Tax Compare {{YEAR}}</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<script>
+  // A US link asks for the US script before the rest of the page arrives. Otherwise the US view button asks for it.
+  // The checks are those of country/fragment.ts, so that a link that opens Canada asks for nothing.
+  (link => {
+    const is = (key, value) => link.getAll(key).join("\n") === value;
+    if (location.hash.length > 50000 || !is("s", "1") || !is("country", "US") || !is("year", "{{US_YEAR}}")) return;
+    try {
+      const drafts = link.getAll("draft");
+      const draft = JSON.parse(drafts[0] ?? "{}");
+      if (drafts.length > 1 || Array.isArray(draft) || "country" in draft || "year" in draft) return;
+    } catch { return; }
+    const script = document.createElement("script");
+    script.id = "us-script";
+    script.onload = script.onerror = () => { script.dataset.done = "true"; };
+    script.src = "{{US_SCRIPT}}";
+    document.head.append(script);
+  })(new URLSearchParams(location.hash.slice(1)));
+</script>
 <style>
   /*{{CSS}}*/
 </style>

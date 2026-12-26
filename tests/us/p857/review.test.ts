@@ -114,7 +114,9 @@ for (const joint of [true, false])
       total(s, g.vaTotals[2]);
     }
     delete a.vaDisabilityIncome;
-    missing(s, /vaDisabilityIncome/);
+    const zero = saved(s);
+    for (const adult of zero.filingUnit.adults) adult.vaDisabilityIncome ??= 0;
+    total(s, Number(run(zero).bar.tax.netYearlyTax));
     for (const p of [true, false]) filedGap(filed(s, p), /vaDisabilityIncome/);
   });
 test("VA age versus disability, cap and fully exempt pension", () => {
@@ -134,7 +136,7 @@ test("WV younger wage-only survivor in both passes", () => {
   const s = sample("US-WV", 45, 50000);
   const a = s.filingUnit.adults[0];
   delete a.wvSurvivor;
-  missing(s, /wvSurvivor/);
+  total(s, g.wvSurvivor[0]);
   for (const p of [true, false]) filedGap(filed(s, p), /wvSurvivor/);
   a.wvSurvivor = "none";
   total(s, g.wvSurvivor[0]);
@@ -358,7 +360,7 @@ test("VA joint filed interest can change the spouse adjustment even when both en
 test("WV omitted disability on a wage-only return remains material after a negative survivor answer", () => {
   const s = sample("US-WV", 50, 50000);
   delete s.filingUnit.adults[0].wvDisabled;
-  missing(s, /wvDisabled/);
+  total(s, g.wvSurvivor[0]);
   for (const p of [false, true]) filedGap(filed(s, p), /wvDisabled/);
 });
 

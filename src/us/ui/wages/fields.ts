@@ -1,18 +1,22 @@
 import { $, must } from "../../../ui/dom.ts";
 import { type FilingUnit, filingUnitSchema, type UsScenario } from "../../contracts/household.ts";
+import limits from "../editor-limits.json" with { type: "json" };
+import { type Roster, setFilingStatus } from "../people.ts";
 import { syncDependentCareWithFilingUnit } from "../topics/care.ts";
+import { usualCredits } from "./credits.ts";
+import { paySlider } from "./pay-slider.ts";
 
 export const maxDependents = 6; // Editor capacity, independent of tax eligibility.
-const maximumEditorAge = 120;
+const maximumEditorAge = limits.maximumAge;
 const dependentSchema = filingUnitSchema.shape.dependents.element.shape;
 const maximumMonths = dependentSchema.monthsInHome.maxValue ?? 12;
 const creditFacts = {
-  eitcQualifyingChild: "Qualifying child for the earned income credit",
-  childTaxCreditQualifyingChild: "Qualifying child for the child tax credit",
-  otherDependentCreditEligible: "Eligible for the other dependent credit",
+  childTaxCreditQualifyingChild: "Child tax credit",
+  eitcQualifyingChild: "Earned income credit",
+  otherDependentCreditEligible: "Credit for other dependents",
 } as const;
 const otherFacts = {
-  eligibleSsn: "Eligible Social Security number",
+  eligibleSsn: "Has a Social Security number",
   fullTimeStudent: "Full-time student",
   permanentlyDisabled: "Permanently disabled",
 } as const;
@@ -23,28 +27,29 @@ function origin(key: string) {
 
 export function field(key: string, label: string, control: string) {
   return `<div class="us-field"><div class="us-label"><label for="us-${key}">${label}</label>${origin(key)}</div>
-    ${control.replace("CONTROL", `id="us-${key}" name="${key}" aria-describedby="us-origin-${key}"`)}</div>`;
+    ${control.replace("CONTROL", `id="us-${key}" name="${key}" form="us-form" aria-describedby="us-origin-${key}"`)}</div>`;
 }
 
-export function numberField(key: string, label: string, max: number | null = null, money = false) {
+function numberField(key: string, label: string, max: number | null = null, money = false) {
   const limit = max === null ? "" : `max="${max}"`;
+  const box = `<input CONTROL type="${money ? "text" : "number"}" min="0" ${limit} required autocomplete="off"
+    inputmode="${money ? "decimal" : "numeric"}" step="${money ? "any" : "1"}" ${money ? "data-money" : ""}>`;
   return field(
     key,
     label,
-    `<input CONTROL type="${money ? "text" : "number"}" min="0" ${limit} required
-    inputmode="${money ? "decimal" : "numeric"}" step="${money ? "any" : "1"}" ${money ? "data-money" : ""}>`,
+    money ? `<div class="money"><span aria-hidden="true">$</span>${box}<span class="per">a year</span></div>` : box,
   );
 }
 
 function check(key: string, label: string) {
-  return `<div class="us-check"><label><input type="checkbox" id="us-${key}" name="${key}"
+  return `<div class="us-check"><label><input type="checkbox" id="us-${key}" name="${key}" form="us-form"
     aria-describedby="us-origin-${key}"> ${label}</label>${origin(key)}</div>`;
 }
 
 export const input = (key: string) => $<HTMLInputElement>(`us-${key}`);
 
 /** Accept plain and correctly grouped USD; malformed groups must not silently change pay. */
-export function wageDollars(text: string) {
+function wageDollars(text: string) {
   const raw = text.trim();
   return /^(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(raw)
     ? Math.round(Number(raw.replaceAll(",", "")))
@@ -69,14 +74,40 @@ const newPerson: Record<string, Entry> = {
 };
 /** What a control starts with for a person who isn't in the household yet. */
 export const newEntry: Entries = name => newPerson[name.replace(/-\d+$/, "")];
-const facts = [...Object.keys(creditFacts), ...Object.keys(otherFacts)] as (
-  | keyof typeof creditFacts
-  | keyof typeof otherFacts
-)[];
+type Fact = keyof typeof creditFacts | keyof typeof otherFacts;
+const facts = [...Object.keys(creditFacts), ...Object.keys(otherFacts)] as Fact[];
+
+/** Use the same answers for the boxes and the filing unit. Missing default markers mean explicit answers. */
+export function withCreditDefaults(
+  entries: Entries,
+  defaults: ReadonlySet<string>,
+  roster: Roster,
+  unit: FilingUnit,
+): Entries {
+  const assumed = new Map<string, boolean>();
+  const filerAges = roster.adults.map((_, i) => Number(entries(`age-${i + 1}`)));
+  for (const [i, id] of roster.dependents.entries()) {
+    const n = i + 1;
+    const credits = usualCredits(
+      {
+        age: Number(entries(`dependent-age-${n}`)),
+        relationship: dependentSchema.relationship.parse(entries(`relationship-${n}`)),
+        monthsInHome: Number(entries(`months-${n}`)),
+        eligibleSsn: entries(`eligibleSsn-${n}`) === true,
+        fullTimeStudent: entries(`fullTimeStudent-${n}`) === true,
+        permanentlyDisabled: entries(`permanentlyDisabled-${n}`) === true,
+        providedOverHalfOwnSupport: unit.dependents.find(d => d.id === id)?.providedOverHalfOwnSupport,
+      },
+      filerAges,
+    );
+    for (const [key, value] of Object.entries(credits)) assumed.set(`${key}-${n}`, value);
+  }
+  return name => (defaults.has(name) ? (assumed.get(name) ?? entries(name)) : entries(name));
+}
 
 /** The accepted household as the form's controls hold it. */
 export function savedEntries({ home, filingUnit: unit }: UsScenario) {
-  const saved: Record<string, Entry> = { home, filing: unit.filingStatus, count: unit.dependents.length };
+  const saved: Record<string, Entry> = { home, filing: unit.filingStatus };
   for (const [i, adult] of unit.adults.entries()) {
     saved[`wages-${i + 1}`] = Math.round(adult.grossAnnualWages);
     saved[`age-${i + 1}`] = adult.age;
@@ -106,110 +137,120 @@ export function entryText(box: HTMLInputElement, entry: Entry) {
   return box.hasAttribute("data-money") ? Number(entry).toLocaleString("en-US") : String(entry);
 }
 
-function adultRow(row: HTMLElement, n: number) {
-  row.innerHTML = `<legend>Earner ${n}</legend><div class="us-pair">
-    ${numberField(`wages-${n}`, "Annual gross wages (USD)", null, true)}
-    ${numberField(`age-${n}`, "Age at year end", maximumEditorAge)}</div>
-    ${check(`ssn-${n}`, "Eligible Social Security number")}`;
+function payRow(row: HTMLElement, n: number) {
+  // A new spouse needs a pay and an age, so both are asked in the same place.
+  row.innerHTML =
+    numberField(`wages-${n}`, n === 1 ? "Yearly pay" : "Spouse’s yearly pay", null, true) +
+    (n === 1 ? "" : numberField(`age-${n}`, "Spouse’s age", maximumEditorAge)) +
+    paySlider(n);
 }
 
+function adultRow(row: HTMLElement, n: number) {
+  row.innerHTML = `<legend>${n === 1 ? "You" : "Your spouse"}</legend>
+    ${n === 1 ? numberField(`age-${n}`, "Age on December 31", maximumEditorAge) : ""}
+    ${check(`ssn-${n}`, otherFacts.eligibleSsn)}`;
+}
+
+const relationships: Record<(typeof dependentSchema.relationship.options)[number], string> = {
+  child: "My child",
+  stepchild: "Stepchild",
+  "foster-child": "Foster child",
+  sibling: "Brother or sister",
+  descendant: "Grandchild, niece or nephew",
+  other: "Someone else I support",
+};
+
 function dependentRow(row: HTMLElement, n: number) {
-  const options = dependentSchema.relationship.options.map(
-    type => new Option(type.replaceAll("-", " "), type).outerHTML,
-  );
+  const options = dependentSchema.relationship.options.map(type => new Option(relationships[type], type).outerHTML);
   const checks = (facts: typeof creditFacts | typeof otherFacts) =>
     Object.entries(facts)
       .map(([key, name]) => check(`${key}-${n}`, name))
       .join("");
-  row.innerHTML = `<legend>Dependent ${n}</legend>
-    ${numberField(`dependent-age-${n}`, "Age at year end", maximumEditorAge)}
-    <div class="lbl-row">Credit eligibility <button type="button" class="info" aria-label="About dependent credit eligibility"
-      data-tip="Check each credit this dependent qualifies for. Age alone does not establish eligibility, so new dependents start with these boxes unchecked.">i</button></div>
-    ${checks(creditFacts)}
-    <details><summary>Relationship and eligibility details</summary><div class="us-pair">
-      ${field(`relationship-${n}`, "Relationship", `<select CONTROL>${options.join("")}</select>`)}
-      ${numberField(`months-${n}`, "Months in your home", maximumMonths)}
-    </div>${checks(otherFacts)}</details>`;
+  row.innerHTML = `<legend>Child ${n}</legend><div class="us-pair">
+    ${numberField(`dependent-age-${n}`, "Age on December 31", maximumEditorAge)}
+    ${field(`relationship-${n}`, "Who they are", `<select CONTROL>${options.join("")}</select>`)}</div>
+    <p class="us-note" id="us-counts-${n}"></p>
+    <details><summary>Credits and other details</summary>
+      <div class="lbl-row">May count for <button type="button" class="info" aria-label="About the credits for child ${n}"
+        data-tip="Default answers follow the age of your own child with an eligible SSN who is not permanently disabled and lived with you over half the year or was born this year. We assume residence since birth. For other cases, check each credit that applies. If you change a box, we keep your answer.">i</button></div>
+      ${checks(creditFacts)}
+      ${numberField(`months-${n}`, "Months they lived with you", maximumMonths)}
+      ${checks(otherFacts)}</details>`;
 }
 
-function resizeRows(container: HTMLElement, length: number, add: (row: HTMLElement, n: number) => void) {
+function resizeRows(
+  container: HTMLElement,
+  length: number,
+  add: (row: HTMLElement, n: number) => void,
+  tag: "fieldset" | "div" = "fieldset",
+) {
   while (container.children.length > length) must(container.lastElementChild, "last household row").remove();
   while (container.children.length < length) {
-    const row = document.createElement("fieldset");
+    const row = document.createElement(tag);
     container.append(row);
     add(row, container.children.length);
   }
 }
 
-const isCount = (entry: Entry): entry is number =>
-  typeof entry === "number" && Number.isInteger(entry) && entry >= 0 && entry <= maxDependents;
-
-/** Show a row for each person. While the count is invalid the current rows stay, however many a link asks for. */
-export function showPeople(entries: Entries) {
-  resizeRows($("us-adults"), entries("filing") === "married-filing-jointly" ? 2 : 1, adultRow);
-  const count = entries("count");
-  if (isCount(count)) resizeRows($("us-dependents"), count, dependentRow);
+/** Which credits a child may count for, in a line under their age. The breakdown says what the household gets. */
+export function creditsLine(n: number) {
+  const names = Object.entries(creditFacts).flatMap(([key, name]) =>
+    input(`${key}-${n}`).checked ? [name.charAt(0).toLowerCase() + name.slice(1)] : [],
+  );
+  if (input(`dependent-age-${n}`).value === "") return "Enter their age to see which credits they may count for.";
+  return names.length
+    ? `May count for the ${new Intl.ListFormat("en-US").format(names)}. That also depends on your income.`
+    : "Doesn’t count for a credit.";
 }
 
-export function readFilingUnit(base: FilingUnit, entries: Entries): FilingUnit {
-  function readNumber(key: string, name: string, max = Number.MAX_SAFE_INTEGER) {
-    const entry = entries(key);
-    if (typeof entry === "number" && Number.isSafeInteger(entry) && entry >= 0 && entry <= max) return entry;
-    input(key).setAttribute("aria-invalid", "true");
-    throw new Error(`Enter ${name}${max === Number.MAX_SAFE_INTEGER ? " of zero or more" : ` from 0 to ${max}`}.`);
-  }
+/** Show a row for each person. */
+export function showPeople({ adults, dependents }: Roster) {
+  resizeRows($("us-pay"), adults.length, payRow, "div");
+  resizeRows($("us-adults"), adults.length, adultRow);
+  resizeRows($("us-dependents"), dependents.length, dependentRow);
+}
+
+function readNumber(entries: Entries, key: string, name: string, max = Number.MAX_SAFE_INTEGER) {
+  const entry = entries(key);
+  if (typeof entry === "number" && Number.isSafeInteger(entry) && entry >= 0 && entry <= max) return entry;
+  input(key).setAttribute("aria-invalid", "true");
+  throw new Error(
+    `Enter ${name}${max === Number.MAX_SAFE_INTEGER ? " for the year. It can be 0" : `, from 0 to ${max}`}.`,
+  );
+}
+
+/** A missing answer can wait. A filled box must still be valid while the other one is blank. */
+export function checkJoiningSpouse(entries: Entries) {
+  if (entries("age-2") !== undefined) readNumber(entries, "age-2", "your spouse’s age", maximumEditorAge);
+  if (entries("wages-2") !== undefined) readNumber(entries, "wages-2", "your spouse’s pay");
+}
+
+/** Read the form over `base`, which no longer has anyone who has left. What the form doesn't show stays as it was. */
+export function readFilingUnit(base: FilingUnit, entries: Entries, roster: Roster): FilingUnit {
   const filingStatus = filingUnitSchema.shape.filingStatus.parse(entries("filing"));
-  const count = readNumber("count", "a whole number of dependents", maxDependents);
-  const ids = new Set([...base.adults, ...base.dependents].map(p => p.id));
-  function newId(prefix: string, n: number) {
-    while (ids.has(`${prefix}-${n}`)) n++;
-    const id = `${prefix}-${n}`;
-    ids.add(id);
-    return id;
-  }
-  const adults = Array.from({ length: filingStatus === "married-filing-jointly" ? 2 : 1 }, (_, i) => {
+  const adults = roster.adults.map((id, i) => {
     const n = i + 1;
     return {
-      ...base.adults[i],
-      id: base.adults[i]?.id ?? newId("adult", n),
-      grossAnnualWages: readNumber(`wages-${n}`, `annual wages for earner ${n}`),
-      age: readNumber(`age-${n}`, `a whole-number age for earner ${n}`, maximumEditorAge),
+      ...base.adults.find(adult => adult.id === id),
+      id,
+      grossAnnualWages: readNumber(entries, `wages-${n}`, n === 1 ? "your pay" : "your spouse’s pay"),
+      age: readNumber(entries, `age-${n}`, n === 1 ? "your age" : "your spouse’s age", maximumEditorAge),
       eligibleSsn: entries(`ssn-${n}`) === true,
     };
   });
-  const dependents = Array.from({ length: count }, (_, i) => {
+  const dependents = roster.dependents.map((id, i) => {
     const n = i + 1;
     return {
-      id: base.dependents[i]?.id ?? newId("dependent", n),
-      age: readNumber(`dependent-age-${n}`, `a whole-number age for dependent ${n}`, maximumEditorAge),
-      monthsInHome: readNumber(`months-${n}`, `whole months at home for dependent ${n}`, maximumMonths),
+      ...base.dependents.find(dependent => dependent.id === id),
+      id,
+      age: readNumber(entries, `dependent-age-${n}`, `an age for child ${n}`, maximumEditorAge),
+      monthsInHome: readNumber(entries, `months-${n}`, `the months child ${n} lived with you`, maximumMonths),
       relationship: dependentSchema.relationship.parse(entries(`relationship-${n}`)),
-      eligibleSsn: entries(`eligibleSsn-${n}`) === true,
-      fullTimeStudent: entries(`fullTimeStudent-${n}`) === true,
-      permanentlyDisabled: entries(`permanentlyDisabled-${n}`) === true,
-      eitcQualifyingChild: entries(`eitcQualifyingChild-${n}`) === true,
-      childTaxCreditQualifyingChild: entries(`childTaxCreditQualifyingChild-${n}`) === true,
-      otherDependentCreditEligible: entries(`otherDependentCreditEligible-${n}`) === true,
-      ...(base.dependents[i]?.okSalesResident !== undefined && {
-        okSalesResident: base.dependents[i].okSalesResident,
-      }),
-      ...(base.dependents[i]?.neParentOrLegalGuardian !== undefined && {
-        neParentOrLegalGuardian: base.dependents[i].neParentOrLegalGuardian,
-      }),
-      ...(base.dependents[i]?.neQualifyingCareProgram !== undefined && {
-        neQualifyingCareProgram: base.dependents[i].neQualifyingCareProgram,
-      }),
-      ...(base.dependents[i]?.dcChildCare && { dcChildCare: base.dependents[i].dcChildCare }),
+      ...(Object.fromEntries(facts.map(key => [key, entries(`${key}-${n}`) === true])) as Record<Fact, boolean>),
     };
   });
-  const unit = { ...base, filingStatus, adults, dependents };
-  if (filingStatus !== base.filingStatus) delete unit.caRenterEligible;
-  if (!adults.some(a => a.id === unit.defaultPremiumPayerId)) delete unit.defaultPremiumPayerId;
-  if (count < base.dependents.length && unit.nmPitRc?.qualifyingCare) {
-    const qualifyingCare = { ...unit.nmPitRc.qualifyingCare };
-    for (const child of base.dependents.slice(count)) delete qualifyingCare[child.id];
-    unit.nmPitRc = { ...unit.nmPitRc, qualifyingCare };
-  }
+  const unit = { ...base, adults, dependents };
+  setFilingStatus(unit, filingStatus);
   syncDependentCareWithFilingUnit(base, unit);
   return unit;
 }

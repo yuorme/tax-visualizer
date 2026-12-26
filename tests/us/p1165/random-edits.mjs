@@ -1,13 +1,13 @@
-// Standalone offline browser check after npm run build. Random typing, leaving, Enter and switches are compared with a
-// small model of the editor after every action: finished text counts all together or not at all. Arguments: seed, actions,
+// Standalone offline browser check after npm run build. Random typing, leaving, Enter, Undo and switches are compared with
+// a small model of the editor after every action: finished text counts all together or not at all, and while it doesn't,
+// only its own group of boxes is open. Arguments: seed, actions,
 // and another build's path.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { chromium } from "playwright";
-import { BUILT_HTML, openPage, PAGE_URL } from "../../e2e/page.mjs";
+import { BUILT_HTML, openPage, PAGE_URL, readBuild } from "../../e2e/page.mjs";
 
 const [seed = "1165", actions = "5000", path] = process.argv.slice(2);
-const html = path ? readFileSync(path, "utf8") : BUILT_HTML;
+const html = path ? readBuild(path) : BUILT_HTML;
 const child = (id, age) => ({
   id,
   age,
@@ -36,7 +36,7 @@ const start = {
     nmPitRc: { qualifyingCare: { "dependent-1": [{ days: 200, dailyFee: 8 }] } },
   },
 };
-const view = { topic: "Home", advanced: ["Home", "Dependent care"], units: "us", region: "west" };
+const view = { topic: "Home", advanced: ["Home", "Dependent care"], units: "us", region: "west", destination: "US-NM" };
 const hash = new URLSearchParams({
   s: "1",
   country: "US",
@@ -70,7 +70,7 @@ async function play({ seed, actions }) {
     ],
     [bill]: [
       ["2300", "", "0", "17.25", "3300"],
-      ["2,300", "x"],
+      ["2,30", "x"],
     ],
     days: [
       ["1", "10", "165", "5", "", ""],
@@ -91,6 +91,10 @@ async function play({ seed, actions }) {
   let topic = "Home";
   let region = "west";
   let refused = false;
+  /** The groups edited since the household was accepted. The others lock while something is refused. */
+  const edited = new Set();
+  const groupOf = id => /^us-topic-nm(?:Days|Fee)-(\d)/.exec(id)?.[1] ?? id;
+  const locked = id => refused && !edited.has(groupOf(id));
   let open = null; // { id, text, arrived }
 
   const money = text =>
@@ -129,25 +133,29 @@ async function play({ seed, actions }) {
     return next;
   }
   function decide() {
-    // New Mexico's boxes leave the page with its region. Refused text leaves with them once the wage form is valid.
-    if (region !== "west" && money(form[wage]) !== null && validAge()) waiting.clear();
     const next = candidate();
     refused = !next;
     if (!next) return;
     Object.assign(accepted, next);
     waiting.clear();
+    edited.clear();
   }
   function finish() {
     if (!open) return;
     const { id, text, arrived } = open;
     open = null;
     if (arrived === "" && text === "") return;
+    edited.add(groupOf(id));
     if (id in form) form[id] = text;
     else waiting.set(id, text);
     decide();
     if (id === wage && money(text) !== null) form[wage] = money(text).toLocaleString("en-US");
   }
 
+  const cards = { Home: "home", "Dependent care": "children", Household: "household" };
+  const button = name => document.querySelector(`#us-cards [data-card="${cards[name]}"]`);
+  const codeFor = name => (name === "west" ? "US-NM" : "US-NY");
+  const bar = name => document.querySelector(`#us-region-plot [data-state="${codeFor(name)}"]`);
   function check(did) {
     const fail = (what, got, want) => {
       throw new Error(`${did}: ${what} is ${JSON.stringify(got)}, expected ${JSON.stringify(want)}`);
@@ -165,17 +173,28 @@ async function play({ seed, actions }) {
       if (claim && !Object.keys(claim).length) fail(`${where} care answer`, "No", "not answered");
     }
     same("the error", byId("us-form-error") !== null, refused);
-    same("copying", byId("copy-link").disabled, refused);
-    same("the topic", byId("us-topic").value, topic);
-    same("the region", document.querySelector('[name="us-chart-region"]:checked').value, region);
-    same("the topic lock", byId("us-topic").disabled, refused && waiting.size > 0);
+    same("copying", byId("copy-link").disabled, false);
+    same("Undo", byId("us-undo") !== null, refused);
+    same("the card", button(topic).getAttribute("aria-expanded"), "true");
+    same("the comparison", byId("us-destination").value, codeFor(region));
+    for (const id of [
+      "us-destination",
+      "us-home",
+      "us-filing",
+      "us-ssn-1",
+      wage,
+      age,
+      ...topicBoxes().map(([key]) => key),
+    ])
+      same(`the lock on ${id}`, byId(id).disabled, locked(id));
+    same("the region lock", bar("west").disabled, refused);
     for (const [id, text] of Object.entries(form)) if (open?.id !== id) same(id, byId(id).value, text);
     for (const [id, old] of topicBoxes()) if (open?.id !== id) same(id, byId(id)?.value, waiting.get(id) ?? old);
     if (open) same(`open ${open.id}`, byId(open.id).value.trim(), open.text);
   }
   function topicBoxes() {
-    if (region !== "west") return [];
-    if (topic === "Home") return [[bill, String(accepted.bill ?? "")]];
+    if (region !== "west" || topic === "Household") return [];
+    if (topic === "Home") return [[bill, accepted.bill?.toLocaleString("en-US") ?? ""]];
     return [0, 1].flatMap(n =>
       rows(n).flatMap(([daysId, feeId], i) => [
         [daysId, String(accepted.care[n][i]?.days ?? "")],
@@ -189,18 +208,30 @@ async function play({ seed, actions }) {
   let refusals = 0;
   const log = [];
   for (let i = 0; i < actions; i++) {
-    const kind = pick(["type", "type", "type", "type", "leave", "enter", "region", "topic", "checkbox", "wait"]);
+    const kind = pick([
+      "type",
+      "type",
+      "type",
+      "type",
+      "leave",
+      "enter",
+      "region",
+      "topic",
+      "checkbox",
+      "undo",
+      "wait",
+    ]);
     counts[kind] = (counts[kind] ?? 0) + 1;
     let did = kind;
     const before = JSON.stringify(accepted);
     if (kind === "type") {
-      const id = pick([wage, age, ...topicBoxes().map(([key]) => key)]);
+      const id = pick([wage, ...(topic === "Household" ? [age] : []), ...topicBoxes().map(([key]) => key)]);
       // Mostly valid text, so that a refusal soon ends.
       const text = pick((texts[id] ?? texts[id.includes("Days") ? "days" : "fee"])[random() < 0.85 ? 0 : 1]);
-      if (open?.id !== id) finish();
       const box = byId(id);
+      if (!box.disabled && open?.id !== id) finish();
       box.focus();
-      // Finishing the last box may have given this row to another statement.
+      // The box may be locked, or finishing the last one may have given this row to another statement.
       if (document.activeElement === byId(id)) {
         const arrived = open?.arrived ?? byId(id).value;
         const old = byId(id).value;
@@ -225,34 +256,54 @@ async function play({ seed, actions }) {
     } else if (kind === "region") {
       const target = pick(["west", "northeast"]);
       did = `region ${target}`;
-      const radio = document.querySelector(`[name="us-chart-region"][value="${target}"]`);
+      const radio = bar(target);
+      if (!radio.disabled) finish();
       radio.focus();
-      finish();
-      if (!radio.checked) {
+      if (target !== region && !radio.disabled) {
         radio.click();
         region = target;
         decide();
       }
     } else if (kind === "topic") {
-      const target = pick(["Home", "Dependent care"]);
+      const target = pick(["Home", "Dependent care", "Household"]);
       did = `topic ${target}`;
-      const select = byId("us-topic");
+      const select = button(target);
       select.focus();
       document.activeElement.blur();
       finish();
       if (!select.disabled) {
-        select.value = target;
-        select.dispatchEvent(new Event("input", { bubbles: true }));
-        select.dispatchEvent(new Event("change", { bubbles: true }));
+        if (topic !== target) select.click();
+        byId("us-rare").open = true;
         topic = target;
         decide();
       }
     } else if (kind === "checkbox") {
+      if (topic !== "Household") {
+        document.activeElement.blur();
+        finish();
+        if (refused) {
+          check(did);
+          continue;
+        }
+        button("Household").click();
+        topic = "Household";
+      }
       const box = byId("us-ssn-1");
+      if (!box.disabled) finish();
       box.focus();
-      finish();
       box.click();
       decide();
+    } else if (kind === "undo") {
+      const undo = byId("us-undo");
+      if (undo) {
+        undo.click();
+        open = null;
+        waiting.clear();
+        edited.clear();
+        form[wage] = accepted.wages.toLocaleString("en-US");
+        form[age] = String(accepted.age);
+        decide();
+      }
     } else {
       // Let a worker reply land, sometimes while a box is open.
       await new Promise(resolve => setTimeout(resolve, random() < 0.1 ? 400 : 0));
@@ -274,7 +325,7 @@ try {
   const { page, errors, close } = await openPage(browser, { width: 1280, html });
   await page.goto("about:blank");
   await page.goto(`${PAGE_URL}#${hash}`);
-  await page.locator("#us-region-plot .us-bar-code").first().waitFor();
+  await page.locator("#us-results:not([data-busy]) #us-region-plot .us-col[aria-label] .us-col-code").first().waitFor();
   const { accepts, refusals } = await page.evaluate(play, { seed: Number(seed), actions: Number(actions) });
   assert.deepEqual(errors, []);
   assert.ok(accepts > Number(actions) / 100 && refusals > Number(actions) / 100, `${accepts} / ${refusals}`);

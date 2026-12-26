@@ -9,12 +9,19 @@ export interface WageDraft {
   /** Editor defaults still in use. Required filing-unit facts are always present in the engine contract. */
   defaults: string[];
   view?: TopicView;
+  /** The highest number in the id of anyone who has been removed. New people get a higher one. */
+  retired?: number;
 }
 
+/** The first visit shows an example, so that the page starts with a result. It says so until the pay is changed. */
+const examplePay = 75_000;
 export function startingDraft(): WageDraft {
+  const scenario = defaultUsScenario();
+  scenario.filingUnit.adults[0].grossAnnualWages = examplePay;
   return {
-    scenario: defaultUsScenario(),
-    defaults: ["home", "filing", "wages-1", "age-1", "ssn-1", "count", "tenure"],
+    scenario,
+    defaults: ["home", "filing", "wages-1", "age-1", "ssn-1", "tenure"],
+    view: viewSchema.parse({ destination: "US-TX" }),
   };
 }
 
@@ -65,11 +72,12 @@ export function wholeDollarScenario(raw: UsScenario): UsScenario {
   return scenario;
 }
 
-export function wageHash({ scenario, defaults, view }: WageDraft) {
+export function wageHash({ scenario, defaults, view, retired }: WageDraft) {
   const hash = usScenarioHash(scenario);
   const extras = new URLSearchParams();
   if (defaults.length) extras.set("defaults", defaults.join(","));
   if (view) extras.set("topics", JSON.stringify(view));
+  if (retired) extras.set("retired", String(retired));
   const full = extras.size ? `${hash}&${extras}` : hash;
   if (full.length > MAX_SCENARIO_HASH_LENGTH)
     throw new RangeError("This household exceeds the scenario link size limit.");
@@ -94,6 +102,18 @@ function linkText(value: unknown): string {
       ? Object.fromEntries(Object.entries(part).sort(([a], [b]) => (a < b ? -1 : 1)))
       : part,
   );
+}
+
+/** Whether two of our links hold the same household and view. An edited one can list its entries in another order. */
+export function sameLink(a: string, b: string) {
+  const read = (hash: string) =>
+    linkText(
+      Array.from(new URLSearchParams(hash.slice(1)), ([key, text]) => [
+        key,
+        key === "draft" || key === "topics" ? JSON.parse(text) : text,
+      ]),
+    );
+  return a === b || read(a) === read(b);
 }
 
 function refusal(error: unknown) {
@@ -128,10 +148,18 @@ export function acceptDraft(edited: WageDraft, previous: UsScenario = edited.sce
   }
 }
 
+/** A number that our ids don't reach was never one of ours. */
+const retiredId = (n: unknown) =>
+  Number.isInteger(n) && Number(n) > 0 && Number(n) < 1e6 ? { retired: Number(n) } : {};
+
 export function linkedDraft(scenario: UsScenario, hash: string): WageDraft {
   const params = new URLSearchParams(hash.slice(1));
   if (!params.has("draft")) return startingDraft();
-  const draft = { scenario, defaults: params.get("defaults")?.split(",").filter(Boolean) ?? [] };
+  const draft = {
+    scenario,
+    defaults: params.get("defaults")?.split(",").filter(Boolean) ?? [],
+    ...retiredId(Number(params.get("retired"))),
+  };
   try {
     const view = viewSchema.safeParse(JSON.parse(params.get("topics") ?? "null"));
     if (view.success) return { ...draft, view: view.data };
@@ -151,7 +179,12 @@ export function savedDraft(): WageDraft {
     const scenario = restoreUsScenario(storedScenario);
     if (!wrapped) return { scenario, defaults: [] };
     const view = viewSchema.safeParse(raw.view);
-    const draft = { scenario, defaults: raw.defaults, ...(view.success && { view: view.data }) };
+    const draft = {
+      scenario,
+      defaults: raw.defaults,
+      ...(view.success && { view: view.data }),
+      ...retiredId(raw.retired),
+    };
     acceptDraft(draft);
     return draft;
   } catch {}

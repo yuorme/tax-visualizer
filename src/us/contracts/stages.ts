@@ -1,6 +1,14 @@
 import type { FederalData, JurisdictionData, UsYearData } from "../data/schema.ts";
 import type { FilingUnit, UsScenario } from "./household.ts";
-import type { CoverageGap, Covered, Evidence, Jurisdiction, ResolvedInput, StateFilingStatus } from "./values.ts";
+import type {
+  CoverageGap,
+  Covered,
+  Evidence,
+  Jurisdiction,
+  LineCredit,
+  ResolvedInput,
+  StateFilingStatus,
+} from "./values.ts";
 
 /** Annual USD before tax. State conformity must choose its own base rather than assuming all wages match. */
 export interface WorkerWageBases {
@@ -321,6 +329,8 @@ export interface StateIncomeTax {
   refundableCredits: readonly AppliedCredit[];
   /** Separately funded local payment, excluded from state liability and deductible local tax. */
   localSupplement?: AppliedCredit;
+  /** Credits already counted in this return's countyIncomeTax and cityIncomeTax, weighted like the tax. */
+  localCredits?: Partial<Record<"county-income" | "city-income", readonly LineCredit[]>>;
   /** When present, replace only the local lines estimated on this return. */
   localEstimates?: Partial<
     Record<"county-income" | "city-income", { assumption: string; evidence: readonly Evidence[] }>
@@ -391,6 +401,8 @@ export interface TaxLineIdentity {
   kind: "tax";
   /** The return determines this bill independently of the example wage rate. */
   householdLocal?: true;
+  /** Nothing the income return needs can change this bill, so an incomplete return keeps it. */
+  independentOfReturn?: true;
   id: string;
   category: "income" | "employee-payroll" | "local-income" | "sales" | "property" | "gasoline" | "refundable-credit";
   jurisdiction: Jurisdiction | "US";
@@ -398,9 +410,17 @@ export interface TaxLineIdentity {
 /** Coverage belongs to each line so a missing program never discards another program's known amount. */
 export type TaxLine = TaxLineIdentity &
   (
-    | { status: "calculated" | "estimated"; amount: number; evidence: readonly Evidence[]; assumption?: string }
+    | {
+        status: "calculated" | "estimated";
+        amount: number;
+        evidence: readonly Evidence[];
+        assumption?: string;
+        /** Credits and refunds this amount already counts. */
+        credits?: readonly LineCredit[];
+      }
     | { status: "inapplicable"; reason: string; evidence: readonly Evidence[]; amount?: never }
-    | { status: "missing"; reason: string; amount?: never }
+    /** The gaps name the answers this line waits for, when it knows them. */
+    | { status: "missing"; reason: string; gaps?: readonly CoverageGap[]; amount?: never }
   );
 // Amounts are signed annual USD. Sum calculated/estimated lines; missing lines suppress the full total/ranking.
 export interface HealthCost {

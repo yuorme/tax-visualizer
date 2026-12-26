@@ -35,7 +35,10 @@ export const seniorCredits: CreditRegistry = {
       );
       const members = unit.adults.length + unit.dependents.length;
       const shared = members > 1 || unit.azSharedHome;
-      const missingIncome = unit.azPtcHouseholdIncome === undefined && !launch;
+      const missingIncome =
+        unit.azPtcHouseholdIncome === undefined &&
+        !launch &&
+        !input.jurisdictionInputs.visitorDefaults?.has("azPtcHouseholdIncome");
       // Worksheet D allows a loss per resident. Only a confirmed roster bounds those losses
       // for a senior, blind filer or SSI claim. Legacy wage examples assume no extra residents.
       const unknownRoster =

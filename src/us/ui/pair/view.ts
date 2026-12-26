@@ -1,9 +1,9 @@
 // P12: the California–province card under the US editor. It reads the editor's household, asks the US worker for
 // the P11 pair and shows both native results, the matched difference and the separate health cost.
 import workerSource from "virtual:us/worker";
-import { years } from "../../../canada/browser.ts";
 import { CalculationClient } from "../../../ui/calculation-client.ts";
 import type { UsScenario } from "../../contracts/household.ts";
+import { shell } from "../shell.ts";
 import type { PairAnswer, PairReply, PairRequest } from "./estimate.ts";
 import { type PairCell, type PairModel, pairModel } from "./model.ts";
 import css from "./pair.css" with { type: "text" };
@@ -26,6 +26,28 @@ function info(label: string, text: string) {
   return button;
 }
 
+/** The comparison's reasons in the words that the rest of the page uses. */
+const words: [RegExp, string][] = [
+  [/Choose California as the home jurisdiction\./, "This comparison is for California. Choose it as your home state."],
+  [/Head of household needs a (?:dependent )?child.*/, "Head of household needs a child. Add one, or choose Single."],
+  [
+    /Remove care, education and other US-only filing entries;.*/,
+    "Remove care costs and other US-only answers. Canada has no match for them.",
+  ],
+  [/Earner 1 has retirement.*/, "Your retirement income or savings can’t be compared with Canada yet."],
+  [/Earner 2 has retirement.*/, "Your spouse’s retirement income or savings can’t be compared with Canada yet."],
+  [/Clear mortgage interest.*/, "Remove mortgage interest, gifts and medical costs. They aren’t compared yet."],
+  [/Clear the housing subsidy entry.*/, "Remove the rent help answer. It is only for the US."],
+  [/Clear California local overrides other than.*/, "Remove the California answers other than the property tax bill."],
+  [/an EITC qualifying child/, "counted for the earned income credit"],
+  [/Earner 1 must be/, "You must be"],
+  [/Earner 2 must be/, "Your spouse must be"],
+  [/at year end/, "on December 31"],
+  [/Dependent (\d+)/, "Child $1"],
+  [/^Default(?: estimate)?$/, "Assumed"],
+];
+const say = (reason: string) => words.reduce((text, [from, to]) => text.replace(from, to), reason);
+
 type Settings = Omit<PairChoice, "birthMonths">;
 
 /** Only the province and currency are kept on the device; birth months belong to one household and are not stored. */
@@ -42,7 +64,7 @@ function savedSettings(): Settings {
 
 function cell(text: string, note?: string) {
   const td = element("td", text);
-  if (note) td.append(element("small", note, "cp-origin"));
+  if (note) td.append(element("small", say(note), "cp-origin"));
   return td;
 }
 
@@ -88,7 +110,7 @@ function healthTable(model: PairModel) {
   caption.className = "cp-sr";
   const usCell = element("td", model.health.us);
   if (model.health.usDisplay) usCell.append(element("small", model.health.usDisplay));
-  const origin = element("small", model.health.usOrigin, "cp-origin");
+  const origin = element("small", say(model.health.usOrigin), "cp-origin");
   if (model.health.tip) origin.append(" ", info("Source for the US employee premium", model.health.tip));
   usCell.append(origin);
   const canadaCell = element("td", model.health.canada);
@@ -106,7 +128,8 @@ function healthTable(model: PairModel) {
 }
 
 /** Mounts after the editor's result card and follows its committed household. */
-export function pairView(root: HTMLElement) {
+/** `landed` resolves once no press or tap on the page is under way. */
+export function pairView(root: HTMLElement, landed: () => Promise<void>) {
   root.innerHTML = `<style>${css}</style><div class="lbl-row"><h2 id="us-pair-title">California and a province</h2></div>
     <div class="cp-controls">
       <label>Province <select id="us-pair-province"></select></label>
@@ -153,8 +176,8 @@ export function pairView(root: HTMLElement) {
   function outside(reasons: readonly string[]) {
     root.dataset.state = "outside";
     const list = element("ul");
-    for (const reason of reasons) list.append(element("li", reason));
-    result.replaceChildren(element("p", "This household is outside the comparison:"), list);
+    for (const reason of reasons) list.append(element("li", say(reason)));
+    result.replaceChildren(element("p", "This household can’t be compared with Canada yet:"), list);
   }
 
   async function calculate(us: UsScenario) {
@@ -167,7 +190,7 @@ export function pairView(root: HTMLElement) {
       outside(profile.reasons);
       return;
     }
-    const year = years[profile.scenario.year];
+    const year = shell().canadaYear(profile.scenario.year);
     if (!year) {
       result.textContent = `No ${profile.scenario.year} Canadian data is installed.`;
       return;
@@ -181,6 +204,7 @@ export function pairView(root: HTMLElement) {
         otherDependentCreditEligible: d.otherDependentCreditEligible,
       }));
       const answer = await calculator.calculate({ pair: profile.scenario, canada, childCredits });
+      await landed();
       if (answer && current === generation) {
         if (answer.status === "outside") outside(answer.reasons);
         else {
@@ -208,7 +232,7 @@ export function pairView(root: HTMLElement) {
     box.id = "us-pair-birth-months";
     for (const [i, id] of answer.adultIds.entries()) {
       if (!needed.has(i) && !months.byAdult.has(id)) continue;
-      const label = element("label", `Earner ${i + 1} birth month`);
+      const label = element("label", i ? "Your spouse’s birth month" : "Your birth month");
       const select = element("select");
       select.add(new Option("Not entered", ""));
       for (let m = 1; m <= 12; m++)
@@ -235,19 +259,13 @@ export function pairView(root: HTMLElement) {
     difference.id = "us-pair-difference";
     difference.dataset.status = model.difference.status;
     const label = element("p", "Tax difference (California minus province)", "cp-label");
-    label.append(
-      " ",
-      info(
-        "About the tax difference",
-        "Shown only when both sides price every matched tax line. It compares taxes, not living costs; the exchange rate is not a purchasing-power measure.",
-      ),
-    );
+    label.append(" ", info("About the tax difference", "It compares taxes, not the cost of living."));
     difference.append(label);
     if (model.difference.status === "complete") difference.append(element("p", model.difference.amount, "cp-amount"));
     difference.append(element("p", model.difference.text));
     if (model.difference.status === "incomplete") {
       const reasons = element("ul");
-      for (const reason of model.difference.reasons) reasons.append(element("li", reason));
+      for (const reason of model.difference.reasons) reasons.append(element("li", say(reason)));
       difference.append(reasons);
     }
     // Shown whenever a month is needed or entered, so an applied month can always be changed or cleared.
@@ -269,10 +287,10 @@ export function pairView(root: HTMLElement) {
       const dt = element("dt", item.label);
       if (item.tip) dt.append(" ", info(`Source for ${item.label.toLowerCase()}`, item.tip));
       const dd = element("dd", item.value);
-      dd.append(element("small", item.origin, "cp-origin"));
+      dd.append(element("small", say(item.origin), "cp-origin"));
       list.append(dt, dd);
     }
-    const wages = element("p", `Gross wages for the shares above: ${model.denominator}`, "cp-note");
+    const wages = element("p", `Pay used for the shares above: ${model.denominator}`, "cp-note");
     wages.id = "us-pair-denominator";
 
     const fx = element("p", model.fx.text, "cp-note");
@@ -309,7 +327,7 @@ export function pairView(root: HTMLElement) {
       calculator.cancel();
       scenario = null;
       root.dataset.state = "stale";
-      result.textContent = "Complete the household entries above to see the comparison.";
+      result.textContent = "Finish the household entries to see the comparison.";
     },
   };
 }

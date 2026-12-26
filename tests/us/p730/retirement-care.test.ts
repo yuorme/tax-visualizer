@@ -9,6 +9,7 @@ import { calculateWageBases } from "../../../src/us/engine/federal/wages.ts";
 import {
   applyCareDraft,
   applyCareDrafts,
+  careAgeProblem,
   careDraftFromScenario,
   careDraftsFromScenario,
   carePersonOptions,
@@ -306,10 +307,11 @@ test("Social Security and pension validation catches incomplete statements, 85% 
   const s = baseScenario();
   const adult = s.filingUnit.adults[0];
 
-  assert.throws(
-    () => applySocialSecurity(adult, 1, new Map([["socialSecurityGross-1", "24000"]])),
-    error => error instanceof FieldError && error.fieldId === "socialSecurityTaxable-1",
-  );
+  applySocialSecurity(adult, 1, new Map([["socialSecurityGross-1", "24000"]]));
+  assert.deepEqual(adult.unfiledSocialSecurity, { gross: 24000 });
+  assert.equal(adult.socialSecurityBenefits, undefined);
+  applySocialSecurity(adult, 1, new Map([["socialSecurityGross-1", ""]]));
+  assert.equal(adult.unfiledSocialSecurity, undefined);
   assert.throws(
     () => applySocialSecurity(adult, 1, new Map([["socialSecurityTaxable-1", "3500"]])),
     error => error instanceof FieldError && error.fieldId === "socialSecurityGross-1",
@@ -426,7 +428,7 @@ test("TX head of household and MFJ dependent care match independent 2026 Form 24
   assert.equal(complete(topicEstimate({ scenario: hoh }, data).home).netYearlyTax, 6341);
 
   const row1 = nextCarePerson(hoh.filingUnit, []);
-  assert.deepEqual(row1, { personId: "dependent-1", ageAtCare: "4", netExpenses: "0", incapableOfSelfCare: false });
+  assert.deepEqual(row1, { personId: "dependent-1", ageAtCare: "4", netExpenses: "0" });
   applyCareDrafts(hoh.filingUnit, [{ ...row1, netExpenses: "5999.60" }]);
   assert.deepEqual(hoh.filingUnit.dependentCare, {
     persons: [{ personId: "dependent-1", ageAtCare: 4, netExpenses: 6000 }],
@@ -447,7 +449,7 @@ test("TX head of household and MFJ dependent care match independent 2026 Form 24
   // Federal before credits $4,431 - $2,200 CTC + $4,896 FICA = $7,127.
   assert.equal(complete(topicEstimate({ scenario: excludedCase }, data).home).netYearlyTax, 7127);
   applyCareDraft(excludedCase.filingUnit, {
-    rows: [{ personId: "dependent-1", ageAtCare: "4", netExpenses: "3000", incapableOfSelfCare: false }],
+    rows: [{ personId: "dependent-1", ageAtCare: "4", netExpenses: "3000" }],
     excludedBenefits: "5000",
   });
   assert.deepEqual(excludedCase.filingUnit.dependentCare, {
@@ -551,7 +553,7 @@ test("care person reassignment resets person-specific facts and legacy paSchedul
   assert.equal(reassignedRows[0].extra, undefined);
   assert.equal(reassignedRows[0].itemizedExpenses, undefined);
   assert.equal(reassignedRows[0].itemizedSumText, undefined);
-  assert.equal(reassignedRows[0].incapableOfSelfCare, false);
+  assert.equal(reassignedRows[0].incapableOfSelfCare, undefined);
 
   applyCareDrafts(reassignScenario.filingUnit, reassignedRows);
   assert.deepEqual(reassignScenario.filingUnit.dependentCare?.persons, [
@@ -723,15 +725,17 @@ test("dependent care validation, filing-unit synchronization (including MFJ->Sin
   syncDependentCareWithFilingUnit(prevUnit, nextUnit);
   assert.deepEqual(nextUnit.dependentCare?.persons, [{ personId: "care-person-1", ageAtCare: 7, netExpenses: 2500 }]);
 
-  // Changing child-1's age from 4 to 8 syncs out-of-range ageAtCare to 8, while age 4 -> 5 keeps valid ageAtCare 4.
+  // Year-end age 4 -> 5 still fits care at 4. Age 8 doesn't, and the visitor is asked instead of the answer changing.
   const age5 = structuredClone(prevUnit);
   age5.dependents[0].age = 5;
   syncDependentCareWithFilingUnit(prevUnit, age5);
   assert.equal(age5.dependentCare?.persons[0].ageAtCare, 4);
+  assert.equal(careAgeProblem(age5), undefined);
   const age8 = structuredClone(prevUnit);
   age8.dependents[0].age = 8;
   syncDependentCareWithFilingUnit(prevUnit, age8);
-  assert.equal(age8.dependentCare?.persons[0].ageAtCare, 8);
+  assert.equal(age8.dependentCare?.persons[0].ageAtCare, 4);
+  assert.match(careAgeProblem(age8) ?? "", /age when cared for is 4, which doesn’t fit age 8/);
 
   // MFJ -> Single / HoH drops adult-1 (as well as adult-2) from both saved dependentCare.persons and carePending drafts.
   const mfjWithSpouse = structuredClone(s.filingUnit);

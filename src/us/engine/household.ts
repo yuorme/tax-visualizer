@@ -22,14 +22,25 @@ import { iowaResidentProgram } from "./household/iowa-surtax.ts";
 import { neMedicalWorkers } from "./household/midwest-seniors.ts";
 import { priceNyRetirement } from "./household/ny-retirement.ts";
 import { ohioRange, priceOhioBounds } from "./household/ohio.ts";
+import { disclosure } from "./household/senior-answers.ts";
 import {
   checkSeniorRebates,
   priceSeniorElection,
   resolveSeniorProperty,
   seniorHouseholdProgram,
 } from "./household/senior-property.ts";
+import { type AssumedAnswer, withUsualAnswers } from "./household/usual-answers.ts";
+import { type VisitorScenario, visitor } from "./household/visitor-answers.ts";
+import { visitorBenefits } from "./household/visitor-benefits.ts";
 import { calculateEmployeePayroll } from "./payroll/index.ts";
-import { lakeGap, pensionGap, unknownIndianaPension } from "./state/base/regions/mw/indiana.ts";
+import {
+  lakeGap,
+  pensionGap,
+  resolveIndianaCountyTax,
+  unknownIndianaPension,
+} from "./state/base/regions/mw/indiana.ts";
+import { newYorkLocalAssumptions } from "./state/credits/regions/ne/new-york-local.ts";
+import { oregonUnfinishedCityLine } from "./state/credits/regions/w/oregon-local.ts";
 import { type KansasClaim, ksClaimSchema } from "./state/ks/homestead.ts";
 import { kansasPaymentGap } from "./state/ks/refunds.ts";
 import { ohioHistoryNote } from "./state/mi-oh-claims.ts";
@@ -39,6 +50,10 @@ import { priceNmExposure } from "./state/west/new-mexico.ts";
 import { decimalSum } from "./wage-arithmetic.ts";
 
 export interface HouseholdOptions {
+  /** Visitor estimates can use a typical home. Filed returns and publication keep their explicit parcel. */
+  typicalSeniorHomes?: readonly Jurisdiction[];
+  /** Replay historical controls that recorded a missing payment before #1153. */
+  requireExplicitAnswers?: boolean;
   /** Filed Kansas claim for the scenario year. Only federal EITC receipts follow a comparison return. */
   ksHomestead?: { year: UsScenario["year"]; claim: KansasClaim };
   salesTaxOverride?: { home: Jurisdiction; year: UsScenario["year"]; eligibleGeneralSalesTax: number };
@@ -46,9 +61,34 @@ export interface HouseholdOptions {
 export interface HouseholdJurisdictionResult extends UsJurisdictionResult {
   inputs: JurisdictionInputs & { eligibleGeneralSalesTax: ResolvedInput<"USD/year"> };
   incomeTax: Covered<ScoredElection>;
+  assumedAnswers?: readonly AssumedAnswer[];
+  /** Values shown beside a visitor total. Never pass the assumed bill or parcel to a filed return. */
+  display?: ReturnType<typeof estimateDetails>;
 }
 export interface HouseholdResult extends UsComparisonResult {
   results: readonly HouseholdJurisdictionResult[];
+}
+
+function estimateDetails(j: JurisdictionInputs) {
+  return {
+    annualOwnerTax: j.annualOwnerTax,
+    propertyReliefAlreadyIncluded: j.propertyReliefAlreadyIncluded,
+    seniorLaunchParcel: j.seniorLaunchParcel,
+    northeastLaunchClaims: j.northeastLaunchClaims,
+    nePtcQualifiedPaid: j.nePtcQualifiedPaid,
+    maExampleAssessment: j.maExampleAssessment,
+    nhHomesteadRelief: j.nhHomesteadRelief,
+    vtHomestead: j.vtHomestead,
+    wvSctcTax: j.wvSctcTax,
+    ksHomestead: j.ksHomestead,
+    coDisabilityBenefitsRuledOut: j.coDisabilityBenefitsRuledOut,
+    inCountyTax: j.inCountyTax,
+    miCityTax: j.miCityTax,
+    combinedSalesPercent: j.combinedSalesPercent,
+    countyEffectivePercentOfGross: j.countyEffectivePercentOfGross,
+    cityEffectivePercentOfGross: j.cityEffectivePercentOfGross,
+    dcLaunchLease: j.dcLaunchLease,
+  };
 }
 
 function salesDeduction(sales: TaxLine, year: UsScenario["year"], actual?: number): ResolvedInput<"USD/year"> {
@@ -222,6 +262,12 @@ function calculateBar(
           filingUnit.adults.some(a => a.age >= number(seniorProgram.params, "transfer-age", "years")))
       : filingUnit.adults.some(a => a.age > freezeAge);
   const raw = resolveJurisdictionInputs({ scenario, quantities, data });
+  const defaults = (scenario as VisitorScenario)[visitor];
+  if (defaults) {
+    Object.assign(raw, defaults.inputs, { visitorDefaults: defaults.paths });
+    if (defaults.paths.has("nycCareResidence")) raw.localAssumptions = newYorkLocalAssumptions(raw);
+    if (jurisdiction === "US-OK") raw.observedClaims = new Set();
+  }
   // Receipt and refund history alone leave the example household's other assumptions intact.
   const {
     federalEitcReceived = filingUnit.ksFederalEitcReceived,
@@ -230,7 +276,10 @@ function calculateBar(
     ...ksFacts
   } = ksHomestead ?? {};
   if (ksHomestead && Object.values(ksFacts).some(value => value !== undefined)) {
-    raw.ksHomestead = Object.fromEntries(Object.entries(ksFacts).filter(([, value]) => value !== undefined));
+    raw.ksHomestead = {
+      ...raw.ksHomestead,
+      ...Object.fromEntries(Object.entries(ksFacts).filter(([, value]) => value !== undefined)),
+    };
     const advance = ksFacts.refundAdvance;
     const bill = raw.annualOwnerTax;
     if (advance && scenario.tenure === "owner" && !raw.propertyReliefAlreadyIncluded && bill.status === "available") {
@@ -255,6 +304,10 @@ function calculateBar(
     fullyRefundable ? { ...raw, propertyReliefAlreadyIncluded: true } : raw,
     mayHaveOwnerRelief ? seniorProgram : undefined,
   );
+  // The resolver parses a stored scenario, stripping the column-only scale.
+  // Price CT-40 on the same scaled payment as IT-40 before either election.
+  if (jurisdiction === "US-IN" && resolved.annualOwnerTax !== raw.annualOwnerTax && resolved.seniorLaunchParcel)
+    resolved.inCountyTax = resolveIndianaCountyTax(scenario, quantities, resolved, data);
   if (jurisdiction === "US-KS" && scenario.tenure === "owner") {
     const history: KansasClaim = {};
     if (federalEitcReceived !== undefined) history.federalEitcReceived = federalEitcReceived;
@@ -341,7 +394,7 @@ function calculateBar(
       )
         throw lakeGap();
     }
-    if (seniorProgram) return checkSeniorRebates(scenario, data, seniorProgram);
+    if (seniorProgram) return checkSeniorRebates(scenario, data, seniorProgram, defaults?.paths);
     if (!senior || jurisdiction === "US-ND") return;
     if (jurisdiction === "US-IN" && !filingUnit.adults.some(a => a.annualQualifyingPension)) return;
     throw new CoverageError(
@@ -530,6 +583,11 @@ function calculateBar(
     // These defaults depend on the failed election. Entered rates are independent wage payments.
     for (const [index, line] of lines.entries()) {
       const { id } = line;
+      if (line.independentOfReturn) continue;
+      if (jurisdiction === "US-OR" && id === "city-income" && line.householdLocal && line.amount !== undefined) {
+        lines[index] = oregonUnfinishedCityLine(line, data);
+        continue;
+      }
       if (line.householdLocal || ((id === "county-income" || id === "city-income") && inputs.localAssumptions?.[id]))
         lines[index] = {
           kind: "tax",
@@ -609,14 +667,26 @@ function calculateBar(
 
 const resolveQuantities = createHouseholdDefaultsResolver(calculateWageBases);
 
-/** Resolve the home household once, then compare each supplied jurisdiction for the same tax year. */
-export function calculateHousehold(
-  raw: ExampleScenario,
-  data: UsYearData,
-  options: HouseholdOptions = {},
-): HouseholdResult {
+function prepareHousehold(raw: ExampleScenario, data: UsYearData, options: HouseholdOptions) {
   let scenario: ExampleScenario = parseScenario(raw);
   if (raw[ohioPublicationFacts]) scenario[ohioPublicationFacts] = raw[ohioPublicationFacts];
+  const sharedAnswers = visitorBenefits(
+    scenario,
+    data.federal,
+    !!options.typicalSeniorHomes?.length && !options.requireExplicitAnswers,
+  );
+  // The IRS spending table is shared across columns. Resolve the visitor's
+  // recovery on the parsed copy before choosing its income band.
+  if (
+    scenario.home === "US-NJ" &&
+    options.typicalSeniorHomes?.includes(scenario.home) &&
+    !options.requireExplicitAnswers &&
+    scenario.filingUnit.njPropertyPayments &&
+    scenario.filingUnit.njTaxableRecovery === undefined
+  ) {
+    scenario.filingUnit.njTaxableRecovery = 0;
+    sharedAnswers.push(disclosure("njTaxableRecovery", "Federally taxable NJ property recovery (USD)", "$0", "Home"));
+  }
   const override = options.salesTaxOverride;
   const actual =
     override?.home === scenario.home && override.year === scenario.year ? override.eligibleGeneralSalesTax : undefined;
@@ -658,21 +728,57 @@ export function calculateHousehold(
           ...overrideClaim,
         })
       : undefined;
+  return { scenario, quantities, sharedAnswers, actual, ksClaim };
+}
+
+/** Resolve the home household once, then compare each supplied jurisdiction for the same tax year. */
+export function calculateHousehold(
+  raw: ExampleScenario,
+  data: UsYearData,
+  options: HouseholdOptions = {},
+): HouseholdResult {
+  const prepared = prepareHousehold(raw, data, options);
+  const { scenario, quantities, sharedAnswers, actual, ksClaim } = prepared;
+  // Shared visitor answers (benefits and NJ recoveries) can change the
+  // spending band before any state is priced. Keep a clean copy for replay.
+  const submitted =
+    sharedAnswers.length && options.typicalSeniorHomes?.length && !options.requireExplicitAnswers
+      ? prepareHousehold(raw, data, { ...options, requireExplicitAnswers: true })
+      : prepared;
   const healthCost = health(quantities.workers);
+  const median = data.jurisdictions.find(j => j.jurisdiction === scenario.home)?.housing.medianOwnerValue;
   return {
     year: data.year,
     home: scenario.home,
     quantities,
-    results: data.jurisdictions.map(column => ({
-      ...calculateBar(
-        scenario,
-        data.federal,
-        column,
-        quantities,
-        column.jurisdiction === scenario.home ? actual : undefined,
-        column.jurisdiction === "US-KS" ? ksClaim : undefined,
-      ),
-      healthCost,
-    })),
+    results: data.jurisdictions.map(column => {
+      const price = (variant: VisitorScenario, shared = quantities) =>
+        calculateBar(
+          variant,
+          data.federal,
+          column,
+          variant[visitor] ? { ...shared, ...variant[visitor].quantities } : shared,
+          column.jurisdiction === scenario.home ? actual : undefined,
+          column.jurisdiction === "US-KS" ? ksClaim : undefined,
+        );
+      const published = options.typicalSeniorHomes?.includes(column.jurisdiction);
+      const result = options.requireExplicitAnswers
+        ? price(scenario)
+        : withUsualAnswers(scenario, column, price, published ? quantities : undefined, sharedAnswers, median);
+      if (!published || options.requireExplicitAnswers) return { ...result, healthCost };
+      // A filed replay must start before visitorColumn, billDefaults and property trials.
+      // Resolve the original inputs only for callers that request them. The chart
+      // reads display values and should not price a second return for every state.
+      let original: HouseholdJurisdictionResult["inputs"] | undefined;
+      return {
+        ...result,
+        healthCost,
+        display: estimateDetails(result.inputs),
+        get inputs() {
+          original ??= price(submitted.scenario, submitted.quantities).inputs;
+          return original;
+        },
+      };
+    }),
   };
 }

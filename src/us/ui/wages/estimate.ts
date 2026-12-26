@@ -1,4 +1,5 @@
 import type { UsScenario } from "../../contracts/household.ts";
+import type { Jurisdiction } from "../../contracts/values.ts";
 import type { UsYearData } from "../../data/schema.ts";
 import { type EstimateRequest, type TopicEstimate, topicEstimate } from "../topics/estimate.ts";
 
@@ -8,8 +9,8 @@ export function wageEstimate(scenario: UsScenario, data: UsYearData) {
 export type WageEstimate = TopicEstimate["home"];
 
 /** A payroll assumption belongs to the NM column alone. The other household inputs are shared. */
-export function wageComparison(request: EstimateRequest, data: UsYearData) {
-  const result = topicEstimate(request, data);
+export function wageComparison(request: EstimateRequest, data: UsYearData, withheld?: readonly Jurisdiction[]) {
+  const result = topicEstimate(request, data, withheld);
   for (const key of ["home", "destination"] as const) {
     const column = result[key];
     if (column.status !== "available") continue;
@@ -46,7 +47,7 @@ export function wageComparison(request: EstimateRequest, data: UsYearData) {
       ],
     };
     const bar = result.chart.find(c => c.jurisdiction === line.jurisdiction);
-    if (bar) bar.assumption = line.assumption;
+    if (bar) bar.assumption = [bar.assumption, line.assumption].filter(Boolean).join(" ");
   }
   return result;
 }

@@ -1,8 +1,10 @@
 import type { FilingUnit } from "../../contracts/household.ts";
+import limits from "../editor-limits.json" with { type: "json" };
+import { newPersonId } from "../people.ts";
 import { FieldError } from "./fields.ts";
 
 export const maxCarePersons = 8;
-const maximumCareAge = 120;
+const maximumCareAge = limits.maximumAge;
 const wholeNumber = /^\d+$/;
 const validNumber = /^(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i;
 
@@ -14,7 +16,8 @@ export interface CareDraftRow {
   personId: string;
   ageAtCare: string;
   netExpenses: string;
-  incapableOfSelfCare: boolean;
+  /** Undefined until answered, which isn't a No. */
+  incapableOfSelfCare?: boolean;
   extra?: Omit<CarePerson, "personId" | "ageAtCare" | "netExpenses" | "incapableOfSelfCare">;
   itemizedExpenses?: CarePaymentList;
   itemizedSumText?: string;
@@ -43,52 +46,44 @@ export function memberById(unit: FilingUnit, id: string) {
 
 export function carePersonLabel(unit: FilingUnit, personId: string) {
   const found = memberById(unit, personId);
-  if (found?.kind === "dependent") return `Dependent ${found.index + 1}`;
-  if (found?.kind === "adult") return `Earner ${found.index + 1}`;
-  return "Other qualifying person";
+  if (found?.kind === "dependent") return `Child ${found.index + 1}`;
+  if (found?.kind === "adult") return found.index ? "Your spouse" : "You";
+  return "Someone else";
 }
 
 export function carePersonOptions(unit: FilingUnit, currentId: string): [string, string][] {
-  const options: [string, string][] = unit.dependents.map((dep, i) => [dep.id, `Dependent ${i + 1} (age ${dep.age})`]);
+  const options: [string, string][] = unit.dependents.map((dep, i) => [dep.id, `Child ${i + 1} (age ${dep.age})`]);
   const showAdults = unit.filingStatus === "married-filing-jointly" || unit.adults.some(a => a.id === currentId);
   if (showAdults) {
     for (const [i, adult] of unit.adults.entries()) {
-      options.push([adult.id, `Earner ${i + 1} (age ${adult.age})`]);
+      options.push([adult.id, `${i ? "Your spouse" : "You"} (age ${adult.age})`]);
     }
   }
   const known = Boolean(memberById(unit, currentId));
-  options.push([known ? OTHER_SENTINEL : currentId, "Other qualifying person"]);
+  options.push([known ? OTHER_SENTINEL : currentId, "Someone else"]);
   return options;
-}
-
-export function uniqueCarePersonId(unit: FilingUnit, used: ReadonlySet<string>) {
-  const taken = new Set([...unit.adults.map(a => a.id), ...unit.dependents.map(d => d.id), ...used]);
-  let n = 1;
-  while (taken.has(`care-person-${n}`)) n++;
-  return `care-person-${n}`;
 }
 
 export function nextCarePerson(
   unit: FilingUnit,
   existing: readonly CareDraftRow[],
   blankExpenses = false,
+  newId = (used: string[]) => newPersonId("care-person", unit, { used }),
 ): CareDraftRow {
-  const used = new Set(existing.map(r => r.personId));
-  const unusedDependent = unit.dependents.find(d => !used.has(d.id));
+  const used = existing.map(r => r.personId);
+  const unusedDependent = unit.dependents.find(d => !used.includes(d.id));
   const netExpenses = blankExpenses ? "" : "0";
   if (unusedDependent) {
     return {
       personId: unusedDependent.id,
       ageAtCare: String(unusedDependent.age),
       netExpenses,
-      incapableOfSelfCare: false,
     };
   }
   return {
-    personId: uniqueCarePersonId(unit, used),
+    personId: newId(used),
     ageAtCare: "",
     netExpenses,
-    incapableOfSelfCare: false,
   };
 }
 
@@ -98,6 +93,7 @@ export function reassignCareDraftRow(
   rows: readonly CareDraftRow[],
   index: number,
   chosen: string,
+  newId = (used: string[]) => newPersonId("care-person", unit, { used }),
 ): CareDraftRow[] {
   const next = rows.map(row => ({ ...row }));
   const row = next[index];
@@ -106,10 +102,9 @@ export function reassignCareDraftRow(
   delete row.extra;
   delete row.itemizedExpenses;
   delete row.itemizedSumText;
-  row.incapableOfSelfCare = false;
+  delete row.incapableOfSelfCare;
   if (isOtherSentinel(chosen)) {
-    const used = new Set(next.filter((_, j) => j !== index).map(r => r.personId));
-    row.personId = uniqueCarePersonId(unit, used);
+    row.personId = newId(next.filter((_, j) => j !== index).map(r => r.personId));
     row.ageAtCare = "";
   } else {
     row.personId = chosen;
@@ -141,7 +136,7 @@ export function careDraftsFromScenario(unit: FilingUnit): CareDraftRow[] {
         personId,
         ageAtCare: String(ageAtCare),
         netExpenses: sumText,
-        incapableOfSelfCare: Boolean(incapableOfSelfCare),
+        incapableOfSelfCare,
         ...(extra && { extra }),
         itemizedExpenses: structuredClone(netExpenses),
         itemizedSumText: sumText,
@@ -151,7 +146,7 @@ export function careDraftsFromScenario(unit: FilingUnit): CareDraftRow[] {
       personId,
       ageAtCare: String(ageAtCare),
       netExpenses: String(Math.round(netExpenses)),
-      incapableOfSelfCare: Boolean(incapableOfSelfCare),
+      incapableOfSelfCare,
       ...(extra && { extra }),
     };
   });
@@ -171,35 +166,32 @@ function hasExtraCareFields(claim: CareClaim) {
 
 function parseCarePersons(unit: FilingUnit, rows: readonly CareDraftRow[]): CarePerson[] {
   if (rows.length > maxCarePersons) {
-    throw new FieldError("care-add", `Enter at most ${maxCarePersons} care persons.`);
+    throw new FieldError("care-add", `Enter care for at most ${maxCarePersons} people.`);
   }
   const seen = new Set<string>();
   const persons: CarePerson[] = [];
   for (const [index, row] of rows.entries()) {
     const n = index + 1;
-    const personId = row.personId.trim();
+    const { personId } = row;
     if (!personId || isOtherSentinel(personId)) {
-      throw new FieldError(`care-person-${n}`, `Choose care person ${n}.`);
+      throw new FieldError(`care-person-${n}`, "Choose who was cared for.");
     }
     if (seen.has(personId)) {
-      throw new FieldError(`care-person-${n}`, "Each person may appear only once on the dependent care claim.");
+      throw new FieldError(`care-person-${n}`, "Each person can only be listed once.");
     }
     seen.add(personId);
 
     const ageText = row.ageAtCare.trim();
     const ageAtCare = Number(ageText);
     if (!wholeNumber.test(ageText) || !Number.isSafeInteger(ageAtCare) || ageAtCare < 0 || ageAtCare > maximumCareAge) {
-      throw new FieldError(
-        `care-age-${n}`,
-        `Enter age during care for care person ${n} as a whole number from 0 to ${maximumCareAge}.`,
-      );
+      throw new FieldError(`care-age-${n}`, `Enter their age when cared for, from 0 to ${maximumCareAge}.`);
     }
     const found = memberById(unit, personId);
     if (found && (ageAtCare > found.member.age || ageAtCare < found.member.age - 1)) {
       const range = found.member.age === 0 ? "0" : `${found.member.age - 1} or ${found.member.age}`;
       throw new FieldError(
         `care-age-${n}`,
-        `Age during care for care person ${n} must be ${range} to match their year-end age (${found.member.age}).`,
+        `Their age when cared for must be ${range} to fit age ${found.member.age} on December 31.`,
       );
     }
     const custodialYearEnd = unit.nmPitRc?.custodialYearEndAges?.[personId];
@@ -222,10 +214,7 @@ function parseCarePersons(unit: FilingUnit, rows: readonly CareDraftRow[]): Care
         !Number.isFinite(parsed) ||
         !Number.isSafeInteger(Math.round(parsed))
       ) {
-        throw new FieldError(
-          `care-expenses-${n}`,
-          `Enter annual net care expenses for care person ${n} as a nonnegative dollar amount.`,
-        );
+        throw new FieldError(`care-expenses-${n}`, "Enter what the care cost for the year, or remove it.");
       }
       netExpenses = Math.round(parsed);
     }
@@ -234,7 +223,7 @@ function parseCarePersons(unit: FilingUnit, rows: readonly CareDraftRow[]): Care
       ...row.extra,
       personId,
       ageAtCare,
-      ...(row.incapableOfSelfCare && { incapableOfSelfCare: true }),
+      ...(row.incapableOfSelfCare !== undefined && { incapableOfSelfCare: row.incapableOfSelfCare }),
       netExpenses,
     });
   }
@@ -260,10 +249,7 @@ export function applyCareDraft(unit: FilingUnit, draft: CareDraft, clearClaim = 
   if (excludedText !== "") {
     const parsed = Number(excludedText);
     if (!validNumber.test(excludedText) || !Number.isFinite(parsed) || !Number.isSafeInteger(Math.round(parsed))) {
-      throw new FieldError(
-        "care-excluded",
-        "Enter excluded employer dependent care benefits as a nonnegative dollar amount, or clear the field.",
-      );
+      throw new FieldError("care-excluded", "Enter the amount in the care account at work, or leave it blank.");
     }
     excluded = Math.round(parsed);
   }
@@ -281,10 +267,7 @@ export function applyCareDraft(unit: FilingUnit, draft: CareDraft, clearClaim = 
     const hasPositiveLegacy = legacy.qualifyingExpenses.some(amount => amount > 0);
     const replacementTotal = persons.reduce((sum, person) => sum + personExpenseTotal(person), 0);
     if (hasPositiveLegacy && replacementTotal === 0) {
-      throw new FieldError(
-        "care-expenses-1",
-        "Enter replacement care expenses above $0, or use Clear dependent care to remove the saved claim.",
-      );
+      throw new FieldError("care-expenses-1", "Enter a care cost above $0, or remove all care costs.");
     }
     delete unit.paScheduleDC;
     delete unit.meCareProviderExpenses;
@@ -328,34 +311,37 @@ export function applyCareDrafts(unit: FilingUnit, rows: readonly CareDraftRow[],
   );
 }
 
-/** Keep saved dependent care entries valid when household members are removed or their year-end ages change. */
+/** What to ask when a care person's age during care no longer fits their year-end age. Only the visitor may change either. */
+export function careAgeProblem(unit: FilingUnit) {
+  for (const { personId, ageAtCare } of unit.dependentCare?.persons ?? []) {
+    const age = memberById(unit, personId)?.member.age;
+    if (age === undefined || ageAtCare === age || ageAtCare === age - 1) continue;
+    const name = carePersonLabel(unit, personId);
+    return `${name === "You" ? "Your" : `${name}’s`} age when cared for is ${ageAtCare}, which doesn’t fit age ${age} on December 31. Change either one.`;
+  }
+}
+
+/** Whose care counts: nobody who has left, and the spouses only on a joint return. */
+function claimable(previous: FilingUnit, next: FilingUnit) {
+  const ids = (unit: FilingUnit) => [...unit.adults, ...unit.dependents].map(({ id }) => id);
+  const removed = ids(previous).filter(id => !ids(next).includes(id));
+  if (next.adults.length !== 2) removed.push(...next.adults.map(({ id }) => id));
+  return ({ personId }: { personId: string }) => !removed.includes(personId);
+}
+
+/** Remove the care entries of household members who have left. */
 export function syncDependentCareWithFilingUnit(previous: FilingUnit, next: FilingUnit) {
   const care = next.dependentCare;
   if (!care) return;
-  const previousMemberIds = new Set([...previous.adults.map(a => a.id), ...previous.dependents.map(d => d.id)]);
-  const nextMemberIds = new Set([...next.adults.map(a => a.id), ...next.dependents.map(d => d.id)]);
-  const removedIds = new Set([...previousMemberIds].filter(id => !nextMemberIds.has(id)));
-  const disallowedAdultIds = next.adults.length !== 2 ? new Set(next.adults.map(a => a.id)) : new Set<string>();
-  const updatedPersons: CarePerson[] = [];
-  for (const person of care.persons) {
-    if (removedIds.has(person.personId) || disallowedAdultIds.has(person.personId)) continue;
-    const found = memberById(next, person.personId);
-    if (found && (person.ageAtCare > found.member.age || person.ageAtCare < found.member.age - 1)) {
-      updatedPersons.push({ ...person, ageAtCare: found.member.age });
-    } else {
-      updatedPersons.push(person);
-    }
-  }
-  const updated: CareClaim = { ...care, persons: updatedPersons };
+  const updated: CareClaim = { ...care, persons: care.persons.filter(claimable(previous, next)) };
   if (
     next.meCareProviderExpenses &&
-    (updatedPersons.length !== care.persons.length ||
-      updatedPersons.some((person, i) => {
+    (updated.persons.length !== care.persons.length ||
+      updated.persons.some(person => {
         const before = previous.dependents.find(d => d.id === person.personId);
         const after = next.dependents.find(d => d.id === person.personId);
         // Form 2441 residence can change at the first birthday even with the same service age.
         return (
-          person !== care.persons[i] ||
           before?.monthsInHome !== after?.monthsInHome ||
           (person.residenceTestMet === undefined && (before?.age === 0) !== (after?.age === 0))
         );
@@ -368,14 +354,5 @@ export function syncDependentCareWithFilingUnit(previous: FilingUnit, next: Fili
 }
 
 /** Synchronize in-progress care draft rows when household dependents or filing status change in the top form. */
-export function syncCareDraftRows(
-  previous: FilingUnit,
-  next: FilingUnit,
-  rows: readonly CareDraftRow[],
-): CareDraftRow[] {
-  const previousMemberIds = new Set([...previous.adults.map(a => a.id), ...previous.dependents.map(d => d.id)]);
-  const nextMemberIds = new Set([...next.adults.map(a => a.id), ...next.dependents.map(d => d.id)]);
-  const removedIds = new Set([...previousMemberIds].filter(id => !nextMemberIds.has(id)));
-  const disallowedAdultIds = next.adults.length !== 2 ? new Set(next.adults.map(a => a.id)) : new Set<string>();
-  return rows.filter(row => !removedIds.has(row.personId) && !disallowedAdultIds.has(row.personId));
-}
+export const syncCareDraftRows = (previous: FilingUnit, next: FilingUnit, rows: readonly CareDraftRow[]) =>
+  rows.filter(claimable(previous, next));

@@ -1,6 +1,6 @@
 import { parseScenario, type UsScenario } from "../../us/contracts/household.ts";
 import { taxYearSchema } from "../../us/contracts/values.ts";
-import { MAX_SCENARIO_HASH_LENGTH } from "./fragment.ts";
+import { MAX_SCENARIO_HASH_LENGTH, readUsEntries } from "./fragment.ts";
 
 /** Starting editor inputs. Empty household entries let the engine resolve the home's defaults. */
 export function defaultUsScenario(): UsScenario {
@@ -50,15 +50,11 @@ export function restoreUsScenario(input: unknown): UsScenario {
 
 /** The envelope owns country and year. P3 validates the whole household, including home-only overrides. */
 export function readUsDraft(params: URLSearchParams): UsScenario | null {
-  const drafts = params.getAll("draft");
-  if (params.getAll("year").length !== 1 || params.get("year") !== String(taxYearSchema.value) || drafts.length > 1)
-    return null;
-  if (!drafts.length) return defaultUsScenario();
+  const entries = readUsEntries(params, taxYearSchema.value);
+  if (!entries) return null;
+  if (!entries.draft) return defaultUsScenario();
   try {
-    const draft: unknown = JSON.parse(drafts[0]);
-    if (!draft || typeof draft !== "object" || Array.isArray(draft) || "country" in draft || "year" in draft)
-      return null;
-    return restoreUsScenario({ ...draft, country: "US", year: taxYearSchema.value });
+    return restoreUsScenario({ ...entries.draft, country: "US", year: taxYearSchema.value });
   } catch {
     return null;
   }

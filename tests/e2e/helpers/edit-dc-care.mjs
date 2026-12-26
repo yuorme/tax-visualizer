@@ -3,6 +3,7 @@ import { loadYear } from "../../../src/us/data/load.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { profileScenario } from "../../../src/us/publication/check.ts";
 import { loadProfiles } from "../../../src/us/publication/load.ts";
+import { dcTotal, visibleTotal } from "./finish-edits.mjs";
 
 const file = new URL("../../../dist/index.html", import.meta.url).href;
 const year = loadYear(2026);
@@ -23,27 +24,28 @@ function link({ country, year, ...draft }, advanced = []) {
 export async function exerciseDcCare(page) {
   const params = () => new URLSearchParams(new URL(page.url()).hash.slice(1));
   const draft = () => ({ country: "US", year: 2026, ...JSON.parse(params().get("draft")) });
-  const result = page.locator("#us-estimate");
-  const group = n => page.getByRole("group", { name: `Schedule ELC · Dependent ${n}` });
-  const settled = () => result.locator(".us-total").waitFor();
+  const result = page.locator("#us-local-home");
+  const amount = page.locator("#us-results:not([data-busy]) #us-home-total:not(:empty)");
+  const group = n => page.getByRole("group", { name: `DC’s child care credit: child ${n}` });
+  const settled = () => visibleTotal(page);
   async function open(url) {
     await page.goto("about:blank");
     await page.goto(url);
     await settled();
   }
   async function matchesEngine() {
-    await result.getByRole("heading", { name: "Estimated yearly tax" }).waitFor();
+    await settled();
     const [{ tax }] = calculateHousehold(draft(), data).results;
     assert.equal(tax.status, "complete");
-    assert.equal(await result.locator(".us-total").textContent(), dollars.format(tax.netYearlyTax));
+    assert.equal(await dcTotal(page), dollars.format(tax.netYearlyTax).replace("-", "−"));
     return tax.netYearlyTax;
   }
   async function selectFacts(child, { month = "10", subsidy = "false", claimant = "false" } = {}) {
     await child.getByLabel("Birth month", { exact: true }).selectOption(month);
     await child.getByLabel("District child care subsidy", { exact: true }).selectOption(subsidy);
-    await child.getByLabel("Schedule ELC claim by another taxpayer", { exact: true }).selectOption(claimant);
+    await child.getByLabel("Someone else claims it", { exact: true }).selectOption(claimant);
   }
-  const apply = child => child.getByRole("button", { name: "Apply Schedule ELC" }).click();
+  const apply = child => child.getByRole("button", { name: "Apply" }).click();
   const fits = () =>
     page.evaluate(
       () =>
@@ -64,16 +66,16 @@ export async function exerciseDcCare(page) {
   scenario.household.monthlyQualifyingRent = 1800;
   scenario.household.qualifyingRentMonths = 12;
   await open(link(scenario));
-  assert.equal(await result.getByRole("heading", { name: "Known yearly tax subtotal" }).count(), 1);
+  assert.equal(await amount.textContent(), "No total yet");
   assert.match(await result.textContent(), /birth month, subsidy and claimant facts/);
-  await page.getByRole("button", { name: "Show Schedule ELC · Dependent 1" }).click();
+  await group(1).locator("label", { hasText: "Birth month" }).click();
   const first = group(1);
   assert.equal(
     await first.getByLabel("Birth month", { exact: true }).evaluate(el => el === document.activeElement),
     true,
   );
-  assert.equal(await first.locator(".us-origin").textContent(), "Default");
-  await first.getByRole("button", { name: "About child facts" }).focus();
+  assert.equal(await first.locator(".us-origin").textContent(), "Assumed");
+  await first.getByRole("button", { name: "About about the child" }).focus();
   assert.match(await page.locator("#tip").textContent(), /at most \$15/);
   await page.keyboard.press("Escape");
   await selectFacts(first);
@@ -83,7 +85,7 @@ export async function exerciseDcCare(page) {
   await first.getByLabel("Schedule ELC payments", { exact: true }).selectOption("itemize");
   await first.getByLabel("Service month", { exact: true }).selectOption("8");
   await first.getByLabel("Qualified DC facility", { exact: true }).selectOption("true");
-  await first.getByLabel("Amount paid (USD)", { exact: true }).fill("2000");
+  await first.getByLabel("Amount paid", { exact: true }).fill("2000");
   assert.equal(await fits(), true, "Schedule ELC inputs fit in the viewport");
   await apply(first);
   const eligible = await matchesEngine();
@@ -99,7 +101,7 @@ export async function exerciseDcCare(page) {
   await open(saved);
   assert.equal(await matchesEngine(), eligible);
   assert.equal(await first.getByLabel("Birth month", { exact: true }).inputValue(), "10");
-  assert.equal(await first.getByLabel("Amount paid (USD)", { exact: true }).inputValue(), "2000");
+  assert.equal(await first.getByLabel("Amount paid", { exact: true }).inputValue(), "2000");
   await page.selectOption("#us-home", "US-TX");
   await settled();
   assert.equal(await first.count(), 0);
@@ -108,24 +110,24 @@ export async function exerciseDcCare(page) {
   await first.getByLabel("District child care subsidy", { exact: true }).selectOption("true");
   await apply(first);
   assert.equal((await matchesEngine()) - eligible, 1225);
-  await first.getByRole("button", { name: "Clear Schedule ELC" }).click();
+  await first.getByRole("button", { name: "Clear" }).click();
   await settled();
-  assert.equal(await first.locator(".us-origin").textContent(), "Default");
+  assert.equal(await first.locator(".us-origin").textContent(), "Assumed");
   assert.match(await result.textContent(), /birth month, subsidy and claimant facts/);
 
   // Start from a saved default and remove the federal claim while Schedule ELC still needs payments.
   await selectFacts(first);
   await apply(first);
-  await page.getByRole("button", { name: "Clear dependent care", exact: true }).click();
+  await page.locator("#us-topic-care-clear").click();
   await settled();
   assert.equal(draft().filingUnit.dependentCare, undefined);
   assert.match(await result.textContent(), /Itemize the child's care payments/);
   await first.getByLabel("Schedule ELC payments", { exact: true }).selectOption("itemize");
   await first.getByLabel("Service month", { exact: true }).selectOption("7");
   await first.getByLabel("Qualified DC facility", { exact: true }).selectOption("true");
-  await first.getByLabel("Amount paid (USD)", { exact: true }).fill("1700");
+  await first.getByLabel("Amount paid", { exact: true }).fill("1700");
   assert.equal(await fits(), true);
-  await first.getByRole("button", { name: "Clear Schedule ELC" }).click();
+  await first.getByRole("button", { name: "Clear" }).click();
   await settled();
   assert.equal(draft().filingUnit.dependents[0].dcChildCare, undefined);
   await page.click("#us-topic-care-add");
@@ -135,7 +137,7 @@ export async function exerciseDcCare(page) {
   await first.getByLabel("Schedule ELC payments", { exact: true }).selectOption("itemize");
   await first.getByLabel("Service month", { exact: true }).selectOption("7");
   await first.getByLabel("Qualified DC facility", { exact: true }).selectOption("true");
-  await first.getByLabel("Amount paid (USD)", { exact: true }).fill("1700");
+  await first.getByLabel("Amount paid", { exact: true }).fill("1700");
   await apply(first);
   await matchesEngine();
   assert.equal(draft().filingUnit.dependentCare.persons[0].netExpenses, 0);
@@ -156,6 +158,10 @@ export async function exerciseDcCare(page) {
   assert.equal(await first.getByLabel("Schedule ELC payments", { exact: true }).count(), 0);
   await page.fill("#us-dependent-age-2", "3");
   await page.locator("#us-dependent-age-2").blur();
+  // Care at 5 doesn't fit a year-end age of 3, so the page asks for that age instead of changing it.
+  assert.match(await page.locator("#us-unfinished").textContent(), /isn’t finished/);
+  await page.fill("#us-topic-care-age-2", "3");
+  await page.locator("#us-topic-care-age-2").blur();
   await group(2).waitFor();
   await selectFacts(first, { month: "5" });
   await apply(first);

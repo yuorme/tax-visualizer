@@ -1,0 +1,54 @@
+{
+  "year": 2026,
+  "description": "Local income and state employee payroll lines verified against official publications and cached statutes/rules as a flat share of all covered gross wages across $15,000 to $1,000,000, with no bracket, credit, exemption, cap or minimum.",
+  "lines": [
+    {
+      "jurisdiction": "US-PA",
+      "category": "employee-payroll",
+      "lineId": "pa-employee-unemployment",
+      "ratePercent": 0.07,
+      "source": {
+        "publisher": "Pennsylvania Department of Labor & Industry; Pennsylvania General Assembly; U.S. House Office of the Law Revision Counsel",
+        "title": "Form UC-749 Rev 09-25 Contribution Rate Chart (2026); UC Employer's Handbook UCP-36 p. 9; PA UC Law §§ 4(x), 301.4 (43 P.S. §§ 753(x), 781.4); 26 U.S.C. § 3306(r)(1)(A)",
+        "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dli/documents/uc/employer/uc-tax-rates/uc-749%20rev%2009-25.pdf",
+        "supplementaryUrls": [
+          "https://www.pa.gov/content/dam/copapwp-pagov/en/dli/documents/uc/employer/uc_employershandbook.pdf",
+          "https://www.legis.state.pa.us/WU01/LI/LI/US/PDF/1936/2/0001..PDF",
+          "https://uscode.house.gov/us/usc/119-120/t26/s3306/"
+        ],
+        "cachedSources": [
+          "docs/verification/2026/sources/p4-ne-pa-payroll-2026.txt",
+          "docs/verification/2026/sources/p4-ne-fix-pa-uc-wages.txt",
+          "docs/verification/2026/sources/p1193-pa-uc-law.txt",
+          "docs/verification/2026/sources/p1193-usc-3306.txt"
+        ]
+      },
+      "reason": "0.07% employee withholding on all covered gross wages with no wage cap (UC-749 footnote A; PA UC Law § 301.4(a), 43 P.S. § 781.4(a), explicitly applying without regard to the employer $10,000 cap in § 4(x)(1)) and no bracket, credit or minimum. Employee-financed qualified cafeteria (§ 125) contributions remain included in wages per UCP-36 p. 9; employee traditional 401(k) elective deferrals are cited separately and remain included because PA UC Law § 4(x)(6) (43 P.S. § 753(x)(6)) includes all remuneration subject to FUTA and 26 U.S.C. § 3306(r)(1)(A) includes § 401(k) salary reductions in FUTA wages.",
+      "checkedOn": "2026-12-24"
+    },
+    {
+      "jurisdiction": "US-WA",
+      "category": "employee-payroll",
+      "lineId": "wa-cares-long-term-care",
+      "ratePercent": 0.58,
+      "source": {
+        "publisher": "Washington Employment Security Department; Washington State Legislature",
+        "title": "WA Cares Fund — How the Fund Works; ESD Paid Leave & WA Cares Premiums; RCW 50B.04.080; WAC 192-510-025",
+        "url": "https://wacaresfund.wa.gov/how-it-works",
+        "supplementaryUrls": [
+          "https://paidleave.wa.gov/estimate-your-paid-leave-payments/",
+          "https://app.leg.wa.gov/RCW/default.aspx?cite=50B.04.080",
+          "https://app.leg.wa.gov/WAC/default.aspx?cite=192-510-025"
+        ],
+        "cachedSources": [
+          "docs/verification/2026/sources/p4-w-wa-cares.txt",
+          "docs/verification/2026/sources/p4-w-wa-pfml.txt",
+          "docs/verification/2026/sources/p1193-wa-rcw-50b-04-080.txt",
+          "docs/verification/2026/sources/p1193-wa-wac-192-510-025.txt"
+        ]
+      },
+      "reason": "0.58% employee premium on all covered gross wages with no wage cap (RCW 50B.04.080(1); WA ESD Paid Leave & WA Cares Premiums), no bracket, credit or minimum, and no employee § 125 or 401(k) salary-reduction exclusion for ordinary covered Washington workers (RCW 50B.04.080(3)(b) uses Title 50A RCW assessment/reporting procedures and WAC 192-510-025(1)–(2)(c) excludes only employer-paid benefit plans, not employee salary reductions).",
+      "checkedOn": "2026-12-24"
+    }
+  ]
+}

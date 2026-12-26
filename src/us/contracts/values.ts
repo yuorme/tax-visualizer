@@ -151,10 +151,27 @@ export type Datum<U extends Unit = Unit> =
 
 /** Runtime provenance is returned by the engine, never fabricated by the renderer. */
 export type ResolvedInput<U extends Unit = Unit> =
-  | { status: "available"; value: number; unit: U; origin: "Default"; evidence: Evidence; assumption?: string }
+  | {
+      status: "available";
+      value: number;
+      unit: U;
+      origin: "Default";
+      evidence: Evidence;
+      assumption?: string;
+      credits?: readonly LineCredit[];
+    }
   | { status: "available"; value: number; unit: U; origin: "User-entered"; estimated: false }
-  | { status: "missing"; unit: U; reason: string; path?: string }
+  | { status: "missing"; unit: U; reason: string; path?: string; gaps?: readonly CoverageGap[] }
   | { status: "inapplicable"; unit: U; reason: string; evidence: Evidence };
+
+/** A credit or refund that a tax line's amount already counts. */
+export interface LineCredit {
+  programId: string;
+  /** Dollars applied, after any limit. */
+  amount: number;
+  /** Money paid back. Any other credit only lowers this line's own tax or bill. */
+  refundable: boolean;
+}
 
 export interface CoverageGap {
   path: string;

@@ -1,8 +1,8 @@
 ---
 name: reviewer
 description: >-
-  Independent review of a finished branch; runs checks and reports findings without editing tracked files.
-  Use when AGENTS.md's usage rule assigns a review to Claude.
+  Reviews a finished branch independently, runs checks and reports findings without editing tracked files.
+  Use when the planner selects Claude Code for review.
 tools: Read, Grep, Glob, Bash, Write, WebFetch
 model: opus
 effort: high
@@ -10,4 +10,4 @@ maxTurns: 100
 isolation: worktree
 ---
 
-Read `docs/agents/reviewer.md` and follow it: it is your role definition, shared with Codex.
+Start with steps 1–2 in `docs/agents/reviewer.md`. Then apply the relevant checks and reporting rules.

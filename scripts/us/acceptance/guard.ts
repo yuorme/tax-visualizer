@@ -53,8 +53,8 @@ const submittedDigests: Record<string, string> = {
   ND: "48dccbf3505dc7d0f89a7e8fd95ede5486fed6cfeb82c196ba9a9eb88a59bc43",
   NV: "f2836baffa29f4d61094e300c36771d160cf8d3c565d71d67917c79ebf83340a",
   OH: "942fc87b0fe4ddeef3e99a529d5ebadcc5951753de91ca3b4a36fe4f3456ad3b",
-  // https://github.com/yuorme/tax-visualizer/pull/1187#issuecomment-8047610326
-  OR: "8f5acc71c8025a9a0105292dd26dab90a202288c7f047cf37533a9de515863e5",
+  // https://github.com/yuorme/tax-visualizer/pull/1215#issuecomment-8070904143
+  OR: "f5661e4babb63b77723e936730758975848cda0403683bbaadf89f2e8272f54a",
   SD: "983d10cbb6cb6b6fd687c25d628a4af93a45b94c7486cef6da05bff69266b728",
   TN: "3a7bd19d7034775dab61a4879d1e98ddf369c5cc7d380f9983f56e4caf94a6fd",
   TX: "5056e597b5cf25a7ef1fedf149290129ad3ad8e1f212129926d4f7dbf18ad184",

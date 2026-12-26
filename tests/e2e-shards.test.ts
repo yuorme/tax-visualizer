@@ -12,9 +12,13 @@ import {
   countryLinkSpecs,
   discoverCountryLinkFiles,
   e2eFeatureShardNames,
+  householdContextsFor,
   measureE2eTimings,
+  planBrowserJobs,
   planE2eShards,
   readE2eTimings,
+  runE2eCommands,
+  runSpecProcess,
   topicContextsFor,
 } from "../scripts/e2e-shards.ts";
 import { shardNames } from "../scripts/test-shards.ts";
@@ -36,19 +40,20 @@ test("the original standalone browser specs remain in the disk inventory", () =>
 });
 
 const topicSpec = "tests/us/p9c/edit-topics.mjs";
+const householdSpec = "tests/us/p9b/edit-household.mjs";
 
 // Expand the original standalone invocation independently of the scheduler and its timing data.
 function expectedCommands(files: readonly string[]) {
   return files
     .flatMap(file =>
-      file === topicSpec
+      file === topicSpec || file === householdSpec
         ? ["375", "430", "1280"].flatMap(width => ["light", "dark"].map(theme => [file, width, theme]))
         : [[file]],
     )
     .sort();
 }
 
-test("every standalone spec, topic width and theme is registered and assigned to exactly one shard", () => {
+test("every standalone spec, editor width and theme is registered and assigned to exactly one shard", () => {
   assertCountryLinkInventory();
   const plan = planE2eShards();
   assert.deepEqual(
@@ -72,6 +77,32 @@ test("every standalone spec, topic width and theme is registered and assigned to
   assert.deepEqual(plan, planE2eShards([...countryLinkSpecs].toReversed()));
 });
 
+test("household commands cover the original six contexts exactly once and still accept screenshot flags", () => {
+  const originals = [375, 430, 1280].flatMap(width => ["light", "dark"].map(colorScheme => ({ width, colorScheme })));
+  assert.deepEqual(householdContextsFor([]), originals);
+  for (const width of [375, 430, 1280]) {
+    assert.deepEqual(
+      householdContextsFor([String(width)]),
+      originals.filter(context => context.width === width),
+    );
+  }
+  for (const flag of ["--screenshots", "--maine-screenshots", "--nh-screenshots"]) {
+    assert.deepEqual(householdContextsFor([flag]), originals);
+    assert.deepEqual(householdContextsFor(["375", flag, "dark"]), [originals[1]]);
+  }
+  for (const args of [["--unknown"], ["375", ""], ["320"], ["430", "light", "dark"]])
+    assert.throws(() => householdContextsFor(args), /Expected/);
+  for (const scope of ["us", "ca", "shared"]) {
+    const parts = planBrowserJobs(scope).flatMap(job => job.commands.filter(([spec]) => spec === householdSpec));
+    assert.equal(parts.length, 6);
+    for (const { width, colorScheme } of originals) {
+      const matching = parts.filter(([, w, theme]) => w === String(width) && theme === colorScheme);
+      assert.equal(matching.length, 1, `${scope} ${width} ${colorScheme}`);
+      assert.deepEqual(householdContextsFor(matching[0].slice(1)), [{ width, colorScheme }]);
+    }
+  }
+});
+
 type Env = Record<string, string>;
 interface Step {
   if?: string;
@@ -93,15 +124,15 @@ const workflow = parse(readFileSync(new URL("../.github/workflows/ci.yml", impor
 
 // YAML parsing expands the shared step aliases. Count every reference, even when the
 // parsed objects are identical. Reject unsupported execution paths instead of ignoring them.
-const browserJobs = [...e2eFeatureShardNames, "e2e-desktop", "e2e-responsive"];
+const browserJobs = [...e2eFeatureShardNames];
 const stepCounts = new Map([
   ["scope", 4],
   ["docs", 3],
-  ["node-static", 7],
+  ["node-static", 8],
   ["check", 6],
   ["deploy", 4],
   ...shardNames.map(id => [id, 4] as const),
-  ...browserJobs.map(id => [id, 10] as const),
+  ...browserJobs.map(id => [id, 8] as const),
 ]);
 
 function matrixRows(matrix: Record<string, string[] | Env[]>) {
@@ -141,8 +172,9 @@ function command(run: string, id: string, matrix: Env, ...layers: (Env | undefin
 }
 
 const countryStep = {
-  if: "startsWith(github.job, 'e2e-features-')",
-  run: 'npm run e2e:country-links -- "$GITHUB_JOB"',
+  run: 'npm run e2e:country-links -- "$GITHUB_JOB" "$TEST_SCOPE"',
+  // biome-ignore lint/suspicious/noTemplateCurlyInString: GitHub Actions expression.
+  env: { TEST_SCOPE: "${{ needs.scope.outputs.validation_scope }}" },
 };
 
 const scripts: Record<string, string> = JSON.parse(
@@ -156,6 +188,7 @@ const ciScripts = new Map([
   ["lint", "biome check --error-on-warnings && node scripts/check-docs.mjs"],
   ["typecheck", "tsc -p ."],
   ["build", "node --import tsx scripts/build.ts"],
+  ["size", "node scripts/check-size.mjs"],
   ["test:shard", "node scripts/test-shards.ts"],
   ["e2e:inventory", "node tests/e2e/check-inventory.mjs"],
   ["e2e:country-links", "node scripts/e2e-shards.ts"],
@@ -193,9 +226,8 @@ function resolveNpm(run: string, npmScripts: typeof scripts) {
 
 function assertWorkflow({ jobs, env }: typeof workflow, npmScripts = scripts, workflowFiles = workflows) {
   assert.deepEqual(workflowFiles, ["ci.yml", "needs-human.yml"], "review new launch paths in the workflow inventory");
-  const plan = planE2eShards();
   const expected = expectedCommands(discoverCountryLinkFiles());
-  const invocations: { shard: (typeof plan)[number]; condition: string }[] = [];
+  const invocations: { id: string; condition: string }[] = [];
   for (const [id, job] of Object.entries(jobs)) {
     assert.ok(job.steps, `${id} uses an undeclared reusable workflow`);
     const steps: Step[] = [];
@@ -206,38 +238,46 @@ function assertWorkflow({ jobs, env }: typeof workflow, npmScripts = scripts, wo
           continue;
         }
         assert.ok(step.run, id);
-        const run = command(step.run, id, matrix, env, job.env, step.env);
+        const run = command(step.run, id, matrix, env, job.env, step.env).replaceAll(
+          countryStep.env.TEST_SCOPE,
+          "shared",
+        );
         const resolved = resolveNpm(run, npmScripts);
+        assert.ok(!resolved.includes("tests/e2e/smoke.mjs"), `${id} unexpected smoke command: ${run}`);
         if (!/e2e:country-links|e2e-shards\.ts/.test(run) && !resolved.includes("e2e-shards.ts")) continue;
         steps.push(step);
         assert.deepEqual(step, countryStep, `${id} unexpected command: ${run}`);
-        if (!id.startsWith("e2e-features-")) continue;
-        assert.equal(run, `npm run e2e:country-links -- "${id}"`, id);
-        const launcher = /^node scripts\/e2e-shards\.ts "([^"]+)"$/.exec(resolved);
-        assert.ok(launcher, `unexpected shard launcher: ${resolved}`);
-        const shard = plan.find(shard => shard.name === launcher[1]);
-        assert.ok(shard, `unexpected feature job ${id}`);
+        assert.equal(run, `npm run e2e:country-links -- "${id}" "shared"`, id);
+        assert.equal(resolved, `node scripts/e2e-shards.ts "${id}" "shared"`, id);
+        assert.ok(browserJobs.includes(id), `unexpected browser job ${id}`);
         assert.equal(job.if, "needs.scope.outputs.scope != 'docs'", id);
-        invocations.push({ shard, condition: job.if });
+        invocations.push({ id, condition: job.if });
       }
     }
     assert.equal(job.steps.length, stepCounts.get(id), `${id} undeclared job or steps`);
     if (browserJobs.includes(id)) {
-      assert.deepEqual(steps, [countryStep], `${id} must have exactly one guarded country-link command`);
+      assert.deepEqual(steps, [countryStep], `${id} must have exactly one browser launcher`);
       assert.equal(job.strategy?.matrix, undefined, `${id} must run as a single job`);
     }
   }
   assert.deepEqual(Object.keys(jobs).sort(), [...stepCounts.keys()].sort());
   for (const scope of ["docs", "ca", "us", "shared"]) {
-    const active: typeof plan = invocations
+    const active = invocations
       .filter(({ condition }) => vm.runInNewContext(condition, { needs: { scope: { outputs: { scope } } } }))
-      .map(({ shard }) => shard);
+      .map(({ id }) => id)
+      .sort();
+    const full = scope === "ca" || scope === "shared";
+    assert.deepEqual(active, scope === "docs" ? [] : browserJobs.toSorted(), scope);
+    const plan = scope === "docs" ? [] : planBrowserJobs(scope);
+    assert.deepEqual(plan.map(job => job.name).sort(), active, scope);
+    const smoke = full
+      ? ["features", "desktop", "responsive"].map(name => ["tests/e2e/smoke.mjs", "--shard", name])
+      : [];
     assert.deepEqual(
-      active.map(shard => shard.name).sort(),
-      scope === "docs" ? [] : e2eFeatureShardNames.toSorted(),
+      plan.flatMap(shard => shard.commands).sort(),
+      scope === "docs" ? [] : [...expected, ...smoke].sort(),
       scope,
     );
-    assert.deepEqual(active.flatMap(shard => shard.commands).sort(), scope === "docs" ? [] : expected, scope);
   }
 }
 
@@ -463,21 +503,21 @@ test("readE2eTimings validates positive numeric entries for measured specs", t =
   }
 });
 
-test("measureE2eTimings writes atomically on success and preserves previous timings on failure", t => {
+test("measureE2eTimings writes atomically on success and preserves previous timings on failure", async t => {
   const root = mkdtempSync(join(tmpdir(), "tax-e2e-measure-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const output = join(root, "timings.json");
   const previous = '{\n  "tests/us/old.mjs": 10\n}\n';
   writeFileSync(output, previous);
 
-  assert.throws(
+  await assert.rejects(
     () =>
       measureE2eTimings(["tests/us/a.mjs", "tests/us/fail.mjs"], {
         cwd: root,
         output,
         log: () => {},
         now: () => 0,
-        runSpec: spec => ({ status: spec.includes("fail") ? 1 : 0, error: undefined }),
+        runSpec: ([spec]) => ({ status: spec.includes("fail") ? 1 : 0, error: undefined }),
       }),
     /Timings not written\. Failing e2e specs:\ntests\/us\/fail\.mjs/,
   );
@@ -485,7 +525,7 @@ test("measureE2eTimings writes atomically on success and preserves previous timi
   assert.deepEqual(readdirSync(root), ["timings.json"]);
 
   let clock = 0;
-  measureE2eTimings(["tests/us/b.mjs", "tests/us/a.mjs"], {
+  await measureE2eTimings(["tests/us/b.mjs", "tests/us/a.mjs"], {
     cwd: root,
     output,
     log: () => {},
@@ -497,4 +537,145 @@ test("measureE2eTimings writes atomically on success and preserves previous timi
     "tests/us/b.mjs": 1,
   });
   assert.deepEqual(readdirSync(root), ["timings.json"]);
+});
+
+test("all ten jobs take features and reserve smoke time in the original jobs and order for full runs", () => {
+  assert.deepEqual(planBrowserJobs("us"), planE2eShards());
+  const timings = readE2eTimings();
+  const total = [...timings.values()].reduce((sum, seconds) => sum + seconds, 0);
+  const smoke = "tests/e2e/smoke.mjs";
+  for (const scope of ["ca", "shared"]) {
+    const jobs = planBrowserJobs(scope);
+    assert.equal(jobs.length, 10);
+    assert.deepEqual(jobs.find(job => job.name === "e2e-desktop")?.commands[0], [smoke, "--shard", "desktop"]);
+    assert.deepEqual(
+      jobs.find(job => job.name === "e2e-responsive")?.commands.slice(0, 2),
+      ["features", "responsive"].map(name => [smoke, "--shard", name]),
+    );
+    assert.ok(jobs.every(job => job.commands.some(([spec]) => spec !== smoke)));
+    const seconds = jobs.reduce((sum, job) => sum + job.estimatedSeconds, 0);
+    assert.ok(Math.abs(seconds - total - 262 - 44.9 - 211.1) < 1e-6);
+  }
+});
+
+test("browser jobs run through failures and list only failed commands with all arguments", async () => {
+  const commands = [
+    ["tests/e2e/smoke.mjs", "--shard", "features"],
+    ["tests/e2e/smoke.mjs", "--shard", "responsive"],
+    [topicSpec, "375", "dark"],
+    ["missing.mjs"],
+    ["last.mjs"],
+  ];
+  const seen: string[][] = [];
+  const log: string[] = [];
+  await assert.rejects(
+    () =>
+      runE2eCommands(commands, {
+        log: line => log.push(line),
+        now: () => 0,
+        runSpec: command => {
+          seen.push(command);
+          if (command[0] === "missing.mjs") return { error: new Error("spawn failed"), status: null };
+          return { status: command[0] === topicSpec ? null : command[2] === "features" ? 2 : 0 };
+        },
+      }),
+    {
+      message:
+        "Failing e2e specs:\ntests/e2e/smoke.mjs --shard features\ntests/us/p9c/edit-topics.mjs 375 dark\nmissing.mjs",
+    },
+  );
+  assert.deepEqual(seen, commands);
+  assert.ok(log.includes("spawn failed"));
+  assert.deepEqual(
+    log.filter(line => line !== "spawn failed"),
+    commands.flatMap(command => [`Starting ${command.join(" ")}`, `0.1s ${command.join(" ")}`]),
+  );
+});
+
+test("a bad scope cannot silently change the command inventory", () => {
+  for (const scope of ["", "docs", "labeler", "unknown"])
+    assert.throws(() => planBrowserJobs(scope), /Invalid browser scope/);
+});
+
+test("command timeouts use measured seconds per invocation and the remaining job budget", async () => {
+  const region = "tests/us/p9d/select-region.mjs";
+  const limits: number[] = [];
+  let elapsed = 0;
+  await runE2eCommands(
+    [[region], ["unknown.mjs"], [topicSpec, "375", "dark"], ["tests/e2e/smoke.mjs", "--shard", "desktop"], [topicSpec]],
+    {
+      jobMs: 1_450_000,
+      now: () => elapsed,
+      log: () => {},
+      runSpec: (_, __, limit) => {
+        limits.push(limit);
+        elapsed += 150_000;
+        return { status: 0 };
+      },
+    },
+  );
+  const regionSeconds = readE2eTimings().get(region);
+  assert.ok(regionSeconds);
+  const topicSeconds = readE2eTimings().get(topicSpec);
+  assert.ok(topicSeconds);
+  assert.deepEqual(limits, [
+    Math.max(900_000, Math.round(regionSeconds * 3000)),
+    900_000,
+    Math.max(900_000, Math.round((topicSeconds * 3000) / 6)),
+    900_000,
+    850_000,
+  ]);
+});
+
+test("a timeout kills a stubborn command and its child and still runs the next command", async t => {
+  const cwd = mkdtempSync(join(tmpdir(), "tax-shard-timeout-"));
+  writeFileSync(
+    join(cwd, "hang.mjs"),
+    `
+    import { spawn } from "node:child_process";
+    import { writeFileSync } from "node:fs";
+    process.on("SIGTERM", () => writeFileSync("term", "received"));
+    writeFileSync("parent", String(process.pid));
+    spawn(process.execPath, ["child.mjs"], { detached: true });
+    setInterval(() => {}, 1000);
+  `,
+  );
+  writeFileSync(
+    join(cwd, "child.mjs"),
+    `
+    import { writeFileSync } from "node:fs";
+    process.on("SIGTERM", () => {});
+    writeFileSync("child", String(process.pid));
+    setInterval(() => {}, 1000);
+  `,
+  );
+  writeFileSync(join(cwd, "next.mjs"), 'import { writeFileSync } from "node:fs"; writeFileSync("next", "ran");');
+  const read = (name: string) => readFileSync(join(cwd, name), "utf8");
+  t.after(() => {
+    try {
+      for (const file of ["parent", "child"]) {
+        try {
+          process.kill(Number(read(file)), "SIGKILL");
+        } catch (error) {
+          if (!["ESRCH", "ENOENT"].includes((error as NodeJS.ErrnoException).code ?? "")) throw error;
+        }
+      }
+    } finally {
+      rmSync(cwd, { recursive: true, force: true });
+    }
+  });
+  await assert.rejects(
+    runE2eCommands([["hang.mjs", "first"], ["next.mjs"]], {
+      cwd,
+      log: () => {},
+      runSpec: (command, dir) => runSpecProcess(command, dir, 2000),
+    }),
+    { message: "Failing e2e specs:\nhang.mjs first (timed out)" },
+  );
+  assert.equal(read("term"), "received");
+  assert.equal(read("next"), "ran");
+  for (const file of ["parent", "child"]) {
+    const pid = Number(read(file));
+    assert.throws(() => process.kill(pid, 0), { code: "ESRCH" });
+  }
 });
