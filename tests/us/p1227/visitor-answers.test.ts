@@ -6,7 +6,7 @@ import type { UsScenario } from "../../../src/us/contracts/household.ts";
 import { type Jurisdiction, jurisdictionSchema } from "../../../src/us/contracts/values.ts";
 import { answerVisitorGaps, visitor } from "../../../src/us/engine/household/visitor-answers.ts";
 import { visitorBenefits } from "../../../src/us/engine/household/visitor-benefits.ts";
-import { calculateHousehold } from "../../../src/us/engine/household.ts";
+import { calculateHousehold, type HouseholdJurisdictionResult } from "../../../src/us/engine/household.ts";
 import { profileScenario } from "../../../src/us/publication/check.ts";
 import { loadProfiles, withheldJurisdictions } from "../../../src/us/publication/load.ts";
 import { topicEstimate } from "../../../src/us/ui/topics/estimate.ts";
@@ -902,8 +902,11 @@ test("Maryland assigns care to the higher earner in either order", () => {
   for (const reverse of [false, true]) {
     if (reverse) s.filingUnit.adults.reverse();
     careTotal(s, "Maryland care expense allocation");
-    const { incomeTax } = calculateHousehold(s, { ...data, jurisdictions: [md] }, { typicalSeniorHomes: [s.home] })
-      .results[0];
+    const { incomeTax }: HouseholdJurisdictionResult = calculateHousehold(
+      s,
+      { ...data, jurisdictions: [md] },
+      { typicalSeniorHomes: [s.home] },
+    ).results[0];
     assert.equal(incomeTax.status, "complete");
     const lines = incomeTax.value.stateReturn.bases[0].returnLines;
     assert.equal(lines.dependentCareSubtraction, 3000);
@@ -925,12 +928,22 @@ test("Maine visitor prices regular care directly, preserving a Star 5 statement"
       netExpenses,
     })),
   };
+  // The slow case leaves premiums, miles and spending unanswered. Explicit
+  // zeros change the federal liability and can make a split search stop early.
+  const blank = structuredClone(s);
+  blank.household = { monthlyQualifyingRent: 650 };
+  for (const adult of blank.filingUnit.adults) {
+    delete adult.annualHealthPremium;
+    delete adult.annualQualifyingPension;
+  }
   const start = performance.now();
-  const estimate = topicEstimate({ scenario: s }, data, withheld);
+  const estimate = topicEstimate({ scenario: blank }, data, withheld);
   const elapsed = performance.now() - start;
   assert.ok(elapsed < 150, `Maine took ${elapsed} ms`);
+  assert.ok(Number.isFinite(estimate.states[0].netTax));
+  blank.filingUnit.meCareProviderExpenses = { regular: 11166, star5: 0 };
+  assert.equal(read(blank, blank.home).row.netTax, estimate.states[0].netTax);
   const regular = careTotal(s, "Maine Star 5");
-  assert.equal(estimate.states[0].netTax, regular);
   u.meCareProviderExpenses = { regular: 11166, star5: 0 };
   assert.equal(read(s, s.home).row.netTax, regular);
   u.meCareProviderExpenses = { regular: 0, star5: 11166 };
