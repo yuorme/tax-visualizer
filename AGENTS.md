@@ -7,7 +7,7 @@ See [README](README.md) for layout, [commands](docs/agents/commands.md) for task
 ## Roles
 
 Read each section as you reach it. For this repo, fresh reviewers may share an author’s model.
-Model switches need owner approval. Codex uses Astra only.
+Model switches need owner approval.
 
 - At startup, restart or compaction, [orchestrators](docs/agents/orchestrator.md#startup) sync main first,
   then reread the sections named in **Startup** even if unchanged. Delegate even small jobs.
@@ -79,8 +79,8 @@ with a timeout or a fixed poll count.
 
 Never force-push. Disable auto-merge before adding commits. Once a PR exists, before every push confirm
 `gh pr view N --json state --jq .state` prints `OPEN`, then run `git push` separately. The finisher pushes and
-opens the PR with `gh pr create`. Include `Closes #N` or `Refs #N` for partial work. State the actual model and
-effort in every PR body, comment and review.
+opens the PR with `gh pr create`. Include `Closes #N` or `Refs #N` for partial work. State the task class,
+actual model ID and effort in every PR body, comment and review.
 
 Every branch needs cold review. Each reviewer posts a verdict, including both in a pair and every experiment arm.
 Follow the [merge queue](docs/agents/merge.md#merge-queue) for final fixes, updates and handoff.

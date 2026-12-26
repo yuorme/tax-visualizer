@@ -11,8 +11,7 @@ The orchestrator supplies the absolute registry path in every experimenter brief
 directory for Codex. Only the assigned experimenter writes the `README.md` index and `<id>.md` records.
 The orchestrator only appends dispatch tags to `experiment-tags.log` in that directory.
 
-Plan this role as `reporter` under the repo's [usage rules](../../CLAUDE.md#usage-limits). Prefer `gpt-6.3-astra`
-medium for log-heavy synthesis among eligible candidates and dispatch on a live `quota-router plan` `run` decision.
+Plan this role as `reporter` under [Planning and waits](dispatch.md#planning-and-waits). Require a live `run`.
 Put this role path in the Codex exec brief. Plan review arms under the ordinary review eligibility rules.
 Keep explicitly authorized ineligible experimental comparisons supplemental to the required eligible reviews.
 
@@ -43,8 +42,9 @@ Cite this evidence as `private handoff log`.
   Extract usage deterministically. Deduplicate by job and attempt, subtract prior cumulative usage on resumes, and
   retain failed-attempt costs. Record separately billed child usage when attributable and flag incomplete totals.
 - Use dated per-token list rates, uncached input, cache writes and reads, and output including reasoning once.
-  Subtract cache reads from Codex total input. Plan-effective USD is list USD divided by the applicable promotion
-  factor. Recheck the factor at expiry. Use quota-router's $6.33/Mtok Astra planning rate for planning only.
+  Subtract cache reads from Codex total input. Calculate effective USD from the plan terms in force for each job.
+  For a usage multiplier, divide list USD by the multiplier. Record it privately and recheck it at expiry.
+  Keep planning rates out of results.
   Mark estimates and missing data explicitly, and identify the basis for comparisons.
 - Map verdict ranks to stable defects on the reviewed head. Use rulings and fixes to distinguish reported blockers,
   confirmed blockers, fixed findings, later discoveries and fix regressions. Count a shared defect once in the
