@@ -17,6 +17,7 @@ import type { TopicEstimate } from "../topics/estimate.ts";
 import type { TopicView } from "../topics/view.ts";
 import { acceptDraft, openedScenario, sameLink, type WageDraft, wageHash } from "./draft.ts";
 import {
+  checkJoiningSpouse,
   creditsLine,
   type Entry,
   enteredIn,
@@ -410,7 +411,12 @@ export function wageEditor(
     if (!drawnFrom) return;
     const { estimate, scenario, away } = drawnFrom;
     noteFocus();
-    chart.render(estimate.states, scenario.home, away);
+    chart.render(
+      estimate.states,
+      scenario.home,
+      away,
+      new Map(estimate.chart.map(row => [row.jurisdiction, row.assumption])),
+    );
     const find = (path: string, state: UsScenario["home"]) => {
       const id = topics.locate(path, state);
       return id && `us-topic-${id}`;
@@ -548,6 +554,7 @@ export function wageEditor(
       // A refused edit may have been partly written, so it only ever touches a copy.
       const next = structuredClone(from);
       const joining = joiners();
+      if (joining.adults.length) checkJoiningSpouse(answers);
       const counted: Roster = {
         adults: roster.adults.filter(id => !joining.adults.includes(id)),
         dependents: roster.dependents.filter(id => !joining.dependents.includes(id)),
@@ -796,7 +803,7 @@ export function wageEditor(
   });
   qs(root, ".comparison-view").addEventListener("click", ({ target }) => {
     const button = target instanceof Element && target.closest<HTMLElement>("button");
-    const view = button?.dataset.view;
+    const view = button ? button.dataset.view : undefined;
     if (!view) return;
     for (const tab of root.querySelectorAll<HTMLElement>(".comparison-view button"))
       tab.setAttribute("aria-pressed", String(tab === button));
@@ -1048,7 +1055,7 @@ export function wageEditor(
       roster = rosterOf(base.filingUnit, draft.retired);
       statusAlone =
         base.filingUnit.filingStatus === "head-of-household" ||
-        (base.filingUnit.filingStatus === married && wasHead(wageHash(draft)))
+        (base.filingUnit.filingStatus === married && (wasHead(location.hash) || wasHead(wageHash(draft))))
           ? "head-of-household"
           : "single";
       defaults = new Set(draft.defaults);

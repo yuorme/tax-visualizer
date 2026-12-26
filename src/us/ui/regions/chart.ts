@@ -12,9 +12,9 @@ import type { Region } from "../topics/view.ts";
 import css from "./regions.css" with { type: "text" };
 
 const dollars = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
-export const usd = (n: number) => dollars.format(Math.round(n) || 0).replace("-", "−");
-const compact = (n: number) =>
-  (Math.abs(n) < 1000 ? String(Math.round(n) || 0) : `${Math.round(n / 1000)}k`).replace("-", "−");
+export const whole = (n: number) => Math.sign(n) * Math.round(Math.abs(n)) || 0;
+export const usd = (n: number) => dollars.format(whole(n)).replace("-", "−");
+const compact = (n: number) => (Math.abs(n) < 1000 ? String(whole(n)) : `${whole(n / 1000)}k`).replace("-", "−");
 
 /** The types of tax in the order of the Canadian chart, with its colours. */
 export const taxTypes: readonly { line: UsLine; label: string; colour: string }[] = [
@@ -184,7 +184,12 @@ export function stateChart(root: HTMLElement, pin: HTMLElement, choose: (state: 
 
   return {
     clear,
-    render(results: readonly StateResult[], home: Jurisdiction, away?: Jurisdiction) {
+    render(
+      results: readonly StateResult[],
+      home: Jurisdiction,
+      away: Jurisdiction | undefined,
+      notes: ReadonlyMap<Jurisdiction, string | undefined>,
+    ) {
       root.classList.remove("is-empty");
       const column = openTip();
       const tipAt = column ? { column, ...pick(column.getBoundingClientRect()) } : undefined;
@@ -250,10 +255,12 @@ export function stateChart(root: HTMLElement, pin: HTMLElement, choose: (state: 
           .map(t => `${t.label} ${usd(ledger[t.line].amount)}`);
         if (Math.abs(ledger.benefits.amount) >= 1)
           parts.push(`Credits paid back to you ${usd(ledger.benefits.amount)}`);
+        const note = notes.get(code);
+        if (note) parts.push(note);
         button.dataset.tip = [`${name}${role}: ${usd(netTax)} a year`, ...parts].join("\n");
         button.setAttribute(
           "aria-label",
-          `${value.textContent} ${code.slice(3)} · ${name}${role}: ${usd(netTax)} a year`,
+          `${value.textContent} ${code.slice(3)} · ${name}${role}: ${usd(netTax)} a year${note ? `. ${note}` : ""}`,
         );
       }
       followTip(tipAt);

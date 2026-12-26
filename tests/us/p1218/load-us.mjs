@@ -99,7 +99,7 @@ function tools(page) {
     waiting: () => status.filter({ hasText: "Loading the US view…" }).waitFor(),
     /** The US form with its first totals. */
     async usReady() {
-      await page.locator("#us-estimate .us-total").waitFor();
+      await page.locator("#us-results:not([data-busy]) #us-home-total:not(:empty)").waitFor();
       assert.equal(await status.count(), 0);
       assert.equal(await page.locator("#us-view").getAttribute("class"), "");
       assert.ok(await page.locator("#copy-link").isEnabled());
@@ -604,6 +604,7 @@ const folderCases = {
     const before = await canadian();
     await toggle.click();
     await usReady();
+    await page.click('[data-view="pair"]');
     await page.locator('#us-pair[data-state="complete"], #us-pair[data-state="incomplete"]').waitFor();
     await toggle.click();
     assert.deepEqual(await canadian(), before);

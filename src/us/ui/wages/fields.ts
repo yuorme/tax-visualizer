@@ -210,24 +210,31 @@ export function showPeople({ adults, dependents }: Roster) {
   resizeRows($("us-dependents"), dependents.length, dependentRow);
 }
 
+function readNumber(entries: Entries, key: string, name: string, max = Number.MAX_SAFE_INTEGER) {
+  const entry = entries(key);
+  if (typeof entry === "number" && Number.isSafeInteger(entry) && entry >= 0 && entry <= max) return entry;
+  input(key).setAttribute("aria-invalid", "true");
+  throw new Error(
+    `Enter ${name}${max === Number.MAX_SAFE_INTEGER ? " for the year. It can be 0" : `, from 0 to ${max}`}.`,
+  );
+}
+
+/** A missing answer can wait. A filled box must still be valid while the other one is blank. */
+export function checkJoiningSpouse(entries: Entries) {
+  if (entries("age-2") !== undefined) readNumber(entries, "age-2", "your spouse’s age", maximumEditorAge);
+  if (entries("wages-2") !== undefined) readNumber(entries, "wages-2", "your spouse’s pay");
+}
+
 /** Read the form over `base`, which no longer has anyone who has left. What the form doesn't show stays as it was. */
 export function readFilingUnit(base: FilingUnit, entries: Entries, roster: Roster): FilingUnit {
-  function readNumber(key: string, name: string, max = Number.MAX_SAFE_INTEGER) {
-    const entry = entries(key);
-    if (typeof entry === "number" && Number.isSafeInteger(entry) && entry >= 0 && entry <= max) return entry;
-    input(key).setAttribute("aria-invalid", "true");
-    throw new Error(
-      `Enter ${name}${max === Number.MAX_SAFE_INTEGER ? " for the year. It can be 0" : `, from 0 to ${max}`}.`,
-    );
-  }
   const filingStatus = filingUnitSchema.shape.filingStatus.parse(entries("filing"));
   const adults = roster.adults.map((id, i) => {
     const n = i + 1;
     return {
       ...base.adults.find(adult => adult.id === id),
       id,
-      grossAnnualWages: readNumber(`wages-${n}`, n === 1 ? "your pay" : "your spouse’s pay"),
-      age: readNumber(`age-${n}`, n === 1 ? "your age" : "your spouse’s age", maximumEditorAge),
+      grossAnnualWages: readNumber(entries, `wages-${n}`, n === 1 ? "your pay" : "your spouse’s pay"),
+      age: readNumber(entries, `age-${n}`, n === 1 ? "your age" : "your spouse’s age", maximumEditorAge),
       eligibleSsn: entries(`ssn-${n}`) === true,
     };
   });
@@ -236,8 +243,8 @@ export function readFilingUnit(base: FilingUnit, entries: Entries, roster: Roste
     return {
       ...base.dependents.find(dependent => dependent.id === id),
       id,
-      age: readNumber(`dependent-age-${n}`, `an age for child ${n}`, maximumEditorAge),
-      monthsInHome: readNumber(`months-${n}`, `the months child ${n} lived with you`, maximumMonths),
+      age: readNumber(entries, `dependent-age-${n}`, `an age for child ${n}`, maximumEditorAge),
+      monthsInHome: readNumber(entries, `months-${n}`, `the months child ${n} lived with you`, maximumMonths),
       relationship: dependentSchema.relationship.parse(entries(`relationship-${n}`)),
       ...(Object.fromEntries(facts.map(key => [key, entries(`${key}-${n}`) === true])) as Record<Fact, boolean>),
     };

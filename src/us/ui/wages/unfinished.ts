@@ -1,6 +1,7 @@
 import type { Roster } from "../people.ts";
 import type { HalfBenefits, TopicEdits } from "../topics/editor.ts";
 import type { TopicView } from "../topics/view.ts";
+import { sameLink } from "./draft.ts";
 import type { Entry } from "./fields.ts";
 
 /**
@@ -48,7 +49,8 @@ export function rememberHead(link: string, head: boolean) {
 }
 export function wasHead(link: string) {
   try {
-    return sessionStorage.getItem(priorKey) === link;
+    const saved = sessionStorage.getItem(priorKey);
+    return !!saved && sameLink(saved, link);
   } catch {
     return false;
   }

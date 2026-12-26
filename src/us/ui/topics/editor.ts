@@ -525,7 +525,7 @@ export function topicEditor(
       const legacyCaption = node("div");
       legacyCaption.className = "us-label";
       const legacyTitle = node("span", "Care costs from an older link");
-      const legacyOrigin = node("small", "User-entered");
+      const legacyOrigin = node("small");
       legacyOrigin.className = "us-origin";
       legacyOrigin.id = "us-topic-care-legacy-banner-origin";
       legacyCaption.append(
@@ -558,7 +558,7 @@ export function topicEditor(
         excludedLabel,
         infoButton(
           "About a dependent care account at work",
-          "What your employer or your own pre-tax account (an FSA) paid towards care this year. It is Box 10 of Form W-2. Leave it blank if you have none.",
+          "What your employer or your own pre-tax account (an FSA) paid towards care this year. It is Box 10 of Form W-2 (IRC §129). Leave it blank if you have none.",
         ),
         excludedOrigin,
       );
@@ -632,6 +632,10 @@ export function topicEditor(
       careRoot.append(wrapper);
     }
 
+    const cutoff = federalLimits?.careQualifyingChildAgeExclusive;
+    const about = careRoot.querySelector<HTMLElement>('[aria-label="About care costs"]');
+    if (about && cutoff !== undefined)
+      about.dataset.tip = `Care you paid for so that you could work can earn a tax credit for a child under age ${cutoff} or someone who lives with you and can’t look after themselves. You need the provider’s name and tax number on Form 2441.`;
     const origin = $("us-topic-dependentCare-origin");
     origin.textContent = rows.length > 0 || s.filingUnit.dependentCare || s.filingUnit.paScheduleDC ? "" : "None";
 
@@ -646,6 +650,7 @@ export function topicEditor(
       legacyBanner.hidden = true;
     }
 
+    $("us-topic-care-legacy-banner-origin").textContent = legacy ? "User-entered" : "";
     const list = $("us-care-list");
     const cards = Array.from(list.children) as ReturnType<typeof createCareCard>[];
     const shown = rows.map(entry => {
@@ -708,14 +713,7 @@ export function topicEditor(
     lastEstimate = estimate;
     destination.value = view.destination ?? "";
     if (estimate) needed = neededBoxes(estimate);
-    careRoot.hidden =
-      card !== "children" ||
-      !(
-        s.filingUnit.dependents.length ||
-        currentCareDraft(s).rows.length ||
-        s.filingUnit.dependentCare ||
-        s.filingUnit.paScheduleDC
-      );
+    careRoot.hidden = card !== "children";
     if (card === "children") renderCare(s);
     renderCard(s, estimate);
     drawn();
@@ -917,7 +915,11 @@ export function topicEditor(
       if (el instanceof HTMLSelectElement) el.value = pending.get(f.id) ?? f.entry;
       else if (el instanceof HTMLInputElement) {
         // A default that is a sentence is the calculator's own reason, which the page says in its own words.
-        el.placeholder = f.id.startsWith("orWbfHours-") ? "Full time" : /[a-z]{3}/.test(f.effective) ? "" : f.effective;
+        el.placeholder = f.id.startsWith("orWbfHours-")
+          ? "Full time"
+          : /[a-z]{3}/.test(f.effective) && !/^(Estimated tax|Unavailable|Municipal service fee)/.test(f.effective)
+            ? ""
+            : f.effective;
         const raw = pending.get(f.id) ?? f.entry;
         const text =
           isMoney(f) || f.id === "annualMiles"

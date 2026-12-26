@@ -185,8 +185,8 @@ function careForm(
   section.className = "us-care-person";
   section.append(make("legend", `DC’s child care credit: child ${number}`));
   const title = caption(make("span", "About the child"), dcCareTip);
-  const origin = make("small", care ? "" : "Assumed");
-  origin.className = "us-origin";
+  const origin = make("small", care ? "User-entered" : "Assumed");
+  origin.className = care ? "us-origin sr-only" : "us-origin";
   origin.id = `${id}-origin`;
   title.append(origin);
   const grid = make("div");

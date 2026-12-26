@@ -53,10 +53,12 @@ try {
       const oversizedOnWrite = new URL(page.url()).hash.replace("adult-1", "!".repeat(20_000));
       assert.equal(await page.textContent("#us-home option:checked"), "California");
       assert.equal(await page.locator("#us-home option").count(), 51);
-      assert.equal(await page.textContent("#us-region"), "West · 2026 · USD");
-      const info = page.getByRole("button", { name: "About US tax estimates" });
+      await page.locator('#us-region-plot [data-region="west"] .is-home[data-state="US-CA"]').waitFor();
+      assert.equal(await page.textContent("#us-title"), "Tax across the US, 2026");
+      assert.match(await page.textContent("#us-home-total"), /^\$[\d,]+$/);
+      const info = page.getByRole("button", { name: "About these estimates" });
       const explanation = page.getByText(
-        "Estimates assume full-year residence and work in your home jurisdiction and one covered private-sector job per earner. We estimate state income tax paid before refundable credits, as with ordinary withholding. Arkansas uses tax after credits. In DC, enter your actual payment to change it. Your household is saved on this device. An unfinished entry stays in this browser tab until you close it or open another household.",
+        "We assume you live and work in one state all year, with one private-sector job per worker. We estimate state tax paid before refundable credits, as with ordinary withholding. Arkansas uses tax after credits. In DC you can enter the actual payment. Your household is saved on this device. Unfinished entries stay in this tab until you close it or open another household.",
         { exact: true },
       );
       assert.equal(await explanation.isVisible(), false);
@@ -65,7 +67,7 @@ try {
       assert.equal(await explanation.isVisible(), true);
       await info.press("Escape");
       assert.equal(await explanation.isVisible(), false);
-      await page.selectOption("#us-home", { label: "District of Columbia" });
+      await page.selectOption("#us-home", { label: "Washington, DC" });
       for (const anchor of ["#notes", "#unrelated-anchor", ""]) {
         await page.evaluate(anchor => {
           location.hash = anchor;
@@ -95,7 +97,9 @@ try {
         }, usHash),
       ]);
       assert.equal(await page.inputValue("#us-home"), "US-TX");
-      assert.equal(await page.textContent("#us-region"), "South Central · 2026 · USD");
+      await page.locator('#us-region-plot [data-region="south-central"] .is-home[data-state="US-TX"]').waitFor();
+      assert.equal(await page.textContent("#us-title"), "Tax across the US, 2026");
+      assert.match(await page.textContent("#us-home-total"), /^\$[\d,]+$/);
       assert.ok(!(await page.locator("#canada-view").isVisible()));
       await noOverflow();
       await page.evaluate(() => Object.defineProperty(navigator, "clipboard", { value: undefined }));
@@ -111,7 +115,10 @@ try {
       assert.deepEqual(saved.household, draft.household);
       assert.deepEqual(saved.filingUnit, draft.filingUnit);
       assert.equal(saved.homeOverrides, undefined);
-      assert.equal(await page.textContent("#us-region"), "Northeast · 2026 · USD");
+      await page.locator('#us-region-plot [data-region="northeast"] .is-home[data-state="US-NY"]').waitFor();
+      assert.equal(await page.textContent("#us-title"), "Tax across the US, 2026");
+      assert.equal(await page.textContent("#us-home-total"), "No total yet");
+      assert.match(await page.textContent("#us-needs"), /New York needs/);
       await toggle.focus();
       await toggle.press("Enter");
       await settle(page);

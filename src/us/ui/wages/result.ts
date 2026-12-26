@@ -5,8 +5,8 @@ import { $ } from "../../../ui/dom.ts";
 import { displayEfficiency } from "../../../ui/driving-units.ts";
 import type { UsScenario } from "../../contracts/household.ts";
 import type { Evidence, Jurisdiction, ResolvedInput } from "../../contracts/values.ts";
-import { fewTotals, taxTypes, usd, whyNone } from "../regions/chart.ts";
-import { assumedAnswer, labelOf, needOf, plain, plainNames } from "../topics/cards.ts";
+import { fewTotals, taxTypes, usd, whole, whyNone } from "../regions/chart.ts";
+import { assumedAnswer, labelOf, needOf, plain } from "../topics/cards.ts";
 import type { HalfBenefits } from "../topics/editor.ts";
 import type { TopicEstimate } from "../topics/estimate.ts";
 import { evidenceText } from "../topics/evidence.ts";
@@ -151,7 +151,7 @@ export function showTotals(
   line.replaceChildren();
   if (!away) line.textContent = "Tap any state to compare it.";
   if (!home || !other) return "";
-  const difference = Math.round(other.netTax) - Math.round(home.netTax);
+  const difference = whole(other.netTax) - whole(home.netTax);
   const [here, there] = [jurisdictionNames[home.jurisdiction], jurisdictionNames[other.jurisdiction]];
   if (Math.abs(difference) < 1) {
     line.textContent = `${there} and ${here} come out the same.`;
@@ -371,19 +371,22 @@ export function showAssumed(
     const main = answers.filter(answer => !quiet(answer));
     const rest = answers.filter(quiet);
     const heading = element("h3", name);
-    list.append(heading);
-    group(list, main);
-    let parent = list;
+    const section = element("section");
+    section.dataset.state = name;
+    section.append(heading);
+    list.append(section);
+    group(section, main);
+    let parent: HTMLElement = section;
     if (count > 8 && rest.length) {
       const details = element("details");
       const text = `${name} · ${rest.length} more ${rest.length === 1 ? "answer" : "answers"}`;
       details.open = expanded.has(text);
       details.append(element("summary", text));
-      list.append(details);
+      section.append(details);
       parent = details;
     }
     together(parent, rest, rest.some(answer => answer.value === "No") ? "“No” or $0" : "$0");
-    if (note) list.append(element("p", note, "us-note"));
+    if (note) section.append(element("p", note, "us-note"));
   }
   root.hidden = !count;
   $("us-assumed-title").textContent = `Based on ${count} assumed ${count === 1 ? "answer" : "answers"}`;
@@ -408,7 +411,19 @@ export function showBreakdown(root: HTMLElement, results: Results) {
   const complete = columns.filter(state => state.status === "complete");
   root.append(element("h2", "Where the tax goes"));
   for (const state of columns) if (state.status !== "complete") root.append(element("p", whyNone(state), "us-note"));
-  if (!complete.length) return;
+  function sources() {
+    for (const [state, column] of [
+      [scenario.home, estimate.home],
+      [away, estimate.destination],
+    ] as const)
+      if (state && column.status === "available") {
+        const details = ratesAndSources(state, column, estimate.sources);
+        details.id = state === scenario.home ? "us-local-home" : "us-local-away";
+        details.open = opened.has(details.id);
+        root.append(details);
+      }
+  }
+  if (!complete.length) return sources();
 
   const bars = element("div", undefined, "us-split");
   const most = Math.max(1, ...complete.map(state => state.grossTax));
@@ -446,7 +461,7 @@ export function showBreakdown(root: HTMLElement, results: Results) {
     th.append(label);
     tr.append(th, ...amounts.map(amount => element("td", usd(amount), "r")));
     if (amounts.length === 2) {
-      const difference = Math.round(amounts[1]) - Math.round(amounts[0]);
+      const difference = whole(amounts[1]) - whole(amounts[0]);
       tr.append(
         element(
           "td",
@@ -483,16 +498,7 @@ export function showBreakdown(root: HTMLElement, results: Results) {
     );
   if (scenario.tenure === "renter")
     root.append(element("p", "Your landlord pays the property tax, so it isn’t shown as yours.", "us-note"));
-  for (const [state, column] of [
-    [scenario.home, estimate.home],
-    [away, estimate.destination],
-  ] as const)
-    if (state && column.status === "available") {
-      const details = ratesAndSources(state, column, estimate.sources);
-      details.id = state === scenario.home ? "us-local-home" : "us-local-away";
-      details.open = opened.has(details.id);
-      root.append(details);
-    }
+  sources();
 }
 
 const cents = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
@@ -519,7 +525,7 @@ function termWithSource(
     const source = evidence
       ? evidenceText(calculation ? { ...evidence, derivation: undefined } : evidence, sources)
       : "";
-    tip.dataset.tip = plainNames(plain([calculation, source].filter(Boolean).join(" ")));
+    tip.dataset.tip = [calculation, source].filter(Boolean).join(" ");
     if (tip.dataset.tip) term.append(" ", tip);
   }
   return term;
@@ -530,6 +536,10 @@ function ratesAndSources(state: Jurisdiction, estimate: Column, sources: Record<
   const details = element("details", undefined, "us-sources");
   details.append(element("summary", `Local rates and sources: ${jurisdictionNames[state]}`));
   const { tax, assumedAnswers: answers } = estimate;
+  if (tax.status === "incomplete") {
+    details.append(element("p", `Known yearly tax subtotal: ${usd(tax.knownTaxSubtotal)}`));
+    for (const gap of tax.gaps) details.append(element("p", plain(gap.reason)));
+  }
   const lines = element("dl");
   for (const [id, label, key] of [
     ["sales", "Sales tax", "combinedSalesPercent"],
