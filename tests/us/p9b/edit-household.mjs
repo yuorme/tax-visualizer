@@ -16,6 +16,7 @@ import {
   more,
   removeChild,
   settled,
+  visibleTotal,
 } from "../../e2e/helpers/finish-edits.mjs";
 import { settle } from "../../e2e/page.mjs";
 
@@ -159,14 +160,14 @@ async function dependentCredits(page, open, draft) {
   await open(joint);
   await addChild(page).click();
   await age(4);
-  await page.locator("#us-results:not([data-busy]) #us-home-total:not(:empty)").waitFor();
+  await visibleTotal(page);
   assert.match(
     await page.textContent('#us-assumed-list section[data-state="Massachusetts"]'),
     /home upkeep.*not covered.*Yes/,
   );
   await page.selectOption("#us-home", "US-TX");
   await page.selectOption("#us-destination", "US-MA");
-  await page.locator("#us-results:not([data-busy]) #us-away-total:not(:empty)").waitFor();
+  await visibleTotal(page, awayTotal);
   assert.match(
     await page.textContent('#us-assumed-list section[data-state="Massachusetts"]'),
     /home upkeep.*not covered.*Yes/,
@@ -1038,7 +1039,7 @@ try {
       assert.equal(draft().filingUnit.meCareProviderExpenses, undefined);
       await open({ ...me, home: "US-MD" });
       await card(page, "children");
-      await page.locator("#us-results:not([data-busy]) #us-home-total:not(:empty)").waitFor();
+      await visibleTotal(page);
       assert.equal(await star.count(), 0);
       await page.selectOption("#us-destination", "US-ME");
       await assumed("$15,099", regularCare, awayTotal);
@@ -1173,7 +1174,7 @@ try {
       // NH comparison column exposes the same inputs and hides them when another destination is chosen.
       await open({ ...nh, home: "US-MA" });
       await card(page, "home");
-      await page.locator("#us-results:not([data-busy]) #us-home-total:not(:empty)").waitFor();
+      await visibleTotal(page);
       assert.equal(await nhTown.count(), 0);
       await page.selectOption("#us-destination", "US-NH");
       // MA defaults change the property and gas amounts. Manchester then pays $215.62 (p1053).
@@ -1213,7 +1214,7 @@ try {
           [pension]: portion ? 0 : "ordinary",
         });
         await open(senior);
-        await page.locator("#us-results:not([data-busy]) #us-home-total:not(:empty)").waitFor();
+        await visibleTotal(page);
         await card(page, "retirement");
         await more(page);
         if (portion) {
@@ -1228,7 +1229,7 @@ try {
         );
         await fits();
         await page.reload();
-        await page.locator("#us-results:not([data-busy]) #us-home-total:not(:empty)").waitFor();
+        await visibleTotal(page);
         assert.equal(draft().filingUnit.adults[0][pension], kind);
         await fits();
       }
