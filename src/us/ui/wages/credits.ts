@@ -12,21 +12,27 @@ type Facts = Pick<
   | "providedOverHalfOwnSupport"
 >;
 
-/** Ordinary dependent assumptions only. The engine separately checks SSNs when counting children for federal EITC. */
+export function usesChildDefaults(d: Facts) {
+  return (
+    Number.isSafeInteger(d.age) &&
+    d.age >= 0 &&
+    d.relationship === "child" &&
+    d.eligibleSsn &&
+    !d.permanentlyDisabled &&
+    (d.age === 0 || d.monthsInHome > limits.monthsAtHomeOver)
+  );
+}
+
+/** Outside the ordinary case the three untouched boxes stay unchecked. */
 export function usualCredits(d: Facts, filerAges: readonly number[]) {
-  const known = Number.isSafeInteger(d.age) && d.age >= 0;
-  const resident = d.age === 0 || d.monthsInHome > limits.monthsAtHomeOver;
-  const child = known && resident && d.relationship !== "other";
-  const younger =
-    (d.relationship !== "sibling" && d.relationship !== "descendant") || filerAges.some(age => d.age < age);
-  const claimed = known && !d.providedOverHalfOwnSupport;
-  const ctc = claimed && child && d.eligibleSsn && d.age < limits.childTaxCreditAgeUnder;
+  const child = usesChildDefaults(d);
+  const claimed = child && !d.providedOverHalfOwnSupport;
   return {
-    childTaxCreditQualifyingChild: ctc,
-    otherDependentCreditEligible: claimed && !ctc,
+    childTaxCreditQualifyingChild: claimed && d.age < limits.childTaxCreditAgeUnder,
+    otherDependentCreditEligible: claimed && d.age >= limits.childTaxCreditAgeUnder,
     eitcQualifyingChild:
       child &&
-      (d.permanentlyDisabled ||
-        (younger && d.age < (d.fullTimeStudent ? limits.studentAgeUnder : limits.earnedIncomeAgeUnder))),
+      filerAges.some(age => d.age < age) &&
+      d.age < (d.fullTimeStudent ? limits.studentAgeUnder : limits.earnedIncomeAgeUnder),
   };
 }

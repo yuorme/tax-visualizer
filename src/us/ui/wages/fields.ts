@@ -152,7 +152,7 @@ function dependentRow(row: HTMLElement, n: number) {
   row.innerHTML = `<legend>Dependent ${n}</legend>
     ${numberField(`dependent-age-${n}`, "Age at year end", maximumEditorAge)}
     <div class="lbl-row">Credit eligibility <button type="button" class="info" aria-label="About dependent credit eligibility"
-      data-tip="Default answers follow the ages and eligibility details you enter. We assume you claim this dependent and a newborn lived with you since birth. Check special cases such as shared custody. If you change a box, we keep your answer.">i</button></div>
+      data-tip="Default answers follow the age of your own child with an eligible SSN who is not permanently disabled and lived with you over half the year or was born this year. We assume residence since birth. For other cases, check each credit that applies. If you change a box, we keep your answer.">i</button></div>
     ${checks(creditFacts)}
     <details><summary>Relationship and eligibility details</summary><div class="us-pair">
       ${field(`relationship-${n}`, "Relationship", `<select CONTROL>${options.join("")}</select>`)}

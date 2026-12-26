@@ -12,8 +12,9 @@ import { newPersonId, peopleIn, personGroup, type Roster, removePeople, resizeRo
 import { regionChart, regionLabel, regionOf } from "../regions/chart.ts";
 import { careAgeProblem, careDraftFromScenario } from "../topics/care.ts";
 import { topicEditor } from "../topics/editor.ts";
-import type { EstimateRequest, TopicEstimate } from "../topics/estimate.ts";
+import type { TopicEstimate } from "../topics/estimate.ts";
 import type { Region, TopicView } from "../topics/view.ts";
+import { usesChildDefaults } from "./credits.ts";
 import { acceptDraft, openedScenario, sameLink, type WageDraft } from "./draft.ts";
 import {
   type Entry,
@@ -32,6 +33,7 @@ import {
 import { showEstimate } from "./result.ts";
 import { keepUnfinished, readUnfinished, type Unfinished } from "./unfinished.ts";
 import css from "./wages.css" with { type: "text" };
+import type { WageRequest } from "./worker.ts";
 
 function info(name: string, text: string) {
   return `<button type="button" class="info" aria-label="${name}" data-tip="${text}">i</button>`;
@@ -40,6 +42,7 @@ function info(name: string, text: string) {
 function creditAssumptions(panel: HTMLElement, scenario: UsScenario, defaults: readonly string[]) {
   const line = document.createElement("p");
   for (const [i, dependent] of scenario.filingUnit.dependents.entries()) {
+    if (!usesChildDefaults(dependent)) continue;
     const n = i + 1;
     const links = [];
     for (const [key, label] of [
@@ -99,7 +102,7 @@ export function wageEditor(
   for (const code of jurisdictionSchema.options) home.add(new Option(jurisdictionNames[code], code));
   const results = $("us-estimate");
   const copy = $<HTMLButtonElement>("copy-link");
-  const calculator = new CalculationClient<EstimateRequest, TopicEstimate>(workerSource);
+  const calculator = new CalculationClient<WageRequest, TopicEstimate>(workerSource);
   const boxes = textBoxes(root, [form, $("us-topics")], box => (box.form === form ? () => enter(box) : undefined));
   const guard = editGuard([form, $("us-topics"), $("us-region-chart"), qs(root, ".us-destination")], undo, group =>
     topics.showCareAge(group),
@@ -184,6 +187,33 @@ export function wageEditor(
     );
   }
 
+  function showColumn(
+    panel: HTMLElement,
+    column: TopicEstimate["home"],
+    place: UsScenario["home"],
+    scenario: UsScenario,
+    answer: TopicEstimate,
+  ) {
+    showEstimate(panel, column, jurisdictionNames[place], answer.sources);
+    creditAssumptions(panel, scenario, finished?.defaults ?? []);
+    if (column.status !== "available") return;
+    for (const { control, label } of column.assumedAnswers) {
+      if (!["ksFederalEitcReceived", "wiAdditionalHomesteadIncome", "wiRentIncludesHeat"].includes(control)) continue;
+      const link = document.createElement("button");
+      link.type = "button";
+      link.className = "linkbtn";
+      link.textContent = `Edit ${label}`;
+      link.onclick = () => {
+        if (unfinished) return;
+        topics.view.topic = "Home";
+        if (!topics.view.advanced.includes("Home")) topics.view.advanced.push("Home");
+        update();
+        $(`us-topic-${control}`).focus();
+      };
+      panel.querySelector(".us-total")?.after(link);
+    }
+  }
+
   async function calculate(scenario: UsScenario, region: Region, current: number) {
     noteFocus();
     shown = undefined;
@@ -193,17 +223,21 @@ export function wageEditor(
       const { destination } = topics.view;
       const comparison = $("us-comparison");
       comparison.replaceChildren();
-      const answer = await calculator.calculate({ scenario, destination, chartMembers: regions[region] });
+      const defaults = finished?.defaults ?? [];
+      const assumedChild = scenario.filingUnit.dependents.some(
+        (d, i) =>
+          (d.childTaxCreditQualifyingChild && defaults.includes(`childTaxCreditQualifyingChild-${i + 1}`)) ||
+          (d.otherDependentCreditEligible && defaults.includes(`otherDependentCreditEligible-${i + 1}`)),
+      );
+      const answer = await calculator.calculate({ scenario, destination, chartMembers: regions[region], assumedChild });
       await boxes.landed();
       if (answer && current === generation) {
         shown = answer;
         chart.render(answer.chart, scenario.home, destination);
         topics.render(scenario, answer);
-        showEstimate(results, answer.home, jurisdictionNames[scenario.home], answer.sources);
-        creditAssumptions(results, scenario, finished?.defaults ?? []);
+        showColumn(results, answer.home, scenario.home, scenario, answer);
         if (destination) {
-          showEstimate(comparison, answer.destination, jurisdictionNames[destination], answer.sources);
-          creditAssumptions(comparison, scenario, finished?.defaults ?? []);
+          showColumn(comparison, answer.destination, destination, scenario, answer);
           const heading = document.createElement("h2");
           heading.textContent = jurisdictionNames[destination];
           comparison.prepend(heading);

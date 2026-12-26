@@ -155,15 +155,17 @@ function modelOf(s, kind) {
 // Schedule 8812 lines 4 and 6 and Publication 596 Rule 8. This model adds only
 // children, siblings and descendants. Linked and clicked answers take priority.
 function expectedCredits(kid, adults) {
-  const known = Number.isInteger(kid.age);
-  const resident = known && (kid.age === 0 || kid.months >= 7);
-  const younger = kid.relationship === "child" || adults.some(a => a.age > kid.age);
+  const covered =
+    Number.isInteger(kid.age) &&
+    kid.relationship === "child" &&
+    kid.eligibleSsn &&
+    !kid.permanentlyDisabled &&
+    (kid.age === 0 || kid.months >= 7);
   const young = kid.age <= 18 || (kid.fullTimeStudent && kid.age <= 23);
-  const ctc = resident && kid.age <= 16 && kid.eligibleSsn;
   return {
-    childTaxCreditQualifyingChild: ctc,
-    otherDependentCreditEligible: known && !ctc,
-    eitcQualifyingChild: resident && (kid.permanentlyDisabled || (younger && young)),
+    childTaxCreditQualifyingChild: covered && kid.age <= 16,
+    otherDependentCreditEligible: covered && kid.age >= 17,
+    eitcQualifyingChild: covered && young && adults.some(a => a.age > kid.age),
     ...kid,
   };
 }

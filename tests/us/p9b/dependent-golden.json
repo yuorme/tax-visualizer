@@ -1,12 +1,9 @@
 {
-  "fiveMonthsTexas": 26315,
   "newbornFederal": -5946,
-  "studentTexas": { "neitherOlder": 2295, "oneOlder": -2132 },
-  "arkansasItin": 335,
-  "arkansasWithSsn": 306,
-  "massachusettsRelease": 440,
-  "alabamaParent": 753,
   "mississippiSingle": 208,
   "mississippiNewborn": 84,
-  "kansasRefund": 105
+  "massachusettsUpkeep": 440,
+  "kansasRefund": 105,
+  "wisconsinReceipts": 20,
+  "wisconsinSeparateHeat": 20
 }

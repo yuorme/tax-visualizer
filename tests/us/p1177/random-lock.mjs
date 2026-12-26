@@ -32,17 +32,19 @@ const newAdult = () => ({ wages: "", age: "", ssn: true });
 const newKid = () => ({ age: "", months: "12", eligibleSsn: true });
 const linkedKid = () => ({ ...newKid(), otherDependentCreditEligible: false });
 // Only direct children, no students or disability. Schedule 8812 and Publication 596 Rule 8.
-function answers(kid) {
+function answers(kid, adults) {
   const age = whole(kid.age, 120) ? Number(kid.age) : NaN;
   const home = age === 0 || (whole(kid.months, 12) && Number(kid.months) >= 7);
-  const ctc = home && age <= 16 && kid.eligibleSsn;
+  const covered = home && kid.eligibleSsn;
   return {
-    childTaxCreditQualifyingChild: ctc,
-    otherDependentCreditEligible: Number.isInteger(age) && !ctc,
-    eitcQualifyingChild: home && age <= 18,
+    childTaxCreditQualifyingChild: covered && age <= 16,
+    otherDependentCreditEligible: covered && age >= 17,
+    eitcQualifyingChild: covered && age <= 18 && adults.some(a => Number(a.age) > age),
     ...kid,
   };
 }
+
+const answered = h => h.kids.map(kid => answers(kid, h.adults));
 
 /** Every household's answers are kept as the text of their boxes. */
 const kinds = {
@@ -163,7 +165,7 @@ function address(h) {
           socialSecurityBenefits: { gross: Number(h.benefits.gross), taxable: Number(h.benefits.taxable) },
         }),
       })),
-      dependents: h.kids.map(answers).map(({ id, age, months, ...kid }) => ({
+      dependents: answered(h).map(({ id, age, months, ...kid }) => ({
         id,
         age: Number(age),
         monthsInHome: Number(months),
@@ -379,23 +381,15 @@ function controls(m) {
   work.kids.forEach((kid, i) => {
     const n = i + 1;
     const mine = part => (kid.id ? `${part} ${kid.id}` : "people");
-    add(
-      `dependent-age-${n}`,
-      "number",
-      mine("ages"),
-      kid.age,
-      ["0", "2", "3", "4", "8", "12", "13"],
-      v => (kid.age = v),
-      {
-        max: 120,
-      },
-    );
+    const ages = ["0", "2", "3", "4", "8", "12", "13"];
+    add(`dependent-age-${n}`, "number", mine("ages"), kid.age, ages, v => (kid.age = v), { max: 120 });
     add(`months-${n}`, "number", mine("months"), kid.months, ["5", "6", "7", "11", "13"], v => (kid.months = v), {
       max: 12,
       section: n,
     });
     add(`eligibleSsn-${n}`, "check", mine("ssn"), kid.eligibleSsn, [], v => (kid.eligibleSsn = v), { section: n });
-    for (const flag of flags) add(`${flag}-${n}`, "check", mine(flag), answers(kid)[flag], [], v => (kid[flag] = v));
+    for (const flag of flags)
+      add(`${flag}-${n}`, "check", mine(flag), answers(kid, work.adults)[flag], [], v => (kid[flag] = v));
     if (work.home === "US-NE" && kid.id)
       add(
         `topic-neCertified-${n}`,
@@ -478,13 +472,8 @@ function controls(m) {
       });
   }
   if (work.home === "US-DC" && work.schedules)
-    m.done.kids.map(answers).forEach(({ id, age, childTaxCreditQualifyingChild, otherDependentCreditEligible }, i) => {
-      if (
-        Number(age) > 3 ||
-        !(childTaxCreditQualifyingChild || otherDependentCreditEligible) ||
-        !work.kids.some(kid => kid.id === id)
-      )
-        return;
+    answered(m.done).forEach(({ id, age, childTaxCreditQualifyingChild }, i) => {
+      if (Number(age) > 3 || !childTaxCreditQualifyingChild || !work.kids.some(kid => kid.id === id)) return;
       const blank = { birth: "", subsidy: "", claimant: "", mode: "" };
       const saved = work.schedules[id] ?? blank;
       const text = work.schedule?.id === id ? work.schedule.text : saved;

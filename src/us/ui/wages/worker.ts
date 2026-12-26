@@ -8,6 +8,8 @@ import { type PairRequest, pairEstimate } from "../pair/estimate.ts";
 import type { EstimateRequest } from "../topics/estimate.ts";
 import { wageComparison } from "./estimate.ts";
 
+export type WageRequest = EstimateRequest & { assumedChild: boolean };
+
 /** The US script carries one compressed copy of the validated year. Only its worker expands it. */
 export function serveUs() {
   const bytes = Uint8Array.from(atob(encoded), char => char.charCodeAt(0));
@@ -15,7 +17,9 @@ export function serveUs() {
   const year: Promise<UsYearData> = new Response(stream).json();
   const wageYear = year.then(forWageEditor);
   // P12's California–province pair shares this worker and its one copy of the US year.
-  serveCalculations(async (request: EstimateRequest | PairRequest) =>
-    "pair" in request ? pairEstimate(request, await year, fx) : wageComparison(request, await wageYear, withheld),
+  serveCalculations(async (request: WageRequest | PairRequest) =>
+    "pair" in request
+      ? pairEstimate(request, await year, fx)
+      : wageComparison(request, await (request.assumedChild ? wageYear : year), withheld),
   );
 }

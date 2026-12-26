@@ -1,7 +1,6 @@
 import kyItemized from "../../../../../../../data/us/2026/south-central/ky-itemized.json" with { type: "json" };
 import type { FilingUnit } from "../../../../../contracts/household.ts";
 import type { StateFilingStatus } from "../../../../../contracts/values.ts";
-import { assumeStateFilingStatus } from "../../../../household/dependent-answers.ts";
 import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
 import { arkansasLowIncomeTax } from "../../../schedules/arkansas.ts";
 import { ScheduleGap } from "../../../schedules/parameters.ts";
@@ -75,7 +74,6 @@ function arkansasStatus(unit: FilingUnit) {
   const { filingStatus, dependents } = unit;
   if (filingStatus !== "single" && filingStatus !== "head-of-household") return filingStatus;
   if (!dependents.length) return filingStatus;
-  if (assumeStateFilingStatus in unit) return filingStatus;
 
   if (dependents.some(arkansasResidentQualifier)) {
     if (filingStatus === "head-of-household") return filingStatus;

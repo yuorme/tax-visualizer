@@ -28,35 +28,31 @@ test("ordinary dependent answers at each year-end age boundary", () => {
     assert.deepEqual(ordinary({ ...child, age, fullTimeStudent: true }), answers(false, true, true));
   }
   assert.deepEqual(ordinary({ ...child, age: 24, fullTimeStudent: true }), answers(false, true, false));
-  assert.deepEqual(ordinary({ ...child, age: 24, permanentlyDisabled: true }), answers(false, true, true));
+  assert.deepEqual(ordinary({ ...child, age: 24, permanentlyDisabled: true }), answers(false, false, false));
   assert.deepEqual(ordinary({ ...child, age: NaN }), answers(false, false, false));
 });
 
 test("relationship, months, SSN and support are separate facts", () => {
-  for (const relationship of ["stepchild", "foster-child", "sibling", "descendant"] as const)
-    assert.deepEqual(ordinary({ ...child, relationship }), answers(true, false, true));
-  assert.deepEqual(ordinary({ ...child, relationship: "other" }), answers(false, true, false));
-  const parent = { ...child, relationship: "other", age: 68, permanentlyDisabled: true } as const;
-  assert.deepEqual(ordinary(parent), answers(false, true, false));
+  const none = answers(false, false, false);
+  for (const relationship of ["stepchild", "foster-child", "sibling", "descendant", "other"] as const)
+    assert.deepEqual(ordinary({ ...child, relationship }), none);
   for (const monthsInHome of [0, 5, 6]) {
-    assert.deepEqual(ordinary({ ...child, monthsInHome }), answers(false, true, false));
+    assert.deepEqual(ordinary({ ...child, monthsInHome }), none);
     assert.deepEqual(ordinary({ ...child, monthsInHome, age: 0 }), answers(true, false, true));
   }
   assert.deepEqual(ordinary({ ...child, monthsInHome: 7 }), answers(true, false, true));
-  assert.deepEqual(ordinary({ ...child, eligibleSsn: false }), answers(false, true, true));
+  assert.deepEqual(ordinary({ ...child, eligibleSsn: false }), none);
+  assert.deepEqual(ordinary({ ...child, permanentlyDisabled: true }), none);
   assert.deepEqual(ordinary({ ...child, providedOverHalfOwnSupport: true }), answers(false, false, true));
 });
 
-test("a sibling or descendant must be younger than at least one filer unless disabled", () => {
-  for (const relationship of ["sibling", "descendant"] as const) {
-    const student = { ...child, age: 23, relationship, fullTimeStudent: true };
-    for (const ages of [[21], [21, 21], [23, 21]]) {
-      assert.deepEqual(usualCredits(student, ages), answers(false, true, false));
-      assert.deepEqual(usualCredits({ ...student, permanentlyDisabled: true }, ages), answers(false, true, true));
-    }
-    for (const ages of [[25], [25, 21], [21, 25]])
-      assert.deepEqual(usualCredits(student, ages), answers(false, true, true));
-  }
+test("an EITC child must be younger than at least one filer", () => {
+  const student = { ...child, age: 23, fullTimeStudent: true };
+  for (const ages of [[21], [21, 21], [23, 21]])
+    assert.deepEqual(usualCredits(student, ages), answers(false, true, false));
+  for (const ages of [[25], [25, 21], [21, 25]])
+    assert.deepEqual(usualCredits(student, ages), answers(false, true, true));
+  assert.deepEqual(usualCredits({ ...child, age: 18 }, [18]), answers(false, true, false));
 });
 
 test("old false answers change only for the named defaults, including during a refused age edit", () => {

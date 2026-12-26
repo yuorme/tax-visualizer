@@ -11,49 +11,54 @@ import golden from "./dependent-golden.json" with { type: "json" };
 
 // See p1230.md for the independent returns. Exercise each state on both sides of the comparison.
 const data = forWageEditor(loadYear(2026));
-function family(status: FilingUnit["filingStatus"], wages: number, facts: Partial<FilingUnit["dependents"][number]>) {
+function family(status: FilingUnit["filingStatus"], wages: number[], ages: number[]) {
   const s = startingDraft().scenario;
   s.tenure = "renter";
   s.household = { annualTaxableSpending: 0, annualMiles: 0, monthlyQualifyingRent: 0 };
   const unit = s.filingUnit;
   unit.filingStatus = status;
-  const count = status === "married-filing-jointly" ? 2 : 1;
-  unit.adults = Array.from({ length: count }, (_, i) => ({
+  unit.adults = wages.map((grossAnnualWages, i) => ({
     id: `adult-${i + 1}`,
     age: 35,
     eligibleSsn: true,
-    grossAnnualWages: wages / count,
+    grossAnnualWages,
     annualHealthPremium: 0,
   }));
-  unit.dependents = [
-    {
-      id: "dependent-1",
-      age: 3,
-      eligibleSsn: true,
-      monthsInHome: 12,
-      relationship: "child",
-      fullTimeStudent: false,
-      permanentlyDisabled: false,
-      childTaxCreditQualifyingChild: false,
-      otherDependentCreditEligible: false,
-      eitcQualifyingChild: false,
-      ...facts,
-    },
-  ];
+  unit.dependents = ages.map((age, i) => ({
+    id: `dependent-${i + 1}`,
+    age,
+    eligibleSsn: true,
+    monthsInHome: 12,
+    relationship: "child",
+    fullTimeStudent: false,
+    permanentlyDisabled: false,
+    childTaxCreditQualifyingChild: false,
+    otherDependentCreditEligible: false,
+    eitcQualifyingChild: false,
+  }));
   return s;
 }
 
-function price(s: UsScenario, state: UsScenario["home"], away: boolean) {
+function readClaims(s: UsScenario) {
   const unit = s.filingUnit;
   const roster = rosterOf(unit);
   const saved = savedEntries(s);
-  const defaults = new Set([
-    "childTaxCreditQualifyingChild-1",
-    "otherDependentCreditEligible-1",
-    "eitcQualifyingChild-1",
-  ]);
-  const entries = withCreditDefaults(k => saved[k], defaults, roster, unit);
-  const scenario = { ...s, filingUnit: readFilingUnit(unit, entries, roster), home: away ? ("US-CA" as const) : state };
+  const defaults = new Set(
+    unit.dependents.flatMap((_, i) =>
+      ["childTaxCreditQualifyingChild", "otherDependentCreditEligible", "eitcQualifyingChild"].map(
+        k => `${k}-${i + 1}`,
+      ),
+    ),
+  );
+  return readFilingUnit(
+    unit,
+    withCreditDefaults(k => saved[k], defaults, roster, unit),
+    roster,
+  );
+}
+
+function price(s: UsScenario, state: UsScenario["home"], away: boolean) {
+  const scenario = { ...s, filingUnit: readClaims(s), home: away ? ("US-CA" as const) : state };
   const result = wageComparison({ scenario, destination: away ? state : "US-CA" }, data);
   const column = away ? result.destination : result.home;
   assert.equal(column.status, "available");
@@ -65,70 +70,98 @@ function price(s: UsScenario, state: UsScenario["home"], away: boolean) {
 
 for (const away of [false, true]) {
   const side = away ? "away" : "home";
-  test(`federal residence and both filer ages, ${side}`, () => {
-    const couple = family("married-filing-jointly", 150000, { monthsInHome: 5 });
-    assert.equal(price(couple, "US-TX", away).total, golden.fiveMonthsTexas);
-    const newborn = family("head-of-household", 25000, { age: 0, monthsInHome: 5 });
-    assert.equal(price(newborn, "US-TX", away).federal, golden.newbornFederal);
-    assert.equal(price(newborn, "US-MS", away).state, golden.mississippiNewborn);
-    assert.equal(price(newborn, "US-AR", away).assumed("home since birth"), "Yes");
-    const student = family("married-filing-jointly", 30000, {
-      relationship: "sibling",
-      age: 23,
-      fullTimeStudent: true,
-    });
-    for (const [first, second] of [
-      [21, 21],
-      [25, 21],
-      [21, 25],
-    ]) {
-      student.filingUnit.adults[0].age = first;
-      student.filingUnit.adults[1].age = second;
-      assert.equal(
-        price(student, "US-TX", away).total,
-        golden.studentTexas[first === second ? "neitherOlder" : "oneOlder"],
-      );
+  test(`Mississippi single and newborn head, ${side}`, () => {
+    const single = price(family("single", [25000], [3]), "US-MS", away);
+    assert.equal(single.state, golden.mississippiSingle);
+    assert.equal(single.assumed("separate state choice is not covered"), "Single");
+    const s = family("head-of-household", [25000], [0]);
+    s.filingUnit.dependents[0].monthsInHome = 4;
+    const newborn = price(s, "US-MS", away);
+    assert.equal(newborn.federal, golden.newbornFederal);
+    assert.equal(newborn.state, golden.mississippiNewborn);
+    assert.equal(newborn.assumed("other newborn living arrangements are not covered"), "Yes");
+  });
+
+  test(`Massachusetts subsidized home upkeep, ${side}`, () => {
+    const s = family("married-filing-jointly", [21000, 12000], [4]);
+    s.housingSubsidyStatus = "subsidized";
+    const ma = () => price(s, "US-MA", away);
+    const assumed = ma();
+    assert.equal(assumed.assumed("other cost splits are not covered"), "Yes");
+    assert.equal(s.filingUnit.maForm1, undefined);
+    s.filingUnit.maForm1 = { paidOverHalfHomeUpkeep: true };
+    assert.equal(ma().total, assumed.total);
+    assert.equal(ma().assumed("upkeep"), undefined);
+    s.filingUnit.maForm1.paidOverHalfHomeUpkeep = false;
+    assert.equal(ma().total - assumed.total, golden.massachusettsUpkeep);
+    assert.equal(ma().assumed("upkeep"), undefined);
+  });
+
+  test(`Kansas and Wisconsin owner receipts, ${side}`, () => {
+    const s = family("single", [25000], [4]);
+    s.tenure = "owner";
+    s.household = { annualTaxableSpending: 0, annualMiles: 0, homeValue: 200000 };
+    for (const [state, key, label, amount] of [
+      ["US-KS", "ksFederalEitcReceived", "Kansas", golden.kansasRefund],
+      ["US-WI", "wiAdditionalHomesteadIncome", "Wisconsin", golden.wisconsinReceipts],
+    ] as const) {
+      const estimate = () => price(s, state, away);
+      const blank = estimate();
+      assert.equal(blank.assumed(label), "$0");
+      s.filingUnit[key] = 0;
+      assert.equal(estimate().assumed(label), undefined);
+      assert.equal(estimate().total, blank.total);
+      s.filingUnit[key] = 20000;
+      assert.equal(estimate().total - blank.total, amount);
     }
   });
 
-  test(`Arkansas identification and Massachusetts release, ${side}`, () => {
-    const s = family("head-of-household", 25000, { eligibleSsn: false });
-    const ar = price(s, "US-AR", away);
-    assert.equal(ar.state, golden.arkansasItin);
-    assert.equal(ar.federal, 0);
-    assert.ok(ar.assumed("line 7B"));
-    s.filingUnit.dependents[0].eligibleSsn = true;
-    assert.equal(price(s, "US-AR", away).state, golden.arkansasWithSsn);
-    assert.equal(price(s, "US-AR", away).assumed("line 7B"), undefined);
-    const couple = family("married-filing-jointly", 150000, { monthsInHome: 5 });
-    const ma = price(couple, "US-MA", away);
-    assert.equal(ma.assumed("signed dependency release"), "No");
-    assert.equal(couple.filingUnit.maForm1, undefined);
-    couple.filingUnit.maForm1 = { people: { "dependent-1": { dependency: "signed-release" } } };
-    const released = price(couple, "US-MA", away);
-    assert.equal(released.assumed("signed dependency release"), undefined);
-    assert.equal(ma.total - released.total, golden.massachusettsRelease);
+  test(`Wisconsin renter heat, ${side}`, () => {
+    const s = family("married-filing-jointly", [12500, 12500], [4]);
+    s.household.monthlyQualifyingRent = 500;
+    const wi = () => price(s, "US-WI", away);
+    const blank = wi();
+    assert.equal(blank.assumed("includes heat"), "Yes");
+    s.filingUnit.wiRentIncludesHeat = false;
+    assert.equal(wi().assumed("includes heat"), undefined);
+    assert.equal(blank.total - wi().total, golden.wisconsinSeparateHeat);
   });
+}
 
-  test(`new dependent claims preserve parent, single and owner returns, ${side}`, () => {
-    const parent = family("head-of-household", 25000, { relationship: "other", age: 70 });
-    assert.equal(price(parent, "US-AL", away).state, golden.alabamaParent);
-    assert.equal(price(parent, "US-AR", away).assumed("filing status"), "Head of household");
-    const resident = price(parent, "US-MA", away);
-    parent.filingUnit.dependents[0].monthsInHome = 0;
-    const absent = price(parent, "US-MA", away);
-    assert.equal(absent.assumed("year-end residence"), "Away");
-    assert.equal(absent.total - resident.total, golden.massachusettsRelease);
-    const single = family("single", 25000, {});
-    assert.equal(price(single, "US-MS", away).state, golden.mississippiSingle);
-    assert.equal(price(single, "US-AR", away).assumed("filing status"), "Single");
-    single.tenure = "owner";
-    single.household = { annualTaxableSpending: 0, annualMiles: 0, homeValue: 200000 };
-    const ks = price(single, "US-KS", away);
-    assert.equal(ks.assumed("Kansas"), "$0");
-    single.filingUnit.ksFederalEitcReceived = 20000;
-    const entered = price(single, "US-KS", away);
-    assert.equal(entered.assumed("Kansas"), undefined);
-    assert.equal(entered.total - ks.total, golden.kansasRefund);
+// Independent 2026 federal calculations and California exemption amounts in p1230.md.
+for (const { wages, ages, ctc, actc, eitc, federal } of [
+  { wages: [60000, 40000], ages: [4, 8], ctc: 4400, actc: 0, eitc: 0, federal: 3243 },
+  { wages: [60000, 40000], ages: [16, 17], ctc: 2700, actc: 0, eitc: 0, federal: 4943 },
+  { wages: [10000, 10000], ages: [8], ctc: 0, actc: 1700, eitc: 4427, federal: -6127 },
+]) {
+  test(`joint renters with children aged ${ages.join(" and ")} at home and compared`, () => {
+    const scenario = family("married-filing-jointly", wages, ages);
+    if (ages[0] === 4) {
+      const before = wageComparison({ scenario, destination: "US-TX" }, data);
+      for (const side of [before.home, before.destination]) {
+        assert.equal(side.status, "available");
+        assert.equal(side.tax.lines.find(l => l.id === "federal-income")?.amount, 7643);
+      }
+    }
+    scenario.filingUnit = readClaims(scenario);
+    for (const home of ["US-CA", "US-TX"] as const) {
+      scenario.home = home;
+      const destination = home === "US-CA" ? "US-TX" : "US-CA";
+      const result = wageComparison({ scenario, destination }, data);
+      for (const side of [result.home, result.destination]) {
+        assert.equal(side.status, "available");
+        assert.equal(side.tax.status, "complete");
+        assert.equal(side.tax.lines.find(l => l.id === "federal-income")?.amount, federal);
+      }
+      assert.equal(result.states.length, 2);
+      for (const state of result.states) {
+        assert.equal(state.status, "complete");
+        const credit = (id: string) => state.credits.find(c => c.id === id)?.amount ?? 0;
+        assert.equal(credit("federal-child-tax-credit"), ctc);
+        assert.equal(credit("federal-additional-child-tax-credit"), actc);
+        assert.equal(credit("federal-earned-income-credit"), eitc);
+        if (state.jurisdiction === "US-CA" && ctc) assert.equal(state.ledger.state.amount, 964);
+      }
+    }
   });
 }
