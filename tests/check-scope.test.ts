@@ -720,15 +720,13 @@ const ci = parse(fs.readFileSync(new URL("../.github/workflows/ci.yml", import.m
 };
 const e2eFeatureJobs = [...e2eFeatureShardNames];
 const smokeShards = ["features", "desktop", "responsive"];
-const browserShards = ["desktop", "responsive"];
-const e2eBrowserJobs = browserShards.map(shard => `e2e-${shard}`);
 const nodeShardJobs = shardNames;
-const appJobs = ["node-static", ...nodeShardJobs, ...e2eFeatureJobs, ...e2eBrowserJobs];
+const appJobs = ["node-static", ...nodeShardJobs, ...e2eFeatureJobs];
 const dependencies = ["scope", "docs", ...appJobs];
 const mainRef = "refs/heads/main";
 const prRef = "refs/pull/1/merge";
-const browserScopes = ["ca", "shared"];
-const appScopes = ["us", ...browserScopes];
+const smokeScopes = ["ca", "shared"];
+const appScopes = ["us", ...smokeScopes];
 const allScopes = ["docs", "labeler", ...appScopes];
 const scopeCommand = "node scripts/check-scope.mjs --event";
 const docsCommand = "node scripts/check-docs.mjs";
@@ -840,16 +838,15 @@ function assertRequiredStepsRun(jobs: Record<string, Job>) {
   for (const job of nodeShardJobs.slice(1)) {
     for (const command of nodeShardCommands) requireStep(job, command, appScopes);
   }
-  for (const jobId of [...e2eFeatureJobs, ...e2eBrowserJobs]) {
-    const scopes = e2eFeatureJobs.includes(jobId) ? appScopes : browserScopes;
+  for (const jobId of e2eFeatureJobs) {
     for (const command of ["npm ci", "npm run build", "playwright", "browser-cache", countryLinksCommand]) {
-      requireStep(jobId, command, scopes);
+      requireStep(jobId, command, appScopes);
     }
-    requireStep(jobId, installCommand, scopes, true);
+    requireStep(jobId, installCommand, appScopes, true);
   }
   for (const scope of allScopes) {
     const plan = appScopes.includes(scope) ? planBrowserJobs(scope) : [];
-    const activeJobs = [...e2eFeatureJobs, ...e2eBrowserJobs].filter(jobId => active(jobs[jobId].if, { scope, jobId }));
+    const activeJobs = e2eFeatureJobs.filter(jobId => active(jobs[jobId].if, { scope, jobId }));
     assert.deepEqual(plan.map(job => job.name).sort(), activeJobs.sort(), scope);
     assertSmokeCommands(plan, scope);
   }
@@ -859,7 +856,7 @@ function assertSmokeCommands(plan: ReturnType<typeof planBrowserJobs>, scope: st
   const ran = plan.flatMap(job =>
     job.commands.filter(([path]) => path === "tests/e2e/smoke.mjs").map(command => [job.name, ...command]),
   );
-  const expected = browserScopes.includes(scope)
+  const expected = smokeScopes.includes(scope)
     ? smokeShards.map(shard => [
         shard === "desktop" ? "e2e-desktop" : "e2e-responsive",
         "tests/e2e/smoke.mjs",
@@ -923,7 +920,7 @@ test("docs and application jobs are gated by scope, with static checks and paral
       jobId,
     );
   }
-  for (const jobId of [...e2eFeatureJobs, ...e2eBrowserJobs]) {
+  for (const jobId of e2eFeatureJobs) {
     const job = ci.jobs[jobId];
     assert.equal(job.env?.E2E_COUNTRY_SHARD, undefined, jobId);
     assert.equal(job.env?.E2E_SHARD, undefined, jobId);
@@ -1301,8 +1298,7 @@ test("the required check reports and requires exactly the successful jobs for th
     else if (scope === "labeler") required.add("node-static").add("node-tests-1");
     else {
       for (const job of ["node-static", ...nodeShardJobs]) required.add(job);
-      if (scope === "us") for (const job of e2eFeatureJobs) required.add(job);
-      if (browserScopes.includes(scope)) for (const job of [...e2eFeatureJobs, ...e2eBrowserJobs]) required.add(job);
+      for (const job of e2eFeatureJobs) required.add(job);
     }
     const expected = Object.fromEntries(dependencies.map(job => [job, required.has(job) ? "success" : "skipped"]));
     assert.equal(verify(scope, expected).status, 0);
@@ -1488,7 +1484,7 @@ test("CI reports browser selection to the job summary in reporting-only mode wit
   assert.equal(reportStep["continue-on-error"], undefined);
 
   // Confirm no browser job references the browser-selection output in reporting-only mode.
-  for (const jobId of [...e2eFeatureJobs, ...e2eBrowserJobs]) {
+  for (const jobId of e2eFeatureJobs) {
     assert.ok(!String(ci.jobs[jobId].if ?? "").includes("browser"), `${jobId} must not skip in reporting-only mode`);
   }
 

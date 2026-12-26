@@ -5,9 +5,14 @@ import { basename, dirname, extname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 // CI runs one job per name; .github/workflows/ci.yml and the `check` job's needs must list the same names.
-export const e2eFeatureShardNames = Array.from({ length: 8 }, (_, index) => `e2e-features-${index + 1}`);
+export const e2eFeatureShardNames = [
+  ...Array.from({ length: 8 }, (_, index) => `e2e-features-${index + 1}`),
+  "e2e-desktop",
+  "e2e-responsive",
+];
 
 const topicSpec = "tests/us/p9c/edit-topics.mjs";
+const householdSpec = "tests/us/p9b/edit-household.mjs";
 const topicWidths = [375, 430, 1280];
 const topicThemes = ["light", "dark"];
 const topicContexts = topicWidths.flatMap(width => topicThemes.map(colorScheme => ({ width, colorScheme })));
@@ -29,11 +34,21 @@ export function topicContextsFor(args: string[]) {
   return contexts;
 }
 
+export function householdContextsFor(args: string[]) {
+  const screenshotFlags = ["--screenshots", "--maine-screenshots", "--nh-screenshots"];
+  return topicContextsFor(args.filter(arg => !screenshotFlags.includes(arg)));
+}
+
+const splitSpecs = new Map([
+  [topicSpec, topicContextsFor],
+  [householdSpec, householdContextsFor],
+]);
+
 // Canonical list of standalone country-link / US feature browser specs run by `npm run e2e:country-links`.
 export const countryLinkSpecs = [
   "tests/us/p2/legacy-link.mjs",
   "tests/us/p9a/switch-country.mjs",
-  "tests/us/p9b/edit-household.mjs",
+  householdSpec,
   topicSpec,
   "tests/us/p9d/select-region.mjs",
   "tests/us/p826/editor.mjs",
@@ -50,8 +65,8 @@ export const countryLinkSpecs = [
   "tests/e2e/us/p12/pair-view.mjs",
 ] as const;
 
-// Each spec's measured wall time in seconds (initially seeded from CI medians; refreshed by
-// `npm run e2e:country-links -- timings`). For shard planning, unmeasured specs weigh the mean measured spec.
+// Whole-spec seconds. For #946, scale #1242's CI medians by the after/before ratio at 375 light
+// for household, topics, retirement-care and region. Refresh with `npm run e2e:country-links -- timings`.
 const timingsPath = new URL("./e2e-shard-timings.json", import.meta.url);
 
 export function readE2eTimings(path: string | URL = timingsPath): ReadonlyMap<string, number> {
@@ -275,21 +290,47 @@ export function assertE2eShardCoverage(specs: readonly string[], shards: readonl
   }
 }
 
-// Assign the longest specs first, each to the shard with the least measured time so far.
+// Post-#1235 CI medians for the smoke commands. Keep their original jobs and order.
+const smoke = "tests/e2e/smoke.mjs";
+const smokeParts = new Map([
+  ["e2e-desktop", ["desktop"]],
+  ["e2e-responsive", ["features", "responsive"]],
+]);
+const smokeSeconds = new Map([
+  ["desktop", 262],
+  ["features", 44.9],
+  ["responsive", 211.1],
+]);
+
+function commandSeconds([spec, ...args]: string[], timings: ReadonlyMap<string, number>, fallback = 0) {
+  if (spec === smoke) return smokeSeconds.get(args[1]) ?? fallback;
+  const seconds = timings.get(spec) ?? fallback;
+  const contexts = splitSpecs.get(spec);
+  return contexts ? (seconds / topicContexts.length) * contexts(args).length : seconds;
+}
+
+// Reserve the smoke time first, then assign the longest remaining commands to the lightest jobs.
 export function planE2eShards(
   specs: readonly string[] = countryLinkSpecs,
   timings: ReadonlyMap<string, number> = readE2eTimings(),
   shardNames: readonly string[] = e2eFeatureShardNames,
+  withSmoke = false,
 ) {
-  const shards = shardNames.map(name => ({ name, commands: [] as string[][], estimatedSeconds: 0 }));
   const unmeasured = mean([...timings.values()]);
+  const estimate = (command: string[]) => commandSeconds(command, timings, unmeasured);
+  const shards = shardNames.map(name => {
+    const reserved = withSmoke ? (smokeParts.get(name) ?? []) : [];
+    const commands = reserved.map(part => [smoke, "--shard", part]);
+    return { name, commands, estimatedSeconds: commands.reduce((sum, command) => sum + estimate(command), 0) };
+  });
+  const smokeCommands = shards.flatMap(shard => shard.commands);
   const commands = specs
     .toSorted()
     .flatMap(spec =>
-      spec === topicSpec ? topicContexts.map(({ width, colorScheme }) => [spec, String(width), colorScheme]) : [[spec]],
+      splitSpecs.has(spec)
+        ? topicContexts.map(({ width, colorScheme }) => [spec, String(width), colorScheme])
+        : [[spec]],
     );
-  const estimate = ([spec]: string[]) =>
-    (timings.get(spec) ?? unmeasured) / (spec === topicSpec ? topicContexts.length : 1);
   commands.sort((a, b) => estimate(b) - estimate(a));
   for (const command of commands) {
     const lightest = shards.reduce((best, next) => (next.estimatedSeconds < best.estimatedSeconds ? next : best));
@@ -297,36 +338,16 @@ export function planE2eShards(
     lightest.estimatedSeconds += estimate(command);
   }
   assertE2eShardCoverage(
-    commands.map(command => JSON.stringify(command)),
+    [...commands, ...smokeCommands].map(command => JSON.stringify(command)),
     shards.map(shard => shard.commands.map(command => JSON.stringify(command))),
   );
   return shards;
 }
 
-// Keep the feature jobs unchanged. Run smoke commands in the same order as the original workflow.
 export function planBrowserJobs(scope: string) {
-  if (scope === "us") return planE2eShards();
-  if (scope !== "ca" && scope !== "shared") throw new Error(`Invalid browser scope: ${scope}`);
-  const smoke = "tests/e2e/smoke.mjs";
-  return [
-    ...planE2eShards(),
-    { name: "e2e-desktop", commands: [[smoke, "--shard", "desktop"]] },
-    {
-      name: "e2e-responsive",
-      commands: [
-        [smoke, "--shard", "features"],
-        [smoke, "--shard", "responsive"],
-      ],
-    },
-  ];
+  if (!["us", "ca", "shared"].includes(scope)) throw new Error(`Invalid browser scope: ${scope}`);
+  return planE2eShards(countryLinkSpecs, readE2eTimings(), e2eFeatureShardNames, scope !== "us");
 }
-
-// Post-#1235 CI medians for the dedicated smoke jobs. Keep these out of feature shard balancing.
-const smokeSeconds = new Map([
-  ["tests/e2e/smoke.mjs --shard desktop", 262],
-  ["tests/e2e/smoke.mjs --shard features", 44.9],
-  ["tests/e2e/smoke.mjs --shard responsive", 211.1],
-]);
 
 function remainingJobMs() {
   if (process.env.GITHUB_ACTIONS !== "true" || process.platform !== "linux") return Infinity;
@@ -432,8 +453,7 @@ export async function runE2eCommands(
   for (const command of commands) {
     const label = command.join(" ");
     const start = now();
-    const parts = command[0] === topicSpec && command.length > 1 ? topicContexts.length : 1;
-    const seconds = smokeSeconds.get(label) ?? (measured.get(command[0]) ?? 0) / parts;
+    const seconds = commandSeconds(command, measured);
     const timeoutMs = Math.min(Math.max(15 * 60_000, Math.round(seconds * 3000)), deadline - start);
     log(`Starting ${label}`);
     const result: SpecResult =

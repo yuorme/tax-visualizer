@@ -222,13 +222,13 @@ jobs:
 
   e2e-desktop:
     needs: scope
-    if: needs.scope.outputs.scope == 'ca' || needs.scope.outputs.scope == 'shared'
+    if: needs.scope.outputs.scope != 'docs'
     runs-on: ubuntu-latest
     steps: *e2e-steps
 
   e2e-responsive:
     needs: scope
-    if: needs.scope.outputs.scope == 'ca' || needs.scope.outputs.scope == 'shared'
+    if: needs.scope.outputs.scope != 'docs'
     runs-on: ubuntu-latest
     steps: *e2e-steps
 
@@ -278,13 +278,11 @@ jobs:
           docs=skipped
           non_docs=success
           app=success
-          browser=success
           expect scope "$SCOPE_RESULT" success
           case "$SCOPE" in
-            docs) docs=success; non_docs=skipped; app=skipped; browser=skipped ;;
-            labeler) app=skipped; browser=skipped ;;
-            us) browser=skipped ;;
-            ca|shared) ;;
+            docs) docs=success; non_docs=skipped; app=skipped ;;
+            labeler) app=skipped ;;
+            us|ca|shared) ;;
             *) echo "Unknown validation scope: ${SCOPE:-missing}" >&2; exit 1 ;;
           esac
           expect docs "$DOCS_RESULT" "$docs"
@@ -306,8 +304,8 @@ jobs:
           expect e2e-features-6 "$FEATURES_6_RESULT" "$app"
           expect e2e-features-7 "$FEATURES_7_RESULT" "$app"
           expect e2e-features-8 "$FEATURES_8_RESULT" "$app"
-          expect e2e-desktop "$DESKTOP_RESULT" "$browser"
-          expect e2e-responsive "$RESPONSIVE_RESULT" "$browser"
+          expect e2e-desktop "$DESKTOP_RESULT" "$app"
+          expect e2e-responsive "$RESPONSIVE_RESULT" "$app"
       - if: &publish >-
           github.ref == 'refs/heads/main' && needs.scope.outputs.validation_scope == 'shared' && needs.scope.outputs.publish == 'true'
         uses: actions/checkout@v7

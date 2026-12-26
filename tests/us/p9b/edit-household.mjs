@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { globSync, mkdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
+import { householdContextsFor } from "../../../scripts/e2e-shards.ts";
 import {
   addChild,
   assumptions,
@@ -15,6 +16,7 @@ import {
   more,
   removeChild,
   settled,
+  visibleTotal,
 } from "../../e2e/helpers/finish-edits.mjs";
 import { settle } from "../../e2e/page.mjs";
 
@@ -158,14 +160,14 @@ async function dependentCredits(page, open, draft) {
   await open(joint);
   await addChild(page).click();
   await age(4);
-  await page.locator("#us-results:not([data-busy]) #us-home-total:not(:empty)").waitFor();
+  await visibleTotal(page);
   assert.match(
     await page.textContent('#us-assumed-list section[data-state="Massachusetts"]'),
     /home upkeep.*not covered.*Yes/,
   );
   await page.selectOption("#us-home", "US-TX");
   await page.selectOption("#us-destination", "US-MA");
-  await page.locator("#us-results:not([data-busy]) #us-away-total:not(:empty)").waitFor();
+  await visibleTotal(page, awayTotal);
   assert.match(
     await page.textContent('#us-assumed-list section[data-state="Massachusetts"]'),
     /home upkeep.*not covered.*Yes/,
@@ -551,10 +553,11 @@ async function householdLocalRows(page, open, fits) {
   assert.equal(await page.locator("#us-local-home p").first().textContent(), "Known yearly tax subtotal: $6,885");
 }
 
+const contexts = householdContextsFor(process.argv.slice(2));
 const browser = await chromium.launch();
 try {
-  for (const width of [375, 430, 1280]) {
-    for (const colorScheme of ["light", "dark"]) {
+  for (const [width, themes] of Map.groupBy(contexts, context => context.width)) {
+    for (const { colorScheme } of themes) {
       const context = await browser.newContext({ viewport: { width, height: 850 }, colorScheme, offline: true });
       const page = await context.newPage();
       page.setDefaultTimeout(5000);
@@ -1052,7 +1055,7 @@ try {
       assert.equal(draft().filingUnit.meCareProviderExpenses, undefined);
       await open({ ...me, home: "US-MD" });
       await card(page, "children");
-      await page.locator("#us-results:not([data-busy]) #us-home-total:not(:empty)").waitFor();
+      await visibleTotal(page);
       assert.equal(await star.count(), 0);
       await page.selectOption("#us-destination", "US-ME");
       await assumed("$15,099", regularCare, awayTotal);
@@ -1187,7 +1190,7 @@ try {
       // NH comparison column exposes the same inputs and hides them when another destination is chosen.
       await open({ ...nh, home: "US-MA" });
       await card(page, "home");
-      await page.locator("#us-results:not([data-busy]) #us-home-total:not(:empty)").waitFor();
+      await visibleTotal(page);
       assert.equal(await nhTown.count(), 0);
       await page.selectOption("#us-destination", "US-NH");
       // MA defaults change the property and gas amounts. Manchester then pays $215.62 (p1053).
@@ -1227,7 +1230,7 @@ try {
           [pension]: portion ? 0 : "ordinary",
         });
         await open(senior);
-        await page.locator("#us-results:not([data-busy]) #us-home-total:not(:empty)").waitFor();
+        await visibleTotal(page);
         await card(page, "retirement");
         await more(page);
         if (portion) {
@@ -1242,7 +1245,7 @@ try {
         );
         await fits();
         await page.reload();
-        await page.locator("#us-results:not([data-busy]) #us-home-total:not(:empty)").waitFor();
+        await visibleTotal(page);
         assert.equal(draft().filingUnit.adults[0][pension], kind);
         await fits();
       }
@@ -1251,7 +1254,7 @@ try {
     }
   }
   console.log(
-    "US wage edits, worker totals, coverage, validation and share links passed offline at three widths in both themes.",
+    `US wage edits, worker totals, coverage, validation and share links passed offline in ${contexts.length} contexts.`,
   );
 } finally {
   await browser.close();
