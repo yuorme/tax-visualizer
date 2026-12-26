@@ -23,6 +23,7 @@ import {
 } from "../state/base/regions/sc/retirement.ts";
 import { westPensionType } from "../state/base/regions/w/retirement.ts";
 import { contribution, decimal, housingAward } from "../state/credits/regions/sa/maryland-housing.ts";
+import { ptapAssessments } from "../state/credits/regions/w/ptap.ts";
 import { dcIncomeBounds } from "../state/dc/income.ts";
 import { roundProduct } from "../state/federal-deduction/rounding.ts";
 import { possibleSvrClaim } from "../state/ks/refunds.ts";
@@ -35,6 +36,7 @@ import { priceWestReturn } from "../state/west/bounds.ts";
 import { decimalSum } from "../wage-arithmetic.ts";
 import type { ScoredElection } from "./elections.ts";
 import { priceMidwest } from "./midwest-seniors.ts";
+import { visitor } from "./visitor-answers.ts";
 
 // The home editor accepts the final bill including relief. A gross bill or statewide
 // effective rate cannot establish a parcel's exemption or historical ceiling.
@@ -165,11 +167,11 @@ function scaledLevies(
   return values;
 }
 
-function indianaBill(ratio: number, mills: number) {
+function indianaBill(ratio: number, mills: number, gross?: number) {
   const p = bills.indiana;
   const assessment = p.assessment * ratio;
   const taxable = Math.max(0, assessment - p.deduction) * (1 - p.supplementalDeduction);
-  const capped = Math.min((taxable * mills) / 1000, assessment * p.taxCap);
+  const capped = Math.min(gross ?? (taxable * mills) / 1000, assessment * p.taxCap);
   const afterAge = Math.max(0, capped - p.ageCredit);
   return Math.min(p.growthLimit, afterAge - Math.min(p.maximum, afterAge * p.supplementalCredit));
 }
@@ -177,6 +179,8 @@ function indianaBill(ratio: number, mills: number) {
 declare module "../../contracts/stages.ts" {
   interface JurisdictionInputs {
     maExampleAssessment?: number;
+    /** Dollar credits printed on the example bill, after assessment exemptions. */
+    exampleBillCredit?: number;
   }
 }
 
@@ -185,9 +189,15 @@ export function resolveSeniorProperty(
   data: JurisdictionData,
   inputs: JurisdictionInputs,
   program: Program | undefined,
+  gross?: number,
 ): JurisdictionInputs {
   const { annualOwnerTax: bill } = inputs;
   const scale = scenario[seniorScale];
+  if (gross !== undefined && data.jurisdiction === "US-IN" && inputs.seniorLaunchParcel) {
+    const parcel = assumedOwnerResidence(scenario, data.jurisdiction);
+    if (parcel)
+      return { ...inputs, exampleBillCredit: gross - indianaBill(scale?.ratio ?? 1, parcel.levies[0].mills, gross) };
+  }
   // Indiana's county pass has already resolved the unscaled launch parcel.
   if (
     scale &&
@@ -346,7 +356,9 @@ export function resolveSeniorProperty(
       return inputs;
   }
   const neEligible = (lag: number) => ne && neHomesteadAge(scenario.filingUnit, data, lag);
-  // An entered value or DP-8 parcel identifies a different property from the example.
+  // Filed examples require the complete approved roll. A visitor can
+  // replace a claim independently from the levy and earlier receipts.
+  const personal = visitor in scenario;
   if (
     residence &&
     (!neEligible(1) ||
@@ -357,8 +369,7 @@ export function resolveSeniorProperty(
           "USD/year",
         )) &&
     schoolEligible !== undefined &&
-    !inputs.mnHomesteadRefundReceived &&
-    !inputs.mnPriorYearPropertyTaxRefund &&
+    (personal || (!inputs.mnHomesteadRefundReceived && !inputs.mnPriorYearPropertyTaxRefund)) &&
     (data.jurisdiction !== "US-CO" ||
       scenario.filingUnit.adults.some(
         a => a.age - (a.januaryFirstBirthday ? 1 : 2) >= number(program.params, "homestead-age", "years"),
@@ -370,10 +381,10 @@ export function resolveSeniorProperty(
           a.age - Number(!a.januaryFirstBirthday) - number(program.params, "assessment-lag", "years") >=
           number(program.params, "assessment-age", "years"),
       )) &&
-    inputs.miHomesteadTaxableValueExcludingFarmland === undefined &&
-    !inputs.nhHomesteadRelief &&
-    !inputs.vtHomestead &&
-    (data.jurisdiction !== "US-MA" || scenario.filingUnit.maAssessedValue === undefined) &&
+    (personal || inputs.miHomesteadTaxableValueExcludingFarmland === undefined) &&
+    (!inputs.nhHomesteadRelief || (personal && inputs.nhHomesteadRelief.assessedValueAfterExemptions === undefined)) &&
+    (personal || !inputs.vtHomestead) &&
+    (personal || data.jurisdiction !== "US-MA" || scenario.filingUnit.maAssessedValue === undefined) &&
     bill.origin === "Default"
   ) {
     const iaSecondInstallment =
@@ -394,9 +405,14 @@ export function resolveSeniorProperty(
       scenario.filingUnit.adults.some(a => a.age - 2 >= number(program.params, "homestead-age", "years"))
         ? residence.priorEligibilityCredit
         : 0;
+    const mt =
+      data.jurisdiction === "US-MT" && (scale || gross !== undefined)
+        ? ptapAssessments(bills.montana.marketValue * (scale?.ratio ?? 1), bills.montana.reduction, program.params)
+        : undefined;
     const values = scale
       ? scaledLevies(data, program, residence, scale.ratio)
       : residence.levies.map(l => l.taxableValue);
+    if (mt) values[0] = mt.reduced;
     const taxable = residence.alPriorIncome
       ? alabamaHomestead(program, residence.alPriorIncome, values[0], values[1])
       : values;
@@ -419,40 +435,36 @@ export function resolveSeniorProperty(
       taxable[0] = Math.max(0, taxable[0] - number(program.params, "exempt-value", "USD"));
     const wv = data.jurisdiction === "US-WV" && wvHomestead(scenario.filingUnit, program.params, inputs) === true;
     if (wv) taxable[0] = Math.max(0, taxable[0] - number(program.params, "exemption", "USD"));
-    let credit =
-      data.jurisdiction === "US-CT" && residence.priorRefundIncome !== undefined
-        ? ctRelief(
-            program.params,
-            scenario.filingUnit,
-            residence.priorRefundIncome,
-            (taxable[0] * residence.levies[0].mills) / 1000,
-          )
-        : data.jurisdiction === "US-DE"
-          ? schoolRelief(program, (taxable[0] * residence.levies[0].mills) / 1000, schoolEligible)
-          : data.jurisdiction === "US-MD" && residence.priorRefundIncome !== undefined
-            ? housingAward(
-                decimal(
-                  (Math.min(taxable[0], number(program.params, "taxed-assessment-cap", "USD/year")) *
-                    residence.levies[0].mills) /
-                    1000,
-                ),
-                contribution(program.params, decimal(residence.priorRefundIncome)),
-                decimal(number(program.params, "minimum-credit", "USD/year")),
-              )
-            : data.jurisdiction === "US-AR"
-              ? number(program.params, "payment-year-credit", "USD/year")
-              : (residence.billCredit ?? 0);
-    const value = residence.levies.reduce(
-      (sum, levy, i) => sum + Math.min((taxable[i] * levy.mills) / 1000, levy.ceiling ?? Infinity),
-      0,
-    );
-    if (scale && data.jurisdiction === "US-VA") credit = value * bills.virginia.share;
+    const levy = (i: number) =>
+      Math.min((taxable[i] * residence.levies[i].mills) / 1000, residence.levies[i].ceiling ?? Infinity);
+    const value = residence.levies.reduce((sum, _, i) => sum + levy(i), 0);
+    // For an entered gross charge, keep the same assessment and levy shares.
+    const portion = (i: number) => (gross !== undefined && value ? (gross * levy(i)) / value : levy(i));
+    let credit = residence.billCredit ?? 0;
+    if (data.jurisdiction === "US-CT" && residence.priorRefundIncome !== undefined)
+      credit = ctRelief(program.params, scenario.filingUnit, residence.priorRefundIncome, gross ?? value);
+    if (data.jurisdiction === "US-DE") credit = schoolRelief(program, portion(0), schoolEligible);
+    if (data.jurisdiction === "US-MD" && residence.priorRefundIncome !== undefined) {
+      const eligible = Math.min(taxable[0], number(program.params, "taxed-assessment-cap", "USD/year"));
+      credit = housingAward(
+        gross !== undefined && taxable[0]
+          ? decimal(gross).scaleBy(eligible, taxable[0])
+          : decimal((eligible * residence.levies[0].mills) / 1000),
+        contribution(program.params, decimal(residence.priorRefundIncome)),
+        decimal(number(program.params, "minimum-credit", "USD/year")),
+      );
+    }
+    if (data.jurisdiction === "US-AR") credit = number(program.params, "payment-year-credit", "USD/year");
+    if ((scale || gross !== undefined) && data.jurisdiction === "US-VA")
+      credit = (gross ?? value) * bills.virginia.share;
+    if (mt && gross !== undefined && mt.baseline) credit = gross * (1 - mt.reduced / mt.baseline);
     // The pinned publication example states a net cost. Home asks for the
     // actual levy. Show it before M1PR and price the same claim on either path.
-    const separateRefund = scale && program.program === "mn-homestead-refund-v2";
+    const separateRefund =
+      program.program === "mn-homestead-refund-v2" &&
+      (scale || gross !== undefined || inputs.mnHomesteadRefundReceived || inputs.mnPriorYearPropertyTaxRefund);
     if (separateRefund) credit = 0;
-    if (scale && data.jurisdiction === "US-NY")
-      credit = Math.min(credit, (taxable[1] * residence.levies[1].mills) / 1000);
+    if ((scale || gross !== undefined) && data.jurisdiction === "US-NY") credit = Math.min(credit, portion(1));
     if (scale && ne) {
       const general = (v: number) =>
         roundProduct(v, number(program.params, "launch-nonagland-credit-rate", "fraction") * 100) / 100;
@@ -468,7 +480,11 @@ export function resolveSeniorProperty(
       ...inputs,
       propertyReliefAlreadyIncluded: !separateRefund,
       seniorLaunchParcel: true,
-      ...(separateRefund && { mnHomesteadRefundReceived: { priorYearHouseholdIncome: bills.minnesota.priorIncome } }),
+      ...(gross !== undefined && { exampleBillCredit: credit }),
+      ...(separateRefund &&
+        !inputs.mnHomesteadRefundReceived && {
+          mnHomesteadRefundReceived: { priorYearHouseholdIncome: bills.minnesota.priorIncome },
+        }),
       ...(scale &&
         ne &&
         inputs.nePtcQualifiedPaid?.status === "available" &&
@@ -479,7 +495,10 @@ export function resolveSeniorProperty(
           ),
         }),
       ...(scale && residence.maAssessedValue !== undefined && { maExampleAssessment: Math.round(taxable[0]) }),
-      ...(data.jurisdiction === "US-MI" && { miHomesteadTaxableValueExcludingFarmland: Math.round(taxable[0]) }),
+      ...(data.jurisdiction === "US-MI" &&
+        inputs.miHomesteadTaxableValueExcludingFarmland === undefined && {
+          miHomesteadTaxableValueExcludingFarmland: Math.round(taxable[0]),
+        }),
       ...(wv && {
         wvSctcTax:
           (Math.min(taxable[0], number(program.params, "credit-base", "USD")) * residence.levies[0].mills) / 1000,
@@ -497,11 +516,16 @@ export function resolveSeniorProperty(
           ...claim,
         },
       }),
-      ...(residence.vtHomestead && {
-        vtHomestead: { ...residence.vtHomestead, listedHousesiteValue: Math.round(taxable[0]) },
-      }),
+      ...(residence.vtHomestead &&
+        !inputs.vtHomestead && {
+          vtHomestead: { ...residence.vtHomestead, listedHousesiteValue: Math.round(taxable[0]) },
+        }),
       ...(residence.nhHomesteadRelief && {
-        nhHomesteadRelief: { ...residence.nhHomesteadRelief, assessedValueAfterExemptions: Math.round(taxable[0]) },
+        nhHomesteadRelief: {
+          ...residence.nhHomesteadRelief,
+          assessedValueAfterExemptions: Math.round(taxable[0]),
+          ...inputs.nhHomesteadRelief,
+        },
       }),
       annualOwnerTax: {
         ...bill,

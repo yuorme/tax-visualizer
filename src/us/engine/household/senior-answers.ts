@@ -431,10 +431,16 @@ export function seniorAnswers(
     case "US-NH": {
       const dp8 = j.nhHomesteadRelief;
       if (parcel && dp8) {
-        add("nhDp8Town", "New Hampshire DP-8 town", "Manchester");
-        if (dp8.assessedValueAfterExemptions !== undefined)
+        const entered = s.nhHomesteadRelief ?? (home ? s.homeOverrides?.nhHomesteadRelief : undefined);
+        if (
+          entered?.equalizationRatio === undefined &&
+          entered?.stateEducationTaxPerThousand === undefined &&
+          !s.nhHomesteadRelief?.town
+        )
+          add("nhDp8Town", "New Hampshire DP-8 town", "Manchester");
+        if (entered?.assessedValueAfterExemptions === undefined && dp8.assessedValueAfterExemptions !== undefined)
           add("nhDp8Assessment", "NH DP-8 net assessed value (USD)", dollars(dp8.assessedValueAfterExemptions));
-        if (dp8.qualifyingHomesteadPercent !== undefined)
+        if (entered?.qualifyingHomesteadPercent === undefined && dp8.qualifyingHomesteadPercent !== undefined)
           add("nhDp8Share", "NH DP-8 qualifying ownership share (%)", `${dp8.qualifyingHomesteadPercent}%`);
       }
       break;
@@ -455,7 +461,11 @@ export function seniorAnswers(
     case "US-MI":
       if (!owner && u.miPreviousMonthlyRent === undefined)
         blank("miNoMove", "Michigan rental history", "No move", "Retirement");
-      if (parcel && j.miHomesteadTaxableValueExcludingFarmland !== undefined)
+      if (
+        parcel &&
+        (!home || s.homeOverrides?.miHomesteadTaxableValueExcludingFarmland === undefined) &&
+        j.miHomesteadTaxableValueExcludingFarmland !== undefined
+      )
         local(
           "miHomesteadTaxableValueExcludingFarmland",
           "Michigan homestead taxable value (USD)",
@@ -506,7 +516,12 @@ export function seniorAnswers(
       break;
     case "US-WV":
       if (parcel && j.wvSctcTax !== undefined)
-        local("wvSctcTax", "West Virginia SCTC-A tax (USD)", dollars(j.wvSctcTax), true);
+        local(
+          "wvSctcTax",
+          "West Virginia SCTC-A tax (USD)",
+          dollars(j.wvSctcTax),
+          bill.status === "available" && bill.origin === "Default",
+        );
       if (owner) blank("wvHeptcOtherIncome", "West Virginia other household receipts (USD)", "$0", "Retirement");
       break;
     case "US-MD":

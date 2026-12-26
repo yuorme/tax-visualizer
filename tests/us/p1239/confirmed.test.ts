@@ -7,6 +7,7 @@ import type { UsScenario } from "../../../src/us/contracts/household.ts";
 import { jurisdictionSchema } from "../../../src/us/contracts/values.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import golden from "./golden.json" with { type: "json" };
+import review from "./review.json" with { type: "json" };
 
 const year = productionYear(2026);
 function household(code: string, age = 70, grossAnnualWages = 75000) {
@@ -157,7 +158,7 @@ test("Home shows the Montana levy after PTAP and Minnesota before M1PR", () => {
   assert.equal(price(mn).total.toFixed(2), "17685.37");
   assert.ok(mn.homeOverrides);
   mn.homeOverrides.propertyReliefAlreadyIncluded = true;
-  assert.equal(price(mn).total.toFixed(2), "20107.37");
+  assert.equal(price(mn).total.toFixed(2), "17685.37");
 });
 
 test("personal answers beat the parcel, even a zero or an explicit relief choice", () => {
@@ -171,7 +172,7 @@ test("personal answers beat the parcel, even a zero or an explicit relief choice
     s.homeOverrides.propertyReliefAlreadyIncluded = false;
     assert.equal(price(s).total, separate.total);
     s.homeOverrides.propertyReliefAlreadyIncluded = true;
-    assert.ok(price(s).total > separate.total + 500);
+    assert.equal(price(s).total, separate.total);
   }
   const nj = household("NJ", 70, 30000);
   enterBill(nj, 9000);
@@ -193,7 +194,7 @@ test("personal answers beat the parcel, even a zero or an explicit relief choice
 });
 
 test("year data ties each payment convention to a loaded program and source", () => {
-  for (const rule of Object.values(policy.exemptions))
+  for (const rule of [...Object.values(policy.exemptions), policy.montana])
     for (const source of rule.sources) assert.ok(year.sources[source], source);
   const programs = year.jurisdictions.flatMap(j =>
     j.housingCredits.status === "available" ? j.housingCredits.programs : [],
@@ -205,4 +206,195 @@ test("year data ties each payment convention to a loaded program and source", ()
     );
     for (const source of rule.sources) assert.ok(year.sources[source], source);
   }
+});
+
+for (const row of review) {
+  const [state, age, wages, bill, total, value] = row as [string, number, number, number, number, number?];
+  test(`review ${state} age ${age} on ${wages}`, () => {
+    const s = household(state, age, wages);
+    if (value) s.household.homeValue = value;
+    const estimate = price(s);
+    assert.equal(Math.round(estimate.bill), bill);
+    if (state === "IN") {
+      const county = estimate.result.inputs.inCountyTax?.tax;
+      assert.ok(county && county.status === "available");
+      assert.equal(county.value.toFixed(2), "231.48");
+      assert.equal(estimate.bill.toFixed(2), "630.77");
+    }
+    if (state === "NE") assert.equal(estimate.total.toFixed(2), "15808.96");
+    enterBill(s, bill);
+    assert.ok(s.homeOverrides);
+    assert.equal(price(s).total.toFixed(2), total.toFixed(2));
+    for (const flag of [true, false]) {
+      s.homeOverrides.propertyReliefAlreadyIncluded = flag;
+      const entered = price(s);
+      assert.equal(entered.result.inputs.propertyReliefAlreadyIncluded, flag);
+      assert.equal(entered.bill, bill);
+      if (flag || ["MN", "KS", "NJ", "WV"].includes(state)) assert.equal(entered.total.toFixed(2), total.toFixed(2));
+    }
+    if (state === "WV") {
+      s.homeOverrides.wvSctcTax = 0;
+      assert.equal(price(s).total.toFixed(2), "2973.54");
+    }
+    if (state === "KS") {
+      s.household.homeValue = 252600;
+      assert.equal(price(s).total.toFixed(2), total.toFixed(2));
+    }
+  });
+}
+
+// Set REVIEW_HOME_SWEEP=1 to run every combination. Sample each state in CI.
+test("confirm values, follow-on bills, both relief choices and rent across the 50 states", t => {
+  const full = process.env.REVIEW_HOME_SWEEP;
+  let largest = 0;
+  let example = "";
+  let count = 0;
+  let i = 0;
+  for (const j of year.jurisdictions) {
+    if (j.jurisdiction === "US-DC") continue;
+    const { medianOwnerValue, monthlyGrossRent } = j.housing;
+    assert.equal(medianOwnerValue.status, "available");
+    assert.equal(monthlyGrossRent.status, "available");
+    const ages = [[35], [66], [70], [80], [35, 66], [66, 35]];
+    const wages = [18000, 42000, 85000, 210000];
+    for (const householdAges of full ? ages : [ages[i % ages.length]])
+      for (const income of full ? wages : [wages[i % wages.length]]) {
+        const s = household(j.jurisdiction.slice(3), householdAges[0], income);
+        if (householdAges.length === 2) {
+          const first = s.filingUnit.adults[0];
+          first.grossAnnualWages = income * 0.6;
+          s.filingUnit.filingStatus = "married-filing-jointly";
+          s.filingUnit.adults.push({ ...first, id: "adult-2", age: householdAges[1], grossAnnualWages: income * 0.4 });
+        }
+        const confirm = (before: number, after: number, action: string) => {
+          const difference = Math.abs(before - after);
+          const label = `${s.home} ages ${householdAges} wages ${income} ${action}`;
+          assert.ok(difference <= 5, `${label} changed from ${before} to ${after}`);
+          count++;
+          if (difference > largest) {
+            largest = difference;
+            example = label;
+          }
+        };
+        const blank = price(s);
+        for (const ratio of [1, 0.5, 2, 4]) {
+          s.household.homeValue = Math.round(medianOwnerValue.value * ratio);
+          const scaled = price(s);
+          if (ratio === 1) confirm(blank.total, scaled.total, "value");
+          enterBill(s, Math.round(scaled.bill));
+          assert.ok(s.homeOverrides);
+          const paid = price(s);
+          confirm(scaled.total, paid.total, `bill x${ratio}`);
+          for (const choice of [true, false]) {
+            if (s.home === "US-WI" && !choice) continue;
+            s.homeOverrides.propertyReliefAlreadyIncluded = choice;
+            const chosen = price(s);
+            assert.equal(chosen.result.inputs.propertyReliefAlreadyIncluded, choice);
+            if (choice === paid.result.inputs.propertyReliefAlreadyIncluded)
+              confirm(scaled.total, chosen.total, `bill x${ratio} relief ${choice}`);
+          }
+          delete s.homeOverrides;
+        }
+        s.household = {};
+        s.tenure = "renter";
+        const rent = price(s);
+        s.household.monthlyQualifyingRent = monthlyGrossRent.value;
+        confirm(rent.total, price(s).total, "rent");
+      }
+    i++;
+  }
+  assert.equal(i, 50);
+  t.diagnostic(`${count} confirmations, largest difference $${largest.toFixed(2)} for ${example}`);
+});
+
+test("a partial NJ payment included on the bill only reduces the remaining cash", () => {
+  const s = household("NJ", 70, 42000);
+  s.homeOverrides = {
+    home: s.home,
+    year: s.year,
+    annualPropertyBill: 8000,
+    propertyReliefAlreadyIncluded: true,
+    njEmbeddedRelief: 1000,
+  };
+  assert.equal(price(s).total.toFixed(2), "11838.42");
+  s.homeOverrides.annualPropertyBill = 9000;
+  s.homeOverrides.propertyReliefAlreadyIncluded = false;
+  assert.equal(price(s).total.toFixed(2), "11838.42");
+});
+
+test("the Kansas advance changes the payment once and a personal certification wins", () => {
+  const s = household("KS", 66, 42000);
+  s.homeOverrides = {
+    home: s.home,
+    year: s.year,
+    annualPropertyBill: 3000,
+    ksHomestead: { svrQualification: "veteran" },
+  };
+  assert.equal(price(s).total.toFixed(2), "9994.13");
+  s.homeOverrides.ksRefundAdvance = 100;
+  s.homeOverrides.propertyReliefAlreadyIncluded = false;
+  assert.equal(price(s).total.toFixed(2), "9994.13");
+  s.homeOverrides.annualPropertyBill = 2900;
+  s.homeOverrides.propertyReliefAlreadyIncluded = true;
+  assert.equal(price(s).total.toFixed(2), "9994.13");
+});
+
+test("gross bills take only the printed credit, using the entered amount", () => {
+  for (const [code, gross, net] of [
+    ["VA", 2800, 1400],
+    ["DE", 1000, 700],
+    ["NY", 1000, 400],
+    ["MD", 3100, 2580],
+    ["IN", 2000, 1665],
+    ["MT", 1368, 270],
+  ] as const) {
+    const s = household(code, 70, 85000);
+    enterBill(s, net);
+    const expected = price(s).total;
+    assert.ok(s.homeOverrides);
+    s.homeOverrides.annualPropertyBill = gross;
+    s.homeOverrides.propertyReliefAlreadyIncluded = false;
+    const result = price(s);
+    assert.equal(result.total, expected, code);
+    assert.ok(
+      result.result.assumedAnswers?.some(a => a.note.includes("additional bill credits")),
+      code,
+    );
+  }
+});
+
+test("Montana applies the PTAP cap, higher tier and separate effective rate rounding", () => {
+  const s = household("MT", 70, 85000);
+  for (const [homeValue, bill] of [
+    [213750, 135],
+    [595650, 376.2],
+    [880650, 1456.2],
+    [1710000, 5115],
+  ]) {
+    s.household.homeValue = homeValue;
+    assert.equal(price(s).bill, bill, String(homeValue));
+  }
+});
+
+test("separate receipts and partial assessments keep the rest of the parcel", () => {
+  const s = household("MN", 70, 42000);
+  s.homeOverrides = {
+    home: s.home,
+    year: s.year,
+    mnPriorYearPropertyTaxRefund: { amountReceived: 100, federallyTaxableAmount: 0 },
+  };
+  assert.equal(price(s).total.toFixed(2), "8689.12");
+  s.homeOverrides.annualPropertyBill = 4000;
+  s.homeOverrides.propertyReliefAlreadyIncluded = true;
+  assert.equal(price(s).total.toFixed(2), "8689.12");
+  s.homeOverrides.mnHomesteadRefundReceived = { priorYearHouseholdIncome: 200000 };
+  assert.equal(price(s).total.toFixed(2), "11111.12");
+  const nh = household("NH", 70, 30000);
+  nh.nhHomesteadRelief = { qualifyingHomesteadPercent: 50 };
+  const amount = price(nh);
+  assert.equal(amount.bill, 2297.6);
+  assert.equal(amount.result.inputs.nhHomesteadRelief?.assessedValueAfterExemptions, 160000);
+  assert.ok(!amount.result.assumedAnswers?.some(a => a.control === "nhDp8Share"));
+  enterBill(nh, 2298);
+  assert.equal(price(nh).total.toFixed(2), "5041.31");
 });

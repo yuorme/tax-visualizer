@@ -21,6 +21,10 @@
     "ageCredit": 150, "supplementalCredit": 0.1, "maximum": 300, "growthLimit": 2134.33,
     "sources": ["p882-in-bill"]
   },
+  "montana": {
+    "marketValue": 300000, "reduction": 0.8,
+    "sources": ["p4-w-mt-ptap-2026", "p6cw-mt-etr-2026", "p6cw-mt-homestead-2026"]
+  },
   "minnesota": { "priorIncome": 45000, "sources": ["p414-mn-m1pr-payable-2026", "p627-mn-m1pr"] },
   "washington": { "assessment": 300000, "sources": ["p4-w-wa-property-law", "p4-w-wa-property-2026"] },
   "virginia": { "share": 0.5, "sources": ["p857-va-fairfax"] },

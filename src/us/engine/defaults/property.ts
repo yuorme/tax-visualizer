@@ -1,12 +1,12 @@
 import bills from "../../../../data/us/2026/publication/property-bills.json" with { type: "json" };
 import { outsideWorkingAgeCoverage, propertyBill, type UsScenario } from "../../contracts/household.ts";
+import type { JurisdictionInputs } from "../../contracts/stages.ts";
 import type { Datum, Jurisdiction } from "../../contracts/values.ts";
 import type { JurisdictionData } from "../../data/schema.ts";
-import { assumedOwnerResidence, seniorResidenceExample, typicalSeniorHome } from "../../data/senior-residences.ts";
+import { seniorResidenceExample, typicalSeniorHome } from "../../data/senior-residences.ts";
 import { type AssumedAnswer, disclosure, dollars } from "../household/senior-answers.ts";
 import { type VisitorScenario, visitor } from "../household/visitor-answers.ts";
 import type { HouseholdJurisdictionResult } from "../household.ts";
-import { neLaunchPtcPayment } from "../state/ne/ptc.ts";
 
 // Only the column copy requests the parcel. The entered market value stays in
 // shared quantities for every eligibility test and for the other columns.
@@ -29,86 +29,100 @@ export function seniorEstimate(s: UsScenario, state: Jurisdiction, median?: Datu
 
 const programs: Partial<Record<string, { payment: string; flag?: string; sources: string[] }>> = bills.programs;
 
-// Only programs which consult the bill flag or need prior parcel facts use
-// this policy. Return credits independent of the flag keep their own rules.
-export function billDefaults(s: VisitorScenario, data: JurisdictionData, answers: AssumedAnswer[]) {
+// Only the calculation copy sees these assumptions. Keep personal answers
+// in the original overrides, including explicit zero payments.
+export function billDefaults(
+  s: VisitorScenario,
+  data: JurisdictionData,
+  answers: AssumedAnswer[],
+  parcel?: JurisdictionInputs,
+): VisitorScenario {
   const state = data.jurisdiction;
   const defaults = s[visitor];
-  if (!defaults || data.housingCredits.status !== "available") return;
+  if (!defaults || state === "US-DC") return s;
   if (s.tenure === "renter") {
-    // Home asks for gross rent. The Maine worksheet removes bundled utilities
-    // once, for both a typical and a typed amount. Filed qualifying rent is net.
     if (state === "US-ME") defaults.quantities.rentBasis = "acs-gross-rent-proxy";
-    return;
+    return s;
   }
   const bill = propertyBill(s, state);
+  if (bill === undefined) return s;
   const home = s.home === state ? s.homeOverrides : undefined;
-  if (bill === undefined || home?.propertyReliefAlreadyIncluded !== undefined || home?.njEmbeddedRelief !== undefined)
-    return;
-  const parcel = assumedOwnerResidence({ ...s, seniorResidence: "launch-2026" }, state, true);
   const { inputs } = defaults;
-  for (const { program } of data.housingCredits.programs) {
-    const rule = programs[program];
-    if (rule?.payment !== "separate") continue;
-    // One editor flag serves different purposes. Senior net bills already
-    // reflect assessor relief. Kansas uses it only for the optional advance,
-    // so the separate refund leaves the advance question intact.
+  const senior = s.filingUnit.adults.some(outsideWorkingAgeCoverage);
+  const rules = data.housingCredits.status === "available" ? data.housingCredits.programs : [];
+  const separate = rules.some(({ program }) => programs[program]?.flag === "working-age-refund") && !senior;
+  if (separate && (!home?.njEmbeddedRelief || home.propertyReliefAlreadyIncluded === false))
+    inputs.propertyReliefAlreadyIncluded = false;
+  if (state === "US-MN" && (home?.mnHomesteadRefundReceived || parcel)) {
+    inputs.propertyReliefAlreadyIncluded = false;
+    if (!home?.mnHomesteadRefundReceived)
+      inputs.mnHomesteadRefundReceived = { priorYearHouseholdIncome: bills.minnesota.priorIncome };
+  }
+  if (home && inputs.propertyReliefAlreadyIncluded === false && home.propertyReliefAlreadyIncluded === undefined)
+    answers.push(disclosure("relief", "Property relief included in bill", "No, the refund is paid separately", "Home"));
+
+  if (parcel) {
     if (
-      (rule.flag === "working-age-refund" && !s.filingUnit.adults.some(outsideWorkingAgeCoverage)) ||
-      (rule.flag === "filed-refund" &&
-        (home?.mnHomesteadRefundReceived || (bill && parcel && !home?.mnPriorYearPropertyTaxRefund)))
-    )
-      inputs.propertyReliefAlreadyIncluded = false;
-    switch (program) {
-      case "mn-homestead-refund-v2":
-        if (inputs.propertyReliefAlreadyIncluded === false && !home?.mnHomesteadRefundReceived)
-          inputs.mnHomesteadRefundReceived = { priorYearHouseholdIncome: bills.minnesota.priorIncome };
-        break;
-      case "ne-form-ptc-v1":
-        if (bill && parcel && home?.nePtcQualifiedPaid === undefined) {
-          const paid = neLaunchPtcPayment(data.housing.medianOwnerValue, data.housingCredits);
-          if (paid.status === "available") {
-            inputs.nePtcQualifiedPaid = paid;
-            answers.push(
-              disclosure(
-                "nePtcQualifiedPaid",
-                "Qualifying community college property tax paid (USD)",
-                dollars(paid.value),
-                "Home",
-              ),
-            );
-          }
-        }
-        break;
-      case "nh-low-moderate-property-relief":
-        if (bill && parcel?.nhHomesteadRelief && !s.nhHomesteadRelief && !home?.nhHomesteadRelief) {
-          inputs.nhHomesteadRelief = { ...parcel.nhHomesteadRelief };
-          inputs.seniorLaunchParcel = true;
-        }
-        break;
-      case "ks-svr-v1":
-        if (
-          bill &&
-          parcel?.ksBaseYear &&
-          !home?.ksHomestead?.otherClaimFiled &&
-          home?.ksHomestead?.svrBaseYear === undefined
-        ) {
-          inputs.ksHomestead = { svrBaseYear: parcel.ksBaseYear };
-          answers.push({
-            control: "",
-            label: "Kansas base-year history",
-            effective: dollars(parcel.ksBaseYear.tax),
-            note: `Kansas freeze base tax of ${dollars(parcel.ksBaseYear.tax)} assumed. Not covered: personal base-year history.`,
-          });
-        }
-        break;
-      case "nj-pas-payments-v2":
-        if (parcel && bill) inputs.seniorLaunchParcel = true;
-        break;
+      parcel.ksHomestead?.svrBaseYear &&
+      !home?.ksHomestead?.otherClaimFiled &&
+      home?.ksHomestead?.svrBaseYear === undefined
+    ) {
+      const { svrBaseYear, svrQualification } = parcel.ksHomestead;
+      inputs.ksHomestead = { svrBaseYear, svrQualification };
+      answers.push({
+        control: "",
+        label: "Kansas base-year history",
+        effective: dollars(svrBaseYear.tax),
+        note: `Kansas freeze base tax of ${dollars(svrBaseYear.tax)} assumed. Age test applies unless a special qualification is entered. Not covered: personal base-year history.`,
+      });
+    }
+    if (state === "US-NJ") inputs.seniorLaunchParcel = true;
+    if (parcel.nePtcQualifiedPaid && home?.nePtcQualifiedPaid === undefined) {
+      inputs.nePtcQualifiedPaid = parcel.nePtcQualifiedPaid;
+      inputs.seniorLaunchParcel = true;
+    }
+    if (parcel.nhHomesteadRelief && !home?.nhHomesteadRelief) {
+      inputs.nhHomesteadRelief = parcel.nhHomesteadRelief;
+      inputs.seniorLaunchParcel = true;
+    }
+    if (parcel.wvSctcTax !== undefined && home?.wvSctcTax === undefined) {
+      inputs.wvSctcTax = Math.min(bill, parcel.wvSctcTax);
+      inputs.seniorLaunchParcel = true;
+    }
+    if (
+      parcel.miHomesteadTaxableValueExcludingFarmland !== undefined &&
+      home?.miHomesteadTaxableValueExcludingFarmland === undefined
+    ) {
+      inputs.miHomesteadTaxableValueExcludingFarmland = parcel.miHomesteadTaxableValueExcludingFarmland;
+      inputs.seniorLaunchParcel = true;
+    }
+    if (state === "US-MA") {
+      inputs.maExampleAssessment = parcel.maExampleAssessment;
+      inputs.seniorLaunchParcel = true;
+    }
+    if (parcel.vtHomestead && !home?.vtHomestead) {
+      inputs.vtHomestead = parcel.vtHomestead;
+      inputs.seniorLaunchParcel = true;
     }
   }
-  if (home && inputs.propertyReliefAlreadyIncluded === false)
-    answers.push(disclosure("relief", "Property relief included in bill", "No, the refund is paid separately", "Home"));
+
+  // A gross bill is already assessed. Only relief printed as a credit
+  // remains to be taken. KS advances and ND applications have their own
+  // worksheets, as do working-age MD and MT homeowners.
+  if (
+    home?.propertyReliefAlreadyIncluded !== false ||
+    state === "US-KS" ||
+    state === "US-ND" ||
+    (!senior && (state === "US-MD" || state === "US-MT"))
+  )
+    return s;
+  if (state === "US-NJ") inputs.njEmbeddedRelief = 0;
+  const credit = Math.min(bill, parcel?.exampleBillCredit ?? 0);
+  const net = Math.round((bill - credit) * 100) / 100;
+  const note = disclosure("relief", "Property relief included in bill", dollars(credit), "Home");
+  note.note = `Estimated ${dollars(credit)} of additional bill credits, leaving ${dollars(net)} payable. Change the bill or relief choice under Home.`;
+  answers.push(note);
+  return { ...s, homeOverrides: { ...home, annualPropertyBill: net, propertyReliefAlreadyIncluded: true } };
 }
 
 type Result = Omit<HouseholdJurisdictionResult, "healthCost">;

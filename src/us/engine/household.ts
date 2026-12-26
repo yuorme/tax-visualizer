@@ -32,7 +32,12 @@ import { type AssumedAnswer, withUsualAnswers } from "./household/usual-answers.
 import { type VisitorScenario, visitor } from "./household/visitor-answers.ts";
 import { visitorBenefits } from "./household/visitor-benefits.ts";
 import { calculateEmployeePayroll } from "./payroll/index.ts";
-import { lakeGap, pensionGap, unknownIndianaPension } from "./state/base/regions/mw/indiana.ts";
+import {
+  lakeGap,
+  pensionGap,
+  resolveIndianaCountyTax,
+  unknownIndianaPension,
+} from "./state/base/regions/mw/indiana.ts";
 import { newYorkLocalAssumptions } from "./state/credits/regions/ne/new-york-local.ts";
 import { oregonUnfinishedCityLine } from "./state/credits/regions/w/oregon-local.ts";
 import { type KansasClaim, ksClaimSchema } from "./state/ks/homestead.ts";
@@ -274,6 +279,10 @@ function calculateBar(
     fullyRefundable ? { ...raw, propertyReliefAlreadyIncluded: true } : raw,
     mayHaveOwnerRelief ? seniorProgram : undefined,
   );
+  // The resolver parses a stored scenario, stripping the column-only scale.
+  // Price CT-40 on the same scaled payment as IT-40 before either election.
+  if (jurisdiction === "US-IN" && resolved.annualOwnerTax !== raw.annualOwnerTax && resolved.seniorLaunchParcel)
+    resolved.inCountyTax = resolveIndianaCountyTax(scenario, quantities, resolved, data);
   if (jurisdiction === "US-KS" && scenario.tenure === "owner") {
     const history: KansasClaim = {};
     if (federalEitcReceived !== undefined) history.federalEitcReceived = federalEitcReceived;

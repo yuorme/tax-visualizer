@@ -222,6 +222,7 @@ export function withUsualAnswers(
   median?: Datum<"USD">,
 ): Result {
   const answers = [...sharedAnswers];
+  const entered = scenario.home === data.jurisdiction ? scenario.homeOverrides : undefined;
   // Resolving KS pension classification up front can settle the tax before
   // the homestead trial. Select the same senior parcel before pricing it.
   let usedHome = false;
@@ -241,7 +242,26 @@ export function withUsualAnswers(
   }
   if (visitorQuantities) {
     scenario = visitorColumn(scenario, data, answers, visitorQuantities);
-    billDefaults(scenario, data, answers);
+    // Resolve the very same parcel as the unedited estimate. A bill can
+    // replace its payment without erasing the roll or prior claims.
+    const bill = propertyBill(scenario, data.jurisdiction);
+    const example =
+      scenario.tenure === "owner" && bill !== undefined
+        ? seniorEstimate({ ...scenario, homeOverrides: undefined }, data.jurisdiction, median)
+        : undefined;
+    if (example) {
+      for (const c of comparisonBills) if (c.state === data.jurisdiction) delete example[c.key];
+    }
+    const parcel =
+      example &&
+      resolveSeniorProperty(
+        example,
+        data,
+        resolveJurisdictionInputs({ scenario: example, data, quantities: visitorQuantities }),
+        seniorHouseholdProgram(data, scenario.filingUnit),
+        entered?.propertyReliefAlreadyIncluded === false ? bill : undefined,
+      );
+    scenario = billDefaults(scenario, data, answers, parcel?.seniorLaunchParcel ? parcel : undefined);
   }
   let result = price(scenario);
   while (result.incomeTax.status === "incomplete") {
@@ -279,6 +299,13 @@ export function withUsualAnswers(
       }
     }
     result = displayBill(result, data);
+    // Show the entered charge and choice even if the election used the
+    // payment after credits or a separate refund worksheet.
+    if (entered?.propertyReliefAlreadyIncluded !== undefined && result.inputs.annualOwnerTax.status === "available") {
+      result.inputs.propertyReliefAlreadyIncluded = entered.propertyReliefAlreadyIncluded;
+      if (entered.annualPropertyBill !== undefined)
+        result.inputs.annualOwnerTax = { ...result.inputs.annualOwnerTax, value: entered.annualPropertyBill };
+    }
     const claims = seniorAnswers(scenario, data, result, visitorQuantities);
     if (
       (usedHome || parcel) &&
