@@ -34,14 +34,15 @@ test("ordinary dependent answers at each year-end age boundary", () => {
 
 test("relationship, months, SSN and support are separate facts", () => {
   const none = answers(false, false, false);
-  for (const relationship of ["stepchild", "foster-child", "sibling", "descendant", "other"] as const)
-    assert.deepEqual(ordinary({ ...child, relationship }), none);
+  for (const relationship of ["stepchild", "foster-child", "sibling", "descendant"] as const)
+    assert.deepEqual(ordinary({ ...child, relationship }), answers(true, false, true));
+  assert.deepEqual(ordinary({ ...child, relationship: "other" }), answers(false, true, false));
   for (const monthsInHome of [0, 5, 6]) {
     assert.deepEqual(ordinary({ ...child, monthsInHome }), none);
     assert.deepEqual(ordinary({ ...child, monthsInHome, age: 0 }), answers(true, false, true));
   }
   assert.deepEqual(ordinary({ ...child, monthsInHome: 7 }), answers(true, false, true));
-  assert.deepEqual(ordinary({ ...child, eligibleSsn: false }), none);
+  assert.deepEqual(ordinary({ ...child, eligibleSsn: false }), answers(false, true, true));
   assert.deepEqual(ordinary({ ...child, permanentlyDisabled: true }), none);
   assert.deepEqual(ordinary({ ...child, providedOverHalfOwnSupport: true }), answers(false, false, true));
 });

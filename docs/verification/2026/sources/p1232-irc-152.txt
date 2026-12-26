@@ -1,0 +1,430 @@
+Title: Public Law 108-311 — 2005 definition of dependent, §§201 and 208
+URL: https://www.govinfo.gov/content/pkg/PLAW-108publ311/pdf/PLAW-108publ311.pdf
+Fetched: 2026-12-26
+SHA-256 of the original: 55f8c1a0616b76e7049e61c036b395c8130eae81372a5ce7b9a4ae6d35a68e14
+Publication date modified: 2026-01-04
+PDF pages: 5-10,14 of 29
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 5 of 29 ---
+
+118 STAT. 1169PUBLIC LAW 108–311—OCT. 4, 2004
+as earned income which is taken into account in computing taxable
+income for the taxable year.’’.
+(b) EARNED INCOME CREDIT.—Subparagraph (B) of section
+32(c)(2) (relating to earned income) is amended—
+(1) by striking ‘‘and’’ at the end of clause (iv),
+(2) by striking the period at the end of clause (v) and
+inserting ‘‘, and’’, and
+(3) by adding at the end the following:
+‘‘(vi) in the case of any taxable year ending—
+‘‘(I) after the date of the enactment of this
+clause, and
+‘‘(II) before January 1, 2006,
+a taxpayer may elect to treat amounts excluded from
+gross income by reason of section 112 as earned
+income.’’.
+(c) EFFECTIVE DATE.—
+(1) CHILD TAX CREDIT.—The amendment made by sub-
+section (a) shall apply to taxable years beginning after
+December 31, 2003.
+(2) EARNED INCOME CREDIT.—The amendments made by
+subsection (b) shall apply to taxable years ending after the
+date of the enactment of this Act.
+SEC. 105. APPLICATION OF EGTRRA SUNSET TO THIS TITLE.
+Each amendment made by this title shall be subject to title
+IX of the Economic Growth and Tax Relief Reconciliation Act of
+2001 to the same extent and in the same manner as the provision
+of such Act to which such amendment relates.
+TITLE II—UNIFORM DEFINITION OF
+CHILD
+SEC. 201. UNIFORM DEFINITION OF CHILD, ETC.
+Section 152 is amended to read as follows:
+‘‘SEC. 152. DEPENDENT DEFINED.
+‘‘(a) IN GENERAL.—For purposes of this subtitle, the term
+‘dependent’ means—
+‘‘(1) a qualifying child, or
+‘‘(2) a qualifying relative.
+‘‘(b) EXCEPTIONS.—For purposes of this section—
+‘‘(1) DEPENDENTS INELIGIBLE.—If an individual is a
+dependent of a taxpayer for any taxable year of such taxpayer
+beginning in a calendar year, such individual shall be treated
+as having no dependents for any taxable year of such individual
+beginning in such calendar year.
+‘‘(2) MARRIED DEPENDENTS.—An individual shall not be
+treated as a dependent of a taxpayer under subsection (a)
+if such individual has made a joint return with the individual’s
+spouse under section 6013 for the taxable year beginning in
+the calendar year in which the taxable year of the taxpayer
+begins.
+‘‘(3) CITIZENS OR NATIONALS OF OTHER COUNTRIES.—
+‘‘(A) IN GENERAL.—The term ‘dependent’ does not
+include an individual who is not a citizen or national of
+the United States unless such individual is a resident
+26 USC 1 note.
+26 USC 32 note.
+26 USC 24 note.
+VerDate 11-MAY-2000 12:41 Oct 20, 2004 Jkt 039139 PO 00311 Frm 00005 Fmt 6580 Sfmt 6581 E:\PUBLAW\PUBL311.108 APPS06 PsN: PUBL311
+
+--- PDF page 6 of 29 ---
+
+118 STAT. 1170 PUBLIC LAW 108–311—OCT. 4, 2004
+of the United States or a country contiguous to the United
+States.
+‘‘(B) EXCEPTION FOR ADOPTED CHILD.—Subparagraph
+(A) shall not exclude any child of a taxpayer (within the
+meaning of subsection (f)(1)(B)) from the definition of
+‘dependent’ if—
+‘‘(i) for the taxable year of the taxpayer, the child
+has the same principal place of abode as the taxpayer
+and is a member of the taxpayer’s household, and
+‘‘(ii) the taxpayer is a citizen or national of the
+United States.
+‘‘(c) QUALIFYING CHILD.—For purposes of this section—
+‘‘(1) IN GENERAL.—The term ‘qualifying child’ means, with
+respect to any taxpayer for any taxable year, an individual—
+‘‘(A) who bears a relationship to the taxpayer described
+in paragraph (2),
+‘‘(B) who has the same principal place of abode as
+the taxpayer for more than one-half of such taxable year,
+‘‘(C) who meets the age requirements of paragraph
+(3), and
+‘‘(D) who has not provided over one-half of such individ-
+ual’s own support for the calendar year in which the taxable
+year of the taxpayer begins.
+‘‘(2) RELATIONSHIP.—For purposes of paragraph (1)(A), an
+individual bears a relationship to the taxpayer described in
+this paragraph if such individual is—
+‘‘(A) a child of the taxpayer or a descendant of such
+a child, or
+‘‘(B) a brother, sister, stepbrother, or stepsister of the
+taxpayer or a descendant of any such relative.
+‘‘(3) AGE REQUIREMENTS.—
+‘‘(A) IN GENERAL.—For purposes of paragraph (1)(C),
+an individual meets the requirements of this paragraph
+if such individual—
+‘‘(i) has not attained the age of 19 as of the close
+of the calendar year in which the taxable year of the
+taxpayer begins, or
+‘‘(ii) is a student who has not attained the age
+of 24 as of the close of such calendar year.
+‘‘(B) SPECIAL RULE FOR DISABLED.—In the case of an
+individual who is permanently and totally disabled (as
+defined in section 22(e)(3)) at any time during such cal-
+endar year, the requirements of subparagraph (A) shall
+be treated as met with respect to such individual.
+‘‘(4) SPECIAL RULE RELATING TO 2 OR MORE CLAIMING QUALI-
+FYING CHILD.—
+‘‘(A) IN GENERAL.—Except as provided in subparagraph
+(B), if (but for this paragraph) an individual may be and
+is claimed as a qualifying child by 2 or more taxpayers
+for a taxable year beginning in the same calendar year,
+such individual shall be treated as the qualifying child
+of the taxpayer who is—
+‘‘(i) a parent of the individual, or
+‘‘(ii) if clause (i) does not apply, the taxpayer with
+the highest adjusted gross income for such taxable
+year.
+VerDate 11-MAY-2000 01:10 Oct 12, 2004 Jkt 039128 PO 00002 Frm 00006 Fmt 6580 Sfmt 6581 E:\PUBLAW\PUBL311.108 SSWEST PsN: PUBL311
+
+--- PDF page 7 of 29 ---
+
+118 STAT. 1171PUBLIC LAW 108–311—OCT. 4, 2004
+‘‘(B) MORE THAN 1 PARENT CLAIMING QUALIFYING
+CHILD.—If the parents claiming any qualifying child do
+not file a joint return together, such child shall be treated
+as the qualifying child of—
+‘‘(i) the parent with whom the child resided for
+the longest period of time during the taxable year,
+or ‘‘(ii) if the child resides with both parents for the
+same amount of time during such taxable year, the
+parent with the highest adjusted gross income.
+‘‘(d) QUALIFYING RELATIVE.—For purposes of this section—
+‘‘(1) IN GENERAL.—The term ‘qualifying relative’ means,
+with respect to any taxpayer for any taxable year, an
+individual—
+‘‘(A) who bears a relationship to the taxpayer described
+in paragraph (2),
+‘‘(B) whose gross income for the calendar year in which
+such taxable year begins is less than the exemption amount
+(as defined in section 151(d)),
+‘‘(C) with respect to whom the taxpayer provides over
+one-half of the individual’s support for the calendar year
+in which such taxable year begins, and
+‘‘(D) who is not a qualifying child of such taxpayer
+or of any other taxpayer for any taxable year beginning
+in the calendar year in which such taxable year begins.
+‘‘(2) RELATIONSHIP.—For purposes of paragraph (1)(A), an
+individual bears a relationship to the taxpayer described in
+this paragraph if the individual is any of the following with
+respect to the taxpayer:
+‘‘(A) A child or a descendant of a child.
+‘‘(B) A brother, sister, stepbrother, or stepsister.
+‘‘(C) The father or mother, or an ancestor of either.
+‘‘(D) A stepfather or stepmother.
+‘‘(E) A son or daughter of a brother or sister of the
+taxpayer.
+‘‘(F) A brother or sister of the father or mother of
+the taxpayer.
+‘‘(G) A son-in-law, daughter-in-law, father-in-law,
+mother-in-law, brother-in-law, or sister-in-law.
+‘‘(H) An individual (other than an individual who at
+any time during the taxable year was the spouse, deter-
+mined without regard to section 7703, of the taxpayer)
+who, for the taxable year of the taxpayer, has the same
+principal place of abode as the taxpayer and is a member
+of the taxpayer’s household.
+‘‘(3) SPECIAL RULE RELATING TO MULTIPLE SUPPORT AGREE-
+MENTS.—For purposes of paragraph (1)(C), over one-half of
+the support of an individual for a calendar year shall be treated
+as received from the taxpayer if—
+‘‘(A) no one person contributed over one-half of such
+support,
+‘‘(B) over one-half of such support was received from
+2 or more persons each of whom, but for the fact that
+any such person alone did not contribute over one-half
+of such support, would have been entitled to claim such
+individual as a dependent for a taxable year beginning
+in such calendar year,
+VerDate 11-MAY-2000 01:10 Oct 12, 2004 Jkt 039128 PO 00002 Frm 00007 Fmt 6580 Sfmt 6581 E:\PUBLAW\PUBL311.108 SSWEST PsN: PUBL311
+
+--- PDF page 8 of 29 ---
+
+118 STAT. 1172 PUBLIC LAW 108–311—OCT. 4, 2004
+‘‘(C) the taxpayer contributed over 10 percent of such
+support, and
+‘‘(D) each person described in subparagraph (B) (other
+than the taxpayer) who contributed over 10 percent of
+such support files a written declaration (in such manner
+and form as the Secretary may by regulations prescribe)
+that such person will not claim such individual as a
+dependent for any taxable year beginning in such calendar
+year.
+‘‘(4) SPECIAL RULE RELATING TO INCOME OF HANDICAPPED
+DEPENDENTS.—
+‘‘(A) IN GENERAL.—For purposes of paragraph (1)(B),
+the gross income of an individual who is permanently and
+totally disabled (as defined in section 22(e)(3)) at any time
+during the taxable year shall not include income attrib-
+utable to services performed by the individual at a shel-
+tered workshop if—
+‘‘(i) the availability of medical care at such work-
+shop is the principal reason for the individual’s pres-
+ence there, and
+‘‘(ii) the income arises solely from activities at such
+workshop which are incident to such medical care.
+‘‘(B) SHELTERED WORKSHOP DEFINED.—For purposes of
+subparagraph (A), the term ‘sheltered workshop’ means
+a school—
+‘‘(i) which provides special instruction or training
+designed to alleviate the disability of the individual,
+and
+‘‘(ii) which is operated by an organization described
+in section 501(c)(3) and exempt from tax under section
+501(a), or by a State, a possession of the United States,
+any political subdivision of any of the foregoing, the
+United States, or the District of Columbia.
+‘‘(5) SPECIAL RULES FOR SUPPORT.—For purposes of this
+subsection—
+‘‘(A) payments to a spouse which are includible in
+the gross income of such spouse under section 71 or 682
+shall not be treated as a payment by the payor spouse
+for the support of any dependent, and
+‘‘(B) in the case of the remarriage of a parent, support
+of a child received from the parent’s spouse shall be treated
+as received from the parent.
+‘‘(e) SPECIAL RULE FOR DIVORCED PARENTS.—
+‘‘(1) IN GENERAL.—Notwithstanding subsection (c)(1)(B),
+(c)(4), or (d)(1)(C), if—
+‘‘(A) a child receives over one-half of the child’s support
+during the calendar year from the child’s parents—
+‘‘(i) who are divorced or legally separated under
+a decree of divorce or separate maintenance,
+‘‘(ii) who are separated under a written separation
+agreement, or
+‘‘(iii) who live apart at all times during the last
+6 months of the calendar year, and
+‘‘(B) such child is in the custody of 1 or both of the
+child’s parents for more than one-half of the calendar year,
+VerDate 11-MAY-2000 01:10 Oct 12, 2004 Jkt 039128 PO 00002 Frm 00008 Fmt 6580 Sfmt 6581 E:\PUBLAW\PUBL311.108 SSWEST PsN: PUBL311
+
+--- PDF page 9 of 29 ---
+
+118 STAT. 1173PUBLIC LAW 108–311—OCT. 4, 2004
+such child shall be treated as being the qualifying child or
+qualifying relative of the noncustodial parent for a calendar
+year if the requirements described in paragraph (2) are met.
+‘‘(2) REQUIREMENTS.—For purposes of paragraph (1), the
+requirements described in this paragraph are met if—
+‘‘(A) a decree of divorce or separate maintenance or
+written separation agreement between the parents
+applicable to the taxable year beginning in such calendar
+year provides that—
+‘‘(i) the noncustodial parent shall be entitled to
+any deduction allowable under section 151 for such
+child, or
+‘‘(ii) the custodial parent will sign a written dec-
+laration (in such manner and form as the Secretary
+may prescribe) that such parent will not claim such
+child as a dependent for such taxable year, or
+‘‘(B) in the case of such an agreement executed before
+January 1, 1985, the noncustodial parent provides at least
+$600 for the support of such child during such calendar
+year.
+For purposes of subparagraph (B), amounts expended for the
+support of a child or children shall be treated as received
+from the noncustodial parent to the extent that such parent
+provided amounts for such support.
+‘‘(3) CUSTODIAL PARENT AND NONCUSTODIAL PARENT.—For
+purposes of this subsection—
+‘‘(A) CUSTODIAL PARENT.—The term ‘custodial parent’
+means the parent with whom a child shared the same
+principal place of abode for the greater portion of the
+calendar year.
+‘‘(B) NONCUSTODIAL PARENT.—The term ‘noncustodial
+parent’ means the parent who is not the custodial parent.
+‘‘(4) EXCEPTION FOR MULTIPLE-SUPPORT AGREEMENTS.—This
+subsection shall not apply in any case where over one-half
+of the support of the child is treated as having been received
+from a taxpayer under the provision of subsection (d)(3).
+‘‘(f) OTHER DEFINITIONS AND RULES.—For purposes of this
+section—
+‘‘(1) CHILD DEFINED.—
+‘‘(A) IN GENERAL.—The term ‘child’ means an individual
+who is—
+‘‘(i) a son, daughter, stepson, or stepdaughter of
+the taxpayer, or
+‘‘(ii) an eligible foster child of the taxpayer.
+‘‘(B) ADOPTED CHILD.—In determining whether any of
+the relationships specified in subparagraph (A)(i) or para-
+graph (4) exists, a legally adopted individual of the tax-
+payer, or an individual who is lawfully placed with the
+taxpayer for legal adoption by the taxpayer, shall be treated
+as a child of such individual by blood.
+‘‘(C) ELIGIBLE FOSTER CHILD.—For purposes of subpara-
+graph (A)(ii), the term ‘eligible foster child’ means an indi-
+vidual who is placed with the taxpayer by an authorized
+placement agency or by judgment, decree, or other order
+of any court of competent jurisdiction.
+VerDate 11-MAY-2000 01:10 Oct 12, 2004 Jkt 039128 PO 00002 Frm 00009 Fmt 6580 Sfmt 6581 E:\PUBLAW\PUBL311.108 SSWEST PsN: PUBL311
+
+--- PDF page 10 of 29 ---
+
+118 STAT. 1174 PUBLIC LAW 108–311—OCT. 4, 2004
+‘‘(2) STUDENT DEFINED.—The term ‘student’ means an indi-
+vidual who during each of 5 calendar months during the cal-
+endar year in which the taxable year of the taxpayer begins—
+‘‘(A) is a full-time student at an educational organiza-
+tion described in section 170(b)(1)(A)(ii), or
+‘‘(B) is pursuing a full-time course of institutional on-
+farm training under the supervision of an accredited agent
+of an educational organization described in section
+170(b)(1)(A)(ii) or of a State or political subdivision of a
+State.
+‘‘(3) DETERMINATION OF HOUSEHOLD STATUS.—An individual
+shall not be treated as a member of the taxpayer’s household
+if at any time during the taxable year of the taxpayer the
+relationship between such individual and the taxpayer is in
+violation of local law.
+‘‘(4) BROTHER AND SISTER.—The terms ‘brother’ and ‘sister’
+include a brother or sister by the half blood.
+‘‘(5) SPECIAL SUPPORT TEST IN CASE OF STUDENTS.—For
+purposes of subsections (c)(1)(D) and (d)(1)(C), in the case of
+an individual who is—
+‘‘(A) a child of the taxpayer, and
+‘‘(B) a student,
+amounts received as scholarships for study at an educational
+organization described in section 170(b)(1)(A)(ii) shall not be
+taken into account.
+‘‘(6) TREATMENT OF MISSING CHILDREN.—
+‘‘(A) IN GENERAL.—Solely for the purposes referred to
+in subparagraph (B), a child of the taxpayer—
+‘‘(i) who is presumed by law enforcement authori-
+ties to have been kidnapped by someone who is not
+a member of the family of such child or the taxpayer,
+and
+‘‘(ii) who had, for the taxable year in which the
+kidnapping occurred, the same principal place of abode
+as the taxpayer for more than one-half of the portion
+of such year before the date of the kidnapping,
+shall be treated as meeting the requirement of subsection
+(c)(1)(B) with respect to a taxpayer for all taxable years
+ending during the period that the child is kidnapped.
+‘‘(B) PURPOSES.—Subparagraph (A) shall apply solely
+for purposes of determining—
+‘‘(i) the deduction under section 151(c),
+‘‘(ii) the credit under section 24 (relating to child
+tax credit),
+‘‘(iii) whether an individual is a surviving spouse
+or a head of a household (as such terms are defined
+in section 2), and
+‘‘(iv) the earned income credit under section 32.
+‘‘(C) COMPARABLE TREATMENT OF CERTAIN QUALIFYING
+RELATIVES.—For purposes of this section, a child of the
+taxpayer—
+‘‘(i) who is presumed by law enforcement authori-
+ties to have been kidnapped by someone who is not
+a member of the family of such child or the taxpayer,
+and
+Applicability.
+VerDate 11-MAY-2000 01:10 Oct 12, 2004 Jkt 039128 PO 00002 Frm 00010 Fmt 6580 Sfmt 6581 E:\PUBLAW\PUBL311.108 SSWEST PsN: PUBL311
+
+--- PDF page 14 of 29 ---
+
+118 STAT. 1178 PUBLIC LAW 108–311—OCT. 4, 2004
+(19) Section 220(d)(2)(A) is amended by inserting ‘‘, deter-
+mined without regard to subsections (b)(1), (b)(2), and (d)(1)(B)
+thereof’’ after ‘‘section 152’’.
+(20) Section 221(d)(4) is amended by inserting ‘‘(determined
+without regard to subsections (b)(1), (b)(2), and (d)(1)(B)
+thereof)’’ after ‘‘section 152’’.
+(21) Section 529(e)(2)(B) is amended by striking ‘‘para-
+graphs (1) through (8) of section 152(a)’’ and inserting ‘‘subpara-
+graphs (A) through (G) of section 152(d)(2)’’.
+(22) Section 2032A(c)(7)(D) is amended by striking ‘‘section
+151(c)(4)’’ and inserting ‘‘section 152(f)(2)’’.
+(23) Section 2057(d)(2)(B) is amended by inserting ‘‘, deter-
+mined without regard to subsections (b)(1), (b)(2), and (d)(1)(B)
+thereof’’ after ‘‘section 152’’.
+(24) Section 7701(a)(17) is amended by striking ‘‘152(b)(4),
+682,’’ and inserting ‘‘682’’.
+(25) Section 7702B(f)(2)(C)(iii) is amended by striking
+‘‘paragraphs (1) through (8) of section 152(a)’’ and inserting
+‘‘subparagraphs (A) through (G) of section 152(d)(2)’’.
+(26) Section 7703(b)(1) is amended—
+(A) by striking ‘‘151(c)(3)’’ and inserting ‘‘152(f)(1)’’,
+and (B) by striking ‘‘paragraph (2) or (4) of’’.
+SEC. 208. EFFECTIVE DATE.
+The amendments made by this title shall apply to taxable
+years beginning after December 31, 2004.
+TITLE III—EXTENSIONS OF CERTAIN
+EXPIRING PROVISIONS
+SEC. 301. RESEARCH CREDIT.
+(a) EXTENSION.—
+(1) IN GENERAL.—Section 41(h)(1)(B) (relating to termi-
+nation) is amended by striking ‘‘June 30, 2004’’ and inserting
+‘‘December 31, 2005’’.
+(2) CONFORMING AMENDMENT.—Section 45C(b)(1)(D) is
+amended by striking ‘‘June 30, 2004’’ and inserting ‘‘December
+31, 2005’’.
+(b) EFFECTIVE DATE.—The amendments made by this section
+shall apply to amounts paid or incurred after June 30, 2004.
+SEC. 302. PARITY IN THE APPLICATION OF CERTAIN LIMITS TO
+MENTAL HEALTH BENEFITS.
+(a) IN GENERAL.—Section 9812(f) is amended—
+(1) by striking ‘‘and’’ at the end of paragraph (1), and
+(2) by striking paragraph (2) and inserting the following
+new paragraphs:
+‘‘(2) on or after January 1, 2004, and before the date
+of the enactment of the Working Families Tax Relief Act of
+2004, and
+‘‘(3) after December 31, 2005.’’.
+(b) ERISA.—Section 712(f) of the Employee Retirement Income
+Security Act of 1974 (29 U.S.C. 1185a(f)) is amended by striking
+‘‘on or after December 31, 2004’’ and inserting ‘‘after December
+31, 2005’’.
+26 USC 41 note.
+26 USC 2 note.
+26 USC 7702.
+VerDate 11-MAY-2000 12:41 Oct 20, 2004 Jkt 039139 PO 00311 Frm 00014 Fmt 6580 Sfmt 6581 E:\PUBLAW\PUBL311.108 APPS06 PsN: PUBL311

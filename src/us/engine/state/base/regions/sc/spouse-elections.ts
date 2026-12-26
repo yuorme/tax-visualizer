@@ -3,7 +3,7 @@ import type { FilingUnit } from "../../../../../contracts/household.ts";
 import type { StateFilingStatus } from "../../../../../contracts/values.ts";
 import { assumeStateFilingStatus, ordinaryDependent } from "../../../../household/dependent-answers.ts";
 import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
-import { arkansasLowIncomeTax } from "../../../schedules/arkansas.ts";
+import { arkansasLowIncomeTax, arkansasClaimedDependent as claimedDependent } from "../../../schedules/arkansas.ts";
 import { ScheduleGap } from "../../../schedules/parameters.ts";
 import {
   amount,
@@ -59,7 +59,6 @@ function exemption(context: BaseRuleContext) {
 }
 
 type Dependent = FilingUnit["dependents"][number];
-const claimedDependent = (d: Dependent) => d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible;
 const directChild = (d: Dependent) => ["child", "stepchild", "descendant"].includes(d.relationship);
 
 function arkansasResidentQualifier(d: Dependent) {
