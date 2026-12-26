@@ -15,7 +15,7 @@ import { careAgeProblem, careDraftFromScenario } from "../topics/care.ts";
 import { topicEditor } from "../topics/editor.ts";
 import type { TopicEstimate } from "../topics/estimate.ts";
 import type { TopicView } from "../topics/view.ts";
-import { acceptDraft, openedScenario, sameLink, type WageDraft } from "./draft.ts";
+import { acceptDraft, openedScenario, sameLink, type WageDraft, wageHash } from "./draft.ts";
 import {
   creditsLine,
   type Entry,
@@ -41,7 +41,15 @@ import {
   showLowest,
   showTotals,
 } from "./result.ts";
-import { keepBenefits, keepUnfinished, readBenefits, readUnfinished, type Unfinished } from "./unfinished.ts";
+import {
+  keepBenefits,
+  keepUnfinished,
+  readBenefits,
+  readUnfinished,
+  rememberHead,
+  type Unfinished,
+  wasHead,
+} from "./unfinished.ts";
 import css from "./wages.css" with { type: "text" };
 import type { WageRequest } from "./worker.ts";
 
@@ -86,7 +94,7 @@ export function wageEditor(
         <button type="button" data-view="breakdown" aria-pressed="false">Breakdown</button>
         <button type="button" data-view="pair" aria-pressed="false">California and Canada</button></fieldset></div>
       <div id="us-comparison">
-        <div class="chart-heading"><div class="lbl-row"><h2 id="us-title">Tax across the US</h2>${info("About these estimates", "An estimate of a full year of taxes for 2026: income, payroll, sales, property and gas tax, after credits. It assumes you live and work in one state all year. Your entries stay on this device.")}</div>
+        <div class="chart-heading"><div class="lbl-row"><h2 id="us-title">Tax across the US</h2>${info("About these estimates", "We assume you live and work in one state all year, with one private-sector job per worker. We estimate state tax paid before refundable credits, as with ordinary withholding. Arkansas uses tax after credits. In DC you can enter the actual payment. Your household is saved on this device. Unfinished entries stay in this tab until you close it or open another household.")}</div>
           <div class="us-basis"><p id="us-basis"></p><p id="us-stale" role="status"></p></div></div>
         <div class="benchmarks">
           <div><label class="benchmark-label" for="us-home">Home state</label>
@@ -129,7 +137,7 @@ export function wageEditor(
   const calculator = new CalculationClient<WageRequest, TopicEstimate>(workerSource);
   const editors = [$("us-pay-card"), comparison, $("us-editor")];
   const boxes = textBoxes(root, editors, box => (box.form === form && box.name ? () => enter(box) : undefined));
-  const guard = editGuard(editors, undo, group => {
+  const guard = editGuard([...editors, $("us-states-view")], undo, group => {
     topics.showCareAge(group);
     showCard();
   });
@@ -422,6 +430,7 @@ export function wageEditor(
     returnFocus();
     // Its button may just have been replaced.
     if (!document.querySelector('[aria-describedby="tip"]')) shell().hideTip();
+    if (guard.locked) guard.sweep();
     placePin();
   }
   let difference = "";
@@ -562,9 +571,7 @@ export function wageEditor(
         peopleIn(base.filingUnit).filter(id => !staying.includes(id)),
       );
       const retired = Math.max(roster.retired ?? 0, highest);
-      const seeded = controls
-        .map(el => el.name)
-        .filter(key => defaults.has(key) && !rowIsJoining(key, joining));
+      const seeded = controls.map(el => el.name).filter(key => defaults.has(key) && !rowIsJoining(key, joining));
       if (topics.defaultTenure) seeded.push("tenure");
       const view = structuredClone(topics.view);
       const hasView =
@@ -656,8 +663,7 @@ export function wageEditor(
     if (!control) return { name: "This change" };
     // A new person is unfinished as a whole.
     const [, kind, n] = /^us-(.+)-(\d+)$/.exec(control.id) ?? [];
-    if (n && isNew(`${kind}-${n}`))
-      return { name: /^(wages|age|ssn)$/.test(kind) ? "Your spouse" : `Child ${n}` };
+    if (n && isNew(`${kind}-${n}`)) return { name: /^(wages|age|ssn)$/.test(kind) ? "Your spouse" : `Child ${n}` };
     const legend = (control.closest("fieldset") ?? control).querySelector("legend")?.textContent;
     const label = root.querySelector(`label[for="${CSS.escape(control.id)}"]`) ?? control.closest("label");
     const text = label?.textContent?.trim();
@@ -712,6 +718,10 @@ export function wageEditor(
     keep();
     if (accepted) {
       asked = accepted.hash;
+      rememberHead(
+        accepted.hash,
+        accepted.draft.scenario.filingUnit.filingStatus === married && statusAlone === "head-of-household",
+      );
       commit(accepted.draft, accepted.hash);
       void calculate(base, ++generation);
     }
@@ -786,7 +796,7 @@ export function wageEditor(
   });
   qs(root, ".comparison-view").addEventListener("click", ({ target }) => {
     const button = target instanceof Element && target.closest<HTMLElement>("button");
-    const view = button && button.dataset.view;
+    const view = button?.dataset.view;
     if (!view) return;
     for (const tab of root.querySelectorAll<HTMLElement>(".comparison-view button"))
       tab.setAttribute("aria-pressed", String(tab === button));
@@ -878,8 +888,7 @@ export function wageEditor(
       const { name } = control;
       const entry = answers(name);
       // A person who isn't in the household yet starts with the editor's defaults.
-      if (!before.has(name) && entry !== undefined && isNew(name) && !entered.has(keyOf(name)))
-        defaults.add(name);
+      if (!before.has(name) && entry !== undefined && isNew(name) && !entered.has(keyOf(name))) defaults.add(name);
       if (control instanceof HTMLSelectElement) control.value = String(entry);
       else if (control.type === "checkbox") control.checked = entry === true;
       else {
@@ -888,9 +897,15 @@ export function wageEditor(
       const origin = $(`us-origin-${name}`);
       control.setAttribute("aria-describedby", origin.id);
       control.dataset.group = groupOf(name);
-      origin.textContent = defaults.has(name)
-        ? name === "wages-1" ? "Example" : /Credit|eitc/.test(name) ? "Assumed" : ""
-        : "";
+      const example = name === "wages-1" && defaults.has(name);
+      origin.textContent = example
+        ? "Example"
+        : entry === undefined
+          ? ""
+          : defaults.has(name)
+            ? "Assumed"
+            : "User-entered";
+      origin.classList.toggle("sr-only", !example && !(defaults.has(name) && /Credit|eitc/.test(name)));
       if (/^wages-/.test(name) && !(typeof entry === "number" && Number.isNaN(entry)))
         placeSlider(control as HTMLInputElement, Number(entry ?? 0));
     }
@@ -1031,7 +1046,11 @@ export function wageEditor(
       base = openedScenario(draft.scenario);
       saved = savedEntries(base);
       roster = rosterOf(base.filingUnit, draft.retired);
-      statusAlone = "single";
+      statusAlone =
+        base.filingUnit.filingStatus === "head-of-household" ||
+        (base.filingUnit.filingStatus === married && wasHead(wageHash(draft)))
+          ? "head-of-household"
+          : "single";
       defaults = new Set(draft.defaults);
       topics.restore(draft.view, defaults.has("tenure"));
       showCard();

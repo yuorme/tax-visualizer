@@ -1,12 +1,13 @@
 import { $, must } from "../../../ui/dom.ts";
 import { type FilingUnit, filingUnitSchema, type UsScenario } from "../../contracts/household.ts";
+import limits from "../editor-limits.json" with { type: "json" };
 import { type Roster, setFilingStatus } from "../people.ts";
 import { syncDependentCareWithFilingUnit } from "../topics/care.ts";
 import { usualCredits } from "./credits.ts";
 import { paySlider } from "./pay-slider.ts";
 
 export const maxDependents = 6; // Editor capacity, independent of tax eligibility.
-const maximumEditorAge = 120;
+const maximumEditorAge = limits.maximumAge;
 const dependentSchema = filingUnitSchema.shape.dependents.element.shape;
 const maximumMonths = dependentSchema.monthsInHome.maxValue ?? 12;
 const creditFacts = {

@@ -37,6 +37,23 @@ export function readUnfinished(): Unfinished | undefined {
   } catch {}
 }
 
+// Only a removal in this tab needs to know how the visitor filed before adding a spouse.
+// Keep it out of shared links, and never apply it to a different household.
+const priorKey = "taxcmp-us-before-spouse";
+export function rememberHead(link: string, head: boolean) {
+  try {
+    if (head) sessionStorage.setItem(priorKey, link);
+    else sessionStorage.removeItem(priorKey);
+  } catch {}
+}
+export function wasHead(link: string) {
+  try {
+    return sessionStorage.getItem(priorKey) === link;
+  } catch {
+    return false;
+  }
+}
+
 const benefitsKey = "taxcmp-us-benefits";
 
 /** Social Security that isn't counted yet. A link can't hold half of it, so it stays on this device with the household. */

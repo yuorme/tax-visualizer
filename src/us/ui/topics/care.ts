@@ -1,9 +1,10 @@
 import type { FilingUnit } from "../../contracts/household.ts";
+import limits from "../editor-limits.json" with { type: "json" };
 import { newPersonId } from "../people.ts";
 import { FieldError } from "./fields.ts";
 
 export const maxCarePersons = 8;
-const maximumCareAge = 120;
+const maximumCareAge = limits.maximumAge;
 const wholeNumber = /^\d+$/;
 const validNumber = /^(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i;
 

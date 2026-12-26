@@ -79,6 +79,9 @@ button.us-amount {
 .us-amount.is-home {
   background: var(--prov-soft);
 }
+.us-pin-totals b {
+  font-variant-numeric: tabular-nums;
+}
 .us-amount.is-home b {
   color: var(--prov-text);
 }
@@ -290,7 +293,7 @@ body:has(.us-col[aria-describedby="tip"]) #tip {
 #us-pin {
   display: none;
 }
-@media (max-width: 859px), (max-height: 460px) {
+@media (max-width: 859px) and (min-height: 461px) {
   #us-pin.is-shown {
     position: fixed;
     inset: 0 0 auto;
@@ -315,11 +318,6 @@ body:has(.us-col[aria-describedby="tip"]) #tip {
     scroll-padding-top: 92px;
   }
 }
-@media (max-height: 460px) {
-  #us-pin .us-pin-bars {
-    display: none;
-  }
-}
 /* The totals of another household than the one on the page. */
 #us-pin[data-stale="open"] b {
   opacity: 0.55;
@@ -332,9 +330,6 @@ body:has(.us-col[aria-describedby="tip"]) #tip {
   display: flex;
   flex-wrap: wrap;
   gap: 0 14px;
-}
-.us-pin-totals b {
-  font-variant-numeric: tabular-nums;
 }
 .us-pin-bars {
   display: flex;

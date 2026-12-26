@@ -4,6 +4,7 @@ import { pruneDcDisabilityClaimants, type UsScenario } from "../../contracts/hou
 import { jurisdictionSchema } from "../../contracts/values.ts";
 import type { TextBoxes } from "../boxes.ts";
 import { personGroup } from "../people.ts";
+import { seniorHome } from "../wages/result.ts";
 import {
   baseOf,
   billElsewhere,
@@ -298,13 +299,11 @@ export function topicEditor(
     else delete control.dataset.money;
     if (!(control instanceof HTMLSelectElement) || !f.choices) return;
     const choices = f.choices.map(([value, text]): [string, string] => [value, choiceOf(f.id, text, value)]);
-    // A default that is one of the choices is shown as that choice, marked as assumed.
-    const assumed = f.choices.find(([, text]) => text === f.effective);
-    control.dataset.assumed = assumed?.[0] ?? "";
+    // Keep the blank option so that an explicit answer matching an assumption can still be given or reset.
     const blank = /^(?:|Unknown|Unclassified|Unconfirmed)$/.test(f.emptyChoice ?? f.effective)
       ? "Not answered"
       : `${f.id.startsWith("orWbfMethod") ? "" : "Assumed: "}${choiceOf(f.id, (f.emptyChoice ?? f.effective).replace(/ assumed$/, ""))}`;
-    syncOptions(control, assumed ? choices : [["", blank], ...choices]);
+    syncOptions(control, [["", blank], ...choices]);
   }
 
   /**
@@ -462,7 +461,8 @@ export function topicEditor(
         card.dataset.group = personGroup("care", entry.personId);
         legend.textContent = `Care for ${carePersonLabel(lastScenario.filingUnit, entry.personId)}`;
         origin.id = `us-topic-care-person-${n}-origin`;
-        origin.textContent = "";
+        origin.textContent = "User-entered";
+        origin.classList.add("sr-only");
         remove.setAttribute(
           "aria-label",
           `Remove care for ${carePersonLabel(lastScenario.filingUnit, entry.personId)}`,
@@ -664,7 +664,8 @@ export function topicEditor(
     (excludedInput.closest(".us-care-excluded") as HTMLElement).hidden =
       !rows.length && !draft.excludedBenefits && savedExcluded === undefined;
     const excludedOrigin = $("us-topic-care-excluded-origin");
-    excludedOrigin.textContent = "";
+    excludedOrigin.textContent = savedExcluded === undefined ? "" : "User-entered";
+    excludedOrigin.classList.add("sr-only");
     $<HTMLButtonElement>("us-topic-care-excluded-clear").hidden =
       savedExcluded === undefined && draft.excludedBenefits === "";
 
@@ -896,7 +897,7 @@ export function topicEditor(
           ? "Not counted yet"
           : "Needed to count it"
         : f.entered
-          ? ""
+          ? "User-entered"
           : f.id === "gallons"
             ? "Worked out"
             : needed.has(f.id)
@@ -904,8 +905,16 @@ export function topicEditor(
               : known && !/\bEnter\b/.test(f.effective)
                 ? "Assumed"
                 : "";
+      origin.classList.toggle("sr-only", origin.textContent === "User-entered");
+      if (estimate && f.id === "homeValue" && !f.entered) {
+        const states = [
+          seniorHome(estimate.home) && jurisdictionNames[lastScenario.home],
+          view.destination && seniorHome(estimate.destination) && jurisdictionNames[view.destination],
+        ].filter((name): name is string => !!name);
+        if (states.length) origin.textContent = `Replaced by a typical senior’s home in ${states.join(" and ")}`;
+      }
       action.hidden = !f.entered || !f.set || (editable && !!f.hideClear);
-      if (el instanceof HTMLSelectElement) el.value = pending.get(f.id) || f.entry || el.dataset.assumed || "";
+      if (el instanceof HTMLSelectElement) el.value = pending.get(f.id) ?? f.entry;
       else if (el instanceof HTMLInputElement) {
         // A default that is a sentence is the calculator's own reason, which the page says in its own words.
         el.placeholder = f.id.startsWith("orWbfHours-") ? "Full time" : /[a-z]{3}/.test(f.effective) ? "" : f.effective;
@@ -954,6 +963,7 @@ export function topicEditor(
       // The page only asks in miles and mpg now. An older link may have asked in kilometres.
       view = viewSchema.parse({ ...saved, units: "us" });
       card = cardOfTopic[view.topic];
+      rare.open = view.advanced.includes(view.topic);
       needed = new Set();
       tenureDefault = seededTenure;
       discard();

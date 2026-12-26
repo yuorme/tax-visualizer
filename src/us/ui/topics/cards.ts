@@ -68,12 +68,12 @@ const ordinary: Record<string, Wording> = {
   homeValue: {
     card: "home",
     label: "Home value",
-    tip: "We fill in the typical value in your state (US Census Bureau, 2025). It sets the property tax in every state. If you are about 66 to 74, we use a typical senior's home in each state instead, until you enter a value.",
+    tip: "We fill in the typical value in your state (US Census Bureau, 2025). It sets the property tax in every state. When a state uses a typical senior’s home instead, we say so here. Enter your own value to replace it.",
   },
   annualPropertyBill: {
     card: "home",
     label: "Property tax bill",
-    tip: "We fill in your home's value times the usual rate in your state (US Census Bureau, 2025). Enter your own bill if you know it. It changes this state only. If you are 65 or over, enter the amount after any senior discount, because each state gives its own.",
+    tip: "We fill in your home's value times the usual rate in your state (US Census Bureau, 2025). Enter your own bill if you know it. It changes this state only. For a senior, enter the amount after any senior discount, because each state gives its own.",
   },
   monthlyQualifyingRent: {
     card: "home",
@@ -324,7 +324,15 @@ export function labelOf(id: string, calculator: string, joint: boolean, home: Us
 export function tipOf(id: string, hint: string | undefined) {
   const base = baseOf(id);
   const known = ordinary[base]?.tip ?? rareWording[base]?.tip;
-  if (known) return known;
+  if (known) {
+    const detail = plainNames(plain((hint ?? "").split(/(?:^|\s)Estimated\. /)[0]));
+    return detail &&
+      /^(annualPropertyBill|orWbfHours|orWbfMethod|countyEffectivePercentOfGross|cityEffectivePercentOfGross|premium|socialSecurity|annualQualifyingPension)/.test(
+        base,
+      )
+      ? `${known} ${detail}`
+      : known;
+  }
   if (billElsewhere(id))
     return `We fill in the same home's value times the usual rate there (US Census Bureau, 2025). Enter a bill if you know it. ${plainNames(plain(hint ?? ""))}`;
   if (isPensionKind(base))

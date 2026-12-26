@@ -17,7 +17,10 @@ export function placeSlider(box: HTMLInputElement, amount: number) {
   slider.dataset.group = box.dataset.group;
   slider.value = String(amount);
   slider.style.setProperty("--at", String(Math.min(amount, end) / end));
-  slider.setAttribute("aria-valuetext", `$${amount.toLocaleString("en-US")}${amount > end ? ", past the end of the slider" : ""}`);
+  slider.setAttribute(
+    "aria-valuetext",
+    `$${amount.toLocaleString("en-US")}${amount > end ? ", past the end of the slider" : ""}`,
+  );
 }
 
 /**

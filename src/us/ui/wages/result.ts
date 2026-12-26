@@ -6,9 +6,10 @@ import { displayEfficiency } from "../../../ui/driving-units.ts";
 import type { UsScenario } from "../../contracts/household.ts";
 import type { Evidence, Jurisdiction, ResolvedInput } from "../../contracts/values.ts";
 import { fewTotals, taxTypes, usd, whyNone } from "../regions/chart.ts";
-import { assumedAnswer, baseOf, labelOf, needOf, plain, plainNames } from "../topics/cards.ts";
+import { assumedAnswer, labelOf, needOf, plain, plainNames } from "../topics/cards.ts";
 import type { HalfBenefits } from "../topics/editor.ts";
 import type { TopicEstimate } from "../topics/estimate.ts";
+import { evidenceText } from "../topics/evidence.ts";
 import { usesChildDefaults } from "./credits.ts";
 import type { WageEstimate } from "./estimate.ts";
 
@@ -27,14 +28,6 @@ function link(text: string, run: () => void) {
   button.type = "button";
   button.onclick = run;
   return button;
-}
-
-/** Our own notes aren't sources to a visitor, and neither is how a figure was put together. */
-function sourceText(evidence: Evidence | undefined, sources: Record<string, string>) {
-  const names = [...new Set((evidence?.sources ?? []).map(id => sources[id] ?? id))].filter(
-    name => !/^p\d|^[\w-]+$|#\d|pinned|collection assumptions|\.pptx$/.test(name),
-  );
-  return names.length ? `Source: ${names.join("; ")}.` : "";
 }
 
 export interface Results {
@@ -255,13 +248,7 @@ function stateAnswers(
     if (answer === homeNote(column)) continue;
     const id = answer.control && `us-topic-${answer.control}`;
     const { label, value, where } = assumedAnswer(answer, state, joint, scenario.home);
-    // The same answer for both adults takes one line. It leads to the first one's box.
-    const first = answers.find(a => a.id && baseOf(a.id) === baseOf(id) && a.id !== id && a.value === value);
-    if (first && /^Your spouse’s /.test(label)) {
-      const what = first.label.replace(/^Your /, "").replace(/ \([^)]*\)$/, "");
-      first.label = `${what.charAt(0).toUpperCase()}${what.slice(1)}, for both of you`;
-      continue;
-    }
+    // Keep separate links even when both adults have the same answer.
     // Some boxes only appear once the bill they go with has been entered.
     answers.push({ id, label, value, where: where ?? (names.has(id) ? undefined : "bill") });
   }
@@ -295,36 +282,38 @@ export function showAssumed(
   const joint = scenario.filingUnit.adults.length > 1;
   const nameOf = (id: string) => names.get(`us-topic-${id}`) ?? labelOf(id, "", joint, scenario.home);
   const list = $("us-assumed-list");
+  const expanded = new Set(Array.from(list.querySelectorAll("details[open] > summary"), el => el.textContent));
   list.replaceChildren();
-  let count = 0;
+  const groups: { name: string; answers: Assumed[]; note?: string }[] = [];
   const onPage = (id: string) => names.has(id) || !!document.getElementById(id);
-  function group(title: string, answers: Assumed[]) {
+  function group(parent: HTMLElement, answers: Assumed[]) {
     if (!answers.length) return;
-    count += answers.length;
     const rows = element("ul");
     for (const { id, label, value, note } of answers) {
       const row = element("li");
       const line = onPage(id) ? link("", () => go(id)) : element("div");
+      if (id) line.dataset.control = id;
       if (onPage(id)) line.setAttribute("aria-label", `Change ${label}, now ${value}`);
       line.append(element("span", label), element("b", value));
       row.append(line);
       if (note) row.append(element("small", note));
       rows.append(row);
     }
-    list.append(element("h3", title), rows);
+    parent.append(rows);
   }
   /** Answers that all say the same, side by side. */
-  function together(title: HTMLElement, answers: Assumed[], value: string) {
+  function together(parent: HTMLElement, answers: Assumed[], value: string) {
     if (!answers.length) return;
     const line = element("div", undefined, "us-zero");
-    for (const { id, label } of answers) {
+    for (const { id, label, value } of answers) {
       const text = label.replace(/^Your /, "");
       const shown = text.charAt(0).toUpperCase() + text.slice(1);
       const change = onPage(id) ? link(shown, () => go(id)) : element("span", shown);
+      if (id) change.dataset.control = id;
       if (onPage(id)) change.setAttribute("aria-label", `Change ${label}, now ${value}`);
       line.append(change);
     }
-    list.append(title, line);
+    parent.append(element("p", value, "us-note"), line);
   }
   if (seniorHome(estimate.home) || seniorHome(estimate.destination))
     list.append(
@@ -348,18 +337,13 @@ export function showAssumed(
         label: answer.label.replace(` (${name})`, "").replace(` for ${name}`, ""),
       })),
     ];
-    const no = answers.filter(({ value }) => value === "No" || value === "$0");
-    const others = answers.filter(answer => !no.includes(answer));
-    group(name, others);
-    together(others.length ? element("p", "“No” or $0:", "us-note") : element("h3", `${name}: “no” or $0`), no, "no or $0");
-    count += no.length;
     const reasons = new Set(answers.filter(({ id }) => !onPage(id)).map(({ where }) => where));
     const why = [
       reasons.has("bill") && `Enter your property tax bill in ${name} to change the ones that aren’t links.`,
       reasons.has("home") && `Some can only be changed with ${name} as your home state.`,
       reasons.has("nowhere") && "This page can’t ask about some of these yet.",
     ].filter(text => text !== false);
-    if (why.length) list.append(element("p", why.join(" "), "us-note"));
+    if (answers.length) groups.push({ name, answers, note: why.join(" ") });
   }
   const { list: typical, zero } = typicalAmounts(results, nameOf);
 
@@ -377,8 +361,30 @@ export function showAssumed(
     }
     return answers;
   });
-  group("Every state", [...typical, ...people]);
-  together(element("p", "$0:", "us-note"), zero, "$0");
+  groups.push({ name: "Every state", answers: [...people, ...typical, ...zero] });
+  const count = groups.reduce((sum, group) => sum + group.answers.length, 0);
+  // Show the bills, claims and other positive amounts before the No and zero answers.
+  // On long lists each state keeps its own disclosure, including any reason a box isn't available.
+  const quiet = ({ value }: Assumed) => value === "No" || /^\$0(?: |$)/.test(value);
+  for (const { name, answers, note } of groups) {
+    if (!answers.length) continue;
+    const main = answers.filter(answer => !quiet(answer));
+    const rest = answers.filter(quiet);
+    const heading = element("h3", name);
+    list.append(heading);
+    group(list, main);
+    let parent = list;
+    if (count > 8 && rest.length) {
+      const details = element("details");
+      const text = `${name} · ${rest.length} more ${rest.length === 1 ? "answer" : "answers"}`;
+      details.open = expanded.has(text);
+      details.append(element("summary", text));
+      list.append(details);
+      parent = details;
+    }
+    together(parent, rest, rest.some(answer => answer.value === "No") ? "“No” or $0" : "$0");
+    if (note) list.append(element("p", note, "us-note"));
+  }
   root.hidden = !count;
   $("us-assumed-title").textContent = `Based on ${count} assumed ${count === 1 ? "answer" : "answers"}`;
 }
@@ -396,6 +402,7 @@ const federalCredits: Record<string, string> = {
 
 export function showBreakdown(root: HTMLElement, results: Results) {
   const { scenario, away, estimate } = results;
+  const opened = new Set(Array.from(root.querySelectorAll("details[open]"), el => el.id));
   root.replaceChildren();
   const columns = [stateIn(results, scenario.home), stateIn(results, away)].filter(state => state !== undefined);
   const complete = columns.filter(state => state.status === "complete");
@@ -480,41 +487,141 @@ export function showBreakdown(root: HTMLElement, results: Results) {
     [scenario.home, estimate.home],
     [away, estimate.destination],
   ] as const)
-    if (state && column.status === "available") root.append(ratesAndSources(state, column, estimate.sources));
+    if (state && column.status === "available") {
+      const details = ratesAndSources(state, column, estimate.sources);
+      details.id = state === scenario.home ? "us-local-home" : "us-local-away";
+      details.open = opened.has(details.id);
+      root.append(details);
+    }
 }
 
-/** The rates behind the local lines, with where they come from. */
-function ratesAndSources(state: Jurisdiction, column: Column, sources: Record<string, string>) {
+const cents = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+
+function assumptionValue(input: Extract<ResolvedInput, { status: "available" }>) {
+  if (input.unit === "L/100km") return `${quantity.format(displayEfficiency(input.value, "us"))} US mpg`;
+  if (input.unit === "miles/year") return `${Math.round(input.value).toLocaleString("en-US")} miles/year`;
+  if (input.unit.startsWith("USD")) return usd(input.value) + input.unit.slice(3);
+  return `${quantity.format(input.value)} ${input.unit}`;
+}
+
+function termWithSource(
+  label: string,
+  evidence: Evidence | undefined,
+  sources: Record<string, string>,
+  calculation?: string,
+) {
+  const term = element("dt", label);
+  if (evidence || calculation) {
+    const tip = element("button", "i");
+    tip.type = "button";
+    tip.className = "info";
+    tip.setAttribute("aria-label", `Source for ${label.toLowerCase()}`);
+    const source = evidence
+      ? evidenceText(calculation ? { ...evidence, derivation: undefined } : evidence, sources)
+      : "";
+    tip.dataset.tip = plainNames(plain([calculation, source].filter(Boolean).join(" ")));
+    if (tip.dataset.tip) term.append(" ", tip);
+  }
+  return term;
+}
+
+/** The rates, input values and sources behind one column of the breakdown. */
+function ratesAndSources(state: Jurisdiction, estimate: Column, sources: Record<string, string>) {
   const details = element("details", undefined, "us-sources");
   details.append(element("summary", `Local rates and sources: ${jurisdictionNames[state]}`));
-  const list = element("dl");
+  const { tax, assumedAnswers: answers } = estimate;
+  const lines = element("dl");
   for (const [id, label, key] of [
     ["sales", "Sales tax", "combinedSalesPercent"],
     ["county-income", "County income tax", "countyEffectivePercentOfGross"],
     ["city-income", "City income tax", "cityEffectivePercentOfGross"],
-    ["property", "Property tax", "annualOwnerTax"],
+    ["property", "Owner property tax", "annualOwnerTax"],
   ] as const) {
-    const line = column.tax.lines.find(item => item.id === id);
-    if (line?.amount === undefined) continue;
-    const input = column.inputs[key];
-    const rate = input.status === "available" && input.unit === "percent" ? ` at ${quantity.format(input.value)}%` : "";
-    const term = element("dt", label);
-    const source = sourceText("evidence" in input ? input.evidence : undefined, sources);
-    if (source) {
-      const tip = element("button", "i", "info");
-      tip.type = "button";
-      tip.setAttribute("aria-label", `Source for ${label.toLowerCase()}`);
-      tip.dataset.tip = source;
-      term.append(" ", tip);
+    const line = tax.lines.find(item => item.id === id);
+    if (!line) continue;
+    const county = id === "county-income" ? estimate.inputs.inCountyTax?.tax : undefined;
+    const ct40 = county && !(county.status === "available" && county.origin === "User-entered");
+    const miCity = id === "city-income" ? estimate.inputs.miCityTax : undefined;
+    const input = ct40 ? county : miCity ? miCity.tax : estimate.inputs[key];
+    const serviceFee =
+      id === "city-income" &&
+      line.jurisdiction === "US-WV" &&
+      input.status === "available" &&
+      input.origin === "Default";
+    const occupationalFee = id === "city-income" && line.jurisdiction === "US-CO" && line.householdLocal;
+    const override = miCity?.wageOverride;
+    const split =
+      override &&
+      `${cents.format(override.wageTax)} on wages at ${override.percent}% (User-entered) · ${cents.format(override.retirementTax)} on retirement (City returns)`;
+    const rate = miCity
+      ? `${miCity.effectivePercentOfGross !== undefined ? ` at ${quantity.format(miCity.effectivePercentOfGross)}%` : ""} · City returns`
+      : ct40
+        ? " · CT-40"
+        : !serviceFee && !line.householdLocal && input.status === "available" && input.unit === "percent"
+          ? ` at ${id === "city-income" && input.origin === "User-entered" ? input.value : quantity.format(input.value)}%`
+          : "";
+    const origin = input.status === "available" ? ` · ${input.origin}` : "";
+    const amount = element("dd");
+    if (line.amount === undefined) amount.append(plain(line.reason) || "Not available");
+    else {
+      amount.textContent = split ? `${cents.format(line.amount)} · ${split}` : `${usd(line.amount)}${rate}${origin}`;
+      if (line.assumption && !occupationalFee && plain(line.assumption)) amount.append(` · ${plain(line.assumption)}`);
     }
-    const amount = element("dd", `${usd(line.amount)}${rate}`);
     amount.dataset.line = id;
-    if (line.assumption) {
-      const note = plainNames(plain(line.assumption));
-      if (note) amount.append(element("small", note));
-    }
-    list.append(term, amount);
+    const income = id === "property" && tax.lines.find(item => item.id === "state-income");
+    const advance =
+      income && "assumption" in income
+        ? answers.reduce((text, a) => text.replace(a.note, ""), income.assumption ?? "").trim() || undefined
+        : undefined;
+    const calculation = split
+      ? `${split}. City returns use exemptions left after wages. The extra tax on retirement is weighted by residents, including untaxed areas.`
+      : line.householdLocal
+        ? line.amount === undefined
+          ? line.reason
+          : line.assumption
+        : (miCity?.evidence.derivation ?? advance);
+    const localSources =
+      line.householdLocal && line.amount !== undefined
+        ? [...new Set(line.evidence.flatMap(e => e.sources))].map(id => sources[id] ?? id).join(" ")
+        : undefined;
+    lines.append(
+      termWithSource(
+        serviceFee ? "Municipal service fee" : occupationalFee ? "City occupational fees" : label,
+        localSources ? undefined : "evidence" in input ? input.evidence : miCity?.evidence,
+        sources,
+        localSources ? `${calculation} ${localSources}` : calculation,
+      ),
+      amount,
+    );
   }
-  details.append(list);
+  const { wbf } = estimate;
+  if (wbf) {
+    lines.append(
+      termWithSource("Oregon WBF", wbf.evidence, sources, `${wbf.detail} Source: Oregon DCBS.`),
+      element("dd", `${cents.format(wbf.amount)} · Full-time assumed for ${wbf.earners}`),
+    );
+  }
+  details.append(lines);
+  const rows = element("dl");
+  for (const { label, input } of estimate.assumptions) {
+    rows.append(termWithSource(label, "evidence" in input ? input.evidence : undefined, sources));
+    if (input.status !== "available") {
+      rows.append(element("dd", plain(input.reason)));
+      continue;
+    }
+    const amount = element("dd", `${assumptionValue(input)} · ${input.origin}`);
+    rows.append(amount);
+  }
+  const gallons = estimate.gallons;
+  rows.append(
+    element("dt", "Annual gasoline"),
+    element(
+      "dd",
+      gallons.status === "complete"
+        ? `${quantity.format(gallons.value)} US gallons/year`
+        : gallons.gaps.map(g => plain(g.reason)).join(" "),
+    ),
+  );
+  details.append(rows);
   return details;
 }

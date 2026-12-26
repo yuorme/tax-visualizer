@@ -31,7 +31,7 @@ export function editGuard(roots: readonly HTMLElement[], undo: () => void, show:
   function sweep() {
     for (const root of roots)
       for (const el of root.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLButtonElement>(
-        "input, select, button:not([data-tip])",
+        "input, select, button:not(.info)",
       )) {
         if (bar.contains(el)) continue;
         if (locked && !isOpen(el)) {

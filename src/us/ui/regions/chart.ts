@@ -13,7 +13,8 @@ import css from "./regions.css" with { type: "text" };
 
 const dollars = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 export const usd = (n: number) => dollars.format(Math.round(n) || 0).replace("-", "−");
-const compact = (n: number) => `${Math.round(n / 1000) || 0}k`.replace("-", "−");
+const compact = (n: number) =>
+  (Math.abs(n) < 1000 ? String(Math.round(n) || 0) : `${Math.round(n / 1000)}k`).replace("-", "−");
 
 /** The types of tax in the order of the Canadian chart, with its colours. */
 export const taxTypes: readonly { line: UsLine; label: string; colour: string }[] = [
@@ -104,11 +105,11 @@ export function stateChart(root: HTMLElement, pin: HTMLElement, choose: (state: 
       button.type = "button";
       button.className = "code us-col";
       button.dataset.state = state;
-      button.innerHTML = `<span class="us-col-plot"><span class="us-stack">${taxTypes
+      button.innerHTML = `<span class="us-col-plot" aria-hidden="true"><span class="us-stack">${taxTypes
         .map(t => `<i class="us-${t.colour}"></i>`)
         .join(
           "",
-        )}</span><i class="us-ben"></i><i class="us-net"></i><span class="us-col-value"></span></span><span class="us-col-code">${state.slice(3)}</span>`;
+        )}</span><i class="us-ben"></i><i class="us-net"></i><span class="us-col-value"></span></span> <span class="us-col-code">${state.slice(3)}</span>`;
       button.onclick = () => {
         choose(state);
         // A finger covers the chart, and the total or what it needs has just appeared above it.
@@ -206,9 +207,11 @@ export function stateChart(root: HTMLElement, pin: HTMLElement, choose: (state: 
         ])
           if (!group.contains(document.activeElement)) el.tabIndex = code === entry ? 0 : -1;
         qs(line, "span").textContent = code === "US-DC" ? "Washington, DC" : name;
-        const amount = state?.status === "complete" ? `${usd(state.netTax)} a year` : "no total yet";
         qs(line, "b").textContent = state?.status === "complete" ? usd(state.netTax) : "No total";
-        line.setAttribute("aria-label", `${name}${role}: ${amount}`);
+        line.setAttribute(
+          "aria-label",
+          `${qs(line, "span").textContent} ${qs(line, "b").textContent}${role}${state?.status === "complete" ? " per year" : ""}`,
+        );
         for (const el of [button, sliver, line]) {
           el.classList.toggle("is-home", code === home);
           el.classList.toggle("is-dest", code === away);
@@ -218,7 +221,7 @@ export function stateChart(root: HTMLElement, pin: HTMLElement, choose: (state: 
         if (state?.status !== "complete") {
           value.textContent = "";
           button.dataset.tip = state ? whyNone(state) : `${name} has no data.`;
-          button.setAttribute("aria-label", `${name}${role}: no total yet. ${button.dataset.tip}`);
+          button.setAttribute("aria-label", `${code.slice(3)} · ${name}${role}: no total yet. ${button.dataset.tip}`);
           sliver.removeAttribute("style");
           continue;
         }
@@ -248,7 +251,10 @@ export function stateChart(root: HTMLElement, pin: HTMLElement, choose: (state: 
         if (Math.abs(ledger.benefits.amount) >= 1)
           parts.push(`Credits paid back to you ${usd(ledger.benefits.amount)}`);
         button.dataset.tip = [`${name}${role}: ${usd(netTax)} a year`, ...parts].join("\n");
-        button.setAttribute("aria-label", `${name}${role}: ${usd(netTax)} a year`);
+        button.setAttribute(
+          "aria-label",
+          `${value.textContent} ${code.slice(3)} · ${name}${role}: ${usd(netTax)} a year`,
+        );
       }
       followTip(tipAt);
       const last = [...done].sort((a, b) => a.netTax - b.netTax).at(-1);
