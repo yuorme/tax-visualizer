@@ -609,6 +609,7 @@ html:has(#us-unfinished) {
 @media (max-width: 859px) {
   /* Room to bring a short card to the top, under the bar with the totals. */
   .us-editor {
+    align-content: start;
     min-height: calc(100dvh - 104px);
   }
   /* Pay, then the results, then the rest of the household. */

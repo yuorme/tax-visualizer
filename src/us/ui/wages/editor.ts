@@ -304,7 +304,9 @@ export function wageEditor(
   function showStale() {
     const typed = boxes.typed();
     const kind =
-      unfinished || waiting || (typed && (!follows(typed) || !typed.value.trim() || typed.value === stuck))
+      unfinished ||
+      waiting ||
+      (typed && (!follows(typed) || !typed.value.trim() || typed.value === stuck || guard.noted))
         ? "open"
         : typed || "busy" in results.dataset
           ? "soon"
@@ -521,7 +523,8 @@ export function wageEditor(
         invalid = refused ? document.getElementById(refused) : null;
         if (invalid?.matches("input, select")) invalid.setAttribute("aria-invalid", "true");
       }
-      errorMessage.textContent = error instanceof Error ? error.message : "Check the household entries.";
+      const reason = error instanceof Error ? error.message : "Check the household entries.";
+      errorMessage.textContent = reason.replace(/ \(usd\)/i, "");
       hold(invalid);
     }
     boxes.afterEvent(write);
