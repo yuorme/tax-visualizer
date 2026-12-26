@@ -70,13 +70,14 @@ function arkansasResidentQualifier(d: Dependent) {
   return claimedDependent(d) || (directChild(d) && d.age < arkansasHousehold.ageOfMajority.value);
 }
 
-function arkansasStatus(unit: FilingUnit) {
+function arkansasStatus(unit: FilingUnit, defaults?: ReadonlySet<string>) {
   const { filingStatus, dependents } = unit;
   if (filingStatus !== "single" && filingStatus !== "head-of-household") return filingStatus;
   if (!dependents.length) return filingStatus;
 
   if (dependents.some(arkansasResidentQualifier)) {
-    if (filingStatus === "head-of-household") return filingStatus;
+    if (filingStatus === "head-of-household" || defaults?.has("filingUnit.arkansasHomeMaintenance"))
+      return filingStatus;
     throw new CoverageError(
       "filingUnit.arkansasHomeMaintenance",
       "Arkansas needs to know whether the taxpayer paid over half the cost of maintaining the shared home",
@@ -122,7 +123,7 @@ function arkansasFiling(waived: readonly string[], regularTable = false) {
     const retirement = program.program === "ar-resident-base-v2" ? residentIncome(context, waived) : undefined;
     const income = retirement?.income ?? wageIncome(input);
     const p = program.params;
-    const status = arkansasStatus(input.filingUnit);
+    const status = arkansasStatus(input.filingUnit, input.jurisdictionInputs.visitorDefaults);
     const incomes = options.filing === "separate-on-one-return" ? roundedSpouseIncomes(input) : undefined;
     if (incomes && retirement)
       for (const [i, person] of retirement.people.entries()) incomes[i] += Math.round(person.taxable);

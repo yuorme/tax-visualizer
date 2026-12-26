@@ -368,6 +368,27 @@ export function answerVisitorGaps(
       continue;
     }
     switch (path) {
+      case "filingUnit.arkansasHomeMaintenance":
+        add("", "Arkansas home upkeep above half the cost", "Single, as on the federal return");
+        break;
+      case "ohMedicalPremiums":
+        if (state === "US-OH" && u.ohMedicalPremiums === undefined) {
+          // Lines 3 and 4 already include payroll and other expenses. Only
+          // separately classified amounts bypass the AGI floor on lines 1–2.
+          u.ohMedicalPremiums = { withoutMedicareOrEmployerPlan: 0, longTermCare: 0, includedInOtherMedical: 0 };
+          add(
+            "",
+            "Ohio medical premiums eligible for a full deduction",
+            "Ordinary expenses and after-tax premiums subject to the income floor",
+          );
+        }
+        break;
+      case "nmMedical":
+        if (q.annualUnreimbursedMedical.status === "available") {
+          const expenses = q.annualUnreimbursedMedical.value;
+          unit("nmMedical", expenses, "New Mexico qualifying medical expenses (USD)", dollars(expenses), "Household");
+        }
+        break;
       case "moFullYearSsdi":
         inputs.moFullYearSsdi = Object.fromEntries(u.adults.map(a => [a.id, j.moFullYearSsdi?.[a.id] ?? false]));
         add("", "Missouri full-year Social Security disability", "No");
