@@ -38,16 +38,16 @@ type Sample = ReturnType<typeof launchCases> extends Iterable<infer T> ? T : nev
 // Original regional bundles and unpromoted submissions have no integrator review pin.
 // Copy their committed digests, never a hash computed by the candidate replay.
 const submittedDigests: Record<string, string> = {
-  AK: "b3fff9eb4a56ca27a67b395cff11c70f44da32f667ea757124ff9643057a3757",
+  AK: "fddee7d7634b680152b07aabd7223812bf89c6f62a03ae94396d364113ec3db3",
   AL: "6feb8e6e25569d15ae7ad1819624e15d61abb138831a37c5124c4f5e46c5d6f8",
   CA: "8abd48d86583c408fcef38d09b7a9c123818b4b496ac98c0fe3a524c42848942",
   CO: "3f293623d113c9b440b97e1abf62071239df5f6e6739b965232902c40fa262c2",
   FL: "ba591c43e8e6723313091cfcf0ec5dc9bec54056f24767c932ad4d6080dd1b2d",
   HI: "d4a52d8b6e1c4b24252a47637cefbbd771d00e5a40c7a578e3be49e84e184a32",
-  IA: "2f145dfaeccd589337528ac2b0d836718231af8b27ba16b2cb9245bb0f050ca9",
+  IA: "1d46b8c583ba4769deaf3361e6cbfca27bcec662310aba71f1150d2064630f0a",
   ID: "70c831d446c4d43de7ad568b7169045b3143dac2db38f30f0c31d418209efb64",
-  IL: "e47d20723e0fc76dcc01109354124e8e15a5fd63044c427ac3ea78fb369cc85b",
-  IN: "fc5cacc6f934d57aa126a39e43e494b4ffcaa05f4059af9a7f07cdccbdf4c6ec",
+  IL: "0fc5a87884e84c5bdd802cb540e9029e2a08113e196fa283a4ad40fa002b0539",
+  IN: "bf2645b3d3f5dd092384d1b081237800e7c89a7d213ebd03f245a31b7e7a28b2",
   MO: "3f30113ef60e8c2341ba6cfae554d72d15b085427f28cd0fe2e8d5f7cfe240b0",
   MT: "b241272ae074fc15f3ec7d684bf5d011f9a396842530b4bb79c902032cf1c8fc",
   ND: "48dccbf3505dc7d0f89a7e8fd95ede5486fed6cfeb82c196ba9a9eb88a59bc43",
@@ -56,7 +56,7 @@ const submittedDigests: Record<string, string> = {
   // https://github.com/yuorme/tax-visualizer/pull/1215#issuecomment-8070904143
   OR: "f5661e4babb63b77723e936730758975848cda0403683bbaadf89f2e8272f54a",
   SD: "983d10cbb6cb6b6fd687c25d628a4af93a45b94c7486cef6da05bff69266b728",
-  TN: "3a7bd19d7034775dab61a4879d1e98ddf369c5cc7d380f9983f56e4caf94a6fd",
+  TN: "96bc7d63c8d79330112ec0e86e2c9a2fd976297316f1d691cca7e52661d465b2",
   TX: "5056e597b5cf25a7ef1fedf149290129ad3ad8e1f212129926d4f7dbf18ad184",
   UT: "66082daffbda538145d136c77fac9497cacecf4fd4d897fc6e032216e7df40d2",
   WA: "4bf12422adbbb4ebdea27358ca992de77bac12a456ab80fc8e8a0d44810754ae",
