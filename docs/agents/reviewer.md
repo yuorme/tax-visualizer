@@ -37,7 +37,8 @@ Steps:
    - Every new/changed engine rule path has golden coverage in this PR, with independently checked expectations
      and material boundaries; passing old fixtures or capturing engine output alone does not establish coverage.
    - New data years have reference tests from outside sources.
-   - Every estimate, pin and coverage note in docs, test comments and the PR body must link an open issue. Verify
+   - Subject to the [US-only exception](#pre-launch-us-until-640), every estimate, pin and coverage note in docs,
+     test comments and the PR body must link an open issue. Verify
      with `gh issue view N --json state`. A closed issue or missing link blocks. A pin without evidence that
      correct data can't fix the gap also blocks. A data error always blocks
      (US-only pull requests: subject to the pre-launch rule below).
@@ -75,15 +76,13 @@ Steps:
    whole-dollar money inputs and rate or override precision reachable through supported inputs. A computed rounding
    error that moves a result by $2 or more on such an input blocks. Rounding-only differences under $2 are minor
    (a rounding difference is not a wrong rule, rate, threshold or data value, which blocks at any amount).
-   US pull requests under the pre-launch rule below use its $15 threshold instead of the $2 and any-amount tests.
-   Findings that require a fractional-dollar US money input are out of scope.
-   Display rounding is minor unless it reorders a comparison.
+   US-only PRs use the [pre-launch rule](#pre-launch-us-until-640) for dollar findings.
+   Ignore fractional-dollar US money inputs. Display rounding is minor unless it reorders a comparison.
 8. For each process change (retro proposals, `AGENTS.md`, `CLAUDE.md`, `docs/agents/`), weigh evidence for and against:
    the incident or numbers cited, missed defects, cost, overlap with existing rules. Recommend keep, revise or drop.
 
-Write throwaway scripts with your file tool (or editor) to a file under `$TMPDIR` or another scratch directory
-outside the worktree, never into tracked files; avoid heredocs. Send long output to a file and read only its summary
-or failures; sample large fixtures by script instead of reading them.
+Write scratch scripts outside the worktree with an editor. Avoid heredocs. Read only summaries or failures
+from long output and sample large fixtures by script.
 
 ## Reporting
 
@@ -97,4 +96,6 @@ to the heading. If your verdict is optional for merge, say so in the comment.
 
 ## Pre-launch US (until #640)
 
-Apply the [US-only review rules](us-engine.md#pre-launch-us-until-640) for scope, blocking and reporting.
+Apply the [US-only checklist](us-engine.md#pre-launch-us-until-640) for scope, dollar limits, blockers and reporting.
+Disclosed usual answers and typical bills are exempt from step 3’s issue requirement. All other non-dollar checks
+and blockers still apply.
