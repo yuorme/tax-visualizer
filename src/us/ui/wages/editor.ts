@@ -15,7 +15,7 @@ import { careAgeProblem, careDraftFromScenario } from "../topics/care.ts";
 import { topicEditor } from "../topics/editor.ts";
 import type { TopicEstimate } from "../topics/estimate.ts";
 import type { TopicView } from "../topics/view.ts";
-import { acceptDraft, openedScenario, sameLink, type WageDraft, wageHash } from "./draft.ts";
+import { acceptDraft, openedScenario, sameLink, startingDraft, type WageDraft, wageHash } from "./draft.ts";
 import {
   checkJoiningSpouse,
   creditsLine,
@@ -87,6 +87,7 @@ export function wageEditor(
         <option value="head-of-household">Head of household</option></select>`,
       )}</div>
       <div id="us-people" class="people" role="group" aria-label="People in your household"></div>
+      <button type="button" class="linkbtn" id="us-restart">Start over</button>
       <p class="us-note" id="us-joining" role="status"></p>
     </section>
     <section class="results us-results" id="us-results" aria-label="Results">
@@ -375,9 +376,10 @@ export function wageEditor(
     if (sliders.moving) update();
   }
   // A final change (including a keyboard step) must reach the URL before a reload starts.
-  for (const type of ["change", "focusout"]) root.addEventListener(type, event => {
-    if (event.target instanceof HTMLInputElement && event.target.type === "range") finishPay();
-  });
+  for (const type of ["change", "focusout"])
+    root.addEventListener(type, event => {
+      if (event.target instanceof HTMLInputElement && event.target.type === "range") finishPay();
+    });
 
   /** Say so whenever the totals aren't yet those of what is on the page. */
   function showStale() {
@@ -472,7 +474,10 @@ export function wageEditor(
     const amount = (input: { status: string; value?: number }) =>
       input.status === "available" && input.value !== undefined ? usd(input.value) : "";
     const total = (key: "annualQualifyingPension") => adults.reduce((sum, adult) => sum + (adult[key] ?? 0), 0);
-    const benefits = adults.reduce((sum, adult) => sum + (adult.socialSecurityBenefits?.gross ?? adult.unfiledSocialSecurity?.gross ?? 0), 0);
+    const benefits = adults.reduce(
+      (sum, adult) => sum + (adult.socialSecurityBenefits?.gross ?? adult.unfiledSocialSecurity?.gross ?? 0),
+      0,
+    );
     const pension = total("annualQualifyingPension");
     const premiums = q.workers.status === "complete" ? q.workers.value.map(worker => worker.healthPremium) : [];
     const premium = premiums.reduce((sum, input) => sum + (input.status === "available" ? input.value : 0), 0);
@@ -619,6 +624,7 @@ export function wageEditor(
       refused = undefined;
       // The page has the totals of this household already, or waits for them.
       const same = finished.hash === asked;
+      if (!same && previous) forgetRestart();
       if (same) unwritten = undefined;
       topics.accept(base, same ? shown : undefined);
       keepBenefits(finished.hash, topics.halfBenefits);
@@ -862,10 +868,12 @@ export function wageEditor(
     if (root.hidden) return;
     const { top, bottom } = visible();
     // The state pair would be misleading while the province comparison is open.
-    const seen = comparison.hidden || ["us-home-total", "us-away-total"].every(id => {
-          const at = $(id).getBoundingClientRect();
-          return at.top >= top && at.bottom <= bottom;
-        });
+    const seen =
+      comparison.hidden ||
+      ["us-home-total", "us-away-total"].every(id => {
+        const at = $(id).getBoundingClientRect();
+        return at.top >= top && at.bottom <= bottom;
+      });
     pin.style.top = `${top}px`;
     pin.classList.toggle("is-shown", !seen && !!drawnFrom);
     pin.classList.toggle("has-bars", results.getBoundingClientRect().bottom < top + 90);
@@ -900,8 +908,9 @@ export function wageEditor(
     if (target === arriving && arriving?.selectionStart === arriving?.selectionEnd) arriving?.select();
     arriving = undefined;
   });
-  root.addEventListener("input", ({target}) => {
-    if (target instanceof HTMLInputElement && target.id.startsWith("us-wages-")) target.classList.toggle("us-long", target.value.length > 6);
+  root.addEventListener("input", ({ target }) => {
+    if (target instanceof HTMLInputElement && target.id.startsWith("us-wages-"))
+      target.classList.toggle("us-long", target.value.length > 6);
     clearTimeout(typing);
     paused = false;
     typing = window.setTimeout(countTyping, typingPause);
@@ -1073,41 +1082,84 @@ export function wageEditor(
       enter(target);
   });
 
-  return {
-    restore(draft: WageDraft) {
-      boxes.discard();
-      entered.clear();
-      edits = [];
-      refused = undefined;
-      waiting = undefined;
-      finished = asked = shown = undefined;
-      unfinished = false;
-      guard.release();
-      base = openedScenario(draft.scenario);
-      saved = savedEntries(base);
-      roster = rosterOf(base.filingUnit, draft.retired);
-      statusAlone =
-        base.filingUnit.filingStatus === "head-of-household" ||
-        (base.filingUnit.filingStatus === married && (wasHead(location.hash) || wasHead(wageHash(draft))))
-          ? "head-of-household"
-          : "single";
-      defaults = new Set(draft.defaults);
-      topics.restore(draft.view, defaults.has("tenure"));
-      showCard();
-      $("us-pay").replaceChildren();
-      $("us-adults").replaceChildren();
-      $("us-dependents").replaceChildren();
-      // Accepting the household clears what was kept.
-      const work = readUnfinished();
-      const benefits = readBenefits();
-      update();
-      const link = acceptedLink();
-      if (link && benefits?.link && sameLink(benefits.link, link)) {
-        topics.holdBenefits(benefits.benefits);
-        keepBenefits(link, benefits.benefits);
+  const restart = $("us-restart");
+  let previous:
+    | { draft: WageDraft; work?: Unfinished; benefits: typeof topics.halfBenefits; head: boolean }
+    | undefined;
+  function forgetRestart() {
+    previous = undefined;
+    restart.textContent = "Start over";
+  }
+  function startOver() {
+    flushPay();
+    if (previous) {
+      const { draft, work, benefits, head } = previous;
+      const hash = wageHash(draft);
+      forgetRestart();
+      keepUnfinished(work);
+      keepBenefits(hash, benefits);
+      rememberHead(hash, head);
+      restore(draft);
+    } else {
+      const before = finished && {
+        draft: {
+          scenario: base,
+          defaults: finished.defaults,
+          view: finished.view,
+          ...(roster.retired && { retired: roster.retired }),
+        },
+        work: readUnfinished(),
+        benefits: topics.halfBenefits,
+        head: statusAlone === "head-of-household",
+      };
+      keepUnfinished(undefined);
+      keepBenefits("", {});
+      restore(startingDraft());
+      if (before) {
+        previous = before;
+        restart.textContent = "Undo start over";
       }
-      expect(work);
-    },
+    }
+    restart.focus();
+  }
+  restart.onclick = startOver;
+  function restore(draft: WageDraft) {
+    forgetRestart();
+    boxes.discard();
+    entered.clear();
+    edits = [];
+    refused = undefined;
+    waiting = undefined;
+    finished = asked = shown = undefined;
+    unfinished = false;
+    guard.release();
+    base = openedScenario(draft.scenario);
+    saved = savedEntries(base);
+    roster = rosterOf(base.filingUnit, draft.retired);
+    statusAlone =
+      base.filingUnit.filingStatus === "head-of-household" ||
+      (base.filingUnit.filingStatus === married && (wasHead(location.hash) || wasHead(wageHash(draft))))
+        ? "head-of-household"
+        : "single";
+    defaults = new Set(draft.defaults);
+    topics.restore(draft.view, defaults.has("tenure"));
+    showCard();
+    $("us-pay").replaceChildren();
+    $("us-adults").replaceChildren();
+    $("us-dependents").replaceChildren();
+    // Accepting the household clears what was kept.
+    const work = readUnfinished();
+    const benefits = readBenefits();
+    update();
+    const link = acceptedLink();
+    if (link && benefits?.link && sameLink(benefits.link, link)) {
+      topics.holdBenefits(benefits.benefits);
+      keepBenefits(link, benefits.benefits);
+    }
+    expect(work);
+  }
+  return {
+    restore,
     flushPay,
     suspend() {
       flushPay();

@@ -14,7 +14,13 @@ import css from "./regions.css" with { type: "text" };
 const dollars = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 export const whole = (n: number) => Math.sign(n) * Math.round(Math.abs(n)) || 0;
 export const usd = (n: number) => dollars.format(whole(n)).replace("-", "−");
-const compact = (n: number) => (Math.abs(n) < 1000 ? String(whole(n)) : Math.abs(n) < 999500 ? `${whole(n / 1000)}k` : `${Number((n / 1e6).toFixed(1))}M`).replace("-", "−");
+const compact = (n: number) =>
+  (Math.abs(n) < 1000
+    ? String(whole(n))
+    : Math.abs(n) < 999500
+      ? `${whole(n / 1000)}k`
+      : `${Number((n / 1e6).toFixed(1))}M`
+  ).replace("-", "−");
 
 /** The types of tax in the order of the Canadian chart, with its colours. */
 export const taxTypes: readonly { line: UsLine; label: string; colour: string }[] = [
@@ -268,7 +274,9 @@ export function stateChart(root: HTMLElement, pin: HTMLElement, choose: (state: 
       status.textContent = [
         last && done.length > fewTotals && `Highest: ${jurisdictionNames[last.jurisdiction]}, ${usd(last.netTax)}.`,
         ...results.filter(state => state.status === "withheld").map(whyNone),
-      ].filter(Boolean).join(" ");
+      ]
+        .filter(Boolean)
+        .join(" ");
     },
     /** What the bar at the top of a phone says once the totals have scrolled away. `note` is the difference, or why the
      * totals aren't this household's yet. */

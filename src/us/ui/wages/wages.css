@@ -67,6 +67,17 @@
 .us-results .benchmarks > div {
   padding: 9px 14px;
 }
+#us-restart {
+  display: block;
+  margin-left: auto;
+  padding: 4px 0;
+  font-size: 13px;
+}
+.us-facts {
+  margin: 4px 0;
+  font-size: 13px;
+  line-height: 2;
+}
 #us-pay,
 #us-pay > div {
   display: contents;
@@ -559,8 +570,7 @@
   text-align: start;
   text-decoration: none;
 }
-[data-locked],
-[data-locked] + span {
+[data-locked] {
   opacity: 0.55;
 }
 #us-assumed .us-zero span {

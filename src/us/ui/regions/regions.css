@@ -95,7 +95,7 @@ button.us-amount {
   color: var(--muted);
   font-weight: 400;
 }
-.is-amounts :is(.us-types, .us-key-none) {
+.is-amounts .us-types {
   display: none;
 }
 button.us-col {
@@ -206,7 +206,6 @@ button.us-col {
   color: var(--prov-text);
 }
 /* No total: hatched, with the reason in its tip. */
-.us-none,
 .is-none .us-col-plot::before {
   background: repeating-linear-gradient(135deg, var(--muted) 0 1px, transparent 1px 5px);
   border: 1px dashed var(--muted);
@@ -319,9 +318,6 @@ body:has(.us-col[aria-describedby="tip"]) #tip {
   }
 }
 /* The totals of another household than the one on the page. */
-#us-pin[data-stale="open"] b {
-  opacity: 0.55;
-}
 #us-pin[data-stale="open"] .us-pin-note {
   color: var(--prov-text);
   font-weight: 700;
