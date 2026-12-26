@@ -180,10 +180,10 @@ const descriptions = new Map(
     njEmbeddedRelief: "NJ relief included in the bill",
   }),
 );
-function disappeared(before: unknown, after: unknown, key = ""): string[] {
+function disappeared(before: unknown, after: unknown, question = "", key = ""): string[] {
   if (before === undefined || ["year", "home", "mixedPensions"].includes(key)) return [];
-  // Records indexed by person can lose a row while the rest of the record survives.
-  if (key === "qualifyingCare" && before && typeof before === "object") {
+  // Direct care edits can change a statement, but must not silently remove a row.
+  if (key === "qualifyingCare" && ["nmDays", "nmFee"].includes(question) && before && typeof before === "object") {
     const remaining = after && typeof after === "object" ? after : {};
     return Object.entries(before).some(([id, rows]) => rows.length > (Reflect.get(remaining, id)?.length ?? 0))
       ? [key]
@@ -191,7 +191,7 @@ function disappeared(before: unknown, after: unknown, key = ""): string[] {
   }
   // The gross and split share one reset. A switch to worksheet mode also replaces this record.
   if (key === "socialSecurityBenefits" && after === undefined) return [key];
-  if (["nmCoveredQuarters", "orWbfHours"].includes(key))
+  if (["nmCoveredQuarters", "orWbfHours", "qualifyingCare"].includes(key))
     return JSON.stringify(before) === JSON.stringify(after) ? [] : [key];
   if (
     after === undefined &&
@@ -207,7 +207,7 @@ function disappeared(before: unknown, after: unknown, key = ""): string[] {
   return Object.entries(before).flatMap(([k, v]) => {
     const current = after && typeof after === "object" ? Reflect.get(after, k) : undefined;
     if (Array.isArray(before) && k === "1" && key === "adults" && !current) return []; // The removed row is itself the action.
-    return disappeared(v, current, k);
+    return disappeared(v, current, question, k);
   });
 }
 
@@ -265,7 +265,7 @@ test("every parent choice names all discarded answers and Undo restores the save
           clearStaleAnswers(next, estimate);
           if (next.tenure === "owner") assert.deepEqual(next.nhHomesteadRelief, parcelBeforeReply);
         }
-        const lost = disappeared(before, next).filter(
+        const lost = disappeared(before, next, question).filter(
           k =>
             k !== question &&
             !own.get(id)?.includes(k) &&
