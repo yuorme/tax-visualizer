@@ -1,0 +1,13 @@
+Title: Kentucky · Carter occupational tax
+URL: https://web.sos.ky.gov/occupationaltaxes/232-1006.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: 2700526700960a206ea26ab1b77789982144cb31c44da494cc43affae38f37d9
+Publication date modified: 2020-06-19
+PDF pages: 4 of 14
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 4 of 14 ---
+
+Reading of the scanned source, pages 4.
+Section 3 charges 1% for work done within the county.

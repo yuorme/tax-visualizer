@@ -8,3 +8,10 @@ test("country data cannot replace the generated worker module", async () => {
     /country module key "worker" is reserved/,
   );
 });
+
+test("the worker inside index.html can't bring in US code or a library", async () => {
+  await assert.rejects(
+    countryModules({ id: "fixture", latestYear: 2026, workerEntry: "src/us/contracts/values.ts", modules: {} }),
+    /The fixture worker must not include .*src\/us\/contracts\/values\.ts/,
+  );
+});

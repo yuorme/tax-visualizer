@@ -10,7 +10,7 @@ See [published guidance and the law](published-vs-law.md) for differences that a
 
 For 2026 the four senior launch households have verified renter and owner totals in AK, CO, FL, MT, NH, NV, SD,
 TN, TX, UT, WA and WY. Owners use disclosed representative parcels. Other households can enter their net bill.
-Juneau and South Dakota senior households also need prior claim facts when a sales rebate is possible.
+Juneau and South Dakota use prior claim facts for sales rebates.
 Texas assumes zero additional relief on an entered gross property bill of $15 or less. Colorado, Montana and
 Utah compare pension classifications across deduction elections. Colorado and Utah also price small gross bills.
 Montana compares the final bill with its 2EC offset and uses actual refund receipts when material.
@@ -20,12 +20,10 @@ Colorado and Utah check prior claims independently of current tenure. Utah tests
 
 California and Oregon cover the four 2026 senior profiles in both tenures. Personal returns check
 California rental eligibility and Oregon disability certification separately from the launch assumptions.
-When owner relief is uncertain, use the gross bill only within the combined $15 limit.
 [California and Oregon worksheets](verification/2026/us/p841.md)
 
 Georgia, North Carolina and South Carolina cover the four 2026 senior profiles in both tenures.
-Personal estimates check pension types, Georgia disability eligibility and net property bills together
-when the missing facts can change yearly tax by more than $15.
+Personal estimates check pension types, Georgia disability eligibility and net property bills together.
 [Georgia and Carolinas worksheets](verification/2026/us/p843.md)
 
 US senior wage-household returns also cover federal, Indiana and North Dakota tax for 2026.
@@ -41,29 +39,48 @@ private pension. Marriage-credit differences between the printed worksheet and N
 
 ## US launch scope
 
-All 51 jurisdictions compared with the provinces, for every household profile except married filing separately:
+Compare all 50 states with the provinces. DC has no number. Launch profiles include
 single, MFJ and head of household; with and without children; child and dependent care credit; seniors; Social
 Security and pensions; renters and owners; low income with EITC; high income with itemized deductions. Married filing
 separately is post-launch, tracked in milestone "18 · US married filing separately (backlog)". These are
 the supported households that the pre-launch review rules refer to.
 
-Acceptance: each launch profile matches hand-worked or table-based expectations and a pinned PolicyEngine run within
-the $15 [materiality threshold](../AGENTS.md#rules-that-keep-the-numbers-trustworthy). The measure is the absolute
-difference in the signed annual total tax in USD for the same household, jurisdiction and tax year, with identical
-inputs: a $9 refund shown as $9 owed is an $18 error. Compare PolicyEngine only on the components it models; sales,
-property, gasoline and other lines it does not model are verified independently. A launch fixture with an incomplete
-result (an open coverage gap) fails acceptance, even though a linked gap above $15 can pass an interim review.
-Official state test suites are not public answer keys, so the project builds this acceptance set itself.
+For federal Schedule A we assume ordinary withholding covers state income tax after nonrefundable credits
+and before refundable credits. Arkansas keeps its estimate after both kinds of credits. The Arkansas
+work moved to [#1166](https://github.com/yuorme/tax-visualizer/issues/1166). The estimate assumes no
+additional prior-year recovery income. An actual DC payment overrides the estimate.
+[Payment convention and calculations](verification/2026/us/p1151.md)
 
-**One-time Oregon exception, 2026-12-23.** For 2026 only, each wage earner with blank Workers’ Benefit
-Fund hours defaults to full-time work (52 × 40 hours, $18.72 employee share). Apply this estimate at home
-and in comparisons. Entered hours, including zero, saved pay periods or an explicit weekly flat method win.
-Clearing restores the estimate. Two half-time workers are overstated by $18.72 and very low hours can
-overstate tax by up to $18.72 per worker ($37.44 for two). Overtime can reverse the error.
-This exception to the $15 rule applies only to blank Oregon WBF hours. It sets no precedent for another
-state, changes no comparison tolerance and supplies no other answers.
-See [#736](https://github.com/yuorme/tax-visualizer/issues/736) for launch verification.
-[Decision and limits](verification/2026/us/p736-or.md#full-time-assumption)
+**Prototype first.** The [owner’s decision of 25 December 2026](https://github.com/yuorme/tax-visualizer/issues/1227)
+allows US-only PRs an error of up to 0.1% of ordinary household income, with a $15 floor ($75 on $75,000).
+This follows the idea behind [Canada’s 0.1 percentage points](#how-scope-is-decided). Shared and Canadian PRs keep $2.
+Combine errors in signed annual tax for identical inputs, jurisdiction and year. A $9 refund shown as $9 owed
+is an $18 error. Compare launch totals with independent worksheets or tables and a pinned PolicyEngine run
+where it models the tax. Verify other components independently.
+
+Every published state shows a total at home and away. Entered answers win, including zero. For a blank, use the
+usual answer or a typical property bill without separate approval. Mark it as assumed beside the total and link
+the control that changes it. With no control, say what isn't covered. Never silently omit a tax. If the state's
+income tax cannot be calculated at all, leave the state blank and explain why.
+
+Examples include [Oregon hours](verification/2026/us/p736-or.md#full-time-assumption) and
+[Ohio retirement claims](verification/2026/us/p664-oh.md#blank-prior-credit). The errors below are examples,
+including stress cases, not upper bounds.
+
+| Question | Assumed answer | Tax if wrong |
+| --- | --- | --- |
+| VA disability pay | $0 per adult | $2,300 high |
+| WV surviving spouse | None | $458 high |
+| WV permanent disability | No | $733 high |
+| HI N-172 disability | No | $1,289 high |
+| OR severe disability | No | $526 high |
+| MN renter disability | No | $1,250 high |
+| NE Form 7203 | No reservation | $4,000 high for two children |
+| NJ rental subject to property tax | Yes | $2,095 low with six young children |
+| CA renter’s credit after income and rent tests | Eligible | $120 low joint or head of household, $60 low single |
+| OH prior lump sum **distribution** credit | No claim if neither adult elects a lump sum this year | $50 low per return |
+
+See the [worked examples and Ohio history limits](verification/2026/us/p1153.md#ohio-distribution-history).
 
 Publication: `npm run verify:publication` computes the launch profiles in `data/us/2026/publication/profiles.yaml`
 for each jurisdiction and records the result in `status.yaml` beside it; a Node test fails CI when that file is stale.
@@ -72,10 +89,35 @@ amount cites known source IDs, every editor entry reaches the estimate with its 
 every launch input, and the acceptance comparisons above exist (#736). Source IDs prove citation, not amounts.
 [Check and current results](verification/2026/us/p10.md)
 
+## Not covered in the US
+
+Your total may be off by more than the usual limit if any of these apply to you.
+
+- You married, separated, moved or had a death in the household during the year.
+- You were widowed and remarried in the same year.
+- Your tax depends on a special certificate, a past-year election or a similar unusual circumstance.
+
+List these limits beside affected totals. Rare cases never block a US PR or get a new question.
+
+## One file for each country
+
+Decided by the owner on 25 December 2026, replacing the single self-contained page: "only load each country when it's
+needed and break this into two files" ([#1218](https://github.com/yuorme/tax-visualizer/issues/1218)).
+
+- `index.html` has the shared page and Canada. `us-<hash>.js` has the US form, chart, California pair card, calculator
+  and data. A Canadian visit never downloads it. A US link asks for it before the rest of the page arrives.
+- The two files work from any one folder, also offline from disk. The script's name follows its contents and is
+  written in the script too. The page checks that name, so it only runs the script it was built with. With another
+  build's script, or in a tab left open across a new version, it asks for a reload.
+- The build fails if `index.html` or the worker inside it picks up US code or a library. CI limits the compressed
+  size of each file and checks the script against its name (`scripts/check-size.mjs`).
+- Canada stays in `index.html`, and the US data isn't split by region.
+
 ## Included
 
-**US District of Columbia, 2026.** Senior wage households can compare the D-40 and Schedule H. The credit uses
-the eligible owner of record or rent payer. A final DC lease can follow earlier DC ownership.
+**US District of Columbia, 2026.** The engine models D-40 and Schedule H for senior wage households.
+The page shows no DC total. The credit uses the eligible owner of record or rent payer. A final DC lease can
+follow earlier DC ownership.
 [Worked DC returns and remaining claim facts](verification/2026/us/p683-dc-schedule-h.md) ·
 [Working-age renters and the rental answer](verification/2026/us/p928-dc-renters.md)
 

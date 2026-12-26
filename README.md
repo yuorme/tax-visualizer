@@ -10,8 +10,9 @@ Each topic with rare inputs and overrides has a Basic/Advanced switch, kept for 
 named while hidden, and a shared link opens the topics it sets them in at Advanced. The chart stays beside the editor
 on a desktop, and pinned above it on a phone.
 
-The app is a single static page. There is no server and no database: the tax parameters for each year are
-plain YAML files in `data/`, versioned with the code.
+The app is a static page of two files. `index.html` has the page and everything for Canada. The US form, calculator
+and data are a second file, which the browser downloads only when a visitor opens the US view. There is no server and
+no database: the tax parameters for each year are plain YAML files in `data/`, versioned with the code.
 
 ## Quick start
 
@@ -28,7 +29,8 @@ open dist/index.html
 
 | Command | What it does |
 |---|---|
-| `npm run build` | Validates the data and writes `dist/index.html`, a single self-contained page |
+| `npm run build` | Validates the data and writes `dist/`: `index.html` with Canada, and `us-<hash>.js` with the US view. Keep them in one folder; opening `index.html` from disk works offline |
+| `npm run size` | After `npm run build`, fails if a file in `dist/` is over its compressed size limit or the US script doesn't match its name. CI runs it |
 | `npm run dev` | Rebuilds on every change to `src/` or `data/` |
 | `npm test` | Data validation, golden results and published reference values |
 | `npm run check:auto [-- <base> <head>]` | Runs the check for the changed paths, counting non-Markdown `docs/verification/<year>/sources/p<digit>*` captures as US paths. Defaults to `origin/main HEAD`. CI uses the same scopes for PRs and runs the full suite on every push to `main` |
@@ -50,7 +52,7 @@ open dist/index.html
 | `npm run golden:capture -- <year>` | Captures `tests/golden/<year>.json` from the engine; `--force` overwrites |
 | `npm run golden:capture-legacy` | How 2026 was first locked: reruns the original app in `legacy/` |
 | `npm run year-diff -- <year> [<base-year>]` | Markdown report of a year's data against the previous year. Lists changes, large changes, suspiciously unchanged amounts, and added and removed fields. The opt-out section explains fixed values, including non-monetary fields and amounts marked `# not indexed` |
-| `npm run verify:publication [-- --write] [-- --markdown] [-- --bundle]` | Runs the US publication check: every launch profile in `data/us/2026/publication/profiles.yaml` for each jurisdiction, as home and as a column, plus each editor entry. Fails when `status.yaml` there is stale (so does `tests/us/p10/status.test.ts` in CI); home-estimate timing is printed as a diagnostic only; `--write` rewrites it, `--markdown` prints the jurisdiction table, `--bundle` measures `dist/index.html` after `npm run build` and the zod copies in the page and US worker |
+| `npm run verify:publication [-- --write] [-- --markdown] [-- --bundle]` | Runs the US publication check: every launch profile in `data/us/2026/publication/profiles.yaml` for each jurisdiction, as home and as a column, plus each editor entry. Fails when `status.yaml` there is stale (so does `tests/us/p10/status.test.ts` in CI); home-estimate timing is printed as a diagnostic only; `--write` rewrites it, `--markdown` prints the jurisdiction table, `--bundle` measures the files in `dist/` after `npm run build` and the zod copies in each |
 | `npm run fetch-source -- <year> <url> [<name>]` | Caches a text extract of an official PDF, web page or text file in `docs/verification/<year>/sources/<name>.txt` and adds its row (title, URL, date, SHA-256 of the original) to `INDEX.md` there. The original isn't kept; extracts over 250 KB are refused, so pass `--pages 3-7,12` for a large PDF. `--force` replaces an extract, `--title` sets its title |
 
 ## Agent test output
@@ -123,7 +125,7 @@ src/engine/             the tax engine: pure functions, no DOM
   benefits.ts           Canada Child Benefit and provincial child benefits
   credits.ts            refundable credits
 src/ui/                 page markup, styles and the page logic (app.ts; topics.ts for the topics and levels)
-scripts/build.ts        bundles everything into dist/index.html with esbuild
+scripts/build.ts        bundles the page into dist/index.html and the US view into dist/us-<hash>.js with esbuild
 tests/                  see "How the numbers are checked"
 legacy/                 the original single-file app, kept as the reference for the golden tests
 assets/flags/           public-domain flag sources; scripts/make-flags.mjs makes the waving icons

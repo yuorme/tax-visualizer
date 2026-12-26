@@ -1,6 +1,14 @@
 import type { FederalData, JurisdictionData, UsYearData } from "../data/schema.ts";
 import type { FilingUnit, UsScenario } from "./household.ts";
-import type { CoverageGap, Covered, Evidence, Jurisdiction, ResolvedInput, StateFilingStatus } from "./values.ts";
+import type {
+  CoverageGap,
+  Covered,
+  Evidence,
+  Jurisdiction,
+  LineCredit,
+  ResolvedInput,
+  StateFilingStatus,
+} from "./values.ts";
 
 /** Annual USD before tax. State conformity must choose its own base rather than assuming all wages match. */
 export interface WorkerWageBases {
@@ -107,6 +115,8 @@ export interface JurisdictionInputs {
   combinedSalesPercent: ResolvedInput<"percent">;
   countyEffectivePercentOfGross: ResolvedInput<"percent">;
   cityEffectivePercentOfGross: ResolvedInput<"percent">;
+  /** Default bills that require the household return, even when that return cannot be completed. */
+  localAssumptions?: Partial<Record<"county-income" | "city-income", string>>;
   paCityIncomeTaxPercentOfGross?: number;
   annualOwnerTax: ResolvedInput<"USD/year">;
   nePtcQualifiedPaid?: ResolvedInput<"USD/year">;
@@ -136,6 +146,9 @@ export interface JurisdictionInputs {
   northeastClaimBound?: "common" | "minimum" | "maximum";
   paExcludeLocalPension?: boolean;
   northeastBenefitBound?: "low" | "high";
+  /** IT-201 pension comparison, including the common return and interior whole-dollar subtractions. */
+  nyPensionTrial?: true;
+  nyTrialSubtraction?: number;
   northeastPensionBound?: "taxable" | "exempt";
   /** Schedule 1S class by recipient. */
   mainePensions?: readonly ("ordinary" | "ineligible" | "military")[];
@@ -157,6 +170,8 @@ export interface JurisdictionInputs {
   wiHomesteadRepaymentBound?: number | "unbounded";
   wiDisabledClaim?: boolean;
   wiPropertyTaxPaid?: number;
+  /** End of the range for a Schedule I tax payment missing from a filed return. */
+  wiScheduleITaxes?: "minimum" | "unlimited";
   /** Household and filed-line comparisons set these only while pricing missing facts. */
   wiLaunchClaims?: true;
   midwestClaimBound?: true;
@@ -269,6 +284,8 @@ export type StateBaseInput = StateContext &
 
 /** A state can split a federal joint unit into state return units. P6b and P6c run for each returned unit. */
 export interface StateTaxBase {
+  /** Filed NY comparison already included the local credits for this base. */
+  nyRetirementCompared?: true;
   unitId: string;
   adultIds: readonly string[];
   filingStatus: StateFilingStatus;
@@ -312,6 +329,12 @@ export interface StateIncomeTax {
   refundableCredits: readonly AppliedCredit[];
   /** Separately funded local payment, excluded from state liability and deductible local tax. */
   localSupplement?: AppliedCredit;
+  /** Credits already counted in this return's countyIncomeTax and cityIncomeTax, weighted like the tax. */
+  localCredits?: Partial<Record<"county-income" | "city-income", readonly LineCredit[]>>;
+  /** When present, replace only the local lines estimated on this return. */
+  localEstimates?: Partial<
+    Record<"county-income" | "city-income", { assumption: string; evidence: readonly Evidence[] }>
+  >;
   netIncomeTax: number; // signed annual USD, with credits already reconciled
   returnLines: Readonly<Record<string, number>>;
 }
@@ -376,6 +399,10 @@ export type EmployeePayrollCalculator = (input: {
 
 export interface TaxLineIdentity {
   kind: "tax";
+  /** The return determines this bill independently of the example wage rate. */
+  householdLocal?: true;
+  /** Nothing the income return needs can change this bill, so an incomplete return keeps it. */
+  independentOfReturn?: true;
   id: string;
   category: "income" | "employee-payroll" | "local-income" | "sales" | "property" | "gasoline" | "refundable-credit";
   jurisdiction: Jurisdiction | "US";
@@ -383,9 +410,17 @@ export interface TaxLineIdentity {
 /** Coverage belongs to each line so a missing program never discards another program's known amount. */
 export type TaxLine = TaxLineIdentity &
   (
-    | { status: "calculated" | "estimated"; amount: number; evidence: readonly Evidence[]; assumption?: string }
+    | {
+        status: "calculated" | "estimated";
+        amount: number;
+        evidence: readonly Evidence[];
+        assumption?: string;
+        /** Credits and refunds this amount already counts. */
+        credits?: readonly LineCredit[];
+      }
     | { status: "inapplicable"; reason: string; evidence: readonly Evidence[]; amount?: never }
-    | { status: "missing"; reason: string; amount?: never }
+    /** The gaps name the answers this line waits for, when it knows them. */
+    | { status: "missing"; reason: string; gaps?: readonly CoverageGap[]; amount?: never }
   );
 // Amounts are signed annual USD. Sum calculated/estimated lines; missing lines suppress the full total/ranking.
 export interface HealthCost {

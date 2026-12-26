@@ -119,7 +119,7 @@ test("Porter's refundable EIC exceeds the joint state and county liabilities", (
   assert.equal(credit("in-eitc"), 823);
   assert.equal(tax("state-income"), -366);
   assert.equal(tax("county-income"), 78);
-  assert.equal(income.estimatedStateLocalIncomeTaxPaid.value, 0);
+  assert.equal(income.estimatedStateLocalIncomeTaxPaid.value, 535);
 });
 
 test("Lake County Schedule 5 uses modified line 7, paid tax and the rounded phaseout", () => {
@@ -159,7 +159,7 @@ test("An attested Lake bill qualifies when Hamilton is the January 1 county", ()
   assert.equal(tax("county-income"), 201);
 });
 
-test("The federal table can make the homeowner deduction win even when Indiana's credit saves more", () => {
+test("Lake credit wins with withholding before the credit on the same federal table row", () => {
   const { credit, income } = complete(
     household("US-IN", {
       wages: [19562],
@@ -171,7 +171,7 @@ test("The federal table can make the homeowner deduction win even when Indiana's
     data,
   );
   const expected = golden.lakeElection.itemized;
-  assert.equal(credit("in-lake-county"), 0);
+  assert.equal(credit("in-lake-county"), 19);
   assert.equal(income.estimatedStateLocalIncomeTaxPaid.value, expected.payment);
   assert.equal(income.federal.taxableIncome, expected.taxable);
   assert.equal(income.federal.regularIncomeTax, expected.regular);
@@ -282,10 +282,10 @@ test("An attested separate-return Lake worksheet reports its tracking issue", ()
   assert.ok(result.gaps.some(g => g.reason.includes("#680")));
 });
 
-test("Refundable credits offset the filed county liability before weighting each balance", () => {
-  for (const [cityRate, numerator] of [
-    [0, 851720329],
-    [0.01, 862256119.2],
+test("The refundable EIC leaves the weighted county payment and fractional city tax intact", () => {
+  for (const [cityRate, city] of [
+    [0, 0],
+    [0.01, 1.55],
   ]) {
     const result = complete(
       household("US-IN", {
@@ -299,7 +299,9 @@ test("Refundable credits offset the filed county liability before weighting each
     assert.equal(result.income.stateReturn.bases[0].taxableIncome, 12000);
     assert.equal(result.tax("state-income"), -89);
     assert.equal(result.tax("county-income"), 1467241545 / 6973333);
-    assert.ok(Math.abs(result.income.estimatedStateLocalIncomeTaxPaid.value - numerator / 6973333) < 1e-12);
+    assert.ok(
+      Math.abs(result.income.estimatedStateLocalIncomeTaxPaid.value - (354 + 1467241545 / 6973333 + city)) < 1e-12,
+    );
   }
 });
 
@@ -543,22 +545,19 @@ for (const [status, wages, birthdayAdult] of [
         assert.equal(tax.eligibleForRanking, true);
         continue;
       }
-      assert.equal(tax.status, "incomplete", jurisdiction);
-      assert.equal(tax.eligibleForRanking, false, jurisdiction);
-      assert.equal(tax.netYearlyTax, null, jurisdiction);
       if (jurisdiction === "US-OH") {
-        assert.deepEqual(
-          tax.gaps.map(g => g.path),
-          ["income-election"],
-        );
-        assert.match(tax.gaps[0].reason, /ohPriorLumpSumRetirementCredit.*#664/);
-        assert.ok(tax.gaps.every(g => !g.reason.includes("#696")));
+        // A blank prior election means no past claim (docs/SCOPE.md).
+        assert.equal(tax.status, "complete");
+        assert.equal(tax.eligibleForRanking, true);
         // The January 1 filer is still 64 at year end. See p1050-ohio-local.md for the two weighted returns.
         const school = status === "single" ? 941221064 : 906754328;
         assert.equal(tax.lines.find(l => l.id === "county-income")?.amount, school / 11900510);
         assert.equal(tax.lines.find(l => l.id === "city-income")?.amount, 6142377834 / 11900510);
         continue;
       }
+      assert.equal(tax.status, "incomplete", jurisdiction);
+      assert.equal(tax.eligibleForRanking, false, jurisdiction);
+      assert.equal(tax.netYearlyTax, null, jurisdiction);
       assert.ok(
         tax.gaps.some(g => g.reason.includes("#696")),
         jurisdiction,

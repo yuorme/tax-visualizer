@@ -1,0 +1,17 @@
+Title: Kentucky · Harrison occupational tax
+URL: https://web.sos.ky.gov/occupationaltaxes/7-209.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: 30c33268da1891e9d3d675627eaf1e11c8dba9f9235e97ce05cd3212c1268e00
+Publication date modified: 2012-12-06
+PDF pages: 2,5 of 17
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 2 of 17 ---
+
+
+
+--- PDF page 5 of 17 ---
+
+Reading of the scanned source, pages 2,5.
+County includes Cynthiana and Berry. The wage clause reaches all work there.

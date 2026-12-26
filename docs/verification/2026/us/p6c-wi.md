@@ -92,18 +92,21 @@ there is no Part I IRC adjustment. [Form 1, Schedule 1][form] and [instructions,
   for $485. For head-of-household AGI of $384,800 or joint AGI of $418,900 with $10,000 gifts and zero
   tax paid, $10,000 excess AGI removes $300 and yields the same $485.
 
-Wisconsin published Schedule I and the limitation rates. As of December 3 the 2026 forms index did
+The [production thresholds and boundary cases](p736-ct-wi.md#schedule-i-boundaries) now use
+Wisconsin's 2026 Worksheets A–C. The figures in this section document the frozen December 3
+worksheet fixtures only. As of December 3 the 2026 forms index did
 not list its supplemental instructions, and the link in Form 1 p. 13 returned HTTP 404. The fixture
 therefore marks the indexed thresholds as estimates. Virginia's 2026 draft worksheet publishes the same
 pre-TCJA IRC §68 index by status, $340,750 single, $374,800 head, $408,900 joint and $204,450 separate.
 The allocation carries forward Wisconsin's four-place retained ratio and rounds mortgage and gifts on
-their respective lines. Recheck these inputs when Wisconsin publishes the supplemental worksheet.
+their respective lines.
 [2026 forms index][index], [2026 indexed amounts, p. 3][va] and [Wisconsin allocation worksheet, p. 31][prior]
 
 Wisconsin P6a forwards the candidate's uncapped income or sales tax payment to Schedule I, including an
 explicit zero. P6c adds the qualifying owner bill once. For older base results without the payment line,
 an uncapped federal Schedule A total can supply both taxes. If the cap binds or the federal election is
-standard, a missing payment matters only when Pease could change the award.
+standard, a missing payment withholds the result only when it can move annual tax by
+[more than $15](p736-ct-wi.md#tax-payment-missing-from-a-filed-return).
 
 Both complete returns below are single filers with a $700 exemption and a zero Wisconsin standard deduction.
 Form 1 line 12 uses 7.65% of taxable income less $8,422.46. Neither household qualifies for EITC or homestead.

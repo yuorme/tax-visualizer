@@ -51,7 +51,7 @@ test("every existing launch link and device save still loads", () => {
         const saved = JSON.parse(JSON.stringify(s));
         assert.deepEqual(restoreUsScenario(saved), saved);
         assert.deepEqual(
-          readCountryScenario(usScenarioHash(s), () => null),
+          readCountryScenario(usScenarioHash(s), () => null, readUsDraft),
           { country: "US", state: saved },
         );
         count++;
@@ -87,10 +87,14 @@ for (const [state, bill, share, region] of [
       assert.equal(readUsDraft(new URLSearchParams(hash.slice(1))), null);
       // Like any unknown key on main, route to clean defaults, never a device draft.
       assert.deepEqual(
-        readCountryScenario(hash, fragment => {
-          assert.equal(fragment, "#s=1");
-          return {};
-        }),
+        readCountryScenario(
+          hash,
+          fragment => {
+            assert.equal(fragment, "#s=1");
+            return {};
+          },
+          readUsDraft,
+        ),
         { country: "CA", state: {} },
       );
     }
@@ -351,8 +355,7 @@ test("Maine counts the filed care refund and usable offset once across missing c
 });
 
 // $850 taxable is at most 85% of the net benefit, so between $150 and the rest of the gross is nontaxable.
-// Each dollar can move PTFC, then the itemized federal deduction across a tax table row. The largest and
-// smallest totals can both fall between the two ends. Worked in p1113.md.
+// PTFC changes signed tax only. A different pension deduction can still cross a federal row. See p1113.md.
 for (const home of ["US-ME", "US-NV"] as const) {
   function maineTotal(
     facts: { wages: number; bill: number; eligible: number; gross: number; pension?: number },
@@ -381,15 +384,17 @@ for (const home of ["US-ME", "US-NV"] as const) {
     return row.incomeTax.gaps.map(g => g.path);
   }
 
-  test(`Maine prices unknown benefits at each federal table row from ${home}`, () => {
+  test(`Maine keeps the same federal row as refundable property relief changes from ${home}`, () => {
     const facts = { wages: 60000, bill: 19502, eligible: 2557, gross: 1500 };
-    assert.equal(maineTotal(facts, 150, false), 30111);
-    assert.equal(maineTotal(facts, 163, false), 30106);
-    assert.equal(maineTotal(facts, 175, false), 30106);
-    assert.equal(maineTotal(facts, 650, false), 30125);
+    assert.equal(maineTotal(facts, 150, false), 30093);
+    assert.equal(maineTotal(facts, 163, false), 30094);
+    assert.equal(maineTotal(facts, 175, false), 30094);
+    assert.equal(maineTotal(facts, 650, false), 30113);
     assert.deepEqual(maineTotal(facts, undefined, false), ["nontaxable"]);
-    // $562 nontaxable is exactly $15 above the smallest total. $563 is $16 above it.
-    assert.equal(maineTotal({ ...facts, gross: 1412 }, undefined, false), 30121);
+    // $537 nontaxable is exactly $15 above the smallest total. $538 is $16 above it.
+    assert.equal(maineTotal({ ...facts, gross: 1387 }, undefined, false), 30108);
+    assert.deepEqual(maineTotal({ ...facts, gross: 1388 }, undefined, false), ["nontaxable"]);
+    assert.deepEqual(maineTotal({ ...facts, gross: 1412 }, undefined, false), ["nontaxable"]);
     assert.deepEqual(maineTotal({ ...facts, gross: 1413 }, undefined, false), ["nontaxable"]);
   });
 
@@ -404,11 +409,11 @@ for (const home of ["US-ME", "US-NV"] as const) {
   test(`Maine prices unknown benefits and veteran status together from ${home}`, () => {
     const facts = { wages: 90000, bill: 21036, eligible: 3651, gross: 1400 };
     assert.equal(maineTotal(facts, 150, false), 40370);
-    assert.equal(maineTotal(facts, 150, true), 40370);
+    assert.equal(maineTotal(facts, 150, true), 40359);
     assert.equal(maineTotal(facts, 163, true), 40361);
     assert.equal(maineTotal(facts, 550, false), 40381);
     assert.equal(maineTotal(facts, 550, true), 40381);
-    // Without the doubled credit the range is $40,370 to $40,381. With it, the middle falls to $40,361.
+    // Without the doubled credit the range is $40,370 to $40,381. Doubling the credit widens it to $22.
     assert.equal(maineTotal(facts, undefined, false), 40381);
     assert.deepEqual(new Set(maineTotal(facts) as string[]), new Set(["nontaxable", "meDisabledVeteran"]));
   });
@@ -417,7 +422,7 @@ for (const home of ["US-ME", "US-NV"] as const) {
 interface Answer {
   nontaxable: number;
   first?: "ordinary" | "ineligible";
-  second?: "ordinary";
+  second?: "ordinary" | "ineligible";
   star5?: number;
   total: number;
 }
@@ -433,6 +438,7 @@ interface Range {
   care?: number;
   gross: number;
   taxable?: number;
+  interior?: Answer;
   low: Answer;
   high: Answer;
   blank: number | null;
@@ -490,7 +496,7 @@ for (const c of ranges) {
         u.adults.reverse();
       }
     }
-    for (const answer of [c.low, c.high]) {
+    for (const answer of [c.low, c.high, ...(c.interior ? [c.interior] : [])]) {
       a.socialSecurityBenefits.nontaxable = answer.nontaxable;
       if (answer.first) a.mePension = answer.first;
       if (answer.second) u.adults[1].mePension = answer.second;

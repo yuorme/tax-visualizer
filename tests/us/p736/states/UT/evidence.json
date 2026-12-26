@@ -149,7 +149,7 @@
     {
       "fields": ["state_income_tax"],
       "file": "p4-w-ut-2026-instructions.txt",
-      "line": "TC-40 lines 7–10 and 18–20, taxable base and taxpayer credit"
+      "line": "TC-40 lines 7–10 and 14–20, taxable base, initial 6% taxpayer credit, 1.3% phase-out on line 7 income above the line 15 base ($18,696 for single or married filing separately, $28,045 for head of household, $37,392 for married filing jointly or qualifying surviving spouse) and net tax"
     },
     {
       "fields": ["state_income_tax"],
@@ -183,5 +183,5 @@
       "signedUSD": 556.8661
     }
   ],
-  "digest": "2231c4a67dea1c4ac4231d951f06396debca7d6c6c9e8ada6bebbe2a2880c0c2"
+  "digest": "66082daffbda538145d136c77fac9497cacecf4fd4d897fc6e032216e7df40d2"
 }

@@ -1,0 +1,52 @@
+[
+  { "label": "single zero wages", "wages": [0], "city": 0, "launch": true },
+  { "label": "single $2,999 (below every minimum)", "wages": [2999], "city": 0, "launch": true },
+  {
+    "label": "single $3,000 (at Greenwood Village minimum)",
+    "wages": [3000],
+    "city": 0.061163953263842145,
+    "launch": true
+  },
+  {
+    "label": "single $3,001 (above Greenwood Village minimum)",
+    "wages": [3001],
+    "city": 0.061163953263842145,
+    "launch": true
+  },
+  {
+    "label": "single $5,999 (below Denver minimum)",
+    "wages": [5999],
+    "city": 0.061163953263842145,
+    "launch": true
+  },
+  {
+    "label": "single $6,000 (at Denver minimum, not above Sheridan)",
+    "wages": [6000],
+    "city": 8.560420260185301,
+    "launch": true
+  },
+  {
+    "label": "single $6,001 (above Sheridan minimum)",
+    "wages": [6001],
+    "city": 8.596177402607641,
+    "launch": true
+  },
+  { "label": "single $8,999 (below Glendale minimum)", "wages": [8999], "city": 8.596177402607641, "launch": true },
+  { "label": "single $9,000 (at Glendale minimum)", "wages": [9000], "city": 8.640833914200621, "launch": true },
+  { "label": "single $9,001 (above Glendale minimum)", "wages": [9001], "city": 8.640833914200621, "launch": true },
+  { "label": "single $15,000", "wages": [15000], "city": 8.640833914200621, "launch": true },
+  {
+    "label": "joint $7,500 + $7,500 (both below Glendale)",
+    "wages": [7500, 7500],
+    "city": 17.192354805215282,
+    "launch": true
+  },
+  { "label": "joint one earner $75,000 + $0", "wages": [75000, 0], "city": 8.640833914200621 },
+  { "label": "joint mixed $4,000 + $10,000", "wages": [4000, 10000], "city": 8.701997867464463, "launch": true },
+  { "label": "joint mixed $2,500 + $6,500", "wages": [2500, 6500], "city": 8.596177402607641, "launch": true },
+  { "label": "single $75,000", "wages": [75000], "city": 8.640833914200621 },
+  { "label": "single $300,000", "wages": [300000], "city": 8.640833914200621 },
+  { "label": "single $1,000,000", "wages": [1000000], "city": 8.640833914200621 },
+  { "label": "joint $500,000 + $500,000", "wages": [500000, 500000], "city": 17.281667828401242 },
+  { "label": "comparison single $300,000", "wages": [300000], "city": 8.640833914200621, "comparison": true }
+]

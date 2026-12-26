@@ -60,6 +60,7 @@ acceptance:
     - US-NM
     - US-NV
     - US-NY
+    - US-OH
     - US-OK
     - US-OR
     - US-PA
@@ -72,6 +73,7 @@ acceptance:
     - US-VA
     - US-VT
     - US-WA
+    - US-WI
     - US-WV
     - US-WY
 
@@ -186,6 +188,7 @@ editableInputs:
       userEnteredLines: [property]
     - id: property-bill-before-relief
       label: Actual property tax bill before relief
+      notOfferedIn: [US-WI]
       tenure: owner
       homeOverrides: { annualPropertyBill: 6000, propertyReliefAlreadyIncluded: false }
       effects:

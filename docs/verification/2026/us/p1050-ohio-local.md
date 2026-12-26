@@ -309,6 +309,8 @@ H is taxable Indian Hill income. School and city are the resulting estimates in 
   11,900,510 gives $79.09 single and $76.19 joint, plus $516.14 municipal in either case. With the local
   schedules now applied, the only remaining gap is the unanswered prior retirement election
   [#664](https://github.com/yuorme/tax-visualizer/issues/664). Both totals remain incomplete and unranked.
+- Later, a blank prior retirement credit came to [mean No](p664-oh.md#blank-prior-credit), so the p10, p414 and
+  p608-in totals above now complete.
 - p870 tests both tenures at home and beside Texas. The working single adds $20,000 pension to $100,000
   wages, subtracts $1,900 for traditional districts and exceeds the village retirement limit. Joint workers
   subtract two $2,150 exemptions. Both keep one district senior credit. Explicit zero-rate totals are unchanged.
@@ -357,15 +359,14 @@ unrounded local sums. The single pays $2,863 + 17,936,771,354 / 11,900,510 = $4,
 pays $960 + 9,607,344,561 / 11,900,510 = $1,767.3053. Both exceed sales. These four returns change the
 state remittance and Schedule A payment in addition to the local payment. No PE liability changes.
 
-Seven profiles × two tenures now pass. The largest signed discrepancy is about +$3.12 for the working
+At this stage, seven profiles × two tenures passed. The largest signed discrepancy is about +$3.12 for the working
 joint owner. Federal tax on the $40,675 table midpoint is $4,385 versus PE's $4,382 on $40,650, and
 $960 − $959.877 adds $0.123 before worksheet precision. The other eight profiles in both tenures still
 lack the prior election under [#664](https://github.com/yuorme/tax-visualizer/issues/664). Their combined
 payment stays unknown. All 30 lose both local gaps. The ledger records no new raw mismatch or attribution.
 The medical-expense and after-tax premium edits still need Ohio worksheet lines 1–4 for the single
 and joint two-child households in both tenures. Those edits account for the remaining city and district
-blockers. Ohio stays withheld pending [#918](https://github.com/yuorme/tax-visualizer/issues/918) and
-[#736](https://github.com/yuorme/tax-visualizer/issues/736).
+blockers. [Ohio later published](p736-oh.md) after the independent checks.
 [The #664 note](p664-oh.md) later clears the election for all 16 cases and both medical edits on the examples.
 
 ## Counterexamples

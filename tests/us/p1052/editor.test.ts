@@ -161,7 +161,7 @@ test("an interior split can matter when the largest possible Star 5 payment alon
   assert.equal(editor(s).tax.netYearlyTax, Number(regular) - 16);
 });
 
-test("an itemized return crosses a federal table boundary between the best split and all Star 5", () => {
+test("all itemized care splits stay in the same federal row until the interest crosses its boundary", () => {
   const s = example("mfj-child-care");
   s.household.annualMortgageInterest = 35001;
   s.filingUnit.dependentCare = { persons: [{ personId: "child-1", ageAtCare: 2, netExpenses: 185 }] };
@@ -169,11 +169,26 @@ test("an itemized return crosses a federal table boundary between the best split
   const missing = editor(s);
   assert.equal(missing.tax.netYearlyTax, null);
   for (const [star5, expected] of [
-    [0, 17416.8432],
-    [169, 17400.8432],
-    [185, 17405.8432],
+    [0, 17266.8432],
+    [169, 17250.8432],
+    [185, 17249.8432],
   ]) {
     editor(s).enter(String(star5));
+    const total = editor(s).tax.netYearlyTax;
+    assert.ok(total !== null && Math.abs(total - expected) < 0.0001);
+    const row = calculateHousehold(s, {
+      ...data,
+      jurisdictions: data.jurisdictions.filter(j => j.jurisdiction === "US-ME"),
+    }).results[0];
+    assert.equal(row.incomeTax.status, "complete");
+    assert.equal(row.incomeTax.value.estimatedStateLocalIncomeTaxPaid.value, 3692.645);
+    assert.equal(row.incomeTax.value.federal.netIncomeTax, 2302);
+  }
+  for (const [interest, expected] of [
+    [35008, 17249.8432],
+    [35009, 17243.8432],
+  ]) {
+    s.household.annualMortgageInterest = interest;
     const total = editor(s).tax.netYearlyTax;
     assert.ok(total !== null && Math.abs(total - expected) < 0.0001);
   }

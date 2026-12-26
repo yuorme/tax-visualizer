@@ -422,8 +422,6 @@ const withheld = [
     cases: ["mfj-eitc-two-children/renter", "mfj-senior-retired/renter"],
   },
   { state: "US-DC", issue: 794, path: "annualPropertyBill", cases: seniorOwners },
-  { state: "US-OH", issue: 696, path: "annualPropertyBill", cases: seniorOwners },
-  { state: "US-WI", issue: 794, path: "annualPropertyBill", cases: seniorOwners },
 ] as const;
 
 // #1108. Keep the profile IDs and jurisdictions explicit so new launch cases cannot inherit a gap.
@@ -457,7 +455,6 @@ const publishedKnownGaps = [
       "US-HI",
       "US-IL",
       "US-LA",
-      "US-MD",
       "US-ME",
       "US-MI",
       "US-MN",
@@ -465,11 +462,11 @@ const publishedKnownGaps = [
       "US-MT",
       "US-NH",
       "US-NJ",
-      "US-NY",
       "US-SD",
       "US-TN",
       "US-UT",
       "US-VT",
+      "US-WI",
       "US-WV",
       "US-WY",
     ],
@@ -498,12 +495,26 @@ const publishedKnownGaps = [
     inputs: ["ksHomestead.svrBaseYear"],
   },
   { states: ["US-LA"], cases: bothTenures(["mfj-child-care"]), inputs: ["laCertifiedCareStars"] },
+  {
+    states: ["US-MD"],
+    cases: seniorOwners,
+    inputs: [
+      "annualPropertyBill",
+      "county-income: Unavailable until the income tax return is complete.",
+      "city-income: Unavailable until the income tax return is complete.",
+    ],
+  },
   { states: ["US-MO"], cases: bothTenures([...eitc, "hoh-child-care"]), inputs: ["moPtcEligible"] },
   { states: ["US-MO"], cases: ["single-senior-working-pension/renter"], inputs: ["moPensions"] },
   { states: ["US-MT"], cases: ["single-senior-retired/renter"], inputs: ["mtRefundsReceived"] },
   { states: ["US-MT"], cases: ["single-senior-working-pension/renter"], inputs: ["annualQualifyingPension"] },
   { states: ["US-NE"], cases: workingOwners, inputs: ["nePtcQualifiedPaid"] },
   { states: ["US-NE"], cases: seniorOwners, inputs: ["annualPropertyBill", "nePtcQualifiedPaid"] },
+  {
+    states: ["US-NY"],
+    cases: seniorOwners,
+    inputs: ["annualPropertyBill", "city-income: Unavailable until the income tax return is complete."],
+  },
   { states: ["US-SD"], cases: seniorRenters, inputs: ["sdSeniorSalesTaxRefund"] },
   { states: ["US-UT"], cases: exceptSeniorOwners, inputs: ["utRenterRefund"] },
 ] satisfies { states: Jurisdiction[]; cases: string[]; inputs: string[] }[];
@@ -543,9 +554,11 @@ test("launch comparison gaps match the published and withheld lists exactly", ()
       assert.equal(status[state].status, "published", state);
       record(state, cases, inputs, 1108);
     }
-  // Oregon publishes with the same four unanswered senior comparison bills (#696).
-  assert.equal(status["US-OR"].status, "published");
-  record("US-OR", seniorOwners, ["annualPropertyBill"], 696);
+  // Both states publish with the same four unanswered senior comparison bills (#696).
+  for (const state of ["US-OR", "US-OH"] as const) {
+    assert.equal(status[state].status, "published");
+    record(state, seniorOwners, ["annualPropertyBill"], 696);
+  }
   for (const { state, cases, path, issue } of withheld) {
     assert.equal(status[state].status, "withheld", state);
     record(state, cases, [path], issue);

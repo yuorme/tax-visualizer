@@ -20,7 +20,7 @@ for (const row of golden.cases) {
     s.filingUnit.okEitcReceived = { federal: row.federal, oklahoma: row.oklahoma };
     const result = complete(s, ok);
     assert.equal(result.income.federal.adjustedGrossIncome, golden.line1);
-    assert.equal(result.income.estimatedStateLocalIncomeTaxPaid.value, 1008);
+    assert.equal(result.income.estimatedStateLocalIncomeTaxPaid.value, 1088);
     assert.equal(result.credit("ok-sales-relief"), row.relief);
     assert.equal(result.tax("state-income"), row.state);
     near(result.bar.tax.netYearlyTax, row.annual, "signed annual tax");

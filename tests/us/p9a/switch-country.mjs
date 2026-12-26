@@ -56,7 +56,7 @@ try {
       assert.equal(await page.textContent("#us-region"), "West · 2026 · USD");
       const info = page.getByRole("button", { name: "About US tax estimates" });
       const explanation = page.getByText(
-        "Estimates assume full-year residence and work in your home jurisdiction and one covered private-sector job per earner.",
+        "Estimates assume full-year residence and work in your home jurisdiction and one covered private-sector job per earner. We estimate state income tax paid before refundable credits, as with ordinary withholding. Arkansas uses tax after credits. In DC, enter your actual payment to change it. Your household is saved on this device. An unfinished entry stays in this browser tab until you close it or open another household.",
         { exact: true },
       );
       assert.equal(await explanation.isVisible(), false);
@@ -120,6 +120,8 @@ try {
       await page.reload();
       await settle(page);
       await toggle.click();
+      // The US script loads after the click.
+      await page.locator("#us-home").waitFor();
       assert.equal(new URL(page.url()).hash, edited);
       await page.reload();
       assert.equal(await page.inputValue("#us-home"), "US-NY");
@@ -136,6 +138,8 @@ try {
             location.hash = hash;
           }, hash),
         ]);
+        // Only the US script can refuse the oversized household, and then the page opens again.
+        await page.locator("#canada-view").waitFor({ state: "visible" });
         await settle(page);
         assert.equal(await page.inputValue("#income"), "75,000");
         assert.equal(await page.inputValue("#home"), "ON");

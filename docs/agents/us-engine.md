@@ -8,20 +8,13 @@ form and instructions against each result.
   Probe January 1 and adjacent birthdays at age cutoffs.
 - Which dependents qualify with an ITIN and which need an SSN.
 - Whether the limit uses the spouses' combined liability.
-- Compare blanks with explicit zero or No and a qualifying value. Run cases through household and applicable
-  filed paths, including stale saved answers that contradict filed lines. Check which facts control and whether
-  a known total was withheld.
-- Whether the evidence establishes a zero. Record an unmodelled or unverified case as a coverage gap, except
-  where the $15 rule in the next item applies.
-- US-only pull requests: whether the missing facts, taken together, can move a launch-profile household's total
-  yearly tax by more than $15 across their possible values (one household, jurisdiction and year; assumptions that
-  are each $15 or less still count together). If not, assume the common case, compute it and disclose it in the
-  tooltip or notes; emit no gap or incomplete result; an assumption that can exceed $2 is listed as a minor
-  finding for filing (below). If they can and the UI cannot collect X, a linked coverage gap is required.
-  Prefer the simplest rule that is never wrong by more than $15 over inference, and apply a "confirm X" gate only
-  to facts the UI can collect; otherwise it suppresses every household that needs X. Other pull requests record
-  every unmodelled or unverified case as a gap.
-  The [US-only definition and $15 rule](#pre-launch-us-until-640) govern.
+- Test blanks, explicit No or zero and qualifying values through household and filed paths, including stale saved
+  answers that contradict filed lines. Verify which facts control and that known totals survive.
+  Prove zeros. Never silently omit a tax. Outside US-only PRs, record every unverified or unmodelled case as a gap.
+- For US-only PRs, use the usual answer or typical property bill for a blank. Show the assumption beside the total
+  and link its control. Entries win. No separate approval or search over possible answers. If there's no control,
+  mark the limitation as not covered. Only an uncomputable state income tax leaves a state blank. Explain why
+  and list it in the PR. DC has no number.
 - Where the form rounds. Test an exact half reachable with whole-dollar inputs, including floating-point intermediates.
 
 Before opening the PR, hand-compute golden expectations from the forms, subject to the
@@ -37,29 +30,25 @@ defines it (`data/us/`, `src/us/`, `tests/us/`, US source captures) or a US veri
 `docs/verification/<year>/us/`. Shared and Canadian pull requests, and any mix, keep the standard rules, including
 reviewer.md step 7's $2 test.
 
-Request changes only for blocking findings. Measure each dollar finding by the absolute difference in the signed
-annual total tax (USD) that it makes to a supported household in one jurisdiction and tax year
-([definition and launch profiles](../SCOPE.md#us-launch-scope); married filing separately is not one). This replaces
-step 3's "data error always blocks" and step 7's $2 and any-amount tests. All other [reviewer](reviewer.md)
-checks still apply, including sources and estimate flags. Test the combined effect. Findings and
-common-case assumptions that each come to $15 or less but together move one household, jurisdiction and year by more
-than $15 count as one finding above $15. A dollar finding that cannot exceed $15 is minor; one that can is blocking
-if listed below, otherwise should-fix. List minor findings above $2 (including a disclosed common-case assumption
-that can exceed $2) separately in the verdict for the Minor Errors milestone; findings of $2 or less are rounding
-and are not filed.
+For ordinary [launch households](../SCOPE.md#us-launch-scope), allow 0.1% of household income with a $15 floor
+($75 on $75,000). This replaces the dollar tests in [reviewer](reviewer.md) steps 3 and 7. Keep all source
+and estimate checks. List [rare cases](../SCOPE.md#not-covered-in-the-us) as not covered.
+They never block a PR or get a new question.
 
-- A result off by more than $15 on a supported household, or a silent zero or unreported coverage gap whose
-  missing fact can move that household's total yearly tax by more than $15 (step 7). A linked gap whose missing
-  fact can move it by more than $15 remains acceptable in an interim review; a launch fixture with an incomplete
-  result fails launch acceptance.
-- A gap or incomplete result emitted for a missing fact whose possible values, singly and combined, differ by $15 or
-  less. The engine assumes the common case and the tooltip or notes disclose it; an unneeded gap blocks.
-- A wrong rule, rate, threshold or data value that can exceed $15 for a supported household (for example at a
-  phase-out boundary); a smaller one is minor.
+Use the answer true for most people who see the question. Hold disclosed usual answers and typical bills fixed
+in the independent calculation. Never count or file the difference from a visitor’s actual circumstances.
+Combine only errors in rules, rates, thresholds, data or calculations and assumptions that are atypical or
+unmarked. Take the absolute difference in signed annual tax in USD for identical inputs, jurisdiction and year.
+Report only errors over $2 through the limit as minor. File nothing at $2 or less.
+
+In addition to the reviewer’s non-dollar blockers, request changes for the following.
+
+- An ordinary household error above the limit.
+- Silent zeros, undisclosed omissions or assumptions, ignored entries and blanks that stop totals always block.
 - New engine behaviour missing the golden cases or targeted tests AGENTS.md requires, including coverage of
   changed rule paths and material boundaries under step 3.
 - A missing or closed issue link on a real gap, estimate or pin, or a pin without the evidence required by step 3.
-  An immaterial assumption needs disclosure only.
+  Disclosed usual answers and typical bills need no issue.
 - A script that misreports state used for decisions.
 
 A mutation survivor in a rule with the required coverage is a should-fix. If there are no blocking findings,
@@ -69,6 +58,10 @@ approve and list should-fix findings for the follow-up issue. The separate minor
 - A field that depends on another, such as a credit's qualifying share of a bill, clears with it on removal, moves and
   tenure changes. Entering a bill must not drop or double-count a credit. Test both entry orders.
 - For each published result affected by the change, verify reachability from `defaultUsScenario()` through
-  questions the editor offers. Linked gaps remain acceptable in interim reviews under the criteria above.
+  questions the editor offers.
+- Before publishing a state, use page controls only and leave optional answers blank. Try four working-age households
+  with these wages ([#1153 baseline at `5cb4210e`](https://github.com/yuorme/tax-visualizer/issues/1153)) —
+  single renter $70,000, single owner $70,000, joint owners $95,000 + $45,000, and joint renters $60,000 + $40,000
+  with children aged 5 and 9. Verify each total and its assumptions.
 - Compare random edit sequences with `main`. Include edits made while another field is blank or rejected, refused
   text typed key by key, and removal then re-entry ([M12](../retros/milestone-12-part-5.md)).

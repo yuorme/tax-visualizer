@@ -18,8 +18,8 @@ import {
   scoreControl,
   selected,
 } from "./compare.ts";
-import { worksheetLineFailures } from "./filed-worksheet.ts";
-import { cellComparison, commonCharges, exactFields, type Kind, worksheetPrecision } from "./precision.ts";
+import { localRefundAmount, worksheetLineFailures } from "./filed-worksheet.ts";
+import { cellComparison, commonCharges, exactFields, type Kind, ohioFields, worksheetPrecision } from "./precision.ts";
 import {
   type Evidence,
   handStates,
@@ -40,24 +40,26 @@ type Sample = ReturnType<typeof launchCases> extends Iterable<infer T> ? T : nev
 const submittedDigests: Record<string, string> = {
   AK: "b3fff9eb4a56ca27a67b395cff11c70f44da32f667ea757124ff9643057a3757",
   AL: "6feb8e6e25569d15ae7ad1819624e15d61abb138831a37c5124c4f5e46c5d6f8",
-  CA: "c22ef3cbd1eb53d72f49a06600dd0247a9c6e502d536c42a221dd0b4efa597e7",
-  CO: "b823fe295489ad57cff954b4a03f7fdcfd97355ed83959c7badbe7d5e90df27d",
-  FL: "caeb911ad8f2371eb49f21b64fa5985be28cfb12fbced66264f219cb45316833",
-  HI: "d9220282c46a414c7ea7e636c8d85f338cded8a739f03c2e56e338d38356ec21",
-  IA: "ca1804fdf0ef7364f00ae7832e4c818ba2328f7b9f0fb576a6adb3fe9e61c541",
-  ID: "d9e542c4b4cb42404ed6fdd287673481fb61687d32e59149945febd85ba2126d",
-  IL: "1cf16d73152abb05ddbb529cba1df09b7867e0ef5c47f08636abb026e7337dfe",
-  IN: "64e8d5e69b85099f5227b90f2eaf6f6a77d3460710c0616e442b27d337774bec",
+  CA: "8abd48d86583c408fcef38d09b7a9c123818b4b496ac98c0fe3a524c42848942",
+  CO: "3f293623d113c9b440b97e1abf62071239df5f6e6739b965232902c40fa262c2",
+  FL: "ba591c43e8e6723313091cfcf0ec5dc9bec54056f24767c932ad4d6080dd1b2d",
+  HI: "d4a52d8b6e1c4b24252a47637cefbbd771d00e5a40c7a578e3be49e84e184a32",
+  IA: "2f145dfaeccd589337528ac2b0d836718231af8b27ba16b2cb9245bb0f050ca9",
+  ID: "70c831d446c4d43de7ad568b7169045b3143dac2db38f30f0c31d418209efb64",
+  IL: "e47d20723e0fc76dcc01109354124e8e15a5fd63044c427ac3ea78fb369cc85b",
+  IN: "fc5cacc6f934d57aa126a39e43e494b4ffcaa05f4059af9a7f07cdccbdf4c6ec",
   MO: "3f30113ef60e8c2341ba6cfae554d72d15b085427f28cd0fe2e8d5f7cfe240b0",
-  MT: "8d75399bfed62389c7f97d65e0d9fa26ebf6e3c6eadd7792b427d0a5942a253f",
+  MT: "b241272ae074fc15f3ec7d684bf5d011f9a396842530b4bb79c902032cf1c8fc",
   ND: "48dccbf3505dc7d0f89a7e8fd95ede5486fed6cfeb82c196ba9a9eb88a59bc43",
   NV: "f2836baffa29f4d61094e300c36771d160cf8d3c565d71d67917c79ebf83340a",
-  OR: "da79f624102695df19a5e48854fc84b7b772b57af48bf34914715c621461ba8d",
+  OH: "942fc87b0fe4ddeef3e99a529d5ebadcc5951753de91ca3b4a36fe4f3456ad3b",
+  // https://github.com/yuorme/tax-visualizer/pull/1215#issuecomment-8070904143
+  OR: "f5661e4babb63b77723e936730758975848cda0403683bbaadf89f2e8272f54a",
   SD: "983d10cbb6cb6b6fd687c25d628a4af93a45b94c7486cef6da05bff69266b728",
   TN: "3a7bd19d7034775dab61a4879d1e98ddf369c5cc7d380f9983f56e4caf94a6fd",
   TX: "5056e597b5cf25a7ef1fedf149290129ad3ad8e1f212129926d4f7dbf18ad184",
-  UT: "2231c4a67dea1c4ac4231d951f06396debca7d6c6c9e8ada6bebbe2a2880c0c2",
-  WA: "15540be862a0545240f571def457b9617083d9df7f0b7503ccdc1ebb777f898a",
+  UT: "66082daffbda538145d136c77fac9497cacecf4fd4d897fc6e032216e7df40d2",
+  WA: "4bf12422adbbb4ebdea27358ca992de77bac12a456ab80fc8e8a0d44810754ae",
   WY: "ff4f6de66313607ee212db985d5d77149dfac3881bfa247d1642a9cab73070f0",
 };
 
@@ -101,7 +103,7 @@ export function guardInput({ input, digest }: Pick<Sample, "input" | "digest">, 
 }
 
 // Use the very objects consumed by the state test, including tests that build
-// their own tables. WI is a comparison control with no staged submission.
+// their own tables.
 function guardedCases(...args: Parameters<typeof launchCases>) {
   const cases = [...launchCases(...args)];
   for (const sample of cases) {
@@ -170,6 +172,7 @@ function homeChecks(state: string, cases: Sample[], tables?: Preview["tables"]) 
       required.add("al-withheld");
       required.add("al-occupational");
     }
+    if (state === "OH") for (const field of ohioFields) required.add(field);
     if (state === "ME") {
       for (const field of [
         "me-agi",
@@ -245,6 +248,8 @@ function homeChecks(state: string, cases: Sample[], tables?: Preview["tables"]) 
 }
 
 function liveValue({ input, result, defaultResult }: Sample, field: string, charge: boolean, hand?: Row, oracle?: Row) {
+  // Ohio prices its default local refund on the only return.
+  if (input.state === "OH" && field === "default-local-refund") return localRefundAmount(result.tax.lines);
   const view = field.startsWith("default-") ? defaultResult : result;
   assert.ok(view);
   const { tax, incomeTax } = view;
@@ -278,12 +283,18 @@ function liveValue({ input, result, defaultResult }: Sample, field: string, char
       return base.returnLines.ficaDeduction;
     case "al-occupational":
       return base.returnLines.occupationalDeduction;
+    case "signed":
+      assert.equal(tax.status, "complete");
+      return tax.netYearlyTax;
+    case "oh-tax":
     case "me-before":
       return stateTaxes[0].taxBeforeCredits;
     case "me-deduction":
       return base.deduction;
+    case "oh-exemption":
     case "me-exemption":
       return base.exemptions;
+    case "oh-taxable":
     case "me-taxable":
       return base.taxableIncome;
     case "federal-agi":
@@ -294,6 +305,7 @@ function liveValue({ input, result, defaultResult }: Sample, field: string, char
       return federal.earnedIncomeCredit;
     case "federal-care":
       return federal.additionalLines.dependentCareCredit ?? 0;
+    case "oh-agi":
     case "me-agi":
       return base.adjustedGrossIncome;
     case "nc-circuit-breaker-deferred":
@@ -331,6 +343,7 @@ function liveValue({ input, result, defaultResult }: Sample, field: string, char
       return federal.additionalLines.dependentCareCredit;
     case "review-az-care":
     case "review-mn-net":
+    case "review-wi-net":
       return tax.lines.find(l => l.id === "state-income")?.amount;
     case "or-net":
     case "default-or-net":
@@ -419,7 +432,8 @@ const requiredCoverage: Record<string, Record<string, number>> = {
     equal: 690,
     exact: 453,
   },
-  OR: { "<0.0001": 28, "<0.01": 369, "<0.02": 30, "<=15": 270, deep: 34, equal: 922, exact: 820 },
+  OH: { "<0.0001": 420, "<0.0002": 660, "<0.01": 118, deep: 34, equal: 390, exact: 62 },
+  OR: { "<0.0001": 88, "<0.01": 369, "<0.02": 30, "<=15": 270, deep: 34, equal: 924, exact: 821 },
   RI: { "<0.01": 244, "<1": 90, "<2": 30, "<=15": 30, deep: 30, equal: 90, exact: 92 },
   SC: { equal: 93, exact: 121 },
   VA: { "<0.01": 30, "<=15": 88, "<=2": 30, deep: 2, equal: 150, exact: 92 },
@@ -464,7 +478,7 @@ export function stateAssertions(state: string): StateAssertions {
   }
   // Some state files cover a second submission. LA's standalone file only
   // exercises alternate care claims. MS checks all 30 LA launch households.
-  const partners: Record<string, string> = { AL: "AR", DE: "KY", MI: "MN", MS: "LA" };
+  const partners: Record<string, string> = { AL: "AR", CT: "WI", DE: "KY", MI: "MN", MS: "LA" };
   const required = state === "LA" ? [] : partners[state] ? [state, partners[state]] : [state];
   const runs = new Map<string, ReturnType<typeof homeChecks>>();
   function bind(code: string, run: ReturnType<typeof homeChecks>) {
@@ -485,8 +499,7 @@ export function stateAssertions(state: string): StateAssertions {
     cases(...args) {
       const cases = guardedCases(...args);
       const code = cases[0].input.state;
-      // WI is a temporary control in CT, without a committed submission.
-      if (code !== "WI") bind(code, homeChecks(code, cases));
+      bind(code, homeChecks(code, cases));
       return cases;
     },
     preview(ctx) {

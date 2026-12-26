@@ -7,7 +7,7 @@ import { loadProfiles } from "../../../src/us/publication/load.ts";
 import { fieldsFor } from "../../../src/us/ui/topics/fields.ts";
 import { viewSchema } from "../../../src/us/ui/topics/view.ts";
 import { child, household } from "../p414-midwest/production.ts";
-import { actual, data, filed, known, missing, saved } from "../p841/support.ts";
+import { actual, assumed, data, filed, known, missing, saved } from "../p841/support.ts";
 import g from "./returns.json" with { type: "json" };
 
 const home = "US-HI";
@@ -100,7 +100,7 @@ test("HI saved certification and claimable filers", () => {
   delete a.hiDisability;
   const ref = saved(s);
   ref.filingUnit.adults[0].hiDisability = false;
-  missing(s, ref, "hiDisability");
+  assumed(s, ref, "hiDisability");
   assert.equal(base(ref).exemptions, g.ordinary[1]);
   a.grossAnnualWages = 0;
   assert.equal(known(s).income.stateReturn.bases[0].taxableIncome, 0);

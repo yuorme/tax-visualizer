@@ -1,0 +1,9 @@
+[
+  { "workers": 1, "other": 6, "count": 4, "fee": 9, "worst": 9 },
+  { "workers": 1, "other": 10.5, "count": 2, "fee": 4.5, "worst": 4.5 },
+  { "workers": 1, "other": 10.51, "fee": null },
+  { "workers": 2, "other": 6, "count": 2, "fee": 9, "worst": 9 },
+  { "workers": 2, "other": 6.01, "fee": null },
+  { "workers": 3, "other": 1.5, "count": 2, "fee": 13.5, "worst": 13.5 },
+  { "workers": 3, "other": 1.51, "fee": null }
+]

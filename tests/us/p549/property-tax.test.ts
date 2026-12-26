@@ -99,12 +99,12 @@ test("Wyoming net property deduction preserves the one-dollar federal table boun
 test("Montana Schedule I restores the deducted expense used on Schedule 2EC", () => {
   const bar = owner("MT", 28000, 300000, 15000, 3800, { age: 64 });
   const best = complete(bar.incomeTax);
-  assert.equal(best.federal.allowedSalt, 2650);
+  assert.equal(best.federal.allowedSalt, 3261);
   assert.equal(best.stateTaxes[0].returnLines["credit:mt-elderly-homeowner-renter-credit:applied"], 1150);
   assert.equal(best.stateReturn.bases[0].returnLines.propertyExpenseAddback, 2650);
   assert.equal(best.stateReturn.bases[0].taxableIncome, 13000);
   assert.equal(best.stateTaxes[0].taxBeforeCredits, 611);
-  near(bar.tax.netYearlyTax, 5291, "yearly tax");
+  near(bar.tax.netYearlyTax, 5226, "yearly tax");
 });
 
 test("Montana Schedule I restores only property taxes included in capped federal SALT", () => {
@@ -147,7 +147,7 @@ test("Montana includes the state EITC in Schedule 2EC income for the expense add
   assert.equal(best.stateTaxes[0].returnLines["credit:mt-earned-income-credit:applied"], 434);
   assert.equal(best.stateTaxes[0].returnLines["credit:mt-elderly-homeowner-renter-credit:applied"], 0);
   assert.equal(best.stateReturn.bases[0].returnLines.propertyExpenseAddback, 0);
-  near(bar.tax.netYearlyTax, 2463, "yearly tax");
+  near(bar.tax.netYearlyTax, 2423, "yearly tax");
 });
 
 test("Montana retains fractional cents below the Schedule 2EC half-dollar boundary", () => {
@@ -168,11 +168,11 @@ test("Montana preliminary Schedule A uses the bill after PTAP", () => {
 test("Montana preliminary credits calculate PTAP and 2EC from the original bill", () => {
   const bar = owner("MT", 28000, 300000, 15000, 1500, { age: 64 });
   const best = complete(bar.incomeTax);
-  near(best.estimatedStateLocalIncomeTaxPaid.value, 283, "payment after the $276 credit");
-  assert.equal(best.elections.federal, "standard");
-  assert.equal(best.stateReturn.bases[0].returnLines.propertyExpenseAddback, 0);
+  near(best.estimatedStateLocalIncomeTaxPaid.value, 611, "payment before the $276 credit");
+  assert.equal(best.elections.federal, "itemized-income-tax");
+  assert.equal(best.stateReturn.bases[0].returnLines.propertyExpenseAddback, 1046);
   assert.equal(best.stateTaxes[0].returnLines["credit:mt-elderly-homeowner-renter-credit:applied"], 276);
-  near(bar.tax.netYearlyTax, 4664.052631578948, "yearly tax");
+  near(bar.tax.netYearlyTax, 4653.052631578948, "yearly tax");
 });
 
 test("New York IT-196 line 6 subtracts IT-214 and federal Schedule A keeps the full bill", () => {
@@ -183,9 +183,9 @@ test("New York IT-196 line 6 subtracts IT-214 and federal Schedule A keeps the f
   assert.equal(base.deduction, 15900);
   assert.equal(base.taxableIncome, 2100);
   assert.equal(best.stateTaxes[0].returnLines.incomeTaxAfterCredits, -13);
-  near(best.estimatedStateLocalIncomeTaxPaid.value, 108.96, "line 5a");
-  near(best.federal.allowedSalt, 2608.96, "federal SALT");
-  near(bar.tax.netYearlyTax, 4005.96, "yearly tax");
+  near(best.estimatedStateLocalIncomeTaxPaid.value, 145.96, "line 5a");
+  near(best.federal.allowedSalt, 2645.96, "federal SALT");
+  near(bar.tax.netYearlyTax, 4002.96, "yearly tax");
 });
 
 test("New York applies the IT-214 home-value ceiling when itemizing with federal standard", () => {

@@ -1,6 +1,7 @@
 import materiality from "../../../../../../../data/us/materiality.json" with { type: "json" };
 import { federallyClaimable, outsideWorkingAgeCoverage } from "../../../../../contracts/household.ts";
 import { missing, product } from "../../../../defaults/resolve.ts";
+import type { Fields } from "../../../../federal/parameters.ts";
 import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
 import { roundPercent, roundProduct, roundShare } from "../../../federal-deduction/rounding.ts";
 import {
@@ -74,6 +75,16 @@ export function hawaiiPresent(
       "Enter months physically present in Hawaii, including other addresses (#696)",
     );
   return false;
+}
+
+export function hawaiiFoodRate(p: Fields, status: CreditInput["base"]["filingStatus"], agi: number) {
+  // N-311 line 7 includes the final zero-award band, even when all three arrays are cut short together.
+  const bands = number(p, "income-band-count", "count");
+  const starts = datumArray(p, "income-band-from", bands);
+  const key = status === "single" ? "single-per-qualified-person" : "joint-hoh-per-qualified-person";
+  const income = Math.max(0, agi);
+  const index = starts.findLastIndex((_v, i) => income >= arrayNumber(p, "income-band-from", i, "USD/year"));
+  return arrayNumber(p, key, index, "USD/year", bands);
 }
 
 function exemptionCount(input: CreditInput): number {
@@ -187,14 +198,7 @@ export const incomeCredits: CreditRegistry = {
     calculate: ({ input }, { params: p, program }) => {
       const updated = program === "hi-refundable-food-excise-v2";
       if (updated && input.filingUnit.adults.some(federallyClaimable)) return { amount: 0 };
-      // N-311 line 7 includes the final zero-award band, even when all three arrays are cut short together.
-      const bands = number(p, "income-band-count", "count");
-      const starts = datumArray(p, "income-band-from", bands);
-      const key =
-        input.base.filingStatus === "single" ? "single-per-qualified-person" : "joint-hoh-per-qualified-person";
-      const income = Math.max(0, federalAgi(input));
-      const index = starts.findLastIndex((_v, i) => income >= arrayNumber(p, "income-band-from", i, "USD/year"));
-      const rate = arrayNumber(p, key, index, "USD/year", bands);
+      const rate = hawaiiFoodRate(p, input.base.filingStatus, federalAgi(input));
       const evidence = payrollEvidence(input);
       if (!rate) return { amount: 0, evidence };
       const limit = number(p, "presence-months-over", "months");

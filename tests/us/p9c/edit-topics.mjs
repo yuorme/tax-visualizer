@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { chromium } from "playwright";
 import { tsImport } from "tsx/esm/api";
 import { topicContextsFor } from "../../../scripts/e2e-shards.ts";
+import { finishEdits } from "../../e2e/helpers/finish-edits.mjs";
 
 const { exerciseDcCare } = await tsImport("../../e2e/helpers/edit-dc-care.mjs", import.meta.url);
 const { profileScenario } = await tsImport("../../../src/us/publication/check.ts", import.meta.url);
@@ -78,17 +79,17 @@ async function exercise(page) {
   async function fits() {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "Viewport overflow");
   }
-  // Oregon WBF totals and coverage from docs/verification/2026/us/p1015.md.
+  // Oregon WBF totals and coverage from docs/verification/2026/us/p1015.md, plus $3.5798 of city tax (p1203-or.md).
   for (const [tenure, mixed, tracked] of [
-    ["owner", "$20,329", "$20,322"],
-    ["renter", "$16,271", "$16,263"],
+    ["owner", "$20,333", "$20,325"],
+    ["renter", "$16,274", "$16,266"],
   ]) {
     const scenario = profileScenario(oregonFamily, tenure, "US-OR");
     delete scenario.orWbfHours;
     await open(link(scenario));
     const chart = page.locator('#us-region-plot [aria-label^="OR ·"]');
     const heading = page.locator("#us-estimate h3").first();
-    const full = tenure === "owner" ? "$20,337" : "$16,278";
+    const full = tenure === "owner" ? "$20,341" : "$16,282";
     const assumption = page.locator('#us-estimate [aria-label="Source for oregon wbf"]');
     const assumed = async (amount, earners) => {
       assert.equal(await heading.textContent(), "Estimated yearly tax");
@@ -147,7 +148,7 @@ async function exercise(page) {
     assert.deepEqual(draft().orWbfHours, { "adult-1": 0, "adult-2": "untracked-flat" });
     assert.equal(await field("orWbfHours-1").inputValue(), "0");
     assert.equal(await origin("orWbfHours-1"), "User-entered");
-    assert.equal(await total(), tenure === "owner" ? "$20,319" : "$16,260");
+    assert.equal(await total(), tenure === "owner" ? "$20,322" : "$16,263");
     await clear("earner 1 oregon wbf annual assessable hours");
     await assumed(full, "earner 1");
     await select("orWbfMethod-2", "");
@@ -166,16 +167,16 @@ async function exercise(page) {
   await away("US-OR");
   const homeTotal = await total();
   const oregonColumn = page.locator("#us-comparison");
-  assert.equal(await total("comparison"), "$18,399");
+  assert.equal(await total("comparison"), "$18,403");
   assert.match(await oregonColumn.textContent(), /Full-time assumed/);
   assert.doesNotMatch(await page.locator("#us-estimate").textContent(), /Full-time assumed/);
   await fill("orWbfHours-2", 0);
-  assert.equal(await total("comparison"), "$18,380");
+  assert.equal(await total("comparison"), "$18,384");
   assert.equal(await origin("orWbfHours-2"), "User-entered");
   await select("orWbfMethod-1", "untracked-flat");
   assert.doesNotMatch(await oregonColumn.textContent(), /Full-time assumed/);
   await clear("earner 2 oregon wbf annual assessable hours");
-  assert.equal(await total("comparison"), "$18,399");
+  assert.equal(await total("comparison"), "$18,403");
   assert.match(await oregonColumn.textContent(), /Full-time assumed/);
   assert.equal(await total(), homeTotal);
   await fits();
@@ -566,7 +567,7 @@ async function exercise(page) {
   await page.getByRole("button", { name: "About qualifying community college property tax paid (usd)" }).focus();
   const ptcTip = await page.locator("#tip").textContent();
   assert.match(ptcTip, /Lincoln District 1.*Southeast Community College/);
-  assert.match(ptcTip, /unchanged withholding and a refund received after year-end/);
+  assert.match(ptcTip, /state income tax paid before refundable credits, as with ordinary withholding/);
   const launchTotal = await total();
   await fill("nePtcQualifiedPaid", 259);
   assert.equal((await share()).homeOverrides.nePtcQualifiedPaid, 259);
@@ -659,7 +660,7 @@ async function exercise(page) {
   await topic("Home");
   await level("Advanced");
   await fill("annualMortgageInterest", 40000);
-  assert.equal(await total(), "$24,756");
+  assert.equal(await total(), "$24,354");
   await select("tenure", "renter");
   const switchedTotal = await total();
   assert.equal(await field("annualMortgageInterest").count(), 0);
@@ -668,7 +669,7 @@ async function exercise(page) {
   freshRenter.tenure = "renter";
   delete freshRenter.household.annualMortgageInterest;
   await open(link(freshRenter));
-  assert.equal(await total(), "$29,263");
+  assert.equal(await total(), "$29,354");
   assert.equal(switchedTotal, await total());
 
   // Defaults follow the home even when the destination has different housing, spending and driving data.
@@ -704,8 +705,8 @@ async function exercise(page) {
   assert.equal(await origin("combinedSalesPercent"), "Default");
   await field("combinedSalesPercent").fill("101");
   assert.match(await page.locator("#us-form-error").textContent(), /0 to 100/);
-  assert.equal(await page.locator("#copy-link").isDisabled(), true);
-  assert.equal(await page.locator(".us-total").count(), 0);
+  assert.equal(await page.locator("#us-unfinished").count(), 1);
+  assert.equal(await page.locator("#us-estimate .us-total").count(), 1);
   await fill("combinedSalesPercent", 100);
   assert.equal(draft().homeOverrides.combinedSalesPercent, 100);
   await fill("combinedSalesPercent", 5);
@@ -721,6 +722,7 @@ async function exercise(page) {
   await level("Advanced");
   await field("annualPropertyBill").fill("");
   await field("annualPropertyBill").pressSequentially("2999.50");
+  await field("annualPropertyBill").blur();
   await settled();
   assert.equal(draft().homeOverrides.annualPropertyBill, 3000);
   await select("relief", "false");
@@ -758,10 +760,27 @@ async function exercise(page) {
   assert.deepEqual(await lines("comparison"), basicAway);
   assert.equal(await total(), basicTotal);
 
-  // NY's nonzero weighted city prefill returns to the exact Basic value after an explicit zero.
+  // The NY estimate is a bill. Clearing a zero override restores that bill and an empty input.
   await page.selectOption("#us-home", "US-NY");
   await settled();
   await topic("Household");
+  await level("Basic");
+  const nyCity = field("cityEffectivePercentOfGross");
+  const bill = await nyCity.textContent();
+  assert.match(bill, /^Estimated tax \$[1-9]/);
+  await level("Advanced");
+  assert.equal(await nyCity.inputValue(), "");
+  assert.equal(await nyCity.getAttribute("placeholder"), bill);
+  await fill("cityEffectivePercentOfGross", 0);
+  assert.equal(await origin("cityEffectivePercentOfGross"), "User-entered");
+  await clear("city effective % of gross wages");
+  assert.equal(await nyCity.inputValue(), "");
+  assert.equal(await nyCity.getAttribute("placeholder"), bill);
+  assert.equal(await origin("cityEffectivePercentOfGross"), "Default");
+
+  // Missouri still uses a nonzero weighted city percentage as its prefill.
+  await page.selectOption("#us-home", "US-MO");
+  await settled();
   await level("Basic");
   const cityBasic = await field("cityEffectivePercentOfGross").textContent();
   const countyBasic = await field("countyEffectivePercentOfGross").textContent();
@@ -816,6 +835,7 @@ async function exercise(page) {
   const bristolCityRate = field("cityEffectivePercentOfGross");
   await bristolCityRate.press("ControlOrMeta+a");
   await bristolCityRate.pressSequentially("0.052");
+  await bristolCityRate.blur();
   await settled();
   assert.equal(await total(), "$22,671");
   assert.match(await page.locator('#us-estimate [data-line="city-income"]').textContent(), /^\$52 at /);
@@ -1185,10 +1205,14 @@ async function exercise(page) {
   assert.match(await paBar.getAttribute("aria-label"), /Coverage gap/);
   await select("permanentlyDisabledUnableToWork", "false");
   assert.match(await paBar.getAttribute("aria-label"), /Estimated yearly tax \$1,856/);
-  // Keep an invalid entry when PA remains visible via the new home's default region.
+  // A move and a new region wait for an invalid entry, so it can't be lost or applied elsewhere.
   await field("householdIncomeLine13").fill("invalid");
-  await page.selectOption("#us-home", "US-NJ");
+  assert.equal(await page.locator("#us-home").isDisabled(), true);
+  assert.equal(await page.getByRole("radio", { name: "West", exact: true }).isDisabled(), true);
   assert.equal(await field("householdIncomeLine13").inputValue(), "invalid");
+  await page.click("#us-undo");
+  assert.equal(await field("householdIncomeLine13").inputValue(), "");
+  await page.selectOption("#us-home", "US-NJ");
   await region("West");
   assert.equal(await field("householdIncomeLine13").count(), 0);
   await region("Northeast");
@@ -1207,9 +1231,12 @@ async function exercise(page) {
   await fill("householdIncomeLine13", 32000);
   await fill("qualifyingPropertyTaxPaid", 4000);
   await select("supplementalCityResident", "false");
-  assert.match(await page.textContent("#us-comparison"), /annualPropertyBill/);
+  // #1227 supplies the $3,000 PA bill. The separate $4,000 line 14 still determines the rebate.
+  assert.equal(await total("comparison"), "$3,587");
+  assert.match(await page.textContent("#us-comparison"), /Typical home for a senior owner assumed/);
   await fill("paComparisonPropertyBill", 4500);
   await page.locator("#us-comparison h3", { hasText: "Estimated yearly tax" }).waitFor();
+  assert.equal(await total("comparison"), "$5,087");
   const savedOwner = await share();
   assert.equal(savedOwner.paComparisonPropertyBill, 4500);
   assert.equal(savedOwner.pa1000.qualifyingPropertyTaxPaid, 4000);
@@ -1246,16 +1273,20 @@ async function exercise(page) {
   await topic("Home");
   await level("Advanced");
   await fill("annualPropertyBill", 6500);
-  assert.match(await okBar.getAttribute("aria-label"), /Coverage gap/);
+  // #1227 supplies the senior parcel until the visitor replaces its bill.
+  assert.match(await okBar.getAttribute("aria-label"), /Estimated yearly tax/);
+  assert.match(await okBar.getAttribute("data-tip"), /Typical home for a senior owner assumed/);
   const waTotal = await total();
   const okBill = "okComparisonPropertyBill";
   await field(okBill).fill("invalid");
   assert.equal(await field(okBill).getAttribute("aria-invalid"), "true");
+  await page.click("#us-undo");
   await region("West");
   assert.equal(await field(okBill).count(), 0);
   await region("South Central");
   assert.equal(await field(okBill).inputValue(), "");
   await fill(okBill, 4500);
+  assert.doesNotMatch((await okBar.getAttribute("data-tip")) ?? "", /Typical home/);
   assert.equal(await total(), waTotal);
   assert.match(await okBar.getAttribute("aria-label"), /Estimated yearly tax/);
   const shared = await share();
@@ -1280,7 +1311,7 @@ async function exercise(page) {
   assert.equal(await field(okBill).count(), 0);
   assert.equal(draft()[okBill], undefined);
 
-  // #1105 A post-freeze bill can complete NM from the West chart alone.
+  // #1105 and #1227 The post-freeze bill replaces the same $1,600 estimate on the West chart.
   const nmOwner = defaultUsScenario();
   nmOwner.home = "US-TX";
   nmOwner.filingUnit = profiles.find(p => p.id === "mfj-senior-working").filingUnit;
@@ -1289,15 +1320,20 @@ async function exercise(page) {
   await open(link(nmOwner));
   await topic("Home");
   await region("West");
-  assert.match(await nmBar.getAttribute("aria-label"), /Coverage gap/);
+  const nmEstimate = await nmBar.getAttribute("aria-label");
+  assert.match(nmEstimate, /Estimated yearly tax/);
+  assert.match(await nmBar.getAttribute("data-tip"), /Typical home for a senior owner assumed/);
   await field(nmBill).fill("invalid");
   assert.equal(await field(nmBill).getAttribute("aria-invalid"), "true");
+  await page.click("#us-undo");
   await region("South Central");
   assert.equal(await field(nmBill).count(), 0);
   await region("West");
   assert.equal(await field(nmBill).inputValue(), "");
   await fill(nmBill, 1600);
+  assert.equal((await nmBar.getAttribute("aria-label")).split(" · ")[2], nmEstimate.split(" · ")[2]);
   assert.match(await nmBar.getAttribute("aria-label"), /Estimated yearly tax/);
+  assert.doesNotMatch((await nmBar.getAttribute("data-tip")) ?? "", /Typical home/);
   const nmSaved = await share();
   assert.equal(nmSaved[nmBill], 1600);
   assert.equal(nmSaved.seniorResidence, undefined);
@@ -1310,7 +1346,8 @@ async function exercise(page) {
   await fill("annualPropertyBill", 6500);
   assert.equal(await total("comparison"), nmTotal);
   await fill(nmBill, "");
-  assert.match(await page.textContent("#us-comparison"), /annualPropertyBill/);
+  assert.equal(await total("comparison"), nmTotal);
+  assert.match(await page.textContent("#us-comparison"), /Typical home for a senior owner assumed/);
   await fill(nmBill, 1850);
   assert.notEqual(await total("comparison"), nmTotal);
   await fits();
@@ -1413,6 +1450,7 @@ try {
   for (const { width, colorScheme } of contexts) {
     const context = await browser.newContext({ viewport: { width, height: 850 }, colorScheme, offline: true });
     const page = await context.newPage();
+    finishEdits(page);
     const errors = [];
     page.on("pageerror", e => errors.push(e.message));
     await exercise(page);

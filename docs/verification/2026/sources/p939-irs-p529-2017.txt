@@ -1,0 +1,328 @@
+Title: IRS Publication 529 (2017), Miscellaneous Deductions
+URL: https://www.irs.gov/pub/irs-prior/p529--2017.pdf
+Fetched: 2026-12-23
+SHA-256 of the original: 9c8d3a92a38efee47cf64b6307aeda50903f9f2cb4d006a6151c49d89371acc8
+Publication date modified: 2018-01-28
+PDF pages: 4-6 of 22
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 4 of 22 ---
+
+deduction. (But if you use your computer in a home office,
+see the exception below.)
+Investment use. Your use of a computer in connec-
+tion with investments (described later under Other Expen-
+ses) doesn't count as use in your work. However, you can
+combine your investment use with your work use in figur-
+ing your depreciation deduction.
+Exception for computer used in a home office.
+The more-than-50%-use test doesn't apply to a computer
+used only in a part of your home that meets the require-
+ments described later under Home Office. You can claim
+accelerated depreciation using GDS for a computer used
+in a qualifying home office, even if you don't use it more
+than 50% in your work. You also may be able to take a
+section 179 deduction for the year you place the computer
+in service. See Computer used in a home office under
+How To Report, later.
+More information. For more information on deprecia-
+tion and the section 179 deduction for computers and
+other items used in a home office, see Business Furniture
+and Equipment in Pub. 587. Pub. 946 has detailed infor-
+mation about the section 179 deduction and depreciation
+deductions using GDS and ADS.
+Reporting your depreciation deduction. See How To
+Report, later, for information about reporting a deduction
+for depreciation.
+You must keep records to prove your percentage
+of business and investment use.
+Dues to Chambers of Commerce and
+Professional Societies
+You may be able to deduct dues paid to professional or-
+ganizations (such as bar associations and medical associ-
+ations) and to chambers of commerce and similar organi-
+zations, if membership helps you carry out the duties of
+your job. Similar organizations include:
+Boards of trade,
+Business leagues,
+Civic or public service organizations,
+Real estate boards, and
+Trade associations.
+Lobbying and political activities. You may not be able
+to deduct that part of your dues that is for certain lobbying
+and political activities. See Lobbying Expenses under
+Nondeductible Expenses, later.
+Educator Expenses
+If you were an eligible educator in 2017, you can deduct
+up to $250 of qualified expenses you paid in 2017 as an
+adjustment to gross income on Form 1040, line 23, rather
+than as a miscellaneous itemized deduction. If you file
+Form 1040A, you can deduct these expenses on line 16. IfRECORDS
+you and your spouse are filing jointly and both of you were
+eligible educators, the maximum deduction is $500. How-
+ever, neither spouse can deduct more than $250 of his or
+her qualified expenses.
+Eligible educator. An eligible educator is a kindergarten
+through grade 12 teacher, instructor, counselor, principal,
+or aide in school for at least 900 hours during a school
+year.
+Qualified expenses. Qualified expenses include ordi-
+nary and necessary expenses paid in connection with
+books, supplies, equipment (including computer equip-
+ment, software, and services), and other materials used in
+the classroom. An ordinary expense is one that is com-
+mon and accepted in your educational field. A necessary
+expense is one that is helpful and appropriate for your
+profession as an educator. An expense doesn’t have to be
+required to be considered necessary.
+Qualified expenses also include those expenses you
+incur while participating in professional development cour-
+ses related to the curriculum in which you provide instruc-
+tion. It also includes those expenses related to those stu-
+dents for whom you provide that instruction.
+Qualified expenses don’t include expenses for home
+schooling or for nonathletic supplies for courses in health
+or physical education. You must reduce your qualified ex-
+penses by the following amounts.
+Excludable U.S. series EE and I savings bond interest
+from Form 8815.
+Nontaxable qualified state tuition program earnings.
+Nontaxable earnings from Coverdell education sav-
+ings accounts.
+Any reimbursements you received for those expenses
+that weren’t reported to you on your Form W-2, box 1.
+Educator expenses over limit. If you were an educator
+in 2017 and you had qualified expenses that you can’t
+take as an adjustment to gross income, you can deduct
+the rest as an itemized deduction subject to the 2% limit.
+Home Office
+If you use a part of your home regularly and exclusively for
+business purposes, you may be able to deduct a part of
+the operating expenses and depreciation of your home.
+You can claim this deduction for the business use of a
+part of your home only if you use that part of your home
+regularly and exclusively:
+As your principal place of business for any trade or
+business;
+As a place to meet or deal with your patients, clients,
+or customers in the normal course of your trade or
+business; or
+In the case of a separate structure not attached to
+your home, in connection with your trade or business.
+Page 4 Publication 529 (2017)
+
+--- PDF page 5 of 22 ---
+
+The regular and exclusive business use must be for the
+convenience of your employer and not just appropriate
+and helpful in your job.
+Principal place of business. If you have more than one
+place of business, the business part of your home is your
+principal place of business if:
+You use it regularly and exclusively for administrative
+or management activities of your trade or business,
+and
+You have no other fixed location where you conduct
+substantial administrative or management activities of
+your trade or business.
+Otherwise, the location of your principal place of busi-
+ness generally depends on the relative importance of the
+activities performed at each location and the time spent at
+each location.
+You should keep records that will give the infor-
+mation needed to figure the deduction according
+to these rules. Also keep canceled checks, sub-
+stitute checks, or account statements and receipts of the
+expenses paid to prove the deductions you claim.
+More information. See Pub. 587 for more detailed infor-
+mation and a worksheet for figuring the deduction.
+Job Search Expenses
+You can deduct certain expenses you have in looking for
+a new job in your present occupation, even if you don't get
+a new job. You can't deduct these expenses if:
+You are looking for a job in a new occupation,
+There was a substantial break between the ending of
+your last job and your looking for a new one, or
+You are looking for a job for the first time.
+Employment and outplacement agency fees. You can
+deduct employment and outplacement agency fees you
+pay in looking for a new job in your present occupation.
+Employer pays you back. If, in a later year, your em-
+ployer pays you back for employment agency fees, you
+must include the amount you receive in your gross income
+up to the amount of your tax benefit in the earlier year.
+See Recoveries in Pub. 525.
+Employer pays the employment agency. If your
+employer pays the fees directly to the employment agency
+and you aren't responsible for them, you don't include
+them in your gross income.
+Résumé. You can deduct amounts you spend for prepar-
+ing and mailing copies of a résumé to prospective employ-
+ers if you are looking for a new job in your present occu-
+pation.
+Travel and transportation expenses. If you travel to an
+area and, while there, you look for a new job in your
+present occupation, you may be able to deduct travel ex-
+penses to and from the area. You can deduct the travelRECORDS
+expenses if the trip is primarily to look for a new job. The
+amount of time you spend on personal activity compared
+to the amount of time you spend in looking for work is im-
+portant in determining whether the trip is primarily per-
+sonal or is primarily to look for a new job.
+Even if you can't deduct the travel expenses to and
+from an area, you can deduct the expenses of looking for
+a new job in your present occupation while in the area.
+You can choose to use the standard mileage rate to fig-
+ure your car expenses. The 2017 rate for business use of
+a vehicle is 53.5 cents a mile. See Pub. 463 for more infor-
+mation on travel and car expenses.
+Legal Fees
+You can deduct legal fees related to doing or keeping your
+job.
+Licenses and Regulatory Fees
+You can deduct the amount you pay each year to state or
+local governments for licenses and regulatory fees for
+your trade, business, or profession.
+Occupational Taxes
+You can deduct an occupational tax charged at a flat rate
+by a locality for the privilege of working or conducting a
+business in the locality. If you are an employee, you can
+claim occupational taxes only as a miscellaneous deduc-
+tion subject to the 2% limit; you can't claim them as a de-
+duction for taxes elsewhere on your return.
+Repayment of Income Aid Payment
+An “income aid payment” is one that is received under an
+employer's plan to aid employees who lose their jobs be-
+cause of lack of work. If you repay a lump-sum income aid
+payment that you received and included in income in an
+earlier year, you can deduct the repayment.
+Research Expenses of a College Professor
+If you are a college professor, you can deduct your re-
+search expenses, including travel expenses, for teaching,
+lecturing, or writing and publishing on subjects that relate
+directly to your teaching duties. You must have under-
+taken the research as a means of carrying out the duties
+expected of a professor and without expectation of profit
+apart from salary. However, you can't deduct the cost of
+travel as a form of education.
+Rural Mail Carriers' Vehicle Expenses
+If your expenses to use a vehicle in performing services
+as a rural mail carrier are more than the amount of your re-
+imbursements, you can deduct the unreimbursed expen-
+ses. See chapter 4 of Pub. 463 for more information.
+Publication 529 (2017) Page 5
+
+--- PDF page 6 of 22 ---
+
+Tools Used in Your Work
+Generally, you can deduct amounts you spend for tools
+used in your work if the tools wear out and are thrown
+away within 1 year from the date of purchase. You can de-
+preciate the cost of tools that have a useful life substan-
+tially beyond the tax year. For more information about de-
+preciation, see Pub. 946.
+Travel, Transportation, Meals,
+Entertainment, Gifts, and Local Lodging
+If you are an employee and have ordinary and necessary
+business-related expenses for travel away from home, lo-
+cal transportation, entertainment, and gifts, you may be
+able to deduct these expenses. Generally, you must file
+Form 2106 or Form 2106-EZ to claim these expenses.
+Travel expenses. Travel expenses are those incurred
+while traveling away from home for your employer. You
+can deduct travel expenses paid or incurred in connection
+with a temporary work assignment. Generally, you can't
+deduct travel expenses paid or incurred in connection with
+an indefinite work assignment.
+Travel expenses may include:
+The cost of getting to and from your business destina-
+tion (air, rail, bus, car, etc.);
+Meals and lodging while away from home;
+Taxi fares;
+Baggage charges; and
+Cleaning and laundry expenses.
+Travel expenses are discussed more fully in chapter 1
+of Pub. 463.
+Temporary work assignment. If your assignment or
+job away from home in a single location is realistically ex-
+pected to last (and does in fact last) for 1 year or less, it is
+temporary, unless there are facts and circumstances that
+indicate it isn't.
+Indefinite work assignment. If your assignment or
+job away from home in a single location is realistically ex-
+pected to last for more than 1 year, it is indefinite, whether
+or not it actually lasts for more than 1 year.
+If your assignment or job away from home in a single
+location is realistically expected to last for 1 year or less,
+but at some later date it is realistically expected to exceed
+1 year, it will be treated as temporary (in the absence of
+facts and circumstances indicating otherwise) until the
+date that your realistic expectation changes, and it will be
+treated as indefinite after that date.
+Federal crime investigation and prosecution. If
+you are a federal employee participating in a federal crime
+investigation or prosecution, you aren't subject to the
+1-year rule for deducting temporary travel expenses. This
+means that you may be able to deduct travel expenses
+even if you are away from your tax home for more than 1
+year.
+To qualify, the Attorney General must certify that you
+are traveling:
+For the federal government;
+In a temporary duty status; and
+To investigate, prosecute, or provide support services
+for the investigation or prosecution of a federal crime.
+Armed Forces reservists traveling more than 100
+miles from home. If you are a member of a reserve com-
+ponent of the Armed Forces of the United States and you
+travel more than 100 miles away from home in connection
+with your performance of services as a member of the re-
+serves, you can deduct some of your travel expenses as
+an adjustment to gross income rather than as a miscella-
+neous itemized deduction. The amount of expenses you
+can deduct as an adjustment to gross income is limited to
+the regular federal per diem rate (for lodging, meals, and
+incidental expenses) and the standard mileage rate (for
+car expenses) plus any parking fees, ferry fees, and tolls.
+The balance, if any, is reported on Schedule A.
+You are a member of a reserve component of the
+Armed Forces of the United States if you are in the Army,
+Naval, Marine Corps, Air Force, Coast Guard Reserve,
+the Army National Guard of the United States, the Air Na-
+tional Guard of the United States, or the Reserve Corps of
+the Public Health Service.
+For more information, on travel expenses, see Pub.
+463.
+Local transportation expenses. Local transportation
+expenses are the expenses of getting from one workplace
+to another when you aren't traveling away from home.
+They include the cost of transportation by air, rail, bus,
+taxi, and the cost of using your car.
+You can choose to use the standard mileage rate to fig-
+ure your car expenses. The 2017 rate for business use of
+a vehicle is 53.5 cents a mile.
+In general, the costs of commuting between your
+residence and your place of business are nonde-
+ductible.
+Work at two places in a day. If you work at two pla-
+ces in a day, whether or not for the same employer, you
+can generally deduct the expenses of getting from one
+workplace to the other. For more information, see chapter
+of Pub. 463.
+Temporary work location. If you have one or more
+work locations away from your home and you commute to
+a temporary work location in the same trade or business,
+you can deduct the expenses of the daily round-trip trans-
+portation between your home and the temporary location,
+regardless of distance.
+For this purpose, a work location is generally consid-
+ered temporary if your work there is realistically expected
+to last (and does in fact last) for 1 year or less. It isn't tem-
+porary if your work there is realistically expected to last for
+more than 1 year, even if it actually lasts for 1 year or less.
+If your work there initially is realistically expected to last for
+1 year or less, but later is realistically expected to last for
+more than 1 year, the work location is generallyCAUTION
+!
+Page 6 Publication 529 (2017)

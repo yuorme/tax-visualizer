@@ -3,15 +3,14 @@ import { attainedAge, federallyClaimable } from "../../../../../contracts/househ
 import type { StateTaxBase } from "../../../../../contracts/stages.ts";
 import { rows } from "../../../../federal/parameters.ts";
 import { taxableBenefitTotal } from "../../../../federal/seniors.ts";
-import { decimalProduct, decimalSum, totalIncomeWages } from "../../../../wage-arithmetic.ts";
+import { decimalSum, totalIncomeWages } from "../../../../wage-arithmetic.ts";
 import { filedCareBasisRange, hasForm2441Lines } from "../../../credits/form-2441-match.ts";
 import { createStateCreditCalculator } from "../../../credits/index.ts";
-import { marylandLocalTaxes } from "../../../credits/regions/sa/maryland-local.ts";
+import { marylandLocalPayment, marylandLocalTaxes } from "../../../credits/regions/sa/maryland-local.ts";
 import { roundProduct } from "../../../federal-deduction/rounding.ts";
 import { calculateStateSchedule } from "../../../schedules/index.ts";
 import { applyCareRange } from "../../care-deductions.ts";
 import {
-  amount,
   byStatus,
   CoverageError,
   conformWages,
@@ -286,12 +285,7 @@ function marylandSettlement(
   const tax = calculate(stage);
   if (tax.status === "incomplete") throw new CoverageError(tax.gaps[0].path, tax.gaps[0].reason);
   const state = marylandLocalTaxes(stage, federalData, tax.value);
-  return (
-    state.netIncomeTax +
-    (state.returnLines.countyIncomeTax ?? 0) +
-    (state.returnLines.cityIncomeTax ?? 0) -
-    (state.localSupplement?.amount ?? 0)
-  );
+  return state.netIncomeTax + marylandLocalPayment(stage, state) - (state.localSupplement?.amount ?? 0);
 }
 
 function missingMarylandGross() {
@@ -425,21 +419,8 @@ function marylandBase(context: BaseRuleContext, care: number): readonly StateTax
     const { federalData } = context.options;
     if (!federalData) throw missingMarylandGross();
     const required = { ...base, returnLines: { ...base.returnLines, belowFilingThreshold: 0 } };
-    const facts = input.jurisdictionInputs;
-    // Named localities settle on the return. Only the filing-required alternative
-    // can incur the separate statewide benchmark.
-    const benchmark = facts.marylandLocality
-      ? 0
-      : decimalProduct(
-          decimalSum(...input.workers.map(w => w.grossAnnualWages)),
-          decimalSum(
-            amount(facts.countyEffectivePercentOfGross, "countyEffectivePercentOfGross"),
-            amount(facts.cityEffectivePercentOfGross, "cityEffectivePercentOfGross"),
-          ),
-        ) / 100;
     const change = decimalSum(
       marylandSettlement(input, required, federalData),
-      benchmark,
       -marylandSettlement(input, base, federalData),
     );
     if (Math.abs(change) > materiality.annualTaxUsd) throw missingMarylandGross();

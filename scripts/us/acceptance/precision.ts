@@ -104,6 +104,7 @@ export const exactFields: Record<string, readonly string[]> = {
     "vt-education-savings",
     "vt-farm-income-averaging",
   ],
+  WI: ["review-wi-net"],
   WV: ["state-income"],
 };
 
@@ -128,7 +129,8 @@ const capturedEqualities: Record<string, readonly string[]> = {
     "mn-basic",
     "mn-taxable",
   ],
-  NY: ["ny-ui", "local-refund", "default-local-refund", "review-ny-it196"],
+  // The statewide NYC refund (#1180) is a weighted amount, so it compares at its four decimals.
+  NY: ["ny-ui", "local-refund", "review-ny-it196"],
   OR: [
     "review-or-leave",
     "or_employee_paid_leave_contribution",
@@ -175,8 +177,25 @@ const exactProbes: Record<string, readonly string[]> = {
   ],
 };
 
+// Mirror the direct Ohio worksheet comparisons, including the two net local charges.
+export const ohioFields = new Set([
+  "signed",
+  "state-payment",
+  "oh-agi",
+  "oh-exemption",
+  "oh-taxable",
+  "oh-tax",
+  "federal-agi",
+  "federal-taxable",
+  "federal-eic",
+  "county-income",
+  "city-income",
+  "default-local-refund",
+]);
+
 export function worksheetPrecision(id: string, field: string, populated: boolean): Precision {
   const [state, profile] = id.split("/");
+  if (state === "OH" && ohioFields.has(field)) return "four-place-bound";
   if (state === "VT" && field === "vt-dependent-care" && !profile.endsWith("-child-care")) return "exact";
   if (
     exactFields[state]?.includes(field) ||

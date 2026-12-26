@@ -1,0 +1,271 @@
+import {
+  comparisonBills,
+  type FilingUnit,
+  outsideWorkingAgeCoverage,
+  propertyBill,
+  type UsScenario,
+} from "../../contracts/household.ts";
+import type { SharedHouseholdQuantities } from "../../contracts/stages.ts";
+import type { Jurisdiction } from "../../contracts/values.ts";
+import type { JurisdictionData } from "../../data/schema.ts";
+import { type OwnerScenario, ordinaryOwnerBill, typicalSeniorHome } from "../../data/senior-residences.ts";
+import { resolveJurisdictionInputs } from "../defaults/resolve.ts";
+import { number } from "../federal/parameters.ts";
+import type { HouseholdJurisdictionResult } from "../household.ts";
+import { dependentQuestions } from "./dependent-answers.ts";
+import { type AssumedAnswer, disclosure, seniorAnswers } from "./senior-answers.ts";
+import { resolveSeniorProperty, seniorHouseholdProgram } from "./senior-property.ts";
+
+export type { AssumedAnswer } from "./senior-answers.ts";
+
+type Adult = FilingUnit["adults"][number];
+type Result = Omit<HouseholdJurisdictionResult, "healthCost">;
+
+function adult<K extends keyof Adult>(
+  state: Jurisdiction,
+  key: K,
+  value: NonNullable<Adult[K]>,
+  effective: string,
+  label: string,
+  topic: string,
+  applies: (a: Adult, s: UsScenario, data: JurisdictionData) => boolean = () => true,
+) {
+  return {
+    state,
+    path: key,
+    supply(s: UsScenario, answers: AssumedAnswer[], data: JurisdictionData) {
+      const unit = s.filingUnit;
+      const adults = unit.adults.map((a, i) => {
+        if (a[key] !== undefined || !applies(a, s, data)) return a;
+        const earner = key === "wvSurvivor" ? "" : `Earner ${i + 1} `;
+        answers.push(disclosure(`${key}-${i + 1}`, earner + label, effective, topic));
+        return { ...a, [key]: value };
+      });
+      return { ...unit, adults };
+    },
+  };
+}
+
+function household<K extends keyof FilingUnit>(
+  state: Jurisdiction,
+  key: K,
+  value: NonNullable<FilingUnit[K]>,
+  effective: string,
+  label: string,
+  topic: string,
+  path: string = key,
+  control: string = key,
+) {
+  return {
+    state,
+    path,
+    supply({ filingUnit: unit }: UsScenario, answers: AssumedAnswer[]) {
+      if (unit[key] !== undefined) return unit;
+      // A named child on an approved certificate is evidence of a claim. Ask for its amount.
+      if (key === "neForm7203ReservedAmount" && unit.neForm7203CertifiedChildIds?.length) return unit;
+      // Only the annual senior credit is covered by #1153. A zero pension clears the election on parse.
+      if (key === "ohPriorLumpSumDistributionCredit" && unit.adults.some(a => a.ohLumpSum)) return unit;
+      answers.push(disclosure(control, label, effective, topic));
+      return { ...unit, [key]: value };
+    },
+  };
+}
+
+// #1153. A coverage path is the authority for whether the question matters.
+// Do not infer eligibility from a second set of tax thresholds in this table.
+const questions = [
+  ...dependentQuestions,
+  adult(
+    "US-VA",
+    "vaDisabilityIncome",
+    0,
+    "$0",
+    "Virginia disability pay (USD)",
+    "Retirement → Advanced",
+    a => !!(a.grossAnnualWages || (a.vaPension === "ordinary" && a.annualQualifyingPension)),
+  ),
+  adult("US-WV", "wvSurvivor", "none", "None", "West Virginia surviving spouse", "Retirement"),
+  adult("US-WV", "wvDisabled", false, "No", "West Virginia disability", "Retirement", (a, s, data) => {
+    const base = data.incomeTax.base;
+    const wv = base.status === "available" && base.programs.find(p => p.program === "wv-resident-base-v2");
+    if (!wv) return false;
+    const age = number(wv.params, "senior-age", "years");
+    // Positive SCTC-A tax establishes enrollment, but can't tell us which earner qualifies.
+    // Leave Schedule M open unless another answer or age already accounts for the payment.
+    if (
+      s.home === "US-WV" &&
+      s.tenure === "owner" &&
+      s.homeOverrides?.wvSctcTax &&
+      !s.filingUnit.adults.some(person => person.wvDisabled || person.age >= age)
+    )
+      return false;
+    return a.age < age;
+  }),
+  adult(
+    "US-HI",
+    "hiDisability",
+    false,
+    "No",
+    "Hawaii disability certification",
+    "Household",
+    (a, s) => !s.seniorResidence || !!a.legallyBlind,
+  ),
+  adult("US-OR", "orSevereDisability", false, "No", "Oregon severe disability", "Household"),
+  household("US-MN", "mnRenterDisabled", false, "No", "Minnesota renter disability qualification", "Home → Advanced"),
+  household(
+    "US-NE",
+    "neForm7203ReservedAmount",
+    0,
+    "No reservation ($0)",
+    "Nebraska Form 7203 reservation (USD)",
+    "Dependent care → Advanced",
+    "ne-childcare-parent",
+    "neReservation",
+  ),
+  household("US-NJ", "njTaxableRental", true, "Yes", "New Jersey rental subject to property tax", "Home → Advanced"),
+  household(
+    "US-CA",
+    "caRenterEligible",
+    true,
+    "Yes",
+    "California renter’s credit housing requirements met",
+    "Household",
+  ),
+  household(
+    "US-OH",
+    "ohPriorLumpSumDistributionCredit",
+    false,
+    "No past claim",
+    "Prior Ohio lump sum distribution credit",
+    "Retirement",
+  ),
+];
+
+// Check the parcel before pricing so that an incompatible assessment or a
+// personal parcel never inherits the example's other answers (#794).
+function ownerEstimate(
+  scenario: UsScenario,
+  data: JurisdictionData,
+  quantities: SharedHouseholdQuantities,
+  result: Result,
+): OwnerScenario | undefined {
+  // Some programs ask for a final bill before federal senior age. Use the
+  // ordinary bill there too, without introducing another age cutoff.
+  const bill = result.inputs.annualOwnerTax;
+  const missingBill = bill.status === "missing" && bill.path === "annualPropertyBill";
+  if (
+    scenario.tenure !== "owner" ||
+    data.jurisdiction === "US-DC" ||
+    propertyBill(scenario, data.jurisdiction) !== undefined ||
+    (!missingBill && !scenario.filingUnit.adults.some(outsideWorkingAgeCoverage))
+  )
+    return;
+  const example = typicalSeniorHome(scenario, data.jurisdiction);
+  if (example) {
+    const inputs = resolveJurisdictionInputs({ scenario: example, data, quantities });
+    const program = seniorHouseholdProgram(data, example.filingUnit);
+    if (resolveSeniorProperty(example, data, inputs, program).seniorLaunchParcel) return example;
+  }
+  // An incompatible saved example must not carry its claim answers into
+  // the regular bill. This copy never goes back into the draft.
+  const ordinary: OwnerScenario = { ...scenario, [ordinaryOwnerBill]: true };
+  delete ordinary.seniorResidence;
+  return ordinary;
+}
+
+function homeAnswer(scenario: UsScenario, result: Result): AssumedAnswer {
+  const state = result.jurisdiction;
+  const effective = result.inputs.seniorLaunchParcel
+    ? "Typical home for a senior owner"
+    : "Typical bill without a senior discount";
+  if (scenario.home === state) {
+    const label =
+      state === "US-CT"
+        ? "Final annual property tax after all bill relief (USD)"
+        : state === "US-WI"
+          ? "Annual property tax after assessor credits (USD)"
+          : "Actual annual property tax bill (USD)";
+    return disclosure("annualPropertyBill", label, effective, "Home");
+  }
+  const comparison = comparisonBills.find(b => b.state === state);
+  if (comparison) {
+    const label = "label" in comparison ? comparison.label : `${state.slice(3)} final annual property tax bill (USD)`;
+    return disclosure(comparison.key, label, effective, "Home");
+  }
+  return {
+    control: "",
+    label: "Property tax bill",
+    effective,
+    note: `${effective} assumed. A separate comparison bill is not covered: select ${state.slice(3)} as home and enter the bill under Home.`,
+  };
+}
+
+/** Retry only a blocked column. Each pass fills a new blank, including a second
+ * question exposed by the first (WV). Never change the saved or shared unit. */
+export function withUsualAnswers(
+  scenario: OwnerScenario,
+  data: JurisdictionData,
+  price: (s: OwnerScenario) => Result,
+  visitorQuantities?: SharedHouseholdQuantities,
+): Result {
+  let result = price(scenario);
+  const answers: AssumedAnswer[] = [];
+  let usedHome = false;
+  while (result.incomeTax.status === "incomplete") {
+    const { gaps } = result.incomeTax;
+    const before = answers.length;
+    for (const q of questions) {
+      if (q.state !== result.jurisdiction || !gaps.some(g => g.path === q.path)) continue;
+      const filingUnit = q.supply(scenario, answers, data);
+      scenario = { ...scenario, filingUnit };
+    }
+    if (answers.length === before) {
+      if (!visitorQuantities || usedHome) break;
+      const estimate = ownerEstimate(scenario, data, visitorQuantities, result);
+      if (!estimate) break;
+      scenario = estimate;
+      usedHome = true;
+    }
+    result = price(scenario);
+  }
+  const parcel = result.inputs.seniorLaunchParcel;
+  // Replacing the bill on a saved example can leave its claim defaults active.
+  const saved =
+    scenario.seniorResidence &&
+    (scenario.filingUnit.adults.some(outsideWorkingAgeCoverage) ||
+      (result.jurisdiction === "US-HI" && scenario.filingUnit.dependents.length > 0));
+  if (visitorQuantities && (usedHome || parcel || saved)) {
+    const claims = seniorAnswers(scenario, data, result, visitorQuantities);
+    if ((usedHome || parcel) && result.inputs.annualOwnerTax.status === "available") {
+      const answer = homeAnswer(scenario, result);
+      if (parcel) {
+        answer.note += " Includes the example’s parcel, relief, prior income and claim history where needed.";
+        if (claims.some(a => a.effective === "Ordinary private pension"))
+          answer.note +=
+            " Unspecified pensions are treated as ordinary private pensions. Change them under Retirement.";
+      }
+      answers.push(answer);
+    }
+    if (result.inputs.vaLaunchClaims || result.inputs.wvLaunchClaims) {
+      // These usual answers can also be supplied directly by the example,
+      // before a missing pension or bill has exposed the underlying question.
+      for (const q of questions) {
+        if (q.state !== result.jurisdiction) continue;
+        if (
+          q.path === "vaDisabilityIncome" ||
+          q.path === "wvDisabled" ||
+          (q.path === "wvSurvivor" && scenario.filingUnit.adults.length === 1)
+        )
+          q.supply(scenario, claims, data);
+      }
+    }
+    answers.push(...claims);
+  }
+  if (!answers.length) return result;
+  const line = result.tax.lines.find(l => l.id === "state-income");
+  if (line && line.amount !== undefined) {
+    line.status = "estimated";
+    line.assumption = [line.assumption, ...answers.map(a => a.note)].filter(Boolean).join(" ");
+  }
+  return { ...result, assumedAnswers: answers };
+}

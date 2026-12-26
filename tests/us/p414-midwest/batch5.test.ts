@@ -386,19 +386,18 @@ test("Ohio's $100 dependent-care worksheet entitlement applies $0 when there is 
   assert.equal(Math.min(entitlement, state.taxBeforeCredits), 0);
 });
 
-test("Ohio prices local defaults, retains the #664 election gap and verifies both published SD 100 bases", () => {
+test("Ohio prices local defaults, assumes no past election and verifies both published SD 100 bases", () => {
   assert.equal(ohio.localIncome.status, "missing");
   assert.match(ohio.localIncome.reason, /#420/);
+  const totals: (string | undefined)[] = [];
   for (const id of Object.keys(golden.OH)) {
     const [bar] = calculateHousehold(moved(id, home), onlyOhio(ohio)).results;
-    assert.equal(bar.tax.eligibleForRanking, false);
-    assert.equal(bar.incomeTax.status, "incomplete");
-    assert.deepEqual(
-      bar.incomeTax.gaps.map(gap => gap.path),
-      ["ohPriorLumpSumRetirementCredit"],
-    );
-    assert.match(bar.incomeTax.gaps[0].reason, /#664/);
+    assert.equal(bar.tax.eligibleForRanking, true);
+    assert.equal(bar.incomeTax.status, "complete");
+    // Worked by hand with an explicit No in docs/verification/2026/us/p1050-ohio-local.md.
+    totals.push(bar.tax.netYearlyTax?.toFixed(2));
   }
+  assert.deepEqual(totals, ["28881.58", "16813.02"]);
   const traditional = ref.sditTraditionalPublishedExample;
   assert.equal(Math.round(traditional.magiLessExemptions * traditional.residency), traditional.base);
   const earned = ref.sditEarnedPublishedExample;

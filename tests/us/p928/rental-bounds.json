@@ -53,12 +53,12 @@
     "tenThousand": { "credit": 0, "total": 1258.2 }
   },
   "itemized": [
-    { "payment": 0, "credit": 18, "total": 8440 },
+    { "payment": 0, "credit": 18, "total": 8434 },
     { "payment": 2, "credit": 16, "total": 8436 },
     { "payment": 18, "credit": 0, "total": 8452 }
   ],
   "itemizedSales": {
-    "fixed": 8452,
+    "fixed": null,
     "three": { "credit": 15, "total": 9092 },
     "tenThousand": { "credit": 0, "total": 9147 }
   },

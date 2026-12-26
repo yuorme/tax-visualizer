@@ -1637,20 +1637,13 @@ p6c-mw-wi-irc2026:
   vintage: "2026"
   retrievedOn: 2026-12-02
   publicationStatus: final
-wi-limited-workbook:
-  label: 2017 Form 1 instructions, p. 31, worksheet for limited itemized deductions
+p736-ct-wi-schedule-i:
+  label: 2026 Schedule I instructions, pp. 11 and 15–16, Worksheets A–C
   publisher: Wisconsin Department of Revenue
-  url: https://www.revenue.wi.gov/TaxForms2017through2019/2017-Form1-Inst.pdf
-  vintage: "2017"
-  retrievedOn: 2026-12-03
-  publicationStatus: final
-wi-pease-index:
-  label: 2026 Schedule A instructions, p. 3, federal Pease thresholds
-  publisher: Virginia Department of Taxation
-  url: https://www.tax.virginia.gov/sites/default/files/taxforms/early-release/2026-individual/instructions/draft-2026-sch-a-instructions-early-release.pdf
+  url: https://www.revenue.wi.gov/TaxForms2026/2026-ScheduleI-Inst.pdf
   vintage: "2026"
-  retrievedOn: 2026-12-03
-  publicationStatus: draft
+  retrievedOn: 2026-12-23
+  publicationStatus: final
 wi-rent-certificate:
   label: 2026 rent certificate, line 4a and line 8
   publisher: Wisconsin Department of Revenue

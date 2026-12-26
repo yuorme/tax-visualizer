@@ -4,7 +4,7 @@ import type { JurisdictionInputs } from "../../../../../contracts/stages.ts";
 import { taxableBenefitTotal } from "../../../../federal/seniors.ts";
 import { decimalSum } from "../../../../wage-arithmetic.ts";
 import { createStateCreditCalculator } from "../../../credits/index.ts";
-import { marylandLocalTaxes } from "../../../credits/regions/sa/maryland-local.ts";
+import { marylandLocalPayment, marylandLocalTaxes } from "../../../credits/regions/sa/maryland-local.ts";
 import { calculateStateSchedule } from "../../../schedules/index.ts";
 import { byStatus, CoverageError, excess, federalLines, number } from "../../shared.ts";
 import type { BaseRuleContext, StateBaseFormula, StateBaseRuleWithCandidates } from "../../types.ts";
@@ -212,7 +212,7 @@ export function filedAtlanticContext(
       return best;
     }
     const bases = rule(ctx);
-    if (!variant.jurisdictionInputs.marylandLocality || !options.federalData) return filedTax(ctx, bases);
+    if (input.data.jurisdiction !== "US-MD" || !options.federalData) return filedTax(ctx, bases);
     const [base] = bases;
     const schedule = calculateStateSchedule({ ...variant, base });
     if (schedule.status === "incomplete") throw new CoverageError(schedule.gaps[0].path, schedule.gaps[0].reason);
@@ -220,12 +220,7 @@ export function filedAtlanticContext(
     const state = createStateCreditCalculator({ federalData: options.federalData })(unit);
     if (state.status === "incomplete") throw new CoverageError(state.gaps[0].path, state.gaps[0].reason);
     const local = marylandLocalTaxes(unit, options.federalData, state.value);
-    return (
-      state.value.netIncomeTax +
-      local.returnLines.countyIncomeTax +
-      local.returnLines.cityIncomeTax -
-      (local.localSupplement?.amount ?? 0)
-    );
+    return state.value.netIncomeTax + marylandLocalPayment(unit, local) - (local.localSupplement?.amount ?? 0);
   }
   const taxes = [price("minimum"), price("ordinary"), price("maximum")];
   if (allocation && input.data.jurisdiction === "US-VA") {

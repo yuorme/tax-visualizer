@@ -6,6 +6,7 @@ import type { JurisdictionData, Parameter } from "../../data/schema.ts";
 
 import { CoverageError } from "../federal/parameters.ts";
 import { njCareTotals } from "../state/base/regions/ne/new-jersey-care.ts";
+import { paCareSetAside } from "../state/local-income.ts";
 import { decimalProduct } from "../wage-arithmetic.ts";
 
 type Program = Extract<JurisdictionData["employeePayroll"], { status: "available" }>["programs"][number];
@@ -105,32 +106,47 @@ type NmAssessmentInput = Pick<
 
 export function nmQuarterCounts({ workers, nmCoveredQuarters }: NmAssessmentInput) {
   let known = 0;
-  let unknown = 0;
-  for (const { workerId, grossAnnualWages } of workers) {
+  const earners: string[] = [];
+  for (const [i, { workerId, grossAnnualWages }] of workers.entries()) {
     if (!grossAnnualWages) continue;
     const count =
       nmCoveredQuarters && Object.hasOwn(nmCoveredQuarters, workerId) ? nmCoveredQuarters[workerId] : undefined;
-    if (count === undefined) unknown++;
+    if (count === undefined) earners.push(`earner ${i + 1}`);
     else known += count;
   }
-  return { known, unknown };
+  return { known, unknown: earners.length, earners };
 }
 
 function nmAssessment(program: Program, input: NmAssessmentInput, evidence: Evidence[]) {
   const fee = datum(program, "quarterly-employee-fee", "USD", evidence);
-  const { known, unknown } = nmQuarterCounts(input);
-  if (!unknown) return known * fee;
-  const assumed = unknown * datum(program, "qualifying-quarters-assumed", "count", evidence);
-  if (assumed * fee + (input.nmPitRcRange?.() ?? 0) > materiality.annualTaxUsd)
-    throw new PayrollGap("Enter NM covered quarter-ends for paid workers under Household.");
-  return (known + assumed) * fee;
+  const { known, unknown, earners } = nmQuarterCounts(input);
+  if (!unknown) return { amount: known * fee };
+  const other = input.nmPitRcRange?.() ?? 0;
+  const full = datum(program, "qualifying-quarters-assumed", "count", evidence);
+  // Preserve completed returns. Only retry a former gap at the minimax count.
+  let count = full;
+  if (unknown * full * fee + other > materiality.annualTaxUsd) {
+    if (program.program === "nm-workers-compensation-assessment")
+      throw new PayrollGap("Enter NM covered quarter-ends for paid workers under Household.");
+    count = datum(program, "midpoint-quarters", "count", evidence);
+    const error = unknown * Math.max(count, full - count) * fee;
+    if (error + other > materiality.annualTaxUsd)
+      throw new PayrollGap("Enter NM covered quarter-ends for paid workers under Household.");
+  }
+  return {
+    amount: (known + unknown * count) * fee,
+    assumedQuarters: count,
+    assumption: `${count} NM covered quarter-ends assumed for ${earners.join(" and ")}. Enter actual counts under Household to override.`,
+  };
 }
 
 /** The filed credit stage checks the same uncertainty without posting a second payroll charge. */
 export function nmFiledAssessmentGap(data: JurisdictionData, input: NmAssessmentInput) {
   const set = data.employeePayroll;
   if (set.status !== "available") return;
-  const rule = set.programs.find(p => p.program === "nm-workers-compensation-assessment");
+  const rule = set.programs.find(
+    p => p.program === "nm-workers-compensation-assessment-v2" || p.program === "nm-workers-compensation-assessment",
+  );
   if (!rule) return;
   try {
     nmAssessment(rule, input, []);
@@ -323,16 +339,14 @@ function contribution(program: Program, input: Parameters<EmployeePayrollCalcula
             : [];
       return wageContribution(workers, rate, cap, evidence, exclusions);
     }
-    case "pa-employee-unemployment":
+    case "pa-employee-unemployment": {
+      const rate = datum(program, "rate", "percent", evidence) / 100;
+      // The handbook counts cafeteria benefits financed by employee contributions. The tax has no wage cap.
+      return wageContribution(workers, rate, Infinity, evidence) + paCareSetAside(unit) * rate;
+    }
     case "vt-child-care-contribution": {
       const rate = datum(program, "rate", "percent", evidence) / 100;
-      return wageContribution(
-        workers,
-        rate,
-        Infinity,
-        evidence,
-        program.program === "vt-child-care-contribution" ? ["section125-health", "traditional"] : [],
-      );
+      return wageContribution(workers, rate, Infinity, evidence, ["section125-health", "traditional"]);
     }
     case "or-statewide-transit": {
       const rate = datum(program, "rate", "fraction", evidence);
@@ -353,7 +367,7 @@ function contribution(program: Program, input: Parameters<EmployeePayrollCalcula
       return wageContribution(workers, rate, annualWageCap, evidence, ["section125-health"]);
     }
     case "nm-workers-compensation-assessment":
-      return nmAssessment(program, input, evidence);
+      return nmAssessment(program, input, evidence).amount;
     case "or-workers-benefit-fund": // Original P7 collector snapshot.
     case "wa-workers-compensation-employee": {
       const hourly = datum(program, "employee-hourly-amount", "USD", evidence);
@@ -430,11 +444,21 @@ export const calculateEmployeePayroll: EmployeePayrollCalculator = input => {
         mnPaidLeaveWithheld !== undefined
       )
         return { ...line, status: "calculated", amount: mnPaidLeaveWithheld, evidence };
+      if (program.program === "nm-workers-compensation-assessment-v2")
+        return { ...line, status: "estimated", ...nmAssessment(program, input, evidence), evidence };
       if (program.program === "or-workers-benefit-fund-v3") {
         const fund = oregonWbf(program, input.workers, evidence, input.orWbfHours);
         return { ...line, status: "estimated", ...fund, evidence };
       }
       const amount = contribution(program, input, evidence);
+      if (program.program === "pa-employee-unemployment" && paCareSetAside(filingUnit))
+        return {
+          ...line,
+          status: "estimated",
+          amount,
+          assumption: "Dependent care benefits assumed set aside from pay, which counts as unemployment wages.",
+          evidence,
+        };
       return { ...line, status: evidence.some(e => e.estimated) ? "estimated" : "calculated", amount, evidence };
     } catch (error) {
       if (!(error instanceof PayrollGap || error instanceof CoverageError)) throw error;

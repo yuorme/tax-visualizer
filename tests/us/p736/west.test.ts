@@ -178,7 +178,7 @@ test("OR statewide total rejects collecting the local payment without its income
   const aligned = household.result.tax;
   assert.ok(statewide?.status === "complete" && aligned.status === "complete");
   assert.ok(acceptsRun(compare()));
-  assert.equal(statewide.netYearlyTax.toFixed(2), "135107.50");
+  assert.equal(statewide.netYearlyTax.toFixed(2), "136088.31");
   // Keep the default charge and replace only the federal and state income lines with the zero-locality amounts.
   const lines = [
     ...statewide.lines.filter(l => l.category !== "income"),
@@ -186,7 +186,7 @@ test("OR statewide total rejects collecting the local payment without its income
   ];
   const netYearlyTax = lines.reduce((n, l) => n + (l.amount ?? 0), 0);
   household.defaultTax = { ...statewide, lines, netYearlyTax, knownTaxSubtotal: netYearlyTax };
-  assert.equal(netYearlyTax.toFixed(2), "135147.94");
+  assert.equal(netYearlyTax.toFixed(2), "136258.05");
   const changed = compare(sheet, household);
   assert.ok(Math.abs(changed.worksheetTotals[0]) <= tolerance);
   assert.ok(changed.worksheetTotals[1] > tolerance);

@@ -78,6 +78,51 @@ function fixture(id: string) {
   return { sample, baseline, change, score, tables, evidence };
 }
 
+function ohioMutation(id: string, field: string, mutate: (sample: LaunchSample, expected: number) => void) {
+  const { score, tables } = fixture(id);
+  const { cases, check } = guardedPreview("OH", ctx);
+  const home = cases.find(c => `OH/${c.input.profile}/${c.input.tenure}` === id);
+  const sheet = tables.hand.get(id);
+  assert.ok(home && sheet);
+  assert.equal(home.result.tax.status, "complete");
+  const total = home.result.tax.netYearlyTax;
+  mutate(home, Number(sheet[field]));
+  assert.equal(home.result.tax.netYearlyTax, total);
+  assert.throws(() => check(id), new RegExp(`${id}/${field} expected`));
+  const run = score(home);
+  assert.ok(run.lineFailures?.includes(field), field);
+  assert.equal(acceptsRun(run), false);
+}
+
+test("Ohio rejects an extra local refund with the signed total held fixed", () => {
+  ohioMutation("OH/single-high-itemizing/renter", "default-local-refund", ({ result }) => {
+    result.tax.lines = [
+      ...result.tax.lines,
+      {
+        kind: "tax",
+        id: "oh-extra-refund",
+        category: "refundable-credit",
+        jurisdiction: "US-OH",
+        status: "calculated",
+        amount: -25,
+        evidence: [],
+      },
+    ];
+  });
+});
+
+for (const field of ["city-income", "county-income"]) {
+  for (const delta of [-0.0001, 0.0001]) {
+    test(`Ohio rejects ${field} at the ${delta} worksheet boundary`, () => {
+      ohioMutation("OH/single/owner", field, ({ result }, expected) => {
+        const line = result.tax.lines.find(l => l.id === field);
+        assert.ok(line && line.amount !== undefined);
+        line.amount = expected + delta;
+      });
+    });
+  }
+}
+
 for (const [id, table, plus, minus] of [
   ["CT/single/owner", "hand", "property", "state_gasoline"],
   ["VT/mfj-senior-working/owner", "supplement", "employee_social_security_tax", "employee_medicare_tax"],

@@ -40,9 +40,12 @@ test("Only the conditional PIT-CG amount up to the available days counts toward 
   const s = owner(row);
   const entry = { days: 2, dailyFee: 8 };
   s.filingUnit.nmPitRc = { additionalHouseholdIncome: 0, qualifyingCare: { custodial: [entry] } };
-  // Unknown December age. Two days yield at most round(16 × 40%) = 6, three yield 10.
+  // Unknown December age. Two days yield at most round(16 × 40%) = 6, three yield 10 and four yield 13.
   assert.equal(result(s).status, "complete");
   entry.days = 3;
+  assert.equal(result(s).status, "complete");
+  assert.equal(result(s).lines.find(l => l.id === assessment)?.amount, 4.5);
+  entry.days = 4;
   assert.equal(result(s).status, "incomplete");
   s.filingUnit.nmPitRc.custodialYearEndAges = { custodial: 15 };
   assert.equal(result(s).status, "complete");

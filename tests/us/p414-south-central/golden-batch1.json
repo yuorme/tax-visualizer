@@ -2,15 +2,15 @@
   "KY": {
     "ny-owner": {
       "elections": { "federal": "itemized-income-tax", "state": "itemized" },
-      "payment": 4532.099519980524,
-      "federalTaxable": 74529.76089806121,
+      "payment": 4486.516020335698,
+      "federalTaxable": 74575.34439770605,
       "stateTaxable": [82000],
-      "score": 15640.099519980524,
-      "netYearlyTax": 27577.28438588036,
+      "score": 15605.516020335697,
+      "netYearlyTax": 27542.700886235536,
       "lines": {
         "sales": 1200,
-        "county-income": 1169.1743081909228,
-        "city-income": 492.9252117896014,
+        "county-income": 1124.1473667601008,
+        "city-income": 492.3686535755973,
         "property": 2938.1395819582644,
         "federal-gasoline": 62.581153733736045,
         "state-gasoline": 86.4641302078352,
@@ -18,21 +18,21 @@
         "federal-medicare": 1450,
         "federal-additional-medicare": 0,
         "ky-employee-payroll-zero": 0,
-        "federal-income": 11108,
+        "federal-income": 11119,
         "state-income": 2870
       }
     },
     "tx-renting-family": {
       "elections": { "federal": "standard", "state": "standard" },
-      "payment": 4800.468812653213,
+      "payment": 4762.702367169903,
       "federalTaxable": 62800,
       "stateTaxable": [51640, 36640],
-      "score": 9643.468812653213,
-      "netYearlyTax": 18013.468812653213,
+      "score": 9605.702367169903,
+      "netYearlyTax": 17975.702367169903,
       "lines": {
         "sales": 720,
-        "county-income": 1203.902257939168,
-        "city-income": 507.566554714045,
+        "county-income": 1166.2196334672878,
+        "city-income": 507.48273370261506,
         "property": 0,
         "federal-gasoline": 0,
         "state-gasoline": 0,
@@ -192,7 +192,7 @@
         "tax": 670,
         "credit": 603,
         "state": 67,
-        "yearly": -2267.9225663694883
+        "yearly": -2275.10311253522
       },
       {
         "wages": 22507,
@@ -201,7 +201,7 @@
         "tax": 670,
         "credit": 536,
         "state": 134,
-        "yearly": -2200.8296099385975
+        "yearly": -2208.010545664407
       },
       {
         "wages": 22506,
@@ -210,16 +210,16 @@
         "tax": 670,
         "credit": 0,
         "state": 670,
-        "yearly": 2905.0774336305117
+        "yearly": 2897.89688746478
       }
     ],
     "kyItemizer": {
       "stateTaxable": 52000,
       "state": 1820,
-      "local": 987.3858534537766,
+      "local": 965.3134473777117,
       "federalTaxable": 43900,
       "federal": 5023,
-      "yearly": 14420.385853453776
+      "yearly": 14398.313447377712
     },
     "laFilingGate": [
       { "wages": 16099, "schedule": 0, "eitc": 265, "laEitc": 13, "state": -13, "yearly": 953.5735 },

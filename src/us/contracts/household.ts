@@ -900,11 +900,15 @@ const mnSpecialRefund = z.strictObject({
 });
 const moneyInCents = nonnegativeSchema.multipleOf(0.01);
 
+const daysInYear = (year: number) => ((year % 4 === 0 && year % 100 !== 0) || year % 400 === 0 ? 366 : 365);
+
 // Claim-year facts for the PA-1000 applicant, independent of the federal worker age limits.
 const pa1000Schema = z.strictObject({
   claimantAge: nonnegativeSchema.int().optional(),
   coResidentSpouseAge: nonnegativeSchema.int().optional(),
   widowedDuringYear: z.boolean().optional(),
+  // Schedule B line 2: days widowed during the claim year before remarrying (full year if not remarried).
+  widowedDays: nonnegativeSchema.int().max(366).optional(),
   permanentlyDisabledUnableToWork: z.boolean().optional(),
   householdIncomeLine13: moneyInCents.optional(),
   landlordPaidTaxOrPilt: z.boolean().optional(),
@@ -1109,6 +1113,12 @@ export const homeOverridesSchema = z
       ctx.addIssue({ code: "custom", message: "Choose a municipal return or an effective city rate" });
     if (o.pa1000 && o.home !== "US-PA")
       ctx.addIssue({ code: "custom", path: ["pa1000"], message: "PA-1000 requires a Pennsylvania home" });
+    if ((o.pa1000?.widowedDays ?? 0) > daysInYear(o.year))
+      ctx.addIssue({
+        code: "custom",
+        path: ["pa1000", "widowedDays"],
+        message: "PA-1000 days widowed cannot exceed the days in the claim year",
+      });
     if ((o.inCountyFips || o.inLakeResidentialCreditClaimed !== undefined) && o.home !== "US-IN")
       ctx.addIssue({ code: "custom", message: "Indiana county inputs require an Indiana home" });
     if (o.inCountyFips && o.countyEffectivePercentOfGross !== undefined)
@@ -1351,6 +1361,12 @@ export const scenarioSchema = z
           message: `${/^[AEIOU]/.test(name) ? "An" : "A"} ${name} comparison bill requires an owner with a home outside ${name}`,
         });
     }
+    if ((s.pa1000?.widowedDays ?? 0) > daysInYear(s.year))
+      ctx.addIssue({
+        code: "custom",
+        path: ["pa1000", "widowedDays"],
+        message: "PA-1000 days widowed cannot exceed the days in the claim year",
+      });
     if (s.homeOverrides?.inLakeResidentialCreditClaimed && s.tenure !== "owner")
       ctx.addIssue({ code: "custom", message: "Lake County residential credit requires owner tenure" });
     const housing = s.homeOverrides?.dcScheduleH;
@@ -1520,6 +1536,28 @@ export function parseScenario(raw: unknown): UsScenario {
   }
   dropDcRentalDuplicates(scenario);
   return scenario;
+}
+
+type CareStatements = readonly { days: number }[];
+
+/** A child can't have more signed care days than the tax year. */
+export function careDaysProblem(statements: CareStatements, year: number) {
+  const limit = (Date.UTC(year + 1, 0) - Date.UTC(year, 0)) / 86_400_000;
+  const days = statements.reduce((sum, statement) => sum + statement.days, 0);
+  if (days <= limit) return;
+  return `Count each qualifying day only once per child. These statements add up to ${days.toLocaleString("en-US")} days and ${year} has ${limit}.`;
+}
+
+/**
+ * Editing may not take a child over the year's days. parseScenario still accepts such a claim so that a link or device
+ * save made before this rule opens with the same result. Its statements only have to be right once they change.
+ */
+export function newCareDaysProblem(scenario: UsScenario, previous: UsScenario) {
+  const saved = previous.filingUnit.nmPitRc?.qualifyingCare;
+  for (const [id, statements] of Object.entries(scenario.filingUnit.nmPitRc?.qualifyingCare ?? {})) {
+    const problem = careDaysProblem(statements, scenario.year);
+    if (problem && JSON.stringify(statements) !== JSON.stringify(saved?.[id])) return problem;
+  }
 }
 
 /** Preserve line 4 from older Kansas claims before dropping the home's parcel and advance history. */

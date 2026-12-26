@@ -13,6 +13,16 @@ if (staged) {
   if (!states.size) throw new Error("Select a state for --staged");
   for (const state of states) launch = withFacts(launch, readEvidence(state));
 }
-for (const { input, digest } of launchCases(states.size ? states : undefined, launch, undefined, staged)) {
-  console.log(JSON.stringify({ ...input, digest }));
+for (const { input, digest, defaultResult } of launchCases(
+  states.size ? states : undefined,
+  launch,
+  undefined,
+  staged,
+)) {
+  // Validation control only. Keep the aligned PE input and its digest unchanged.
+  const statewidePayment =
+    input.state === "NY" && defaultResult?.incomeTax.status === "complete"
+      ? defaultResult.incomeTax.value.estimatedStateLocalIncomeTaxPaid.value
+      : undefined;
+  console.log(JSON.stringify({ ...input, digest, statewidePayment }));
 }

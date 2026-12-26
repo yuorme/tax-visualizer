@@ -37,19 +37,20 @@ aggregate value, times $400,000. Federal table rows below $100,000 use the $50 r
 [P8b inputs][p8b] · [IRS tax table][irs-table] · [ACS packets][packets]
 
 **Kentucky owner.** KY Schedule A allows the $18,000 principal-residence interest but no property or income tax.
-It beats the $3,360 standard deduction, leaving $82,000 and $2,870 at 3.5%. The local default is 1.1575983249% county
-and 0.4880447641% city on $101,000 gross wages, or $1,169.174308 and $492.925212. Kenton County's guide says
-withholding applies before Section 125 and 401(k) reductions. Schedule A line 5a takes $4,532.099520 of income taxes
-over $1,200 of sales tax at 6%. Property is $2,938.139582. Federal taxable income is $74,529.760898, which gives
-$11,108 in the $74,500 row. Kentucky fuel was 26.4¢ for 314 days and 16.4¢ for May 11–June 10. For June 11–30,
+It beats the $3,360 standard deduction, leaving $82,000 and $2,870 at 3.5%.
+The [local schedules](p1182-ky.md) on $101,000 gross wages give
+$1,124.147367 county and $492.368654 city. Kenton County's guide says
+withholding applies before Section 125 and 401(k) reductions. Schedule A line 5a takes $4,486.516020 of income taxes
+over $1,200 of sales tax at 6%. Property is $2,938.139582. Federal taxable income is $74,575.344398, which gives
+$11,119 in the $74,550 row. Kentucky fuel was 26.4¢ for 314 days and 16.4¢ for May 11–June 10. For June 11–30,
 the reduction applied only in 33 communities holding 1,081,666 of 4,606,864 residents, giving 24.052056¢. The
-day-weighted rate is $0.254220, or $86.464130. The yearly total is **$27,577.28**.
+day-weighted rate is $0.254220, or $86.464130. The yearly total is **$27,542.70**.
 [KY-1345][ky-efile] · [KY Schedule A][ky-schedule-a] · [Kenton guide][ky-kenton] · [Fuel order][ky-gas-order]
 
 **Kentucky renting family.** Spouses filing separately on a combined return each take $3,360. Their $51,640 and
 $36,640 give $1,807 and $1,282, or $3,089. That is less than $3,207 on one joint deduction. Family size three has a
-$27,320 threshold, so $95,000 earns no family credit. Local tax on $104,000 is $1,203.902258 county and $507.566555
-city. Federal standard holds. Sales are $720, and the yearly total is **$18,013.47**. [KY-1345][ky-efile]
+$27,320 threshold, so $95,000 earns no family credit. Local tax on $104,000 is $1,166.219633 county and $507.482734
+city. Federal standard holds. Sales are $720, and the yearly total is **$17,975.70**. [KY-1345][ky-efile]
 
 **Louisiana owner.** Louisiana always takes its standard deduction, here $12,838 under RIB 26-019. It also deducts
 federal medical above the federal standard deduction when itemizing. Taxable income is $87,162 and 3% rounds to
@@ -75,8 +76,8 @@ $11,922. Fuel at 27.4¢ is $93.191501, and the yearly total is **$23,514.54**. T
 
 | 2026 yearly tax | KY | LA | OK | TN |
 | --- | ---: | ---: | ---: | ---: |
-| NY owner | $27,577.28 | $26,324.24 | $27,536.67 | $23,514.54 |
-| TX renting family | $18,013.47 | $15,786.20 | $16,610.20 | $13,646.20 |
+| NY owner | $27,542.70 | $26,324.24 | $27,536.67 | $23,514.54 |
+| TX renting family | $17,975.70 | $15,786.20 | $16,610.20 | $13,646.20 |
 
 The [batch goldens][goldens] pin both elections, the preliminary payment, federal and every state taxable income,
 each ledger line, yearly total, ranking and separate health cost.
@@ -90,14 +91,14 @@ student at home all year. The student counts under KRS 141.066, so the family-of
 The tax is round(($22,506 − $3,360) × 3.5%) = $670. The 104% ceiling is $22,505.60, and DOR's tables round
 it to $22,506. DOR's 2025 cutoff of $42,760 is $32,150 × 133% = $42,759.50 rounded up. The credit is 90%, or $603,
 leaving $67. At $22,507 it is 80%, or $536, leaving $134. A 24-year-old student no longer counts, so the
-family-of-one 133% cutoff of $21,227 gives no credit and $670. Yearly tax adds 1.6456430891% local tax, FICA and the
+family-of-one 133% cutoff of $21,227 gives no credit and $670. Yearly tax adds [worker fees](p1182-ky.md), FICA and the
 federal result. The two student cases have $4,427 EITC and the 24-year-old case has $143 after the $500 ODC.
-The totals are **−$2,267.92**, **−$2,200.83** and **$2,905.08**. [KRS 141.066][ky-family] · [DOR credits][ky-credits]
+The totals are **−$2,275.10**, **−$2,208.01** and **$2,897.90**. [KRS 141.066][ky-family] · [DOR credits][ky-credits]
 
 **Kentucky itemizes alone.** A single $60,000 owner has $8,000 interest, a $2,000 property bill and no spending.
-Federal itemizing totals $12,807.39, including $1,820 state and $987.385853 local tax. That is below $16,100, so the
+Federal itemizing totals $12,785.31, including $1,820 state and $965.313447 local tax. That is below $16,100, so the
 federal return takes standard. Kentucky still itemizes the $8,000 and taxes $52,000 at 3.5% = $1,820. Federal tax
-is $5,023 on $43,900, and the yearly total is **$14,420.39**.
+is $5,023 on $43,900, and the yearly total is **$14,398.31**.
 
 **Louisiana filing gate.** R.S. 47:101(A)(1) taxes only residents required to file federally. The single
 under-65 threshold is $16,100. At $16,099 the 3% schedule is zero. The federal EITC from the $16,050 row is $265,
@@ -172,8 +173,8 @@ The batch goldens avoid these two cases.
 at home all year. The student pays over half their own support, which rules out a federal dependency claim.
 KRS 141.066 uses §152(c), whose support test excludes this student. The family is one, and $20,000 is 125.3% of $15,960.
 The credit is 30% of $582, or $175, so state tax is **$407**. Both yearly totals separately assume the student
-is outside the federal EITC calculation. With that assumption, the corrected yearly total is **$2,659.13**.
-Before #572, Kentucky counted the student, awarded $582 and returned $2,252.13.
+is outside the federal EITC calculation. With that assumption, the corrected yearly total is **$2,652.92**.
+With the same local fees and the former #572 treatment, the $582 credit would give $2,245.92.
 [#572 resolved the gap](p572.md#hand-calculations) using the same support fact as Oregon's Kids Credit.
 [Oregon follow-up][or-support]
 
@@ -190,7 +191,7 @@ $96.02. [Form 511-EIC][ok-511-eic] · [Form 538-S][ok-relief]
   allowed by 26 U.S.C. §24, and §24(h)(4) adds the $500 ODC to that credit. A single renter claiming a dependent
   parent with a $500 federal ODC therefore gets $25 from Oklahoma. The engine already computes this.
   [26 U.S.C. §24][irc-24]
-- Kentucky's local default is an effective rate on gross wages. Kenton County supports that base.
+- Kentucky's [local default](p1182-ky.md) uses gross wages per worker. Kenton County supports that base.
   Ordinances that tax Medicare wages would exclude Section 125 premiums.
 - The collector's estimates remain flagged. They include carried 2025 filing shapes, Oklahoma's draft packet,
   $50-midpoint table approximation and frozen-EITC formula, and Louisiana's federal filing thresholds. They also
@@ -744,8 +745,8 @@ The previous [#696](https://github.com/yuorme/tax-visualizer/issues/696) guard w
 | --- | --- | ---: | ---: | ---: |
 | KY | Single retired | 0 | incomplete → 923.47 | incomplete → 2,523.47 |
 | KY | Joint retired | 0 | incomplete → 1,434.94 | incomplete → 3,034.94 |
-| KY | Single working | 3,342 | incomplete → 35,387.87 | incomplete → 36,987.87 |
-| KY | Joint working | 1,767 | incomplete → 12,745.54 | incomplete → 14,345.54 |
+| KY | Single working | 3,342 | incomplete → 35,332.56 | incomplete → 36,932.56 |
+| KY | Joint working | 1,767 | incomplete → 12,725.53 | incomplete → 14,325.53 |
 | LA | Single retired | 0 | incomplete → 1,306.77 | incomplete → 2,806.77 |
 | LA | Joint retired | 0 | incomplete → 1,942.23 | incomplete → 3,442.23 |
 | LA | Single working | 2,845 | incomplete → 33,878.46 | incomplete → 35,378.46 |

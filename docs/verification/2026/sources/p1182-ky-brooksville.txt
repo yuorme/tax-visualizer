@@ -1,0 +1,13 @@
+Title: Brooksville occupational license tax §110A.07(A)
+URL: https://web.sos.ky.gov/occupationaltaxes/23-58.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: 8419cf71796010e35f0dbfe7b91eccd47cd223d67d28f6b47f731529874aaf22
+Publication date modified: 2012-12-03
+PDF pages: 17 of 22
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 17 of 22 ---
+
+Supplemental reading of the scanned page, original hash above.
+§110A.07(A) limits the annual charge for each worker to $900.

@@ -129,7 +129,7 @@
     {
       "fields": ["property", "mt-property-tax-assistance"],
       "file": "p4-w-mt-ptap-2026.txt",
-      "line": "Retained 2026 PTAP application, Part III, 2024 AGI bands and $418,000 property limit",
+      "line": "Retained 2026 PTAP application, Part III (2024 AGI eligibility ceilings) and 2026 Income Guidelines table (income bands and percentage reductions)",
       "estimate": {
         "estimated": true,
         "derivation": "For ordinary owners use launch AGI as a proxy for 2024 AGI and assume timely enrollment and qualifying occupancy. Renters have zero PTAP.",
@@ -139,7 +139,7 @@
     {
       "fields": ["property", "mt-property-tax-assistance"],
       "file": "p4-w-mt-ptap-cap.txt",
-      "line": "2026 PTAP application page 1, timely enrollment and value limit",
+      "line": "2026 PTAP application page 1, timely enrollment and $418,000 primary-residence value limit",
       "estimate": {
         "estimated": true,
         "derivation": "For the p801 senior parcel use $12,000 of prior AGI. Include the rate reduction once in the $270 parcel bill. The enrolled homestead assumes zero separate 2026 property refund or prior rebate receipts.",
@@ -213,5 +213,5 @@
       "signedUSD": 215.6355
     }
   ],
-  "digest": "8d75399bfed62389c7f97d65e0d9fa26ebf6e3c6eadd7792b427d0a5942a253f"
+  "digest": "b241272ae074fc15f3ec7d684bf5d011f9a396842530b4bb79c902032cf1c8fc"
 }

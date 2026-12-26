@@ -361,10 +361,10 @@ test("OH annual and lump sum elections", () => {
   const a = u.adults[0];
   a.annualQualifyingPension = a.ohRetirementIncome = 20000;
   delete u.ohPriorLumpSumRetirementCredit;
-  gap(s, /ohPriorLumpSumRetirementCredit/);
+  assert.equal(result(s).credit("oh-retirement"), 200);
   set(s, "ohPriorLumpSumRetirementCredit", "false");
   delete u.ohPriorLumpSumDistributionCredit;
-  gap(s, /ohPriorLumpSumDistributionCredit/);
+  assert.equal(result(s).credit("oh-senior"), 50);
   set(s, "ohPriorLumpSumDistributionCredit", "false");
   const awards = () => [result(s).credit("oh-retirement"), result(s).credit("oh-senior")];
   assert.deepEqual(awards(), [200, 50]);

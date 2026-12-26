@@ -1,0 +1,98 @@
+{
+  "launch": [
+    {
+      "state": "ID",
+      "status": "single",
+      "tenure": "owner",
+      "payment": 13152,
+      "total": 86514.5
+    },
+    {
+      "state": "ID",
+      "status": "single",
+      "tenure": "renter",
+      "payment": 14579,
+      "total": 94449.15
+    },
+    {
+      "state": "ID",
+      "status": "mfj",
+      "tenure": "owner",
+      "payment": 19458,
+      "total": 122717.16
+    },
+    {
+      "state": "ID",
+      "status": "mfj",
+      "tenure": "renter",
+      "payment": 21234,
+      "total": 131247.08
+    },
+    {
+      "state": "MA",
+      "status": "mfj",
+      "tenure": "owner",
+      "payment": 21516.7,
+      "total": 126354.27
+    },
+    {
+      "state": "MA",
+      "status": "mfj",
+      "tenure": "renter",
+      "payment": 21316.7,
+      "total": 130356.83
+    },
+    {
+      "state": "NE",
+      "status": "single",
+      "tenure": "owner",
+      "payment": 10957,
+      "total": 86272.61
+    },
+    {
+      "state": "NE",
+      "status": "mfj",
+      "tenure": "owner",
+      "payment": 15766,
+      "total": 121594.34
+    },
+    {
+      "state": "NM",
+      "status": "mfj",
+      "tenure": "owner",
+      "payment": 18043,
+      "total": 122548.11
+    },
+    {
+      "state": "NM",
+      "status": "mfj",
+      "tenure": "renter",
+      "payment": 20271,
+      "total": 131286.07
+    }
+  ],
+  "michigan": [
+    { "interest": 7000, "election": "standard", "taxable": 48900, "tax": 5623 },
+    { "interest": 9000, "election": "itemized-income-tax", "taxable": 47488, "tax": 5449 }
+  ],
+  "feedback": {
+    "HI": {
+      "payment": 6326,
+      "federal": 7272.28,
+      "state": 4045,
+      "taxable": 106098
+    },
+    "MO": {
+      "payment": 619.9917086898881,
+      "federal": 1238,
+      "state": -190,
+      "taxable": 15579
+    },
+    "OR": {
+      "payment": 2408.625711989884,
+      "federal": -80,
+      "state": 312,
+      "taxable": 32812
+    }
+  }
+}

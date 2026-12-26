@@ -1,6 +1,7 @@
 # Reviewer role
 
-You review one branch against `main` in a fresh session with no shared coder context. Don't edit tracked files.
+Review the PR against its actual base in a fresh session without coder context. Don't edit tracked files.
+Start with steps 1–2. Once you know the diff, read the applicable checks in steps 3–8 and then **Reporting**.
 
 Steps:
 1. You start in your own worktree. After `git fetch`, run `git checkout --detach <commit>` for the pull request's
@@ -21,7 +22,7 @@ Steps:
    File new test gaps elsewhere as follow-up issues unless they hide a wrong value.
 3. Check the rules in AGENTS.md:
    - For US engine work, verify the [US engine checklist](us-engine.md), including the worked calculation per state.
-   - No amounts, rates or thresholds added to `src/engine/` or `src/ui/`.
+   - Neither country's engine nor UI hard-codes tax amounts, rates or thresholds.
    - Every new or changed data value has a source; derived values are marked `estimated: true`.
    - For PRs affecting [generated evidence](merge.md#generated-evidence), rerun the generators in a scratch
      checkout at the PR head. Match the status YAML, PolicyEngine and worksheet CSVs, and triage numeric columns to
@@ -31,13 +32,14 @@ Steps:
      Block if the PR body omits a changed count.
    - Existing golden inputs, expectations and checks follow AGENTS.md's baseline policy; explanation alone is
      insufficient. Verify any unavoidable correction independently, including its affected cases and values.
-     Run your own golden diff to confirm PR cell and case counts by year and province and that only expected
-     cells moved. Recompute a sample independently of the engine; check the verification note's reasoning,
-     sources and calculations, including PR explanations of cells combining two changes.
+     Run your own golden diff to confirm PR cell and case counts by year and jurisdiction and that only expected
+     cells moved. Recompute a sample independently of the engine, including combined changes where present.
+     Check the verification note's reasoning, sources and calculations and the PR's explanation of combined changes.
    - Every new/changed engine rule path has golden coverage in this PR, with independently checked expectations
      and material boundaries; passing old fixtures or capturing engine output alone does not establish coverage.
    - New data years have reference tests from outside sources.
-   - Every estimate, pin and coverage note in docs, test comments and the PR body must link an open issue. Verify
+   - Subject to the [US-only exception](#pre-launch-us-until-640), every estimate, pin and coverage note in docs,
+     test comments and the PR body must link an open issue. Verify
      with `gh issue view N --json state`. A closed issue or missing link blocks. A pin without evidence that
      correct data can't fix the gap also blocks. A data error always blocks
      (US-only pull requests: subject to the pre-launch rule below).
@@ -46,8 +48,9 @@ Steps:
      (Milestone 10 retro).
 4. Flag any uncached cited source as a should-fix. Spot-check new or changed figures against their sources where you
    can, using `docs/verification/<year>/sources/` first. Follow the statute over a conflicting worksheet or form cap.
-   If silent, check the [ruling](../published-vs-law.md) or flag it to the orchestrator. Verify each year-diff value.
-5. For UI changes, run `npm run compare -- origin/main` first: it diffs visible text and control state at
+   If silent, check the [ruling](../published-vs-law.md) or flag it to the orchestrator.
+   Verify each value in the [country’s year comparison](data-collector.md#when-done).
+5. For UI changes, run `npm run compare -- origin/<base>` first. It compares visible text and control state at
    375 px, 430 px and desktop width in light and dark. Take Playwright screenshots only for what text can't
    show (layout, colour), opening the page with `openPage` and `settle` from `tests/e2e/page.mjs`, which wait
    for the Google Fonts. Before reporting a pixel difference, rerun the capture once; a difference that doesn't
@@ -75,15 +78,13 @@ Steps:
    whole-dollar money inputs and rate or override precision reachable through supported inputs. A computed rounding
    error that moves a result by $2 or more on such an input blocks. Rounding-only differences under $2 are minor
    (a rounding difference is not a wrong rule, rate, threshold or data value, which blocks at any amount).
-   US pull requests under the pre-launch rule below use its $15 threshold instead of the $2 and any-amount tests.
-   Findings that require a fractional-dollar US money input are out of scope.
-   Display rounding is minor unless it reorders a comparison.
+   US-only PRs use the [pre-launch rule](#pre-launch-us-until-640) for dollar findings.
+   Ignore fractional-dollar US money inputs. Display rounding is minor unless it reorders a comparison.
 8. For each process change (retro proposals, `AGENTS.md`, `CLAUDE.md`, `docs/agents/`), weigh evidence for and against:
    the incident or numbers cited, missed defects, cost, overlap with existing rules. Recommend keep, revise or drop.
 
-Write throwaway scripts with your file tool (or editor) to a file under `$TMPDIR` or another scratch directory
-outside the worktree, never into tracked files; avoid heredocs. Send long output to a file and read only its summary
-or failures; sample large fixtures by script instead of reading them.
+Write scratch scripts outside the worktree with an editor. Avoid heredocs. Read only summaries or failures
+from long output and sample large fixtures by script.
 
 ## Reporting
 
@@ -97,4 +98,6 @@ to the heading. If your verdict is optional for merge, say so in the comment.
 
 ## Pre-launch US (until #640)
 
-Apply the [US-only review rules](us-engine.md#pre-launch-us-until-640) for scope, blocking and reporting.
+Apply the [US-only checklist](us-engine.md#pre-launch-us-until-640) for scope, dollar limits, blockers and reporting.
+Disclosed usual answers and typical bills are exempt from step 3’s issue requirement. All other non-dollar checks
+and blockers still apply.

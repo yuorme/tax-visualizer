@@ -1,0 +1,54 @@
+Title: Kentucky · Estill occupational tax
+URL: https://estillky.com/wp-content/uploads/2021/01/Occupational-Tax-License-Registration-Form-2020.pdf#page=1
+Fetched: 2026-12-24
+SHA-256 of the original: a5b6af73a6aa138df458d83bfc74b449bded1686318fef4cd7a0d6b0d3d11562
+Publication date modified: 2020-09-01
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+Acct#_________________________
+(For Office Use Only)
+Registration Fees__Paid__Due__
+Check #_______________________
+Amount$_______________________
+********************RATE OF 2% JANUARY 2020******************
+******** RECONCILED W-2 WAGE AND STATEMENT REQUIRED FROM EMPLOYER FOR ALL EMPLOYEES PER FISCAL YEAR*********
+ACCOUNT NUMBERS ARE ASSIGNED AND MUST ACCOMPANY ALL RETURNS – IF ACCOUNT NUMBERS IS MISSING THE RETURN WILL BE
+SENT BACK
+A ONE-TIME PROCESING FEE OF $25.00 IS DUE WITH REGISTRATION
+**TAX RATE 2.00% OF GROSS WAGES**
+***PLEASE RETURN REGISTRATION AND PAYMENT TO THE ABOVE ADDRESS***
+Estill County Tax Administrator
+130 Main Street Room 101
+Irvine, KY 40336
+Phone: 606-723-7524
+Fax: 606-723-5471
+Website-Estillky.com
+ESTILL COUNTY OCCUPATIONAL TAX
+LICENSE REGISTRATION FORM
+1. BUSINESS NAME ____________________________________________
+2. LOCAL ADDRESS_____________________________________________
+MAILING ADDRESS______________________________________________ _____________________________________________
+3. FIN #: ______________________ STATE ID#: ______________________ ADDRESS: ___________________________________
+4. OPENING DATE: _____________________________________ _____________________________________________
+ PHONE# _____________________________________ PHONE # ____________________________________
+ EMAIL _____________________________________ FAX # _______________________________________
+EMAIL _______________________________________
+OWNERSHIP RETURN REPORTING STATUS
+OWNER-PARTNER NAME__________________________________ Please Check Filling Status
+ SOLE PRORIETORSHIP ________ PARTNERSHIP _______ * ___MONTHY due 15th following end of the month
+C CORP _____ S CORP _____NON PROFIT _____LLC____
+ PARTNER NAME__________________________________ * ___QUARTERLY due 30days after quarter ending
+ SOCIAL SECURITY # ______________________________ * ___ANNUAL NET PROFIT_______due April 15th
+ NATURE OF BUISNESS____________________________ * ___NONPROFIT 501-C _____________
+ NUMBER OF EMPLOYEES__________________________ Non-Profit organizations will not be required to file
+a Net Profit return but must provide a copy of IRS
+letter of exemption.
+ACCOUNTING PERIOD____________________________________
+Calendar – Fiscal - Government
+LIST ANY OTHER BUSINESS ENTITIES IN ESTILL COUNTY
+1. ___________________________________________________________
+2. ___________________________________________________________

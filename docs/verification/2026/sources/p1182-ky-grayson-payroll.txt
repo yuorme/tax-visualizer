@@ -1,0 +1,17 @@
+Title: Kentucky · Grayson occupational tax
+URL: https://web.sos.ky.gov/occupationaltaxes/72-207.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: fd7790b03984e52789739498c1e51223f7901712aa50591602e95abc5022c789
+Publication date modified: 2012-12-05
+PDF pages: 1-2 of 5
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 5 ---
+
+
+
+--- PDF page 2 of 5 ---
+
+Reading of the scanned source, pages 1-2.
+The ordinance covers incorporated and unincorporated areas at 0.5%.

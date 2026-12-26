@@ -11,11 +11,14 @@ import { covered } from "../federal/parameters.ts";
 import { iowaResidentProgram } from "../household/iowa-surtax.ts";
 import { northDakotaPropertyTax } from "../household/north-dakota.ts";
 import { ohioLocalReturn } from "../state/base/regions/mw/ohio.ts";
-import { paLocalWages, paRetirementEit } from "../state/local-income.ts";
+import { oregonEugeneCityTax } from "../state/credits/regions/w/oregon-local.ts";
+import { paCareSetAside, paLocalWages, paRetirementEit } from "../state/local-income.ts";
 import { decimalSum, totalIncomeWages } from "../wage-arithmetic.ts";
+import { coCityOccupationalFees } from "./colorado.ts";
 import { michiganCityTax } from "./michigan-city.ts";
 import { product, spendingAtRate } from "./resolve.ts";
 import { wvServiceFees } from "./west-virginia.ts";
+import { workerOccupationalTax } from "./worker-occupational.ts";
 
 export interface DefaultTaxesInput {
   scenario: UsScenario;
@@ -28,7 +31,15 @@ export interface DefaultTaxesInput {
 function line(identity: TaxLineIdentity, amount: ResolvedInput<"USD/year">): TaxLine {
   if (amount.status !== "available") {
     return amount.status === "missing"
-      ? { ...identity, status: "missing", reason: amount.reason }
+      ? {
+          ...identity,
+          status: "missing",
+          reason: amount.reason,
+          ...(amount.gaps && { gaps: amount.gaps }),
+          // The property line itself stands for its bill.
+          ...(amount.path &&
+            amount.path !== "annualPropertyBill" && { gaps: [{ path: amount.path, reason: amount.reason }] }),
+        }
       : { ...identity, status: "inapplicable", reason: amount.reason, evidence: [amount.evidence] };
   }
   const evidence = amount.origin === "Default" ? [amount.evidence] : [];
@@ -37,6 +48,7 @@ function line(identity: TaxLineIdentity, amount: ResolvedInput<"USD/year">): Tax
     status: evidence.some(e => e.estimated) ? "estimated" : "calculated",
     amount: amount.value,
     ...(amount.origin === "Default" && amount.assumption && { assumption: amount.assumption }),
+    ...(amount.origin === "Default" && amount.credits?.some(c => c.amount) && { credits: amount.credits }),
     evidence,
   };
 }
@@ -84,7 +96,12 @@ function fuelLine(
   }
   // A full-year exemption is known independently of driving quantities; taxable periods still need gallons.
   if (gallons.status === "incomplete") {
-    return { ...identity, status: "missing", reason: gallons.gaps.map(g => `${g.path}: ${g.reason}`).join("; ") };
+    return {
+      ...identity,
+      status: "missing",
+      reason: gallons.gaps.map(g => `${g.path}: ${g.reason}`).join("; "),
+      gaps: gallons.gaps,
+    };
   }
   return {
     ...identity,
@@ -115,7 +132,9 @@ function paCityTax({
           }),
         );
   if (local.status === "incomplete")
-    return { tax: { status: "missing", unit: "USD/year", reason: local.gaps.map(g => g.reason).join("; ") } };
+    return {
+      tax: { status: "missing", unit: "USD/year", reason: local.gaps.map(g => g.reason).join("; "), gaps: local.gaps },
+    };
   const { bill, refund, refundGap } = local.value;
   const petition = {
     kind: "tax",
@@ -123,16 +142,19 @@ function paCityTax({
     category: "refundable-credit",
     id: "pa-philadelphia-wage-refund",
   } as const;
+  const method =
+    "Resident-weighted EIT, Philadelphia gross withholding and weekly Local Services Tax. Locally taxable retirement pay counts at the worker's worksite. Pension alone incurs no worker fee. Unclassified pensions assume ordinary treatment within tolerance (#909).";
   return {
     tax: {
       ...rate,
       unit: "USD/year",
       value: bill,
-      assumption:
-        "Resident-weighted EIT, Philadelphia gross withholding and weekly Local Services Tax. Locally taxable retirement pay counts at the worker's worksite. Pension alone incurs no worker fee. Unclassified pensions assume ordinary treatment within tolerance (#909).",
+      assumption: paCareSetAside(scenario.filingUnit)
+        ? `Dependent care benefits assumed set aside from pay, which Philadelphia and employee unemployment taxes count. Care the employer pays for or provides in its own facility is an exception. ${method}`
+        : method,
     },
     refund: refundGap
-      ? { ...petition, status: "missing", reason: `${refundGap.path}: ${refundGap.reason}` }
+      ? { ...petition, status: "missing", reason: `${refundGap.path}: ${refundGap.reason}`, gaps: [refundGap] }
       : refund
         ? {
             ...petition,
@@ -168,7 +190,46 @@ export function calculateDefaultTaxes({
     origin: "User-entered",
     estimated: false,
   };
+  const countyFee = workerOccupationalTax(
+    data,
+    scenario.filingUnit.adults,
+    inputs.countyEffectivePercentOfGross,
+    "county",
+  );
+  const cityFee = workerOccupationalTax(data, scenario.filingUnit.adults, inputs.cityEffectivePercentOfGross, "city");
+  const coFee = coCityOccupationalFees(data, scenario.filingUnit.adults, inputs.cityEffectivePercentOfGross);
   const pa = paCityTax({ data, quantities, scenario, inputs });
+  const orCityDefault = (() => {
+    const rate = inputs.cityEffectivePercentOfGross;
+    if (data.jurisdiction !== "US-OR" || rate.status !== "available" || rate.origin !== "Default") return;
+    const { workers } = quantities;
+    if (workers.status === "incomplete")
+      return {
+        tax: {
+          status: "missing",
+          unit: "USD/year",
+          reason: workers.gaps.map(g => g.reason).join("; "),
+          gaps: workers.gaps,
+        } as const,
+      };
+    const eugene = oregonEugeneCityTax(data, workers.value);
+    if (!eugene) return;
+    return {
+      tax: {
+        ...rate,
+        unit: "USD/year",
+        value: eugene.amount,
+        evidence: {
+          sources: [...new Set(eugene.evidence.flatMap(e => e.sources))],
+          vintage: [...new Set(eugene.evidence.map(e => e.vintage))].join("; "),
+          basis: "derived",
+          estimated: true,
+          derivation:
+            "Preliminary resident-weighted Eugene Community Safety Payroll Tax withholding before Oregon return.",
+        },
+      } satisfies ResolvedInput<"USD/year">,
+    };
+  })();
   const cityTax = (): ResolvedInput<"USD/year"> => {
     const rate = inputs.cityEffectivePercentOfGross;
     if (data.jurisdiction === "US-WV" && rate.status === "available" && rate.origin === "Default")
@@ -216,20 +277,28 @@ export function calculateDefaultTaxes({
       ),
     ),
     line(
-      identity("county-income", "local-income"),
+      { ...identity("county-income", "local-income"), ...(countyFee && { householdLocal: true }) },
       inputs.inCountyTax?.tax ??
         ohioLocalReturn(scenario, data, quantities, "district", undefined, inputs.ohExemptPensionIds) ??
+        countyFee ??
         localTax(
           inputs.countyEffectivePercentOfGross,
           "Household gross wages × county effective percent of gross / 100; not a statutory surtax base.",
         ),
     ),
     line(
-      identity("city-income", "local-income"),
+      {
+        ...identity("city-income", "local-income"),
+        ...((cityFee || coFee || orCityDefault) && { householdLocal: true }),
+        ...(coFee && { independentOfReturn: true }),
+      },
       inputs.miCityTax?.tax ??
         michiganCityTax({ scenario, data, quantities, inputs })?.tax ??
         ohioLocalReturn(scenario, data, quantities, "municipal", undefined, inputs.ohExemptPensionIds) ??
         pa?.tax ??
+        orCityDefault?.tax ??
+        cityFee ??
+        coFee ??
         cityTax(),
     ),
     ...(pa?.refund ? [pa.refund] : []),

@@ -254,7 +254,7 @@ function openPage(profile: (typeof launch)["profiles"][number], tenure: UsScenar
   return { s, set, tax };
 }
 
-test("12 of 26 wage returns open complete, entering full-time hours preserves other gaps and all complete once answered", () => {
+test("23 of 26 wage returns open complete, entering full-time hours preserves other gaps and all complete once answered", () => {
   const totals = { opened: 0, hours: 0, answered: 0 };
   let wageReturns = 0;
   for (const profile of launch.profiles)
@@ -269,14 +269,7 @@ test("12 of 26 wage returns open complete, entering full-time hours preserves ot
       assert.equal(s.seniorResidence, undefined);
       const opened = tax();
       if (!wages) assert.equal(opened.netYearlyTax, null, id);
-      const expected = [
-        "single-high-itemizing",
-        "hoh-eitc-two-children",
-        "mfj-no-children",
-        "mfj-child-care",
-        "mfj-eitc-two-children",
-        "mfj-high-itemizing",
-      ].includes(profile.id);
+      const expected = !profile.id.includes("senior") || (profile.id === "mfj-senior-working" && tenure === "renter");
       assert.equal(opened.eligibleForRanking, expected, id);
       add("opened");
       for (const [i, a] of s.filingUnit.adults.entries())
@@ -300,24 +293,27 @@ test("12 of 26 wage returns open complete, entering full-time hours preserves ot
       assert.ok(Math.abs((tax().netYearlyTax ?? Number.NaN) - (launched ?? Number.NaN)) < 1e-6, id);
     }
   assert.equal(wageReturns, 26);
-  assert.deepEqual(totals, { opened: 12, hours: 12, answered: 26 });
+  assert.deepEqual(totals, { opened: 23, hours: 23, answered: 26 });
 });
 
 test("the default preserves the personal disability question and clearing zero restores only the hours", () => {
   const { s, set, tax } = openPage(launch.profiles[0], "owner");
   const known = tax();
-  assert.equal(known.status, "incomplete");
-  assert.equal(known.eligibleForRanking, false);
-  assert.equal(known.gaps.length, 1);
-  assert.match(known.gaps[0].reason, /orSevereDisability/);
-  assert.equal(Math.round(known.knownTaxSubtotal), 9191);
+  assert.equal(known.status, "complete");
+  assert.equal(known.eligibleForRanking, true);
+  const state = known.lines.find(l => l.id === "state-income");
+  assert.ok(state?.status === "estimated" && state.assumption?.includes("Oregon severe disability"));
+  const beforeIncome = (r: ReturnType<typeof tax>) =>
+    Math.round(r.lines.reduce((sum, l) => sum + (l.category === "income" ? 0 : (l.amount ?? 0)), 0));
+  assert.equal(beforeIncome(known), 9192);
+  assert.equal(Math.round(known.netYearlyTax), 17755);
   set("Household", { "orWbfHours-1": 0 });
-  assert.equal(Math.round(tax().knownTaxSubtotal), 9172);
+  assert.equal(beforeIncome(tax()), 9173);
   set("Household", { "orWbfHours-1": "" });
   assert.equal(s.orWbfHours, undefined);
   assert.deepEqual(tax(), known);
   set("Household", { "orSevereDisability-1": "false" });
-  assert.equal(Math.round(tax().netYearlyTax ?? NaN), 17754);
+  assert.equal(Math.round(tax().netYearlyTax ?? NaN), 17755);
 });
 
 test("Oregon alone rejects a missing hours check in the publication file", () => {

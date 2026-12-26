@@ -51,12 +51,12 @@ gives $450, absorbed by the [senior credit](../sources/p4-sa-md-return.txt#L873-
 after the standard, age and senior deductions. No childless EIC applies at 70.
 
 - [Allegany](../sources/p4-sa-md-withholding.txt) charges round($10,550 × 3.20%) = $338.
-- The [statewide estimate](p736-md.md#local-refunds-and-the-statewide-estimate) multiplies wages by
-  2.5636375521% county and 0.2655047270% city, giving $465.300216 + $48.189108 = $513.489324.
+- The [statewide estimate](p736-md.md#local-refunds-and-the-statewide-estimate) weights the [24 bills](p1181.md),
+  giving $292.614844 + $30.749931 = $323.364774.
 - Local tax also equals the preliminary payment. Count it once in annual tax. Using the
   [owner worksheet](p736-md.md#senior-filing-boundary), wages × 7.65% + $515 sales + $2,580 property
   + $305.5227 fuel gives $4,788.92 below the floor. At equality add local tax for $5,127.00 in Allegany
-  or $5,302.49 statewide. Without benefits sales tax falls to $301, reducing all totals by $214.
+  or $5,112.36 statewide. Without benefits sales tax falls to $301, reducing all totals by $214.
 
 ## Other boundaries
 

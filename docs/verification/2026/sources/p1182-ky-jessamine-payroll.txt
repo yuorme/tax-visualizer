@@ -1,0 +1,13 @@
+Title: Kentucky · Jessamine occupational tax
+URL: https://web.sos.ky.gov/occupationaltaxes/85-247.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: 6ed6af4d0212281adabe2b34a279b404976e5bc5cc8947fd380ffa86b40e68d4
+Publication date modified: 2012-12-06
+PDF pages: 5 of 16
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 5 of 16 ---
+
+Reading of the scanned source, pages 5.
+The 1% tax reaches wages for work done in the county by residents and nonresidents.

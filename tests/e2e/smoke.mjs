@@ -1100,7 +1100,7 @@ async function run({ width, colorScheme = "light", html, steps = STEPS, before }
     return;
   }
   counts.pages++;
-  const { page, errors, blocked, close } = await openPage(browser, { width, colorScheme, html });
+  const { page, errors, blocked, usRequests, close } = await openPage(browser, { width, colorScheme, html });
   if (before) {
     await before(page);
     await settle(page);
@@ -1141,19 +1141,20 @@ async function run({ width, colorScheme = "light", html, steps = STEPS, before }
     states.push({ name, problems, capture: comparison, inspect: inspection });
   }
   await close();
-  return { states, errors, blocked };
+  return { states, errors, blocked, usRequests };
 }
 
 /** Applies the checks that don't depend on the legacy page to one run of the built page. */
 function check(label, width, result) {
   if (inventoryOnly) return;
-  const { states, errors, blocked } = result;
+  const { states, errors, blocked, usRequests } = result;
   if (errors.length) fail(`script errors: ${errors.join("; ")}`, label);
   for (const url of blocked)
     fail(
-      `requested ${url}: the page must be self-contained (allowed hosts: ${ALLOWED_HOSTS.join(", ") || "none"})`,
+      `requested ${url}: the page must load nothing from elsewhere (allowed hosts: ${ALLOWED_HOSTS.join(", ") || "none"})`,
       label,
     );
+  for (const url of usRequests) fail(`requested ${url}: a Canadian visit must not load the US script`, label);
   for (const { name, problems, inspect: s } of states) {
     const where = `${label}, "${name}"`;
     for (const msg of problems) fail(msg, where);

@@ -1,0 +1,30 @@
+Title: Kentucky · Bourbon occupational tax
+URL: https://www.bourbonky.com/post/occupational-tax
+Fetched: 2026-12-24
+SHA-256 of the original: a0c6f9ace47747dd107fe7bf9ea0c215d1d1425213d30e1affc1e2a81c4fdbe2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Tips About Occupational Tax
+
+bluegrassadd
+Oct 23, 2024
+1 min read
+
+Updated: Feb 11
+
+Who is required to pay Occupational Taxes in Bourbon County?
+
+Since the Occupational Tax was enacted on June 10, 2024, every person, association, corporation, or other business entity engaging in an occupation, business, trade, or profession is required to file and pay occupational license tax with the Bourbon County Fiscal Court. Business activity includes but is not limited to rental property, sole proprietorships, partnerships, and corporations. In short, if you conduct any kind of work or services in Bourbon County, even for a day, you will owe Occupational License Taxes.
+
+The rate for the occupational tax in Bourbon County is 1.25% of net profit and 1.25% of all wages and compensation paid on work or services performed within Bourbon County.
+
+Can I download the forms online? YES! Simply go to
+
+www.bourbonky.com and click on the Occupational Tax link. You will find the Occupational License Payroll Tax Application there!
+
+Is this tax different from the City of Paris Occupational Tax? YES! This tax is run by and pays for the County Government. The roads, Sheriff’s Department, and Fire Department are just three of the main departments that are paid through the County Government which is supported primarily through Occupational Tax Collection.
+
+For complete information regarding this ordinance with exemptions and penalties for non-payment, please visit:
+
+www.bourbonky.com and click on Occupational Tax link.

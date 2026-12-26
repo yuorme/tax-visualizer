@@ -657,7 +657,7 @@ test("NM guide dog stays on Schedule A only", () => {
   assert.equal(r.income.federal.deduction, 23405);
   missing(s, u => delete u.nmMedical, /nmMedical/);
   s.filingUnit.nmMedical = 28000;
-  annual(s, 26470);
+  annual(s, 25854);
   s.filingUnit.adults[0].age = 100;
   missing(s, u => delete u.nmMedical, /nmMedical/);
   delete s.filingUnit.nmMedical;

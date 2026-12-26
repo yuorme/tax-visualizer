@@ -337,10 +337,10 @@ test("WV disability and survivor", () => {
   a.wvSurvivor = "none";
   assert.equal(base(s).taxableIncome, 40000);
   delete a.wvDisabled;
-  gap(parseScenario(s), /wvDisabled/);
+  assert.equal(base(parseScenario(s)).taxableIncome, 48000);
   a.age = 65;
   delete a.wvSurvivor;
-  gap(parseScenario(s), /wvSurvivor/);
+  assert.equal(base(parseScenario(s)).taxableIncome, 40000);
   a.wvSurvivor = "first-qualified";
   assert.equal(base(s).taxableIncome, 38000);
   const joint = wages("US-WV", [40000, 40000], 50);

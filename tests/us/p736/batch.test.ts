@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
@@ -211,7 +212,7 @@ for (const [wave, codes, changedInputs] of [
 
 test("wave 8 replays Oregon alongside ME, NH, NM and OK without changing the promoted ledger", () => {
   assert.deepEqual(reviewedCaptures.NM, {
-    digest: "f2a347a50a0a4254ca5c7e413dd965d808cde22c45b9b4e5aa67cbe478e90bd3",
+    digest: "fb988ddb03dad53c283ed90d852692350c80216d4b6ea070083c0ec03a2d5c3e",
     review: "https://github.com/yuorme/tax-visualizer/issues/736#issuecomment-7937388139",
   });
   const approvals = new Map(["ME", "NH", "NM", "OK", "OR"].map(state => [state, reviewedCaptures[state].digest]));
@@ -223,11 +224,13 @@ test("wave 8 replays Oregon alongside ME, NH, NM and OK without changing the pro
 test("OR annual hours from the editor reproduce flat reporting on both published returns", () => {
   const { result, cases, check, verify } = guardedPreview("OR", ctx);
   const detail = summary(result);
-  assert.equal(result.digest, "da79f624102695df19a5e48854fc84b7b772b57af48bf34914715c621461ba8d");
+  // https://github.com/yuorme/tax-visualizer/pull/1215#issuecomment-8070904143
+  assert.equal(result.digest, "f5661e4babb63b77723e936730758975848cda0403683bbaadf89f2e8272f54a");
   assert.deepEqual([detail.cases, detail.pass, detail.rawMismatch, detail.otherBlockers], [30, 30, 14, 0]);
   assert.equal(detail.publication, "published");
-  assert.equal(detail.worst?.id, "OR/single-eitc/owner");
-  guardCell("OR/single-eitc/owner/worst", required(detail.worst).delta, -10.6833);
+  // Without a city deduction the owner's gap is $9.97 (p1203-or.md), so the renter's is the largest.
+  assert.equal(detail.worst?.id, "OR/single-eitc/renter");
+  guardCell("OR/single-eitc/renter/worst", required(detail.worst).delta, -10.5214);
   const data = { ...ctx.data, jurisdictions: ctx.data.jurisdictions.filter(j => j.jurisdiction === "US-OR") };
   const evidence = readEvidence("OR");
   let paid = 0;
@@ -275,7 +278,7 @@ test("PA preserves the four raw Philadelphia differences and requires the correc
   const evidence = readEvidence("PA");
   const { result, raw, check, verify } = guardedPreview("PA", ctx);
   const detail = summary(result);
-  assert.equal(result.digest, "609c7f696607193635d30e3c20a82a0a72523fc6fe032d59efdfdd2e739a7bb3");
+  assert.equal(result.digest, "037febfb553b58bf0ea8d26efb873cd8890d24ccc1268cc8712038287ad3e108");
   assert.deepEqual([detail.cases, detail.pass, detail.rawMismatch, detail.otherBlockers], [30, 30, 10, 0]);
   assert.equal(detail.publication, "published");
   assert.equal(
@@ -587,9 +590,11 @@ test("Albany and the statewide return check remittance, election, deductions, re
   const entry = controlCase("NY", "single", "renter");
   const id = "NY/single/renter";
   const tables = selected(ctx.base, new Set(["NY"]));
-  // NY benchmark in p4-ne. The standard deduction wins on both pinned returns. The NY single
+  // The standard deduction wins on both pinned returns. The NY single
   // renter's supplemental capture changes only the payment, SALT and local charge.
-  const city = (60000 / 75000) * ((8584629 * 2201 + 212603 * 563) / 20002427);
+  // Hand return (#1180): $58,328 AGI less $8,000. NYC $1,813 + 3.876% x $328 = $1,826, less the $63 and
+  // $108 school credits. Yonkers is 16.75% of the $2,553 state tax = $428.
+  const city = (8584629 * (1826 - 63 - 108) + 212603 * 428) / 20002427;
   const gallons = (8823.500946 * 1.609344 * 9) / 100 / 3.785411784;
   tables.hand.set(id, {
     state: "NY",
@@ -603,18 +608,19 @@ test("Albany and the statewide return check remittance, election, deductions, re
     "city-income": "0.0000",
     "default-county-income": "0.0000",
     "default-city-income": city.toFixed(4),
+    "default-local-payment": "788.2307",
     "default-state-payment": "2553.0000",
     "default-local-refund": "0.0000",
   });
   const supplement = {
     ...required(tables.oracle.get(id)),
-    local_income_tax_before_refundable_credits: "760.4900",
-    local_income_tax: "760.4900",
-    state_and_local_sales_or_income_tax: "3313.4900",
+    local_income_tax_before_refundable_credits: "714.8410",
+    local_income_tax: "788.2307",
+    state_and_local_sales_or_income_tax: "3341.2307",
     tax_unit_itemizes: "0.0000",
     taxable_income_deductions: "16100.0000",
     additional_senior_deduction: "0.0000",
-    salt_deduction: "3313.4900",
+    salt_deduction: "3341.2307",
   };
   const compare = (change: Record<string, string> = {}) => {
     tables.supplement.set(id, { ...supplement, ...change });
@@ -844,7 +850,7 @@ function statewideFixture(state: "NY" | "VT") {
   const entry = controlCase(state, profile, "renter");
   const tables = selected(ctx.base, new Set([state]));
   const id = [state, profile, "renter"].join("/");
-  const city = state === "NY" ? "760.4863" : "0.0000";
+  const city = state === "NY" ? "714.8410" : "0.0000";
   const sheet: Row = {
     state,
     profile,
@@ -854,6 +860,7 @@ function statewideFixture(state: "NY" | "VT") {
     "city-income": "0.0000",
     "default-county-income": "0.0000",
     "default-city-income": city,
+    ...(state === "NY" && { "default-local-payment": "788.2307" }),
     "default-local-refund": "0.0000",
     "default-state-payment": state === "NY" ? "2553.0000" : "0.0000",
     ...(state === "NY"
@@ -869,13 +876,13 @@ function statewideFixture(state: "NY" | "VT") {
   };
   const pe: Row = {
     ...required(tables.oracle.get(id)),
-    local_income_tax_before_refundable_credits: state === "NY" ? "760.4900" : city,
-    local_income_tax: state === "NY" ? "760.4900" : city,
+    local_income_tax_before_refundable_credits: state === "NY" ? "714.8410" : city,
+    local_income_tax: state === "NY" ? "788.2307" : city,
     tax_unit_itemizes: "0.0000",
     taxable_income_deductions: "16100.0000",
     additional_senior_deduction: "0.0000",
-    state_and_local_sales_or_income_tax: state === "NY" ? "3313.4900" : "287.5500",
-    salt_deduction: state === "NY" ? "3313.4900" : "287.5500",
+    state_and_local_sales_or_income_tax: state === "NY" ? "3341.2307" : "287.5500",
+    salt_deduction: state === "NY" ? "3341.2307" : "287.5500",
   };
   tables.hand.set(id, sheet);
   tables.supplement.set(id, pe);
@@ -1106,17 +1113,92 @@ function signStatewideInputs(pe: Row, sheet: Row) {
 
 test("R2 B1 NY rejects a $40 payment transfer even with the matching statewide digest", () => {
   const { sheet, pe, compare } = statewideFixture("NY");
-  sheet["default-local-payment"] = "760.4863";
+  sheet["default-local-payment"] = "788.2307";
   signStatewideInputs(pe, sheet);
   assert.ok(acceptsRun(compare()));
-  sheet["default-local-payment"] = "720.4863";
+  sheet["default-local-payment"] = "748.2307";
   sheet["default-state-payment"] = "2593.0000";
   signStatewideInputs(pe, sheet);
   assert.throws(compare, /payment split/);
   // Even matching capture columns cannot make an impossible split valid.
-  pe.local_income_tax = "720.4863";
+  pe.local_income_tax = "748.2307";
   pe.state_withheld_income_tax = "2593.0000";
   assert.throws(compare, /payment split/);
+});
+
+test("#1180 both validators reject rehashed NY transfers and changes to the preliminary total", () => {
+  const evidence = readEvidence("NY");
+  const cases = [...launchCases(new Set(["NY"]), ctx.launch, ctx.data)];
+  const fromFile = (file: string) => parseTable(fs.readFileSync(path.join(statesDir, "NY", file), "utf8"));
+  const hand = fromFile("hand.csv"),
+    supplement = fromFile("supplement.csv");
+  const trials: unknown[] = [];
+  const move = (row: Row, field: string, amount: number) => {
+    row[field] = (Number(row[field]) + amount).toFixed(4);
+  };
+  assert.equal(cases.length, 30);
+  for (const entry of cases) {
+    const { profile, tenure } = entry.input;
+    const id = `NY/${profile}/${tenure}`;
+    const home = entry.defaultResult;
+    assert.ok(home?.incomeTax.status === "complete");
+    const row = {
+      ...entry.input,
+      digest: entry.digest,
+      statewidePayment: home.incomeTax.value.estimatedStateLocalIncomeTaxPaid.value,
+    };
+    const original = required(hand.get(id));
+    const compare = (local: number, state: number, charge = 0) => {
+      const tables = selected(ctx.base, new Set(["NY"]));
+      const sheet = { ...original };
+      const pe = { ...required(supplement.get(id)) };
+      move(sheet, "default-local-payment", local);
+      move(sheet, "default-state-payment", state);
+      move(sheet, "default-city-income", charge);
+      move(pe, "local_income_tax", local);
+      move(pe, "state_withheld_income_tax", state);
+      signStatewideInputs(pe, sheet);
+      if (!charge) trials.push([row, sheet, !local && !state]);
+      tables.hand.set(id, sheet);
+      tables.supplement.set(id, pe);
+      return scoreCase(entry, tables, evidence);
+    };
+    assert.ok(acceptsRun(compare(0, 0)), id);
+    const difference = Number(original["default-local-payment"]) - Number(original["default-city-income"]);
+    if (profile.endsWith("-high-itemizing")) assert.notEqual(difference, 0);
+    for (const amount of new Set([100, 40, 3.8945, 6.9201, 0.01, difference])) {
+      if (!amount) continue;
+      for (const delta of [amount, -amount]) assert.throws(() => compare(-delta, delta), /payment split/, id);
+    }
+    for (const amount of [0.01, 1, 100]) assert.throws(() => compare(amount, 0), /payment split/, id);
+    assert.throws(() => compare(0, 0, 16), /local charge/, id);
+  }
+  execFileSync(
+    "python3",
+    [
+      "-B",
+      "-c",
+      `
+import csv, io, json, sys
+sys.path.insert(0, "scripts/us/acceptance")
+from oracle import statewide_inputs
+for row, sheet, valid in json.load(sys.stdin):
+    stream = io.StringIO()
+    writer = csv.DictWriter(stream, fieldnames=sheet)
+    writer.writeheader()
+    writer.writerow(sheet)
+    stream.seek(0)
+    try:
+        result, = statewide_inputs([row], stream)
+    except ValueError:
+        if valid:
+            raise
+    else:
+        assert valid, (row["profile"], row["tenure"], result["localPayment"], result["incomeTaxPayment"])
+`,
+    ],
+    { input: JSON.stringify(trials) },
+  );
 });
 
 test("R2 B1 VT binds nonnegative charges even when the remittance is capped at zero", () => {
@@ -1137,13 +1219,13 @@ test("R2 B1 CO binds both remittances and the occupational charge to the raw cap
   const tables = structuredClone(selected(ctx.base, new Set(["CO"])));
   const id = "CO/single/owner";
   const sheet = required(tables.hand.get(id));
-  sheet["default-local-payment"] = "6.9127";
-  sheet["default-state-payment"] = "1851.0873";
+  sheet["default-local-payment"] = "8.6408";
+  sheet["default-state-payment"] = "1849.3592";
   const pe: Row = {
     ...required(tables.oracle.get(id)),
-    local_income_tax: "6.9127",
-    local_occupational_tax: "6.9127",
-    state_withheld_income_tax: "1851.0873",
+    local_income_tax: "8.6408",
+    local_occupational_tax: "8.6408",
+    state_withheld_income_tax: "1849.3592",
     tax_unit_itemizes: "0.0000",
     taxable_income_deductions: "16100.0000",
     additional_senior_deduction: "0.0000",
@@ -1159,13 +1241,13 @@ test("R2 B1 CO binds both remittances and the occupational charge to the raw cap
     assert.throws(compare, /payment/);
     pe[field] = original;
   }
-  pe.local_income_tax_before_refundable_credits = "6.9127";
+  pe.local_income_tax_before_refundable_credits = "8.6408";
   pe.local_occupational_tax = "0.0000";
   assert.throws(compare, /local charge/);
   pe.local_income_tax_before_refundable_credits = "0.0000";
-  pe.local_occupational_tax = "6.9127";
-  sheet["default-local-payment"] = "5.9127";
-  sheet["default-state-payment"] = "1852.0873";
+  pe.local_occupational_tax = "8.6408";
+  sheet["default-local-payment"] = "7.6408";
+  sheet["default-state-payment"] = "1850.3592";
   signStatewideInputs(pe, sheet);
   assert.throws(compare, /payment split/);
 });

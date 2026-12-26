@@ -150,7 +150,7 @@ test("the status file lists all 51 jurisdictions, links every blocker and record
     assert.ok(blocker.issues.length, `${blocker.check} ${blocker.path} links no issue`);
   assert.equal(launch.acceptance.issue, 736);
   const verified =
-    "AK AL AR AZ CA CO CT DE FL GA HI IA ID IL IN KS KY LA MA MD ME MI MN MO MS MT NC ND NE NH NJ NM NV NY OK OR PA RI SC SD TN TX UT VA VT WA WV WY"
+    "AK AL AR AZ CA CO CT DE FL GA HI IA ID IL IN KS KY LA MA MD ME MI MN MO MS MT NC ND NE NH NJ NM NV NY OH OK OR PA RI SC SD TN TX UT VA VT WA WI WV WY"
       .split(" ")
       .map(state => `US-${state}`);
   assert.deepEqual([...launch.acceptance.verifiedJurisdictions].sort(), verified);
@@ -346,16 +346,14 @@ test("Ohio prices both local returns at home and beside New York without a flat 
   const launched = home("US-OH", "single", "owner");
   assert.deepEqual(resultGaps(launched), []);
   assert.deepEqual(checkJurisdiction(data, only(["single"]), "US-OH").findings, []);
-  // Without the launch example's no-prior-election fact, the same household still needs the answer (p664-oh.md).
+  // Without the launch example's no-prior-election fact, a blank answer means the same (p664-oh.md).
   const personal = { ...profile("single"), seniorResidence: undefined };
   const result = calculateHousehold(profileScenario(personal, "owner", "US-OH"), {
     ...data,
     jurisdictions: [column("US-OH")],
   }).results[0];
-  assert.deepEqual(
-    resultGaps(result).map(g => [g.path, citedIssues(g.reason)]),
-    [["ohPriorLumpSumRetirementCredit", [664]]],
-  );
+  assert.deepEqual(resultGaps(result), []);
+  assert.equal(result.tax.netYearlyTax, launched.tax.netYearlyTax);
   assert.deepEqual(
     launched.tax.lines.filter(l => l.category === "local-income"),
     result.tax.lines.filter(l => l.category === "local-income"),
@@ -368,8 +366,7 @@ test("Ohio prices both local returns at home and beside New York without a flat 
     ],
   );
   const check = checkJurisdiction(data, { ...only(["single"]), profiles: [personal] }, "US-OH");
-  assert.deepEqual(new Set(check.findings.map(f => f.view)), new Set(["home", "column:US-NY"]));
-  assert.deepEqual(new Set(check.findings.map(f => f.path)), new Set(["ohPriorLumpSumRetirementCredit"]));
+  assert.deepEqual(check.findings, []);
 });
 
 test("the income election's gaps are kept, and a line waiting for it names the election's issues", () => {

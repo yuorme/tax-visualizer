@@ -6,7 +6,41 @@ from math import floor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from west_worksheet import west_rows
+from west_worksheet import or_local_shares, or_metro_multnomah, place_population, state_population, west_rows
+
+
+def or_city_shares():
+    places = place_population("p4-w-or-places.txt")
+    total = state_population("41")
+    return places["Portland city"] / total, places["Eugene city"] / total
+
+
+def or_eugene(workers, eugene_share):
+    # EC 3.724(3) 0.44% on ORS Ch. 316 withholding wages; exempt at/below full-time
+    # Oregon Standard minimum wage ($15.05/hr H1 = $31,304; $15.55/hr H2 = $32,344).
+    total = 0.0
+    for gross, _, health, traditional in workers:
+        subject = max(0.0, gross - health - traditional)
+        if gross <= 0 or subject <= 0:
+            continue
+        if gross > 15.05 * 2080:
+            total += 0.5 * subject * 0.0044 * eugene_share
+        if gross > 15.55 * 2080:
+            total += 0.5 * subject * 0.0044 * eugene_share
+    return total
+
+
+def or_portland_arts(wage_taxable, single, adults, children, has_wages, portland_share):
+    # PCC 6.10.110 / 6.10.140 / 6.10.160 (2026): $50 per adult >= 18 above $20k single / $40k joint/HoH
+    # after dependent deduction ($5,680 full step single, $2,840 half step joint/HoH).
+    if not has_wages:
+        return 0.0
+    dep_ded = len(children) * (5680 if single else 2840)
+    threshold = 20_000 if single else 40_000
+    if max(0.0, wage_taxable - dep_ded) <= threshold:
+        return 0.0
+    taxable_adults = sum(a["age"] >= 18 for a in adults)
+    return taxable_adults * 50 * portland_share
 
 
 # 2026 IRS tax table, selected $50 bands by filing status. Only the two
@@ -104,18 +138,56 @@ def calculate(row, quantities, cells):
     itemizes = row["profile"] in ("single-high-itemizing", "mfj-high-itemizing")
     assert itemizes == bool(gifts)
     plans = result["or-paid-family-medical-leave"] + result["or-statewide-transit"] if itemizes else 0
+    or_shares = or_local_shares()
+    portland_share, eugene_share = or_city_shares()
+    pensions = sum(a.get("annualQualifyingPension", 0) for a in adults)
+    has_wages = sum(gross for gross, *_ in workers) > 0
     for prefix in ("", "default-"):
-        local = result[prefix + "city-income"] + result[prefix + "county-income"]
-        base = income - max(standard, itemized + whole(local))
-        preliminary = max(0, chart(base, single) - exemption - refunds)
+        if prefix:
+            eugene = or_eugene(workers, eugene_share)
+            prelim_city = eugene
+        else:
+            eugene = 0.0
+            prelim_city = result["city-income"]
+        prelim_base = income - max(standard, itemized + whole(prelim_city))
+        prelim_wage_ti = max(0, prelim_base - federal - pensions)
+        prelim_county = (
+            or_metro_multnomah(prelim_wage_ti, single, or_shares)
+            if prefix and has_wages
+            else 0
+        )
+        prelim_portland = (
+            or_portland_arts(prelim_wage_ti, single, adults, children, has_wages, portland_share)
+            if prefix
+            else 0
+        )
+        local_paid = prelim_city + prelim_portland + prelim_county
+        base = income - max(standard, itemized + whole(local_paid))
+        preliminary = max(0, chart(prelim_base, single) - exemption)
         tax = chart(base - federal, single)
+        final_wage_ti = max(0, base - federal - pensions)
+        final_county = (
+            or_metro_multnomah(final_wage_ti, single, or_shares)
+            if prefix and has_wages
+            else 0
+        )
+        final_portland = (
+            or_portland_arts(final_wage_ti, single, adults, children, has_wages, portland_share)
+            if prefix
+            else 0
+        )
+        if prefix:
+            result["default-county-income"] = final_county
+            result["default-city-income"] = eugene + final_portland
+            if itemizes:
+                result["default-local-payment"] = local_paid
         result[prefix + "or-exemption"] = min(tax, exemption)
         result[prefix + "or-net"] = max(0, tax - exemption) - refunds
         result[prefix + "state-payment"] = preliminary + plans
         if itemizes:
             # Schedule A retains cents, unlike OR-A. Reprice both payment
             # splits even where the legacy West remittance differs by $1.
-            salt = min(40_400, preliminary + plans + local + result["property"])
+            salt = min(40_400, preliminary + plans + local_paid + result["property"])
             taxable = agi - salt - row["mortgageInterest"] - (row["charity"] - .005 * agi)
             if joint:
                 assert 211_400 < taxable <= 403_550
@@ -148,15 +220,17 @@ def spending(income, family):
     return total / residents
 
 
-def editor_income(joint, agi, local, bill, plans, medical, gift, interest, retirement):
+def editor_income(joint, agi, prelim_local, local, bill, plans, medical, gift, interest, retirement):
     # OR-A excludes Oregon income tax. Neither profile reaches a SALT cap
     # or has a refundable Oregon award in any offered edit.
     expenses = max(0, medical - agi * .075)
     gifts = max(0, gift - agi * .005)
+    prelim_itemized = whole(prelim_local) + whole(bill) + whole(expenses) + whole(gifts) + interest
+    prelim_base = agi - max(5820 if joint else 2910, prelim_itemized)
     itemized = whole(local) + whole(bill) + whole(expenses) + whole(gifts) + interest
     base = agi - max(5820 if joint else 2910, itemized)
     exemptions = 263 * (4 if joint else 1)
-    preliminary = max(0, chart(base, not joint) - exemptions)
+    preliminary = max(0, chart(prelim_base, not joint) - exemptions)
     standard = (32_200 if joint else 16_100) + min(gift, 2000 if joint else 1000)
     # With a 9% sales override both returns still take the standard deduction.
     schedule_a = preliminary + plans + local + bill + expenses + gifts + interest
@@ -176,6 +250,7 @@ def editor_income(joint, agi, local, bill, plans, medical, gift, interest, retir
 
 def editor_totals(row, hand, joint):
     from worksheet import housing, worker_payments
+    portland_share, eugene_share = or_city_shares()
     edits = ["taxable-spending", "sales-rate", "county-rate", "city-rate", "charitable-gifts",
              "medical-expenses", "health-premium", "driving-distance", "no-gasoline",
              "traditional-401k", "roth-401k"]
@@ -200,8 +275,17 @@ def editor_totals(row, hand, joint):
         assert all(0 < g < 184_500 for g, *_ in workers)
         plans = .006 * covered + .001 * agi
         payroll = .0765 * covered + plans + len(workers) * 52 * 40 * .009
-        local = gross * .01 if edit == "county-rate" else 0
-        local += gross * .015 if edit == "city-rate" else hand["default-city-income"]
+        county_local = gross * .01 if edit == "county-rate" else 0
+        if edit == "city-rate":
+            prelim_city = gross * .015
+            city_local = prelim_city
+        else:
+            prelim_city = or_eugene(workers, eugene_share)
+            # Both offered profiles remain well above Portland's Arts Tax threshold in every edit.
+            portland = len(unit["adults"]) * 50 * portland_share
+            city_local = prelim_city + portland
+        prelim_local = county_local + prelim_city
+        local = county_local + city_local
         bill = hand["property"]
         if edit == "home-value":
             tax, _, value = housing("OR")
@@ -217,7 +301,7 @@ def editor_totals(row, hand, joint):
         medical = 15_000 if edit == "medical-expenses" else sum(p - h for _, p, h, _ in workers)
         gift = 8000 if edit == "charitable-gifts" else 0
         interest = 15_000 if edit == "mortgage-interest" else 0
-        income = editor_income(joint, agi, local, bill, plans, medical, gift, interest,
+        income = editor_income(joint, agi, prelim_local, local, bill, plans, medical, gift, interest,
                                edit in ("traditional-401k", "roth-401k"))
         totals["edit-" + edit] = income + payroll + local + bill + sales + fuel
     return totals

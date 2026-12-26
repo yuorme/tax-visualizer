@@ -58,14 +58,104 @@ def place_population(file):
     return {line.split("|")[-2]: int(line.split("|")[-1]) for line in lines if line.startswith("162|")}
 
 
+# Colorado employee fee per month, and whether a month of the given pay owes it (p1202-co.md).
+CO_FEES = {
+    "Denver city": (5.75, lambda pay: pay >= 500),
+    "Glendale city": (5, lambda pay: pay >= 750),
+    "Greenwood Village city": (2, lambda pay: pay >= 250),
+    "Sheridan city": (3, lambda pay: pay > 500),
+}
+
+
+def co_occupational_fees(wages):
+    """Twelve months of even pay for each worker, weighted by where residents live."""
+    residents = place_population("p4-w-co-places.txt")
+    total = sum(residents[city] * 12 * fee for pay in wages
+                for city, (fee, owes) in CO_FEES.items() if owes(pay / 12))
+    return total / state_population("08")
+
+
 def default_city_rates():
-    co = place_population("p4-w-co-places.txt")
-    oregon = place_population("p4-w-or-places.txt")
     # Population-weight the annual city charge for the $75,000 single-worker benchmark.
-    co_monthly = {"Denver city": 5.75, "Glendale city": 5, "Greenwood Village city": 2, "Sheridan city": 3}
-    co_total = sum(co[city] * 12 * charge for city, charge in co_monthly.items())
-    or_total = oregon["Portland city"] * 50 + oregon["Eugene city"] * (.0044 * 75000)
-    return {"CO": co_total / state_population("08") / 75000, "OR": or_total / state_population("41") / 75000}
+    # Colorado's rate only replays the inputs of the pinned West capture (oracle.py).
+    co = place_population("p4-w-co-places.txt")
+    co_total = sum(co[city] * 12 * fee for city, (fee, _) in CO_FEES.items())
+    return {"CO": co_total / state_population("08") / 75000}
+
+
+def or_city_share(city):
+    return place_population("p4-w-or-places.txt")[city] / state_population("41")
+
+
+def or_eugene_payroll(workers):
+    """Eugene's 0.44% of wages after pretax premiums and deferrals, weighted by its share of residents.
+
+    Gross pay above 2,080 hours at $15.05 owes for January to June and at $15.55 for July to December.
+    """
+    owed = 0
+    for gross, _, health, traditional in workers:
+        halves = (gross > 15.05 * 2080) + (gross > 15.55 * 2080)
+        owed += (gross - health - traditional) * .0044 * halves / 2
+    return owed * or_city_share("Eugene city")
+
+
+# Federal tax after credits that Oregon subtracts, for the two profiles its amount decides. IRS table rows:
+# 2026 heads of household $23,350-$23,400: $1,770 + 12% of $5,675 = $2,451, less $2,200 for one child.
+# 2026 joint $40,650-$40,700: $2,480 + 12% of $15,875 = $4,385.
+OR_FEDERAL_SUBTRACTION = {"hoh-one-child": 251, "mfj-senior-working": 4385}
+
+
+def or_portland_arts(row, workers, bill):
+    """Portland's $50 for each adult, weighted by its share of residents, when Oregon taxable wages pass the limit.
+
+    PCC 6.10: $20,000 single or $40,000 joint and head of household, after $5,680 or $2,840 per dependent.
+    Every other profile stays on one side of the limit with no federal subtraction and with the largest, $8,750.
+    The itemized total leaves out local payments, which are far smaller than any profile's distance to the limit.
+    """
+    unit = row["filingUnit"]
+    adults, dependents = unit["adults"], len(unit["dependents"])
+    single, joint = unit["filingStatus"] == "single", len(adults) == 2
+    income = sum(gross - health - traditional for gross, _, health, traditional in workers)
+    if not income:
+        return 0
+    limit = 20_000 + 5680 * dependents if single else 40_000 + 2840 * dependents
+    standard = 2910 if single else 5820 if joint else 4685
+    standard += sum(a["age"] >= 65 for a in adults) * (1000 if joint else 1200)
+    itemized = bill + row["mortgageInterest"] + row["charity"]
+    known = OR_FEDERAL_SUBTRACTION.get(row["profile"])
+    least = income - max(standard, itemized) - (8750 if known is None else known)
+    most = income - standard - (known or 0)
+    assert (least > limit) == (most > limit), (row["profile"], least, most, limit)
+    return 50 * sum(a["age"] >= 18 for a in adults) * or_city_share("Portland city") if least > limit else 0
+
+
+def or_local_shares():
+    lines = (SOURCES / "p4-w-population-west.txt").read_text().splitlines()
+    counties = {line.split("|")[2]: int(line.split("|")[-1]) for line in lines if line.startswith("050|41|")}
+    three_2025 = counties["005"] + counties["051"] + counties["067"]
+    metro_text = (SOURCES / "p1157-or-metro-population.txt").read_text()
+    metro_2020 = int(re.search(r"identifies the Metro population as ([\d,]+)", metro_text).group(1).replace(",", ""))
+    c2020 = [
+        int(m.group(1).replace(",", ""))
+        for m in re.finditer(r"TOTAL POPULATION [\d,]+\s+100\.0% ([\d,]+)",
+                             (SOURCES / "p1157-or-counties-2020.txt").read_text())
+    ]
+    assert len(c2020) == 3 and metro_2020 == 1_670_601 and sum(c2020) == 1_837_201
+    state = state_population("41")
+    return (three_2025 * (metro_2020 / sum(c2020))) / state, counties["051"] / state
+
+
+def or_metro_multnomah(taxable_wages, single, shares):
+    # Form MET-40 (2026: 1% over $128k/$205k) and Form MC-40 (1.5% over $125k/$200k + 1.5% over $250k/$400k).
+    # Round MET-40 line 6 and MC-40 lines 6 and 7 separately half-up to whole dollars before weighting.
+    metro_share, mult_share = shares
+    m_thresh = 128_000 if single else 205_000
+    p1_thresh = 125_000 if single else 200_000
+    p2_thresh = 250_000 if single else 400_000
+    metro = (max(0, taxable_wages - m_thresh) + 50) // 100
+    pfa1 = (max(0, taxable_wages - p1_thresh) * 15 + 500) // 1000
+    pfa2 = (max(0, taxable_wages - p2_thresh) * 15 + 500) // 1000
+    return metro * metro_share + (pfa1 + pfa2) * mult_share
 
 
 def nm_county_share():
@@ -173,8 +263,8 @@ def program_amounts(state, unit, workers, house_value, bill, county_share):
 
 
 def west_rows(inputs):
-    city_rates = default_city_rates()
     county_share = nm_county_share()
+    or_shares = or_local_shares()
     for line in inputs:
         row = json.loads(line)
         state = row["state"]
@@ -199,13 +289,30 @@ def west_rows(inputs):
             }[state]
             if state == "MT":
                 programs["mt-property-tax-assistance"] = 0  # Already included in the net levy.
+        wages = [w[0] for w in workers]
+        city_default = co_occupational_fees(wages) if state == "CO" else 0
+        if state == "OR":
+            withheld = or_eugene_payroll(workers)
+            city_default = withheld + or_portland_arts(row, workers, bill)
+        county_default = 0
+        if state == "OR" and row["profile"] in ("single-high-itemizing", "mfj-high-itemizing"):
+            # Both high-income Oregon profiles have zero federal tax subtraction and itemize on OR-A.
+            single = unit["filingStatus"] == "single"
+            agi = sum(gross - health - traditional for gross, _, health, traditional in workers)
+            gifts = max(0, row["charity"] - int(agi * .005 + .5))
+            itemized = int(bill + .5) + (row["mortgageInterest"] if row["tenure"] == "owner" else 0) + gifts
+            # Paychecks withhold only Eugene's tax. The final OR-A also deducts Portland's and the county's.
+            prelim_ti = agi - (itemized + int(withheld + .5))
+            prelim_county = or_metro_multnomah(prelim_ti, single, or_shares)
+            final_ti = agi - (itemized + int(city_default + prelim_county + .5))
+            county_default = or_metro_multnomah(final_ti, single, or_shares)
         expected = {
             **cells, "property": bill,
             "county-income": 0,
             "city-income": 0,
             "default-local-refund": 0,  # No local refundable credit in the West launch localities.
-            "default-county-income": 0,
-            "default-city-income": sum(w[0] for w in workers) * city_rates.get(state, 0),
+            "default-county-income": county_default,
+            "default-city-income": city_default,
             **programs,
         }
         assert row["county"] == {"CO": "ADAMS_COUNTY_CO", "OR": "BAKER_COUNTY_OR"}.get(state)

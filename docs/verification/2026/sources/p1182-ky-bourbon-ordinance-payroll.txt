@@ -1,0 +1,13 @@
+Title: Kentucky · Bourbon ordinance occupational tax
+URL: https://web.sos.ky.gov/occupationaltaxes/17-1221.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: 3db2bc6c7dfb8ee2f51c74c0241a6247da737cf0d915c3a572ea62a7cb7233a7
+Publication date modified: 2024-08-02
+PDF pages: 3 of 4
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 3 of 4 ---
+
+Reading of the scanned source, pages 3.
+The payroll clause applies to wages for work anywhere in Bourbon County.

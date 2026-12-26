@@ -23,7 +23,8 @@ dependents, the city numerator equals the total. A missing numerator can matter 
 [State and city calculations](p669-northeast-care.md#new-york)
 
 At joint wages of $24,000 and $1,000, the standalone state stage returns 52.5% × $1,000 = **$525** with the
-federal earnings and basis omitted. The two fully specified month elections both give **−$5,796.43** yearly.
+federal earnings and basis omitted. The two fully specified month elections both give **−$6,352.78** yearly
+with the [city refund](p1180.md).
 The shared federal election comparison still requests the months before reaching the state stage. Resolving that
 comparison requires preserving unresolved federal lines while proving which election wins.
 [Open production reproducer](https://github.com/yuorme/tax-visualizer/issues/700#issuecomment-7458547957)

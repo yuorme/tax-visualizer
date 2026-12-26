@@ -1,25 +1,26 @@
 import { attainedAge, type FilingUnit, federallyClaimable } from "../../contracts/household.ts";
 import type { FilingStatus } from "../../contracts/values.ts";
 import type { FederalData } from "../../data/schema.ts";
+import { decimalProduct, decimalSum } from "../wage-arithmetic.ts";
 import { byStatus, CoverageError, group, number, positive, program, rows } from "./parameters.ts";
 
-function scheduleTax(income: number, status: FilingStatus, data: FederalData): number {
+function scheduleTax(income: number, status: FilingStatus, data: FederalData, forAmt = false): number {
   const p = program(data, "incomeTax", "us-federal-ordinary-income-v1", status).params;
   const schedule = group(group(p.schedules, "schedules")[status], status);
   const brackets = rows(schedule.brackets, "brackets");
   const bracket = brackets.findLast(b => income >= number(b, "income-from", "USD/year"));
   if (!bracket) throw new CoverageError("brackets", "No applicable income bracket");
-  return (
-    number(bracket, "tax-at-lower-bound", "USD/year") +
-    (income - number(bracket, "income-from", "USD/year")) * number(bracket, "rate", "fraction")
-  );
+  const base = number(bracket, "tax-at-lower-bound", "USD/year");
+  const from = number(bracket, "income-from", "USD/year");
+  const rate = number(bracket, "rate", "fraction");
+  return forAmt ? decimalSum(base, decimalProduct(decimalSum(income, -from), rate)) : base + (income - from) * rate;
 }
 
 /** IRS lookup amounts below the table ceiling; schedule arithmetic above it. No rounding of entered wages. */
-export function regularIncomeTax(income: number, status: FilingStatus, data: FederalData): number {
+export function regularIncomeTax(income: number, status: FilingStatus, data: FederalData, forAmt = false): number {
   const table = program(data, "incomeTax", "us-federal-table-layout-v1", status).params;
   if (income >= number(table, "regular-tax-table-income-ceiling-exclusive", "USD/year")) {
-    return scheduleTax(income, status, data);
+    return scheduleTax(income, status, data, forAmt);
   }
   const low = rows(table["regular-tax-table-low-rows"], "regular-tax-table-low-rows").find(
     row =>

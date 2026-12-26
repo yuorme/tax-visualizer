@@ -1,0 +1,13 @@
+Title: Kentucky · Marshall occupational tax
+URL: https://web.sos.ky.gov/occupationaltaxes/107-979.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: e28f376c0a75c5cef4a63eaacb648a83c3dff6c2e3f85b12289f9e4b8317a804
+Publication date modified: 2019-05-10
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+Reading of the scanned source, pages 1.
+Employer return lines 1 and 2 apply 1% to employee compensation for service in Marshall County.

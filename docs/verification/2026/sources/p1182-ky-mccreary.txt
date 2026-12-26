@@ -1,0 +1,17 @@
+Title: McCreary County occupational license tax pp. 6 and 8
+URL: https://web.sos.ky.gov/occupationaltaxes/111-1150.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: 7649b22c054eb949d03dd291b140af0a7d292434bcb05a5fe0384e57575f9d2f
+Publication date modified: 2023-08-07
+PDF pages: 6,8 of 20
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 6 of 20 ---
+
+
+
+--- PDF page 8 of 20 ---
+
+Supplemental reading of the scanned page, original hash above.
+The $50,000 maximum covers each person or entity, including wages. At 65 the first $2,000 of compensation is exempt.

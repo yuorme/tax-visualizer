@@ -1,0 +1,13 @@
+Title: Kentucky · Jackson ordinance occupational tax
+URL: https://web.sos.ky.gov/occupationaltaxes/83-242.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: 7817b720daf2ab451b33b7533d329fb8ed861f7c160d967899614a32d9a1b49d
+Publication date modified: 2012-12-06
+PDF pages: 6 of 19
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 6 of 19 ---
+
+Reading of the scanned source, pages 6.
+The payroll provision uses 1.85% on wages in the county.

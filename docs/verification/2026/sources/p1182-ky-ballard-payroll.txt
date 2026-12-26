@@ -1,0 +1,41 @@
+Title: Kentucky · Ballard occupational tax
+URL: https://www.discoverballardcounty.com/wp-content/uploads/2022/01/Ballard-County-Occupational-Tax-BLANK-FORM.pdf#page=1
+Fetched: 2026-12-24
+SHA-256 of the original: d1fc9097e818914b1d4c22329be14639e0b2434da8f6ab53e47a83ef4b947408
+Publication date modified: 2022-01-27
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+Ballard County Occupational Tax
+Quarterly Form
+1. Number of taxable employees ______________________________________________
+2. Total salaries, wages, commissions, and other compensation paid _$___________
+3. Less compensation paid for services outside of Ballard Co.
+Occupational Tax__________________________________________________
+4. Taxable earnings (item 2 minus item 3)_________________________________
+5. Actual tax due in quarter at 1.00% __________________________$__________
+6. Adjustments (prior quarter)___________________________________________
+7. Interest (1% per month after due date) __________________________________
+8. Penalty (10% per month not to exceed 0%) ______________________________
+9. Total taxes due including interest penalty _______________________________
+Notice: This form must be returned whether or not you had employees during the quarter under
+Ordinance #430.1.
+If no wages were paid this quarter, please write “none” and return this form.
+Name of Company _____________________________________
+Address: _____________________________________________
+City _______________________State____ Zip _____________
+Vendor No.# ______________
+Quarter Ending ___________________
+I hereby certify that the information and statements contained herein and any schedules or exhibits are
+true and correct.
+Signed ___________________________________________________
+Official Title_______________________________________________ Date_______________________
+Make check payable to Ballard County Treasurer (Please call 270-335-5176 for any questions)
+Please mail to: Ballard County Occupational Tax
+P.O. Box 276
+Wickliffe, KY 42087
+Phone: (270)335-5176
+Fax: (270)335-3010

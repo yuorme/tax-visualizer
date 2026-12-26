@@ -19,7 +19,7 @@ function newJerseyOwner() {
   return s;
 }
 
-test("each NJ sales cell uses its elected ANCHOR recovery in every comparison column", () => {
+test("each NJ sales cell can elect a different ANCHOR recovery without changing the shared row", () => {
   const s = newJerseyOwner();
   // Hold the independent prior-year claims fixed while varying the ANCHOR recovery.
   s.seniorResidence = "launch-2026";
@@ -97,7 +97,7 @@ test("each NJ sales cell uses its elected ANCHOR recovery in every comparison co
   ]);
 });
 
-test("an entered home Schedule A payment can move both NJ splits to the recovered cell", () => {
+test("an entered home Schedule A payment fixes the NJ deduction but leaves both spending rows possible", () => {
   const s = newJerseyOwner();
   const data = { ...year, jurisdictions: year.jurisdictions.filter(j => [s.home, "US-IN"].includes(j.jurisdiction)) };
   const options = { salesTaxOverride: { home: s.home, year: s.year, eligibleGeneralSalesTax: 1000 } };
@@ -107,10 +107,16 @@ test("an entered home Schedule A payment can move both NJ splits to the recovere
     const home = results.find(r => r.jurisdiction === s.home);
     assert.ok(home);
     assert.equal(complete(home.incomeTax).federal.additionalLines.schedule1Line8z, golden.newJersey[1].recovery);
-    assert.equal(
-      results.find(r => r.jurisdiction === "US-IN")?.tax.netYearlyTax?.toFixed(2),
-      golden.newJersey[1].indianaAnnual,
-    );
+    const indiana = results.find(r => r.jurisdiction === "US-IN");
+    assert.ok(indiana);
+    if (nontaxable === undefined) {
+      assert.equal(indiana.tax.netYearlyTax, null);
+      assert.equal(indiana.tax.lines.find(l => l.id === "sales")?.status, "missing");
+    } else {
+      const row = golden.newJersey.find(r => r.nontaxable === nontaxable);
+      assert.ok(row);
+      assert.equal(indiana.tax.netYearlyTax?.toFixed(2), row.indianaAnnual);
+    }
   }
 });
 

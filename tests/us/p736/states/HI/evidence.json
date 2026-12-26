@@ -56,9 +56,9 @@
       }
     },
     {
-      "fields": ["federal_gasoline"],
+      "fields": ["federal_gasoline", "state_gasoline"],
       "file": "p4-sa-eia-fuel.txt",
-      "line": "January and July 2026, federal row E4, $0.184 per gallon including the LUST fee"
+      "line": "January and July 2026, federal row E4 = $0.184 per gallon including the LUST fee and Hawaii cell B20 = $0.16 per gallon state gasoline excise"
     },
     {
       "fields": ["income_tax"],
@@ -98,7 +98,7 @@
     {
       "fields": ["state_gasoline"],
       "file": "p4-w-hi-fuel.txt",
-      "line": "DOTAX fuel tax guidance, $0.16 state gasoline excise and $1.05 per 42-gallon barrel of petroleum",
+      "line": "DOTAX Tax Facts 99-1, $1.05 per 42-gallon barrel environmental response, energy, and food security tax",
       "estimate": {
         "estimated": true,
         "derivation": "Use full pass-through of the barrel tax. The worksheet prices the statewide fuel line and excludes county fuel charges.",
@@ -159,12 +159,12 @@
     {
       "fields": ["hi-prepaid-health-worker-premium"],
       "file": "p4-w-hi-phc-dependent.txt",
-      "line": "DLIR PHC FAQ, employee-only limit and distinction between section 7(a) and 7(b) dependent coverage"
+      "line": "DLIR PHC FAQ, employee-only 1.5% wage limit and dependent coverage cost-sharing"
     },
     {
       "fields": ["hi-prepaid-health-worker-premium"],
       "file": "p4-fed-kff.txt",
-      "line": "2025 worker contribution table, $1,672 single and $7,471 family before applying the Hawaii employee-only cap"
+      "line": "2026 Employer Health Benefits Survey, $1,672 single and $7,471 family worker contributions before applying the Hawaii employee-only cap"
     },
     {
       "fields": ["property"],
@@ -220,6 +220,11 @@
       "fields": ["state_refundable_credits"],
       "file": "p4-w-hi-schedule-x.txt",
       "line": "Schedule X Part I, Hawaii AGI and actual taxable-housing rent for the refundable renter credit"
+    },
+    {
+      "fields": ["hi-prepaid-health-worker-premium"],
+      "file": "p4-w-hi-phc-plan-types.txt",
+      "line": "About Prepaid Health Care (line 22), designation of section 7(a) and 7(b) plans and employer half-cost dependent share for 7(b)"
     }
   ],
   "probes": [
@@ -242,5 +247,5 @@
       "signedUSD": 3277.6694
     }
   ],
-  "digest": "d9220282c46a414c7ea7e636c8d85f338cded8a739f03c2e56e338d38356ec21"
+  "digest": "d4a52d8b6e1c4b24252a47637cefbbd771d00e5a40c7a578e3be49e84e184a32"
 }
