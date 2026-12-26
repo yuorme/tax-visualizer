@@ -29,7 +29,7 @@
     "ct-property-tax-credit": { "payment": "separate", "sources": ["p859-ct-instructions"] },
     "ct-senior-disabled-homeowner": { "payment": "bill", "sources": ["p4-ne-fix-ct-circuit-breaker-law"] },
     "property-tax-fraction-nonrefundable": { "payment": "separate", "sources": ["p4-mw-il-property"] },
-    "ks-homestead-v2": { "payment": "separate", "flag": "advance", "sources": ["p810-ks-claim"] },
+    "ks-homestead-v2": { "payment": "separate", "sources": ["p810-ks-claim"] },
     "ks-safesr-v1": { "payment": "separate", "sources": ["p852-ks-pt"] },
     "ks-svr-v1": { "payment": "separate", "sources": ["p852-ks-svr"] },
     "ma-senior-circuit-breaker-v1": { "payment": "separate", "sources": ["p838-ma-cb"] },

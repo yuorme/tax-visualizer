@@ -51,12 +51,12 @@ export function billDefaults(s: VisitorScenario, data: JurisdictionData, answers
     const rule = programs[program];
     if (rule?.payment !== "separate") continue;
     // One editor flag serves different purposes. Senior net bills already
-    // reflect assessor relief. Their payment history is resolved separately.
+    // reflect assessor relief. Kansas uses it only for the optional advance,
+    // so the separate refund leaves the advance question intact.
     if (
       (rule.flag === "working-age-refund" && !s.filingUnit.adults.some(outsideWorkingAgeCoverage)) ||
       (rule.flag === "filed-refund" &&
-        (home?.mnHomesteadRefundReceived || (bill && parcel && !home?.mnPriorYearPropertyTaxRefund))) ||
-      (rule.flag === "advance" && home?.ksRefundAdvance === undefined && home?.ksHomestead?.refundAdvance === undefined)
+        (home?.mnHomesteadRefundReceived || (bill && parcel && !home?.mnPriorYearPropertyTaxRefund)))
     )
       inputs.propertyReliefAlreadyIncluded = false;
     switch (program) {
