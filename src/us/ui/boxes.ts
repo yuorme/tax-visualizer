@@ -4,7 +4,7 @@ const tapDelay = 500;
 /**
  * When the visitor's edits count. Three rules hold for every control of the editor:
  *
- * 1. Text counts once, when the visitor leaves its box or presses Enter. Finishing a box records that box only.
+ * 1. Text counts when the visitor leaves its box or presses Enter. Pay can also count after a typing pause.
  * 2. What the visitor presses is found before anything is rebuilt. Rows keep their elements when they are renumbered
  *    (see the topic editor), so the action stays with the person or bill that was pressed.
  * 3. One event writes at most once, after all of its handlers have run.
@@ -344,6 +344,10 @@ export function textBoxes(
     holds: (box: Element | null) => !!box && (box === open || box === left),
     bind(box: HTMLInputElement, commit: () => void) {
       commits.set(box, commit);
+    },
+    /** A paused pay entry can count without changing its text or moving the caret. */
+    checkpoint(box: HTMLInputElement) {
+      if (open === box) arrived.set(box, textOf(box));
     },
     /** Show a box's text, unless it is being typed in. */
     show(box: HTMLInputElement, text: string) {

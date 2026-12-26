@@ -130,6 +130,26 @@ export function topicEditor(
   let federalLimits: FederalTopicLimits | undefined;
   let dcCareAgeLimit: number | undefined;
   const pending = new Map<string, string>();
+  // A new benefit needs two figures. An incomplete statement stays in this tab
+  // and outside the household, so it neither changes totals nor locks other edits.
+  const benefits = new Map<string, string>();
+  function benefitEdit(id: string, text: string) {
+    const n = id.split("-")[1];
+    const adult = lastScenario.filingUnit.adults[Number(n) - 1];
+    if (adult?.socialSecurityBenefits || pending.size) return false;
+    const ids = ["Gross", "Taxable", "Nontaxable"].map(kind => `socialSecurity${kind}-${n}`);
+    if (text) benefits.set(id, text);
+    else benefits.delete(id);
+    if (benefits.has(ids[0]) && benefits.has(ids[1])) {
+      for (const key of ids) {
+        const value = benefits.get(key);
+        if (value) recordEdit(key, value);
+        benefits.delete(key);
+      }
+    }
+    view.topic = "Retirement";
+    return true;
+  }
   let carePending: CareDraft | null = null;
   let dcCarePending: { id: string; care?: DcCare } | undefined;
   let clearCareClaim = false;
@@ -192,6 +212,7 @@ export function topicEditor(
       const { id, clearGroup = [id] } = parts.field;
       if (!editable) return;
       for (const target of clearGroup) {
+        benefits.delete(target);
         recordEdit(target, "");
         const box = document.getElementById(`us-topic-${target}`);
         if (box instanceof HTMLInputElement || box instanceof HTMLSelectElement) box.value = "";
@@ -203,7 +224,9 @@ export function topicEditor(
       control.inputMode = "decimal";
       control.autocomplete = "off";
       boxes.bind(control, () => {
-        recordEdit(parts.field.id, control.value.trim());
+        const { id } = parts.field;
+        const value = control.value.trim();
+        if (!id.startsWith("socialSecurity") || !benefitEdit(id, value)) recordEdit(id, value);
         update(control);
       });
     } else if (control instanceof HTMLSelectElement) {
@@ -636,6 +659,21 @@ export function topicEditor(
       sets.set(topic, fieldsFor(topic, s, view, estimate, tenureDefault, okRelief, meCare, nhDp8));
     }
     distribute(s, sets, sources, (el, fields) => renderFields(el, fields, estimate));
+    for (const [i] of s.filingUnit.adults.entries()) {
+      const id = `socialSecurityGross-${i + 1}`;
+      const gross = $(`us-topic-${id}`);
+      const note = $(`${gross.id}-note`);
+      const draft = [...benefits.keys()].some(key => key.endsWith(`-${i + 1}`));
+      note.textContent = "";
+      if (!draft) continue;
+      const details = note.nextElementSibling;
+      if (details instanceof HTMLDetailsElement) details.open = true;
+      note.textContent = benefits.has(id)
+        ? `This benefit isn’t in the totals yet. Enter ${s.filingUnit.adults.length > 1 ? "this person’s share of " : ""}the taxable amount from Form 1040, line 6b, even if it’s zero.`
+        : "Enter the yearly benefit above to include it in the totals.";
+      gross.setAttribute("aria-describedby", note.id);
+      $("us-summary-retirement").textContent = "Social Security incomplete";
+    }
     drawn();
   }
 
@@ -679,8 +717,12 @@ export function topicEditor(
             : plain(f.emptyChoice ?? (f.entered || !f.effective ? "Use default" : `Default · ${f.effective}`));
         el.value = pending.get(f.id) ?? f.entry;
       } else if (el instanceof HTMLInputElement) {
-        el.placeholder = plain(f.effective);
-        const text = pending.get(f.id) ?? f.entry;
+        el.placeholder = f.id.startsWith("socialSecurityTaxable-") ? "Form 1040, line 6b" : plain(f.effective);
+        const text = pending.get(f.id) ?? benefits.get(f.id) ?? f.entry;
+        if (benefits.has(f.id)) {
+          origin.textContent = "Not included yet";
+          if (f.id.startsWith("socialSecurityGross-")) action.hidden = false;
+        }
         if (estimate && !f.entered && !pending.has(f.id)) prefills.set(el, text);
         // The worker's reply brings the default back. Blanking it until then would drop the visitor's selection.
         if (estimate || text || !el.value || el.value !== prefills.get(el)) boxes.show(el, text);
@@ -703,6 +745,7 @@ export function topicEditor(
 
   return {
     restore(saved: TopicView | undefined, seededTenure: boolean) {
+      benefits.clear();
       view = viewSchema.parse(saved ?? {});
       restoreCards(saved?.topic);
       tenureDefault = seededTenure;
@@ -776,6 +819,11 @@ export function topicEditor(
     accept(s: UsScenario, estimate?: TopicEstimate) {
       const edits = new Map(pending);
       const from = lastUnit ?? s.filingUnit;
+      for (const id of benefits.keys()) {
+        const i = Number(id.split("-")[1]) - 1;
+        if (from.adults[i]?.id !== s.filingUnit.adults[i]?.id || s.filingUnit.adults[i]?.socialSecurityBenefits)
+          benefits.delete(id);
+      }
       if (pending.has("tenure")) tenureDefault = !pending.get("tenure");
       discard();
       renumberRows(id => pitCgMovedId(id, from, s.filingUnit, edits));
@@ -798,8 +846,9 @@ export function topicEditor(
       return { pending: [...pending], care: carePending, clearCare: clearCareClaim, dc: dcCarePending, dcUnapplied };
     },
     /** Bring back edits that were waiting when the page was left. */
-    resume(edits: TopicEdits | undefined, saved: TopicView) {
+    resume(edits: TopicEdits | undefined, saved: TopicView, partial?: [string, string][]) {
       view = viewSchema.parse(saved);
+      for (const [id, text] of partial ?? []) benefits.set(id, text);
       for (const [id, text] of edits?.pending ?? []) pending.set(id, text);
       carePending = edits?.care ?? null;
       clearCareClaim = edits?.clearCare ?? false;
@@ -842,6 +891,9 @@ export function topicEditor(
       if (input) visit(input);
     },
     render,
+    get partialBenefits() {
+      return benefits.size ? [...benefits] : undefined;
+    },
     get view() {
       return view;
     },

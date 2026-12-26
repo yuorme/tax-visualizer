@@ -62,7 +62,10 @@ export function regionChart(
     $("us-all-title").textContent = lowest?.canOrder
       ? `Lowest estimate · ${jurisdictionNames[lowest.jurisdiction]} ${money(lowest.netTax)}`
       : "No complete estimates yet";
-    plot.classList.toggle("us-long-amounts", amounts.some(n => money(n).length > 7));
+    plot.classList.toggle(
+      "us-long-amounts",
+      amounts.some(n => money(n).length > 7),
+    );
     const low = Math.min(0, ...amounts);
     const high = Math.max(0, ...amounts);
     const span = high - low || 1;
@@ -121,7 +124,8 @@ export function regionChart(
     plot.replaceChildren(chart);
     if (focus) stop?.focus({ preventScroll: true });
     status.replaceChildren();
-    if (states.some(s => !s.canOrder && !reasons.has(s.jurisdiction))) status.append(element("span", "? Needs an answer"));
+    if (states.some(s => !s.canOrder && !reasons.has(s.jurisdiction)))
+      status.append(element("span", "? Needs an answer"));
     if (states.some(s => reasons.has(s.jurisdiction)))
       status.append(element("span", "Not available yet", "us-stripes"));
     if (states.some(s => s.canOrder && assumptions.has(s.jurisdiction)))
@@ -148,7 +152,12 @@ export function regionChart(
       plot.replaceChildren();
       status.textContent = message;
     },
-    render(next: TopicEstimate, local: Jurisdiction, unavailable: ReadonlyMap<Jurisdiction, string>, away?: Jurisdiction) {
+    render(
+      next: TopicEstimate,
+      local: Jurisdiction,
+      unavailable: ReadonlyMap<Jurisdiction, string>,
+      away?: Jurisdiction,
+    ) {
       answer = next;
       reasons = unavailable;
       home = local;
@@ -174,13 +183,18 @@ function column(
   const label = role === "home" ? " (home)" : role ? " (comparison)" : "";
   const detail = state.canOrder
     ? money(state.netTax) + (assumed ? " with assumed answers" : "")
-    : why ?? "Needs an answer";
+    : (why ?? "Needs an answer");
   const button = element("button", undefined, "code col us-chart-column");
   button.type = "button";
   button.tabIndex = -1;
   button.dataset.state = id;
   button.dataset.tip = `${jurisdictionNames[id]}${label} · ${detail}`;
-  button.setAttribute("aria-label", `${code} · ${button.dataset.tip}`);
+  button.setAttribute(
+    "aria-label",
+    all && state.canOrder
+      ? `${code}${assumed ? "*" : ""} ${detail} · ${jurisdictionNames[id]}${label}`
+      : `${code} · ${button.dataset.tip}`,
+  );
   button.setAttribute("aria-pressed", String(role === "dest"));
   if (role) button.classList.add(`is-${role}`);
   const track = element("span", undefined, "col-plot");
@@ -197,11 +211,11 @@ function column(
     if (rounded.length <= 4) value.dataset.short = rounded;
     value.style.setProperty("--value-position", pos(Math.max(0, total)));
     track.append(bar, value);
-    if (all) button.append(element("span", money(total), "us-list-amount"));
     if (assumed) caption.append(element("sup", "*"));
   } else {
     track.append(element("span", why ? "" : "?", why ? "us-empty withheld" : "us-empty blank"));
   }
   button.append(track, caption);
+  if (all && state.canOrder) button.append(element("span", money(state.netTax), "us-list-amount"));
   return button;
 }

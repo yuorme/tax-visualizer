@@ -1,11 +1,13 @@
 /** Calculator notes also serve the verification reports. Keep references and field names off the page. */
 export function plain(text: string) {
   return text
-    .replace(/annual wages for earner ([12])/gi, (_, n) => n === "1" ? "your yearly pay" : "your spouse’s yearly pay")
-    .replace(/a whole-number age for earner ([12])/gi, (_, n) => n === "1" ? "your age in years" : "your spouse’s age in years")
+    .replace(/annual wages for earner ([12])/gi, (_, n) => (n === "1" ? "your yearly pay" : "your spouse’s yearly pay"))
+    .replace(/a whole-number age for earner ([12])/gi, (_, n) =>
+      n === "1" ? "your age in years" : "your spouse’s age in years",
+    )
     .replace(/\bdependent (\d+)\b/gi, "Child $1")
-    .replace(/^Earner 1 (?=[a-z])/, "Your ")
-    .replace(/^Earner 2 (?=[a-z])/, "Spouse’s ")
+    .replace(/^Earner 1 (?=[a-zA-Z])/, "Your ")
+    .replace(/^Earner 2 (?=[a-zA-Z])/, "Spouse’s ")
     .replace(/\bearner 1\b/gi, "you")
     .replace(/\bearner 2\b/gi, "your spouse")
     .replace(/\(?https:\/\/github\.com\/yuorme\/tax-visualizer\/issues\/\d+\)?/g, "")

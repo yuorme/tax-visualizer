@@ -25,6 +25,9 @@
   margin-top: 0;
   --plot-h: clamp(26px, 3.3dvh, 58px);
 }
+#us-states[aria-busy="true"] #us-region-plot {
+  opacity: 0.55;
+}
 .us-row {
   min-width: 0;
 }
@@ -104,6 +107,7 @@
 }
 #us-chart-status {
   display: flex;
+  min-height: 16px;
   flex-wrap: wrap;
   gap: 0 12px;
   font-size: 12px;

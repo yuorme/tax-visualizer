@@ -62,6 +62,12 @@ export const labels: Record<string, string> = {
   annualCharitableGifts: "Charitable gifts per year (USD)",
   annualUnreimbursedMedical: "Out-of-pocket medical expenses per year (USD)",
   annualMiles: "Distance driven per year (miles)",
+  "socialSecurityGross-1": "Your yearly Social Security benefit (USD)",
+  "socialSecurityGross-2": "Your spouse’s yearly Social Security benefit (USD)",
+  "socialSecurityTaxable-1": "Your taxable amount (Form 1040, line 6b)",
+  "socialSecurityTaxable-2": "Your spouse’s taxable amount (Form 1040, line 6b)",
+  "socialSecurityNontaxable-1": "Your tax-free amount (USD)",
+  "socialSecurityNontaxable-2": "Your spouse’s tax-free amount (USD)",
 };
 
 export function cardMarkup() {
@@ -117,7 +123,32 @@ export function distribute(
       const fields = groups.get(part + key) ?? [];
       if (part === "main-")
         fields.sort((a, b) => order.indexOf(a.id.replace(/-\d+$/, "")) - order.indexOf(b.id.replace(/-\d+$/, "")));
-      render(el, fields);
+      if (el.id === "us-main-retirement") {
+        const lines = fields.filter(f => /^socialSecurity(Taxable|Nontaxable)-/.test(f.id));
+        render(
+          el,
+          fields.filter(f => !lines.includes(f)),
+        );
+        for (const [i] of s.filingUnit.adults.entries()) {
+          const gross = $(`us-topic-socialSecurityGross-${i + 1}`);
+          let details = gross.parentElement?.querySelector("details");
+          if (!details) {
+            details = document.createElement("details");
+            details.className = "us-benefit-lines";
+            details.innerHTML = `<summary>Social Security tax details</summary><div></div>`;
+            const note = document.createElement("p");
+            note.setAttribute("role", "status");
+            note.id = `${gross.id}-note`;
+            gross.parentElement?.append(note, details);
+          }
+          const body = details.querySelector("div");
+          if (body)
+            render(
+              body,
+              lines.filter(f => f.id.endsWith(`-${i + 1}`)),
+            );
+        }
+      } else render(el, fields);
       if (part === "other-" && el.parentElement) el.parentElement.hidden = key !== "spending" && !fields.length;
     }
   }

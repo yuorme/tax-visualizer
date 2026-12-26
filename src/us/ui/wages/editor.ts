@@ -130,7 +130,8 @@ export function wageEditor(
     if (area.id === "us-region-plot" && matchMedia("(pointer: coarse)").matches) shell().hideTip();
   }
   // A chart column's name goes on with its amount, which may have changed.
-  const controlName = (el: Element) => (el.getAttribute("aria-label") ?? el.textContent).split(" · ")[0];
+  const controlName = (el: Element) =>
+    el.getAttribute("data-state") ?? (el.getAttribute("aria-label") ?? el.textContent).split(" · ")[0];
 
   /** The box to mark when entries break a rule together: the marked one while the rule is about its person. */
   function culprit(error: unknown) {
@@ -153,7 +154,7 @@ export function wageEditor(
     results.textContent = "…";
     $("us-comparison").textContent = "…";
     $("us-ledger").replaceChildren();
-    chart.clear("Calculating…");
+    if (!$("us-region-plot").childElementCount) chart.clear("Calculating…");
     try {
       const { destination } = topics.view;
       const answer = await calculator.calculate({ scenario, destination, chartMembers: jurisdictionSchema.options });
@@ -260,18 +261,24 @@ export function wageEditor(
         const n = invalid.name.split("-").at(-1);
         const child = invalid.name.startsWith("dependent-age-");
         const name = child ? `Child ${n}` : "your spouse";
-        const need = child ? `Enter the age of ${name}` :
-          entries("wages-2") === undefined && entries("age-2") === undefined
+        const need = child
+          ? `Enter the age of ${name}`
+          : entries("wages-2") === undefined && entries("age-2") === undefined
             ? "Enter your spouse’s pay and age"
-            : invalid.name === "age-2" ? "Enter your spouse’s age" : "Enter your spouse’s pay";
+            : invalid.name === "age-2"
+              ? "Enter your spouse’s age"
+              : "Enter your spouse’s pay";
         if (child) {
           reveal(invalid);
           $("us-summary-children").textContent = name;
         } else chooseAdult(1);
         guard.unfinished([invalid]);
         guard.hold({
-          name, prompt: `${need} to include ${child ? "this child" : "your spouse"}. Totals still use the previous household.`,
-          lock: !!finished, canUndo: !!finished, place: () => closedSection(invalid) ?? invalid.closest(".us-field") ?? invalid,
+          name,
+          prompt: `${need}. Totals still use the previous household until you finish or undo.`,
+          lock: !!finished,
+          canUndo: !!finished,
+          place: () => closedSection(invalid) ?? invalid.closest(".us-field") ?? invalid,
         });
       } else {
         errorMessage.textContent = error instanceof Error ? plain(error.message) : "Check the household entries.";
@@ -450,13 +457,14 @@ export function wageEditor(
     if (!finished) return;
     if (waiting) return keepUnfinished(waiting);
     const box = boxes.typed();
-    if (!unfinished && !box) return keepUnfinished(undefined);
+    if (!unfinished && !box && !topics.partialBenefits) return keepUnfinished(undefined);
     keepUnfinished({
       link: finished.hash,
       entries: [...entered],
       roster,
       defaults: [...defaults],
       topics: topics.edits,
+      partialBenefits: topics.partialBenefits,
       view: topics.view,
       edits,
       ...(box && { typed: { id: box.id, text: box.value } }),
@@ -474,7 +482,7 @@ export function wageEditor(
   function resume(work: Unfinished) {
     waiting = undefined;
     guard.release();
-    topics.resume(work.topics, work.view);
+    topics.resume(work.topics, work.view, work.partialBenefits);
     ({ roster, edits } = work);
     defaults = new Set(work.defaults);
     for (const [name, { entry, text }] of work.entries) entered.set(name, { entry: entry ?? Number.NaN, text });
@@ -589,12 +597,13 @@ export function wageEditor(
       const slider = $<HTMLInputElement>(`us-slider-${i + 1}`);
       const box = $<HTMLInputElement>(`us-wages-${i + 1}`);
       slider.setAttribute("aria-label", i ? "Your spouse’s yearly pay" : "Your yearly pay");
-      if (i) removeButton($("us-adults").children[i], "Remove spouse", isNew(box.name), () => {
-        const filing = $<HTMLSelectElement>("us-filing");
-        filing.value = saved.filing === "head-of-household" ? "head-of-household" : "single";
-        enter(filing);
-        $("us-wages-1").focus({ preventScroll: true });
-      });
+      if (i)
+        removeButton($("us-adults").children[i], "Remove spouse", isNew(box.name), () => {
+          const filing = $<HTMLSelectElement>("us-filing");
+          filing.value = saved.filing === "head-of-household" ? "head-of-household" : "single";
+          enter(filing);
+          $("us-wages-1").focus({ preventScroll: true });
+        });
       slider.dataset.group = box.dataset.group;
       slider.value = String(value || 0);
       slider.oninput = () => {
@@ -669,6 +678,44 @@ export function wageEditor(
     update(control);
   }
 
+  // Keep the normal leave/Enter path for incomplete numbers and locked groups.
+  // A pause is long enough for a burst of digits to share a single worker request.
+  let payTimer = 0;
+  form.addEventListener("input", event => {
+    clearTimeout(payTimer);
+    const box = event.target;
+    if (!(box instanceof HTMLInputElement) || !box.hasAttribute("data-money") || (event as InputEvent).isComposing)
+      return;
+    const text = box.value;
+    payTimer = window.setTimeout(async () => {
+      await boxes.landed();
+      if (
+        root.hidden ||
+        unfinished ||
+        waiting ||
+        boxes.typed() !== box ||
+        box.value !== text ||
+        !Number.isSafeInteger(enteredIn(box))
+      )
+        return;
+      enter(box);
+      if (!unfinished) {
+        boxes.checkpoint(box);
+        keep();
+      }
+    }, 180);
+  });
+  let selectPay: HTMLInputElement | undefined;
+  form.addEventListener("focusin", ({ target }) => {
+    selectPay = target instanceof HTMLInputElement && target.hasAttribute("data-money") ? target : undefined;
+    selectPay?.select();
+  });
+  form.addEventListener("click", ({ target }) => {
+    // A touch browser can collapse the selection between focus and click.
+    if (selectPay && target === selectPay) selectPay.select();
+    selectPay = undefined;
+  });
+
   form.addEventListener("submit", e => e.preventDefault());
   root.addEventListener("change", ({ target }) => {
     if (!(target instanceof HTMLInputElement || target instanceof HTMLSelectElement) || target.form !== form) return;
@@ -709,7 +756,7 @@ export function wageEditor(
     /** Resolves once no press or tap is under way. */
     landed: boxes.landed,
     get unfinished() {
-      return unfinished || !!waiting || !!boxes.typed();
+      return unfinished || !!waiting || !!boxes.typed() || !!topics.partialBenefits;
     },
   };
 }

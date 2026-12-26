@@ -15,6 +15,7 @@ export interface Unfinished {
   roster: Roster;
   defaults: string[];
   topics?: TopicEdits;
+  partialBenefits?: [string, string][];
   view: TopicView;
   /** Controls edited since the household was accepted, latest last. */
   edits: string[];

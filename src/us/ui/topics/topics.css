@@ -75,6 +75,21 @@
 .us-topic-row .us-label {
   grid-column: 1 / -1;
 }
+.us-benefit-lines,
+.us-topic-row > [role="status"] {
+  grid-column: 1 / -1;
+}
+.us-topic-row > [role="status"] {
+  margin: 6px 0 0;
+  font-size: 14px;
+}
+.us-topic-row > [role="status"]:empty {
+  display: none;
+}
+.us-benefit-lines[open] {
+  padding-left: 12px;
+  border-left: 2px solid var(--rule);
+}
 .us-topic-row #us-form-error {
   grid-column: 1 / -1;
 }

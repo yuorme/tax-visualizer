@@ -37,8 +37,10 @@ function target(key: string) {
 
 function question(gap: CoverageGap, state: Jurisdiction, s: UsScenario) {
   const key = gap.path.split(".").at(-1) ?? gap.path;
+  const benefits = gap.path.match(/adults\[(\d+)\]\.socialSecurityBenefits\.nontaxable$/);
   const aliases: Record<string, string | undefined> = {
     annualPropertyBill: state === s.home ? key : comparisonBills.find(b => b.state === state)?.key,
+    nontaxable: benefits ? `socialSecurityNontaxable-${Number(benefits[1]) + 1}` : undefined,
     "me-child-dependent-care": "meStar5",
     "nh-low-moderate-property-relief": "nhDp8Town",
     "ne-childcare-parent": "neReservation",
@@ -47,7 +49,10 @@ function question(gap: CoverageGap, state: Jurisdiction, s: UsScenario) {
   const adult = s.filingUnit.adults.findIndex(a => gap.path.startsWith(`${a.id}.`));
   const box = id && (target(id) ?? target(`${id}-${Math.max(0, adult) + 1}`));
   const reason = plain(gap.reason.split(/launch example/i)[0]).replace(/\.$/, "");
-  return { box, key, label: gapNames[key] ?? reason, reason };
+  const label = benefits
+    ? `${benefits[1] === "0" ? "Your" : "Your spouse’s"} tax-free Social Security amount`
+    : (gapNames[key] ?? reason);
+  return { box, key, label, reason };
 }
 
 const missing: Record<string, string> = {
@@ -63,16 +68,28 @@ const missing: Record<string, string> = {
 /** Selected states need a real editable control. A few controls appear only on selection. */
 function unavailable(state: StateResult, s: UsScenario, selected: boolean) {
   if (state.canOrder) return;
-  if (state.status === "withheld") return "We’re still checking the calculation for DC.";
+  if (state.status === "withheld") return `We’re still checking the calculation for ${state.jurisdiction.slice(3)}.`;
   const fallback = "We can’t calculate tax for this household here yet.";
   if (!state.questions.length) return fallback;
   for (const gap of state.questions) {
     const { box, key } = question(gap, state.jurisdiction, s);
     if (box) continue;
     if (!selected) {
-      if (key === "annualPropertyBill" && s.tenure === "owner" && comparisonBills.some(b => b.state === state.jurisdiction))
+      if (
+        key === "annualPropertyBill" &&
+        s.tenure === "owner" &&
+        comparisonBills.some(b => b.state === state.jurisdiction)
+      )
         continue;
-      if (["inPension", "miCityQualifiedPension", "me-child-dependent-care", "nh-low-moderate-property-relief", "ne-childcare-parent"].includes(key))
+      if (
+        [
+          "inPension",
+          "miCityQualifiedPension",
+          "me-child-dependent-care",
+          "nh-low-moderate-property-relief",
+          "ne-childcare-parent",
+        ].includes(key)
+      )
         continue;
     }
     return missing[key] ?? fallback;
@@ -221,7 +238,8 @@ export function showEstimate(s: UsScenario, destination: Jurisdiction | undefine
   score($("us-estimate"), home, here);
   score($("us-comparison"), away, there);
   const comparison = $("us-difference");
-  comparison.textContent = there ?? here ?? (!away ? "Choose a state to compare." : "Tap “Needs an answer” to finish the estimate.");
+  comparison.textContent =
+    there ?? here ?? (!away ? "Choose a state to compare." : "Tap “Needs an answer” to finish the estimate.");
   if (home?.canOrder && away?.canOrder) {
     // Compare the two amounts as displayed, so the difference agrees to the dollar.
     const delta = Math.round(away.netTax) - Math.round(home.netTax);
@@ -242,7 +260,7 @@ export function showEstimate(s: UsScenario, destination: Jurisdiction | undefine
       row.append(
         element("b", "Own · "),
         action(`${money(value.value)} home`, $("us-topic-homeValue")),
-        " assumed. Changing your home state changes this estimate.",
+        " assumed. Changing your home state changes this value.",
       );
       list.append(row);
     }
