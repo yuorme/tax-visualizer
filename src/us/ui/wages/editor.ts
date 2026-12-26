@@ -3,7 +3,7 @@ import { ZodError } from "zod";
 import { CalculationClient } from "../../../ui/calculation-client.ts";
 import { jurisdictionNames } from "../../../ui/country/jurisdiction-names.ts";
 import { $, qs } from "../../../ui/dom.ts";
-import { changeHome, filingUnitSchema, type UsScenario } from "../../contracts/household.ts";
+import { changeHome, type UsScenario } from "../../contracts/household.ts";
 import { jurisdictionSchema } from "../../contracts/values.ts";
 import { textBoxes } from "../boxes.ts";
 import { editGuard, putAfter } from "../guard.ts";
@@ -13,9 +13,8 @@ import { shell } from "../shell.ts";
 import { type Card, cardNames, cards } from "../topics/cards.ts";
 import { careAgeProblem, careDraftFromScenario } from "../topics/care.ts";
 import { topicEditor } from "../topics/editor.ts";
-import type { EstimateRequest, TopicEstimate } from "../topics/estimate.ts";
+import type { TopicEstimate } from "../topics/estimate.ts";
 import type { TopicView } from "../topics/view.ts";
-import { usualCredits } from "./child-credits.ts";
 import { acceptDraft, openedScenario, sameLink, type WageDraft } from "./draft.ts";
 import {
   creditsLine,
@@ -28,6 +27,7 @@ import {
   readFilingUnit,
   savedEntries,
   showPeople,
+  withCreditDefaults,
 } from "./fields.ts";
 import { paySliders, placeSlider } from "./pay-slider.ts";
 import { type Chip, peopleChips } from "./people-chips.ts";
@@ -43,8 +43,7 @@ import {
 } from "./result.ts";
 import { keepBenefits, keepUnfinished, readBenefits, readUnfinished, type Unfinished } from "./unfinished.ts";
 import css from "./wages.css" with { type: "text" };
-
-const dependentSchema = filingUnitSchema.shape.dependents.element.shape;
+import type { WageRequest } from "./worker.ts";
 
 const married = "married-filing-jointly";
 /** What someone new needs before they count. The rest has a usual answer. */
@@ -127,7 +126,7 @@ export function wageEditor(
   const comparison = $("us-comparison");
   const pin = $("us-pin");
   const copy = $<HTMLButtonElement>("copy-link");
-  const calculator = new CalculationClient<EstimateRequest, TopicEstimate>(workerSource);
+  const calculator = new CalculationClient<WageRequest, TopicEstimate>(workerSource);
   const editors = [$("us-pay-card"), comparison, $("us-editor")];
   const boxes = textBoxes(root, editors, box => (box.form === form && box.name ? () => enter(box) : undefined));
   const guard = editGuard(editors, undo, group => {
@@ -261,7 +260,12 @@ export function wageEditor(
     showStale();
     try {
       const { destination } = topics.view;
-      const answer = await calculator.calculate({ scenario, destination, chartMembers: everyState });
+      const assumedChild = scenario.filingUnit.dependents.some(
+        (d, i) =>
+          (d.childTaxCreditQualifyingChild && defaults.has(`childTaxCreditQualifyingChild-${i + 1}`)) ||
+          (d.otherDependentCreditEligible && defaults.has(`otherDependentCreditEligible-${i + 1}`)),
+      );
+      const answer = await calculator.calculate({ scenario, destination, chartMembers: everyState, assumedChild });
       await boxes.landed();
       if (answer && current === generation) {
         shown = answer;
@@ -528,7 +532,7 @@ export function wageEditor(
     const selectedHome = jurisdictionSchema.parse(entries("home"));
     const from = base.home === selectedHome ? base : changeHome(base, selectedHome);
     topics.setHome(from);
-    const controls = showForm();
+    const { controls, answers } = showForm();
     errorMessage.remove();
     for (const el of root.querySelectorAll('[aria-invalid="true"]')) el.removeAttribute("aria-invalid");
     try {
@@ -547,7 +551,7 @@ export function wageEditor(
       );
       // A couple files together once both of them count.
       const { filingStatus } = next.filingUnit;
-      const known = (name: string) => (name === "filing" && joining.adults.length ? filingStatus : entries(name));
+      const known = (name: string) => (name === "filing" && joining.adults.length ? filingStatus : answers(name));
       const read = topics.read({ ...next, filingUnit: readFilingUnit(next.filingUnit, known, counted) }, !!finished);
       const problem = careAgeProblem(read.filingUnit);
       if (problem) throw new Error(problem);
@@ -867,9 +871,12 @@ export function wageEditor(
     const controls = names();
     const after = new Set(controls.map(el => el.name));
     for (const name of before) if (!after.has(name)) defaults.delete(name);
+    // Someone with only half their entries must not affect another person's eligibility.
+    const counted = { ...roster, adults: roster.adults.filter((_, i) => !isJoining("adults", i)) };
+    const answers = withCreditDefaults(entries, defaults, counted, base.filingUnit);
     for (const control of controls) {
       const { name } = control;
-      const entry = entries(name);
+      const entry = answers(name);
       // A person who isn't in the household yet starts with the editor's defaults.
       if (!before.has(name) && entry !== undefined && isNew(name) && !entered.has(keyOf(name)))
         defaults.add(name);
@@ -881,13 +888,15 @@ export function wageEditor(
       const origin = $(`us-origin-${name}`);
       control.setAttribute("aria-describedby", origin.id);
       control.dataset.group = groupOf(name);
-      origin.textContent = name === "wages-1" && defaults.has(name) ? "Example" : "";
+      origin.textContent = defaults.has(name)
+        ? name === "wages-1" ? "Example" : /Credit|eitc/.test(name) ? "Assumed" : ""
+        : "";
       if (/^wages-/.test(name) && !(typeof entry === "number" && Number.isNaN(entry)))
         placeSlider(control as HTMLInputElement, Number(entry ?? 0));
     }
     for (const n of roster.dependents.keys()) $(`us-counts-${n + 1}`).textContent = creditsLine(n + 1);
     showChips();
-    return controls;
+    return { controls, answers };
   }
   const anyJoining = () => Object.values(joiners()).some(ids => ids.length > 0);
   /** Whether a control's row stands for someone who is still joining. */
@@ -998,18 +1007,7 @@ export function wageEditor(
   function enter(control: HTMLInputElement | HTMLSelectElement) {
     if (control.name === "filing") return setFiling(control.value);
     record(control);
-    const [, child] = /^(?:dependent-age|relationship)-(\d+)$/.exec(control.name) ?? [];
-    if (child) assumeCredits(child);
     update(control);
-  }
-
-  /** Tick the credits that a child of this age usually counts for, unless the visitor has answered. */
-  function assumeCredits(n: string) {
-    const age = entries(`dependent-age-${n}`);
-    if (typeof age !== "number" || !Number.isInteger(age)) return;
-    const relationship = dependentSchema.relationship.parse(entries(`relationship-${n}`));
-    for (const [key, entry] of Object.entries(usualCredits(age, relationship)))
-      if (defaults.has(`${key}-${n}`)) entered.set(keyOf(`${key}-${n}`), { entry, text: "" });
   }
 
   form.addEventListener("submit", e => e.preventDefault());

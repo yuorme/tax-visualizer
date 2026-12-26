@@ -2,6 +2,7 @@ import { $, must } from "../../../ui/dom.ts";
 import { type FilingUnit, filingUnitSchema, type UsScenario } from "../../contracts/household.ts";
 import { type Roster, setFilingStatus } from "../people.ts";
 import { syncDependentCareWithFilingUnit } from "../topics/care.ts";
+import { usualCredits } from "./credits.ts";
 import { paySlider } from "./pay-slider.ts";
 
 export const maxDependents = 6; // Editor capacity, independent of tax eligibility.
@@ -75,6 +76,34 @@ export const newEntry: Entries = name => newPerson[name.replace(/-\d+$/, "")];
 type Fact = keyof typeof creditFacts | keyof typeof otherFacts;
 const facts = [...Object.keys(creditFacts), ...Object.keys(otherFacts)] as Fact[];
 
+/** Use the same answers for the boxes and the filing unit. Missing default markers mean explicit answers. */
+export function withCreditDefaults(
+  entries: Entries,
+  defaults: ReadonlySet<string>,
+  roster: Roster,
+  unit: FilingUnit,
+): Entries {
+  const assumed = new Map<string, boolean>();
+  const filerAges = roster.adults.map((_, i) => Number(entries(`age-${i + 1}`)));
+  for (const [i, id] of roster.dependents.entries()) {
+    const n = i + 1;
+    const credits = usualCredits(
+      {
+        age: Number(entries(`dependent-age-${n}`)),
+        relationship: dependentSchema.relationship.parse(entries(`relationship-${n}`)),
+        monthsInHome: Number(entries(`months-${n}`)),
+        eligibleSsn: entries(`eligibleSsn-${n}`) === true,
+        fullTimeStudent: entries(`fullTimeStudent-${n}`) === true,
+        permanentlyDisabled: entries(`permanentlyDisabled-${n}`) === true,
+        providedOverHalfOwnSupport: unit.dependents.find(d => d.id === id)?.providedOverHalfOwnSupport,
+      },
+      filerAges,
+    );
+    for (const [key, value] of Object.entries(credits)) assumed.set(`${key}-${n}`, value);
+  }
+  return name => (defaults.has(name) ? (assumed.get(name) ?? entries(name)) : entries(name));
+}
+
 /** The accepted household as the form's controls hold it. */
 export function savedEntries({ home, filingUnit: unit }: UsScenario) {
   const saved: Record<string, Entry> = { home, filing: unit.filingStatus };
@@ -142,7 +171,7 @@ function dependentRow(row: HTMLElement, n: number) {
     <p class="us-note" id="us-counts-${n}"></p>
     <details><summary>Credits and other details</summary>
       <div class="lbl-row">May count for <button type="button" class="info" aria-label="About the credits for child ${n}"
-        data-tip="We tick these from the age and who they are. Whether you get the credit also depends on your income. Untick one that doesn’t apply, for example if the other parent claims this child.">i</button></div>
+        data-tip="Default answers follow the age of your own child with an eligible SSN who is not permanently disabled and lived with you over half the year or was born this year. We assume residence since birth. For other cases, check each credit that applies. If you change a box, we keep your answer.">i</button></div>
       ${checks(creditFacts)}
       ${numberField(`months-${n}`, "Months they lived with you", maximumMonths)}
       ${checks(otherFacts)}</details>`;

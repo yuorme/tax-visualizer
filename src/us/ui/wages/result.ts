@@ -9,6 +9,7 @@ import { fewTotals, taxTypes, usd, whyNone } from "../regions/chart.ts";
 import { assumedAnswer, baseOf, labelOf, needOf, plain, plainNames } from "../topics/cards.ts";
 import type { HalfBenefits } from "../topics/editor.ts";
 import type { TopicEstimate } from "../topics/estimate.ts";
+import { usesChildDefaults } from "./credits.ts";
 import type { WageEstimate } from "./estimate.ts";
 
 const quantity = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
@@ -362,17 +363,20 @@ export function showAssumed(
   }
   const { list: typical, zero } = typicalAmounts(results, nameOf);
 
-  const people = scenario.filingUnit.dependents.flatMap((child, i): Assumed[] =>
-    defaults.has(`childTaxCreditQualifyingChild-${i + 1}`) && child.childTaxCreditQualifyingChild
-      ? [
-          {
-            id: `us-childTaxCreditQualifyingChild-${i + 1}`,
-            label: `Child ${i + 1} may count for the child tax credit`,
-            value: "Yes",
-          },
-        ]
-      : [],
-  );
+  const people = scenario.filingUnit.dependents.flatMap((child, i): Assumed[] => {
+    if (!usesChildDefaults(child)) return [];
+    const answers: Assumed[] = [];
+    for (const [key, credit] of [
+      ["childTaxCreditQualifyingChild", "child tax credit"],
+      ["otherDependentCreditEligible", "other dependent credit"],
+      ["eitcQualifyingChild", "earned income credit"],
+    ] as const) {
+      const name = `${key}-${i + 1}`;
+      if (defaults.has(name))
+        answers.push({ id: `us-${name}`, label: `Child ${i + 1} · ${credit}`, value: child[key] ? "Yes" : "No" });
+    }
+    return answers;
+  });
   group("Every state", [...typical, ...people]);
   together(element("p", "$0:", "us-note"), zero, "$0");
   root.hidden = !count;
