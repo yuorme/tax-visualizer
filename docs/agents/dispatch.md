@@ -15,7 +15,9 @@ the benchmark version changes or our results disagree with it.
 
 Run `quota-router plan --role <role> [--exclude <id>]... --json` with exact IDs from the active table.
 Outside the repo pass `--project ~/.quota-router.toml`. Let the table’s tiers decide fallback order.
-Until it has tiers, take first-pass exclusions from its comment. Retry without those exclusions only if
+Until tiers exist, on the first pass exclude every candidate for this role whose provider the active table marks
+as last resort. Pass `--exclude` once per distinct model ID, exactly as listed. If in doubt, pause and ask the owner.
+Retry without those exclusions only if
 the first pass returns no `run` and the work cannot wait. Keep role, review and usage restrictions on both
 passes. Dispatch only on an eligible `run`. Wait for approval before substituting a model and replan.
 
@@ -35,6 +37,12 @@ Run `quota-router log-job start --provider P --model M --role R`. Record the ID,
 reads in the dispatch log.
 Close completed, failed and cancelled jobs with `quota-router log-job end <id>`. Add `--tokens N` only for
 this job’s known increment.
+
+## Launching Claude Code from Codex
+
+In the agent’s assigned worktree, run `claude -p --agent <role> --model <cli-id> --effort <level>` with the brief
+on stdin. Use the active table’s CLI model ID and the planned effort. If the harness cannot honor the plan,
+treat that route as unavailable and follow [Planning and waits](#planning-and-waits).
 
 ## Launching Codex
 
