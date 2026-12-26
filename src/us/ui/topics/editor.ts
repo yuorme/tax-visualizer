@@ -34,6 +34,7 @@ import { type DcCare, type DcCareText, dcCareChildren, dcCareText, renderDcCareF
 import type { FederalTopicLimits, TopicEstimate } from "./estimate.ts";
 import {
   applyTopicPending,
+  clearStaleAnswers,
   FieldError,
   fieldsFor,
   pitCgEdits,
@@ -692,19 +693,8 @@ export function topicEditor(
     }
     lastYear = s.year;
     if (estimate) {
-      let repaired = false;
-      if (estimate.clearStaleMeCare && s.filingUnit.meCareProviderExpenses) {
-        delete s.filingUnit.meCareProviderExpenses;
-        repaired = true;
-      }
-      if (estimate.clearStaleNhDp8 && (s.nhHomesteadRelief || s.homeOverrides?.nhHomesteadRelief)) {
-        delete s.nhHomesteadRelief;
-        delete s.homeOverrides?.nhHomesteadRelief;
-        if (s.homeOverrides && Object.keys(s.homeOverrides).length === 2) delete s.homeOverrides;
-        repaired = true;
-      }
       // Commit the repaired link after the current worker reply finishes rendering.
-      if (repaired) queueMicrotask(update);
+      if (clearStaleAnswers(s, estimate)) queueMicrotask(update);
       okRelief = estimate.okRelief;
       meCare = estimate.meCare;
       nhDp8 = estimate.nhDp8;

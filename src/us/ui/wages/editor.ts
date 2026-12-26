@@ -698,6 +698,12 @@ export function wageEditor(
           roster,
           edited?.id,
         );
+        // A pause can preview a valid amount, but only leaving the box or pressing Enter can discard answers.
+        if (trying && change) {
+          unwritten = undefined;
+          unfinished = true;
+          return;
+        }
         if (change) offerUndo(change.snapshot, change.message);
         else if (anyJoining() || unwritten.hash !== finished.hash) cleared.remove();
       }

@@ -342,6 +342,53 @@ async function checkChoice(t, id, value, name, edit = el => el.selectOption(valu
 }
 
 const cases = {
+  async "round two: resetting either New Mexico care amount names and restores both"(t) {
+    await t.open(newMexico, on("Dependent care"));
+    await t.reload();
+    for (const id of ["nmDays-1-1", "nmFee-1-1"]) {
+      await checkChoice(t, id, "", "NM signed days and daily fees", async el => {
+        await t.page
+          .locator(".us-topic-row", { has: el })
+          .getByRole("button", { name: /^Reset/ })
+          .click();
+      });
+    }
+  },
+  async "round two: a pause while retyping a pension never drops the Indiana portion"(t) {
+    const retiree = adult(1, 70, 20000, { annualQualifyingPension: 20000, inPension: { military: 1200 } });
+    await t.open(household("US-IN", single, [retiree]), on("Retirement"));
+    const before = await t.draft();
+    const pension = t.box("annualQualifyingPension-1");
+    await pension.fill("2000");
+    await t.page.waitForTimeout(800);
+    assert.deepEqual(await t.draft(), before);
+    assert.equal(await t.page.locator("#us-cleared").count(), 0);
+    await pension.pressSequentially("0");
+    await pension.press("Tab");
+    await t.reload();
+    assert.deepEqual(await t.draft(), before);
+    assert.deepEqual((await t.saved()).filingUnit.adults[0].inPension, retiree.inPension);
+    await checkChoice(t, "annualQualifyingPension-1", "", "military", async el => {
+      await el.fill("2000");
+      await el.press("Enter");
+    });
+  },
+  async "round two: a typed zero waits for blur before clearing PA city income tax"(t) {
+    const home = "US-PA";
+    await t.open(
+      household(home, single, [adult(1, 35, 40000)], [], {
+        homeOverrides: { home, year: 2026, cityEffectivePercentOfGross: 2, paCityIncomeTaxPercentOfGross: 1 },
+      }),
+      on("Home"),
+    );
+    const before = await t.draft();
+    await checkChoice(t, "cityEffectivePercentOfGross", "", "PA city income tax", async el => {
+      await el.fill("0");
+      await t.page.waitForTimeout(800);
+      assert.deepEqual(await t.draft(), before);
+      await el.blur();
+    });
+  },
   async "page points: clearing inferred Michigan rental history restores previous rent with Undo"(t) {
     await t.open(household("US-MI", single, [adult(1, 70, 10000)], [], { tenure: "renter" }), on("Retirement"));
     await t.enter(t.box("miPreviousMonthlyRent"), "850");

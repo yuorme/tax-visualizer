@@ -99,8 +99,6 @@ const storedAs = new Map(
     nmPitRcIncome: "additionalHouseholdIncome",
     nmPensionBasis: "pensionBasis",
     nmAge: "custodialYearEndAges",
-    nmDays: "qualifyingCare",
-    nmFee: "qualifyingCare",
     neParent: "neParentOrLegalGuardian",
     neEnrolled: "neQualifyingCareProgram",
     dcSurvivor: "dcGovernmentSurvivorBenefits",

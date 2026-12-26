@@ -27,6 +27,27 @@ import type { Topic, TopicView } from "./view.ts";
 type Home = NonNullable<UsScenario["homeOverrides"]>;
 const convertedBill = new WeakMap<Home, number>();
 
+/** Repair obsolete records in older links after the calculator has checked them. */
+export function clearStaleAnswers(s: UsScenario, estimate: TopicEstimate) {
+  let repaired = false;
+  if (estimate.clearStaleMeCare && s.filingUnit.meCareProviderExpenses) {
+    delete s.filingUnit.meCareProviderExpenses;
+    repaired = true;
+  }
+  // The estimate already ignores an over-income owner's parcel. Keep it for the next pay edit.
+  if (
+    estimate.clearStaleNhDp8 &&
+    s.tenure === "renter" &&
+    (s.nhHomesteadRelief || s.homeOverrides?.nhHomesteadRelief)
+  ) {
+    delete s.nhHomesteadRelief;
+    delete s.homeOverrides?.nhHomesteadRelief;
+    if (s.homeOverrides && Object.keys(s.homeOverrides).length === 2) delete s.homeOverrides;
+    repaired = true;
+  }
+  return repaired;
+}
+
 /** Carry the pending conversion across the editor's trial and acceptance copies, never into a save. */
 export function continueBillSwitch(from: UsScenario, to: UsScenario) {
   const expected = from.homeOverrides && convertedBill.get(from.homeOverrides);

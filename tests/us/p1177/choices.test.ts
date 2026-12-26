@@ -1,11 +1,15 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { z } from "zod";
+import { household } from "../../../scripts/us/test-fixtures/ordinary-households.ts";
 import { changeHome, filingUnitSchema, parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
 import { jurisdictionSchema } from "../../../src/us/contracts/values.ts";
+import { loadYear } from "../../../src/us/data/load.ts";
 import { undoableChange } from "../../../src/us/ui/cleared.ts";
 import { removePeople, rosterOf } from "../../../src/us/ui/people.ts";
-import { applyTopicPending, FieldError, fieldsFor } from "../../../src/us/ui/topics/fields.ts";
+import { topicEstimate } from "../../../src/us/ui/topics/estimate.ts";
+import { applyTopicPending, clearStaleAnswers, FieldError, fieldsFor } from "../../../src/us/ui/topics/fields.ts";
 import { topicNames, viewSchema } from "../../../src/us/ui/topics/view.ts";
 import { acceptDraft } from "../../../src/us/ui/wages/draft.ts";
 import { readFilingUnit, savedEntries } from "../../../src/us/ui/wages/fields.ts";
@@ -58,6 +62,8 @@ const examples = new Map(
   }),
 );
 function answered(home: UsScenario["home"], tenure: UsScenario["tenure"]) {
+  const single = tenure === "renter" && ["US-AZ", "US-RI", "US-WV"].includes(home);
+  const alone = single && home === "US-AZ";
   const s = parseScenario({
     country: "US",
     year: 2026,
@@ -67,29 +73,39 @@ function answered(home: UsScenario["home"], tenure: UsScenario["tenure"]) {
     employment: "ordinary-covered-private-sector",
     household: { annualMiles: 0, annualTaxableSpending: 0 },
     filingUnit: {
-      filingStatus: "married-filing-jointly",
+      filingStatus: single ? "single" : "married-filing-jointly",
       eligibleForFilingStatus: true,
-      adults: [70, 60].map((age, i) => ({
+      adults: (single ? [70] : [70, 60]).map((age, i) => ({
         id: `adult-${i + 1}`,
         age,
         grossAnnualWages: 30000,
         eligibleSsn: true,
         annualQualifyingPension: 20000,
+        ...(["US-WI", "US-MD"].includes(home) && { legallyBlind: true }),
+        ...(home === "US-CT" && {
+          socialSecurityBenefits: { gross: 1000, taxable: 500, nontaxable: 500 },
+          railroadEquivalentBenefits: { gross: 1000, taxable: 500 },
+        }),
       })),
-      dependents: [5, 8].map((age, i) => ({
+      dependents: (alone ? [] : [5, home === "US-HI" ? 0 : 8]).map((age, i) => ({
         id: `dependent-${i + 1}`,
         age,
+        grossIncome: 100,
         relationship: "child",
         eligibleSsn: true,
         eitcQualifyingChild: true,
         childTaxCreditQualifyingChild: true,
         otherDependentCreditEligible: false,
-        monthsInHome: 12,
+        monthsInHome: single && home === "US-RI" ? 0 : 12,
         fullTimeStudent: false,
         permanentlyDisabled: false,
       })),
-      dependentCare: { persons: [{ personId: "dependent-1", ageAtCare: 5, netExpenses: 1000 }] },
-      ...(home === "US-NM" && { nmPitRc: { qualifyingCare: { "dependent-1": [{ days: 5, dailyFee: 8 }] } } }),
+      ...(!alone && { dependentCare: { persons: [{ personId: "dependent-1", ageAtCare: 5, netExpenses: 1000 }] } }),
+      ...(home === "US-NM" && {
+        nmPitRc: {
+          qualifyingCare: { "dependent-1": [{ days: 5, dailyFee: 8 }], "care-1": [{ days: 10, dailyFee: 0 }] },
+        },
+      }),
       ...(home === "US-MA" && { maForm1: { assessedSpouseCount: 2 } }),
     },
     ...(home === "US-OR" && { orWbfHours: { "adult-2": [30, 40] } }),
@@ -101,6 +117,7 @@ function answered(home: UsScenario["home"], tenure: UsScenario["tenure"]) {
           annualPropertyBill: 3000,
           ksPriorYearRefundReceived: true,
           ksPriorYearRefundAwarded: true,
+          ksHomestead: { svrQualification: "none" },
         },
       }),
   });
@@ -166,7 +183,15 @@ const descriptions = new Map(
 function disappeared(before: unknown, after: unknown, key = ""): string[] {
   if (before === undefined || ["year", "home", "mixedPensions"].includes(key)) return [];
   // Records indexed by person can lose a row while the rest of the record survives.
-  if (["qualifyingCare", "nmCoveredQuarters", "orWbfHours"].includes(key))
+  if (key === "qualifyingCare" && before && typeof before === "object") {
+    const remaining = after && typeof after === "object" ? after : {};
+    return Object.entries(before).some(([id, rows]) => rows.length > (Reflect.get(remaining, id)?.length ?? 0))
+      ? [key]
+      : [];
+  }
+  // The gross and split share one reset. A switch to worksheet mode also replaces this record.
+  if (key === "socialSecurityBenefits" && after === undefined) return [key];
+  if (["nmCoveredQuarters", "orWbfHours"].includes(key))
     return JSON.stringify(before) === JSON.stringify(after) ? [] : [key];
   if (
     after === undefined &&
@@ -186,20 +211,67 @@ function disappeared(before: unknown, after: unknown, key = ""): string[] {
   });
 }
 
+const controlName = (id: string) => id.replace(/(?:-\d+)+$/, "");
+
+// Collect literal field declarations even when no example exposes them. Resolve generated names
+// separately on fresh households, without using the edited scenarios, savedEntries or their filters.
+function definedControls() {
+  const ids = new Set<string>(["home", "filing"]);
+  const source = (part: string) =>
+    readFileSync(new URL(`../../../src/us/ui/${part}/fields.ts`, import.meta.url), "utf8");
+  const wages = source("wages");
+  const topics = source("topics");
+  for (const match of (wages + topics).matchAll(
+    /(?:\b(?:numberField|field|check|choice|numeric|shared|scoped|receipt|yesNo)\(|\bid:)\s*["'`]([\w-]+?)(?:-\$\{(?:n|i \+ 1)\})?["'`](?!\s*\+)/g,
+  )) {
+    const id = match[1];
+    if (!["premium-tier", "gallons", "meRegular", "nhDp8Rates"].includes(id)) ids.add(id);
+  }
+  for (const [, facts] of wages.matchAll(/const (?:creditFacts|otherFacts) = \{([^}]+)\}/g))
+    for (const [, key] of facts.matchAll(/(\w+):/g)) ids.add(key);
+  for (const home of jurisdictionSchema.options)
+    for (const tenure of ["owner", "renter"] as const) {
+      const s = household([25000], [70], [0, 5]);
+      s.home = home;
+      s.tenure = tenure;
+      s.filingUnit.adults[0].annualQualifyingPension = 10000;
+      for (const topic of topicNames)
+        for (const field of fieldsFor(topic, s, view, undefined, false, undefined, care, parcel))
+          if (field.set) ids.add(controlName(field.id));
+    }
+  return ids;
+}
+
 test("every parent choice names all discarded answers and Undo restores the saved JSON", { timeout: 30000 }, () => {
   const failures = new Set<string>();
   const covered = new Set<string>();
   let edits = 0;
   const choicesSeen = new Set<string>();
   const choicesChanged = new Set<string>();
+  const exercised = new Set<string>();
+  const data = loadYear(2026);
   for (const home of jurisdictionSchema.options)
     for (const tenure of ["owner", "renter"] as const) {
       const { before, own } = answered(home, tenure);
       const saved = JSON.stringify(before);
       function check(id: string, next: UsScenario) {
         edits++;
-        const question = id.replace(/-\d+$/, "");
-        const lost = disappeared(before, next).filter(k => k !== question && !own.get(id)?.includes(k));
+        const question = controlName(id);
+        exercised.add(question);
+        if (question === "wages" && (next.home === "US-NH" || next.home === "US-ME")) {
+          const estimate = topicEstimate({ scenario: next }, data, []);
+          const parcelBeforeReply = structuredClone(next.nhHomesteadRelief);
+          if (estimate.clearStaleNhDp8 && parcelBeforeReply) covered.add("wages inactive parcel");
+          clearStaleAnswers(next, estimate);
+          if (next.tenure === "owner") assert.deepEqual(next.nhHomesteadRelief, parcelBeforeReply);
+        }
+        const lost = disappeared(before, next).filter(
+          k =>
+            k !== question &&
+            !own.get(id)?.includes(k) &&
+            !(question.startsWith("socialSecurity") && k === "socialSecurityBenefits") &&
+            !(question === "socialSecurityNontaxable" && k === "nontaxable"),
+        );
         const change = undoableChange({ draft: { scenario: before, defaults: [] } }, next, undefined, id);
         if (!lost.length) {
           if (change && !/PropertyBill$/.test(id) && !["home", "filing", "tenure"].includes(id))
@@ -219,17 +291,19 @@ test("every parent choice names all discarded answers and Undo restores the save
         if (f.choices) choicesSeen.add(f.id);
         const choices = f.choices?.map(([v]) => v) ?? ["0", "2100"];
         for (const value of [...choices, ""]) {
-          if (value === f.entry || f.clearGroup || f.id.startsWith("socialSecurity")) continue;
+          if (value === f.entry) continue;
           let next = structuredClone(before);
           try {
-            applyTopicPending(topic, next, view, new Map([[f.id, value]]), false, undefined, care, parcel);
+            const reset = !value && f.clearGroup && !f.hideClear ? f.clearGroup : [f.id];
+            applyTopicPending(topic, next, view, new Map(reset.map(id => [id, value])), false, undefined, care, parcel);
             next = parseScenario(next);
           } catch (error) {
             // A refused combination never reaches a save. Every list must still have a successful edit.
             if (error instanceof FieldError || error instanceof z.ZodError) continue;
             throw error;
           }
-          if (f.choices && JSON.stringify(next) !== saved) choicesChanged.add(f.id);
+          if (JSON.stringify(next) === saved) continue;
+          if (f.choices) choicesChanged.add(f.id);
           check(f.id, next);
         }
       }
@@ -278,10 +352,17 @@ test("every parent choice names all discarded answers and Undo restores the save
     "nyPension nyDisabilityOverlap",
     "paTaxablePension paLocalTaxablePension",
     "months meCareProviderExpenses",
+    "nmDays qualifyingCare",
+    "nmFee qualifyingCare",
+    "wages inactive parcel",
     "filing caRenterEligible",
     "njPropertyPayments njTaxableRecovery",
   ])
     assert.ok(covered.has(pair), pair);
   assert.ok(edits > 10000);
+  assert.deepEqual(
+    [...definedControls()].filter(id => !exercised.has(id)),
+    [],
+  );
   assert.deepEqual([...failures], []);
 });
