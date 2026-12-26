@@ -17,6 +17,7 @@ import {
   planE2eShards,
   readE2eTimings,
   runE2eCommands,
+  runSpecProcess,
   topicContextsFor,
 } from "../scripts/e2e-shards.ts";
 import { shardNames } from "../scripts/test-shards.ts";
@@ -480,14 +481,14 @@ test("readE2eTimings validates positive numeric entries for measured specs", t =
   }
 });
 
-test("measureE2eTimings writes atomically on success and preserves previous timings on failure", t => {
+test("measureE2eTimings writes atomically on success and preserves previous timings on failure", async t => {
   const root = mkdtempSync(join(tmpdir(), "tax-e2e-measure-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const output = join(root, "timings.json");
   const previous = '{\n  "tests/us/old.mjs": 10\n}\n';
   writeFileSync(output, previous);
 
-  assert.throws(
+  await assert.rejects(
     () =>
       measureE2eTimings(["tests/us/a.mjs", "tests/us/fail.mjs"], {
         cwd: root,
@@ -502,7 +503,7 @@ test("measureE2eTimings writes atomically on success and preserves previous timi
   assert.deepEqual(readdirSync(root), ["timings.json"]);
 
   let clock = 0;
-  measureE2eTimings(["tests/us/b.mjs", "tests/us/a.mjs"], {
+  await measureE2eTimings(["tests/us/b.mjs", "tests/us/a.mjs"], {
     cwd: root,
     output,
     log: () => {},
@@ -531,7 +532,7 @@ test("all application scopes keep the original job assignments and command order
   }
 });
 
-test("browser jobs run through failures and list only failed commands with all arguments", () => {
+test("browser jobs run through failures and list only failed commands with all arguments", async () => {
   const commands = [
     ["tests/e2e/smoke.mjs", "--shard", "features"],
     ["tests/e2e/smoke.mjs", "--shard", "responsive"],
@@ -541,7 +542,7 @@ test("browser jobs run through failures and list only failed commands with all a
   ];
   const seen: string[][] = [];
   const log: string[] = [];
-  assert.throws(
+  await assert.rejects(
     () =>
       runE2eCommands(commands, {
         log: line => log.push(line),
@@ -561,11 +562,85 @@ test("browser jobs run through failures and list only failed commands with all a
   assert.ok(log.includes("spawn failed"));
   assert.deepEqual(
     log.filter(line => line !== "spawn failed"),
-    commands.map(command => `0.1s ${command.join(" ")}`),
+    commands.flatMap(command => [`Starting ${command.join(" ")}`, `0.1s ${command.join(" ")}`]),
   );
 });
 
 test("a bad scope cannot silently change the command inventory", () => {
   for (const scope of ["", "docs", "labeler", "unknown"])
     assert.throws(() => planBrowserJobs(scope), /Invalid browser scope/);
+});
+
+test("command timeouts use measured seconds per invocation and the remaining job budget", async () => {
+  const limits: number[] = [];
+  let elapsed = 0;
+  await runE2eCommands(
+    [["unknown.mjs"], [topicSpec, "375", "dark"], ["tests/e2e/smoke.mjs", "--shard", "desktop"], [topicSpec]],
+    {
+      jobMs: 1_000_000,
+      now: () => elapsed,
+      log: () => {},
+      runSpec: (_, __, limit) => {
+        limits.push(limit);
+        elapsed += 50_000;
+        return { status: 0 };
+      },
+    },
+  );
+  const topicSeconds = readE2eTimings().get(topicSpec);
+  assert.ok(topicSeconds);
+  assert.deepEqual(limits, [300_000, Math.round((topicSeconds * 3000) / 6), 875_700, 850_000]);
+});
+
+test("a timeout kills a stubborn command and its child and still runs the next command", async t => {
+  const cwd = mkdtempSync(join(tmpdir(), "tax-shard-timeout-"));
+  writeFileSync(
+    join(cwd, "hang.mjs"),
+    `
+    import { spawn } from "node:child_process";
+    import { writeFileSync } from "node:fs";
+    process.on("SIGTERM", () => writeFileSync("term", "received"));
+    writeFileSync("parent", String(process.pid));
+    spawn(process.execPath, ["child.mjs"], { detached: true });
+    setInterval(() => {}, 1000);
+  `,
+  );
+  writeFileSync(
+    join(cwd, "child.mjs"),
+    `
+    import { writeFileSync } from "node:fs";
+    process.on("SIGTERM", () => {});
+    writeFileSync("child", String(process.pid));
+    setInterval(() => {}, 1000);
+  `,
+  );
+  writeFileSync(join(cwd, "next.mjs"), 'import { writeFileSync } from "node:fs"; writeFileSync("next", "ran");');
+  const read = (name: string) => readFileSync(join(cwd, name), "utf8");
+  t.after(() => {
+    try {
+      for (const file of ["parent", "child"]) {
+        try {
+          process.kill(Number(read(file)), "SIGKILL");
+        } catch (error) {
+          if (!["ESRCH", "ENOENT"].includes((error as NodeJS.ErrnoException).code ?? "")) throw error;
+        }
+      }
+    } finally {
+      rmSync(cwd, { recursive: true, force: true });
+    }
+  });
+  await assert.rejects(
+    runE2eCommands([["hang.mjs", "first"], ["next.mjs"]], {
+      cwd,
+      log: () => {},
+      runSpec: (command, dir) => runSpecProcess(command, dir, 2000),
+    }),
+    { message: "Failing e2e specs:\nhang.mjs first (timed out)" },
+  );
+  assert.equal(read("term"), "received");
+  assert.equal(read("next"), "ran");
+  for (const file of ["parent", "child"]) {
+    const pid = Number(read(file));
+    assert.throws(() => process.kill(pid, 0), { code: "ESRCH" });
+  }
 });
