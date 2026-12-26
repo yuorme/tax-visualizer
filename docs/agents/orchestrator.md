@@ -70,13 +70,12 @@ Reading results:
   Keep the PR's validation path. Defer or drop unrelated Markdown nits. In the first fix brief require a separate
   merge of `origin/<base>` first if behind. In round two check conflict resolutions and intervening base changes to
   relied-on files, inputs or outputs, then diff from that merge or, without one, the last reviewed head.
-- **Pre-launch US (until #640).** For [US pull requests](reviewer.md#pre-launch-us-until-640), merge once no
-  blocking finding remains. Before closing or downgrading an issue for size, verify reachable inputs, missing
-  UI facts and combined annual impact in code. File should-fix findings in one follow-up issue per pull request and
-  jurisdiction, and assign it to a milestone. File the verdict's minor findings above $2 in one issue per pull
-  request, in milestone "19 · Minor Errors (backlog)" with the `backlog` label. Limit each pull request to two
-  review rounds. If a wrong value above $15 remains after round two, have it fixed and verify the delta.
-  Include only blockers in fix rounds; file other findings.
+- **Until #640.** For [US-only PRs](reviewer.md#pre-launch-us-until-640), merge when unblocked. Check reachable
+  inputs, missing facts and combined annual error before closing or downgrading. Allow 0.1% of ordinary household income
+  ($15 floor). Rare cases never block or get new questions. Fix only blockers in two rounds, then fix and verify
+  any remaining excess error. File should-fixes by PR and jurisdiction with a milestone, and minor findings above
+  $2 by PR in "19 · Minor Errors (backlog)" with `backlog`. Merge unblocked US layout PRs after review and green CI.
+  Follow [human-merge rules](../../AGENTS.md#merging) for labelled issues and process changes.
 - Stop fixing if a fix adds a blocking wrong result absent on `main` or a second fix fails on the same field.
   Rebuild the sound part as a smaller PR on `main` or get a [written design](../retros/milestone-12-part-5.md) first.
 - Plan `checker` (Astra low, Sol medium, Gemini Helium medium, never Claude Haiku) for delta checks and tests.
