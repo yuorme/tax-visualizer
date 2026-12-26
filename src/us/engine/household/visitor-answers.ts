@@ -11,7 +11,7 @@ import type { HouseholdJurisdictionResult } from "../household.ts";
 import { byStatus, section24Dependent } from "../state/credits/shared.ts";
 import { roundProduct } from "../state/federal-deduction/rounding.ts";
 import { paRetirementCompensation } from "../state/local-income.ts";
-import { missingNyDisability, missingNyPayments } from "../state/northeast.ts";
+import { missingNyDisability, missingNyPayments, riLandEquivalent } from "../state/northeast.ts";
 import { ordinaryArkansasClaim } from "../state/schedules/arkansas.ts";
 import { decimalSum, totalIncomeWages } from "../wage-arithmetic.ts";
 import {
@@ -905,6 +905,19 @@ export function answerVisitorGaps(
         unit("laOtherFamilyIncome", 0, "Louisiana other gross family income (USD)", "$0", "Retirement");
         break;
       case "ohPriorDistributionRecipient":
+      case "ohPriorRetirementRecipient": {
+        const retirement = path === "ohPriorRetirementRecipient";
+        const claim = retirement ? "ohPriorLumpSumRetirementCredit" : "ohPriorLumpSumDistributionCredit";
+        const kind = retirement ? "retirement" : "distribution";
+        if (u[claim] === undefined)
+          unit(claim, false, `Prior Ohio lump sum ${kind} credit`, "No past claim", "Retirement");
+        else if (u[claim] && u.adults.length === 2 && !u.adults.some(a => a[path])) {
+          const older = u.adults[1].age > u.adults[0].age ? 1 : 0;
+          u.adults = u.adults.map((a, i) => (i === older ? { ...a, [path]: true } : a));
+          add(path, `Prior Ohio ${kind} credit recipient`, `Earner ${older + 1}`, "Retirement");
+        }
+        break;
+      }
       case "ohPriorLumpSumDistributionCredit":
         unit(
           "ohPriorLumpSumDistributionCredit",
@@ -966,13 +979,18 @@ export function answerVisitorGaps(
           add("", "Kansas property tax freeze history", "No qualifying base year");
         }
         if (!j.seniorLaunchParcel) {
+          const gross = decimalSum(bill, j.propertyReliefAlreadyIncluded ? (k.refundAdvance ?? 0) : 0);
           if (k.eligibleGeneralPropertyTax === undefined) {
-            k.eligibleGeneralPropertyTax = bill + (j.propertyReliefAlreadyIncluded ? (k.refundAdvance ?? 0) : 0);
+            k.eligibleGeneralPropertyTax = gross;
             local("eligibleGeneralPropertyTax", "Kansas general property tax (USD)", "Full bill before advances");
           }
           if (k.timelyPaidTax === undefined) {
-            k.timelyPaidTax = k.eligibleGeneralPropertyTax;
-            add("", "Kansas late property tax payments", "Paid on time");
+            k.timelyPaidTax = Math.min(gross, k.eligibleGeneralPropertyTax);
+            add(
+              "",
+              "Kansas late property tax payments",
+              k.timelyPaidTax === k.eligibleGeneralPropertyTax ? "Paid on time" : `${dollars(gross)} paid on time`,
+            );
           }
         }
         if (k.federalEitcReceived === undefined) unit(...homeAnswers.ksFederalEitcReceived);
@@ -1059,6 +1077,27 @@ export function answerVisitorGaps(
       case "riAdditionalIncome":
         unit("riAdditionalIncome", 0, "Other RI-1040H household income (USD)");
         break;
+      case "riPartialMonthMember":
+        unit("riPartialMonthMember", false, "RI-1040H dependent at home for less than a month", "No");
+        break;
+      case "riEligibleTax": {
+        const tax = j.annualOwnerTax;
+        const rules = data.housingCredits;
+        const rule = rules.status === "available" && rules.programs.find(p => p.id === "ri-elderly-disabled-property");
+        if (!rule || !owner || !u.riEligibleTax || tax.status !== "available" || tax.origin !== "Default") break;
+        // An entered line 2 sets a minimum for the bill, excluding the rented-land equivalent.
+        const minimum = decimalSum(u.riEligibleTax, -riLandEquivalent(u, rule.params));
+        if (minimum <= tax.value) break;
+        const effective = `${dollars(minimum)} from RI-1040H line 2 less the land rent equivalent`;
+        inputs.annualOwnerTax = {
+          ...tax,
+          value: minimum,
+          evidence: { ...tax.evidence, estimated: true, derivation: effective },
+        };
+        inputs.propertyReliefAlreadyIncluded = true;
+        local("annualPropertyBill", "Actual annual property tax bill (USD)", effective);
+        break;
+      }
       case "riAdditionalMember":
         unit("riAdditionalMember", false, "Other RI-1040H household members", "No");
         break;

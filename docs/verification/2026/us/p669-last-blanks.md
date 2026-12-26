@@ -62,6 +62,16 @@ remain available to the filed calculation. For the dollar checks below, hold eac
   payment once before validation. $333.335 becomes $333.34 and $422.224 becomes $422.22. For a joint
   [disability claim](p1170.md), assume the older applicant. At ages 17 and 40 with zero income and
   $12,000 rent, min(20% × $12,000, $1,000) = $1,000. Naming the 17-year-old gives zero.
+- **Rhode Island.** [RI-1040H lines 1f and 2](p859.md) count a partial-month resident when confirmed.
+  For a dependent with zero whole months assume no stay. At $15,000 wages and $6,000 rent,
+  20% × $6,000 less 6% × $15,000 = $300. With a short stay the rate falls to 5%, giving $450.
+  A $15,200 line 2 with $1,000 land rent establishes a minimum owner payment of $15,200 − $200 =
+  $15,000. Use this if the typical bill is too low. $15,200 − $900 exceeds the $715 credit cap.
+  An entered bill, even zero, cannot be replaced to reconcile contradictory entries.
+- **Kansas.** [K-40PT line 11](p1008-ks-parcel.md) limits the timely payment to the paid bill
+  before advances and the general assessment. At age 66 with $25,968 wages and no other receipts,
+  75% × min($2,002, $3,000) = $1,501.50 rounds to $1,502. With zero timely payment K-40H wins
+  at 10% × $700 = $70.
 - **Louisiana.** [Schedule E 49E and R.S. 47:59.1](p849.md) limit home adaptations by family income.
   With two $25,000 wages, $5,000 of certified work and no additional receipts, tax rounds to
   3% × ($50,000 − $25,676 − $5,000) = $580. An extra dollar ends eligibility and raises tax to $730.
@@ -78,6 +88,9 @@ remain available to the filed calculation. For the dollar checks below, hold eac
   $0, or $25 if entered. A current election with no prior distribution claim leaves the $50 annual senior
   credit at 65. At 50 with $60,000 wages and $20,000 pension, use the full taxable pension unless specified.
   $20,000 ÷ 33.1 is between $501 and $1,500. Round($25 × 33.1) = $828.
+  On joint returns assume the older spouse made a reported prior election if no recipient was named.
+  With $60,000 wages and two $15,000 pensions, repeating a distribution election at 66 gives $0 on
+  line 5. Naming the 65-year-old as prior recipient allows the older spouse $50 × 19.2 = $960.
   [Schedule of Credits, Tables 1 and 2](../sources/p870-oh-lump.txt) · [Prior claims](p664-oh.md)
 - **Mixed pensions.** Retain the mixed selection and disclose [ordinary private treatment](p1227-answers.md)
   of the unallocated amount only if the existing classification bounds leave a gap. At age 40 with no

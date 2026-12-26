@@ -340,6 +340,7 @@ export function withUsualAnswers(
     const claims = seniorAnswers(scenario, data, result, visitorQuantities);
     if (
       (usedHome || parcel) &&
+      !result.inputs.visitorDefaults?.has("riEligibleTax") &&
       result.inputs.annualOwnerTax.status === "available" &&
       result.inputs.annualOwnerTax.origin === "Default"
     ) {

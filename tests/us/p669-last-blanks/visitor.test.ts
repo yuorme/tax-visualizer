@@ -331,3 +331,67 @@ test("LA applies the adaptation limit to family receipts, including an entered d
   s.filingUnit.laOtherFamilyIncome = 1;
   assert.equal(price(s).stateTax, g.LA.over);
 });
+
+test("RI counts a resident for part of a month only when reported", () => {
+  const s = caseFor("US-RI", [15000], []);
+  s.filingUnit.adults[0].age = 70;
+  s.filingUnit.dependents = [child(89, { relationship: "other", monthsInHome: 0 })];
+  s.household.monthlyQualifyingRent = 500;
+  const p = price(s);
+  assert.ok(p.answers.some(a => a.control === "riPartialMonthMember"));
+  assert.equal(p.credit("ri-elderly-disabled-property"), g.RI.alone);
+  s.filingUnit.riPartialMonthMember = true;
+  assert.equal(price(s).credit("ri-elderly-disabled-property"), g.RI.shared);
+});
+test("RI line 2 above the typical property bill raises only the missing payment", () => {
+  const s = household("US-CT", { tenure: "owner", wages: [15000] });
+  s.filingUnit.adults[0].age = 70;
+  s.filingUnit.riEligibleTax = 15200;
+  s.filingUnit.riLandRent = 1000;
+  const p = price(s, "US-RI");
+  const bill = p.result.display?.annualOwnerTax;
+  assert.equal(bill?.status, "available");
+  assert.equal(bill.value, g.RI.bill);
+  assert.ok(p.has(/property tax bill/));
+  assert.equal(p.credit("ri-elderly-disabled-property"), g.RI.credit);
+  s.home = "US-RI";
+  s.homeOverrides = { year: 2026, home: s.home, annualPropertyBill: 0, propertyReliefAlreadyIncluded: true };
+  assert.equal(run(s).results[0].tax.status, "incomplete");
+});
+
+test("OH prior distributions belong to the older spouse unless the recipient is named", () => {
+  const s = caseFor("US-OH", [60000, 0], []);
+  const u = s.filingUnit;
+  for (const [i, a] of u.adults.entries()) {
+    a.age = 65 + i;
+    a.annualQualifyingPension = 15000;
+    a.ohRetirementIncome = 15000;
+  }
+  u.adults[1].ohLumpSum = "both";
+  u.ohPriorLumpSumRetirementCredit = true;
+  u.ohPriorLumpSumDistributionCredit = true;
+  u.ohAnnualLumpSumCarryforward = 0;
+  const p = price(s);
+  for (const control of ["ohPriorDistributionRecipient", "ohPriorRetirementRecipient"])
+    assert.equal(p.answers.find(a => a.control === control)?.effective, "Earner 2");
+  assert.equal(p.credit("oh-senior"), g.OH.repeat);
+  u.adults[0].ohPriorDistributionRecipient = true;
+  assert.equal(price(s).credit("oh-senior"), g.OH.first);
+});
+
+test("KS timely tax cannot exceed the payment even with a larger assessment", () => {
+  const s = household("US-KS", {
+    wages: [25968],
+    tenure: "owner",
+    entries: { homeValue: 200000 },
+    overrides: { annualPropertyBill: 2002, ksHomestead: { eligibleGeneralPropertyTax: 3000 } },
+  });
+  s.filingUnit.adults[0].age = 66;
+  const p = price(s);
+  assert.equal(p.credit("ks-safesr-deferred"), g.KS.timely);
+  assert.ok(p.answers.some(a => a.effective === "$2,002 paid on time"));
+  const claim = s.homeOverrides?.ksHomestead;
+  assert.ok(claim);
+  claim.timelyPaidTax = 0;
+  assert.equal(price(s).credit("ks-homestead-deferred"), g.KS.none);
+});
