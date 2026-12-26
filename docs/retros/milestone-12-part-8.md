@@ -31,12 +31,13 @@ slowest. Part 7's figure and the slowest job by median were not collected again,
 
 ## What changed for a visitor
 
-| Launch comparisons without a total, of 1,530 | Count |
+| Launch comparisons without a total, of 1,500 outside DC | Count |
 | --- | --- |
-| Morning of December 25 | 541 |
-| After #1164 | 463 |
-| After #1229 | 286, counting DC's 30 |
-| #1233, not merged yet | 30, only DC |
+| Before #1229 | 447 |
+| After #1229 | 256 |
+| #1233, not merged yet | 0 |
+
+Before that, #1164 took the count from 541 to 463 of 1,530, DC included, by its own measure.
 
 A retired couple with a $30,000 pension and a California home went from 2 totals to 47. A couple earning $100,000 with
 children of 4 and 8 had been shown $4,400 too much tax in Texas and $5,382 too much in California (#1230). The Canadian
