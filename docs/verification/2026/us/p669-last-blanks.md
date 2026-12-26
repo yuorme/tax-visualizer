@@ -98,7 +98,8 @@ remain available to the filed calculation. For the dollar checks below, hold eac
   [GA and NC](p843.md), [IN](p672-seniors.md), [MD](p856.md), [NY](p858.md), [RI](p859.md) and
   [VA and WV](p857.md). No military, disability, railroad or age exclusion applies.
   [DE](p856.md) subtracts $2,000 before age 60, giving $68,000. [SC](p843.md) subtracts $3,000 before
-  age 65, giving $67,000. [PA](p858.md) excludes the $10,000 qualified distribution, leaving $60,000.
+  age 65, giving $67,000. [CT](p859.md) at $70,000 is below the $75,000 phaseout, so subtract
+  100% × $10,000 for $60,000. [PA](p858.md) excludes the $10,000 qualified distribution, leaving $60,000.
 
 ## Replay
 

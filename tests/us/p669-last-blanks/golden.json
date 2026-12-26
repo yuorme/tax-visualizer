@@ -15,6 +15,7 @@
   "NJ": { "bill": 5000, "remainingPayment": 0, "seniorPayment": 850 },
   "OH": { "noCarry": 0, "carry": 25, "senior": 50, "election": 828, "repeat": 0, "first": 960 },
   "pension": {
+    "CT": 60000,
     "DE": 68000,
     "GA": 70000,
     "IN": 70000,
