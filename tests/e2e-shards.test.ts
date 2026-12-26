@@ -13,8 +13,10 @@ import {
   discoverCountryLinkFiles,
   e2eFeatureShardNames,
   measureE2eTimings,
+  planBrowserJobs,
   planE2eShards,
   readE2eTimings,
+  runE2eCommands,
   topicContextsFor,
 } from "../scripts/e2e-shards.ts";
 import { shardNames } from "../scripts/test-shards.ts";
@@ -101,7 +103,7 @@ const stepCounts = new Map([
   ["check", 6],
   ["deploy", 4],
   ...shardNames.map(id => [id, 4] as const),
-  ...browserJobs.map(id => [id, 10] as const),
+  ...browserJobs.map(id => [id, 8] as const),
 ]);
 
 function matrixRows(matrix: Record<string, string[] | Env[]>) {
@@ -141,8 +143,9 @@ function command(run: string, id: string, matrix: Env, ...layers: (Env | undefin
 }
 
 const countryStep = {
-  if: "startsWith(github.job, 'e2e-features-')",
-  run: 'npm run e2e:country-links -- "$GITHUB_JOB"',
+  run: 'npm run e2e:country-links -- "$GITHUB_JOB" "$TEST_SCOPE"',
+  // biome-ignore lint/suspicious/noTemplateCurlyInString: GitHub Actions expression.
+  env: { TEST_SCOPE: "${{ needs.scope.outputs.validation_scope }}" },
 };
 
 const scripts: Record<string, string> = JSON.parse(
@@ -194,9 +197,8 @@ function resolveNpm(run: string, npmScripts: typeof scripts) {
 
 function assertWorkflow({ jobs, env }: typeof workflow, npmScripts = scripts, workflowFiles = workflows) {
   assert.deepEqual(workflowFiles, ["ci.yml", "needs-human.yml"], "review new launch paths in the workflow inventory");
-  const plan = planE2eShards();
   const expected = expectedCommands(discoverCountryLinkFiles());
-  const invocations: { shard: (typeof plan)[number]; condition: string }[] = [];
+  const invocations: { id: string; condition: string }[] = [];
   for (const [id, job] of Object.entries(jobs)) {
     assert.ok(job.steps, `${id} uses an undeclared reusable workflow`);
     const steps: Step[] = [];
@@ -207,38 +209,52 @@ function assertWorkflow({ jobs, env }: typeof workflow, npmScripts = scripts, wo
           continue;
         }
         assert.ok(step.run, id);
-        const run = command(step.run, id, matrix, env, job.env, step.env);
+        const run = command(step.run, id, matrix, env, job.env, step.env).replaceAll(
+          countryStep.env.TEST_SCOPE,
+          "shared",
+        );
         const resolved = resolveNpm(run, npmScripts);
+        assert.ok(!resolved.includes("tests/e2e/smoke.mjs"), `${id} unexpected smoke command: ${run}`);
         if (!/e2e:country-links|e2e-shards\.ts/.test(run) && !resolved.includes("e2e-shards.ts")) continue;
         steps.push(step);
         assert.deepEqual(step, countryStep, `${id} unexpected command: ${run}`);
-        if (!id.startsWith("e2e-features-")) continue;
-        assert.equal(run, `npm run e2e:country-links -- "${id}"`, id);
-        const launcher = /^node scripts\/e2e-shards\.ts "([^"]+)"$/.exec(resolved);
-        assert.ok(launcher, `unexpected shard launcher: ${resolved}`);
-        const shard = plan.find(shard => shard.name === launcher[1]);
-        assert.ok(shard, `unexpected feature job ${id}`);
-        assert.equal(job.if, "needs.scope.outputs.scope != 'docs'", id);
-        invocations.push({ shard, condition: job.if });
+        assert.equal(run, `npm run e2e:country-links -- "${id}" "shared"`, id);
+        assert.equal(resolved, `node scripts/e2e-shards.ts "${id}" "shared"`, id);
+        assert.ok(browserJobs.includes(id), `unexpected browser job ${id}`);
+        assert.equal(
+          job.if,
+          id.startsWith("e2e-features-")
+            ? "needs.scope.outputs.scope != 'docs'"
+            : "needs.scope.outputs.scope == 'ca' || needs.scope.outputs.scope == 'shared'",
+          id,
+        );
+        invocations.push({ id, condition: job.if });
       }
     }
     assert.equal(job.steps.length, stepCounts.get(id), `${id} undeclared job or steps`);
     if (browserJobs.includes(id)) {
-      assert.deepEqual(steps, [countryStep], `${id} must have exactly one guarded country-link command`);
+      assert.deepEqual(steps, [countryStep], `${id} must have exactly one browser launcher`);
       assert.equal(job.strategy?.matrix, undefined, `${id} must run as a single job`);
     }
   }
   assert.deepEqual(Object.keys(jobs).sort(), [...stepCounts.keys()].sort());
   for (const scope of ["docs", "ca", "us", "shared"]) {
-    const active: typeof plan = invocations
+    const active = invocations
       .filter(({ condition }) => vm.runInNewContext(condition, { needs: { scope: { outputs: { scope } } } }))
-      .map(({ shard }) => shard);
+      .map(({ id }) => id)
+      .sort();
+    const full = scope === "ca" || scope === "shared";
+    assert.deepEqual(active, scope === "docs" ? [] : (full ? browserJobs : e2eFeatureShardNames).toSorted(), scope);
+    const plan = scope === "docs" ? [] : planBrowserJobs(scope);
+    assert.deepEqual(plan.map(job => job.name).sort(), active, scope);
+    const smoke = full
+      ? ["features", "desktop", "responsive"].map(name => ["tests/e2e/smoke.mjs", "--shard", name])
+      : [];
     assert.deepEqual(
-      active.map(shard => shard.name).sort(),
-      scope === "docs" ? [] : e2eFeatureShardNames.toSorted(),
+      plan.flatMap(shard => shard.commands).sort(),
+      scope === "docs" ? [] : [...expected, ...smoke].sort(),
       scope,
     );
-    assert.deepEqual(active.flatMap(shard => shard.commands).sort(), scope === "docs" ? [] : expected, scope);
   }
 }
 
@@ -441,15 +457,12 @@ test("an untimed spec gets the mean measured duration", () => {
 
 test("readE2eTimings validates positive numeric entries for measured specs", t => {
   const timings = readE2eTimings();
-  for (const spec of countryLinkSpecs) {
-    assert.ok(timings.has(spec), `Missing timing for ${spec}. Run npm run e2e:country-links -- timings`);
-  }
-  for (const [spec, seconds] of timings) {
-    assert.ok(Number.isFinite(seconds) && seconds > 0, `invalid timing for ${spec}`);
-    assert.ok(
-      countryLinkSpecs.some(path => path === spec),
-      `unknown spec: ${spec}`,
-    );
+  const expected = expectedCommands(countryLinkSpecs)
+    .map(command => command.join(" "))
+    .sort();
+  assert.deepEqual([...timings.keys()].sort(), expected, "Run npm run e2e:country-links -- timings");
+  for (const [command, seconds] of timings) {
+    assert.ok(Number.isFinite(seconds) && seconds > 0, `invalid timing for ${command}`);
   }
   const root = mkdtempSync(join(tmpdir(), "tax-e2e-timings-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
@@ -478,7 +491,7 @@ test("measureE2eTimings writes atomically on success and preserves previous timi
         output,
         log: () => {},
         now: () => 0,
-        runSpec: spec => ({ status: spec.includes("fail") ? 1 : 0, error: undefined }),
+        runSpec: ([spec]) => ({ status: spec.includes("fail") ? 1 : 0, error: undefined }),
       }),
     /Timings not written\. Failing e2e specs:\ntests\/us\/fail\.mjs/,
   );
@@ -498,4 +511,72 @@ test("measureE2eTimings writes atomically on success and preserves previous timi
     "tests/us/b.mjs": 1,
   });
   assert.deepEqual(readdirSync(root), ["timings.json"]);
+});
+
+test("topic timings use the actual width and theme in both refresh and scheduling", t => {
+  const root = mkdtempSync(join(tmpdir(), "tax-e2e-contexts-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const output = join(root, "timings.json");
+  let clock = 0;
+  measureE2eTimings([topicSpec], {
+    output,
+    log: () => {},
+    now: () => clock,
+    runSpec: ([, width, theme]) => {
+      clock += width === "430" && theme === "dark" ? 9000 : 1000;
+      return { status: 0 };
+    },
+  });
+  const timings = readE2eTimings(output);
+  assert.deepEqual(
+    [...timings.keys()].sort(),
+    expectedCommands([topicSpec])
+      .map(command => command.join(" "))
+      .sort(),
+  );
+  const plan = planE2eShards([topicSpec], timings, ["first", "second"]);
+  assert.deepEqual(plan[0].commands, [[topicSpec, "430", "dark"]]);
+  assert.deepEqual(
+    plan.map(job => job.estimatedSeconds),
+    [9, 5],
+  );
+});
+
+test("browser jobs run through failures and list only failed commands with all arguments", () => {
+  const commands = [
+    ["tests/e2e/smoke.mjs", "--shard", "features"],
+    ["tests/e2e/smoke.mjs", "--shard", "responsive"],
+    [topicSpec, "375", "dark"],
+    ["missing.mjs"],
+    ["last.mjs"],
+  ];
+  const seen: string[][] = [];
+  const log: string[] = [];
+  assert.throws(
+    () =>
+      runE2eCommands(commands, {
+        log: line => log.push(line),
+        now: () => 0,
+        runSpec: command => {
+          seen.push(command);
+          if (command[0] === "missing.mjs") return { error: new Error("spawn failed"), status: null };
+          return { status: command[0] === topicSpec ? null : command[2] === "features" ? 2 : 0 };
+        },
+      }),
+    {
+      message:
+        "Failing e2e specs:\ntests/e2e/smoke.mjs --shard features\ntests/us/p9c/edit-topics.mjs 375 dark\nmissing.mjs",
+    },
+  );
+  assert.deepEqual(seen, commands);
+  assert.ok(log.includes("spawn failed"));
+  assert.deepEqual(
+    log.filter(line => line !== "spawn failed"),
+    commands.map(command => `0.1s ${command.join(" ")}`),
+  );
+});
+
+test("a bad scope cannot silently change the command inventory", () => {
+  for (const scope of ["", "docs", "labeler", "unknown"])
+    assert.throws(() => planBrowserJobs(scope), /Invalid browser scope/);
 });

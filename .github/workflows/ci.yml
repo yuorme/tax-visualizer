@@ -173,13 +173,10 @@ jobs:
           key: playwright-shell-${{ steps.playwright.outputs.image }}-${{ steps.playwright.outputs.version }}
       - if: steps.browser-cache.outputs.cache-hit != 'true'
         run: npx playwright install --with-deps --only-shell chromium
-      - if: startsWith(github.job, 'e2e-features-')
-        run: npm run e2e:country-links -- "$GITHUB_JOB"
-      # The short features shard shares the responsive job, which keeps a full run within the 20-job limit.
-      - if: github.job == 'e2e-responsive'
-        run: npm run e2e -- --shard features
-      - if: env.E2E_SHARD && needs.scope.outputs.scope != 'us'
-        run: npm run e2e -- --shard "$E2E_SHARD"
+      # One runner reports all failures, including the smoke commands on the two full-scope jobs.
+      - run: npm run e2e:country-links -- "$GITHUB_JOB" "$TEST_SCOPE"
+        env:
+          TEST_SCOPE: ${{ needs.scope.outputs.validation_scope }}
 
   e2e-features-2:
     needs: scope
@@ -227,16 +224,12 @@ jobs:
     needs: scope
     if: needs.scope.outputs.scope == 'ca' || needs.scope.outputs.scope == 'shared'
     runs-on: ubuntu-latest
-    env:
-      E2E_SHARD: desktop
     steps: *e2e-steps
 
   e2e-responsive:
     needs: scope
     if: needs.scope.outputs.scope == 'ca' || needs.scope.outputs.scope == 'shared'
     runs-on: ubuntu-latest
-    env:
-      E2E_SHARD: responsive
     steps: *e2e-steps
 
   check:

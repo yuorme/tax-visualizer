@@ -11,8 +11,7 @@ const topicWidths = [375, 430, 1280];
 const topicThemes = ["light", "dark"];
 const topicContexts = topicWidths.flatMap(width => topicThemes.map(colorScheme => ({ width, colorScheme })));
 
-// Each viewport and theme gets a fresh browser context, so shards can run them separately. Direct and timing runs
-// still exercise all six contexts.
+// Each viewport and theme gets a fresh browser context, so shards can run them separately.
 export function topicContextsFor(args: string[]) {
   const [width, theme] = args;
   const contexts = topicContexts.filter(
@@ -49,8 +48,8 @@ export const countryLinkSpecs = [
   "tests/e2e/us/p12/pair-view.mjs",
 ] as const;
 
-// Each spec's measured wall time in seconds (initially seeded from CI medians; refreshed by
-// `npm run e2e:country-links -- timings`). Only the ratios matter; unmeasured specs weigh the mean measured spec.
+// Seconds per command, including arguments. #946 used run 51912969901 for the specs rewritten in #1235
+// and the five-run median for legacy-link. Refresh with `npm run e2e:country-links -- timings`.
 const timingsPath = new URL("./e2e-shard-timings.json", import.meta.url);
 
 export function readE2eTimings(path: string | URL = timingsPath): ReadonlyMap<string, number> {
@@ -274,21 +273,51 @@ export function assertE2eShardCoverage(specs: readonly string[], shards: readonl
   }
 }
 
-// Assign the longest specs first, each to the shard with the least measured time so far.
-export function planE2eShards(
-  specs: readonly string[] = countryLinkSpecs,
-  timings: ReadonlyMap<string, number> = readE2eTimings(),
-  shardNames: readonly string[] = e2eFeatureShardNames,
-) {
-  const shards = shardNames.map(name => ({ name, commands: [] as string[][], estimatedSeconds: 0 }));
-  const unmeasured = mean([...timings.values()]);
-  const commands = specs
+function featureCommands(specs: readonly string[]) {
+  return specs
     .toSorted()
     .flatMap(spec =>
       spec === topicSpec ? topicContexts.map(({ width, colorScheme }) => [spec, String(width), colorScheme]) : [[spec]],
     );
-  const estimate = ([spec]: string[]) =>
-    (timings.get(spec) ?? unmeasured) / (spec === topicSpec ? topicContexts.length : 1);
+}
+
+// Keep smoke checks on their existing jobs. Reserve their five-run median seconds before filling
+// the spare time on those runners. The US scope has only the eight feature runners.
+const smoke = "tests/e2e/smoke.mjs";
+const smokeJobs = [
+  { name: "e2e-desktop", commands: [[smoke, "--shard", "desktop"]], estimatedSeconds: 238 },
+  {
+    name: "e2e-responsive",
+    commands: [
+      [smoke, "--shard", "features"],
+      [smoke, "--shard", "responsive"],
+    ],
+    estimatedSeconds: 43 + 203,
+  },
+];
+
+export function planBrowserJobs(scope: string) {
+  if (scope === "us") return planE2eShards();
+  if (scope !== "ca" && scope !== "shared") throw new Error(`Invalid browser scope: ${scope}`);
+  return planE2eShards(countryLinkSpecs, readE2eTimings(), e2eFeatureShardNames, smokeJobs);
+}
+
+// Assign the longest commands first, each to the shard with the least measured time so far.
+export function planE2eShards(
+  specs: readonly string[] = countryLinkSpecs,
+  timings: ReadonlyMap<string, number> = readE2eTimings(),
+  shardNames: readonly string[] = e2eFeatureShardNames,
+  reserved: typeof smokeJobs = [],
+) {
+  const shards = shardNames.map(name => ({ name, commands: [] as string[][], estimatedSeconds: 0 }));
+  shards.push(...structuredClone(reserved));
+  const unmeasured = mean([...timings.values()]);
+  const commands = featureCommands(specs);
+  // An older timing file may still have a single measurement for the entire topic spec.
+  const topicTotal = timings.get(topicSpec);
+  const estimate = (command: string[]) =>
+    timings.get(command.join(" ")) ??
+    (command[0] === topicSpec && topicTotal !== undefined ? topicTotal / topicContexts.length : unmeasured);
   commands.sort((a, b) => estimate(b) - estimate(a));
   for (const command of commands) {
     const lightest = shards.reduce((best, next) => (next.estimatedSeconds < best.estimatedSeconds ? next : best));
@@ -296,48 +325,60 @@ export function planE2eShards(
     lightest.estimatedSeconds += estimate(command);
   }
   assertE2eShardCoverage(
-    commands.map(command => JSON.stringify(command)),
+    [...commands, ...reserved.flatMap(job => job.commands)].map(command => JSON.stringify(command)),
     shards.map(shard => shard.commands.map(command => JSON.stringify(command))),
   );
   return shards;
 }
 
-interface MeasureE2eOptions {
+interface RunOptions {
   cwd?: string;
-  output?: string | URL;
-  write?: (path: string, data: string) => void;
   log?: (line: string) => void;
   now?: () => number;
-  runSpec?: (spec: string, cwd: string) => Pick<SpawnSyncReturns<string>, "status" | "error">;
+  runSpec?: (command: string[], cwd: string) => Pick<SpawnSyncReturns<string>, "status" | "error">;
 }
 
-const runSpecProcess = (spec: string, cwd: string) =>
-  spawnSync(process.execPath, [spec], { cwd, stdio: "inherit", encoding: "utf8" });
+interface MeasureE2eOptions extends RunOptions {
+  output?: string | URL;
+  write?: (path: string, data: string) => void;
+}
+
+const runSpecProcess = (command: string[], cwd: string) =>
+  spawnSync(process.execPath, command, { cwd, stdio: "inherit", encoding: "utf8" });
+
+export function runE2eCommands(
+  commands: string[][],
+  { cwd = process.cwd(), log = console.log, now = () => performance.now(), runSpec = runSpecProcess }: RunOptions = {},
+) {
+  const timings: Record<string, number> = {};
+  const failed: string[] = [];
+  for (const command of commands) {
+    const label = command.join(" ");
+    const start = now();
+    const result = runSpec(command, cwd);
+    if (result.error) log(result.error.message);
+    if (result.error || result.status !== 0) failed.push(label);
+    timings[label] = Math.max(1, Math.round((now() - start) / 100)) / 10;
+    log(`${timings[label].toFixed(1)}s ${label}`);
+  }
+  if (failed.length) throw new Error(`Failing e2e specs:\n${failed.join("\n")}`);
+  return timings;
+}
 
 export function measureE2eTimings(
   specs: readonly string[] = countryLinkSpecs,
-  {
-    cwd = process.cwd(),
-    output = timingsPath,
-    write = writeFileSync,
-    log = console.log,
-    now = () => performance.now(),
-    runSpec = runSpecProcess,
-  }: MeasureE2eOptions = {},
+  { output = timingsPath, write = writeFileSync, ...options }: MeasureE2eOptions = {},
 ) {
   if (!specs.length) throw new Error("Timings not written. No e2e specs were found.");
-  const timings: Record<string, number> = {};
-  const failed: string[] = [];
-  for (const spec of specs.toSorted()) {
-    const start = now();
-    const result = runSpec(spec, cwd);
-    if (result.error || result.status !== 0) failed.push(spec);
-    timings[spec] = Math.max(1, Math.round((now() - start) / 100)) / 10;
-    log(`${timings[spec].toFixed(1)}s ${spec}`);
+  let timings: Record<string, number>;
+  try {
+    timings = runE2eCommands(featureCommands(specs), options);
+  } catch (error) {
+    throw new Error(`Timings not written. ${error instanceof Error ? error.message : error}`);
   }
-  if (failed.length) throw new Error(`Timings not written. Failing e2e specs:\n${failed.sort().join("\n")}`);
   const sorted = Object.fromEntries(Object.entries(timings).sort(([a], [b]) => (a < b ? -1 : 1)));
-  const destination = typeof output === "string" ? resolve(cwd, output) : fileURLToPath(output);
+  const destination =
+    typeof output === "string" ? resolve(options.cwd ?? process.cwd(), output) : fileURLToPath(output);
   const staging = mkdtempSync(join(dirname(destination), `.${basename(destination)}-`));
   try {
     const temporary = join(staging, basename(destination));
@@ -350,35 +391,24 @@ export function measureE2eTimings(
 
 if (import.meta.main) {
   const [arg = "all", ...extra] = process.argv.slice(2);
+  const root = fileURLToPath(new URL("..", import.meta.url));
+  assertCountryLinkInventory(root);
   if (arg === "timings" && extra.length === 0) {
-    const root = fileURLToPath(new URL("..", import.meta.url));
-    assertCountryLinkInventory(root);
     measureE2eTimings(countryLinkSpecs, { cwd: root });
     process.exit(0);
   }
-  if (arg === "--plan" && extra.length === 0) {
-    const root = fileURLToPath(new URL("..", import.meta.url));
-    assertCountryLinkInventory(root);
-    console.log(JSON.stringify(planE2eShards(), null, 2));
+  const plan = planBrowserJobs(extra[0] ?? "us");
+  const shard = plan.find(job => job.name === arg);
+  const all = arg === "all" && extra.length === 0;
+  if (extra.length > 1 || (!all && !shard && arg !== "--plan")) {
+    throw new Error("Usage: npm run e2e:country-links [-- all | timings | <job | --plan> [us | ca | shared]]");
+  }
+  if (arg === "--plan") {
+    console.log(JSON.stringify(plan, null, 2));
     process.exit(0);
   }
-  const validShards: readonly string[] = e2eFeatureShardNames;
-  if ((arg !== "all" && !validShards.includes(arg)) || extra.length > 0) {
-    const shards = `all | ${e2eFeatureShardNames.join(" | ")}`;
-    throw new Error(`Usage: npm run e2e:country-links [-- <${shards}> | --plan | timings]`);
-  }
-  const root = fileURLToPath(new URL("..", import.meta.url));
-  assertCountryLinkInventory(root);
-  const plan = planE2eShards();
-  const shard = arg === "all" ? undefined : plan[validShards.indexOf(arg)];
   const commands = shard ? shard.commands : countryLinkSpecs.map(spec => [spec]);
   const estimate = shard ? ` (${Math.round(shard.estimatedSeconds)}s of measured spec time)` : "";
   console.log(`e2e:country-links: running ${commands.length} commands in ${arg}${estimate}`);
-  for (const command of commands) {
-    const start = performance.now();
-    const result = spawnSync(process.execPath, command, { cwd: root, stdio: "inherit" });
-    if (result.error) throw result.error;
-    if (result.status !== 0) process.exit(result.status ?? 1);
-    console.log(`${((performance.now() - start) / 1000).toFixed(1)}s ${command.join(" ")}`);
-  }
+  runE2eCommands(commands, { cwd: root });
 }
