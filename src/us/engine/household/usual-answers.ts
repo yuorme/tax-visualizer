@@ -223,8 +223,8 @@ export function withUsualAnswers(
 ): Result {
   const answers = [...sharedAnswers];
   const entered = scenario.home === data.jurisdiction ? scenario.homeOverrides : undefined;
-  // Resolving KS pension classification up front can settle the tax before
-  // the homestead trial. Select the same senior parcel before pricing it.
+  // A zero general tax or a resolved pension can settle KS before the
+  // homestead trial. Keep the same senior bill in either case.
   let usedHome = false;
   if (
     visitorQuantities &&
@@ -232,7 +232,10 @@ export function withUsualAnswers(
     scenario.tenure === "owner" &&
     !scenario.seniorResidence &&
     propertyBill(scenario, data.jurisdiction) === undefined &&
-    scenario.filingUnit.adults.some(a => a.annualQualifyingPension && !a.ksPension && a.ksExemptPension === undefined)
+    (entered?.ksHomestead?.eligibleGeneralPropertyTax === 0 ||
+      scenario.filingUnit.adults.some(
+        a => a.annualQualifyingPension && !a.ksPension && a.ksExemptPension === undefined,
+      ))
   ) {
     const example = seniorEstimate(scenario, data.jurisdiction, median);
     if (example) {

@@ -22,6 +22,7 @@ import { iowaResidentProgram } from "./household/iowa-surtax.ts";
 import { neMedicalWorkers } from "./household/midwest-seniors.ts";
 import { priceNyRetirement } from "./household/ny-retirement.ts";
 import { ohioRange, priceOhioBounds } from "./household/ohio.ts";
+import { disclosure } from "./household/senior-answers.ts";
 import {
   checkSeniorRebates,
   priceSeniorElection,
@@ -655,6 +656,18 @@ export function calculateHousehold(
     data.federal,
     !!options.typicalSeniorHomes?.length && !options.requireExplicitAnswers,
   );
+  // The IRS spending table is shared across columns. Resolve the visitor's
+  // recovery on the parsed copy before choosing its income band.
+  if (
+    scenario.home === "US-NJ" &&
+    options.typicalSeniorHomes?.includes(scenario.home) &&
+    !options.requireExplicitAnswers &&
+    scenario.filingUnit.njPropertyPayments &&
+    scenario.filingUnit.njTaxableRecovery === undefined
+  ) {
+    scenario.filingUnit.njTaxableRecovery = 0;
+    sharedAnswers.push(disclosure("njTaxableRecovery", "Federally taxable NJ property recovery (USD)", "$0", "Home"));
+  }
   const override = options.salesTaxOverride;
   const actual =
     override?.home === scenario.home && override.year === scenario.year ? override.eligibleGeneralSalesTax : undefined;

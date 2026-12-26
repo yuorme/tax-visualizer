@@ -1,6 +1,7 @@
 import type { UsScenario } from "../../contracts/household.ts";
 import type { Evidence, Jurisdiction, ResolvedInput } from "../../contracts/values.ts";
 import type { NhDp8Town, UsYearData } from "../../data/schema.ts";
+import { seniorResidenceExample } from "../../data/senior-residences.ts";
 import { socialSecurityMaxTaxableRate } from "../../engine/federal/seniors.ts";
 import { disclosure } from "../../engine/household/senior-answers.ts";
 import { calculateHousehold, type HouseholdJurisdictionResult, type HouseholdOptions } from "../../engine/household.ts";
@@ -95,7 +96,13 @@ function nhDp8Question(
     result.incomeTax.gaps.some(g => g.path === "nh-low-moderate-property-relief");
   const entered =
     scenario.nhHomesteadRelief ?? (scenario.home === "US-NH" ? scenario.homeOverrides?.nhHomesteadRelief : undefined);
-  const towns = data.jurisdictions.find(j => j.jurisdiction === "US-NH")?.nhDp8Towns ?? data.nhDp8Towns ?? [];
+  const lookup = data.jurisdictions.find(j => j.jurisdiction === "US-NH")?.nhDp8Towns ?? data.nhDp8Towns ?? [];
+  const ratio =
+    nh.inputs.seniorLaunchParcel && options.typicalSeniorHomes?.includes("US-NH")
+      ? seniorResidenceExample("US-NH")?.nhHomesteadRelief?.equalizationRatio
+      : undefined;
+  const towns =
+    ratio === undefined ? lookup : lookup.map(t => (t.id === "manchester" ? { ...t, equalizationRatio: ratio } : t));
   if (entered) {
     const withoutScenario: UsScenario = { ...scenario };
     delete withoutScenario.nhHomesteadRelief;

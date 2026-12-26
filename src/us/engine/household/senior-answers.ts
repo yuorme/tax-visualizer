@@ -437,7 +437,7 @@ export function seniorAnswers(
           entered?.stateEducationTaxPerThousand === undefined &&
           !s.nhHomesteadRelief?.town
         )
-          add("nhDp8Town", "New Hampshire DP-8 town", "Manchester");
+          add("nhDp8Town", "New Hampshire DP-8 town", `Manchester (estimated ratio ${dp8.equalizationRatio})`);
         if (entered?.assessedValueAfterExemptions === undefined && dp8.assessedValueAfterExemptions !== undefined)
           add("nhDp8Assessment", "NH DP-8 net assessed value (USD)", dollars(dp8.assessedValueAfterExemptions));
         if (entered?.qualifyingHomesteadPercent === undefined && dp8.qualifyingHomesteadPercent !== undefined)
@@ -508,14 +508,18 @@ export function seniorAnswers(
       if (owner && j.inLakeResidentialCreditClaimed === undefined)
         local("inLakeResidentialCreditClaimed", "Indiana tax paid on a Lake County home", "No", !!parcel);
       break;
-    case "US-KS":
+    case "US-KS": {
       if (!parcel || !payment) break;
-      local("ksRefundAdvance", "Kansas refund advance (USD)", "$0", true);
-      local("eligibleGeneralPropertyTax", "Kansas general property tax (USD)", payment, true);
-      unavailable("Kansas base-year history", "Example base year and timely payment");
+      const claim = home ? s.homeOverrides?.ksHomestead : undefined;
+      if (claim?.refundAdvance === undefined) local("ksRefundAdvance", "Kansas refund advance (USD)", "$0", true);
+      if (claim?.eligibleGeneralPropertyTax === undefined)
+        local("eligibleGeneralPropertyTax", "Kansas general property tax (USD)", payment, true);
+      if (claim?.svrBaseYear === undefined)
+        unavailable("Kansas base-year history", "Example base year and timely payment");
       break;
+    }
     case "US-WV":
-      if (parcel && j.wvSctcTax !== undefined)
+      if (parcel && j.wvSctcTax !== undefined && (!home || s.homeOverrides?.wvSctcTax === undefined))
         local(
           "wvSctcTax",
           "West Virginia SCTC-A tax (USD)",

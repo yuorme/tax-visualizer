@@ -61,24 +61,29 @@ export function billDefaults(
   if (home && inputs.propertyReliefAlreadyIncluded === false && home.propertyReliefAlreadyIncluded === undefined)
     answers.push(disclosure("relief", "Property relief included in bill", "No, the refund is paid separately", "Home"));
 
+  const credit = home?.propertyReliefAlreadyIncluded === false ? Math.min(bill, parcel?.exampleBillCredit ?? 0) : 0;
+  const net = Math.round((bill - credit) * 100) / 100;
   if (parcel) {
     if (
       parcel.ksHomestead?.svrBaseYear &&
       !home?.ksHomestead?.otherClaimFiled &&
-      home?.ksHomestead?.svrBaseYear === undefined
+      home?.ksHomestead?.svrBaseYear !== false
     ) {
       const { svrBaseYear, svrQualification } = parcel.ksHomestead;
-      inputs.ksHomestead = { svrBaseYear, svrQualification };
-      answers.push({
-        control: "",
-        label: "Kansas base-year history",
-        effective: dollars(svrBaseYear.tax),
-        note: `Kansas freeze base tax of ${dollars(svrBaseYear.tax)} assumed. Age test applies unless a special qualification is entered. Not covered: personal base-year history.`,
-      });
+      inputs.ksHomestead = { svrBaseYear: home?.ksHomestead?.svrBaseYear ?? svrBaseYear, svrQualification };
+      if (!home?.ksHomestead?.svrBaseYear)
+        answers.push({
+          control: "",
+          label: "Kansas base-year history",
+          effective: dollars(svrBaseYear.tax),
+          note: `Kansas freeze base tax of ${dollars(svrBaseYear.tax)} assumed. Age test applies unless a special qualification is entered. Not covered: personal base-year history.`,
+        });
     }
     if (state === "US-NJ") inputs.seniorLaunchParcel = true;
-    if (parcel.nePtcQualifiedPaid && home?.nePtcQualifiedPaid === undefined) {
-      inputs.nePtcQualifiedPaid = parcel.nePtcQualifiedPaid;
+    const paid = parcel.nePtcQualifiedPaid;
+    if (paid?.status === "available" && home?.nePtcQualifiedPaid === undefined) {
+      // The example has only one parcel and no other payments on line 2a.
+      inputs.nePtcQualifiedPaid = { ...paid, value: Math.min(Math.floor(net), paid.value) };
       inputs.seniorLaunchParcel = true;
     }
     if (parcel.nhHomesteadRelief && !home?.nhHomesteadRelief) {
@@ -100,8 +105,8 @@ export function billDefaults(
       inputs.maExampleAssessment = parcel.maExampleAssessment;
       inputs.seniorLaunchParcel = true;
     }
-    if (parcel.vtHomestead && !home?.vtHomestead) {
-      inputs.vtHomestead = parcel.vtHomestead;
+    if (parcel.vtHomestead) {
+      inputs.vtHomestead = { ...parcel.vtHomestead, ...home?.vtHomestead };
       inputs.seniorLaunchParcel = true;
     }
   }
@@ -117,8 +122,6 @@ export function billDefaults(
   )
     return s;
   if (state === "US-NJ") inputs.njEmbeddedRelief = 0;
-  const credit = Math.min(bill, parcel?.exampleBillCredit ?? 0);
-  const net = Math.round((bill - credit) * 100) / 100;
   const note = disclosure("relief", "Property relief included in bill", dollars(credit), "Home");
   note.note = `Estimated ${dollars(credit)} of additional bill credits, leaving ${dollars(net)} payable. Change the bill or relief choice under Home.`;
   answers.push(note);
