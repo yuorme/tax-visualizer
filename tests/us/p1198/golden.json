@@ -1,0 +1,9 @@
+{
+  "joint": { "total": 136.64, "state": -124, "refund": 124.89, "subtraction": 120 },
+  "windows": [
+    { "overlap": 0, "first": 0, "last": 120 },
+    { "overlap": 60, "first": 60, "last": 180 },
+    { "overlap": 120, "first": 120, "last": 240 }
+  ],
+  "material": { "first": 100, "last": 10900, "taxable": 3750 }
+}
