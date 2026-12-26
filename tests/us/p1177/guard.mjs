@@ -420,21 +420,25 @@ const cases = {
     const { open, page, draft, total, saved } = t;
     const care = texasCare(4, 4);
     care.filingUnit.dependentCare.persons[0].netExpenses = 2750;
-    for (const [scenario, button, pattern] of [
-      [care, removeChild(page, 1), /child 1.*care expenses/],
+    for (const [scenario, button, pattern, original, removed] of [
+      [care, removeChild(page, 1), /child 1.*care expenses/, "$5,378", "$8,541"],
       [
         household("US-TX", joint, [adult(1, 35, 60000), adult(2, 35, 33201)]),
         page.getByRole("button", { name: "Remove spouse", exact: true }),
         /Removed spouse/,
+        "$17,918",
+        "$13,574",
       ],
     ]) {
       await open(scenario, on("Household"));
       const before = await draft();
       const device = await saved();
       const amount = await total();
+      assert.equal(amount, original);
       const url = page.url();
       await button.click();
       assert.match(await page.textContent("#us-cleared"), pattern);
+      assert.equal(await total(), removed);
       assert.notDeepEqual(await saved(), device);
       await page.click("#us-undo-cleared");
       assert.equal(await total(), amount);
@@ -442,6 +446,43 @@ const cases = {
       assert.deepEqual(await saved(), device);
       assert.equal(page.url(), url);
     }
+  },
+  async "removing Nebraska's last certified child keeps an uncertified sibling and Undo restores the draft"(t) {
+    const { open, page, wage, draft, enter, unit, total } = t;
+    const home = "US-NE";
+    await open(
+      household(
+        home,
+        head,
+        [adult(1, 70, 18000)],
+        [child("named", 3, { neQualifyingCareProgram: true }), child("other", 3, { neQualifyingCareProgram: true })],
+        {
+          homeOverrides: { home, year: 2026, annualPropertyBill: 0 },
+          unit: { neForm7203CertifiedChildIds: ["named"], neForm7203ReservedAmount: 737 },
+        },
+      ),
+      on("Dependent care"),
+    );
+    const before = await draft();
+    assert.equal(await total(), "−$9,616");
+    await wage("filing").selectOption(joint);
+    await enter(wage("wages-2"), "4128");
+    await removeChild(page, 1).click();
+    assert.equal((await unit()).dependents[0].id, "other");
+    assert.equal((await unit()).neForm7203ReservedAmount, undefined);
+    assert.equal((await unit()).neForm7203CertifiedChildIds, undefined);
+    assert.equal(await total(), "−$5,193");
+    assert.match(await page.textContent("#us-cleared"), /NE Form 7203 reservation/);
+    await page.click("#us-undo-cleared");
+    assert.equal(await total(), "−$9,616");
+    assert.deepEqual(await draft(), before);
+    assert.equal(await wage("wages-2").inputValue(), "4,128");
+    assert.equal(await wage("age-2").inputValue(), "");
+    await wage("filing").selectOption(head);
+    assert.match(await page.textContent("#us-cleared"), /Removed spouse/);
+    await page.click("#us-undo-cleared");
+    assert.equal(await wage("wages-2").inputValue(), "4,128");
+    assert.equal(await total(), "−$9,616");
   },
   async "old amounts leave with the bill, one Undo restores both, and pausing on a digit is safe"(t) {
     const { open, box, draft, page, total, enter, reload, saved } = t;

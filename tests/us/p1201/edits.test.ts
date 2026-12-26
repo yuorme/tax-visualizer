@@ -4,7 +4,7 @@ import { defaultUsScenario, readUsDraft, usScenarioHash } from "../../../src/ui/
 import { changeHome, parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
 import { loadYear } from "../../../src/us/data/load.ts";
 import { clearedAnswers } from "../../../src/us/ui/cleared.ts";
-import { removePeople } from "../../../src/us/ui/people.ts";
+import { rememberClaimant, removePeople } from "../../../src/us/ui/people.ts";
 import { topicEstimate } from "../../../src/us/ui/topics/estimate.ts";
 import { applyTopicPending } from "../../../src/us/ui/topics/fields.ts";
 import { viewSchema } from "../../../src/us/ui/topics/view.ts";
@@ -121,6 +121,35 @@ test("hidden MA share, a different state's bill, and a new adjustment entered be
   assert.equal(total(moved), 2110);
 });
 
+test("KS and IN match fresh bills even when a replacement looks like a conversion", () => {
+  const ks = owner("US-KS", 3000, 10000);
+  Object.assign(ks.homeOverrides ?? {}, {
+    propertyReliefAlreadyIncluded: true,
+    ksRefundAdvance: 500,
+    ksHomestead: { eligibleGeneralPropertyTax: 1200 },
+  });
+  const stale = structuredClone(ks);
+  assert.ok(stale.homeOverrides);
+  stale.homeOverrides.annualPropertyBill = 2500;
+  assert.equal(Math.round(total(stale)), 2865);
+  const fresh = owner("US-KS", 2500, 10000);
+  assert.ok(fresh.homeOverrides);
+  fresh.homeOverrides.propertyReliefAlreadyIncluded = true;
+  edit(ks, "annualPropertyBill", "2500");
+  assert.deepEqual(ks, fresh);
+  assert.equal(total(ks), total(fresh));
+  assert.equal(Math.round(total(ks)), 1390);
+
+  const lake = owner("US-IN", 3000, 10000);
+  assert.equal(Math.round(total(lake)), 4001);
+  assert.ok(lake.homeOverrides);
+  lake.homeOverrides.inLakeResidentialCreditClaimed = true;
+  edit(lake, "annualPropertyBill", "3000");
+  assert.equal(Math.round(total(lake)), 3818);
+  edit(lake, "annualPropertyBill", "3001");
+  assert.deepEqual(lake, owner("US-IN", 3001, 10000));
+});
+
 test("Ohio only removes the sole leaver's election and annual carryforward", () => {
   const fresh = owner("US-OH", 0, 20000, 67);
   fresh.filingUnit.adults[0].annualQualifyingPension = 20000;
@@ -170,6 +199,42 @@ test("PA-1000 ages cannot keep a former spouse's senior rebate in either role", 
   }
 });
 
+test("PA-1000 binds a legacy age to an id before ages coincide or swap", () => {
+  for (const legacy of [false, true])
+    for (const stays of [false, true]) {
+      const s = owner("US-PA", 4000, 10000, 35);
+      const u = s.filingUnit;
+      u.filingStatus = "married-filing-jointly";
+      u.adults.push({ ...u.adults[0], id: "second", age: 70, grossAnnualWages: 0 });
+      const holder = legacy ? s.homeOverrides : s;
+      assert.ok(holder);
+      holder.pa1000 = {
+        claimantAge: stays ? 35 : 70,
+        coResidentSpouseAge: stays ? 70 : 35,
+        householdIncomeLine13: 10000,
+        permanentlyDisabledUnableToWork: false,
+      };
+      for (const [a, b] of [
+        [35, 71],
+        [35, 35],
+        [70, 35],
+      ]) {
+        const updated = structuredClone(u);
+        updated.adults[0].age = a;
+        updated.adults[1].age = b;
+        rememberClaimant(s, updated);
+        u.adults = updated.adults;
+      }
+      const reopened = parseScenario(s);
+      removePeople(reopened, ["second"]);
+      const claim = reopened.pa1000 ?? reopened.homeOverrides?.pa1000;
+      assert.deepEqual(claim, {
+        householdIncomeLine13: 10000,
+        ...(stays && { claimantId: "adult-1", claimantAge: 35, permanentlyDisabledUnableToWork: false }),
+      });
+    }
+});
+
 function child(id: string, monthsInHome: number) {
   return {
     id,
@@ -203,6 +268,26 @@ test("an NE reservation cannot attach to a later child after the only certified 
   assert.equal(total(s), -5193);
   u.neForm7203CertifiedChildIds = ["new"];
   assert.equal(u.neForm7203ReservedAmount, undefined);
+});
+
+test("a remaining Nebraska sibling cannot inherit the only named child's reservation", () => {
+  const fresh = owner("US-NE", 0, 18000);
+  fresh.filingUnit.filingStatus = "head-of-household";
+  fresh.filingUnit.dependents.push(child("sibling", 12));
+  const s = structuredClone(fresh);
+  const u = s.filingUnit;
+  u.dependents.unshift(child("old", 12));
+  u.neForm7203CertifiedChildIds = ["old"];
+  u.neForm7203ReservedAmount = 737;
+  const before = structuredClone(s);
+  removePeople(s, ["old"]);
+  assert.deepEqual(s, fresh);
+  assert.ok(clearedAnswers(before, s).includes("NE Form 7203 reservation"));
+  assert.equal(total(s), -5193);
+  u.neForm7203CertifiedChildIds = ["sibling"];
+  assert.equal(u.neForm7203ReservedAmount, undefined);
+  u.neForm7203ReservedAmount = 737;
+  assert.equal(total(s), -5930);
 });
 
 test("a new RI dependent with zero whole months cannot inherit a partial month", () => {

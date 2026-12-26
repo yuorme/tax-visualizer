@@ -33,7 +33,8 @@ export function continueBillSwitch(from: UsScenario, to: UsScenario) {
   if (expected !== undefined && to.homeOverrides) convertedBill.set(to.homeOverrides, expected);
 }
 
-function replaceBill(s: UsScenario, state: UsScenario["home"], value?: number) {
+/** Apply the same retirement rule before writing any home or comparison bill. */
+function retireOldBill(s: UsScenario, state: UsScenario["home"], value?: number) {
   const old = propertyBill(s, state);
   const home = state === s.home ? s.homeOverrides : undefined;
   const conversion = home && value !== undefined && convertedBill.get(home) === value;
@@ -47,6 +48,11 @@ function replaceBill(s: UsScenario, state: UsScenario["home"], value?: number) {
     retainKansasReceipt(s);
     if (home.ksHomestead) delete home.ksHomestead.federalEitcReceived;
   }
+}
+
+export function setComparisonBill(s: UsScenario, bill: (typeof savedComparisonBills)[number], value?: number) {
+  retireOldBill(s, bill.state, value);
+  setOptional(s, bill.key, value);
 }
 
 // These payments can reduce the year's cost without appearing on the assessor's bill.
@@ -630,7 +636,7 @@ export function fieldsFor(
       s.homeOverrides?.[key],
       resolved,
       n => {
-        if (key === "annualPropertyBill") replaceBill(s, s.home, n);
+        if (key === "annualPropertyBill") retireOldBill(s, s.home, n);
         if (n !== undefined) {
           s.homeOverrides ??= { home: s.home, year: s.year };
           s.homeOverrides[key] = n;
@@ -1438,9 +1444,7 @@ export function fieldsFor(
         effective: "",
         hint,
         set(v) {
-          const bill = v ? parseCents(v, label, id) : undefined;
-          replaceBill(s, state, bill);
-          setOptional(s, id, bill);
+          setComparisonBill(s, bill, v ? parseCents(v, label, id) : undefined);
         },
       });
     }
@@ -1632,7 +1636,7 @@ export function fieldsFor(
             n => {
               setOptional(facts(), key, n);
               if (key === "priorDcOwnerMonths" && !n) {
-                replaceBill(s, s.home, undefined);
+                retireOldBill(s, s.home);
                 delete overrides().annualPropertyBill;
                 delete overrides().propertyReliefAlreadyIncluded;
                 delete overrides().dcDisabledOwner;
@@ -1865,7 +1869,7 @@ export function fieldsFor(
               convertedBill.set(o, o.annualPropertyBill + (v === "true" ? -advance : advance));
             if (v === "") {
               if (s.home === "US-WI" && o.propertyReliefAlreadyIncluded === false) {
-                replaceBill(s, s.home, undefined);
+                retireOldBill(s, s.home);
                 delete o.annualPropertyBill;
               }
               delete o.propertyReliefAlreadyIncluded;

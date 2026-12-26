@@ -1,5 +1,6 @@
 import { savedComparisonBills, type UsScenario } from "../contracts/household.ts";
 import { propertyAmounts } from "../contracts/property-amounts.ts";
+import type { Roster } from "./people.ts";
 
 const labels = new Map(
   Object.entries({
@@ -67,15 +68,22 @@ export function clearedAnswers(before: UsScenario, after: UsScenario) {
 }
 
 /** The action decides when Undo is available. Its scope never depends on the wording of the notice. */
-export function undoableChange<T extends { draft: { scenario: UsScenario } }>(snapshot: T, after: UsScenario) {
+export function undoableChange<T extends { draft: { scenario: UsScenario }; work?: { roster: Roster } }>(
+  snapshot: T,
+  after: UsScenario,
+  roster?: Roster,
+) {
   const before = snapshot.draft.scenario;
   const old = before.filingUnit;
   const unit = after.filingUnit;
-  const child = old.dependents.findIndex(d => !unit.dependents.some(p => p.id === d.id));
+  // An unfinished person already has a row and can have pay, even before counting in the total.
+  const rows = snapshot.work?.roster;
+  const children = rows?.dependents ?? old.dependents.map(d => d.id);
+  const child = children.findIndex(id => !(roster?.dependents.includes(id) ?? unit.dependents.some(p => p.id === id)));
   const bill = before.homeOverrides?.annualPropertyBill;
   const comparison = savedComparisonBills.find(({ key }) => before[key] !== undefined && before[key] !== after[key]);
   let action: string;
-  if (old.adults.length > unit.adults.length) action = "Removed spouse";
+  if ((rows ?? old).adults.length > (roster ?? unit).adults.length) action = "Removed spouse";
   else if (child >= 0) action = `Removed child ${child + 1}`;
   else if (before.home !== after.home) action = "Changed home state";
   else if (before.tenure !== after.tenure)

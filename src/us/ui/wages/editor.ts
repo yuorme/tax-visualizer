@@ -645,7 +645,7 @@ export function wageEditor(
       );
       if (edited?.id === "us-topic-relief") continueBillSwitch(read, unwritten.draft.scenario);
       if (finished) {
-        const change = undoableChange({ ...finished, benefits: topics.halfBenefits }, unwritten.draft.scenario);
+        const change = undoableChange({ ...finished, benefits: topics.halfBenefits }, unwritten.draft.scenario, roster);
         if (change) offerUndo(change.snapshot, change.message);
         else if (anyJoining() || unwritten.hash !== finished.hash) cleared.remove();
       }
