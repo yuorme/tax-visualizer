@@ -342,6 +342,21 @@
       "line": "No county had adopted"
     },
     {
+      "fields": ["default-local-refund"],
+      "file": "p1184-md-budget.txt",
+      "line": "County Match Reduction from 60% to 56%",
+      "estimate": {
+        "estimated": true,
+        "issue": 1184,
+        "derivation": "Use the FY27 rate for 2026 returns normally filed in spring 2027. Round the county match before resident weighting."
+      }
+    },
+    {
+      "fields": ["default-local-refund"],
+      "file": "p4-sa-census-counties.txt",
+      "line": "050,24,031,Maryland,Montgomery County,1074582"
+    },
+    {
       "fields": ["local-refund", "default-local-refund"],
       "file": "p612-montgomery-supplement.txt",
       "line": "The County supplements the State’s refund by 56%"

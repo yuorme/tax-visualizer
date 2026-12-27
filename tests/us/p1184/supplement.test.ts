@@ -3,6 +3,7 @@ import test from "node:test";
 import type { UsScenario } from "../../../src/us/contracts/household.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { child, household, near, year } from "../p414-midwest/production.ts";
+import election from "./election.json" with { type: "json" };
 import golden from "./golden.json" with { type: "json" };
 
 const id = "montgomery-working-families-income-supplement";
@@ -109,4 +110,37 @@ test("Missing county residents cannot silently zero a refund-only grant", () => 
   const result = calculateHousehold(scenario, copy).results.find(r => r.jurisdiction === "US-MD");
   assert.equal(result?.incomeTax.status, "incomplete");
   assert.ok(result.incomeTax.gaps.some(g => g.path === "local-areas"));
+});
+
+test("The grant can make itemizing worthwhile even when standard wins before the match", () => {
+  const { wages, standard, itemized } = election;
+  for (const entered of [false, true]) {
+    const s = household("US-MD", {
+      wages,
+      status: "married-filing-jointly",
+      tenure: "owner",
+      dependents: [child(0)],
+      entries: { annualTaxableSpending: 17897, annualMortgageInterest: 13437 },
+      overrides: {
+        annualPropertyBill: 9482,
+        propertyReliefAlreadyIncluded: true,
+        ...(entered && { countyEffectivePercentOfGross: 0 }),
+      },
+    });
+    const bar = calculateHousehold(s, data).results.find(r => r.jurisdiction === "US-MD");
+    assert.ok(bar);
+    assert.equal(bar.incomeTax.status, "complete");
+    const { federal, elections, stateTaxes, estimatedStateLocalIncomeTaxPaid } = bar.incomeTax.value;
+    const expected = entered ? standard : itemized;
+    assert.equal(elections.federal, entered ? "standard" : "itemized-sales-tax");
+    assert.equal(elections.state, entered ? "standard" : "itemized");
+    assert.equal(federal.netIncomeTax, expected.federal);
+    assert.equal(stateTaxes[0].netIncomeTax, -expected.refund);
+    assert.equal(estimatedStateLocalIncomeTaxPaid.value, 0);
+    if (entered) near(bar.tax.netYearlyTax, standard.annual, "standard total");
+    else {
+      near(stateTaxes[0].localSupplement?.amount, (itemized.match * 1074582) / 6265347, "itemized grant");
+      assert.equal(Number(bar.tax.netYearlyTax?.toFixed(2)), itemized.annual);
+    }
+  }
 });

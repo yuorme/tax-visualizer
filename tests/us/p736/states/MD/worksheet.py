@@ -238,6 +238,12 @@ def compute(row, view, *, care=True, saver=True, claims=True, joint_std=None, ex
                 county_tax = gross * overrides["countyEffectivePercentOfGross"] / 100
             if "cityEffectivePercentOfGross" in overrides:
                 city_tax = gross * overrides["cityEffectivePercentOfGross"] / 100
+        # County Code §20-79 and the approved FY27 budget. The grant survives
+        # the filing floor. Allegany is the aligned control in every case.
+        grant = 0
+        if view != "aligned" and "countyEffectivePercentOfGross" not in overrides:
+            residents = next(n for code, n, _ in localities() if code == "031")
+            grant = ((56 * refund + 50) // 100) * residents / 6265347
         state = pre - nr - min(senior, pre - nr) - child - refund
         # No care fixture can win by itemizing. Both keep the same credit in both passes.
         award = 0
@@ -266,7 +272,8 @@ def compute(row, view, *, care=True, saver=True, claims=True, joint_std=None, ex
         options.append(
             dict(
                 lines=result,
-                total=sum(result.values()),
+                total=sum(result.values()) - grant,
+                grant=grant,
                 payment=paid,
                 method=method,
                 itemize=itemize,
@@ -348,7 +355,7 @@ def calculate(row, quantities, cells):
     for prefix, ref in (("", aligned), ("default-", home)):
         for field in ("county-income", "city-income", "state-income", "federal-income"):
             result[prefix + field] = ref["lines"][field]
-        result[prefix + "local-refund"] = 0
+        result[prefix + "local-refund"] = ref["grant"]
         result[prefix + "state-refund"] = income_refund + ref["rtc"] + ref["htc"]
         result[prefix + "state-payment"] = max(0, ref["lines"]["state-income"] + ref["rtc"] + ref["htc"])
         result[prefix + "federal-deduction"] = ref["deduction"]
