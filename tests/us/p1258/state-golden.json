@@ -17,6 +17,8 @@
     "half": 2252
   },
   "oregon": {
+    "selfSupporting": { "credit": 700, "total": -8478.34 },
+    "disabledAdult": { "credit": 600, "total": -8378.34 },
     "olderReleased": { "credit": 600, "total": -8378.34, "excluded": -8478.34 },
     "one": -3222.34,
     "two": -8378.34,

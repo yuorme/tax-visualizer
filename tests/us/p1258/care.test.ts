@@ -832,6 +832,89 @@ function releasedTeen(age: number) {
 }
 
 const teen = stateGolden.oregon.olderReleased;
+const { selfSupporting, disabledAdult } = stateGolden.oregon;
+const excluded = { credit: stateGolden.oregon.credits[0] };
+const claimed = { credit: teen.credit };
+for (const entry of ["omitted", "$0"] as const) {
+  for (const [label, age, facts, expected] of [
+    ["child", 14, {}, teen],
+    ["stepchild home seven months", 14, { relationship: "stepchild", monthsInHome: 7 }, teen],
+    ["sibling", 14, { relationship: "sibling" }, excluded],
+    ["six months", 14, { monthsInHome: 6, eitcQualifyingChild: false }, excluded],
+    ["supported nonstudent", 18, { grossIncome: 12000, providedOverHalfOwnSupport: false }, teen],
+    ["self-supporting nonstudent", 18, { grossIncome: 12000, providedOverHalfOwnSupport: true }, selfSupporting],
+    ["nonstudent at 19", 19, { eitcQualifyingChild: false }, excluded],
+    ["student at 23", 23, { fullTimeStudent: true }, teen],
+    ["student at 24", 24, { fullTimeStudent: true, eitcQualifyingChild: false }, excluded],
+    ["permanently disabled at 24", 24, { permanentlyDisabled: true }, disabledAdult],
+    [
+      "self-supporting with a disability",
+      24,
+      { permanentlyDisabled: true, providedOverHalfOwnSupport: true },
+      selfSupporting,
+    ],
+    ["CTC claimed here", 14, { childTaxCreditQualifyingChild: true }, claimed],
+    ["ODC claimed here", 18, { otherDependentCreditEligible: true }, claimed],
+  ] as const) {
+    test(`OR release test with ${entry} care entry for ${label}`, () => {
+      const { s, older, membership } = releasedTeen(age);
+      Object.assign(older, facts);
+      if (entry === "$0") zero(s);
+      const result = reviewResult(s);
+      const note = membership()?.note ?? "";
+      assert.equal(result.state[or], expected.credit);
+      if ("total" in expected) assert.equal(result.total, expected.total);
+      if (expected === teen || expected === disabledAdult) {
+        assert.match(note, /Dependent 2 counted in your primary custody after release/);
+        assert.match(note, /no joint return.*assumed.*Not covered/i);
+      } else {
+        assert.doesNotMatch(note, /after release/);
+        if (expected === claimed) assert.equal(note, "");
+      }
+    });
+  }
+
+  test(`OR student must be younger than the filer with ${entry} care entry`, () => {
+    const { s, older, membership } = releasedTeen(23);
+    older.fullTimeStudent = true;
+    older.eitcQualifyingChild = false;
+    if (entry === "$0") zero(s);
+    s.filingUnit.adults[0].age = 23;
+    assert.equal(reviewResult(s).state[or], excluded.credit);
+    assert.doesNotMatch(membership()?.note ?? "", /after release/);
+    s.filingUnit.adults[0].age = 24;
+    assert.equal(reviewResult(s).state[or], teen.credit);
+    assert.match(membership()?.note ?? "", /after release/);
+  });
+
+  test(`OR entered custody controls with ${entry} care entry`, () => {
+    const { s, older, membership } = releasedTeen(18);
+    if (entry === "$0") zero(s);
+    for (const dependency of ["signed-release", "released-to-other-parent"] as const) {
+      const resident = dependency === "released-to-other-parent";
+      s.filingUnit.maForm1 = { people: { [older.id]: { dependency } } };
+      assert.equal(reviewResult(s).total, resident ? teen.total : teen.excluded);
+      assert.equal(membership(), undefined);
+      older.orWfhdcHouseholdMember = !resident;
+      assert.equal(reviewResult(s).total, resident ? teen.excluded : teen.total);
+      assert.equal(membership(), undefined);
+      delete older.orWfhdcHouseholdMember;
+    }
+  });
+}
+
+test("OR entered residence overrides months at home in either direction", () => {
+  const { s, older, membership } = releasedTeen(18);
+  const row = zero(s);
+  Object.assign(row, { residenceTestMet: false });
+  assert.equal(reviewResult(s).total, teen.excluded);
+  assert.doesNotMatch(membership()?.note ?? "", /after release/);
+  older.monthsInHome = 6;
+  Object.assign(row, { residenceTestMet: true });
+  assert.equal(reviewResult(s).total, teen.total);
+  assert.match(membership()?.note ?? "", /after release/);
+});
+
 for (const age of [13, 14, 15, 17]) {
   test(`OR primary custody at ${age} on January 1 is independent of care age`, () => {
     const { s, older, membership } = releasedTeen(age);

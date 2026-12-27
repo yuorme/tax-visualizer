@@ -638,7 +638,8 @@ export function answerVisitorGaps(
             (d.relationship !== "child" && d.relationship !== "stepchild") ||
             section24Dependent(d) ||
             u.maForm1?.people?.[d.id]?.dependency ||
-            !qualifyingChild(d, ages)
+            d.providedOverHalfOwnSupport ||
+            (!d.permanentlyDisabled && !qualifyingChild(d, ages))
           )
             return d;
           const row = u.dependentCare?.persons.find(p => p.personId === d.id);
@@ -647,7 +648,9 @@ export function answerVisitorGaps(
           if (row && netCareExpense(row)) return d;
           const resident = row?.residenceTestMet ?? ordinaryDependent(d).resident;
           custody.push(
-            `Dependent ${i + 1} ${resident ? "counted in your primary custody after release" : "excluded without primary custody"}`,
+            resident
+              ? `Dependent ${i + 1} counted in your primary custody after release (no joint return with a spouse)`
+              : `Dependent ${i + 1} excluded without primary custody`,
           );
           return { ...d, orWfhdcHouseholdMember: resident };
         });
