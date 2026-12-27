@@ -1,11 +1,57 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { wageComparison } from "../../../src/us/ui/wages/estimate.ts";
 import { child, complete, household, near, year } from "../p414-midwest/production.ts";
 import golden from "./eligibility.json" with { type: "json" };
 
 const md = { ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === "US-MD") };
 const wages = [golden.wages];
 const grant = "montgomery-working-families-income-supplement";
+
+test("The visitor sees the Montgomery assumption even when the county levy is zero", () => {
+  // $688.50 payroll less $664 Maryland EIC, then the $372 match or its statewide share.
+  const county = "countyEffectivePercentOfGross";
+  for (const [home, overrides, annual, control] of [
+    ["US-MD", {}, golden.itin.average, county],
+    ["US-MD", { cityEffectivePercentOfGross: 1 }, 50.7, county],
+    ["US-MD", { countyEffectivePercentOfGross: 0 }, 24.5, null],
+    ["US-MD", { countyEffectivePercentOfGross: 1 }, 114.5, null],
+    ["US-MD", { marylandLocality: "montgomery" }, golden.itin.named, ""],
+    ["US-MD", { marylandLocality: "allegany" }, 24.5, null],
+    ["US-TX", { countyEffectivePercentOfGross: 0 }, golden.itin.average, ""],
+  ] as const) {
+    const scenario = household(home, { wages, adultAge: 25, entries: { monthlyQualifyingRent: 0 }, overrides });
+    scenario.filingUnit.adults[0].eligibleSsn = false;
+    const away = home !== "US-MD";
+    const estimate = wageComparison({ scenario, destination: away ? "US-MD" : "US-TX" }, year, []);
+    const column = away ? estimate.destination : estimate.home;
+    assert.equal(column.status, "available");
+    assert.equal(column.tax.status, "complete");
+    assert.equal(Number(column.tax.netYearlyTax.toFixed(2)), annual);
+    const matches = column.assumedAnswers.filter(a => a.blank?.text === "Montgomery County supplement");
+    assert.equal(matches.length, Number(control !== null));
+    if (control === null) continue;
+    const [answer] = matches;
+    assert.equal(answer.control, control);
+    assert.equal(answer.blank?.value, 56);
+    assert.match(answer.effective, /Estimated 56% EITC match, ITIN filers eligible/);
+    if (!control) assert.match(answer.note, away ? /outside your home state/ : /named county/i);
+  }
+});
+
+test("An SSN filer sees only the rate estimate, and an ineligible filer sees neither assumption", () => {
+  for (const adultAge of [24, 25]) {
+    const scenario = household("US-MD", { wages, adultAge, entries: { monthlyQualifyingRent: 0 } });
+    const { home } = wageComparison({ scenario }, year, []);
+    assert.equal(home.status, "available");
+    assert.equal(home.tax.status, "complete");
+    assert.equal(Number(home.tax.netYearlyTax.toFixed(2)), adultAge === 25 ? golden.ordinary.average : 24.5);
+    assert.deepEqual(
+      home.assumedAnswers.filter(a => a.blank?.text === "Montgomery County supplement").map(a => a.effective),
+      adultAge === 25 ? ["Estimated 56% EITC match"] : [],
+    );
+  }
+});
 
 test("A gross-wage county entry reaches Schedule A and the Maryland care refund", () => {
   for (const { rate, paid, allowed, refund, annual } of golden.care) {

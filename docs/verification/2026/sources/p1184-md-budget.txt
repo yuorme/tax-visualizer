@@ -17,3 +17,21 @@ https://apps.montgomerycountymd.gov/BASISOPERATING/Common/Program.aspx?ID=99D&PR
 SHA-256 2458fe367fcd50653c09630317e41f7ab863b4201dffff6aa8905cb269c19625
 County Match Reduction from 60% to 56% | -3043661
 See p612-montgomery-supplement.txt for the refund base and payment mechanics.
+
+Montgomery County Expedited Bill 14-21, signed June 25, 2021, PDF page 2
+https://apps.montgomerycountymd.gov/ccllims/DownloadFilePage?FileName=2705_1_15545_Bill_14-21E_Signed_20210625.pdf
+SHA-256 07e9398ff94d774e07ecd4597a680992f2353a198e888a9b3c580d59a37663bf
+Section 1, lines 3–7, changed the federal and state EITC test to “or [and]”.
+Section 2, lines 15–16
+“The amendments in Section 1 must apply to all taxable years
+beginning after December 31, 2019, but before January 1, 2023.”
+
+Montgomery County Council FY27 Working Families Income Supplement staff report,
+April 29, 2026, in the May 8 packet, PDF pages 4–5
+https://montgomerycountymd.granicus.com/MetaViewer.php?clip_id=18791&meta_id=222619&view_id=169
+SHA-256 1a08989807615c42c60006f37ef62b85d64e4dd39e21009948a03de7874e77d2
+Page 4, Federal EITC Eligibility, describes federal eligibility as the general rule.
+Footnote 1 on ITIN filers
+“These filers must claim the State EITC credit to receive the County match.”
+Page 5, Maryland EITC and Montgomery County WFIS
+“Eligible ITIN filers may receive the WFIS.”
