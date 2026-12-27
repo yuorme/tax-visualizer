@@ -845,25 +845,24 @@ test("The NYC school credit assumption does not select the care ceiling", () => 
   assert.equal(price(s).income.federal.additionalLines.careExpenseBasis, 500);
 });
 
-test("Kansas keeps the income gap when the missing pension type also selects a different home", () => {
+test("Kansas uses the same ordinary home above the income limits with or without a pension answer", () => {
   const s = caseFor("US-WI", [61879, 79478], []);
   s.tenure = "owner";
   s.household = { annualMiles: 10946, annualTaxableSpending: 11872 };
   const [a, b] = s.filingUnit.adults;
   Object.assign(a, { age: 58, annualHealthPremium: 1193, ...disability(25684) });
   b.age = 72;
-  const held = run(s, "US-KS").results.find(r => r.jurisdiction === "US-KS");
-  assert.ok(held && held.tax.status === "incomplete");
-  assert.equal(held.incomeTax.status, "incomplete");
-  assert.ok(held.incomeTax.gaps.some(gap => gap.path === "disabilityLine1h"));
+  const assumed = price(s, "US-KS");
+  assert.ok(assumed.answers.some(a => a.control === "disabilityLine1h-1" && a.effective.startsWith("$0 ")));
   a.disabilityLine1h = 0;
   const example = price(s, "US-KS").result.tax;
   a.ksPension = "ordinary";
   const entered = price(s, "US-KS").result.tax;
   const market = 316500 * (3018555000 / 244960807700);
-  assert.equal(example.lines.find(l => l.id === "property")?.amount, (25000 * 120) / 1000);
+  assert.equal(example.lines.find(l => l.id === "property")?.amount, market);
   assert.equal(entered.lines.find(l => l.id === "property")?.amount, market);
-  assert.equal(entered.netYearlyTax, (example.netYearlyTax ?? 0) - 3000 + market);
+  assert.equal(entered.netYearlyTax, example.netYearlyTax);
+  assert.equal(assumed.result.tax.netYearlyTax, entered.netYearlyTax);
   delete a.disabilityLine1h;
   assert.equal(price(s, "US-KS").result.tax.netYearlyTax, entered.netYearlyTax);
 });

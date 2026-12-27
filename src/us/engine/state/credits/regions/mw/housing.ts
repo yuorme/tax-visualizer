@@ -2,6 +2,7 @@ import materiality from "../../../../../../../data/us/materiality.json" with { t
 import { attainedAge } from "../../../../../contracts/household.ts";
 import type { Fields } from "../../../../federal/parameters.ts";
 import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
+import { michiganSpecialExemptions } from "../../../base/regions/mw/simple.ts";
 import { roundProduct, roundShare } from "../../../federal-deduction/rounding.ts";
 import { michiganNet } from "../../../mi-oh-claims.ts";
 import { amount, byStatus, CoverageError, federalLines, number, positive, requiredCredit, rows } from "../../shared.ts";
@@ -29,6 +30,13 @@ function michiganResources(input: CreditInput, federal: CreditEnvironment["feder
   return Math.max(0, agi + Math.round(net) + Math.round(adjustment) - Math.round(afterTaxPremiums(input)));
 }
 
+function heatingExemptions(input: CreditInput) {
+  const base = input.data.incomeTax.base;
+  const rule = base.status === "available" && base.programs.find(p => p.program === "mi-resident-income-v2");
+  if (!rule) throw new CoverageError("incomeTax.base", "Missing Michigan exemption parameters");
+  return input.filingUnit.adults.length + dependents(input).length + michiganSpecialExemptions(input, rule.params);
+}
+
 function heatingTableAmount(params: Fields, key: string, exemptions: number, increment?: string) {
   const table = params[key];
   if (!Array.isArray(table) || !table.length) throw new CoverageError(key, "Expected heating credit exemption table");
@@ -43,9 +51,10 @@ export const housingCredits: CreditRegistry = {
     scope: "filing-unit",
     calculate: ({ input, federalData }, { params }) => {
       const claim = input.jurisdictionInputs.miHomeHeating;
-      if (!claim) return { amount: 0 };
       const income = michiganResources(input, federalData);
-      const { exemptions } = claim;
+      // For a missing claim, test ordinary household exemptions and the largest
+      // eligible separate bill. This bounds both methods without awarding a credit.
+      const exemptions = claim?.exemptions ?? heatingExemptions(input);
       const ceiling = heatingTableAmount(params, "standard-income-ceilings", exemptions, "additional-exemption-income");
       let standard = 0;
       if (income <= ceiling) {
@@ -58,20 +67,20 @@ export const housingCredits: CreditRegistry = {
         standard = Math.max(0, allowance - roundProduct(income, number(params, "standard-income-rate", "fraction")));
       }
       let alternative = 0;
-      if (claim.billing === "included-in-rent") {
+      if (claim?.billing === "included-in-rent") {
         standard = roundProduct(standard, number(params, "heat-included-rent-multiplier", "fraction"));
       } else if (income <= heatingTableAmount(params, "alternative-income-ceilings", exemptions)) {
-        const costs = Math.min(
-          Math.round(claim.billedCosts),
-          number(params, "alternative-heating-cost-cap", "USD/year"),
-        );
+        const cap = number(params, "alternative-heating-cost-cap", "USD/year");
+        const costs = claim ? Math.min(Math.round(claim.billedCosts), cap) : cap;
         const contribution = roundProduct(income, number(params, "alternative-income-rate", "fraction"));
         alternative = roundProduct(
           Math.max(0, costs - contribution),
           number(params, "alternative-credit-rate", "fraction"),
         );
       }
-      return { amount: roundProduct(Math.max(standard, alternative), number(params, "funding-proration", "fraction")) };
+      const amount = roundProduct(Math.max(standard, alternative), number(params, "funding-proration", "fraction"));
+      if (!claim && amount > 0) return { amount: 0, assumption: "No heating credit" };
+      return { amount };
     },
   },
   "mi-farmland-preservation-credit": {

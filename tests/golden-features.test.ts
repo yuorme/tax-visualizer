@@ -3,9 +3,11 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
-import { loadYear } from "../src/data/load.ts";
+import { createYearFixture } from "../scripts/test-fixtures/year.ts";
 import { type FuelRate, provinceSchema } from "../src/data/schema.ts";
 import { blank, compute, type Household, type Person, ratePeriods, yearAverage } from "../src/engine/index.ts";
+
+const yearForCase = createYearFixture();
 
 interface FeatureCase {
   id: string;
@@ -83,6 +85,16 @@ function atPath(value: unknown, path: string): unknown {
 
 test("feature golden cases have unique names, known rules and nonempty assertions", () => {
   assert.ok(fixture.cases.length > 0);
+  // A missing-fuel case must leave both current and later cases intact.
+  const year = fixture.cases[0].year;
+  const first = yearForCase(year);
+  const expected = structuredClone(first);
+  const missing = yearForCase(year);
+  delete missing.federal.fuelTax;
+  missing.provinces[0].brackets.pop();
+  assert.deepEqual(first, expected);
+  assert.deepEqual(yearForCase(year), expected);
+
   const cases = fixtures.flatMap(f => [...f.cases, ...f.ratePeriodCases]);
   assert.equal(new Set(cases.map(c => c.id)).size, cases.length);
   for (const fixture of fixtures)
@@ -96,7 +108,7 @@ test("feature golden cases have unique names, known rules and nonempty assertion
 for (const fixture of fixtures)
   for (const c of fixture.cases) {
     test(`feature golden: ${c.id}`, () => {
-      const data = loadYear(c.year);
+      const data = yearForCase(c.year);
       if (c.omitFuelData) {
         delete data.federal.fuelTax;
         for (const province of data.provinces) delete province.fuelTax;

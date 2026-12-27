@@ -85,7 +85,24 @@ test("all 1,530 visitor totals against the original explicit-bill path, with eve
           owners++;
           if (old.tax.status === "incomplete") {
             before++;
-            if (bar.jurisdiction !== "US-ND") {
+            if (label === "single-senior-working-pension/owner US-KS") {
+              // #1259. Wages alone exceed every claim limit. Use the FL
+              // median at the KS rate with either pension classification.
+              assert.match(bar.assumption ?? "", /typical bill without a senior discount assumed/i);
+              assert.ok(row.assumedAnswers.some(a => a.control === "ksPension-1"));
+              const entered = structuredClone(scenario);
+              entered.filingUnit.adults[0].ksPension = "ordinary";
+              const result = calculateHousehold(
+                entered,
+                {
+                  ...data,
+                  jurisdictions: jurisdictions.filter(j => j.jurisdiction === home || j.jurisdiction === "US-KS"),
+                },
+                { typicalSeniorHomes: ["US-KS"] },
+              ).results.find(r => r.jurisdiction === "US-KS");
+              assert.equal(result?.tax.lines.find(l => l.id === "property")?.amount?.toFixed(2), "4888.38");
+              assert.equal(result?.tax.netYearlyTax, bar.total);
+            } else if (bar.jurisdiction !== "US-ND") {
               assert.match(bar.assumption ?? "", /typical home for a senior owner assumed/i, label);
               assert.ok(
                 row.assumedAnswers.some(a => a.note.includes("parcel")),

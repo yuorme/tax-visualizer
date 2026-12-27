@@ -37,6 +37,8 @@ declare module "../../contracts/stages.ts" {
   interface JurisdictionInputs {
     visitorDefaults?: ReadonlySet<string>;
     visitorPropertyIncome?: number;
+    mnRetirement?: { subtraction: number; cap: number };
+    njPasWages?: number;
     // The forms can default a claim without a gap, including on a saved example.
     observedClaims?: Set<"538-S" | "538-H">;
   }
@@ -303,10 +305,8 @@ export function visitorColumn(
   if (state === "US-AL") {
     filingUnit.dependents = unit.dependents.map((d, i) => {
       if (d.relationship === "foster-child" || d.grossIncome === undefined) return d;
-      if (!d.providedOverHalfOwnSupport && !section24Dependent(d))
-        answers.push(
-          unavailable(`Alabama support exceptions for dependent ${i + 1}`, ordinaryDependent(d).description),
-        );
+      if (d.providedOverHalfOwnSupport === undefined && !section24Dependent(d))
+        answers.push(unavailable(`Alabama support exceptions for dependent ${i + 1}`, ordinaryDependent(d).residence));
       return { ...d, [alabamaSupport]: !d.providedOverHalfOwnSupport };
     });
   }
@@ -344,6 +344,57 @@ export function visitorColumn(
       return claim.person;
     });
   }
+  if (
+    state === "US-MN" &&
+    s.tenure === "owner" &&
+    !home?.mnHomesteadRefundReceived &&
+    data.housingCredits.status === "available" &&
+    q.workers.status === "complete"
+  ) {
+    // Current M1PR lines 8 and 9 use the same senior amount and dependent
+    // table as M1RENT. Keep the parcel income unless it would invent eligibility.
+    const rules = data.housingCredits.programs;
+    const refund = rules.find(p => p.program === "mn-homestead-refund-v2");
+    const p = rules.find(p => p.program === "mn-renter-income-copay-v2")?.params;
+    const table = p?.["dependent-subtractions"];
+    if (refund && p && Array.isArray(table)) {
+      const count = filingUnit.dependents.filter(
+        d => d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible,
+      ).length;
+      const dependent = number({ value: table[Math.min(count, table.length - 1)] }, "value", "USD/year");
+      // M1PR line 6 adds back elective deferrals. Line 10 separately
+      // subtracts contributions, including Roth, up to the return limit.
+      const wages = totalIncomeWages(q.workers.value);
+      const traditional = decimalSum(...q.workers.value.map(w => w.traditional401kReduction));
+      const contributions = decimalSum(traditional, ...q.workers.value.map(w => w.roth401kPayment));
+      const cap = number(
+        p,
+        filingUnit.filingStatus === "married-filing-jointly" ? "retirement-joint" : "retirement-single",
+        "USD/year",
+      );
+      const subtraction = Math.round(Math.min(wages, contributions, cap));
+      inputs.mnRetirement = { subtraction, cap };
+      const income =
+        Math.round(
+          decimalSum(
+            wages,
+            traditional,
+            ...adults.flatMap(a => [
+              a.annualQualifyingPension ?? 0,
+              a.socialSecurityBenefits?.gross ?? 0,
+              a.railroadEquivalentBenefits?.gross ?? 0,
+            ]),
+          ),
+        ) -
+        subtraction -
+        number(p, "senior-subtraction", "USD/year") -
+        dependent;
+      if (income >= number(refund.params, "income-maximum-exclusive", "USD/year"))
+        inputs.visitorPropertyIncome = income;
+    }
+  }
+  if (state === "US-NJ" && q.workers.status === "complete")
+    inputs.njPasWages = decimalSum(...q.workers.value.flatMap(w => [w.grossAnnualWages, -w.traditional401kReduction]));
   visitorCare(filingUnit, data, home?.cityEffectivePercentOfGross !== undefined, paths, answers);
   if (
     state === "US-NJ" &&
@@ -427,7 +478,6 @@ export function answerVisitorGaps(
   q: SharedHouseholdQuantities,
   answers: AssumedAnswer[],
   data: JurisdictionData,
-  estimateBill = true,
 ) {
   const { jurisdiction: state, inputs: j } = result;
   if (result.incomeTax.status !== "incomplete") return;
@@ -628,13 +678,18 @@ export function answerVisitorGaps(
       case "hiCareBirthday":
         add("", "Hawaii care limit for supported relatives", "Thirteenth birthday after January 1 unless entered");
         break;
-      case "orWfhdcHouseholdMember":
+      case "orWfhdcHouseholdMember": {
+        const missing = u.dependents.flatMap((d, i) =>
+          d.orWfhdcHouseholdMember === undefined ? [`Child ${i + 1}`] : [],
+        );
+        const scope = missing.length === u.dependents.length ? "" : `${missing.join(", ")} · `;
         add(
           "",
           "Oregon care household membership",
-          "Other claimed relatives count from six months at home. No related foster placements",
+          `${scope}Other claimed relatives count from six months at home. No related foster placements`,
         );
         break;
+      }
       case "orOnlyChild":
         add(
           "",
@@ -1133,8 +1188,6 @@ export function answerVisitorGaps(
         break;
       case "njPropertyPayments": {
         const known = Math.max(u.njTaxableRecovery ?? 0, j.njEmbeddedRelief ?? 0);
-        // Give a senior's existing PAS-1 example the first chance to settle a known advance.
-        if (known && !estimateBill) break;
         unit("njPropertyPayments", known, "New Jersey prior property payments (USD)", dollars(known));
         break;
       }

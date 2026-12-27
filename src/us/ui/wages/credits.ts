@@ -16,7 +16,7 @@ export const incomeLimit = relativeIncomeLimit.toLocaleString("en-US", {
 
 export function creditAssumption(unit: FilingUnit, index: number, assumeClaim = true) {
   const d = unit.dependents[index];
-  const { automatic, description } = ordinaryDependent(d);
+  const { automatic, description, residence } = ordinaryDependent(d);
   if (!automatic)
     return {
       description: `Dependent ${index + 1} · Our usual answers assume this person lives with you all year and has no permanent disability. For a separate home, a short stay or a disability, check each credit below. Unanswered credits count as No.`,
@@ -33,7 +33,11 @@ export function creditAssumption(unit: FilingUnit, index: number, assumeClaim = 
     !assumeClaim || child || d.providedOverHalfOwnSupport || ("grossIncome" in d && d.grossIncome !== undefined)
       ? ""
       : ` We assume gross income below ${incomeLimit}. At or above that amount, clear the credit for other dependents.`;
-  return { description: `Assumed for dependent ${index + 1} · ${description}.${identity}`, relative };
+  return {
+    description: `Assumed for dependent ${index + 1} · ${description}.${identity}`,
+    withoutSupport: `Assumed for dependent ${index + 1} · ${residence}.${identity}`,
+    relative,
+  };
 }
 
 // Older wage editors marked all three unanswered boxes as defaults even

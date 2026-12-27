@@ -1,12 +1,14 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
-import { loadYear } from "../src/data/load.ts";
+import { createYearFixture } from "../scripts/test-fixtures/year.ts";
 import { household } from "../src/engine/household.ts";
 import { blank, type Household, type Person } from "../src/engine/types.ts";
 import { type AuditedProvince, formReturns } from "./claimants-forms.ts";
 import { type Scenario, toHousehold } from "./golden/adapter.ts";
 import { SCENARIOS } from "./golden/scenarios.mjs";
+
+const yearForCase = createYearFixture();
 
 function verify(
   year: number,
@@ -56,7 +58,7 @@ const otherIncomeScenarios: Scenario[] = JSON.parse(
 test("claimants: independent form constants and return lines for locked scenarios and counterfactuals", () => {
   let checked = 0;
   for (const year of [2025, 2026]) {
-    const y = loadYear(year);
+    const y = yearForCase(year);
     for (const p of y.provinces.filter(p => p.claimants))
       for (const s of [...(SCENARIOS as unknown as Scenario[]), ...otherIncomeScenarios]) {
         const hh = toHousehold(s),
@@ -89,7 +91,7 @@ const fixture: {
 test("claimants: independent return lines for feature goldens and reversed spouses", () => {
   for (const c of fixture.cases) {
     if (c.province === "ON") continue; // Existing Ontario behavior is outside this six-province worksheet.
-    const y = loadYear(c.year),
+    const y = yearForCase(c.year),
       p = y.provinces.find(p => p.code === c.province);
     assert.ok(p);
     const hh = { ...fixture.defaults, ...c.household, people: c.household.people.map(x => ({ ...blank(0), ...x })) };
@@ -102,7 +104,7 @@ test("claimants: independent return lines for feature goldens and reversed spous
 });
 
 test("claimants: audit rejects reversed PE order even when household tax is unchanged", () => {
-  const y = loadYear(2025),
+  const y = yearForCase(2025),
     p = y.provinces.find(p => p.code === "PE");
   assert.ok(p?.claimants?.lowIncomeReduction);
   p.claimants.lowIncomeReduction.order = "after-foreign-tax-credit";

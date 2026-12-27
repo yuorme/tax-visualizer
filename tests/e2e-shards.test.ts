@@ -182,8 +182,12 @@ function command(run: string, id: string, matrix: Env, ...layers: (Env | undefin
 
 const countryStep = {
   run: 'npm run e2e:country-links -- "$GITHUB_JOB" "$TEST_SCOPE"',
-  // biome-ignore lint/suspicious/noTemplateCurlyInString: GitHub Actions expression.
-  env: { TEST_SCOPE: "${{ needs.scope.outputs.validation_scope }}" },
+  env: {
+    // biome-ignore lint/suspicious/noTemplateCurlyInString: GitHub Actions expression.
+    TEST_SCOPE: "${{ needs.scope.outputs.validation_scope }}",
+    // biome-ignore lint/suspicious/noTemplateCurlyInString: GitHub Actions expression.
+    DC_CARE_DIGEST: "${{ needs.node-static.outputs.dc_care_digest }}",
+  },
 };
 
 const scripts: Record<string, string> = JSON.parse(

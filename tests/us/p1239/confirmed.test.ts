@@ -93,9 +93,11 @@ test("all states, working and senior, round the displayed amounts as Home does",
         s.household.homeValue = value.value;
         assert.equal(price(s).total.toFixed(2), base.total.toFixed(2), label);
         enterBill(s, Math.round(base.bill));
-        assert.ok(Math.abs(price(s).total - base.total) <= 5, `${label} both`);
+        // Home accepts whole dollars. Rounding the displayed levy by up to
+        // 50 cents must leave less than a dollar of annual tax difference.
+        assert.ok(Math.abs(price(s).total - base.total) < 1, `${label} both`);
         delete s.household.homeValue;
-        assert.ok(Math.abs(price(s).total - base.total) <= 5, `${label} bill`);
+        assert.ok(Math.abs(price(s).total - base.total) < 1, `${label} bill`);
         delete s.homeOverrides;
         s.tenure = "renter";
         const tenant = price(s);
@@ -136,7 +138,7 @@ test("fixed exemptions, a school ceiling, a growth cap and the displayed home de
   assert.equal(price(s, "US-IL").bill.toFixed(2), "3408.00");
   assert.equal(price(s, "US-MD").bill.toFixed(2), "2880.00");
   const ne = price(s, "US-NE");
-  assert.equal(ne.bill.toFixed(2), "3872.02");
+  assert.equal(ne.bill.toFixed(2), "3872.00");
   const ptc = ne.result.display?.nePtcQualifiedPaid;
   assert.ok(ptc && ptc.status === "available");
   assert.equal(ptc.value, 57);
@@ -290,7 +292,7 @@ test("following the Home tooltip counts each nonzero separate credit exactly onc
     ["AZ", "az-property-refund", 70, 3000, 4000],
     ["CT", "ct-property-tax-credit", 35, 40000, 4000],
     ["IL", "il-property-credit", 35, 40000, 4000],
-    ["KS", "ks-homestead-deferred", 70, 30000, 3000],
+    ["KS", "ks-svr-deferred", 70, 30000, 3000],
     ["MA", "ma-senior-circuit-breaker", 70, 20000, 6500],
     ["ME", "me-property-fairness", 70, 20000, 4000],
     ["MI", "mi-homestead-credit", 70, 20000, 4000],
@@ -426,7 +428,7 @@ for (const row of review) {
       assert.equal(county.value.toFixed(2), "231.48");
       assert.equal(estimate.bill.toFixed(2), "630.77");
     }
-    if (state === "NE") assert.equal(estimate.total.toFixed(2), "15808.96");
+    if (state === "NE") assert.equal(estimate.total.toFixed(2), "15808.89");
     enterBill(s, bill);
     assert.ok(s.homeOverrides);
     assert.equal(price(s).total.toFixed(2), total.toFixed(2));
@@ -435,15 +437,14 @@ for (const row of review) {
       const entered = price(s);
       assert.equal(entered.result.display?.propertyReliefAlreadyIncluded, flag);
       assert.equal(entered.bill, bill);
-      // Only the blank inherits the prior claims. MN No still needs the
-      // example's prior income to calculate the refund on the gross levy.
+      // Confirming the assessor's treatment keeps separate claims (#1259).
       const explicit: Record<string, number> = {
         MN: flag ? 11211.12 : total,
-        KS: age === 70 ? 7343.64 : total,
-        NJ: 15557.92,
-        WV: 2973.54,
+        KS: total,
+        NJ: total,
+        WV: total,
       };
-      if (flag) explicit.NE = 16015.89;
+      if (flag) explicit.NE = total;
       if (flag || state in explicit) assert.equal(entered.total.toFixed(2), (explicit[state] ?? total).toFixed(2));
     }
     if (state === "WV") {
@@ -452,7 +453,7 @@ for (const row of review) {
     }
     if (state === "KS") {
       s.household.homeValue = 252600;
-      assert.equal(price(s).total.toFixed(2), age === 70 ? "7343.64" : "10359.13");
+      assert.equal(price(s).total.toFixed(2), age === 70 ? "6978.64" : "10359.13");
       delete s.homeOverrides.propertyReliefAlreadyIncluded;
       assert.equal(price(s).total.toFixed(2), total.toFixed(2));
     }
@@ -541,7 +542,7 @@ test("a partial NJ payment included on the bill only reduces the remaining cash"
   delete s.homeOverrides.propertyReliefAlreadyIncluded;
   assert.equal(price(s).total.toFixed(2), "11838.42");
   s.homeOverrides.propertyReliefAlreadyIncluded = false;
-  assert.equal(price(s).total.toFixed(2), "15557.92");
+  assert.equal(price(s).total.toFixed(2), "11838.42");
 });
 
 test("the Kansas advance changes the payment once and a personal certification wins", () => {
@@ -555,10 +556,10 @@ test("the Kansas advance changes the payment once and a personal certification w
   assert.equal(price(s).total.toFixed(2), "9994.13");
   s.homeOverrides.ksRefundAdvance = 100;
   s.homeOverrides.propertyReliefAlreadyIncluded = false;
-  assert.deepEqual(lines(restored(s, 10359.13)), [2900, 1469]);
+  assert.deepEqual(lines(restored(s, 9994.13)), [2900, 1104]);
   s.homeOverrides.annualPropertyBill = 2900;
   s.homeOverrides.propertyReliefAlreadyIncluded = true;
-  assert.deepEqual(lines(restored(s, 10359.13)), [2900, 1469]);
+  assert.deepEqual(lines(restored(s, 9994.13)), [2900, 1104]);
   s.homeOverrides.ksHomestead = { svrQualification: "veteran", svrBaseYear: { value: 200000, tax: 2600 } };
   assert.equal(price(s).total.toFixed(2), "9994.13");
 });
@@ -625,8 +626,8 @@ test("separate receipts and partial assessments keep the rest of the parcel", ()
   const nh = household("NH", 70, 30000);
   nh.nhHomesteadRelief = { qualifyingHomesteadPercent: 50 };
   const amount = price(nh);
-  assert.equal(amount.bill, 2297.6);
-  assert.equal(amount.result.display?.nhHomesteadRelief?.assessedValueAfterExemptions, 160000);
+  assert.equal(amount.bill, 2298);
+  assert.equal(amount.result.display?.nhHomesteadRelief?.assessedValueAfterExemptions, 160027.86);
   assert.ok(!amount.result.assumedAnswers?.some(a => a.control === "nhDp8Share"));
   enterBill(nh, 2298);
   assert.equal(price(nh).total.toFixed(2), "5041.31");
@@ -641,13 +642,13 @@ test("NH DP-8 assessment and ownership each replace only their own answer", () =
         s.nhHomesteadRelief = { [field]: value };
         const { total, result } = price(s);
         assert.deepEqual(result.display?.nhHomesteadRelief, {
-          assessedValueAfterExemptions: 160000,
+          assessedValueAfterExemptions: 160027.86,
           qualifyingHomesteadPercent: 100,
           equalizationRatio: 0.648,
           stateEducationTaxPerThousand: 0.99,
           [field]: value,
         });
-        assert.equal(total.toFixed(2), value ? (bill ? "5016.54" : "5016.14") : bill ? "5072.99" : "5072.59");
+        assert.equal(total.toFixed(2), value ? "5016.54" : "5072.99");
       }
     }
   }
@@ -664,14 +665,14 @@ test("NH Manchester lookup uses the disclosed senior ratio on a doubled home", (
     { town: "manchester", equalizationRatio: town.equalizationRatio, stateEducationTaxPerThousand: 0.99 },
   ]) {
     s.nhHomesteadRelief = parcel;
-    assert.equal(price(s).total.toFixed(2), "9473.33");
+    assert.equal(price(s).total.toFixed(2), "9473.73");
   }
   for (const parcel of [
     { equalizationRatio: 0.99 },
     { town: "manchester", equalizationRatio: 0.99, stateEducationTaxPerThousand: 0.99 },
   ]) {
     s.nhHomesteadRelief = parcel;
-    assert.equal(price(s).total.toFixed(2), "9398.84");
+    assert.equal(price(s).total.toFixed(2), "9399.24");
   }
 });
 
@@ -755,7 +756,7 @@ test("NE omits the bill assumption beside the total when both payments are expli
   assert.ok(paid.assumedAnswers.some(a => a.control === "relief"));
 });
 
-test("NE caps only assumed line 2a at the net tax paid", () => {
+test("NE scales assumed line 2a before rounding and preserves other payments", () => {
   const s = household("NE", 70, 30000);
   for (const included of [true, false]) {
     s.homeOverrides = { home: s.home, year: s.year, annualPropertyBill: 0, propertyReliefAlreadyIncluded: included };
@@ -764,10 +765,10 @@ test("NE caps only assumed line 2a at the net tax paid", () => {
     assert.equal(price(s).total.toFixed(2), "3783.22");
     delete s.homeOverrides.nePtcQualifiedPaid;
     s.homeOverrides.annualPropertyBill = included ? 25 : 1157.25;
-    assert.equal(price(s).total.toFixed(2), included ? "3860.22" : "3835.22");
+    assert.equal(price(s).total.toFixed(2), included ? "3860.22" : "4697.82");
     if (included) {
       delete s.homeOverrides.propertyReliefAlreadyIncluded;
-      assert.equal(price(s).total.toFixed(2), "3835.22");
+      assert.equal(price(s).total.toFixed(2), "3860.22");
     }
   }
 });

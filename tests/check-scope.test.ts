@@ -708,6 +708,7 @@ interface Job {
   if?: Step["if"];
   outputs?: {
     browser_build?: string;
+    dc_care_digest?: string;
     scope: string;
     validation_scope?: string;
     publish?: string;
@@ -819,8 +820,12 @@ function assertRequiredStepsRun(jobs: Record<string, Job>) {
     if (commandOrId === countryLinksCommand) {
       const expected: Step = {
         run: countryLinksCommand,
-        // biome-ignore lint/suspicious/noTemplateCurlyInString: GitHub Actions expression.
-        env: { TEST_SCOPE: "${{ needs.scope.outputs.validation_scope }}" },
+        env: {
+          // biome-ignore lint/suspicious/noTemplateCurlyInString: GitHub Actions expression.
+          TEST_SCOPE: "${{ needs.scope.outputs.validation_scope }}",
+          // biome-ignore lint/suspicious/noTemplateCurlyInString: GitHub Actions expression.
+          DC_CARE_DIGEST: "${{ needs.node-static.outputs.dc_care_digest }}",
+        },
       };
       assert.deepEqual(step, expected, label);
     }
@@ -1256,7 +1261,12 @@ test("every browser job uses the exact build that passed static validation", () 
   const upload = producer.steps.at(-1);
   assert.equal(upload?.id, "browser-build");
   assert.equal(upload.uses, "actions/upload-artifact@v7");
-  assert.equal(upload.with?.path, "dist");
+  assert.equal(upload.with?.path, "dist\ntest-results/dc-care.json");
+  const build = producer.steps.find(step => step.id === "build");
+  assert.equal(build?.run, "npm run build");
+  assert.equal(build?.env?.PREPARE_DC_CARE, "1");
+  // biome-ignore lint/suspicious/noTemplateCurlyInString: GitHub Actions expression.
+  assert.equal(producer.outputs?.dc_care_digest, "${{ steps.build.outputs.dc_care_digest }}");
   assert.equal(upload.with?.["if-no-files-found"], "error");
   assert.equal(
     producer.outputs?.browser_build,
@@ -1284,7 +1294,7 @@ test("every browser job uses the exact build that passed static validation", () 
       // biome-ignore lint/suspicious/noTemplateCurlyInString: GitHub Actions expression.
       "artifact-ids": "${{ needs.node-static.outputs.browser_build }}",
       "merge-multiple": true,
-      path: "dist",
+      path: ".",
     });
     assert.ok(job.steps.indexOf(download) < job.steps.findIndex(step => step.run === countryLinksCommand));
     assert.ok(!job.steps.some(step => step.run === "npm run build"));

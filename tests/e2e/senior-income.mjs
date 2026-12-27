@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
-import { loadCpi, loadYear } from "../../src/data/load.ts";
+import { loadYear } from "../../scripts/test-fixtures/browser-year.ts";
+import { loadCpi } from "../../src/data/load.ts";
 import { historyComparison } from "../../src/engine/history.ts";
 import { blank, compute } from "../../src/engine/index.ts";
 import { money, rate } from "../../src/ui/notes.ts";
@@ -62,17 +63,21 @@ const household = (people, active = 0, extra = {}) => ({
   driving: { km: 0, lPer100km: 9 },
   ...extra,
 });
-async function chart(p, year, people, active = 0, extra = {}) {
+function expectedRates(year, people, active = 0, extra = {}) {
   const y = loadYear(year);
-  for (const province of y.provinces) {
+  return y.provinces.map(province => {
     const expected = compute(y, province, household(people, active, extra));
+    return { code: province.code, avg: expected.avg };
+  });
+}
+async function checkRates(p, year, rates) {
+  for (const { code, avg } of rates) {
     const suffix = p.viewportSize().width < 500 ? "" : "%";
-    assert.equal(
-      await p.textContent(`#col-${province.code} .cv`),
-      `${(expected.avg * 100).toFixed(1)}${suffix}`,
-      `${year} ${province.code}`,
-    );
+    assert.equal(await p.textContent(`#col-${code} .cv`), `${(avg * 100).toFixed(1)}${suffix}`, `${year} ${code}`);
   }
+}
+function chart(p, year, people, active, extra) {
+  return checkRates(p, year, expectedRates(year, people, active, extra));
 }
 async function tip(p, selector) {
   const button = p.locator(selector);
@@ -144,7 +149,8 @@ export const SENIOR_STEPS = [
           retirementIncome: [{ type: "rrspWithdrawal", amount: 5000 }],
         },
       ];
-      await chart(p, 2025, people, 1);
+      const rates = expectedRates(2025, people, 1);
+      await checkRates(p, 2025, rates);
       const hash = await p.evaluate(() => location.hash);
       await p.evaluate(() => history.replaceState(null, "", location.pathname));
       await p.reload();
@@ -154,7 +160,7 @@ export const SENIOR_STEPS = [
       await load(p, { people: [{ ord: 999999 }] }, hash);
       assert.deepEqual((await saved(p)).people, state.people, "URL overrides recipient storage");
       assert.deepEqual((await saved(p)).retirement, state.retirement);
-      await chart(p, 2025, people, 1);
+      await checkRates(p, 2025, rates);
       await open(p);
       await p.click('#people [data-i="0"]');
       assert.equal(await p.inputValue("#ret-birth-year"), "1960");

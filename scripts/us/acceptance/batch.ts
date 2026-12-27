@@ -32,7 +32,7 @@ import { readEvidence, statesDir } from "./scope.ts";
 export function context() {
   return { data: loadYear(2026), launch: loadProfiles(2026), base: captures(), previous: readTable("triage", "live") };
 }
-type Context = ReturnType<typeof context>;
+type Context = ReturnType<typeof context> & { checkPublication?: typeof checkJurisdiction };
 
 export function submitted(root = statesDir) {
   if (!fs.existsSync(root)) return [];
@@ -68,7 +68,7 @@ export function preview(state: string, ctx: Context, root = statesDir, checkDige
     const edit = launch.editableInputs.edits.find(e => e.id === claim.edit);
     assert.ok(edit && offered(edit, profile, claim.tenure, code), `edit not offered ${claim.edit}`);
   }
-  const checks = checkJurisdiction(data, result.launch, code);
+  const checks = (ctx.checkPublication ?? checkJurisdiction)(data, result.launch, code);
   const passing = evidencedJurisdictions(result.launch, result.runs);
   const blockers = editorBlockers(result.launch, editorSource());
   const status = jurisdictionStatus(checks, result.launch, blockers, passing);

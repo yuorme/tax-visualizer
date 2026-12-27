@@ -1,19 +1,25 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { loadYear } from "../src/data/load.ts";
+import { createYearFixture } from "../scripts/test-fixtures/year.ts";
 import { blank, type Person } from "../src/engine/types.ts";
 import { portfolioAssumptions } from "../src/ui/portfolio.ts";
 import { normalizeRetirement, withRetirement } from "../src/ui/retirement.ts";
-import { normalizeScenario, readScenario, scenarioHash } from "../src/ui/scenario-url.ts";
+import { normalizeScenario, readScenario, type ScenarioContext, scenarioHash } from "../src/ui/scenario-url.ts";
 import { normalizeSeniorBenefits, seniorBenefitGate } from "../src/ui/senior-benefits.ts";
 import { withSeniorIncome } from "../src/ui/senior-income.ts";
 
-const context = {
-  years: [2024, 2025, 2026],
-  provinces: ["ON", "QC", "AB"],
-  treatyRate: () => 0.15,
-  portfolioDefaults: portfolioAssumptions([loadYear(2026)]),
-};
+const loadYear = createYearFixture();
+let context: ScenarioContext;
+
+test.beforeEach(() => {
+  context = {
+    years: [2024, 2025, 2026],
+    provinces: ["ON", "QC", "AB"],
+    treatyRate: () => 0.15,
+    portfolioDefaults: portfolioAssumptions([loadYear(2026)]),
+  };
+});
+
 const birth = { birthYear: 1950, birthMonth: 6 };
 
 test("benefit notices distinguish complete young birth dates from incomplete drafts", () => {

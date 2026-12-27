@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { productionYear } from "../../../scripts/us/test-fixtures/production-year.ts";
 import type { UsScenario } from "../../../src/us/contracts/household.ts";
 import { jurisdictionSchema } from "../../../src/us/contracts/values.ts";
-import { loadYear } from "../../../src/us/data/load.ts";
 import { createHouseholdDefaultsResolver } from "../../../src/us/engine/defaults/resolve.ts";
 import { calculateWageBases } from "../../../src/us/engine/federal/wages.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
@@ -10,7 +10,12 @@ import { calculate, candidate, scenario } from "../p5/helpers.ts";
 import seniorReturns from "../p771/senior-returns.json" with { type: "json" };
 import golden from "./golden.json" with { type: "json" };
 
-const data = loadYear(2026);
+let data: ReturnType<typeof productionYear>;
+
+test.beforeEach(() => {
+  data = productionYear(2026);
+});
+
 const resolve = createHouseholdDefaultsResolver(calculateWageBases);
 function homeReturn(s: UsScenario) {
   const year = { ...data, jurisdictions: data.jurisdictions.filter(j => j.jurisdiction === s.home) };

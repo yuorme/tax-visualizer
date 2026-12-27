@@ -103,13 +103,17 @@ const separateRelief: Partial<Record<UsScenario["home"], string>> = {
 
 // Only these refunds can be included in the entered amount instead of calculated
 // on the return. The Home tests compare gross and net bills for every program.
-function reliefHint(home: UsScenario["home"], payment: string) {
-  const assessor = "On the bill only means the assessor’s reductions are included. ";
-  if (["US-MN", "US-NJ", "US-NM", "US-WY"].includes(home))
-    return `${assessor}We calculate the separately paid ${payment}. Choose Yes if you already took that off too. Choose No for a bill before any reductions.`;
+function reliefHint(home: UsScenario["home"], payment: string, choice?: string) {
+  const assessor =
+    "On the bill only means the assessor’s reductions are included. " +
+    (choice ? `Select ${choice} for that bill before separate payments. ` : "");
+  if (home === "US-NJ")
+    return `${assessor}We calculate the separately paid ${payment}. Choose Yes if you already took that off too and enter the amount included. Choose No for a bill before payments. The senior estimate keeps earlier claims with either answer. With Yes, enter zero if none of those payments reduced your bill.`;
+  if (["US-MN", "US-NM", "US-WY"].includes(home))
+    return `${assessor}We calculate the separately paid ${payment}. Choose Yes if you already took that off too. Choose No for a bill before that refund.`;
   const before = `Enter the bill before the ${payment}. We calculate it separately. If you subtracted it, add it back.`;
   if (home === "US-WI") return `${assessor}${before}`;
-  return `${assessor}${before} Choose No for a bill before assessor reductions.`;
+  return `${assessor}${before} Yes keeps separate refunds. Choose No for a bill before assessor reductions.`;
 }
 
 export class FieldError extends Error {
@@ -144,7 +148,7 @@ const round = (n: number, digits: number) => Number(n.toFixed(digits)).toString(
 const formatCents = (n: number) => round(n, 2);
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2 });
 const validNumber = /^(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i;
-type NumericKind = "age" | "days" | "money" | "percent" | "months" | "distance" | "efficiency";
+type NumericKind = "cents" | "age" | "days" | "money" | "percent" | "months" | "distance" | "efficiency";
 
 function markMixed(adult: UsScenario["filingUnit"]["adults"][number], state: UsScenario["home"], mixed: boolean) {
   const states = new Set(adult.mixedPensions);
@@ -583,6 +587,7 @@ export function fieldsFor(
       hint: [help, source].filter(Boolean).join(" "),
       set(raw) {
         if (raw === "") return write(undefined);
+        if (kind === "cents") return write(parseCents(raw, label, id));
         if (raw === "∞" && kind === "efficiency" && !metric) return write(0);
         const n = Number(raw);
         if (
@@ -1758,7 +1763,19 @@ export function fieldsFor(
       );
     }
     if (s.tenure === "owner") {
-      shared("homeValue", "Home value (USD)");
+      const ksValue = inputs?.ksExampleValue ?? away?.inputs.ksExampleValue;
+      const sharedValue = q?.homeValue;
+      if (ksValue !== undefined && sharedValue?.status === "available")
+        numeric(
+          "homeValue",
+          "Home value (USD)",
+          "money",
+          s.household.homeValue,
+          { ...sharedValue, value: ksValue },
+          n => setOptional(s.household, "homeValue", n),
+          `The Kansas example uses the bill to estimate this value. Other states use the shared value of $${Math.round(sharedValue.value).toLocaleString("en-US")} unless they have their own example. Entering a value changes the comparison too.`,
+        );
+      else shared("homeValue", "Home value (USD)");
       if (s.home === "US-HI" || view.destination === "US-HI") {
         numeric(
           "monthlyQualifyingRent",
@@ -1793,7 +1810,9 @@ export function fieldsFor(
             ? "Annual property tax after assessor credits (USD)"
             : "Actual annual property tax bill (USD)",
         bill,
-        (parcel && !inputs?.seniorLaunchParcel
+        (parcel &&
+        !inputs?.seniorLaunchParcel &&
+        (s.homeOverrides?.annualPropertyBill === undefined || !["US-KS", "US-MN", "US-NJ"].includes(s.home))
           ? `2026 senior launch example (#794). ${ownerDescription(parcel)}`
           : "") +
           (s.home === "US-CT"
@@ -1909,7 +1928,7 @@ export function fieldsFor(
             ? "Your saved bill is before assessor credits. We assume $0 in additional credits. Enter the Net Property Tax from your December bill. "
             : "") +
             (separate
-              ? reliefHint(s.home, separate)
+              ? reliefHint(s.home, separate, home?.assumedAnswers.find(a => a.control === "relief")?.reliefChoice)
               : "Choose Yes if your bill already includes the assessor’s exemptions and credits. Choose No for a bill before those reductions.") +
             (s.home === "US-CT"
               ? " Use the final bill after all local relief, including the Circuit Breaker, freezes and personal exemptions or abatements."
@@ -1950,7 +1969,7 @@ export function fieldsFor(
               )
                 setOptional(o, "njEmbeddedRelief", value);
             },
-            "Enter only the ANCHOR and Stay NJ benefits already subtracted from your bill, or zero for none. Include them in any total prior payments you enter. We restore the levy for deductions and count the payment once. Itemizing does not change estimated spending. Blank assumes zero only when the effect is immaterial.",
+            "Enter only the ANCHOR and Stay NJ benefits already subtracted from your bill, or zero for none. Include them in any total prior payments you enter. We restore the levy for deductions and count the payment once. Itemizing does not change estimated spending. Leave blank for an estimated $0 included.",
           );
         if (s.home === "US-KS") {
           const claim = () => {
@@ -2149,27 +2168,30 @@ export function fieldsFor(
       numeric(
         "njPropertyPayments",
         "New Jersey prior property payments (USD)",
-        "money",
+        "cents",
         unit.njPropertyPayments,
         undefined,
         v => {
           if (unit.njPropertyPayments !== v) delete unit.njTaxableRecovery;
           setOptional(unit, "njPropertyPayments", v);
         },
-        "Enter the full ANCHOR payment including any prior property credit, Senior Freeze and Stay NJ received this year, or zero. Leave out this year's NJ-1040 property credit. Enter the current bill after municipal deductions.",
+        "Enter the full ANCHOR payment including any prior property credit, Senior Freeze and Stay NJ received this year, or zero. Leave out this year's NJ-1040 property credit." +
+          (s.homeOverrides?.annualPropertyBill === undefined && s.tenure === "owner"
+            ? " Enter the current bill after municipal deductions."
+            : ""),
       );
       const payments = unit.njPropertyPayments;
       if (payments)
         numeric(
           "njTaxableRecovery",
           "Federally taxable NJ property recovery (USD)",
-          "money",
+          "cents",
           unit.njTaxableRecovery,
           undefined,
           v => {
             if (unit.njPropertyPayments === payments) setOptional(unit, "njTaxableRecovery", v);
           },
-          "Enter the part taxable on Schedule 1 line 8z under IRS Publication 525, even if you moved. Enter zero for a prior standard deduction or no prior tax benefit. Blank assumes zero only when immaterial.",
+          "Enter the part taxable on Schedule 1 line 8z under IRS Publication 525, even if you moved. A blank means $0. Change it if you itemized last year and deducting the property tax reduced your federal tax.",
         );
       if (s.tenure === "renter")
         choice(

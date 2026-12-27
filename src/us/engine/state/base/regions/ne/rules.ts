@@ -419,10 +419,11 @@ export const newJersey: StateBaseRuleWithCandidates = {
     }
     const propertyInput = { ...input, base };
     if (!newJerseyPropertyCredit(propertyInput, program)) return [ordinary];
-    const deduction = Math.min(
-      newJerseyPropertyTaxPaid(propertyInput, program),
-      number(program.params, "deduction-cap", "USD/year"),
-    );
+    // Only the visitor's owner estimate needs the uncapped line 40a for its disclosure.
+    const propertyTaxPaid = newJerseyPropertyTaxPaid(propertyInput, program);
+    const payment: Record<string, number> =
+      input.quantities.tenure === "owner" && input.jurisdictionInputs.visitorDefaults ? { propertyTaxPaid } : {};
+    const deduction = Math.min(propertyTaxPaid, number(program.params, "deduction-cap", "USD/year"));
     // Worksheet H lists column A first and gives it precedence on an exact tie.
     const choices: StateBaseCandidate[] = [
       {
@@ -433,7 +434,12 @@ export const newJersey: StateBaseRuleWithCandidates = {
             unitId: `${base.unitId}:nj-property-deduction`,
             deduction: base.deduction + deduction,
             taxableIncome: excess(base.taxableIncome, deduction),
-            returnLines: { ...base.returnLines, propertyTaxDeduction: deduction, propertyTaxCreditElected: 0 },
+            returnLines: {
+              ...base.returnLines,
+              ...payment,
+              propertyTaxDeduction: deduction,
+              propertyTaxCreditElected: 0,
+            },
           },
         ],
       },
@@ -443,7 +449,7 @@ export const newJersey: StateBaseRuleWithCandidates = {
           {
             ...base,
             unitId: `${base.unitId}:nj-property-credit`,
-            returnLines: { ...base.returnLines, propertyTaxDeduction: 0, propertyTaxCreditElected: 1 },
+            returnLines: { ...base.returnLines, ...payment, propertyTaxDeduction: 0, propertyTaxCreditElected: 1 },
           },
         ],
       },
