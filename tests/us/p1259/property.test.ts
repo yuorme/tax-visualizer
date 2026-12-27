@@ -42,6 +42,8 @@ function price(s: UsScenario) {
     display: r.display,
     answer,
     answers: r.assumedAnswers ?? [],
+    sales: r.tax.lines.find(l => l.id === "sales")?.amount,
+    taxable: r.incomeTax.value.federal.taxableIncome,
     creditLines: r.incomeTax.value.stateTaxes[0].returnLines,
     recovery: r.incomeTax.value.federal.additionalLines.schedule1Line8z,
   };
@@ -273,6 +275,40 @@ test("NJ annuity basis never becomes another state’s property income", () => {
 });
 
 for (const age of [35, 62]) {
+  test(`NJ age ${age} ordinary bill confirmation stays under the $50,000 sales boundary`, () => {
+    const s = owner("NJ", 40015, 49000, age);
+    s.filingUnit.adults[0].annualHealthPremium = 0;
+    s.household.homeValue = 2496895;
+    const typed = price(s);
+    delete s.homeOverrides;
+    const blank = price(s);
+    const expected = review.njOrdinary;
+    assert.equal(Number(typed.total), expected.typed);
+    assert.equal(Number(blank.total), expected.blank);
+    assert.equal(blank.sales, typed.sales);
+    for (const r of [blank, typed]) {
+      assert.equal(r.recovery, expected.share);
+      assert.equal(r.answer("njTaxableRecovery")?.effective, "$999.84");
+    }
+  });
+
+  test(`NJ age ${age} prior itemization fixes line 8z for every current election`, () => {
+    const s = owner("NJ", 16000, 49000, age);
+    s.filingUnit.adults[0].annualHealthPremium = 0;
+    s.filingUnit.njPropertyPayments = 1500;
+    const blank = price(s);
+    const expected = review.njItemized;
+    assert.equal(blank.answer("njTaxableRecovery")?.effective, "$785.16");
+    assert.equal(blank.recovery, expected.share);
+    assert.equal(Number(blank.total), expected.total);
+    const field = fieldsFor("Home", s, view).find(f => f.id === "njTaxableRecovery");
+    assert.ok(field?.set);
+    field.set("785.16");
+    assert.equal(price(s).total, blank.total);
+    field.set("0");
+    assert.equal(Number(price(s).total), expected.enteredZero);
+  });
+
   test(`NJ age ${age} Schedule A spending includes the same line 8z with every entry order`, () => {
     for (const order of [
       ["bill", "cash", "share"],
@@ -295,6 +331,24 @@ for (const age of [35, 62]) {
     }
   });
 }
+
+test("NJ offsetting recovery cents keep the first dollar of the federal table row", () => {
+  const s = owner("NJ", 16101, 48500, 62);
+  s.household.homeValue = 1004696;
+  s.filingUnit.adults[0].annualHealthPremium = 0;
+  const expected = review.njTable;
+  for (const share of [undefined, expected.share]) {
+    s.filingUnit.njPropertyPayments = share === undefined ? undefined : 1500;
+    s.filingUnit.njTaxableRecovery = share;
+    for (const bill of [undefined, 16101]) {
+      s.homeOverrides = bill === undefined ? undefined : { home: s.home, year: s.year, annualPropertyBill: bill };
+      const r = price(s);
+      assert.equal(r.recovery, expected.share);
+      assert.equal(r.taxable, expected.taxable);
+      assert.equal(Number(r.total), expected.total);
+    }
+  }
+});
 
 test("the NJ home sets the shared sales band at the first eligible dollar, even when priced second", () => {
   const data = {
@@ -653,6 +707,110 @@ for (const [code, median, gross, exemption, wages] of homes) {
         previous.set(path, { bill: actual, total });
         assert.equal(r.total, estimated.total, `${path} ${bill} vs blank ${estimated.total} -> ${total}`);
         confirm(s, r, bill);
+      }
+    }
+  });
+}
+// Re-enter every editable NJ answer, including prerequisites. Visit every
+// reachable prefix through length three and a complete confirmation. Orders
+// that produce the exact same draft can reuse its deterministic price.
+function confirmNj(s: UsScenario) {
+  const initial = price(s);
+  const levy = initial.display?.annualOwnerTax;
+  assert.ok(levy?.status === "available");
+  const bill = String(Math.round(levy.value));
+  const entries = new Map([["annualPropertyBill", bill]]);
+  for (const a of initial.answers) {
+    if (!a.control) continue;
+    const value =
+      a.control === "annualPropertyBill" || a.effective === "Home bill"
+        ? bill
+        : a.reliefChoice
+          ? String(a.reliefChoice === "Yes")
+          : a.effective === "No"
+            ? "false"
+            : /^\$([\d,.]+)/.exec(a.effective)?.[1].replaceAll(",", "");
+    assert.ok(value, JSON.stringify(a));
+    entries.set(a.control, value);
+  }
+  const seen = new Set<string>();
+  function visit(before: UsScenario, left: string[], order: string[]) {
+    let reachable = false;
+    for (const key of left) {
+      if (key === "njTaxableRecovery" && !before.filingUnit.njPropertyPayments) continue;
+      const draft = structuredClone(before);
+      const topic = key === "njSpecialExclusion" ? "Retirement" : "Home";
+      const field = fieldsFor(topic, draft, view).find(f => f.id === key);
+      assert.ok(field?.set, key);
+      const value = entries.get(key);
+      assert.ok(value);
+      field.set(value);
+      const next = [...order, key];
+      reachable = true;
+      const id = JSON.stringify(draft);
+      if (!seen.has(id)) {
+        seen.add(id);
+        const result = price(draft);
+        const tolerance = next.includes("annualPropertyBill") && !initial.display?.seniorLaunchParcel ? 500 : 0;
+        const delta = Math.round(Number(result.total) * 100) - Math.round(Number(initial.total) * 100);
+        assert.ok(Math.abs(delta) <= tolerance, `${id} ${next} ${initial.total} -> ${result.total}`);
+        assert.equal(result.recovery, initial.recovery, id);
+        assert.equal(result.sales, initial.sales, id);
+      }
+      if (left.length > 1 && (next.length < 3 || next.every((k, i) => k === [...entries.keys()][i])))
+        visit(
+          draft,
+          left.filter(k => k !== key),
+          next,
+        );
+    }
+    assert.ok(reachable, JSON.stringify(left));
+  }
+  visit(s, [...entries.keys()], []);
+}
+
+for (const status of ["single", "married-filing-jointly", "head-of-household"] as const) {
+  test(`NJ ${status} confirms the displayed owner history in every order`, () => {
+    // Rotate through both sides of the ANCHOR cap, Worksheet H ceiling,
+    // standard deduction, SALT cap and $50,000 sales band. Include the
+    // PAS example's different relation between home value and levy.
+    const wages = [30000, 48500, 49000, 49500, 50000, 100000, 150000, 150001, 168268, 172475, 200000];
+    const standard = status === "single" ? 16100 : status === "head-of-household" ? 24150 : 32200;
+    for (const age of [25, 35, 62, 65, 70, 75]) {
+      const rate = age === 70 ? 9000 / 530800 : 23015962900 / 1436187203700;
+      const centers = [1000, 1500, 4500, 15000, standard - 885.16, standard, 40400 - 885.16, 40015, 40400];
+      for (const [i, cash] of [undefined, 0, 500, 1500].entries()) {
+        for (const [j, center] of centers.entries()) {
+          for (const side of [-1, 0, 1]) {
+            const pay = wages[(age + i + 3 * j + side) % wages.length];
+            const s = owner("NJ", 0, pay, age);
+            delete s.homeOverrides;
+            s.household.homeValue = Math.round((center + side) / rate);
+            const u = s.filingUnit;
+            u.filingStatus = status;
+            u.adults[0].annualHealthPremium = 0;
+            if (cash !== undefined) u.njPropertyPayments = cash;
+            if (status === "married-filing-jointly") {
+              const second = Math.floor(pay / 3);
+              u.adults[0].grossAnnualWages -= second;
+              u.adults.push({ ...u.adults[0], id: "adult-2", grossAnnualWages: second });
+            } else if (status === "head-of-household") {
+              u.dependents.push({
+                id: "child-1",
+                age: 4,
+                eligibleSsn: true,
+                monthsInHome: 12,
+                relationship: "child",
+                fullTimeStudent: false,
+                permanentlyDisabled: false,
+                eitcQualifyingChild: true,
+                childTaxCreditQualifyingChild: true,
+                otherDependentCreditEligible: false,
+              });
+            }
+            confirmNj(s);
+          }
+        }
       }
     }
   });

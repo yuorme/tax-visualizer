@@ -183,22 +183,16 @@ export function priceNj<T extends Priced>(
   const invalid = invalidAmounts(u, unbounded);
   if (invalid) return { status: "incomplete", gaps: [invalid] };
   const cash = u.njPropertyPayments;
-  // Leave the recovery unset for the federal Pub. 525 calculation on
-  // visitor owner returns, whether the payment was entered or inferred.
-  // The published PAS history expressly assumes no earlier federal
-  // benefit. For a regular ANCHOR estimate use the same proxy as #601.
-  const proxy =
-    facts.visitorDefaults &&
-    !facts.seniorLaunchParcel &&
-    facts.annualOwnerTax.status === "available" &&
-    u.njTaxableRecovery === undefined;
-  const recovery = household && !proxy && cash && u.njTaxableRecovery === undefined;
+  // Visitor estimates arrive with a fixed share, including zero on the
+  // prior return. Only an unresolved filed payment needs the range test.
+  const recovery = household && cash && u.njTaxableRecovery === undefined;
   const common = {
     ...facts,
     northeastClaimBound: "common" as const,
     ...(household &&
-      !proxy &&
-      (cash !== undefined || facts.seniorLaunchParcel) && { njTaxableRecovery: u.njTaxableRecovery ?? 0 }),
+      (cash !== undefined || facts.seniorLaunchParcel || u.njTaxableRecovery !== undefined) && {
+        njTaxableRecovery: u.njTaxableRecovery ?? 0,
+      }),
   };
   const result = price(njLevyInputs(common));
   if (result.status === "incomplete" || (!pension && !special && !worksheet && !care && !recovery && !embedded))

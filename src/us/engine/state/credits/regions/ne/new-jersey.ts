@@ -152,13 +152,19 @@ export function possiblePriorFreeze(a: FilingUnit["adults"][number]) {
 
 export function njPriorPayments(input: CreditInput, portion: "anchor" | "senior"): CreditResult | undefined {
   const u = input.filingUnit;
-  if (u.njPropertyPayments !== undefined)
-    return portion === "anchor"
-      ? { amount: 0 }
-      : { amount: u.njPropertyPayments, assumption: "Entered combined ANCHOR, Senior Freeze and Stay NJ payment." };
   const owner = input.quantities.tenure === "owner";
   const possiblePtr = u.adults.some(a => a.njPriorDisability || (owner && possiblePriorFreeze(a)));
-  if (!possiblePtr && !u.adults.some(a => outsideWorkingAgeCoverage(a) || a.njDisabled)) return;
+  const senior = u.adults.some(a => outsideWorkingAgeCoverage(a) || a.njDisabled);
+  if (u.njPropertyPayments !== undefined) {
+    // Keep a working owner's separate ANCHOR on its own credit line
+    // when confirmed. The combined line settles any embedded advance.
+    const j = input.jurisdictionInputs;
+    const anchorOnly = owner && j.visitorDefaults && !senior && !possiblePtr && !j.njEmbeddedRelief;
+    return portion === (anchorOnly ? "anchor" : "senior")
+      ? { amount: u.njPropertyPayments, assumption: "Combined ANCHOR, Senior Freeze and Stay NJ payment." }
+      : { amount: 0 };
+  }
+  if (!possiblePtr && !senior) return;
   const j = input.jurisdictionInputs;
   if (!(owner ? j.seniorLaunchParcel : j.northeastLaunchClaims))
     throw new CoverageError(
