@@ -3,7 +3,8 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
-import { listYears, loadYear } from "../src/data/load.ts";
+import { createYearFixture } from "../scripts/test-fixtures/year.ts";
+import { listYears } from "../src/data/load.ts";
 import type { YearData } from "../src/data/schema.ts";
 import { DEFAULT_INCOME, spendEst } from "../src/ui/defaults.ts";
 import {
@@ -15,6 +16,13 @@ import {
   tooltips,
 } from "../src/ui/notes.ts";
 import { portfolioAssumptions } from "../src/ui/portfolio.ts";
+
+const loadYear = createYearFixture();
+let year2026: YearData;
+
+test.beforeEach(() => {
+  year2026 = loadYear(2026);
+});
 
 // The page's own starting values, so the notes are checked against what the page uses.
 const page: PageDefaults = { defaultIncome: DEFAULT_INCOME, spendEst };
@@ -51,7 +59,7 @@ for (const year of listYears())
   });
 
 test("Health Services Fund wording follows program presence and changed parameters, not the calendar year", () => {
-  const y = structuredClone(loadYear(2026));
+  const y = year2026;
   const qc = byCode(y, "QC");
   assert.ok(qc.healthServicesFund);
   qc.healthServicesFund.params.threshold = 19000;
@@ -160,7 +168,7 @@ for (const year of [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]) {
 }
 
 test("NWT wording follows thresholds and estimate status", () => {
-  const y = structuredClone(loadYear(2026));
+  const y = year2026;
   const nt = byCode(y, "NT");
   const selected = nt.childBenefit;
   assert.ok(selected?.program === "nwt-child-benefit-age-groups");
@@ -180,7 +188,7 @@ test("NWT wording follows thresholds and estimate status", () => {
 });
 
 test("flat federal basic personal amounts render without a fictitious federal phase-out", () => {
-  const y = structuredClone(loadYear(2025));
+  const y = loadYear(2025);
   y.federal.basicPersonalAmount = 12069;
   const text = render(y);
   assert.match(text, /\$12,069 federally/);
@@ -200,7 +208,7 @@ test("2023 notes describe PEI surtax and separate NL periods without later progr
 });
 
 test("historical notes distinguish school-tax relief and statutory NL reductions from later approximations", () => {
-  const y = structuredClone(loadYear(2025));
+  const y = loadYear(2025);
   const mb = y.provinces.find(p => p.code === "MB");
   const nl = y.provinces.find(p => p.code === "NL");
   assert.ok(mb && nl);
@@ -255,7 +263,7 @@ for (const year of listYears()) {
 }
 
 test("2026: notes quote the year's figures", () => {
-  const text = render(loadYear(2026));
+  const text = render(year2026);
   for (const s of [
     "federal: 14% of $16,452",
     "up to the 2026 dollar limit of $33,810",
@@ -354,7 +362,7 @@ for (const year of listYears())
 
 test("rough property tax placeholders are listed apart and flagged in the tooltip", () => {
   // Synthetic: no current year has a rough rate, so two territories are made placeholders to keep the wording covered.
-  const y = structuredClone(loadYear(2026));
+  const y = year2026;
   for (const p of y.provinces) {
     delete p.propertyTax.estimated;
     if (p.code === "YT" || p.code === "NU") Object.assign(p.propertyTax, { rate: 0.01, rough: true, estimated: true });
@@ -366,7 +374,7 @@ test("rough property tax placeholders are listed apart and flagged in the toolti
 });
 
 test("published city rates carry no estimate caveat", () => {
-  const y = structuredClone(loadYear(2026));
+  const y = year2026;
   for (const p of y.provinces) delete p.propertyTax.estimated;
   const text = render(y);
   assert.ok(text.includes("from 0.34% in Vancouver to 1.67% in Charlottetown. Editing"));
@@ -375,7 +383,7 @@ test("published city rates carry no estimate caveat", () => {
 });
 
 test("a single estimated property tax rate is named, and stays in the list", () => {
-  const y = structuredClone(loadYear(2026));
+  const y = year2026;
   for (const p of y.provinces) p.propertyTax.estimated = p.code === "ON";
   const text = render(y);
   assert.ok(text.includes("Iqaluit 1.57%, Toronto 0.77%, Montreal"));
@@ -388,7 +396,7 @@ test("a single estimated property tax rate is named, and stays in the list", () 
 });
 
 test("when every provincial property tax rate is estimated, the notes say so once", () => {
-  const y = structuredClone(loadYear(2026));
+  const y = year2026;
   for (const p of y.provinces) p.propertyTax.estimated = true;
   const text = render(y);
   assert.ok(
@@ -502,7 +510,7 @@ function byCode(y: YearData, code: string) {
 
 for (const [what, change, expect, gone] of CASES)
   test(`changing the ${what} changes the notes`, () => {
-    const y = structuredClone(loadYear(2026));
+    const y = year2026;
     assert.ok(render(y).includes(gone), `2026 text should include ${gone}`);
     change(y);
     const text = render(y);

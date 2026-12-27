@@ -13,13 +13,15 @@ remain available to the filed calculation. For the dollar checks below, hold eac
 
 - **Oregon.** [OR-WFHDC instructions, line 14](https://www.oregon.gov/obtp/Documents/2025%20OR-WFHDC%20Instructions.pdf#page=6)
   and [OAR 150-315-0121](../sources/p669-or-rule.txt) count household members separately from federal
-  qualifying people. Six months meets the household test. Assume a claimed relative is related, a foster
-  placement is unrelated and there is no custody release. Count newborns for the time since birth.
+  qualifying people. Six months meets the household test. Assume a claimed relative is related and a foster
+  placement is unrelated. Count newborns for the time since birth. An unclaimed resident child
+  outside the care roster needs [membership confirmation](p1258.md#oregon-custody-and-form-2441)
+  unless the release direction is given.
   An explicit household answer controls for someone outside the qualifying care roster. At $21,640 of wages,
   a parent and five-year-old use row J, so $1,000 × 73% = $730. A third member makes the guideline $27,320
   and the share 79.2%, row H, so $1,000 × 63% = $630. Five months excludes the relative and seven includes
   them. Assume no duplication with a medical deduction. With $4,000 reimbursed, one eligible child and an
-  unclaimed older child, min($1,000 + $4,000, $12,000 − $4,000) × 73% = $3,650.
+  unclaimed older child explicitly excluded from the household, min($1,000 + $4,000, $12,000 − $4,000) × 73% = $3,650.
   After removal of the last care row, assign remaining reimbursements to an only child on the Oregon
   worksheet. At $48,000 of wages, a five-year-old is usually four on January 1. For two people,
   $48,000 ÷ $21,640 is between 220% and 230%. Row S gives min($2,500, $12,000 − $2,500) × 33% = $825.

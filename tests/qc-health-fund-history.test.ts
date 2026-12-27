@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
-import { loadYear } from "../src/data/load.ts";
+import { createYearFixture } from "../scripts/test-fixtures/year.ts";
 import { provinceSchema } from "../src/data/schema.ts";
 import { ElectionBound as Bound } from "../src/engine/election-bounds.ts";
 import { healthServicesFund } from "../src/engine/health-services-fund.ts";
@@ -10,6 +10,8 @@ import { blank, compute, type Household, type Person } from "../src/engine/index
 import { pensionElectionBounds } from "../src/engine/pension-splitting.ts";
 import { quebecElectionCostBound } from "../src/engine/quebec-pension-search.ts";
 import { scheduleF } from "./qc-health-fund-form.ts";
+
+const yearForCase = createYearFixture();
 
 interface Case {
   id: string;
@@ -23,7 +25,6 @@ interface Case {
 const fixture: { defaults: Omit<Household, "people">; cases: Case[] } = JSON.parse(
   fs.readFileSync(new URL("./golden/features/qc-health-fund-history.json", import.meta.url), "utf8"),
 );
-const years = new Map(fixture.cases.map(c => [c.year, loadYear(c.year)]));
 const near = (a: number, b: number, label: string) => assert.ok(Math.abs(a - b) < 1e-7, `${label}: ${a} != ${b}`);
 
 test("historical HSF goldens cover every material boundary in all six years", () => {
@@ -36,7 +37,7 @@ test("historical HSF goldens cover every material boundary in all six years", ()
 
 for (const c of fixture.cases) {
   test(`historical HSF independent golden: ${c.id}`, () => {
-    const y = years.get(c.year);
+    const y = yearForCase(c.year);
     const p = y?.provinces.find(p => p.code === "QC");
     assert.ok(y && p);
     const hh: Household = {
@@ -83,7 +84,7 @@ for (const c of fixture.cases) {
 }
 
 test("2019 TP-1 line 248 includes employee enhancement and never double-deducts business enhancement", () => {
-  const y = loadYear(2019);
+  const y = yearForCase(2019);
   const p = y.provinces.find(p => p.code === "QC");
   assert.ok(p?.healthServicesFund);
   const hh = { ...fixture.defaults, people: [{ ...blank(57400), oth: 20000 }] };
@@ -105,7 +106,7 @@ test("2019 TP-1 line 248 includes employee enhancement and never double-deducts 
 });
 
 test("HSF remains in the registered pension-election tax bound for either deduction program", () => {
-  const y = loadYear(2025);
+  const y = yearForCase(2025);
   const qc = y.provinces.find(p => p.code === "QC");
   assert.ok(qc?.healthServicesFund);
   for (const program of ["qc-health-services-fund", "qc-health-services-fund-line-248"] as const) {
@@ -137,7 +138,7 @@ test("HSF remains in the registered pension-election tax bound for either deduct
 });
 
 test("the pension cache invalidates on an HSF program or threshold edit", () => {
-  const y = loadYear(2019);
+  const y = yearForCase(2019);
   const p = y.provinces.find(p => p.code === "QC");
   assert.ok(p?.healthServicesFund);
   const hh = { ...fixture.defaults, people: [blank(57400)], monthlySpending: 0 as const, driving: undefined };

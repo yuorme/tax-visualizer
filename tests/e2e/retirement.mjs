@@ -2,7 +2,8 @@
 // explicit Person, so a page that lost a field, used a fixed age or sent `age: null` shows up as a different number
 // or as a script error, which the harness records on every state.
 import assert from "node:assert/strict";
-import { listYears, loadCpi, loadYear } from "../../src/data/load.ts";
+import { loadYear } from "../../scripts/test-fixtures/browser-year.ts";
+import { listYears, loadCpi } from "../../src/data/load.ts";
 import { historyComparison } from "../../src/engine/history.ts";
 import { blank, compute } from "../../src/engine/index.ts";
 import { money, rate } from "../../src/ui/notes.ts";
@@ -12,9 +13,14 @@ import { openTopic } from "./topics.mjs";
 
 const saved = p => p.evaluate(() => JSON.parse(localStorage.getItem("taxcmp")));
 const NEWEST = Math.max(...listYears());
-const supported = listYears()
-  .sort((a, b) => a - b)
-  .filter(y => loadYear(y).federal.payroll.employeeRetirement);
+// Inventory and unrelated smoke commands import these steps without running them.
+let cachedYears;
+function supportedYears() {
+  cachedYears ??= listYears()
+    .sort((a, b) => a - b)
+    .filter(y => loadYear(y).federal.payroll.employeeRetirement);
+  return cachedYears.slice();
+}
 
 async function load(p, state = {}) {
   await p.evaluate(
@@ -105,19 +111,22 @@ const examplePerson = (year = 2025) => ({
   birthMonth: 1,
   employeePayroll: { qppElection: { stop: EXAMPLE_ENTRY.qppStop, pensionPayableFrom: EXAMPLE_ENTRY.qppPayableFrom } },
 });
-const exampleInput = person => ({
+const exampleInput = (person, year = loadYear(2025)) => ({
   ...household(person),
-  driving: { km: EXAMPLE_KM, lPer100km: loadYear(2025).federal.driving.efficiency },
+  driving: { km: EXAMPLE_KM, lPer100km: year.federal.driving.efficiency },
 });
-const exampleResult = () => {
+let example;
+function exampleResult() {
+  if (example) return example;
   const y = loadYear(2025);
-  return compute(
+  const { avg, me } = compute(
     y,
     y.provinces.find(x => x.code === "QC"),
-    exampleInput(examplePerson()),
+    exampleInput(examplePerson(), y),
   );
-};
-const EXAMPLE_QPP = Math.round(exampleResult().me.pay.base + exampleResult().me.pay.enh);
+  example = Object.freeze({ avg, qpp: Math.round(me.pay.base + me.pay.enh) });
+  return example;
+}
 /** The home province's QPP, base plus enhanced, from the Payroll table of the results. */
 async function shownQpp(p) {
   const text = (await p.textContent("#detail-body")).replace(/\s+/g, " ");
@@ -313,7 +322,7 @@ export const RETIREMENT_STEPS = [
   [
     "retirement: historical selected years apply retirement payroll and retain birth inputs",
     async p => {
-      for (const year of supported.filter(year => year < 2025)) {
+      for (const year of supportedYears().filter(year => year < 2025)) {
         await load(p, { year, retirement: [{ birthYear: year - 70, birthMonth: 6 }] });
         await open(p);
         assert.equal(await p.locator("#retirement-gate").isVisible(), false);
@@ -344,6 +353,7 @@ export const RETIREMENT_STEPS = [
       await load(p, { retirement: [{ birthYear: 1955, birthMonth: 6 }], historyOpen: true, historyMode: "nominal" });
       assert.equal(await p.locator("#history-view").isVisible(), true);
       assert.equal(await p.locator("#retirement-gate").isVisible(), false);
+      const supported = supportedYears();
       const expected = supported.map(year => {
         const y = loadYear(year);
         const person = { ...blank(100000), age: year - 1955, birthMonth: 6 };
@@ -386,7 +396,7 @@ export const RETIREMENT_STEPS = [
         (await historyRows(p)).map(row => row[0]),
         [String(NEWEST)],
       );
-      assert.ok((await historyTip(p)).includes(`${supported[0]}–${NEWEST - 1} left out`));
+      assert.ok((await historyTip(p)).includes(`${supportedYears()[0]}–${NEWEST - 1} left out`));
       await p.click("#history-real");
       await settle(p);
       assert.ok(await p.locator("#history-empty").isVisible());
@@ -412,9 +422,10 @@ export const RETIREMENT_STEPS = [
       assert.equal(await shownQpp(p), 3616);
       await setDate(p, "qppPayableFrom", 2025, 6);
       assert.match(await p.textContent("#retirement-status"), /QPP applies to 5 of 12 months.*stop election is valid/);
-      assert.equal(await shownQpp(p), EXAMPLE_QPP);
-      assert.equal(EXAMPLE_QPP, 1376, "issue #270's figure, independent of the page");
-      assert.equal(await shownRate(p, "QC"), `${(exampleResult().avg * 100).toFixed(1)}%`);
+      const { qpp, avg } = exampleResult();
+      assert.equal(await shownQpp(p), qpp);
+      assert.equal(qpp, 1376, "issue #270's figure, independent of the page");
+      assert.equal(await shownRate(p, "QC"), `${(avg * 100).toFixed(1)}%`);
       assert.deepEqual(
         (await saved(p)).retirement[0],
         {
@@ -429,7 +440,7 @@ export const RETIREMENT_STEPS = [
       );
       // A June first payment is a separate fact: it alone wouldn't qualify a May form, and it changes nothing here.
       await setDate(p, "pensionSince", 2025, 6);
-      assert.equal(await shownQpp(p), EXAMPLE_QPP);
+      assert.equal(await shownQpp(p), qpp);
       await p.selectOption("#ret-qppPayableFrom-month", "");
       await settle(p);
       assert.equal(await shownQpp(p), 3616, "half a payable date never reaches the engine");
@@ -449,7 +460,7 @@ export const RETIREMENT_STEPS = [
         ["#ret-pensionSince-month", "6"],
       ])
         assert.equal(await p.inputValue(id), value, id);
-      assert.equal(await shownQpp(p), EXAMPLE_QPP);
+      assert.equal(await shownQpp(p), qpp);
       await p.selectOption("#ret-qppStop-month", "");
       await settle(p);
       assert.equal(await p.locator("#ret-qppPayableFrom-field").isVisible(), false, "it goes with the stop");
@@ -462,7 +473,7 @@ export const RETIREMENT_STEPS = [
       await settle(p);
       assert.equal(await p.locator("#ret-qppPayableFrom-field").isVisible(), true);
       assert.equal(await p.inputValue("#ret-qppPayableFrom-month"), "6");
-      assert.equal(await shownQpp(p), EXAMPLE_QPP);
+      assert.equal(await shownQpp(p), qpp);
     },
   ],
   [
@@ -539,7 +550,7 @@ export const RETIREMENT_STEPS = [
       assert.equal(await p.inputValue("#ret-qppStop-month"), "5");
       assert.equal(await p.inputValue("#ret-qppPayableFrom-year"), "");
       assert.equal(await p.inputValue("#ret-qppPayableFrom-month"), "");
-      assert.equal(await shownQpp(p), EXAMPLE_QPP, "the earlier receipt still qualifies the stop");
+      assert.equal(await shownQpp(p), exampleResult().qpp, "the earlier receipt still qualifies the stop");
 
       await load(p);
       const ordinary = await shownRate(p, "ON");
@@ -666,7 +677,7 @@ export const RETIREMENT_RESPONSIVE_STEPS = [
     "layout: retirement history shows its supported rows and tooltip",
     async p => {
       await load(p, { retirement: [{ birthYear: 1955, birthMonth: 6 }], historyOpen: true, historyMode: "nominal" });
-      assert.equal(await p.locator("#history-rows tr").count(), supported.length);
+      assert.equal(await p.locator("#history-rows tr").count(), supportedYears().length);
       await historyTip(p);
       assert.ok((await inspect(p)).scrollWidth <= p.viewportSize().width);
       await load(p);

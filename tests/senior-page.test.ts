@@ -1,18 +1,24 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { loadYear } from "../src/data/load.ts";
+import { createYearFixture } from "../scripts/test-fixtures/year.ts";
 import { blank, type Person, type RetirementReceipt } from "../src/engine/types.ts";
 import { portfolioAssumptions } from "../src/ui/portfolio.ts";
 import { normalizeRetirement, withRetirement } from "../src/ui/retirement.ts";
-import { normalizeScenario, readScenario, scenarioHash } from "../src/ui/scenario-url.ts";
+import { normalizeScenario, readScenario, type ScenarioContext, scenarioHash } from "../src/ui/scenario-url.ts";
 import { normalizeReceipts, seniorGate, withSeniorIncome } from "../src/ui/senior-income.ts";
 
-const context = {
-  years: [2024, 2025, 2026],
-  provinces: ["ON", "AB", "QC"],
-  treatyRate: () => 0.15,
-  portfolioDefaults: portfolioAssumptions([loadYear(2026)]),
-};
+const loadYear = createYearFixture();
+let context: ScenarioContext;
+
+test.beforeEach(() => {
+  context = {
+    years: [2024, 2025, 2026],
+    provinces: ["ON", "AB", "QC"],
+    treatyRate: () => 0.15,
+    portfolioDefaults: portfolioAssumptions([loadYear(2026)]),
+  };
+});
+
 const receipts: RetirementReceipt[] = [
   { type: "rppLifetime", amount: 10000.25 },
   { type: "rrif", amount: 3000, survivorEligible: false },
@@ -86,7 +92,7 @@ test("historical years apply receipts, while missing data and incomplete age ret
   assert.deepEqual(older, { ...blank(0), age: 64, birthMonth: 12, retirementIncome: receipts });
   assert.equal(person.retirementIncome, receipts);
   assert.equal(seniorGate([older], loadYear(2024), [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026], true), "");
-  const unsupported = structuredClone(loadYear(2024));
+  const unsupported = loadYear(2024);
   delete unsupported.federal.seniorCredits;
   assert.deepEqual(withSeniorIncome(older, unsupported), { ...blank(0), age: 64, birthMonth: 12 });
   assert.match(seniorGate([person], unsupported, [2025, 2026], true), /2025 and 2026 only/);

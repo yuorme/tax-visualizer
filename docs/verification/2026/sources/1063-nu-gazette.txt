@@ -1,0 +1,52 @@
+Title: Nunavut Gazette Part II, R-006-2015, Amount of Benefit Regulations
+URL: https://www.nunavutlegislation.ca/en/file-download/download/public/3669
+Fetched: 2026-12-27
+SHA-256 of the original: ad2863cf0e28d48a72820db581e5765f82b5c6e3d92bd9cad9813ecf9539813f
+Publication date modified: 2015-03-31
+PDF pages: 1,11 of 12
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 12 ---
+
+Nunavut Gazette
+Gazette du Nunavut
+Part II/Partie II
+2015-03-31 Vol. 17, No. 3 / Vol. 17, n° 3
+TABLE OF CONTENTS/ SI: Statutory Instrument/ R: Regulation/ NSI: Non Statutory Instrument/
+TABLE DES MATIÈRES TR : Texte réglementaire R : Règlement TNR : Texte non réglementaire
+Registration No./ Name of Instrument/
+N° d’enregistrement Titre du texte Page
+R-003-2015 Tariff of Fees Amendment Regulations 19
+R-003-2015 Règlement portant modification du Tarif des honoraires 21
+R-004-2015 Alcohol Education Committee Election Regulations, 2015 23
+R-004-2015 Règlement de 2015 sur l’élection d’un comité d’éducation à la consommation
+d’alcool 24
+R-005-2015 Workers' Compensation General Regulations, amendment (2015) 25
+R-005-2015 Règlement général sur l’indemnisation des travailleurs―Modification (2015) 26
+R-006-2015 Amount of Benefit Regulations, amendment 27
+R-006-2015 Règlement sur le montant des prestations—Modification 27
+
+--- PDF page 11 of 12 ---
+
+Part II /Partie II Nunavut Gazette / Gazette du Nunavut Vol. 17, No.3/ Vol. 17, n°3
+27
+SENIOR CITIZENS BENEFITS ACT
+R-006-2015
+Registered with the Registrar of Regulations
+2015-03-27
+AMOUNT OF BENEFIT REGULATIONS, amendment
+The Commissioner, on the recommendation of the Minister, under section 9 of the Senior Citizens Benefits Act and every enabling power,
+makes the annexed amendment to the Amount of Benefit Regulations, R.R.N.W.T. 1990, c.S-7.
+1. Section 1 of the Amount of Benefit Regulations, R.R.N.W.T. 1990, c.S-7, is amended by striking out "$175"
+and by substituting "$200".
+LOI SUR LES PRESTATIONS AUX PERSONNES ÂGÉES
+R-006-2015
+Enregistré auprès du registraire des règlements
+2015-03-27
+RÈGLEMENT SUR LE MONTANT DES PRESTATIONS—Modification
+Sur la recommandation du ministre, en vertu de l’article 9 de la Loi sur les prestations aux personnes âgées et de tout
+pouvoir habilitant, la commissaire prend le règlement ci-après portant modification du Règlement sur le montant des
+prestation,. R.R.T.N.-O. 1990, ch. S-7.
+1. L’article 1 du Règlement sur le montant des prestations est modifié par suppression de « 175 $ » et par
+substitution de « 200 $ ».

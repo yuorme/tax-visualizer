@@ -1,5 +1,5 @@
 import type { FilingUnit } from "../../../../../contracts/household.ts";
-import { careEarnedIncomeLimit, section21Persons } from "../../../../federal/care.ts";
+import { careEarnedIncomeLimit, careRoster, section21Persons } from "../../../../federal/care.ts";
 import { type Fields, program } from "../../../../federal/parameters.ts";
 import { decimalSum } from "../../../../wage-arithmetic.ts";
 import { careWorksheet } from "../../../base/care-coverage.ts";
@@ -78,7 +78,9 @@ function januaryAges(unit: FilingUnit, person: CarePerson) {
 function oregon({ input, federalData }: CreditEnvironment, params: Fields) {
   const unit = input.filingUnit;
   let care = unit.dependentCare;
-  const excluded = (care ?? unit.paScheduleDC)?.excludedDependentCareBenefits ?? 0;
+  const filed = input.federalCareSource !== "household" ? federalLines(input).additionalLines : undefined;
+  if (filed?.careQualifyingPersons === 0) return 0;
+  const excluded = filed?.careExcludedBenefits ?? (care ?? unit.paScheduleDC)?.excludedDependentCareBenefits ?? 0;
   const months = care?.deemedEarningsMonths ?? [];
   const student = months.some(m => m.reason === "student") || unit.adults.some(a => a.careFullTimeStudent);
   if (care?.orStudentCare || (student && care?.orStudentCare === undefined))
@@ -99,7 +101,13 @@ function oregon({ input, federalData }: CreditEnvironment, params: Fields) {
   if (!care?.persons.length || !federalData)
     careGap("or-working-family-dependent-care", "Identify the qualifying people and expenses for Schedule OR-WFHDC.");
   const rule = program(federalData, "incomeTax", "us-federal-child-dependent-care-credit-v1", unit.filingStatus);
-  const persons = section21Persons({ ...unit, dependentCare: care }, rule.params) ?? [];
+  const current = { ...unit, dependentCare: care };
+  const named = section21Persons(current, rule.params) ?? [];
+  const count = filed?.careQualifyingPersons ?? named.length;
+  // On a standalone return the filed count decides the cap. Restore matching
+  // unpaid identities for the January age column without replacing filed amounts.
+  const roster = count > named.length ? careRoster(current, rule.params).persons : named;
+  const persons = roster.length === count ? roster : named;
   const unidentified = care.persons.some(row => !persons.some(p => p.personId === row.personId));
   if ((!persons.length || (excluded && unidentified)) && !visitor?.has("orCareReimbursements"))
     careGap(
@@ -119,11 +127,30 @@ function oregon({ input, federalData }: CreditEnvironment, params: Fields) {
       else members.delete(dependent.id);
       continue;
     }
-    if (members.has(dependent.id)) continue;
     const record = care.persons.find(p => p.personId === dependent.id);
-    // Schedule OR-WFHDC line 14 says at least half the year. The federal
-    // qualifying-person test above separately requires more than half.
-    if (visitor?.has("orWfhdcHouseholdMember")) {
+    // Lines 12 and 14 follow custody in either direction, independently of
+    // the care age. A signed release attached here belongs to the other home.
+    const isChild = dependent.relationship === "child" || dependent.relationship === "stepchild";
+    if (isChild) {
+      const release = unit.maForm1?.people?.[dependent.id]?.dependency;
+      if (release === "signed-release") {
+        members.delete(dependent.id);
+        continue;
+      }
+      // Only the visitor estimate can use an omitted qualifying person for membership.
+      if (
+        release === "released-to-other-parent" ||
+        ((record || visitor) && persons.some(p => p.personId === dependent.id))
+      ) {
+        if (record?.residenceTestMet ?? (dependent.age === 0 || dependent.monthsInHome > halfYear))
+          members.add(dependent.id);
+        continue;
+      }
+    }
+    if (members.has(dependent.id)) continue;
+    // Line 14 uses at least half a year. Section 21 separately requires more than half.
+    // The relative and foster assumptions cannot settle an unclaimed child's custody.
+    if (visitor?.has("orWfhdcHouseholdMember") && (!isChild || section24Dependent(dependent))) {
       const resident = record?.residenceTestMet ?? (dependent.age === 0 || dependent.monthsInHome >= halfYear);
       if (resident && section24Dependent(dependent) && dependent.relationship !== "foster-child")
         members.add(dependent.id);
@@ -144,6 +171,7 @@ function oregon({ input, federalData }: CreditEnvironment, params: Fields) {
     members.add(dependent.id);
   }
   const size = Math.min(members.size, number(params, "maximum-household-size", "count"));
+  if (size < 2) return 0; // No qualifying household on lines 11–15. The table starts at two.
   const poverty = arrayNumber(params, "poverty-guidelines-household-two-through-eight", size - 2, "USD/year");
   const agi = Math.max(federalAgi(input), input.base.adjustedGrossIncome);
   const thresholds = datumArray(params, "fpl-ratio-upper-a-through-x");
@@ -171,10 +199,10 @@ function oregon({ input, federalData }: CreditEnvironment, params: Fields) {
   if (rate !== rateFor(Math.min(...ages.map(([, high]) => high))))
     careGap("orAgeOnJanuary1", "Enter January 1 age to select the Oregon percentage.");
   const expenses = Math.round(decimalSum(lines.careNetExpenses ?? 0, excluded));
-  const cap = number(params, persons.length === 1 ? "expense-cap-one" : "expense-cap-two-or-more", "USD/year");
+  const cap = number(params, count === 1 ? "expense-cap-one" : "expense-cap-two-or-more", "USD/year");
   if (!rate) return 0;
   const expenseLimit = Math.min(expenses, Math.max(0, cap - excluded));
-  const earnings = careEarnedIncomeLimit(unit, input.workers, persons.length, rule.params, expenseLimit, "incapable");
+  const earnings = careEarnedIncomeLimit(unit, input.workers, count, rule.params, expenseLimit, "incapable");
   const basis = Math.min(expenseLimit, earnings);
   // Code 351 excludes dependents. OR-A can cover their expenses only when
   // some medical spending remains outside the adults' reported shares.
