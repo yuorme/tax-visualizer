@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
-import { loadYear } from "../src/data/load.ts";
+import { createYearFixture } from "../scripts/test-fixtures/year.ts";
 import { blank, creditsOf, type Household, household, type Person } from "../src/engine/index.ts";
+
+const yearForCase = createYearFixture();
 
 const cases: {
   id: string;
@@ -36,7 +38,7 @@ function input(people: Person[]): Household {
 for (const c of cases) {
   for (const reverse of [false, true]) {
     test(`CWB secondary cap golden: ${c.id}, ${reverse ? "reversed" : "original"} partners`, () => {
-      const y = loadYear(c.year);
+      const y = yearForCase(c.year);
       const p = y.provinces.find(p => p.code === c.province);
       assert.ok(p);
       const people = c.people.map(person => ({ ...blank(0), ...person }));
@@ -73,7 +75,7 @@ for (const c of cases) {
 
 for (const year of [2025, 2026]) {
   test(`${year}: CWB caps the secondary earner exemption at their net income`, () => {
-    const y = loadYear(year);
+    const y = yearForCase(year);
     const p = y.provinces.find(p => p.code === "ON");
     assert.ok(p);
     const r = household(y, p, input([blank(45_000), { ...blank(15_000), ded: 14_000 }]));
@@ -82,7 +84,7 @@ for (const year of [2025, 2026]) {
     assert.ok(Math.abs(actual - (year === 2025 ? 721.1 : 868.9)) < 1e-8, `CWB ${actual}`);
   });
   test(`${year}: the secondary cap does not alter single or unrelated-adult CWB`, () => {
-    const y = loadYear(year);
+    const y = yearForCase(year);
     const p = y.provinces.find(p => p.code === "ON");
     assert.ok(p);
     for (const people of [[blank(30_000)], [blank(30_000), { ...blank(15_000), ded: 14_000 }]]) {

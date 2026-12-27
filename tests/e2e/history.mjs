@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { tsImport } from "tsx/esm/api";
-import { listYears, loadCpi, loadYear } from "../../src/data/load.ts";
+import { loadYear } from "../../scripts/test-fixtures/browser-year.ts";
+import { listYears, loadCpi } from "../../src/data/load.ts";
 import { historyComparison } from "../../src/engine/history.ts";
 import { blank, childcareOf, compute } from "../../src/engine/index.ts";
 import { money, rate } from "../../src/ui/notes.ts";

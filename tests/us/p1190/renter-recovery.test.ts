@@ -1,19 +1,23 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { productionYear } from "../../../scripts/us/test-fixtures/production-year.ts";
 import { defaultUsScenario } from "../../../src/ui/country/us-scenario.ts";
 import { changeHome, parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
-import { loadYear } from "../../../src/us/data/load.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { applySocialSecurity, fieldsFor } from "../../../src/us/ui/topics/fields.ts";
 import { topicNames, viewSchema } from "../../../src/us/ui/topics/view.ts";
 import { complete } from "../p5/helpers.ts";
 import golden from "./golden.json" with { type: "json" };
 
-const year = loadYear(2026);
-const data = {
-  ...year,
-  jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === "US-NJ" || j.jurisdiction === "US-IN"),
-};
+let data: ReturnType<typeof productionYear>;
+
+test.beforeEach(() => {
+  const year = productionYear(2026);
+  data = {
+    ...year,
+    jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === "US-NJ" || j.jurisdiction === "US-IN"),
+  };
+});
 
 function edit(s: UsScenario, id: string, value: string | number) {
   const field = topicNames.flatMap(topic => fieldsFor(topic, s, viewSchema.parse({}))).find(f => f.id === id);
