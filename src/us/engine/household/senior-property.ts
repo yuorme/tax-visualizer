@@ -559,9 +559,11 @@ export function resolveSeniorProperty(
           estimated: true,
           derivation: scale
             ? `Typical senior owner’s assessment scaled by entered home value divided by $${scale.median} before fixed relief and caps.`
-            : data.jurisdiction === "US-DE" && !schoolEligible
-              ? "Assumed senior residence (#794). Long-held principal home. No owner reached the school credit age by June 30. No other relief."
-              : `Assumed senior residence (#794). ${ownerDescription(residence)}`,
+            : personal && (residence.njClaims || (program.program === "mn-homestead-refund-v2" && separateRefund))
+              ? "Typical senior assessment. See the prior income and payment assumptions beside this total."
+              : data.jurisdiction === "US-DE" && !schoolEligible
+                ? "Assumed senior residence (#794). Long-held principal home. No owner reached the school credit age by June 30. No other relief."
+                : `Assumed senior residence (#794). ${ownerDescription(residence)}`,
         },
       },
     };

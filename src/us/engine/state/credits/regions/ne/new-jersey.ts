@@ -175,6 +175,8 @@ export function njPriorPayments(input: CreditInput, portion: "anchor" | "senior"
   ) {
     example.gross2024 = Math.max(example.gross2024, input.base.adjustedGrossIncome);
     example.gross2025 = Math.max(example.gross2025, input.base.adjustedGrossIncome);
+    example.income2024 = Math.max(example.income2024, example.gross2024);
+    example.income2025 = Math.max(example.income2025, example.gross2025);
     example.ownerCreditClaimed = priorElection(input, example, rule.params, anchor.params);
   }
   const award = njPayments(anchor.params, rule.params, example, Math.max(...u.adults.map(a => a.age)), owner);

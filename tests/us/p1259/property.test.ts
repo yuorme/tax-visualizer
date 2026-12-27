@@ -6,6 +6,8 @@ import type { UsScenario } from "../../../src/us/contracts/household.ts";
 import { jurisdictionSchema } from "../../../src/us/contracts/values.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { assumedAnswer } from "../../../src/us/ui/topics/cards.ts";
+import { fieldsFor } from "../../../src/us/ui/topics/fields.ts";
+import { viewSchema } from "../../../src/us/ui/topics/view.ts";
 import golden from "./golden.json" with { type: "json" };
 
 const year = productionYear(2026);
@@ -175,4 +177,17 @@ test("NJ does not assume lower prior income when confirming the example", () => 
     s.filingUnit.njWorksheetH = 9000;
     assert.equal(price(s).total, r.total);
   }
+});
+
+test("NJ entering a displayed payment differs only by the editor's whole-dollar rounding", () => {
+  const s = owner("NJ", 8000);
+  const result = price(s);
+  assert.match(result.answer("njPropertyPayments")?.effective ?? "", /^\$3,348\.61 total/);
+  const field = fieldsFor("Home", s, viewSchema.parse({})).find(f => f.id === "njPropertyPayments");
+  assert.ok(field?.set);
+  field.set("3348.61");
+  assert.equal(s.filingUnit.njPropertyPayments, 3349);
+  assert.equal(price(s).total, (Number(result.total) - 0.39).toFixed(2));
+  s.filingUnit.njPropertyPayments = 3348.61;
+  assert.equal(price(s).total, result.total);
 });

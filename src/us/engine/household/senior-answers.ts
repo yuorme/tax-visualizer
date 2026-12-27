@@ -205,7 +205,9 @@ export function seniorAnswers(
   if (owner && j.mnHomesteadRefundReceived && (!home || !s.homeOverrides?.mnHomesteadRefundReceived))
     unavailable(
       "Personal Minnesota M1PR history",
-      `Separate refund with ${dollars(j.mnHomesteadRefundReceived.priorYearHouseholdIncome ?? 0)} prior household income`,
+      j.visitorPropertyIncome !== undefined
+        ? `No regular refund. Estimated prior household income ${dollars(j.visitorPropertyIncome)} is over the qualifying range`
+        : `Separate refund with ${dollars(j.mnHomesteadRefundReceived.priorYearHouseholdIncome ?? 0)} prior household income`,
     );
   if (!s.seniorResidence && !j.seniorLaunchParcel && !["US-ID", "US-RI", "US-AZ", "US-OR", "US-CA"].includes(state))
     return answers;

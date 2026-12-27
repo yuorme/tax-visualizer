@@ -108,9 +108,9 @@ function reliefHint(home: UsScenario["home"], payment: string, choice?: string) 
     "On the bill only means the assessor’s reductions are included. " +
     (choice ? `Select ${choice} for that bill before separate payments. ` : "");
   if (home === "US-NJ")
-    return `${assessor}We calculate the separately paid ${payment}. Choose Yes if you already took that off too and enter the amount included. Choose No for a bill before reductions. The senior estimate keeps earlier claims with either answer.`;
+    return `${assessor}We calculate the separately paid ${payment}. Choose Yes if you already took that off too and enter the amount included. Choose No for a bill before payments. The senior estimate keeps earlier claims with either answer. With Yes, enter zero if none of those payments reduced your bill.`;
   if (["US-MN", "US-NM", "US-WY"].includes(home))
-    return `${assessor}We calculate the separately paid ${payment}. Choose Yes if you already took that off too. Choose No for a bill before any reductions.`;
+    return `${assessor}We calculate the separately paid ${payment}. Choose Yes if you already took that off too. Choose No for a bill before that refund.`;
   const before = `Enter the bill before the ${payment}. We calculate it separately. If you subtracted it, add it back.`;
   if (home === "US-WI") return `${assessor}${before}`;
   return `${assessor}${before} Yes keeps separate refunds. Choose No for a bill before assessor reductions.`;
@@ -1797,7 +1797,7 @@ export function fieldsFor(
             ? "Annual property tax after assessor credits (USD)"
             : "Actual annual property tax bill (USD)",
         bill,
-        (parcel && !inputs?.seniorLaunchParcel
+        (parcel && !inputs?.seniorLaunchParcel && s.homeOverrides?.annualPropertyBill === undefined
           ? `2026 senior launch example (#794). ${ownerDescription(parcel)}`
           : "") +
           (s.home === "US-CT"
