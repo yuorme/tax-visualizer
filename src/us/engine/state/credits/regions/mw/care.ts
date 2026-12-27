@@ -1,5 +1,5 @@
 import type { FilingUnit } from "../../../../../contracts/household.ts";
-import { careEarnedIncomeLimit, netCareExpense, section21Expenses } from "../../../../federal/care.ts";
+import { careEarnedIncomeLimit, careResidence, careRoster, netCareExpense } from "../../../../federal/care.ts";
 import { type Fields, program } from "../../../../federal/parameters.ts";
 import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
 import { careWorksheet } from "../../../base/care-coverage.ts";
@@ -10,42 +10,6 @@ import type { CreditEnvironment, CreditRegistry } from "../../types.ts";
 
 function rateReduction(income: number, start: number, width: number, step: number) {
   return decimalProduct(Math.ceil(Math.max(0, income - start) / width), step);
-}
-
-type Dependent = FilingUnit["dependents"][number];
-
-function careResidence(child: Dependent, halfYear: number, attested?: boolean) {
-  if (attested !== undefined) return attested;
-  if (child.monthsInHome > halfYear) return true;
-  if (child.age !== 0) return child.monthsInHome === halfYear ? undefined : false;
-  const birthMonth = child.dcChildCare?.birthMonth;
-  if (birthMonth === undefined) return undefined;
-  const monthsAlive = halfYear * 2 - birthMonth + 1;
-  // Home time is in completed months. Life can include a partial birth month, and home time a partial last month.
-  if (child.monthsInHome * 2 > monthsAlive) return true;
-  if ((child.monthsInHome + 1) * 2 < monthsAlive - 1) return false;
-  return undefined;
-}
-
-/** Count roster children absent from the named payments. A birthday or disability can make the upper count larger. */
-function unlistedCarePeople(unit: FilingUnit, params: Fields) {
-  const age = number(params, "qualifying-child-age-exclusive", "years");
-  const half = number(params, "ordinary-half-year-months", "months");
-  const unlisted = unit.dependents.filter(
-    d =>
-      !unit.dependentCare?.persons.some(p => p.personId === d.id) &&
-      !d.providedOverHalfOwnSupport &&
-      careResidence(d, half) !== false,
-  );
-  const possible = unlisted.filter(d => d.age <= age || d.permanentlyDisabled);
-  const known = possible.filter(
-    d =>
-      d.age < age &&
-      careResidence(d, half) === true &&
-      d.relationship !== "other" &&
-      (d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible || d.eitcQualifyingChild),
-  );
-  return { known, possible };
 }
 
 function operatorCredit({ input, federalData }: CreditEnvironment, params: Fields, award: (basis: number) => number) {
@@ -68,11 +32,9 @@ function operatorCredit({ input, federalData }: CreditEnvironment, params: Field
     unit.paScheduleDC?.qualifyingExpenses.length ?? (filedOnly ? (filed.careQualifyingPersons ?? Infinity) : 0);
   if (!children.length && !outsideRoster && !anonymous) return; // Ordinary paid care can still qualify.
 
-  const unlisted = unlistedCarePeople(unit, params);
+  const roster = careRoster(unit, params);
   const halfYear = number(params, "ordinary-half-year-months", "months");
-  const young = number(params, "qualifying-child-age-exclusive", "years");
-  const named = people.filter(p => p.residenceTestMet !== false && (p.ageAtCare < young || p.incapableOfSelfCare));
-  const possibleCount = unlisted.possible.length + named.length + anonymous;
+  const possibleCount = roster.persons.length + roster.possible.length + anonymous;
   const one = number(params, "expense-cap-one", "USD/year");
   const multiple = number(params, "expense-cap-multiple", "USD/year");
   const maxCap = Math.max(possibleCount, filed.careQualifyingPersons ?? 0) > 1 ? multiple : one;
@@ -126,7 +88,7 @@ function operatorCredit({ input, federalData }: CreditEnvironment, params: Field
       if (others.length === people.length) return; // Filed ordinary lines already exclude this newborn.
       // A named newborn may also have increased the federal expense cap and monthly earnings floor.
       const remaining = { ...unit, dependentCare: { ...care, persons: others } };
-      const expenses = section21Expenses(remaining, params);
+      const expenses = roster.persons.filter(p => p.personId !== child.id).map(netCareExpense);
       const limit = Math.min(ceiling(expenses.length > 1 ? multiple : one), Math.round(decimalSum(...expenses)));
       const wagesOnly = Math.min(...wages);
       if (wagesOnly >= limit) return { amount: award(limit) };
@@ -154,14 +116,13 @@ function operatorCredit({ input, federalData }: CreditEnvironment, params: Field
     if (netCareExpense(person) && (child?.relationship !== "child" || (child.age === newborn && children.length > 1)))
       throw gap;
   }
-  const others = people.filter(p => !children.some(d => d.id === p.personId));
-  let otherCount = unlisted.known.filter(d => !children.includes(d)).length;
+  const others = roster.persons.filter(p => !children.some(d => d.id === p.personId));
+  const otherCount = others.length;
   let otherBasis = 0;
   let otherNet = 0;
-  if (care && others.length) {
+  if (care && others.some(p => netCareExpense(p) > 0)) {
     if (!rule) throw gap;
-    const expenses = section21Expenses({ ...unit, dependentCare: { ...care, persons: others } }, rule.params);
-    otherCount += expenses.length;
+    const expenses = others.map(netCareExpense);
     otherNet = decimalSum(...expenses);
     const newbornMinimum = Math.min(one, decimalSum(...earnings));
     const net = Math.min(Math.round(otherNet), Math.max(0, ceiling(maxCap) - newbornMinimum));
@@ -214,7 +175,7 @@ function operatorCredit({ input, federalData }: CreditEnvironment, params: Field
   );
   const high = award(Math.min(ceiling(maxCap), Math.max(ordinary, Math.min(maxTotal, newbornCap) + otherBasis)));
   if (low === high) return { amount: low };
-  if (unlisted.possible.some(d => careResidence(d, halfYear) === undefined))
+  if (roster.possible.some(d => careResidence(d, halfYear) === undefined))
     throw new CoverageError(
       "residenceTestMet",
       "Confirm the other child's residence to determine the M1CD qualifying-person count. https://github.com/yuorme/tax-visualizer/issues/692",
@@ -383,10 +344,10 @@ export const careCredits: CreditRegistry = {
       const filedCount = lines.careQualifyingPersons ?? 0;
       // WI-2441 line 2 counts qualifying children even when all their care was reimbursed.
       const excluded = lines.careExcludedBenefits ?? unit.dependentCare?.excludedDependentCareBenefits ?? 0;
-      const unlisted = unit.dependentCare ? unlistedCarePeople(unit, params) : { known: [], possible: [] };
-      const namedCount = unit.dependentCare ? section21Expenses(unit, params).length : 0;
+      const roster = unit.dependentCare?.persons.length ? careRoster(unit, params) : undefined;
+      const count = roster?.persons.length ?? 0;
       // A filed section 129 exclusion attests to employment-related care for at least one qualifying person.
-      const lowCount = Math.max(filedCount, namedCount + unlisted.known.length, excluded > 0 ? 1 : 0);
+      const lowCount = Math.max(filedCount, count, excluded > 0 ? 1 : 0);
       const care = unit.dependentCare;
       // A month records incapacity. The spouse's qualifying-person row also establishes residence.
       const unlistedSpouses = unit.adults.filter(
@@ -394,7 +355,7 @@ export const careCredits: CreditRegistry = {
           care?.deemedEarningsMonths?.some(m => m.workerId === a.id && m.reason === "incapable") &&
           !care.persons.some(p => p.personId === a.id),
       );
-      const highCount = Math.max(lowCount, namedCount + unlisted.possible.length + unlistedSpouses.length);
+      const highCount = Math.max(lowCount, count + (roster?.possible.length ?? 0) + unlistedSpouses.length);
       const personGap = {
         path: "dependentCare.persons",
         reason:
@@ -418,7 +379,10 @@ export const careCredits: CreditRegistry = {
         return { lower: Math.min(limit, bounds.lower), upper: Math.min(limit, bounds.upper), gap: bounds.gap };
       };
       const low = basis(lowCount);
-      const high = lowCount === 1 && highCount > 1 ? basis(highCount) : low;
+      const confirmedOnly =
+        input.federalCareSource === "household" &&
+        input.jurisdictionInputs.visitorDefaults?.has("dependentCare.persons");
+      const high = !confirmedOnly && lowCount === 1 && highCount > 1 ? basis(highCount) : low;
       const agi = Math.round(federal.adjustedGrossIncome);
       const joint = input.base.filingStatus === "married-filing-jointly" ? "joint" : "other";
       const step = number(params, "phaseout-rate-step", "fraction");

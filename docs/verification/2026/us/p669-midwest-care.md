@@ -97,7 +97,8 @@ exclusion and current-year net payments. Payroll elections and prior-year servic
 tracked in [#667][fsa]. [Federal calculation and source packet][federal].
 
 A $60,000/$0 joint household has one five-year-old and pays $3,000 to care for the incapable spouse.
-Only the spouse appears on Form 2441. Twelve months at $250 cover the $3,000 and give $1,050 federally,
+Both qualify on Form 2441. Twelve months at $500 give $6,000 of deemed earnings, capped by the $3,000 bill.
+That gives $1,050 federally,
 $600 in Minnesota, $1,050 in Wisconsin and $525 in Iowa. An explicit empty month list gives $0.
 With months omitted, one month's floor settles a $200 bill, but the $3,000 bill requires a linked gap.
 For $7,500 of fully reimbursed care Wisconsin still has $2,500 of expenses. Ten months cover the $875
