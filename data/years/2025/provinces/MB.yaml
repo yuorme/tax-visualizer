@@ -315,7 +315,7 @@ seniorSupplements:
         - [3648, 0]
       offsetRounding: 4   # not indexed (M.R. 65/90, s. 2(3), as enacted by M.R. 128/2008)
       offsetExtra: 47.99   # not indexed (M.R. 65/90, s. 2(3), as enacted by M.R. 128/2008)
-      juniorSingle:   # not indexed (M.R. 64/90, s. 4, as enacted by M.R. 129/2008); final boundary is last upper bound + $0.01
+      juniorSingle:   # not indexed (M.R. 64/90, s. 4, as enacted by M.R. 129/2008); final boundary is eligibility ceiling + $0.01
         - [0, 647.2]
         - [8930.41, 630]
         - [8954.41, 612.4]
@@ -350,9 +350,8 @@ seniorSupplements:
         - [9650.41, 108]
         - [9674.41, 90.4]
         - [9698.41, 73.2]
-        - [9722.41, 55.6]
-        - [9746.41, 0]
-      juniorCouple:   # not indexed (M.R. 64/90, s. 4, as enacted by M.R. 129/2008); final boundary is last upper bound + $0.01
+        - [9722.41, 0]
+      juniorCouple:   # not indexed (M.R. 64/90, s. 4, as enacted by M.R. 129/2008); final boundary is eligibility ceiling + $0.01
         - [0, 695.6]
         - [14479.21, 678.4]
         - [14527.21, 660.8]
@@ -390,11 +389,10 @@ seniorSupplements:
         - [16063.21, 104]
         - [16111.21, 86.8]
         - [16159.21, 69.2]
-        - [16207.21, 52]
-        - [16255.21, 0]
+        - [16207.21, 0]
       employmentExpenseRate: 0.2
       employmentExpenseMax: 500   # not indexed (M.R. 64/90, s. 3(b))
-    # Original enacted tables; floor negative offsets and pay zero outside tables. Use administered junior terminal band; assume first eligible quarter.
+    # Original enacted tables; floor negative offsets and pay zero outside tables. M.R. 64/90 s. 2(1) gates both s. 4 tables. Assume first eligible quarter.
     estimated: true
     reporting:
       kind: t5007

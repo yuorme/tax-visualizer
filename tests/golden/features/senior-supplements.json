@@ -1887,8 +1887,8 @@
         "adults": 1,
         "spouse": false
       },
-      "cash": [55.6],
-      "reported": [55.6]
+      "cash": [0],
+      "reported": [0]
     },
     {
       "id": "2025-MB-junior-terminal-9746.4",
@@ -1905,8 +1905,8 @@
         "adults": 1,
         "spouse": false
       },
-      "cash": [55.6],
-      "reported": [55.6]
+      "cash": [0],
+      "reported": [0]
     },
     {
       "id": "2025-MB-junior-terminal-9746.41",
@@ -2011,8 +2011,8 @@
         "adults": 2,
         "spouse": true
       },
-      "cash": [52, 52],
-      "reported": [104, 0]
+      "cash": [0, 0],
+      "reported": [0, 0]
     },
     {
       "id": "2025-MB-junior-couple-16255.2",
@@ -2033,8 +2033,8 @@
         "adults": 2,
         "spouse": true
       },
-      "cash": [52, 52],
-      "reported": [104, 0]
+      "cash": [0, 0],
+      "reported": [0, 0]
     },
     {
       "id": "2025-MB-junior-couple-16255.21",
@@ -4691,8 +4691,8 @@
         "adults": 1,
         "spouse": false
       },
-      "cash": [55.6],
-      "reported": [55.6]
+      "cash": [0],
+      "reported": [0]
     },
     {
       "id": "2026-MB-junior-terminal-9746.4",
@@ -4709,8 +4709,8 @@
         "adults": 1,
         "spouse": false
       },
-      "cash": [55.6],
-      "reported": [55.6]
+      "cash": [0],
+      "reported": [0]
     },
     {
       "id": "2026-MB-junior-terminal-9746.41",
@@ -4815,8 +4815,8 @@
         "adults": 2,
         "spouse": true
       },
-      "cash": [52, 52],
-      "reported": [104, 0]
+      "cash": [0, 0],
+      "reported": [0, 0]
     },
     {
       "id": "2026-MB-junior-couple-16255.2",
@@ -4837,8 +4837,8 @@
         "adults": 2,
         "spouse": true
       },
-      "cash": [52, 52],
-      "reported": [104, 0]
+      "cash": [0, 0],
+      "reported": [0, 0]
     },
     {
       "id": "2026-MB-junior-couple-16255.21",

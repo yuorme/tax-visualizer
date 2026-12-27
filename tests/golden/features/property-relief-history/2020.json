@@ -1613,6 +1613,381 @@
         "nwt-yellowknife-senior-property-relief": 0
       },
       "calc": "Explicit ineligible co-owner defeats the estimated sole-owner route."
+    },
+    {
+      "id": "2020-halifax-2019-band-1-below",
+      "province": "NS",
+      "input": {
+        "income": 20000,
+        "levy": 108,
+        "facts": {
+          "nsJanuaryBenefit": true
+        }
+      },
+      "expect": {
+        "ns-senior-property-rebate-january": 54
+      },
+      "calc": "AO10 (#1066): min(800, max(0, 108 - 110)) = 0. Rebate = (108 - 0) / 2."
+    },
+    {
+      "id": "2020-halifax-2019-band-1-at",
+      "province": "NS",
+      "input": {
+        "income": 20000,
+        "levy": 110,
+        "facts": {
+          "nsJanuaryBenefit": true
+        }
+      },
+      "expect": {
+        "ns-senior-property-rebate-january": 55
+      },
+      "calc": "AO10 (#1066): min(800, max(0, 110 - 110)) = 0. Rebate = (110 - 0) / 2."
+    },
+    {
+      "id": "2020-halifax-2019-band-1-above",
+      "province": "NS",
+      "input": {
+        "income": 20000,
+        "levy": 112,
+        "facts": {
+          "nsJanuaryBenefit": true
+        }
+      },
+      "expect": {
+        "ns-senior-property-rebate-january": 55
+      },
+      "calc": "AO10 (#1066): min(800, max(0, 112 - 110)) = 2. Rebate = (112 - 2) / 2."
+    },
+    {
+      "id": "2020-halifax-2019-band-1-binding",
+      "province": "NS",
+      "input": {
+        "income": 20000,
+        "levy": 908,
+        "facts": {
+          "nsJanuaryBenefit": true
+        }
+      },
+      "expect": {
+        "ns-senior-property-rebate-january": 55
+      },
+      "calc": "AO10 (#1066): min(800, max(0, 908 - 110)) = 798. Rebate = (908 - 798) / 2."
+    },
+    {
+      "id": "2020-halifax-2019-band-1-capped",
+      "province": "NS",
+      "input": {
+        "income": 20000,
+        "levy": 912,
+        "facts": {
+          "nsJanuaryBenefit": true
+        }
+      },
+      "expect": {
+        "ns-senior-property-rebate-january": 56
+      },
+      "calc": "AO10 (#1066): min(800, max(0, 912 - 110)) = 800. Rebate = (912 - 800) / 2."
+    },
+    {
+      "id": "2020-halifax-2019-band-2-below",
+      "province": "NS",
+      "input": {
+        "income": 24000,
+        "levy": 238,
+        "facts": {
+          "nsJanuaryBenefit": true
+        }
+      },
+      "expect": {
+        "ns-senior-property-rebate-january": 119
+      },
+      "calc": "AO10 (#1066): min(640, max(0, 238 - 240)) = 0. Rebate = (238 - 0) / 2."
+    },
+    {
+      "id": "2020-halifax-2019-band-2-at",
+      "province": "NS",
+      "input": {
+        "income": 24000,
+        "levy": 240,
+        "facts": {
+          "nsJanuaryBenefit": true
+        }
+      },
+      "expect": {
+        "ns-senior-property-rebate-january": 120
+      },
+      "calc": "AO10 (#1066): min(640, max(0, 240 - 240)) = 0. Rebate = (240 - 0) / 2."
+    },
+    {
+      "id": "2020-halifax-2019-band-2-above",
+      "province": "NS",
+      "input": {
+        "income": 24000,
+        "levy": 242,
+        "facts": {
+          "nsJanuaryBenefit": true
+        }
+      },
+      "expect": {
+        "ns-senior-property-rebate-january": 120
+      },
+      "calc": "AO10 (#1066): min(640, max(0, 242 - 240)) = 2. Rebate = (242 - 2) / 2."
+    },
+    {
+      "id": "2020-halifax-2019-band-2-binding",
+      "province": "NS",
+      "input": {
+        "income": 24000,
+        "levy": 878,
+        "facts": {
+          "nsJanuaryBenefit": true
+        }
+      },
+      "expect": {
+        "ns-senior-property-rebate-january": 120
+      },
+      "calc": "AO10 (#1066): min(640, max(0, 878 - 240)) = 638. Rebate = (878 - 638) / 2."
+    },
+    {
+      "id": "2020-halifax-2019-band-2-capped",
+      "province": "NS",
+      "input": {
+        "income": 24000,
+        "levy": 882,
+        "facts": {
+          "nsJanuaryBenefit": true
+        }
+      },
+      "expect": {
+        "ns-senior-property-rebate-january": 121
+      },
+      "calc": "AO10 (#1066): min(640, max(0, 882 - 240)) = 640. Rebate = (882 - 640) / 2."
+    },
+    {
+      "id": "2020-halifax-2019-band-3-below",
+      "province": "NS",
+      "input": {
+        "income": 27000,
+        "levy": 268,
+        "facts": {
+          "nsJanuaryBenefit": true
+        }
+      },
+      "expect": {
+        "ns-senior-property-rebate-january": 134
+      },
+      "calc": "AO10 (#1066): min(480, max(0, 268 - 270)) = 0. Rebate = (268 - 0) / 2."
+    },
+    {
+      "id": "2020-halifax-2019-band-3-at",
+      "province": "NS",
+      "input": {
+        "income": 27000,
+        "levy": 270,
+        "facts": {
+          "nsJanuaryBenefit": true
+        }
+      },
+      "expect": {
+        "ns-senior-property-rebate-january": 135
+      },
+      "calc": "AO10 (#1066): min(480, max(0, 270 - 270)) = 0. Rebate = (270 - 0) / 2."
+    },
+    {
+      "id": "2020-halifax-2019-band-3-above",
+      "province": "NS",
+      "input": {
+        "income": 27000,
+        "levy": 272,
+        "facts": {
+          "nsJanuaryBenefit": true
+        }
+      },
+      "expect": {
+        "ns-senior-property-rebate-january": 135
+      },
+      "calc": "AO10 (#1066): min(480, max(0, 272 - 270)) = 2. Rebate = (272 - 2) / 2."
+    },
+    {
+      "id": "2020-halifax-2019-band-3-binding",
+      "province": "NS",
+      "input": {
+        "income": 27000,
+        "levy": 748,
+        "facts": {
+          "nsJanuaryBenefit": true
+        }
+      },
+      "expect": {
+        "ns-senior-property-rebate-january": 135
+      },
+      "calc": "AO10 (#1066): min(480, max(0, 748 - 270)) = 478. Rebate = (748 - 478) / 2."
+    },
+    {
+      "id": "2020-halifax-2019-band-3-capped",
+      "province": "NS",
+      "input": {
+        "income": 27000,
+        "levy": 752,
+        "facts": {
+          "nsJanuaryBenefit": true
+        }
+      },
+      "expect": {
+        "ns-senior-property-rebate-january": 136
+      },
+      "calc": "AO10 (#1066): min(480, max(0, 752 - 270)) = 480. Rebate = (752 - 480) / 2."
+    },
+    {
+      "id": "2020-halifax-2019-band-4-below",
+      "province": "NS",
+      "input": {
+        "income": 30000,
+        "levy": 298,
+        "facts": {
+          "nsJanuaryBenefit": true
+        }
+      },
+      "expect": {
+        "ns-senior-property-rebate-january": 149
+      },
+      "calc": "AO10 (#1066): min(320, max(0, 298 - 300)) = 0. Rebate = (298 - 0) / 2."
+    },
+    {
+      "id": "2020-halifax-2019-band-4-at",
+      "province": "NS",
+      "input": {
+        "income": 30000,
+        "levy": 300,
+        "facts": {
+          "nsJanuaryBenefit": true
+        }
+      },
+      "expect": {
+        "ns-senior-property-rebate-january": 150
+      },
+      "calc": "AO10 (#1066): min(320, max(0, 300 - 300)) = 0. Rebate = (300 - 0) / 2."
+    },
+    {
+      "id": "2020-halifax-2019-band-4-above",
+      "province": "NS",
+      "input": {
+        "income": 30000,
+        "levy": 302,
+        "facts": {
+          "nsJanuaryBenefit": true
+        }
+      },
+      "expect": {
+        "ns-senior-property-rebate-january": 150
+      },
+      "calc": "AO10 (#1066): min(320, max(0, 302 - 300)) = 2. Rebate = (302 - 2) / 2."
+    },
+    {
+      "id": "2020-halifax-2019-band-4-binding",
+      "province": "NS",
+      "input": {
+        "income": 30000,
+        "levy": 618,
+        "facts": {
+          "nsJanuaryBenefit": true
+        }
+      },
+      "expect": {
+        "ns-senior-property-rebate-january": 150
+      },
+      "calc": "AO10 (#1066): min(320, max(0, 618 - 300)) = 318. Rebate = (618 - 318) / 2."
+    },
+    {
+      "id": "2020-halifax-2019-band-4-capped",
+      "province": "NS",
+      "input": {
+        "income": 30000,
+        "levy": 622,
+        "facts": {
+          "nsJanuaryBenefit": true
+        }
+      },
+      "expect": {
+        "ns-senior-property-rebate-january": 151
+      },
+      "calc": "AO10 (#1066): min(320, max(0, 622 - 300)) = 320. Rebate = (622 - 320) / 2."
+    },
+    {
+      "id": "2020-halifax-2019-band-5-below",
+      "province": "NS",
+      "input": {
+        "income": 33000,
+        "levy": 328,
+        "facts": {
+          "nsJanuaryBenefit": true
+        }
+      },
+      "expect": {
+        "ns-senior-property-rebate-january": 164
+      },
+      "calc": "AO10 (#1066): min(160, max(0, 328 - 330)) = 0. Rebate = (328 - 0) / 2."
+    },
+    {
+      "id": "2020-halifax-2019-band-5-at",
+      "province": "NS",
+      "input": {
+        "income": 33000,
+        "levy": 330,
+        "facts": {
+          "nsJanuaryBenefit": true
+        }
+      },
+      "expect": {
+        "ns-senior-property-rebate-january": 165
+      },
+      "calc": "AO10 (#1066): min(160, max(0, 330 - 330)) = 0. Rebate = (330 - 0) / 2."
+    },
+    {
+      "id": "2020-halifax-2019-band-5-above",
+      "province": "NS",
+      "input": {
+        "income": 33000,
+        "levy": 332,
+        "facts": {
+          "nsJanuaryBenefit": true
+        }
+      },
+      "expect": {
+        "ns-senior-property-rebate-january": 165
+      },
+      "calc": "AO10 (#1066): min(160, max(0, 332 - 330)) = 2. Rebate = (332 - 2) / 2."
+    },
+    {
+      "id": "2020-halifax-2019-band-5-binding",
+      "province": "NS",
+      "input": {
+        "income": 33000,
+        "levy": 488,
+        "facts": {
+          "nsJanuaryBenefit": true
+        }
+      },
+      "expect": {
+        "ns-senior-property-rebate-january": 165
+      },
+      "calc": "AO10 (#1066): min(160, max(0, 488 - 330)) = 158. Rebate = (488 - 158) / 2."
+    },
+    {
+      "id": "2020-halifax-2019-band-5-capped",
+      "province": "NS",
+      "input": {
+        "income": 33000,
+        "levy": 492,
+        "facts": {
+          "nsJanuaryBenefit": true
+        }
+      },
+      "expect": {
+        "ns-senior-property-rebate-january": 166
+      },
+      "calc": "AO10 (#1066): min(160, max(0, 492 - 330)) = 160. Rebate = (492 - 160) / 2."
     }
   ]
 }

@@ -5407,7 +5407,7 @@
       "id": "2022-MB-junior-false-55-9746.4",
       "code": "MB",
       "people": [{ "age": 55, "birthMonth": 6, "oth": 9746.4 }],
-      "expected": [41.7]
+      "expected": [0]
     },
     {
       "id": "2022-MB-junior-false-55-9746.41",
@@ -5431,7 +5431,7 @@
       "id": "2022-MB-junior-false-64-9746.4",
       "code": "MB",
       "people": [{ "age": 64, "birthMonth": 6, "oth": 9746.4 }],
-      "expected": [55.6]
+      "expected": [0]
     },
     {
       "id": "2022-MB-junior-false-64-9746.41",
@@ -5503,7 +5503,7 @@
       "id": "2022-MB-junior-true-55-16255.2",
       "code": "MB",
       "people": [{ "age": 55, "birthMonth": 6, "oth": 16255.2 }, { "age": 55, "birthMonth": 6 }],
-      "expected": [39, 39]
+      "expected": [0, 0]
     },
     {
       "id": "2022-MB-junior-true-55-16255.21",
@@ -5527,7 +5527,7 @@
       "id": "2022-MB-junior-true-64-16255.2",
       "code": "MB",
       "people": [{ "age": 64, "birthMonth": 6, "oth": 16255.2 }, { "age": 64, "birthMonth": 6 }],
-      "expected": [52, 52]
+      "expected": [0, 0]
     },
     {
       "id": "2022-MB-junior-true-64-16255.21",

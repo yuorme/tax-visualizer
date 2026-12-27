@@ -445,8 +445,7 @@ seniorSupplements:
         - [9650.41, 108]
         - [9674.41, 90.4]
         - [9698.41, 73.2]
-        - [9722.41, 55.6]
-        - [9746.41, 0]
+        - [9722.41, 0]
       juniorCouple:
         - [0, 695.6]
         - [14479.21, 678.4]
@@ -485,11 +484,10 @@ seniorSupplements:
         - [16063.21, 104]
         - [16111.21, 86.8]
         - [16159.21, 69.2]
-        - [16207.21, 52]
-        - [16255.21, 0]
+        - [16207.21, 0]
       employmentExpenseRate: 0.2
       employmentExpenseMax: 500
-    # Original enacted tables; floor negative offsets and pay zero outside tables. Use administered junior terminal band; assume first eligible quarter.
+    # Original enacted tables; floor negative offsets and pay zero outside tables. M.R. 64/90 s. 2(1) gates both s. 4 tables. Assume first eligible quarter.
     estimated: true
     reporting:
       kind: t5007

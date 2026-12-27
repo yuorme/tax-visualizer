@@ -267,7 +267,7 @@ export function annualCash(year, code, people, couple, incomes) {
     if (!people.some(p => p.oas || p.gis || p.allowance)) {
       const income = people.reduce((s, p) => s + (p.oth ?? 0), 0);
       return people.map(p => {
-        if (p.age < 55 || p.age >= 65) return 0;
+        if (p.age < 55 || p.age >= 65 || income > (couple ? 16207.20 : 9722.40)) return 0;
         const quarters = [3, 6, 9, 12].filter(m => p.age > 55 || m >= p.birthMonth).length;
         return money(
           ((q[couple ? "juniorCouple" : "juniorSingle"].findLast(([from]) => from <= income)?.[1] ?? 0) * quarters) / 4,

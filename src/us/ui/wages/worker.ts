@@ -6,13 +6,14 @@ import type { UsYearData } from "../../data/schema.ts";
 import { forWageEditor } from "../../engine/household/dependent-answers.ts";
 import { type PairRequest, pairEstimate } from "../pair/estimate.ts";
 import type { EstimateRequest } from "../topics/estimate.ts";
+import { decodeYearBytes } from "./decode.ts";
 import { wageComparison } from "./estimate.ts";
 
 export type WageRequest = EstimateRequest & { assumedChild: boolean };
 
 /** The US script carries one compressed copy of the validated year. Only its worker expands it. */
 export function serveUs() {
-  const bytes = Uint8Array.from(atob(encoded), char => char.charCodeAt(0));
+  const bytes = decodeYearBytes(encoded);
   const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
   const year: Promise<UsYearData> = new Response(stream).json();
   const wageYear = year.then(forWageEditor);

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { productionYear } from "../../../scripts/us/test-fixtures/production-year.ts";
 import type { FilingUnit, UsScenario } from "../../../src/us/contracts/household.ts";
-import { loadYear } from "../../../src/us/data/load.ts";
 import { forWageEditor } from "../../../src/us/engine/household/dependent-answers.ts";
 import { rosterOf } from "../../../src/us/ui/people.ts";
 import { startingDraft } from "../../../src/us/ui/wages/draft.ts";
@@ -10,7 +10,12 @@ import { readFilingUnit, savedEntries, withCreditDefaults } from "../../../src/u
 import golden from "./dependent-golden.json" with { type: "json" };
 
 // See p1230.md for the independent returns. Exercise each state on both sides of the comparison.
-const data = forWageEditor(loadYear(2026));
+let data: ReturnType<typeof forWageEditor>;
+
+test.beforeEach(() => {
+  data = forWageEditor(productionYear(2026));
+});
+
 function family(status: FilingUnit["filingStatus"], wages: number[], ages: number[]) {
   const s = startingDraft().scenario;
   s.tenure = "renter";
