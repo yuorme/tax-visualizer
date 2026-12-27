@@ -43,6 +43,11 @@ before requesting review. Use **Final checks** and **When done** to finish.
 - Add or update tests for what you change: reference tests for new data, unit tests for new engine programs.
 - Derive worksheets, check scripts and random-test models from the law, the page or the plan. Never take figures,
   field lists or clearing rules from the code they check ([M12](../retros/milestone-12-part-7.md)).
+- Resolve every assumed answer once, at the precision the page shows, and write it into the household as if typed.
+  Later code never asks whether it was blank. If an inferred fact is wrong for one ordinary household, stop inferring
+  it and use the disclosed usual answer ([M12](../retros/milestone-12-part-10.md)).
+- Never check an identical input twice for the same expectation. Load each tax year through the shared test helpers
+  and give every case its own copy, including values derived from the year.
 - For test-infrastructure PRs, report [comparable CI medians](retros.md#recording-ci-times) in the PR.
 - For UI work, check the page at 375 px, 430 px and desktop width, in light and dark mode
   (`npm run compare -- origin/<base>` shows what changed in text and control state).

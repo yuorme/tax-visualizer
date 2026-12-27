@@ -16,6 +16,7 @@ Steps:
    inputs or outputs the pull request relies on (plus any conflict resolutions in the merge), then diff from the
    pre-fix `origin/<base>` merge commit when present (else the last reviewed head) to HEAD and probe what it touches.
    If CI passed on this head, run only targeted tests for touched files and directories, then step 6's mutation tests.
+   Report the slowest CI job. If the PR's own tests push it over ten minutes, that is a should-fix.
    CI pending: wait up to 15 minutes, then treat it as missing. CI failed: block; a local pass never clears it.
    Only if CI is missing, reserve a [host slot](dispatch.md#local-validation) for a full suite, run `npm ci`
    for non-docs scopes and run `npm run check:auto -- origin/<base> HEAD` per AGENTS.md. A fallback failure blocks.
