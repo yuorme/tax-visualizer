@@ -496,7 +496,23 @@ export function showAssumed(
     }
     return answers;
   });
-  groups.push({ name: "Every state", answers: [...people, ...typical, ...zero] });
+  // Both returns can name the same household answer, such as the taxable
+  // share of Social Security. Keep one link when the fact and value agree.
+  const shared: Assumed[] = [];
+  if (groups.length === 2) {
+    const [home, destination] = groups;
+    for (const a of home.answers) {
+      if (!a.id || a.where || a.note) continue;
+      if (
+        destination.answers.some(
+          b => b.id === a.id && b.label === a.label && b.value === a.value && !b.where && !b.note,
+        )
+      )
+        shared.push(a);
+    }
+    for (const group of groups) group.answers = group.answers.filter(a => !shared.some(b => b.id === a.id));
+  }
+  groups.push({ name: "Every state", answers: [...people, ...shared, ...typical, ...zero] });
   const count = facts + groups.reduce((sum, group) => sum + group.answers.length, 0);
   // Show the bills, claims and other positive amounts before the No and zero answers.
   // On long lists each state keeps its own disclosure, including any reason a box isn't available.

@@ -186,6 +186,18 @@ function tools(page) {
 }
 
 const cases = {};
+cases["disclosure: shared Social Security answers appear once per person"] = async ({ page, open }) => {
+  const people = [1, 2].map(n => adult(n, { age: 70, unfiledSocialSecurity: { gross: 20000 } }));
+  await open(renter("US-NJ", joint, people, {}, rent), "Retirement", "US-MI");
+  await assumptions(page);
+  const list = page.locator("#us-assumed-list");
+  for (const part of ["Taxable", "Nontaxable"])
+    for (const n of [1, 2]) {
+      const button = list.locator(`button[data-control="us-topic-socialSecurity${part}-${n}"]`);
+      assert.equal(await button.count(), 1);
+      assert.equal(await button.evaluate(el => el.closest("section").dataset.state), "Every state");
+    }
+};
 // Annual totals independently worked in docs/verification/2026/us/p1144-reachable.md.
 cases["2026 local estimates: Oregon pension type"] = async ({ page, open, box, total, copyAndReopen }) => {
   const retiree = adult(1, {
