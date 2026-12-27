@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { parseScenario } from "../../../src/us/contracts/household.ts";
+import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
 import { input as filedInput } from "../p6c-sc/helpers.ts";
 import { child, complete, household, incomplete, year } from "../p414-south-central/production.ts";
@@ -660,15 +661,29 @@ test("M1CD stops at the residual cap before asking for the older child's month d
   const r = result(s);
   assert.equal(r.credit("mn-dependent-care"), row.credit);
   assert.equal(r.income.stateTaxes[0].netIncomeTax, row.stateTax);
-  // Only the older child has a payment row. The exclusion exhausts the federal one-person limit.
+  // Only the older child has a payment row. Both count toward the federal limit.
   // On M1CD the elected newborn fills the residual two-person limit even at $0 of spouse wages.
   const care = s.filingUnit.dependentCare;
   assert.ok(care);
   care.persons.shift();
   s.filingUnit.adults[1].grossAnnualWages = 0;
-  const onePayment = result(s);
-  assert.equal(onePayment.income.federal.additionalLines.careExpenseBasis, 0);
-  assert.equal(onePayment.credit("mn-dependent-care"), row.credit);
+  assert.ok(gaps(s).some(g => g.path === "deemedEarningsMonths"));
+  const [visitor] = calculateHousehold(s, column(s), { typicalSeniorHomes: [s.home] }).results;
+  assert.equal(visitor.incomeTax.status, "complete");
+  assert.ok(visitor.assumedAnswers?.some(a => a.label.includes("Student months") && a.effective.includes("Full year")));
+  assert.equal(visitor.incomeTax.value.federal.additionalLines.careExpenseBasis, 3000);
+  for (const months of [5, 6, 12]) {
+    care.deemedEarningsMonths = Array.from({ length: months }, (_, i) => ({
+      workerId: "adult-1",
+      month: i + 1,
+      reason: "student",
+      actualEarnedIncome: 0,
+    }));
+    const onePayment = result(s);
+    assert.equal(onePayment.income.federal.additionalLines.careExpenseBasis, months === 5 ? 2500 : 3000);
+    assert.equal(onePayment.credit("mn-dependent-care"), row.credit);
+    if (months === 12) assert.equal(visitor.tax.netYearlyTax, onePayment.bar.tax.netYearlyTax);
+  }
 });
 
 test("M1CD compares ordinary expenses and the statutory newborn substitute at the draft trigger", () => {
@@ -939,7 +954,12 @@ test("WI-2441 preserves the age-at-care and newborn residence boundaries for an 
   missing();
   const person = { personId: second.id, ageAtCare: 13, netExpenses: 0 };
   care.persons.push(person);
+  missing();
+  second.januaryFirstBirthday = true;
   assert.equal(result(s).credit("wi-dependent-care"), row.one);
+  second.januaryFirstBirthday = false;
+  assert.equal(result(s).credit("wi-dependent-care"), row.two);
+  delete second.januaryFirstBirthday;
   person.ageAtCare = 12;
   assert.equal(result(s).credit("wi-dependent-care"), row.two);
   care.persons.pop();

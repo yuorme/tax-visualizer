@@ -13,6 +13,7 @@ import type { FederalData, JurisdictionData, ProgramSet, UsYearData } from "../d
 import { assumedSeniorResidence, type ExampleScenario, ohioPublicationFacts } from "../data/senior-residences.ts";
 import { createHouseholdDefaultsResolver, resolveJurisdictionInputs } from "./defaults/resolve.ts";
 import { calculateDefaultTaxes } from "./defaults/taxes.ts";
+import { prepareCare } from "./federal/care.ts";
 import { calculateFederalPayroll, calculateWageBases } from "./federal/index.ts";
 import { CoverageError, covered, number } from "./federal/parameters.ts";
 import { missingDisabilityWages } from "./federal/seniors.ts";
@@ -667,14 +668,37 @@ function calculateBar(
 
 const resolveQuantities = createHouseholdDefaultsResolver(calculateWageBases);
 
-function prepareHousehold(raw: ExampleScenario, data: UsYearData, options: HouseholdOptions) {
+// Fixed-cell returns re-enter calculateHousehold with this same data object.
+// Keep the home defaults, but only the requested column needs election prices.
+const replayColumn = Symbol("sales table replay column");
+type ReplayYear = UsYearData & { [replayColumn]?: JurisdictionData };
+
+function prepareHousehold(raw: ExampleScenario, data: ReplayYear, options: HouseholdOptions) {
   let scenario: ExampleScenario = parseScenario(raw);
   if (raw[ohioPublicationFacts]) scenario[ohioPublicationFacts] = raw[ohioPublicationFacts];
-  const sharedAnswers = visitorBenefits(
-    scenario,
-    data.federal,
-    !!options.typicalSeniorHomes?.length && !options.requireExplicitAnswers,
-  );
+  const estimate = !!options.typicalSeniorHomes?.length && !options.requireExplicitAnswers;
+  const sharedAnswers = visitorBenefits(scenario, data.federal, estimate);
+  const care = prepareCare(scenario.filingUnit, data.federal, estimate);
+  for (const child of care?.birthdays ?? []) {
+    const index = scenario.filingUnit.dependents.indexOf(child) + 1;
+    const effective = `Child ${index} turned ${child.age} after January 1`;
+    sharedAnswers.push({
+      control: "",
+      label: "Birthday for the additional care limit",
+      effective,
+      note: `${effective} assumed for the annual care limit. Not covered: January 1 birthdays.`,
+    });
+  }
+  for (const child of care?.newborns ?? []) {
+    const index = scenario.filingUnit.dependents.indexOf(child) + 1;
+    const effective = `Child ${index} lived with you for more than half the time since birth`;
+    sharedAnswers.push({
+      control: "",
+      label: "Newborn residence for care",
+      effective,
+      note: `${effective} assumed. Not covered: a different count of nights since birth.`,
+    });
+  }
   // The IRS spending table is shared across columns. Resolve the visitor's
   // recovery on the parsed copy before choosing its income band.
   if (
@@ -737,21 +761,22 @@ export function calculateHousehold(
   data: UsYearData,
   options: HouseholdOptions = {},
 ): HouseholdResult {
+  const only = (data as ReplayYear)[replayColumn];
   const prepared = prepareHousehold(raw, data, options);
   const { scenario, quantities, sharedAnswers, actual, ksClaim } = prepared;
   // Shared visitor answers (benefits and NJ recoveries) can change the
   // spending band before any state is priced. Keep a clean copy for replay.
-  const submitted =
+  const replay =
     sharedAnswers.length && options.typicalSeniorHomes?.length && !options.requireExplicitAnswers
-      ? prepareHousehold(raw, data, { ...options, requireExplicitAnswers: true })
-      : prepared;
+      ? { ...parseScenario(raw), [ohioPublicationFacts]: raw[ohioPublicationFacts] }
+      : undefined;
   const healthCost = health(quantities.workers);
   const median = data.jurisdictions.find(j => j.jurisdiction === scenario.home)?.housing.medianOwnerValue;
   return {
     year: data.year,
     home: scenario.home,
     quantities,
-    results: data.jurisdictions.map(column => {
+    results: (only ? [only] : data.jurisdictions).map(column => {
       const price = (variant: VisitorScenario, shared = quantities) =>
         calculateBar(
           variant,
@@ -775,7 +800,16 @@ export function calculateHousehold(
         healthCost,
         display: estimateDetails(result.inputs),
         get inputs() {
-          original ??= price(submitted.scenario, submitted.quantities).inputs;
+          if (original) return original;
+          // A missing benefit split can require multiple IRS spending cells.
+          const submitted = replay
+            ? prepareHousehold(
+                replay,
+                { ...data, [replayColumn]: column },
+                { ...options, requireExplicitAnswers: true },
+              )
+            : prepared;
+          original = price(submitted.scenario, submitted.quantities).inputs;
           return original;
         },
       };

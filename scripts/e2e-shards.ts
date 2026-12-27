@@ -6,13 +6,14 @@ import { fileURLToPath } from "node:url";
 
 // CI runs one job per name; .github/workflows/ci.yml and the `check` job's needs must list the same names.
 export const e2eFeatureShardNames = [
-  ...Array.from({ length: 8 }, (_, index) => `e2e-features-${index + 1}`),
+  ...Array.from({ length: 6 }, (_, index) => `e2e-features-${index + 1}`),
   "e2e-desktop",
   "e2e-responsive",
 ];
 
 const topicSpec = "tests/us/p9c/edit-topics.mjs";
 const householdSpec = "tests/us/p9b/edit-household.mjs";
+const recoverySpec = "tests/us/p1177/recover.mjs";
 const topicWidths = [375, 430, 1280];
 const topicThemes = ["light", "dark"];
 const topicContexts = topicWidths.flatMap(width => topicThemes.map(colorScheme => ({ width, colorScheme })));
@@ -59,14 +60,14 @@ export const countryLinkSpecs = [
   "tests/us/p1165/random-mouse.mjs",
   "tests/us/p1177/guard.mjs",
   "tests/us/p1177/random-lock.mjs",
-  "tests/us/p1177/recover.mjs",
+  recoverySpec,
   "tests/us/p1218/load-us.mjs",
   "tests/e2e/us/730/retirement-care.mjs",
   "tests/e2e/us/p12/pair-view.mjs",
 ] as const;
 
-// Whole-spec seconds. For #946, scale #1242's CI medians by the after/before ratio at 375 light
-// for household, topics, retirement-care and region. Refresh with `npm run e2e:country-links -- timings`.
+// Per-command medians in seconds from 52120964622, 52115496831 and 52102647900.
+// Refresh with `npm run e2e:country-links -- timings`.
 const timingsPath = new URL("./e2e-shard-timings.json", import.meta.url);
 
 export function readE2eTimings(path: string | URL = timingsPath): ReadonlyMap<string, number> {
@@ -290,23 +291,34 @@ export function assertE2eShardCoverage(specs: readonly string[], shards: readonl
   }
 }
 
-// Post-#1235 CI medians for the smoke commands. Keep their original jobs and order.
+// The same three runs give the medians for the smoke commands. Keep their original jobs and order.
 const smoke = "tests/e2e/smoke.mjs";
 const smokeParts = new Map([
   ["e2e-desktop", ["desktop"]],
   ["e2e-responsive", ["features", "responsive"]],
 ]);
 const smokeSeconds = new Map([
-  ["desktop", 262],
-  ["features", 44.9],
-  ["responsive", 211.1],
+  ["desktop", 235.4],
+  ["features", 37.8],
+  ["responsive", 170.2],
 ]);
 
 function commandSeconds([spec, ...args]: string[], timings: ReadonlyMap<string, number>, fallback = 0) {
   if (spec === smoke) return smokeSeconds.get(args[1]) ?? fallback;
-  const seconds = timings.get(spec) ?? fallback;
+  const seconds = timings.get(spec);
+  if (seconds === undefined) return fallback;
   const contexts = splitSpecs.get(spec);
   return contexts ? (seconds / topicContexts.length) * contexts(args).length : seconds;
+}
+
+function featureCommands(specs: readonly string[]) {
+  return specs
+    .toSorted()
+    .flatMap(spec =>
+      splitSpecs.has(spec)
+        ? topicContexts.map(({ width, colorScheme }) => [spec, String(width), colorScheme])
+        : [[spec]],
+    );
 }
 
 // Reserve the smoke time first, then assign the longest remaining commands to the lightest jobs.
@@ -317,20 +329,15 @@ export function planE2eShards(
   withSmoke = false,
 ) {
   const unmeasured = mean([...timings.values()]);
-  const estimate = (command: string[]) => commandSeconds(command, timings, unmeasured);
+  const estimate = (command: string[]) =>
+    timings.get(command.join(" ")) ?? commandSeconds(command, timings, unmeasured);
   const shards = shardNames.map(name => {
     const reserved = withSmoke ? (smokeParts.get(name) ?? []) : [];
     const commands = reserved.map(part => [smoke, "--shard", part]);
     return { name, commands, estimatedSeconds: commands.reduce((sum, command) => sum + estimate(command), 0) };
   });
   const smokeCommands = shards.flatMap(shard => shard.commands);
-  const commands = specs
-    .toSorted()
-    .flatMap(spec =>
-      splitSpecs.has(spec)
-        ? topicContexts.map(({ width, colorScheme }) => [spec, String(width), colorScheme])
-        : [[spec]],
-    );
+  const commands = featureCommands(specs);
   commands.sort((a, b) => estimate(b) - estimate(a));
   for (const command of commands) {
     const lightest = shards.reduce((best, next) => (next.estimatedSeconds < best.estimatedSeconds ? next : best));
@@ -346,7 +353,35 @@ export function planE2eShards(
 
 export function planBrowserJobs(scope: string) {
   if (!["us", "ca", "shared"].includes(scope)) throw new Error(`Invalid browser scope: ${scope}`);
-  return planE2eShards(countryLinkSpecs, readE2eTimings(), e2eFeatureShardNames, scope !== "us");
+
+  // Recovery already runs two viewports in parallel for most of a job. Give it a runner of its own.
+  // Pair the remaining serial queues, keeping both responsive smoke commands together and in order.
+  const [first, ...jobs] = e2eFeatureShardNames;
+  const timings = readE2eTimings();
+  const queues = planE2eShards(
+    countryLinkSpecs.filter(spec => spec !== recoverySpec),
+    timings,
+    [...jobs, ...jobs.map(name => `${name}-second`)],
+    scope !== "us",
+  );
+  return [
+    {
+      name: first,
+      commands: [[recoverySpec]],
+      splitAt: 1,
+      estimatedSeconds: timings.get(recoverySpec) ?? mean([...timings.values()]),
+    },
+    ...jobs.map((name, index) => {
+      const left = queues[index];
+      const right = queues[index + jobs.length];
+      return {
+        name,
+        commands: [...left.commands, ...right.commands],
+        splitAt: left.commands.length,
+        estimatedSeconds: Math.max(left.estimatedSeconds, right.estimatedSeconds),
+      };
+    }),
+  ];
 }
 
 function remainingJobMs() {
@@ -370,6 +405,7 @@ interface RunOptions {
   log?: (line: string) => void;
   now?: () => number;
   jobMs?: number;
+  splitAt?: number;
   runSpec?: (command: string[], cwd: string, timeoutMs: number) => SpecResult | Promise<SpecResult>;
 }
 
@@ -436,6 +472,15 @@ export function runSpecProcess(command: string[], cwd: string, timeoutMs: number
   });
 }
 
+// Keep pre-#946 command budgets independent of scheduling estimates. Only these whole specs
+// exceeded the 15-minute floor at 3x their previous measurements.
+const timeoutWeights = new Map([
+  [topicSpec, 1504.7],
+  [householdSpec, 697.1],
+  ["tests/us/p9d/select-region.mjs", 368.4],
+  [recoverySpec, 441.6],
+]);
+
 export async function runE2eCommands(
   commands: string[][],
   {
@@ -444,26 +489,29 @@ export async function runE2eCommands(
     now = () => performance.now(),
     runSpec = runSpecProcess,
     jobMs = remainingJobMs(),
+    splitAt = commands.length,
   }: RunOptions = {},
 ) {
   const deadline = now() + jobMs;
-  const measured = readE2eTimings();
   const timings: Record<string, number> = {};
   const failed: string[] = [];
-  for (const command of commands) {
-    const label = command.join(" ");
-    const start = now();
-    const seconds = commandSeconds(command, measured);
-    const timeoutMs = Math.min(Math.max(15 * 60_000, Math.round(seconds * 3000)), deadline - start);
-    log(`Starting ${label}`);
-    const result: SpecResult =
-      timeoutMs > 0 ? await runSpec(command, cwd, timeoutMs) : { status: null, timedOut: true };
-    if (result.error) log(result.error.message);
-    const outcome = result.timedOut ? `${label} (timed out)` : label;
-    if (result.timedOut || result.error || result.status !== 0) failed.push(outcome);
-    timings[label] = Math.max(1, Math.round((now() - start) / 100)) / 10;
-    log(`${timings[label].toFixed(1)}s ${outcome}`);
-  }
+  const runQueue = async (queue: string[][]) => {
+    for (const command of queue) {
+      const label = command.join(" ");
+      const start = now();
+      const seconds = commandSeconds(command, timeoutWeights);
+      const timeoutMs = Math.min(Math.max(15 * 60_000, Math.round(seconds * 3000)), deadline - start);
+      log(`Starting ${label}`);
+      const result: SpecResult =
+        timeoutMs > 0 ? await runSpec(command, cwd, timeoutMs) : { status: null, timedOut: true };
+      if (result.error) log(result.error.message);
+      const outcome = result.timedOut ? `${label} (timed out)` : label;
+      if (result.timedOut || result.error || result.status !== 0) failed.push(outcome);
+      timings[label] = Math.max(1, Math.round((now() - start) / 100)) / 10;
+      log(`${timings[label].toFixed(1)}s ${outcome}`);
+    }
+  };
+  await Promise.all([runQueue(commands.slice(0, splitAt)), runQueue(commands.slice(splitAt))]);
   if (failed.length) throw new Error(`Failing e2e specs:\n${failed.join("\n")}`);
   return timings;
 }
@@ -475,10 +523,7 @@ export async function measureE2eTimings(
   if (!specs.length) throw new Error("Timings not written. No e2e specs were found.");
   let timings: Record<string, number>;
   try {
-    timings = await runE2eCommands(
-      specs.toSorted().map(spec => [spec]),
-      options,
-    );
+    timings = await runE2eCommands(featureCommands(specs), options);
   } catch (error) {
     throw new Error(`Timings not written. ${error instanceof Error ? error.message : error}`);
   }
@@ -517,5 +562,8 @@ if (import.meta.main) {
   const estimate =
     shard && "estimatedSeconds" in shard ? ` (${Math.round(shard.estimatedSeconds)}s of measured spec time)` : "";
   console.log(`e2e:country-links: running ${commands.length} commands in ${arg}${estimate}`);
-  await runE2eCommands(commands, { cwd: root });
+  await runE2eCommands(commands, {
+    cwd: root,
+    splitAt: process.env.GITHUB_ACTIONS === "true" ? shard?.splitAt : undefined,
+  });
 }
