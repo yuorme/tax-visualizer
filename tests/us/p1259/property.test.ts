@@ -4,7 +4,9 @@ import { productionYear } from "../../../scripts/us/test-fixtures/production-yea
 import { defaultUsScenario, usScenarioHash } from "../../../src/ui/country/us-scenario.ts";
 import type { UsScenario } from "../../../src/us/contracts/household.ts";
 import { jurisdictionSchema } from "../../../src/us/contracts/values.ts";
+import { estimatedParcelBill } from "../../../src/us/engine/defaults/property.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
+import { neBillParcel } from "../../../src/us/engine/state/ne/ptc.ts";
 import { assumedAnswer } from "../../../src/us/ui/topics/cards.ts";
 import { topicEstimate } from "../../../src/us/ui/topics/estimate.ts";
 import { fieldsFor } from "../../../src/us/ui/topics/fields.ts";
@@ -191,17 +193,128 @@ test("NJ does not assume lower prior income when confirming the example", () => 
   }
 });
 
-test("NJ entering a displayed payment differs only by the editor's whole-dollar rounding", () => {
+test("NJ entering a displayed payment preserves the cents used on the return", () => {
   const s = owner("NJ", 8000);
   const result = price(s);
   assert.match(result.answer("njPropertyPayments")?.effective ?? "", /^\$3,348\.61 total/);
   const field = fieldsFor("Home", s, viewSchema.parse({})).find(f => f.id === "njPropertyPayments");
   assert.ok(field?.set);
   field.set("3348.61");
-  assert.equal(s.filingUnit.njPropertyPayments, 3349);
+  assert.equal(s.filingUnit.njPropertyPayments, 3348.61);
+  assert.equal(price(s).total, result.total);
+  field.set("3349");
   assert.equal(price(s).total, (Number(result.total) - 0.39).toFixed(2));
   s.filingUnit.njPropertyPayments = 3348.61;
   assert.equal(price(s).total, result.total);
+});
+
+for (const row of review.cutoffs) {
+  const [code, value, bill, total] = row as [string, number, number, number];
+  test(`${code} whole-dollar estimate at the last eligible levy`, () => {
+    const s = owner(code, bill);
+    s.household.homeValue = value;
+    for (const entered of [undefined, true, false]) {
+      if (entered === undefined) delete s.homeOverrides;
+      else
+        s.homeOverrides = {
+          home: s.home,
+          year: s.year,
+          annualPropertyBill: bill,
+          ...(entered && { propertyReliefAlreadyIncluded: true }),
+        };
+      const r = price(s);
+      assert.equal(Number(r.total), total);
+      const levy = r.display?.annualOwnerTax;
+      assert.ok(levy?.status === "available");
+      assert.equal(levy.value, bill);
+      confirm(s, r, bill);
+    }
+  });
+}
+
+test("PAS uses NJ line 20a once and excludes previously taxed annuity principal", () => {
+  const s = owner("NJ", 9000, 140000);
+  Object.assign(s.filingUnit.adults[0], {
+    annualHealthPremium: 0,
+    annualQualifyingPension: 20000,
+    njTaxablePension: 20000,
+    njGrossPension: 40000,
+  });
+  for (const typed of [true, false]) {
+    if (!typed) delete s.homeOverrides;
+    const r = price(s);
+    assert.equal(Number(r.total), review.basis);
+    assert.match(
+      r.answer("njPropertyPayments")?.effective ?? "",
+      /\$3,612\.5 total.*PAS income \$160,000.*Freeze \$500/,
+    );
+    assert.equal(r.answer("njWorksheetH")?.effective, "$8,000");
+  }
+  s.filingUnit.adults[0].njTaxablePension = 0;
+  assert.match(price(s).answer("njPropertyPayments")?.effective ?? "", /PAS income \$140,000/);
+});
+
+test("NJ annuity basis never becomes another state’s property income", () => {
+  for (const [code, , bill] of homes) {
+    if (code === "NJ") continue;
+    const s = owner(code, Math.round(bill), 15000);
+    const a = s.filingUnit.adults[0];
+    a.annualQualifyingPension = 20000;
+    for (const typed of [true, false]) {
+      if (!typed) delete s.homeOverrides;
+      delete a.njGrossPension;
+      const before = price(s);
+      a.njGrossPension = 40000;
+      const after = price(s);
+      assert.equal(after.total, before.total, code);
+      assert.deepEqual(after.creditLines, before.creditLines, code);
+    }
+  }
+});
+
+for (const age of [35, 62]) {
+  test(`NJ age ${age} Schedule A spending includes the same line 8z with every entry order`, () => {
+    for (const order of [
+      ["bill", "cash", "share"],
+      ["cash", "bill", "share"],
+      ["cash", "share", "bill"],
+    ]) {
+      const s = owner("NJ", 20000, 49000, age);
+      s.filingUnit.adults[0].annualHealthPremium = 0;
+      const bill = s.homeOverrides;
+      delete s.homeOverrides;
+      for (const step of order) {
+        if (step === "bill") s.homeOverrides = bill;
+        if (step === "cash") s.filingUnit.njPropertyPayments = 1500;
+        if (step === "share") s.filingUnit.njTaxableRecovery = 1500;
+        const r = price(s);
+        if (!s.homeOverrides) continue;
+        assert.equal(r.recovery, 1500);
+        assert.equal(Number(r.total), review.salesBand);
+      }
+    }
+  });
+}
+
+test("the NJ home sets the shared sales band at the first eligible dollar, even when priced second", () => {
+  const data = {
+    ...year,
+    jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === "US-IN" || j.jurisdiction === "US-NJ"),
+  };
+  for (const wages of [48499, 48500]) {
+    const s = owner("NJ", 20000, wages, 35);
+    s.filingUnit.adults[0].annualHealthPremium = 0;
+    for (const share of [undefined, 1500, 0]) {
+      if (share !== undefined) Object.assign(s.filingUnit, { njPropertyPayments: 1500, njTaxableRecovery: share });
+      const { results, quantities } = calculateHousehold(s, data, { typicalSeniorHomes: ["US-IN", "US-NJ"] });
+      const spending = quantities.annualTaxableSpending;
+      assert.ok(spending.status === "available");
+      assert.equal(spending.value, (wages === 48500 && share !== 0 ? 748 : 694) / 0.0663);
+      const nj = results.find(r => r.jurisdiction === s.home);
+      assert.ok(nj?.incomeTax.status === "complete");
+      assert.equal(nj.incomeTax.value.federal.adjustedGrossIncome, wages + (share ?? 1500));
+    }
+  }
 });
 
 test("value-derived and typed bills use one original roll", () => {
@@ -233,7 +346,12 @@ test("NE gross levy preserves the half-cent on the printed general credit", () =
   s.household.homeValue = 94500;
   const bill = price(s).display?.annualOwnerTax;
   assert.ok(bill?.status === "available");
-  assert.equal(bill.value.toFixed(5), "1191.40838");
+  const rules = year.jurisdictions.find(j => j.jurisdiction === s.home)?.housingCredits;
+  assert.ok(rules);
+  const { credit } = neBillParcel(rules, 279200, 1132.25, 1574.63838, true);
+  assert.equal(credit, 383.23);
+  assert.equal((1574.63838 - credit).toFixed(5), "1191.40838");
+  assert.equal(bill.value, 1191);
 });
 
 test("the Kansas Home field offers the claim value and explains the comparison", () => {
@@ -387,6 +505,14 @@ test("Pub. 525 recovery follows the payment through confirmation, subject to pri
     for (const cash of [undefined, 1500]) {
       s.filingUnit.njPropertyPayments = cash;
       assert.equal(price(s).recovery, expected);
+      if (cash && expected) {
+        const field = fieldsFor("Home", s, view).find(f => f.id === "njTaxableRecovery");
+        assert.ok(field?.set);
+        const before = price(s);
+        field.set(String(expected));
+        assert.equal(s.filingUnit.njTaxableRecovery, expected);
+        assert.equal(price(s).total, before.total);
+      }
     }
   }
 });
@@ -412,6 +538,14 @@ const cliffs: Record<string, number[]> = {
   MA: [1371000 * 0.01],
   MI: [169800 * 0.03],
 };
+test("the nine example bills round once at the Home precision", () => {
+  for (const [code] of homes) {
+    const state = jurisdictionSchema.parse(`US-${code}`);
+    assert.equal(estimatedParcelBill(state, 3000.499), 3000);
+    assert.equal(estimatedParcelBill(state, 3000.5), 3001);
+  }
+});
+
 const view = viewSchema.parse({});
 function confirm(s: UsScenario, r: ReturnType<typeof price>, bill: number) {
   const entries: [string, string][] = [];
@@ -471,10 +605,7 @@ function confirm(s: UsScenario, r: ReturnType<typeof price>, bill: number) {
     const copy = structuredClone(s);
     for (const e of group) edit(copy, ...e);
     const next = price(copy);
-    assert.ok(
-      Math.abs(next.unrounded - r.unrounded) < 1,
-      `${code} ${bill} ${JSON.stringify(group)} ${r.total} -> ${next.total}`,
-    );
+    assert.ok(next.total === r.total, `${code} ${bill} ${JSON.stringify(group)} ${r.total} -> ${next.total}`);
   }
 }
 
@@ -486,7 +617,7 @@ for (const [code, median, gross, exemption, wages] of homes) {
     const estimate = Math.round(gross - exemption);
     const originalLevy = original.display?.annualOwnerTax;
     assert.ok(originalLevy?.status === "available");
-    assert.equal(Math.round(originalLevy.value), estimate);
+    assert.equal(originalLevy.value, estimate);
     confirm(typical, original, estimate);
     const amounts = new Set(Array.from({ length: 20 }, (_, i) => (i + 1) * 1000));
     for (const center of [estimate, ...(code === "NJ" ? [4500] : code === "KS" ? [1500, 6000] : [])])
@@ -502,15 +633,14 @@ for (const [code, median, gross, exemption, wages] of homes) {
       const estimated = price(blank);
       const levy = estimated.display?.annualOwnerTax;
       assert.ok(levy?.status === "available");
-      assert.equal(Math.round(levy.value), bill);
+      assert.equal(levy.value, bill);
       for (const [path, s] of [
         ["blank", blank],
         ["typed", typed],
         ["confirmed", confirmed],
       ] as const) {
         const r = path === "blank" ? estimated : price(s);
-        // The market value is whole dollars. The resulting estimate
-        // need not be a whole dollar. Compare the actual two levies.
+        // The market value and the estimated bill are both whole dollars.
         const actual: number = path === "blank" ? levy.value : bill;
         const total = r.unrounded;
         const last = previous.get(path);
@@ -521,7 +651,7 @@ for (const [code, median, gross, exemption, wages] of homes) {
             `${path} ${last.bill} -> ${bill}: ${last.total} -> ${total}`,
           );
         previous.set(path, { bill: actual, total });
-        assert.ok(Math.abs(total - estimated.unrounded) < 1, `${path} ${bill} vs blank ${estimated.total} -> ${total}`);
+        assert.equal(r.total, estimated.total, `${path} ${bill} vs blank ${estimated.total} -> ${total}`);
         confirm(s, r, bill);
       }
     }

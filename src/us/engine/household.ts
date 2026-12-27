@@ -699,8 +699,8 @@ function prepareHousehold(raw: ExampleScenario, data: ReplayYear, options: House
       note: `${effective} assumed. Not covered: a different count of nights since birth.`,
     });
   }
-  // The spending estimate excludes unreported recovery income. Only use
-  // zero on that copy. An owner still needs the Schedule A benefit test.
+  // Seed the owner's benefit test before the recovery enters AGI.
+  // Renters assume no recovery unless they report one.
   const estimateRecovery =
     scenario.home === "US-NJ" &&
     options.typicalSeniorHomes?.includes(scenario.home) &&
@@ -765,7 +765,8 @@ export function calculateHousehold(
 ): HouseholdResult {
   const only = (data as ReplayYear)[replayColumn];
   const prepared = prepareHousehold(raw, data, options);
-  const { scenario, quantities, sharedAnswers, actual, ksClaim } = prepared;
+  const { scenario, sharedAnswers, actual, ksClaim } = prepared;
+  let { quantities } = prepared;
   // Shared visitor answers (benefits and NJ recoveries) can change the
   // spending band before any state is priced. Keep a clean copy for replay.
   const replay =
@@ -775,26 +776,60 @@ export function calculateHousehold(
     !options.requireExplicitAnswers
       ? { ...parseScenario(raw), [ohioPublicationFacts]: raw[ohioPublicationFacts] }
       : undefined;
+  const home = data.jurisdictions.find(j => j.jurisdiction === scenario.home);
+  const median = home?.housing.medianOwnerValue;
+  const priceFor =
+    (column: JurisdictionData) =>
+    (variant: VisitorScenario, shared = quantities) =>
+      calculateBar(
+        variant,
+        data.federal,
+        column,
+        variant[visitor] ? { ...shared, ...variant[visitor].quantities } : shared,
+        column.jurisdiction === scenario.home ? actual : undefined,
+        column.jurisdiction === "US-KS" ? ksClaim : undefined,
+      );
+  // Schedule A sales table line 1 includes taxable recoveries. Use the
+  // home return's Pub. 525 result even when both payment boxes are blank.
+  // Only the spending copy gets the inferred amounts. Every comparison
+  // column uses the same home band, and a filed replay keeps its own facts.
+  let preliminary: ReturnType<typeof withUsualAnswers> | undefined;
+  if (
+    home?.jurisdiction === "US-NJ" &&
+    options.typicalSeniorHomes?.includes(home.jurisdiction) &&
+    !options.requireExplicitAnswers &&
+    scenario.tenure === "owner" &&
+    scenario.filingUnit.njTaxableRecovery === undefined &&
+    scenario.filingUnit.njPropertyPayments !== 0 &&
+    scenario.household.annualTaxableSpending === undefined
+  ) {
+    preliminary = withUsualAnswers(scenario, home, priceFor(home), quantities, sharedAnswers, median);
+    const tax = preliminary.incomeTax;
+    const recovery = tax.status === "complete" && tax.value.federal.additionalLines.schedule1Line8z;
+    if (tax.status === "complete" && recovery) {
+      const filingUnit = {
+        ...scenario.filingUnit,
+        njPropertyPayments:
+          scenario.filingUnit.njPropertyPayments ?? tax.value.stateTaxes[0].returnLines.priorYearPropertyTaxRefund,
+        njTaxableRecovery: recovery,
+      };
+      quantities = resolveQuantities({ ...scenario, filingUnit }, data, actual);
+      preliminary = undefined;
+    }
+  }
   const healthCost = health(quantities.workers);
-  const median = data.jurisdictions.find(j => j.jurisdiction === scenario.home)?.housing.medianOwnerValue;
   return {
     year: data.year,
     home: scenario.home,
     quantities,
     results: (only ? [only] : data.jurisdictions).map(column => {
-      const price = (variant: VisitorScenario, shared = quantities) =>
-        calculateBar(
-          variant,
-          data.federal,
-          column,
-          variant[visitor] ? { ...shared, ...variant[visitor].quantities } : shared,
-          column.jurisdiction === scenario.home ? actual : undefined,
-          column.jurisdiction === "US-KS" ? ksClaim : undefined,
-        );
+      const price = priceFor(column);
       const published = options.typicalSeniorHomes?.includes(column.jurisdiction);
       const result = options.requireExplicitAnswers
         ? price(scenario)
-        : withUsualAnswers(scenario, column, price, published ? quantities : undefined, sharedAnswers, median);
+        : column === home && preliminary
+          ? preliminary
+          : withUsualAnswers(scenario, column, price, published ? quantities : undefined, sharedAnswers, median);
       if (!published || options.requireExplicitAnswers) return { ...result, healthCost };
       // A filed replay must start before visitorColumn, billDefaults and property trials.
       // Resolve the original inputs only for callers that request them. The chart

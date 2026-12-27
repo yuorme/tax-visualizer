@@ -138,7 +138,7 @@ test("fixed exemptions, a school ceiling, a growth cap and the displayed home de
   assert.equal(price(s, "US-IL").bill.toFixed(2), "3408.00");
   assert.equal(price(s, "US-MD").bill.toFixed(2), "2880.00");
   const ne = price(s, "US-NE");
-  assert.equal(ne.bill.toFixed(2), "3872.02");
+  assert.equal(ne.bill.toFixed(2), "3872.00");
   const ptc = ne.result.display?.nePtcQualifiedPaid;
   assert.ok(ptc && ptc.status === "available");
   assert.equal(ptc.value, 57);
@@ -428,7 +428,7 @@ for (const row of review) {
       assert.equal(county.value.toFixed(2), "231.48");
       assert.equal(estimate.bill.toFixed(2), "630.77");
     }
-    if (state === "NE") assert.equal(estimate.total.toFixed(2), "15808.96");
+    if (state === "NE") assert.equal(estimate.total.toFixed(2), "15808.89");
     enterBill(s, bill);
     assert.ok(s.homeOverrides);
     assert.equal(price(s).total.toFixed(2), total.toFixed(2));
@@ -626,8 +626,8 @@ test("separate receipts and partial assessments keep the rest of the parcel", ()
   const nh = household("NH", 70, 30000);
   nh.nhHomesteadRelief = { qualifyingHomesteadPercent: 50 };
   const amount = price(nh);
-  assert.equal(amount.bill, 2297.6);
-  assert.equal(amount.result.display?.nhHomesteadRelief?.assessedValueAfterExemptions, 160000);
+  assert.equal(amount.bill, 2298);
+  assert.equal(amount.result.display?.nhHomesteadRelief?.assessedValueAfterExemptions, 160027.86);
   assert.ok(!amount.result.assumedAnswers?.some(a => a.control === "nhDp8Share"));
   enterBill(nh, 2298);
   assert.equal(price(nh).total.toFixed(2), "5041.31");
@@ -642,13 +642,13 @@ test("NH DP-8 assessment and ownership each replace only their own answer", () =
         s.nhHomesteadRelief = { [field]: value };
         const { total, result } = price(s);
         assert.deepEqual(result.display?.nhHomesteadRelief, {
-          assessedValueAfterExemptions: bill ? 2298 / 0.01436 : 160000,
+          assessedValueAfterExemptions: 160027.86,
           qualifyingHomesteadPercent: 100,
           equalizationRatio: 0.648,
           stateEducationTaxPerThousand: 0.99,
           [field]: value,
         });
-        assert.equal(total.toFixed(2), value ? (bill ? "5016.54" : "5016.14") : bill ? "5072.99" : "5072.59");
+        assert.equal(total.toFixed(2), value ? "5016.54" : "5072.99");
       }
     }
   }
@@ -665,14 +665,14 @@ test("NH Manchester lookup uses the disclosed senior ratio on a doubled home", (
     { town: "manchester", equalizationRatio: town.equalizationRatio, stateEducationTaxPerThousand: 0.99 },
   ]) {
     s.nhHomesteadRelief = parcel;
-    assert.equal(price(s).total.toFixed(2), "9473.33");
+    assert.equal(price(s).total.toFixed(2), "9473.73");
   }
   for (const parcel of [
     { equalizationRatio: 0.99 },
     { town: "manchester", equalizationRatio: 0.99, stateEducationTaxPerThousand: 0.99 },
   ]) {
     s.nhHomesteadRelief = parcel;
-    assert.equal(price(s).total.toFixed(2), "9398.84");
+    assert.equal(price(s).total.toFixed(2), "9399.24");
   }
 });
 

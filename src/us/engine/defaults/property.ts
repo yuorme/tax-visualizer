@@ -37,6 +37,14 @@ export function seniorEstimate(s: UsScenario, state: Jurisdiction, median?: Datu
   };
 }
 
+// These examples infer a second assessment, levy share or claim from
+// the bill. Home accepts whole dollars. Keep ordinary and filed bills exact.
+export function estimatedParcelBill(state: Jurisdiction, net: number) {
+  if (!["US-KS", "US-MA", "US-MI", "US-MN", "US-NE", "US-NH", "US-NJ", "US-VT", "US-WV"].includes(state)) return net;
+  // Scaling a roll by a market-value ratio can land just below a true half.
+  return Math.round(net + Number.EPSILON * net * 4);
+}
+
 // Always start with the original roll. Input is the levy after assessment
 // exemptions, before separate refunds and advances. Nebraska can also
 // supply the amount before the two credits printed on the bill.
@@ -64,11 +72,14 @@ export function exampleForLevy(data: JurisdictionData, s: VisitorScenario, bill:
     state === "US-NE" ? neBillParcel(rules, levy.taxableValue, example.billCredit ?? 0, bill, gross) : undefined;
   const base = example.ksBaseYear;
   return {
-    assessment: ne?.value ?? (general * 1000) / levy.mills,
+    assessment:
+      ne?.value ??
+      (state === "US-NH" ? Math.round((general * 100000) / levy.mills) / 100 : (general * 1000) / levy.mills),
     ne,
     wvSctcTax: wv ? Math.min(general, (number(wv.params, "credit-base", "USD") * levy.mills) / 1000) : undefined,
     ksBaseYear: base && { value: scaled(base.value), tax: scaled(base.tax) },
-    ksValue: base && (s.household.homeValue ?? (median.status === "available" ? scaled(median.value) : undefined)),
+    ksValue:
+      base && (s.household.homeValue ?? (median.status === "available" ? Math.round(scaled(median.value)) : undefined)),
     njHistory:
       example.njClaims && njBillHistory(data, s.filingUnit, general, scaled, s[visitor]?.inputs.njPasWages ?? 0),
     mnIncome: state === "US-MN" ? (s[visitor]?.inputs.visitorPropertyIncome ?? bills.minnesota.priorIncome) : undefined,

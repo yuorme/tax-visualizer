@@ -45,15 +45,18 @@ export function njBillHistory(
   facts.tax2024 = scale(facts.tax2024);
   facts.tax2025 = scale(facts.tax2025);
   facts.baseTax = scale(facts.baseTax);
-  const income = decimalSum(
-    Math.round(decimalSum(wages, u.njTaxableCareBenefits ?? 0)),
-    ...u.adults.flatMap(a => [
-      a.njGrossPension ??
-        Math.max(a.annualQualifyingPension ?? 0, typeof a.njTaxablePension === "number" ? a.njTaxablePension : 0),
-      a.socialSecurityBenefits?.gross ?? 0,
-      a.railroadEquivalentBenefits?.gross ?? 0,
-    ]),
+  // PAS-1 a–e starts at NJ-1040 line 27, before the retirement
+  // exclusion. Line 20b basis is not an addition. Of the separate
+  // additions only SSA-1099 benefits are present in this example.
+  const line20a = Math.round(
+    decimalSum(
+      ...u.adults.map(a =>
+        typeof a.njTaxablePension === "number" ? a.njTaxablePension : (a.annualQualifyingPension ?? 0),
+      ),
+    ),
   );
+  const line27 = Math.round(decimalSum(wages, u.njTaxableCareBenefits ?? 0)) + line20a;
+  const income = decimalSum(line27, ...u.adults.map(a => a.socialSecurityBenefits?.gross ?? 0));
   facts.income2024 = Math.max(facts.income2024, income);
   facts.income2025 = Math.max(facts.income2025, income);
   const worksheetH = facts.income2025 <= currentLimit ? facts.baseTax : levy;

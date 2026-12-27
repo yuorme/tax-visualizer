@@ -5,7 +5,7 @@ import type { JurisdictionInputs } from "../../contracts/stages.ts";
 import type { CoverageGap, Covered } from "../../contracts/values.ts";
 import type { FederalData, JurisdictionData } from "../../data/schema.ts";
 import { assumedOwnerResidence, assumedSeniorResidence, ownerDescription } from "../../data/senior-residences.ts";
-import { exampleForLevy, type ScaledOwner, seniorScale } from "../defaults/property.ts";
+import { estimatedParcelBill, exampleForLevy, type ScaledOwner, seniorScale } from "../defaults/property.ts";
 import { CoverageError, covered, number, type Program } from "../federal/parameters.ts";
 import { hasBenefitStatements } from "../federal/seniors.ts";
 import { priceNj } from "../state/base/regions/ne/new-jersey.ts";
@@ -476,9 +476,10 @@ export function resolveSeniorProperty(
     // Nebraska's computed bill starts gross. Charge the two printed
     // credits before presenting the net levy, using the same allocation
     // as an owner who has entered the gross bill.
-    const history = personal || scale ? exampleForLevy(data, scenario, value, ne) : undefined;
-    if (history?.ne) credit = history.ne.credit;
-    const net = Math.max(0, value + missedExemption - credit - priorCredit);
+    if (ne && (personal || scale)) credit = exampleForLevy(data, scenario, value, true)?.ne?.credit ?? credit;
+    const estimated = Math.max(0, value + missedExemption - credit - priorCredit);
+    const net = personal || scale ? estimatedParcelBill(data.jurisdiction, estimated) : estimated;
+    const history = personal || scale ? exampleForLevy(data, scenario, net) : undefined;
     const assessment = history?.assessment ?? Math.round(taxable[0]);
     const ksBenefits = ks
       ? decimalSum(...scenario.filingUnit.adults.map(a => a.socialSecurityBenefits?.gross ?? 0))
@@ -523,13 +524,13 @@ export function resolveSeniorProperty(
             eligibleSocialSecurityAndSsi: ksBenefits,
           }),
           svrBaseYear: history?.ksBaseYear ?? residence.ksBaseYear,
-          eligibleGeneralPropertyTax: value,
+          eligibleGeneralPropertyTax: net,
           // Personal SVR evidence leaves lines 2–3 open. A filed PT needs its own line 11.
           ...((!possibleSvrClaim(claim) || (personal && !claim?.otherClaimFiled)) && {
             svrQualification: "none" as const,
           }),
           ...(!claim?.otherClaimFiled && {
-            timelyPaidTax: Math.min(value, claim?.eligibleGeneralPropertyTax ?? value),
+            timelyPaidTax: Math.min(net, claim?.eligibleGeneralPropertyTax ?? net),
           }),
           ...claim,
         },

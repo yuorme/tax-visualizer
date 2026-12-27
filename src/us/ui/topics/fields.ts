@@ -148,7 +148,7 @@ const round = (n: number, digits: number) => Number(n.toFixed(digits)).toString(
 const formatCents = (n: number) => round(n, 2);
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2 });
 const validNumber = /^(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i;
-type NumericKind = "age" | "days" | "money" | "percent" | "months" | "distance" | "efficiency";
+type NumericKind = "cents" | "age" | "days" | "money" | "percent" | "months" | "distance" | "efficiency";
 
 function markMixed(adult: UsScenario["filingUnit"]["adults"][number], state: UsScenario["home"], mixed: boolean) {
   const states = new Set(adult.mixedPensions);
@@ -587,6 +587,7 @@ export function fieldsFor(
       hint: [help, source].filter(Boolean).join(" "),
       set(raw) {
         if (raw === "") return write(undefined);
+        if (kind === "cents") return write(parseCents(raw, label, id));
         if (raw === "∞" && kind === "efficiency" && !metric) return write(0);
         const n = Number(raw);
         if (
@@ -2167,7 +2168,7 @@ export function fieldsFor(
       numeric(
         "njPropertyPayments",
         "New Jersey prior property payments (USD)",
-        "money",
+        "cents",
         unit.njPropertyPayments,
         undefined,
         v => {
@@ -2184,7 +2185,7 @@ export function fieldsFor(
         numeric(
           "njTaxableRecovery",
           "Federally taxable NJ property recovery (USD)",
-          "money",
+          "cents",
           unit.njTaxableRecovery,
           undefined,
           v => {
