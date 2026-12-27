@@ -2,6 +2,7 @@
 // write, come from fields.ts.
 import { jurisdictionNames } from "../../../ui/country/jurisdiction-names.ts";
 import type { UsScenario } from "../../contracts/household.ts";
+import type { TopicField } from "./fields.ts";
 import type { Topic } from "./view.ts";
 
 export const cardNames = ["household", "children", "home", "retirement", "spending", "deductions"] as const;
@@ -341,10 +342,11 @@ export function labelOf(id: string, calculator: string, joint: boolean, home: Us
   return who + sentence(plainNames(person ? sentence(rest) : rest));
 }
 
-export function tipOf(id: string, hint: string | undefined, home: UsScenario["home"]) {
+export function tipOf({ id, hint, resolved }: TopicField, home: UsScenario["home"]) {
   const base = baseOf(id);
   const known = ordinary[base]?.tip ?? rareWording[base]?.tip;
-  if (localOverride(id, home)) return "Leave blank to keep the estimate. Enter a percentage to replace it.";
+  if (resolved === null && localOverride(id, home))
+    return "Leave blank to keep the estimate. Enter a percentage to replace it.";
   if (base === "premium" && hint) {
     const detail = plain(
       hint.replace("annual health premium field under Household → Advanced", "health premium box under Deductions"),
