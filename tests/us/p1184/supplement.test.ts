@@ -20,8 +20,9 @@ function price(row: (typeof golden)[number], overrides?: Overrides, home: UsScen
     entries: { monthlyQualifyingRent: rent, qualifyingRentMonths: 12 },
     overrides,
   });
+  if (rent) s.filingUnit.mdRtcIncome = 15000;
   const bar = calculateHousehold(s, data).results.find(r => r.jurisdiction === "US-MD");
-  assert.ok(bar?.tax.eligibleForRanking);
+  assert.ok(bar?.tax.eligibleForRanking, JSON.stringify(bar?.tax.gaps));
   assert.equal(bar.incomeTax.status, "complete");
   const { stateTaxes, estimatedStateLocalIncomeTaxPaid, score } = bar.incomeTax.value;
   const county = bar.tax.lines.find(l => l.id === "county-income");
