@@ -601,6 +601,14 @@ test("the nine example bills round once at the Home precision", () => {
 });
 
 const view = viewSchema.parse({});
+function confirmationTopic(id: string) {
+  return /^(njSpecialExclusion|njDisabled-|njPriorDisability-|njPensionDisability-|mnDisabilityIncome-|wvSurvivor|wvHeptcOtherIncome|miSpecialExemption|miOtherReceipts|miAdditionalPremiums)/.test(
+    id,
+  )
+    ? "Retirement"
+    : "Home";
+}
+
 function confirm(s: UsScenario, r: ReturnType<typeof price>, bill: number) {
   const entries: [string, string][] = [];
   const code = s.home.slice(3);
@@ -616,8 +624,8 @@ function confirm(s: UsScenario, r: ReturnType<typeof price>, bill: number) {
             ? "manchester"
             : a.control === "nhDp8Share"
               ? "100"
-              : a.effective === "No"
-                ? "false"
+              : a.effective === "No" || a.effective === "Yes"
+                ? String(a.effective === "Yes")
                 : a.effective === "None"
                   ? "none"
                   : money;
@@ -632,12 +640,7 @@ function confirm(s: UsScenario, r: ReturnType<typeof price>, bill: number) {
       assert.ok(payment);
       edit(draft, ...payment);
     }
-    const topic =
-      /^(njSpecialExclusion|wvSurvivor|wvHeptcOtherIncome|miSpecialExemption|miOtherReceipts|miAdditionalPremiums)/.test(
-        id,
-      )
-        ? "Retirement"
-        : "Home";
+    const topic = confirmationTopic(id);
     const nh =
       code === "NH"
         ? {
@@ -739,7 +742,7 @@ function confirmNj(s: UsScenario) {
     for (const key of left) {
       if (key === "njTaxableRecovery" && !before.filingUnit.njPropertyPayments) continue;
       const draft = structuredClone(before);
-      const topic = key === "njSpecialExclusion" ? "Retirement" : "Home";
+      const topic = confirmationTopic(key);
       const field = fieldsFor(topic, draft, view).find(f => f.id === key);
       assert.ok(field?.set, key);
       const value = entries.get(key);
