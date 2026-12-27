@@ -94,7 +94,6 @@ export function marylandLocalAssumptions(facts: CreditInput["jurisdictionInputs"
 function statewideLocalTaxes(input: CreditInput, federalData: FederalData, state: StateIncomeTax): StateIncomeTax {
   const { data, jurisdictionInputs: facts } = input;
   const defaults = facts.localAssumptions ?? marylandLocalAssumptions(facts);
-  if (!defaults) return state; // Keep the two entered amounts on the gross-wage ledger.
   const entered = wageLocalTax(facts, input.workers);
   // §10-809 clears calculated levies only. An entered rate is the household's net payment.
   if (input.base.returnLines.belowFilingThreshold)
@@ -102,10 +101,11 @@ function statewideLocalTaxes(input: CreditInput, federalData: FederalData, state
       ...state,
       returnLines: {
         ...state.returnLines,
-        countyIncomeTax: defaults["county-income"] ? 0 : entered.county,
-        cityIncomeTax: defaults["city-income"] ? 0 : entered.city,
+        countyIncomeTax: defaults?.["county-income"] ? 0 : entered.county,
+        cityIncomeTax: defaults?.["city-income"] ? 0 : entered.city,
       },
     };
+  if (!defaults) return state; // Keep the two entered amounts on the gross-wage ledger.
   const { bill, areas } = marylandLocalBill(input, federalData, state);
   const population = data.localIncome.status === "available" ? data.localIncome.population : undefined;
   if (population?.stateTotal.status !== "available" || !population.stateTotal.value)

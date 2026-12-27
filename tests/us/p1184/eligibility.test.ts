@@ -53,8 +53,9 @@ for (const eligibleSsn of [true, false]) {
         near(r.tax(grant) ?? 0, -expected.county * (named ? 1 : 1074582 / 6265347), "grant");
         if (!named) {
           if (!qualifies) assert.equal(r.tax(grant), undefined);
-          const note = r.bar.tax.lines.find(l => l.id === "county-income")?.assumption;
-          assert.match(note ?? "", /federal earned income credit.*ITIN/i);
+          const county = r.bar.tax.lines.find(l => l.id === "county-income");
+          assert.ok(county && county.amount !== undefined);
+          assert.match(county.assumption ?? "", /federal earned income credit.*ITIN/i);
         }
       }
     });
