@@ -1,13 +1,12 @@
 import assert from "node:assert/strict";
-import { loadYear } from "../../../src/us/data/load.ts";
+import { dcCareData } from "../../../scripts/us/dc-care.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { profileScenario } from "../../../src/us/publication/check.ts";
 import { loadProfiles } from "../../../src/us/publication/load.ts";
 import { dcTotal, visibleTotal } from "./finish-edits.mjs";
 
 const file = new URL("../../../dist/index.html", import.meta.url).href;
-const year = loadYear(2026);
-const data = { ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === "US-DC") };
+const data = dcCareData(2026);
 const profiles = loadProfiles(2026).profiles;
 const dollars = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 

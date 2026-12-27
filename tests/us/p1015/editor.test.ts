@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { productionYear } from "../../../scripts/us/test-fixtures/production-year.ts";
 import { readUsDraft } from "../../../src/ui/country/us-scenario.ts";
 import type { UsScenario } from "../../../src/us/contracts/household.ts";
-import { loadYear } from "../../../src/us/data/load.ts";
 import { profileScenario } from "../../../src/us/publication/check.ts";
 import { loadProfiles } from "../../../src/us/publication/load.ts";
 import { topicEstimate } from "../../../src/us/ui/topics/estimate.ts";
@@ -10,7 +10,12 @@ import { applyTopicPending, FieldError, fieldsFor } from "../../../src/us/ui/top
 import { viewSchema } from "../../../src/us/ui/topics/view.ts";
 import { wageHash, wholeDollarScenario } from "../../../src/us/ui/wages/draft.ts";
 
-const data = loadYear(2026);
+let data: ReturnType<typeof productionYear>;
+
+test.beforeEach(() => {
+  data = productionYear(2026);
+});
+
 const profiles = loadProfiles(2026).profiles;
 const view = viewSchema.parse({});
 const wbf = "or-workers-benefit-fund";
