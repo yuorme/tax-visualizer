@@ -143,7 +143,7 @@ test("territorial payments follow positive GIS/Allowance, including the last pub
   for (const y of years)
     for (const [code, monthly] of [
       ["NT", 196],
-      ["NU", 200],
+      ["NU", 300],
     ] as const) {
       const p = y.provinces.find(p => p.code === code);
       assert.ok(p);

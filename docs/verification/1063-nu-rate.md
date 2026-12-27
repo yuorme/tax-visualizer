@@ -23,31 +23,18 @@ This conclusion concerns the published law. It does not establish why actual pay
 The [program](https://www.gov.nu.ca/en/social-supports/senior-citizen-supplementary-benefit-scsb)
 and [2023–24 report, p. 31](21-provincial-supplements/sources/territories-phase2-nu-report-2024.txt)
 confirm the administrative $300. The [earlier research](196-history/NU.md) documents the increase
-reported September 16, 2021. Its first payment date does not change the prescribed rate.
+reported September 16, 2021. The report does not identify the first payment month.
 The August 2023 Family Services Grants and Contributions Policy, Schedule A-11, remains behind a
 bot check. I found no matching official copy in the Assembly or Government publication searches.
 The report is separate evidence.
 
-## Independent calculations
+## Owner ruling and independent calculations, December 27, 2026
 
-Count each eligible adult's positive GIS or Allowance months once. Multiply by $200.
-The territorial amount is reportable but excluded from taxable income. For the zero-income
-examples the federal amounts stay fixed, so tax moves opposite to the transfer.
-
-| Full-year recipients | Years | Former model | Corrected | Signed tax change |
-| --- | --- | ---: | ---: | ---: |
-| One | 2019–20 | $2,400 | $2,400 | $0 |
-| One | 2021 | omitted | $2,400 | −$2,400 |
-| Two | 2021 | omitted | $4,800 | −$4,800 |
-| One | 2022–26 | $3,600 | $2,400 | +$1,200 |
-| Two | 2022–26 | $7,200 | $4,800 | +$2,400 |
-
-The [history calculation](220-history/calculate.mjs) uses the independent federal ledger for
-each month. For example the 2023 $50,000 cases with a younger partner qualify for nine months,
-so $2,700 becomes $1,800. A November 65th birthday gives one December payment, $300 to $200.
-For the historical GIS cases add $2,400 per qualifying adult to the unchanged annual federal
-benefit. In 2021 the single maximum becomes $11,182.11 + $2,400 = $13,582.11.
-For 2025 the single total is −($13,130.82 + $2,400) = −$15,530.82. Both remaining cash and
-family net income equal $8,791.14 + $15,530.82 = $24,321.96. In 2026 the Allowance pair gets
-$25,182.33 + $4,800 = $29,982.33, leaving $8,999.49 + $29,982.33 = $38,981.82.
-The [recent calculation](21-provincial-supplements/calculate.mjs) also covers reporting by recipient.
+Use the amount paid. Count each eligible adult's positive GIS or Allowance months once.
+The 2019–20 rate stays at $200 ($2,400 over twelve months). The
+[September 16 report](2021/sources/196-nu-mandate-accomplishments.txt) records the increase
+but the official material reviewed does not establish the monthly split for 2021. Keep the
+existing coverage gap for that year. From 2022 through 2026 the paid rate stays at $300.
+A full year gives 12 × $300 = $3,600 per person, $1,200 more than the regulation implies.
+Two eligible adults receive $7,200 instead of $4,800. Nine months pay $2,700 and one pays $300.
+There is no change from main to any Nunavut calculation.

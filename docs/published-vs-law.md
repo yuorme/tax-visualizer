@@ -386,18 +386,15 @@ Taking the guide's whole-dollar lower endpoints literally adds half a cent to ea
 For example, ($22,001 + $25,000) / 200 = $235.005, which rounds to $240. AO10 specifies neither
 a tie direction nor that extra dollar. I found no corrected 2019/20 table or worked low-bill award
 in the municipal guides or council materials. The four calculated amounts remain estimated.
-The 2019 model shows conflicting awards as incomplete. For a qualifying senior in 2020 the default
-Halifax calculation uses the preceding AO10 award. At $300 less $60 the 50% rebate is $120,
-versus $115 at $300 less $70, assuming confirmed January eligibility.
+**Owner ruling, December 27, 2026 ([#1066][i1066]).** Round ties up for 2019/20.
+Use the resulting floors for both the 2019 exemption and the preceding award in the 2020
+senior rebate. The model now credits resolved low-bill awards. At $300 less $60 the
+2020 rebate is $120, versus $115 under Table T, assuming confirmed January eligibility.
+The [band calculations and before/after comparison](verification/1066-halifax.md)
+show why the four derived floors remain estimates.
 
-**Owner question ([#1066][i1066]).** Should the page keep both awards unresolved, use the higher
-half-up floors, or use Table T for 2019/20 Halifax homeowners in bands 2–5 where the floor binds?
-The higher floors cost those owners up to $10 in 2019 and can raise eligible seniors’ 2020
-provincial rebates by up to $5.
-
-**Engine and status.** The engine stores both `orderFloor` (AO10) and `tableFloor` (guide), uses AO10's
-remaining-tax formula, and marks low-bill households where the two floors disagree as `incomplete` with both
-awards reported. [#1066][i1066] tracks the unresolved awards. Documented in
+**2026/27 status.** The engine still compares the guide and AO10 for that year and reports
+both awards when they differ and marks the result incomplete. See
 [municipal-follow-up.md][hfx-note], [22-property-tax-relief.md][ca-22], and [310-history/NS.md][ns-310]
 ([#22][i22], [#225][i225], [#310][i310], [PR #229][pr229], [PR #234][pr234], [PR #326][pr326], [PR #339][pr339]).
 
@@ -620,8 +617,9 @@ The [program page][nu-web] (read December 27, 2026) says “a monthly payment of
 the [2023–24 report][nu-rep] says “The SCSB has increased to $300/month”.
 The [history research][nu-196] dates the reported increase to 2021 without establishing its first month.
 
-We retain $200 in 2019–20, fill the 2021 gap at $200 and replace $300 with $200 in 2022–26.
-That reduces a full year's modelled payments by $1,200 per eligible adult in 2022–26.
+The owner chose the amount actually paid. Keep $200 in 2019–20 and $300 in 2022–26.
+That is $1,200 more per full-year recipient in 2022–26 than the regulation provides.
+Leave 2021 uncovered because the first $300 payment month could not be verified.
 See the [Gazette, amendments and calculations](verification/1063-nu-rate.md).
 
 ### Manitoba, 2019–2026 — 55 PLUS junior component terminal band

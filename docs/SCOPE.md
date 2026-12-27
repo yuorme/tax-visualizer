@@ -366,9 +366,9 @@ follow earlier DC ownership.
   and follow the switch; they appear under Refundable credits, as the tooltip says, so a $0 in the cash row is
   not read as no support. Not modelled: Yukon's Seniors Income Supplement, PEI's assessed Seniors Independence
   Initiative, the Coastal Labrador supplement, survivors and people in care. Housing and care programs (property
-  tax grants, utility grants, assessed service grants) are in #216. Nunavut uses the
-  [regulated monthly amount](verification/1063-nu-rate.md)
-  throughout 2019–2026. The page identifies the Yukon and PEI gaps beside selected-year and History results.
+  tax grants, utility grants, assessed service grants) are in #216. Nunavut's 2021 transition is not modelled;
+  the page identifies that gap, Yukon's missing schedules and PEI's excluded assessed service program beside
+  selected-year and History results.
   History also identifies unresolved property relief for the displayed home province beside the supplement
   notice when owner inputs and refundable credits are active; either feature's notice remains independent.
   Historical BC and SK changes use monthly periods; Ontario's 2020 and 2024 GAINS reductions vary by quarter.
@@ -555,8 +555,8 @@ built.
   including page controls (#203).
 - Pension income splitting: implemented for 2019–2026 above (#20, #258).
 - Provincial seniors' supplements (Ontario GAINS, Alberta Seniors Benefit, BC Senior's Supplement,
-  Saskatchewan Seniors Income Plan and equivalents elsewhere): implemented for 2019–2026 above, except Yukon
-  and PEI.
+  Saskatchewan Seniors Income Plan and equivalents elsewhere): implemented for 2019–2026 above, except Yukon,
+  PEI and Nunavut in 2021.
 - Seniors' property tax grants and rebates (e.g. Ontario Senior Homeowners' Property Tax Grant). BC's Home Owner
   Grant with its senior schedule and low-income supplement, and Manitoba's seniors' school tax rebate, are
   implemented for 2025–2026 (#223, #232), as are Ontario's grant and senior credit schedule, Toronto's cancellation

@@ -23,7 +23,7 @@ const maximum = year => ({
     [90 * 6 + 92 * 6, 90 * 12 + 92 * 12, 90 * 6 + 92 * 6],
   NB: Array(3).fill(year === 2025 ? 616 : 629),
   NT: [196 * 12, 196 * 24, 196 * 24],
-  NU: [200 * 12, 200 * 24, 200 * 24],
+  NU: [300 * 12, 300 * 24, 300 * 24],
 });
 const federalBpa = (year, income) => {
   // CRA federal worksheets, net-income taper; 2025 and 2026 parameters respectively.
@@ -227,7 +227,7 @@ export function newFixture() {
     cashCase(year, "SK", "first-gis-month", [old(0, { age: 65, birthMonth: 7 })], [360 * 5]);
     cashCase(year, "ON", "first-gis-month", [old(0, { age: 65, birthMonth: 7 })], [(year === 2025 ? 90 : 92) * 5]);
     cashCase(year, "NT", "one-month-reportable", [old(0, { age: 65, birthMonth: 11 })], [196]);
-    cashCase(year, "NU", "one-month-reportable", [old(0, { age: 65, birthMonth: 11 })], [200]);
+    cashCase(year, "NU", "one-month-reportable", [old(0, { age: 65, birthMonth: 11 })], [300]);
     for (const category of ["married-1penn", "married-spouse"]) {
       const cash = Array.from({ length: 12 }, (_, month) => {
         const quarter = ["jan", "apr", "jul", "oct"][Math.floor(month / 3)];

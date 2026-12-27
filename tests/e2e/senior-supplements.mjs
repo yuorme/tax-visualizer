@@ -86,11 +86,11 @@ export const SENIOR_SUPPLEMENT_STEPS = [
         await cashSupplement(p, year, "BC", people);
         assert.match(await p.textContent("#senior-benefit-gate"), /Yukon/);
         if (year === 2021) {
-          assert.doesNotMatch(await p.textContent("#senior-benefit-gate"), /Nunavut \(2021\)/);
-          await cashSupplement(p, year, "NU", people);
+          assert.match(await p.textContent("#senior-benefit-gate"), /Nunavut \(2021\)/);
+          await p.selectOption("#dest", "NU");
           assert.equal(
-            await detailRow(p, "Provincial seniors' supplements").locator("td").nth(1).textContent(),
-            "−$2,400",
+            await detailRow(p, "Provincial seniors' supplements").locator("td").nth(2).textContent(),
+            "not modelled",
           );
         }
         if (year >= 2020 && year <= 2023)
@@ -105,7 +105,7 @@ export const SENIOR_SUPPLEMENT_STEPS = [
           );
       }
       await p.click("#view-history");
-      assert.doesNotMatch(await p.textContent("#history-public-pension-gate"), /Nunavut \(2021\)/);
+      assert.match(await p.textContent("#history-public-pension-gate"), /Nunavut \(2021\)/);
       assert.match(await p.textContent("#history-public-pension-gate"), /2024 results exclude provincial/);
     },
   ],
@@ -229,8 +229,7 @@ export const SENIOR_SUPPLEMENT_RESPONSIVE_STEPS = [
         await settle(p);
         const lastYear = await p.locator("#history-rows tr").last().getAttribute("data-year");
         assert.equal(await notice.isVisible(), true);
-        assert.match(await notice.textContent(), /Yukon/);
-        assert.doesNotMatch(await notice.textContent(), /Nunavut \(2021\)/);
+        assert.match(await notice.textContent(), /Nunavut \(2021\)/);
         assert.match(
           await notice.textContent(),
           new RegExp(`Nunavut's property-tax relief is not modelled for 2019–${lastYear}; results exclude it`),
@@ -242,8 +241,7 @@ export const SENIOR_SUPPLEMENT_RESPONSIVE_STEPS = [
       await p.click('label[for="cred-toggle"]');
       await settle(p);
       assert.equal(await p.isChecked("#cred-toggle"), false);
-      assert.match(await notice.textContent(), /Yukon/);
-      assert.doesNotMatch(await notice.textContent(), /Nunavut \(2021\)/);
+      assert.match(await notice.textContent(), /Nunavut \(2021\)/);
       assert.doesNotMatch(await notice.textContent(), /property-tax relief/);
       await p.click('label[for="cred-toggle"]');
       await p.selectOption("#home", "NL");

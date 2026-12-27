@@ -126,8 +126,8 @@ export function monthlyCash(year, code, month, category, income, age = 70) {
   }
   if (code === "NT" || code === "NU")
     return [
-      code === "NT" ? 196 : 200,
-      category === "spouse-allowance" && federal.allowance > 0 ? (code === "NT" ? 196 : 200) : 0,
+      code === "NT" ? 196 : year <= 2020 ? 200 : 300,
+      category === "spouse-allowance" && federal.allowance > 0 ? (code === "NT" ? 196 : year <= 2020 ? 200 : 300) : 0,
     ];
   return [0, 0];
 }
@@ -247,6 +247,7 @@ export function actualMonths(year, people, couple, incomes) {
   });
 }
 export function annualCash(year, code, people, couple, incomes) {
+  if (code === "NU" && year === 2021) return people.map(() => 0);
   if (code === "AB") return albertaCash(year, people, couple);
   const rows = actualMonths(year, people, couple, incomes),
     amounts = people.map(() => 0);
@@ -307,7 +308,7 @@ export function generate(year) {
     annual = [],
     credits = [];
   const categories = ["single", "spouse-oas", "spouse-neither", "spouse-allowance"];
-  for (const code of ["BC", "SK", "MB", "ON", "NT", "NU"])
+  for (const code of ["BC", "SK", "MB", "ON", "NT", ...(year === 2021 ? [] : ["NU"])])
     for (const month of code === "MB" ? [1, 4, 7, 10] : [1, 3, 4, 6, 7, 9, 10, 12])
       for (const category of categories) {
         const edge = category === "single" ? 24 : 48;
@@ -371,6 +372,7 @@ export function generate(year) {
           }
       }
   for (const code of "BC SK MB ON AB NB NT NU".split(" ")) {
+    if (code === "NU" && year === 2021) continue;
     for (const category of categories)
       for (const income of [0, 1000, 12000, 50000]) {
         const people = [{ age: 70, birthMonth: 6, oas: true, gis: true, oth: income }];

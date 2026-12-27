@@ -38,12 +38,6 @@ propertyRelief:
       reason: Both the separate Iqaluit municipal route and the territorial general-area route excluding Iqaluit existed,
         but their complete historical award rules are not established.
 sources:
-  - label: "Senior Citizens Benefits Act, s. 3"
-    url: https://www.nunavutlegislation.ca/en/file-download/download/public/176
-  - label: "S.Nu. 2019, c. 12, s. 4 (Allowance)"
-    url: https://www.nunavutlegislation.ca/en/file-download/download/public/2561
-  - label: "Amount of Benefit Regulations, s. 1 (R-006-2015)"
-    url: https://www.nunavutlegislation.ca/en/file-download/download/public/657
   - label: "CRA, NU return guide for 2021: spouse claimant rules"
     url: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5014-pc/5014-pc-21e.pdf
   - label: "CRA, NU Schedule 2 for 2021: spouse claimant rules"
@@ -138,12 +132,3 @@ seniorCredits:
     params: {minimumAge: 65, maximum: 10512, threshold: 38893, reductionRate: 0.15}
   pension: {program: federal-pension-capped, params: {maximum: 2000}}
   transfer: schedule2-unused-base
-
-seniorSupplements:
-  - program: territorial-senior-supplement
-    name: Nunavut Senior Citizen Supplementary Benefit
-    params:
-      monthly: 200   # Fixed by R-006-2015, s. 1. See docs/verification/1063-nu-rate.md.
-    reporting:
-      kind: t5007
-      exemptThrough: 0

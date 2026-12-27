@@ -164,6 +164,8 @@ seniorSupplements:
     name: Nunavut Senior Citizen Supplementary Benefit
     params:
       monthly: 200
+    # $200 confirmed March 2020; full-year continuation is assumed before the undated 2021 increase.
+    estimated: true
     reporting:
       kind: t5007
       exemptThrough: 0
