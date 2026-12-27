@@ -342,6 +342,55 @@ async function checkChoice(t, id, value, name, edit = el => el.selectOption(valu
 }
 
 const cases = {
+  async "Michigan city tax stays an estimate through focus, Undo, sharing and reload"(t) {
+    const { page, box, draft, saved, total, undo, enter } = t;
+    const parent = adult(1, 73, 18409, { annualHealthPremium: undefined });
+    await t.open(
+      household("US-MI", head, [parent], [child("dependent-1", 5)], {
+        household: { homeValue: 544562, annualMortgageInterest: 7311 },
+        unit: { dependentCare: { persons: [{ personId: "dependent-1", ageAtCare: 5, netExpenses: 3000 }] } },
+      }),
+      on("Home"),
+    );
+    const key = "cityEffectivePercentOfGross";
+    const rate = box(key);
+    const percent = page.locator(`#us-topic-${key} + .per`);
+    async function assumed() {
+      await t.topic("Home");
+      assert.equal(await total(), "$1,544"); // #1274, $1,543.61 before display rounding
+      assert.equal(await rate.inputValue(), "");
+      assert.equal(await rate.getAttribute("placeholder"), "Estimated tax $22.58");
+      assert.equal(await percent.isVisible(), false);
+      assert.match(await page.locator('#us-local-home [data-line="city-income"]').textContent(), /^\$23 at 0\.12%/);
+      assert.equal(await box(`${key}-origin`).textContent(), "Assumed");
+      assert.equal((await draft()).homeOverrides?.[key], undefined);
+      assert.equal((await saved()).homeOverrides?.[key], undefined);
+    }
+    await assumed();
+    await rate.focus();
+    await rate.press("Tab");
+    await assumed();
+    await enter(rate, "101");
+    await undo.click();
+    await assumed();
+    await page.click("#copy-link");
+    await page.locator("#share-status").getByText("Link copied", { exact: true }).waitFor();
+    const link = await page.evaluate(() => window.copied);
+    await enter(rate, "0");
+    assert.equal(await total(), "$1,521");
+    assert.equal(await percent.isVisible(), true);
+    assert.equal((await draft()).homeOverrides[key], 0);
+    await page.goto("about:blank");
+    await page.goto(link);
+    await t.settled();
+    await assumed();
+    await t.reload();
+    await assumed();
+    await enter(rate, "0.24644940799084983");
+    assert.equal(await total(), "$1,566");
+    await enter(rate, "");
+    await assumed();
+  },
   async "round two: resetting either New Mexico care amount names and restores both"(t) {
     await t.open(newMexico, on("Dependent care"));
     await t.reload();

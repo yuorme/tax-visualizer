@@ -21,6 +21,37 @@ export interface FederalTopicLimits {
   socialSecurityMaxTaxableRate?: number;
 }
 
+const dollars = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+
+/** A benchmark percentage isn't a household answer. Keep the engine inputs intact for
+ * calculations and give the editor the charge when no rate on gross pay applies. */
+function displayInputs(
+  result: HouseholdJurisdictionResult,
+  reducedWages: boolean,
+): HouseholdJurisdictionResult["inputs"] | NonNullable<HouseholdJurisdictionResult["display"]> {
+  const inputs = { ...(result.display ?? result.inputs) };
+  const state = result.jurisdiction;
+  function showBill(kind: "county" | "city") {
+    const key = `${kind}EffectivePercentOfGross` as const;
+    const rate = inputs[key];
+    if (rate.status !== "available" || rate.origin !== "Default") return;
+    const line = result.tax.lines.find(l => l.id === `${kind}-income`);
+    if (!line) return;
+    inputs[key] = {
+      status: "inapplicable",
+      unit: "percent",
+      reason: line.amount === undefined ? "Unavailable" : `Estimated tax ${dollars.format(line.amount)}`,
+      evidence: line.amount === undefined ? rate.evidence : (line.evidence[0] ?? rate.evidence),
+    };
+  }
+  // Iowa's school and EMS surtaxes and Indiana's CT-40 use the filed return.
+  if (state === "US-IA" || inputs.inCountyTax) showBill("county");
+  // Missouri's earnings rate is also a gross rate when there are no pretax deductions.
+  if (inputs.miCityTax || state === "US-IA" || state === "US-PA" || (state === "US-MO" && reducedWages))
+    showBill("city");
+  return inputs;
+}
+
 export function federalTopicLimits(federal: UsYearData["federal"]): FederalTopicLimits {
   if (federal.incomeTax.status !== "available") return {};
   const maxTaxableRate = socialSecurityMaxTaxableRate(federal);
@@ -246,16 +277,23 @@ export function topicEstimate(
           "keeping-care-age-under"
         ]
       : undefined;
-  const benchmark = local?.status === "available" ? local.benchmark?.grossAnnualWages : undefined;
-  const basicLocalRate = local?.status === "available" ? local.basicEffectivePercentOfGross : undefined;
-  const aboveBenchmark =
-    local?.status === "available"
-      ? [
-          ...new Set(
-            local.population?.areas.flatMap(area => area.levies.filter(l => l.onlyAboveBenchmark).map(l => l.id)),
-          ),
-        ]
-      : [];
+  const reducedWages =
+    quantities.workers.status !== "complete" ||
+    quantities.workers.value.some(w => w.grossAnnualWages !== w.federalIncomeWages);
+  const homeInputs = home && displayInputs(home, reducedWages);
+  const showBenchmark =
+    homeInputs?.cityEffectivePercentOfGross.status !== "inapplicable" &&
+    homeInputs?.countyEffectivePercentOfGross.status !== "inapplicable" &&
+    local?.status === "available";
+  const benchmark = showBenchmark ? local.benchmark?.grossAnnualWages : undefined;
+  const basicLocalRate = showBenchmark ? local.basicEffectivePercentOfGross : undefined;
+  const aboveBenchmark = showBenchmark
+    ? [
+        ...new Set(
+          local.population?.areas.flatMap(area => area.levies.filter(l => l.onlyAboveBenchmark).map(l => l.id)),
+        ),
+      ]
+    : [];
   const sources: Record<string, string> = {};
   function collectEvidence(evidence: Evidence) {
     for (const id of evidence.sources) sources[id] = data.sources[id]?.label ?? id;
@@ -318,7 +356,7 @@ export function topicEstimate(
       : undefined;
   function column(result?: HouseholdJurisdictionResult) {
     if (!result) return { status: "missing" } as const;
-    const inputs = result.display ?? result.inputs;
+    const inputs = result === home && homeInputs ? homeInputs : displayInputs(result, reducedWages);
     for (const input of Object.values(inputs)) if (typeof input === "object") collect(input);
     for (const line of result.tax.lines)
       if (line.householdLocal && line.amount !== undefined) line.evidence.forEach(collectEvidence);
