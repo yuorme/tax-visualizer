@@ -153,7 +153,7 @@ export function billDefaults(
         answers.push({
           control: "",
           label: "Kansas base-year history",
-          effective: `Example’s first appraisal ${dollars(svrBaseYear.value)}, tax ${dollars(svrBaseYear.tax)}${current === undefined ? "" : `, current value ${dollars(current)}`}`,
+          effective: `Example’s first appraisal ${dollars(svrBaseYear.value)}, tax ${dollars(svrBaseYear.tax)}`,
           note: `Kansas first appraisal ${dollars(svrBaseYear.value)}, freeze base tax ${dollars(svrBaseYear.tax)} assumed. Age test applies unless a special qualification is entered. Not covered: personal base-year history.`,
         });
     }

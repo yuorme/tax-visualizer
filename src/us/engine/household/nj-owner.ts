@@ -45,7 +45,14 @@ export function resolveNjPayments(
     if (result.incomeTax.status !== "complete") return;
     const payment = result.incomeTax.value.stateTaxes[0].returnLines.priorYearPropertyTaxRefund ?? 0;
     filingUnit.njPropertyPayments = roundProduct(payment, 100) / 100;
-    for (const answer of result.assumedAnswers ?? []) if (answer.control === "njPropertyPayments") answers.push(answer);
+    // A resolved zero hides the embedded-relief question on the calculation
+    // copy. Keep the original bill's separate assumption in the list.
+    for (const answer of result.assumedAnswers ?? [])
+      if (
+        answer.control === "njPropertyPayments" ||
+        (!filingUnit.njPropertyPayments && answer.control === "njEmbeddedRelief")
+      )
+        answers.push(answer);
   }
   if (filingUnit.njPropertyPayments)
     answers.push(

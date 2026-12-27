@@ -32,6 +32,14 @@ async function homeEstimates(page, fits) {
   const overrides = () => JSON.parse(new URLSearchParams(new URL(page.url()).hash.slice(1)).get("draft")).homeOverrides;
   const bill = page.locator("#us-topic-annualPropertyBill");
   const relief = page.locator("#us-topic-relief");
+  const assumed = id => page.locator(`#us-assumed-list [data-control="us-topic-${id}"]`);
+  const checkRecovery = async (expected, needsPayment = false) => {
+    const list = await page.textContent("#us-assumed-list");
+    assert.equal(await assumed("njTaxableRecovery").count(), expected);
+    for (const text of ["Schedule 1 line 8z", "$0 of last year’s payment is taxed", "itemized last year"])
+      assert.equal(list.split(text).length - 1, expected, text);
+    assert.equal(list.split("Enter prior New Jersey property payments").length - 1, Number(needsPayment));
+  };
   const settled = () => page.locator("#us-results:not([data-busy]) #us-home-total:not(:empty)").waitFor();
   const tooltip = async (name, expected) => {
     await page.getByRole("button", { name, exact: true }).focus();
@@ -64,9 +72,15 @@ async function homeEstimates(page, fits) {
     // p887: $11,938.58 outside the bill, including the capped $300 school credit.
     assert.equal(await page.textContent("#us-home-total"), "$17,939");
     assert.equal(await page.textContent("#us-needs"), "");
-    const credits = page.locator('#us-assumed-list [data-control="us-topic-relief"]');
-    assert.equal(await credits.textContent(), "Property relief included in bill");
-    assert.equal(await credits.getAttribute("aria-label"), "Change Property relief included in bill $0");
+    // #1219. No is explicit. The estimated additional credits are still
+    // $17,939 less the other $11,939 and the $6,000 bill, or $0.
+    const list = page.locator("#us-assumed-list");
+    assert.equal(await list.locator('[data-control="us-topic-relief"]').count(), 0);
+    assert.match(await list.textContent(), /Estimated \$0 of additional bill credits, leaving \$6,000 payable/);
+    assert.equal(
+      await list.locator('[data-control="us-topic-wiPropertyTaxPaid"]').getAttribute("aria-label"),
+      "Change Property tax paid this year $6,000",
+    );
     assert.equal(await relief.inputValue(), "false");
     assert.equal(await bill.inputValue(), "6,000");
     assert.deepEqual(overrides(), draft.homeOverrides);
@@ -100,6 +114,9 @@ async function homeEstimates(page, fits) {
     assert.equal(await page.textContent("#us-home-total"), total);
     if (state === "US-KS") {
       const value = page.locator("#us-topic-homeValue");
+      const history = page.locator("#us-assumed-list li").filter({ hasText: "first appraisal" });
+      assert.equal(await history.count(), 1);
+      assert.match(await history.textContent(), /personal history can’t be entered.*\$533,333\.33.*\$6,933\.33/);
       assert.equal(await value.inputValue(), "673,600");
       assert.match(await page.textContent("#us-basis"), /673,600.*252,600/);
       await tooltip("About home value", /Kansas example.*252,600/);
@@ -112,6 +129,8 @@ async function homeEstimates(page, fits) {
       assert.match(answers, /itemized last year.*property tax reduced your federal tax/);
       assert.match(answers, /Enter prior New Jersey property payments/);
       assert.doesNotMatch(answers, /Enter your property tax bill in New Jersey/);
+      await checkRecovery(1, true);
+      assert.equal(await assumed("njPropertyPayments").count(), 1);
       const paid = page.locator("#us-topic-njPropertyPayments");
       await assumptions(page);
       await page.getByRole("button", { name: "Enter prior New Jersey property payments first" }).click();
@@ -121,6 +140,33 @@ async function homeEstimates(page, fits) {
     }
     await settled();
     assert.equal(await page.textContent("#us-home-total"), total);
+    await fits();
+  }
+  for (const [home, homeValue, grossAnnualWages, amount] of [
+    ["US-NJ", 265400, 40000, "$4,500"],
+    ["US-MN", 353800, 155290, "$4,000"],
+  ]) {
+    const adult = { ...draft.filingUnit.adults[0], age: 70, grossAnnualWages, annualHealthPremium: 0 };
+    if (home === "US-MN") adult.roth401kAnnual = 8000;
+    const filingUnit = { ...draft.filingUnit, adults: [adult] };
+    await page.goto("about:blank");
+    await page.goto(link({ ...draft, home, filingUnit, household: { homeValue }, homeOverrides: undefined }));
+    await settled();
+    assert.equal(await assumed("annualPropertyBill").count(), 1);
+    assert.equal(
+      await assumed("annualPropertyBill").getAttribute("aria-label"),
+      `Change Property tax bill ${amount} a year`,
+    );
+    if (home === "US-NJ") {
+      await checkRecovery(1, true);
+      assert.match(await assumed("njPropertyPayments").getAttribute("aria-label"), /\$1,987\.5$/);
+      assert.match(await assumed("njWorksheetH").getAttribute("aria-label"), /\$4,000$/);
+      assert.match(await page.textContent("#us-assumed-list"), /base \$4,000.*earlier bills/);
+    } else {
+      const history = page.locator("#us-assumed-list li").filter({ hasText: "retirement contributions" });
+      assert.equal(await history.count(), 1);
+      assert.match(await history.textContent(), /prior return can’t be entered.*\$142,490.*limit \$7,500/);
+    }
     await fits();
   }
   for (const age of [35, 62]) {
@@ -144,6 +190,8 @@ async function homeEstimates(page, fits) {
     await paid.fill("1500");
     await paid.blur();
     await settled();
+    assert.equal(await assumed("njPropertyPayments").count(), 0);
+    await checkRecovery(1);
     await assumptions(page);
     const change = page.locator('#us-assumed-list button[data-control="us-topic-njTaxableRecovery"]');
     assert.match(await change.textContent(), /\$0 of last year’s payment is taxed/);
@@ -156,9 +204,11 @@ async function homeEstimates(page, fits) {
     await settled();
     assert.equal(await page.textContent("#us-home-total"), "$23,727");
     assert.equal(await change.count(), 0);
+    await checkRecovery(0);
     await share.fill("785.16");
     await share.blur();
     await settled();
+    await checkRecovery(0);
     assert.equal(await page.textContent("#us-home-total"), "$23,823");
     await fits();
   }
@@ -168,6 +218,11 @@ async function homeEstimates(page, fits) {
     await page.goto(link({ ...maine, household }));
     await settled();
     assert.equal(await page.inputValue("#us-topic-monthlyQualifyingRent"), "1,329");
+    assert.equal(await assumed("monthlyQualifyingRent").count(), household.monthlyQualifyingRent === undefined ? 1 : 0);
+    const utilities = page.locator("#us-assumed-list li").filter({ hasText: "Utilities included in rent" });
+    assert.equal(await utilities.count(), 1);
+    // $1,329 × 12 × 15% = $2,392.20, rounded to whole dollars.
+    assert.match(await utilities.textContent(), /15% \(\$2,392 a year\).*can’t change this percentage/);
     await tooltip("About Gross rent", /gross rent of \$1,329.*\$2,392 for utilities.*15%.*\$13,556 qualifies/);
   }
   for (const [state, expected] of [

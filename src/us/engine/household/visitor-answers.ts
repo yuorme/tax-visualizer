@@ -37,6 +37,7 @@ declare module "../../contracts/stages.ts" {
   interface JurisdictionInputs {
     visitorDefaults?: ReadonlySet<string>;
     visitorPropertyIncome?: number;
+    mnRetirement?: { subtraction: number; cap: number };
     njPasWages?: number;
     // The forms can default a claim without a gap, including on a saved example.
     observedClaims?: Set<"538-S" | "538-H">;
@@ -304,10 +305,8 @@ export function visitorColumn(
   if (state === "US-AL") {
     filingUnit.dependents = unit.dependents.map((d, i) => {
       if (d.relationship === "foster-child" || d.grossIncome === undefined) return d;
-      if (!d.providedOverHalfOwnSupport && !section24Dependent(d))
-        answers.push(
-          unavailable(`Alabama support exceptions for dependent ${i + 1}`, ordinaryDependent(d).description),
-        );
+      if (d.providedOverHalfOwnSupport === undefined && !section24Dependent(d))
+        answers.push(unavailable(`Alabama support exceptions for dependent ${i + 1}`, ordinaryDependent(d).residence));
       return { ...d, [alabamaSupport]: !d.providedOverHalfOwnSupport };
     });
   }
@@ -373,6 +372,8 @@ export function visitorColumn(
         filingUnit.filingStatus === "married-filing-jointly" ? "retirement-joint" : "retirement-single",
         "USD/year",
       );
+      const subtraction = Math.round(Math.min(wages, contributions, cap));
+      inputs.mnRetirement = { subtraction, cap };
       const income =
         Math.round(
           decimalSum(
@@ -385,7 +386,7 @@ export function visitorColumn(
             ]),
           ),
         ) -
-        Math.round(Math.min(wages, contributions, cap)) -
+        subtraction -
         number(p, "senior-subtraction", "USD/year") -
         dependent;
       if (income >= number(refund.params, "income-maximum-exclusive", "USD/year"))
@@ -677,13 +678,18 @@ export function answerVisitorGaps(
       case "hiCareBirthday":
         add("", "Hawaii care limit for supported relatives", "Thirteenth birthday after January 1 unless entered");
         break;
-      case "orWfhdcHouseholdMember":
+      case "orWfhdcHouseholdMember": {
+        const missing = u.dependents.flatMap((d, i) =>
+          d.orWfhdcHouseholdMember === undefined ? [`Child ${i + 1}`] : [],
+        );
+        const scope = missing.length === u.dependents.length ? "" : `${missing.join(", ")} · `;
         add(
           "",
           "Oregon care household membership",
-          "Other claimed relatives count from six months at home. No related foster placements",
+          `${scope}Other claimed relatives count from six months at home. No related foster placements`,
         );
         break;
+      }
       case "orOnlyChild":
         add(
           "",
