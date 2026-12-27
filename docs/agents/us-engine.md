@@ -25,13 +25,12 @@ run the affected tests. Add coverage for reachable survivors, restore the correc
 
 ## US-only PRs
 
-This section applies only to a US-only pull request: every changed path is a US path as `scripts/check-scope.mjs`
-defines it (`data/us/`, `src/us/`, `tests/us/`, US source captures) or a US verification note under
-`docs/verification/<year>/us/`. Shared and Canadian pull requests, and any mix, keep the standard rules, including
-reviewer.md step 7's $2 test.
+Every changed path must be classified as `us` by [`scripts/check-scope.mjs`](../../scripts/check-scope.mjs) or be a
+verification note under `docs/verification/<year>/us/`. All other PRs keep the standard rules,
+including reviewer step 7's $2 rounding test.
 
 For ordinary [launch households](../SCOPE.md#us-launch-scope), allow 0.1% of household income with a $15 floor
-($75 on $75,000). This replaces the dollar tests in [reviewer](reviewer.md) steps 3 and 7. Keep all source
+($75 on $75,000). This replaces the dollar tests in [reviewer](reviewer.md) steps 3, 6 and 7. Keep all source
 and estimate checks. List [rare cases](../SCOPE.md#not-covered-in-the-us) as not covered.
 They never block a PR or get a new question.
 

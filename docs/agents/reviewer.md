@@ -61,9 +61,9 @@ Steps:
    check, run a probe household with the fact omitted and with each possible value, through the full household
    pipeline and the filed-lines stage (US state credits) where one exists. For a numeric fact, "each possible
    value" means each side of every threshold the guard uses. Vary at least one input the guard does not read.
-   Check whether a wrong number already existed on the base: report it as a should-fix for a follow-up issue
-   unless the PR's change reaches it, in which case it blocks.
-   Re-running figures quoted in the brief or PR does not count. Batch independent commands in one call.
+   Give each untouched base defect its own issue. It never counts as a should-fix or delays this PR.
+   Fix all PR should-fixes before merge. Wrong numbers the PR touches block, subject to the
+   [dollar limit](us-engine.md#us-only-prs) for US-only PRs. Go beyond quoted figures. Batch independent commands.
    Then test the tests. In your own scratch directory outside the worktree, break 5 to 10
    changed rule paths the way a plausible misreading would, and run only the affected test files. Start with paths no
    golden case locks. A survivor is a should-fix unless no supported year can reach it. Stop at the budget and say
@@ -77,7 +77,7 @@ Steps:
    whole-dollar money inputs and rate or override precision reachable through supported inputs. A computed rounding
    error that moves a result by $2 or more on such an input blocks. Rounding-only differences under $2 are minor
    (a rounding difference is not a wrong rule, rate, threshold or data value, which blocks at any amount).
-   US-only PRs use the [US-only checklist](us-engine.md#us-only-prs) for dollar findings.
+   For US-only PRs apply step 6's dollar limit instead.
    Ignore fractional-dollar US money inputs. Display rounding is minor unless it reorders a comparison.
 8. For each process change (retro proposals, `AGENTS.md`, `CLAUDE.md`, `docs/agents/`), weigh evidence for and against:
    the incident or numbers cited, missed defects, cost, overlap with existing rules. Recommend keep, revise or drop.

@@ -52,7 +52,7 @@ additional prior-year recovery income. An actual DC payment overrides the estima
 
 The [owner’s decision of 25 December 2026](https://github.com/yuorme/tax-visualizer/issues/1227)
 allows US-only PRs an error of up to 0.1% of ordinary household income, with a $15 floor ($75 on $75,000).
-This follows the idea behind [Canada’s 0.1 percentage points](#how-scope-is-decided). Shared and Canadian PRs keep $2.
+This follows [Canada’s approach](#how-scope-is-decided). Shared, mixed and Canadian PRs keep step 7’s $2 rounding test.
 Combine errors in signed annual tax for identical inputs, jurisdiction and year. A $9 refund shown as $9 owed
 is an $18 error. Compare launch totals with independent worksheets or tables and a pinned PolicyEngine run
 where it models the tax. Verify other components independently.
