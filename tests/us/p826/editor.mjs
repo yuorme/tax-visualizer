@@ -102,7 +102,7 @@ async function homeEstimates(page, fits) {
       const value = page.locator("#us-topic-homeValue");
       assert.equal(await value.inputValue(), "673,600");
       assert.match(await page.textContent("#us-basis"), /673,600.*252,600/);
-      await tooltip("About Home value", /Kansas example.*252,600/);
+      await tooltip("About home value", /Kansas example.*252,600/);
       await value.fill("673600");
       await value.blur();
     } else {
