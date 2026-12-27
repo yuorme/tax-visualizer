@@ -1,4 +1,5 @@
 import { type FilingUnit, federallyClaimable } from "../../../../../contracts/household.ts";
+import { annualCarePeople, netCareExpense } from "../../../../federal/care.ts";
 import { hasForm2441Lines } from "../../form-2441-match.ts";
 import { CoverageError, federalLines, number } from "../../shared.ts";
 import type { CreditComponentDefinition, CreditEnvironment } from "../../types.ts";
@@ -137,11 +138,18 @@ function checkFiledRecipients(env: CreditEnvironment, namedRecipients: number) {
   );
   if (!minimum) return;
   const filedIds = unit.maForm1?.filedCarePersonIds;
+  // A household worksheet also identifies unpaid children. They can add to
+  // the list, but never supply missing identities for a payment or override
+  // an explicitly empty list. Standalone filed lines need their own IDs.
+  const annual = env.input.federalCareSource === "household" ? annualCarePeople(unit) : undefined;
+  const extra = filedIds?.length
+    ? annual?.filter(p => !filedIds.includes(p.personId) && netCareExpense(p) === 0).length
+    : 0;
   const knownRecipients =
     filedIds !== undefined
-      ? filedIds.length
+      ? filedIds.length + (extra ?? 0)
       : !hasForm2441Lines(lines) || (Boolean(env.selectedUnits) && Boolean(unit.dependentCare))
-        ? namedRecipients
+        ? (annual?.length ?? namedRecipients)
         : 0;
   if (minimum > knownRecipients) missing("Identify the persons on the saved Form 2441 to determine the Form 1 count.");
 }

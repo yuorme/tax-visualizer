@@ -1,4 +1,4 @@
-import { careEarningsBounds, form2441, netCareExpense, section21Persons } from "../../../../federal/care.ts";
+import { careEarningsBounds, careRoster, form2441, netCareExpense } from "../../../../federal/care.ts";
 import { type Fields, program } from "../../../../federal/parameters.ts";
 import { decimalSum } from "../../../../wage-arithmetic.ts";
 import { roundProduct } from "../../../federal-deduction/rounding.ts";
@@ -53,14 +53,16 @@ function careFacts({ input, federalData }: CreditEnvironment) {
   const worksheet =
     federalData &&
     program(federalData, "incomeTax", "us-federal-child-dependent-care-credit-v1", unit.filingStatus).params;
-  // Test unlisted children for the same residence and support rules without counting them on the saved claim.
   const saved = unit.dependentCare?.persons ?? [];
-  const extra = claimedDependents(input)
-    .filter(child => !saved.some(p => p.personId === child.id))
-    .map(child => ({ personId: child.id, ageAtCare: child.age, netExpenses: 0 }));
-  const roster = { persons: [...saved, ...extra] };
-  const eligible = (worksheet && section21Persons({ ...unit, dependentCare: roster }, worksheet)) ?? roster.persons;
-  const persons = eligible.filter(p => saved.includes(p));
+  const eligible = worksheet ? careRoster(unit, worksheet).persons : saved;
+  // A filed count can identify an unpaid sibling, but cannot allocate a
+  // positive balance to a child on the strength of that count alone.
+  const lines = federalLines(input).additionalLines;
+  const matched = lines.careQualifyingPersons === eligible.length && saved.some(p => netCareExpense(p) > 0);
+  const persons =
+    input.federalCareSource === "household" || matched
+      ? eligible
+      : eligible.filter(p => saved.some(row => row.personId === p.personId));
   return { low, high, worksheet, persons, eligible };
 }
 
@@ -81,7 +83,13 @@ function refundableBasis(env: CreditEnvironment, params: Fields, facts: CareFact
   const basis = low === high ? low : undefined;
   if (unit.dependentCare) {
     if (lines.careQualifyingPersons === undefined || lines.careQualifyingPersons === persons.length) {
-      const eligible = persons.filter(p => p.ageAtCare < age && children.some(child => child.id === p.personId));
+      const eligible = persons.filter(p =>
+        children.some(
+          child =>
+            child.id === p.personId &&
+            (p.ageAtCare < age || (child.age === age && !child.januaryFirstBirthday && !p.incapableOfSelfCare)),
+        ),
+      );
       if (!eligible.length) return { credit: 0 };
       allChildren = eligible.length === persons.length;
       const expenses = eligible.map(netCareExpense);

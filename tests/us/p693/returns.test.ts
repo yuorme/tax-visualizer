@@ -54,8 +54,8 @@ test("Kansas ranks a saved spouse claim when line 11 alone is fixed", () => {
     const lines = r.income.federal.additionalLines;
     assert.equal(lines.dependentCareCredit, g.allowed);
     assert.equal(lines.careTentativeCredit, months === 0 ? undefined : months === 1 ? g.oneMonth : g.fullYear);
-    assert.equal(lines.careExpenseBasis, months ? months * 250 : undefined);
-    assert.equal(lines.careEarnedIncomeLimit, months ? months * 250 : undefined);
+    assert.equal(lines.careExpenseBasis, months ? Math.min(months * 500, g.expenses) : undefined);
+    assert.equal(lines.careEarnedIncomeLimit, months ? months * 500 : undefined);
     assert.equal(r.credit("ks-dependent-care"), g.credit);
     assert.equal(r.bar.tax.netYearlyTax, g.annual);
   }
@@ -92,7 +92,7 @@ test("Rounding can settle line 9a before line 6 and the expense cap can settle l
   const run = () => complete(saved(s), column(s.home)).income.federal.additionalLines;
   const lines = run();
   assert.equal(lines.careTentativeCredit, golden.rounding.tentative);
-  assert.equal(lines.careExpenseBasis, undefined);
+  assert.equal(lines.careExpenseBasis, golden.rounding.expenses);
   assert.equal(lines.dependentCareCredit, golden.rounding.allowed);
   care.persons[0].netExpenses = 250;
   const capped = run();
@@ -100,11 +100,18 @@ test("Rounding can settle line 9a before line 6 and the expense cap can settle l
   assert.equal(capped.careEarnedIncomeLimit, undefined);
   s.filingUnit.adults[0].grossAnnualWages = 34000;
   care.persons[0].netExpenses = 3000;
+  assert.equal(run().dependentCareCredit, 181);
+  // Keep the original one-person uncertainty and rounding checks independently.
+  s.filingUnit.dependents = [];
   assert.ok(
     incomplete(saved(s), column(s.home)).some(
       g => g.path === "deemedEarningsMonths" && g.reason.includes("/issues/669"),
     ),
   );
+  s.filingUnit.adults[0].grossAnnualWages = golden.ks.wages;
+  care.persons[0].netExpenses = golden.rounding.expenses;
+  assert.equal(run().careExpenseBasis, undefined);
+  assert.equal(run().careTentativeCredit, golden.rounding.tentative);
 });
 
 test("Minnesota, Wisconsin and Oregon use their own limits when a single month covers the bill", () => {
