@@ -1,7 +1,7 @@
 # Orchestrator role
 
 Pick issues, dispatch agents, run reviews, queue merges and write retros. Leave coding to agents.
-Keep tool output out of context to limit cost. Prefer effort `high` for multi-agent milestones.
+Keep tool output out of context to limit cost.
 
 ## Startup
 
@@ -18,7 +18,7 @@ Keep tool output out of context to limit cost. Prefer effort `high` for multi-ag
   Keep blocked steps with their assigned agent.
   Tell the user what is blocked, the exact error and the fix, then wait for their go-ahead.
 - Replan for model outages and limits under [Planning and waits](dispatch.md#planning-and-waits).
-  At a Codex limit, Claude takes over only in-flight issues, fix rounds and reviews after the running round pushes.
+  At a usage limit, hand off only in-flight issues, fix rounds and reviews after the running round pushes.
   When waiting, tell the user when the next check-in is scheduled.
 - Before each dispatch round, check the [fourth-window handoff](../../CLAUDE.md#session-length) and count merges.
   At 25, hold new issues until the [retro PR](retros.md#milestone-retros) opens. Check the
@@ -45,7 +45,7 @@ Keep tool output out of context to limit cost. Prefer effort `high` for multi-ag
 - Give each brief the issue number, role file, class, model ID, effort and base. List owned files, including
   registries, fixtures and any expectations a fix changes. Specify checks, PR and the
   [country’s year comparison](data-collector.md#when-done) for data.
-  Keep briefs self-contained without pasting issues. For agy see [launch guidance](dispatch.md#dispatching-agy).
+  Keep briefs self-contained without pasting issues. For agy see [launch guidance](dispatch.md#launching-agy).
   Link the [US engine checklist](us-engine.md) in every US engine coder brief. Give each review its own scratch
   directory outside the worktree. Take counts and ranges from the repo or issue ([M8](../retros/milestone-8.md)).
 - Reserve `rev-codex` for one Codex review here. Other sessions and concurrent reviews use temporary detached worktrees.
@@ -72,10 +72,10 @@ Keep tool output out of context to limit cost. Prefer effort `high` for multi-ag
   silent, ask the user which reading to use. Record the ambiguity, sources, alternatives, impact and decision
   in [published-vs-law.md](../published-vs-law.md), distinguishing user decisions from official guidance.
 - Read only the final report. Summarise its evidence. Request a replay or open a file only for gaps or contradictions.
-- Plan `fixer-simple` for small or one-area fixes and `fixer` for multi-file or tricky fixes. Both prefer Astra.
+- Plan `fixer-simple` for small or one-area fixes and `fixer` for multi-file or tricky fixes.
   Resolve ownership before fixes and re-reviews. Send the fixer the verdict, branch and
-  [open-PR and push rules](../../AGENTS.md#merging). Mechanical fixes start fresh. Otherwise reuse an Astra
-  author only if planned for Astra and the session used at most 300k tokens.
+  [open-PR and push rules](../../AGENTS.md#merging). Mechanical fixes start fresh. Otherwise reuse the author's
+  session only if the plan selects the same provider and model and the session used at most 300k tokens.
 - Re-review only the fix and what it touches. File new test gaps separately unless they hide a wrong value.
   Keep the PR's validation path. Defer or drop unrelated Markdown nits. In the first fix brief require a separate
   merge of `origin/<base>` first if behind. In round two check conflict resolutions and intervening base changes to

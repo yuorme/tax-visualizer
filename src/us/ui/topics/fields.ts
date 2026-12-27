@@ -27,6 +27,27 @@ import type { Topic, TopicView } from "./view.ts";
 type Home = NonNullable<UsScenario["homeOverrides"]>;
 const convertedBill = new WeakMap<Home, number>();
 
+/** Repair obsolete records in older links after the calculator has checked them. */
+export function clearStaleAnswers(s: UsScenario, estimate: TopicEstimate) {
+  let repaired = false;
+  if (estimate.clearStaleMeCare && s.filingUnit.meCareProviderExpenses) {
+    delete s.filingUnit.meCareProviderExpenses;
+    repaired = true;
+  }
+  // The estimate already ignores an over-income owner's parcel. Keep it for the next pay edit.
+  if (
+    estimate.clearStaleNhDp8 &&
+    s.tenure === "renter" &&
+    (s.nhHomesteadRelief || s.homeOverrides?.nhHomesteadRelief)
+  ) {
+    delete s.nhHomesteadRelief;
+    delete s.homeOverrides?.nhHomesteadRelief;
+    if (s.homeOverrides && Object.keys(s.homeOverrides).length === 2) delete s.homeOverrides;
+    repaired = true;
+  }
+  return repaired;
+}
+
 /** Carry the pending conversion across the editor's trial and acceptance copies, never into a save. */
 export function continueBillSwitch(from: UsScenario, to: UsScenario) {
   const expected = from.homeOverrides && convertedBill.get(from.homeOverrides);
@@ -106,6 +127,8 @@ export interface TopicField {
   // Explicit input and effective engine value can differ, e.g. a payroll reduction capped at wages.
   entry: string;
   effective: string;
+  /** Formatted amount used in the total. Null means no amount is available to name. */
+  resolved?: string | null;
   hint?: string;
   choices?: [string, string][];
   emptyChoice?: string;
@@ -556,6 +579,7 @@ export function fieldsFor(
       entered: entry !== undefined,
       entry: entry === undefined ? prefill : display(entry),
       effective: resolved && resolved.status !== "available" ? resolved.reason : prefill,
+      resolved: resolved && (prefill || null),
       hint: [help, source].filter(Boolean).join(" "),
       set(raw) {
         if (raw === "") return write(undefined);
@@ -1001,6 +1025,7 @@ export function fieldsFor(
         const field = fields.find(f => f.id === `${kind}EffectivePercentOfGross`);
         if (!field) continue;
         field.entry = "";
+        field.resolved = bill.amount === undefined ? null : usd(bill.amount);
         field.effective = bill.amount === undefined ? "Unavailable" : `Estimated tax ${usd(bill.amount)}`;
         const explanation = bill.amount === undefined ? bill.reason : bill.assumption;
         field.hint = `${explanation} Enter a percentage of household gross wages to replace this estimate.`;
@@ -1011,9 +1036,13 @@ export function fieldsFor(
         const city = fields[fields.length - 1];
         const fee = home?.tax.lines.find(line => line.id === "city-income");
         if (fee?.amount !== undefined) {
+          city.resolved = usd(fee.amount);
           city.effective = `Municipal service fee ${usd(fee.amount)}`;
           for (const source of fee.evidence) city.hint += ` ${evidenceText(source, estimate?.sources ?? {})}`;
-        } else if (fee) city.effective = fee.reason;
+        } else if (fee) {
+          city.resolved = null;
+          city.effective = fee.reason;
+        }
       }
       if (s.home === "US-PA" && s.homeOverrides?.cityEffectivePercentOfGross !== undefined) {
         scoped(

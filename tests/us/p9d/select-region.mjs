@@ -90,6 +90,30 @@ async function firstVisit(page, width) {
   const plot = page.locator("#us-region-plot");
   const bars = plot.getByRole("button");
   assert.equal(await bars.count(), 51);
+  // A transparent extension of the link used to steal the top of NY at (243, 245).
+  await page.setViewportSize({ width, height: 450 });
+  await page.locator("#us-show-amounts").evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
+  const stolen = await bars.evaluateAll(columns => {
+    const toggle = document.getElementById("us-show-amounts");
+    const first = Math.min(...columns.map(column => column.getBoundingClientRect().top));
+    return columns.flatMap(column => {
+      const { left, right, top } = column.getBoundingClientRect();
+      if (top !== first) return [];
+      const y = Math.ceil(top);
+      if (document.elementFromPoint((left + right) / 2, y) !== column) return [column.dataset.state];
+      for (let x = Math.ceil(left); x < right; x++)
+        if (toggle.contains(document.elementFromPoint(x, y))) return [column.dataset.state];
+      return [];
+    });
+  });
+  assert.deepEqual(stolen, [], `Exact amounts must not intercept a bar at ${width}px`);
+  await page.setViewportSize({ width, height: 850 });
+  await page.evaluate(() => scrollTo(0, 0));
+  if (width === 1280) {
+    const toggle = await page.locator("#us-show-amounts").boundingBox();
+    const texas = await plot.locator('.is-dest[data-state="US-TX"]').boundingBox();
+    assert.ok(texas.y - toggle.y - toggle.height >= 4, "Exact amounts clears the Texas highlight");
+  }
   // All ordinary states have totals. DC alone is held back pending publication.
   assert.deepEqual(await plot.locator(".is-none").evaluateAll(els => els.map(el => el.dataset.state)), ["US-DC"]);
   const names = await bars.evaluateAll(els => els.map(el => el.getAttribute("aria-label")));
@@ -108,6 +132,14 @@ async function firstVisit(page, width) {
     const editor = await page.locator("#us-editor").boundingBox();
     const panel = await page.locator("#us-panel").boundingBox();
     assert.ok(editor.y + editor.height - panel.y - panel.height < 32, "No empty space inside Household");
+    await page.setViewportSize({ width, height: 450 });
+    await card(page, "home");
+    await page.focus("#us-topic-homeValue");
+    await tabs.evaluate(el => el.scrollIntoView({ block: "start", behavior: "instant" }));
+    assert.ok(Math.abs((await tabs.boundingBox()).y) < 2);
+    await card(page, "household", false);
+    assert.ok(Math.abs((await tabs.boundingBox()).y) < 2, "No jump without the pin on short screens");
+    await page.setViewportSize({ width, height: 850 });
     await page.evaluate(() => scrollTo(0, 0));
   }
   for (const [id, label] of [
@@ -463,18 +495,32 @@ async function comparedDefaults(page) {
     const expected = [];
     for (const [id, label] of [
       ["sales", "Sales tax"],
-      ["county-income", "County income tax"],
-      ["city-income", code === "WV" ? "City service fee" : "City income tax"],
+      ["county-income", code === "OH" ? "School district income tax" : "County income tax"],
+      [
+        "city-income",
+        code === "CO" ? "Occupational privilege tax" : code === "WV" ? "City service fee" : "City income tax",
+      ],
     ]) {
       const text = await page.textContent(`#us-local-away [data-line="${id}"]`);
       const amount = text.match(/^−?\$[\d,]+/)[0];
+      if ((code === "OH" && id === "county-income") || (code === "CO" && id === "city-income")) {
+        assert.equal(amount, code === "OH" ? "$148" : "$9");
+        assert.equal(
+          await page.locator(`#us-local-away dt:has(+ [data-line="${id}"])`).evaluate(el => el.firstChild.textContent),
+          label,
+        );
+      }
       if (amount === "$0") continue;
       const value = id === "sales" ? text.match(/[\d.]+%/)[0] : amount;
       expected.push(`${label} (home only) ${value}`);
     }
     const rows = await section.locator("li > div").allTextContents();
     assert.deepEqual(
-      rows.filter(text => /^(Sales tax|County income tax|City income tax|City service fee) /.test(text)),
+      rows.filter(text =>
+        /^(Sales tax|County income tax|City income tax|City service fee|School district income tax|Occupational privilege tax) /.test(
+          text,
+        ),
+      ),
       expected,
       code,
     );

@@ -446,7 +446,7 @@ test("ids with the largest numbers leave room for new people", () => {
   ]) {
     const s = family({ dependents: [child(id, 5)] });
     const retired = removePeople(s, [id]);
-    assert.ok(retired <= 999_999, `${id} retires ${retired}`);
+    assert.equal(String(retired), id.slice("dependent-".length));
     const roster: Roster = { adults: ["adult-1", "adult-2"], dependents: [], retired };
     resizeRoster(roster, { dependents: 6 }, s);
     assert.equal(new Set(roster.dependents).size, 6);
@@ -493,7 +493,7 @@ function read(scenario: UsScenario, filing: string, count: number, roster = rost
   const after = structuredClone(scenario);
   const rows = [...roster.adults, ...roster.dependents];
   const gone = [...adults, ...dependents].map(({ id }) => id).filter(id => !rows.includes(id));
-  const retired = Math.max(roster.retired ?? 0, removePeople(after, gone));
+  const retired = removePeople(after, gone, roster.retired);
   after.filingUnit = readFilingUnit(after.filingUnit, entries, roster);
   pruneDcDisabilityClaimants(after);
   return { after, roster, retired };

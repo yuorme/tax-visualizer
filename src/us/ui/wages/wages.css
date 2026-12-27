@@ -779,6 +779,12 @@ html:has(#us-unfinished, #us-cleared) {
     display: block;
     min-height: calc(100dvh - 104px);
   }
+  @media (max-height: 460px) {
+    /* No pinned totals here. The tabs can scroll all the way to the top. */
+    .us-editor-wrap {
+      min-height: 100dvh;
+    }
+  }
   /* Pay, then the results, then the rest of the household. */
   .us-workspace .us-results {
     position: static;

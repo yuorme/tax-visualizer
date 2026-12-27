@@ -8,6 +8,8 @@
   display: grid;
   grid-template-columns: repeat(26, minmax(0, 1fr));
   row-gap: 8px;
+  /* Leave room for the Exact amounts button's hit area above the first row. */
+  padding-top: 16px;
 }
 .us-region {
   grid-column: span var(--states);
@@ -249,6 +251,7 @@ body:has(.us-col[aria-describedby="tip"]) #tip {
 @container comparison (max-width: 620px) {
   #us-region-plot {
     --plot: clamp(23px, 2.8vh, 40px);
+    padding-top: 19px;
     grid-template-columns: repeat(13, minmax(0, 1fr));
     row-gap: 1px;
   }

@@ -93,8 +93,8 @@ refactors). Report findings, what was checked and counts, without reproducing a 
 Lead with the verdict (approve or request changes) and the commit reviewed, then findings grouped
 as blocking / should fix / minor, each with file, line and a suggested fix. Post the same report as a comment on
 the pull request (`gh pr comment <N> --body-file <file>`), headed
-"Reviewer verdict (<your actual model>, <effort>)", and return it. For a review experiment, add "review experiment"
-to the heading. If your verdict is optional for merge, say so in the comment.
+"Reviewer verdict (<actual model ID>, <effort>, <task class>)", and return it. For an experiment, add
+"review experiment" to the heading. If your verdict is optional for merge, say so in the comment.
 
 ## Pre-launch US (until #640)
 
