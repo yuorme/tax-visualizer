@@ -770,7 +770,15 @@ export function calculateHousehold(
       const published = options.typicalSeniorHomes?.includes(column.jurisdiction);
       const result = options.requireExplicitAnswers
         ? price(scenario)
-        : withUsualAnswers(scenario, column, price, published ? quantities : undefined, sharedAnswers, median);
+        : withUsualAnswers(
+            scenario,
+            column,
+            data.federal,
+            price,
+            published ? quantities : undefined,
+            sharedAnswers,
+            median,
+          );
       if (!published || options.requireExplicitAnswers) return { ...result, healthCost };
       // A filed replay must start before visitorColumn, billDefaults and property trials.
       // Resolve the original inputs only for callers that request them. The chart

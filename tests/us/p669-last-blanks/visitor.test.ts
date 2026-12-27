@@ -6,6 +6,7 @@ import { answerVisitorGaps } from "../../../src/us/engine/household/visitor-answ
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { child, household, year } from "../p414-south-central/production.ts";
 import g from "./golden.json" with { type: "json" };
+import fixes from "./roster-home.json" with { type: "json" };
 
 type State = UsScenario["home"];
 function caseFor(home: State, wages: number[], ages = [5], net = 1000, excluded = 0) {
@@ -726,4 +727,151 @@ test("NY tests the wage split with care and keeps a settled small pension", () =
   const small = price(s);
   assert.equal(small.income.stateReturn.bases[0].adjustedGrossIncome, g.NY.small);
   assert.ok(!small.answers.some(v => v.control === "nyDisabilityPay-1"));
+});
+
+function disability(amount: number) {
+  return {
+    annualQualifyingPension: amount,
+    nyPension: "ineligible",
+    nyDisabilityPay: amount,
+    nyDisabilityLine5: 0,
+  } as const;
+}
+
+for (const state of ["WI", "NE", "OR", "FL"] as const) {
+  test(`${state} visitor fallback counts both qualifying children on Form 2441 with only one payment`, () => {
+    const wi = state === "WI";
+    const s = caseFor(`US-${state}`, wi ? [130000, 10000] : [140000], [4], 6000, wi ? 5500 : 0);
+    s.household.monthlyQualifyingRent = 1350;
+    const u = s.filingUnit;
+    for (const a of u.adults) a.age = 41;
+    u.dependents.push(child(9));
+    if (state === "NE") {
+      u.neForm7203ReservedAmount = 1000;
+      u.dependents[0].neQualifyingCareProgram = true;
+    }
+    if (state === "OR") u.dependents.push(child(62, { relationship: "other" }));
+    if (state === "FL") Object.assign(u.adults[0], { age: 54, ...disability(9400) });
+    const omitted = price(s);
+    assert.ok(u.dependentCare);
+    u.dependentCare.persons.push({ personId: "child-9", ageAtCare: 9, netExpenses: 0 });
+    const zero = price(s);
+    assert.equal(omitted.result.tax.netYearlyTax, zero.result.tax.netYearlyTax);
+    for (const p of [omitted, zero]) {
+      const lines = p.income.federal.additionalLines;
+      assert.equal(lines.careQualifyingPersons, 2);
+      assert.equal(lines.careExpenseBasis, wi ? 6000 - 5500 : 6000);
+      assert.equal(lines.dependentCareCredit, wi ? 500 * 0.35 : 6000 * 0.2);
+      // OR also deducts the $500 other dependent credit. Hold the local estimate fixed.
+      const federal = p.result.tax.lines.find(l => l.id === "federal-income");
+      assert.equal(state === "OR" ? federal?.amount : p.result.tax.netYearlyTax, fixes[state]);
+    }
+  });
+}
+
+test("Form 2441 counts a third child but respects residence, support and a January 1 birthday", () => {
+  const s = caseFor("US-FL", [140000], [4], 6000);
+  const u = s.filingUnit;
+  Object.assign(u.adults[0], { age: 54, ...disability(9400) });
+  const older = child(13);
+  const younger = child(9);
+  u.dependents.push(older, younger);
+  const count = () => price(s).income.federal.additionalLines.careQualifyingPersons;
+  assert.equal(count(), 3);
+  older.januaryFirstBirthday = true;
+  assert.equal(count(), 2);
+  younger.monthsInHome = 5;
+  assert.equal(count(), 1);
+  younger.monthsInHome = 7;
+  younger.childTaxCreditQualifyingChild = false;
+  younger.otherDependentCreditEligible = true;
+  younger.eligibleSsn = false;
+  younger.eitcQualifyingChild = false;
+  assert.equal(count(), 2);
+  younger.otherDependentCreditEligible = false;
+  younger.eligibleSsn = true;
+  younger.eitcQualifyingChild = true;
+  younger.providedOverHalfOwnSupport = true;
+  assert.equal(count(), 1);
+});
+
+for (const home of ["US-NV", "US-KY"] as const) {
+  test(`${home} to Nevada resolves line 1h before choosing the property bill`, () => {
+    const ky = home === "US-KY";
+    const s = caseFor(home, ky ? [73205, 19970] : [0, 50000], []);
+    s.tenure = "owner";
+    s.household = { annualMiles: ky ? 9708 : 0, annualTaxableSpending: ky ? 24122 : 0 };
+    const [a, b] = s.filingUnit.adults;
+    Object.assign(a, { age: 56, ...disability(ky ? 22143 : 9400) });
+    b.age = 68;
+    if (ky) {
+      delete b.annualHealthPremium;
+      delete b.healthPremiumTreatment;
+      s.filingUnit.dependents.push(child(1, { januaryFirstBirthday: true }));
+      s.homeOverrides = { home, year: 2026, annualPropertyBill: 802 };
+    }
+    const blank = price(s, "US-NV");
+    assert.ok(blank.answers.some(v => v.control === "disabilityLine1h-1" && v.effective.startsWith("$0 ")));
+    a.disabilityLine1h = 0;
+    const entered = price(s, "US-NV");
+    assert.equal(blank.result.tax.netYearlyTax, entered.result.tax.netYearlyTax);
+    for (const p of [blank, entered]) {
+      const bill = (ky ? 242000 : 459400) * (2142957400 / 412043853100);
+      assert.equal(p.result.tax.lines.find(l => l.id === "property")?.amount?.toFixed(2), bill.toFixed(2));
+      assert.equal(p.result.tax.netYearlyTax?.toFixed(2), String(ky ? fixes.NV.fromKY : fixes.NV.home));
+    }
+  });
+}
+
+test("An existing NYC school credit assumption alone preserves the original care worksheet", () => {
+  const s = caseFor("US-NY", [135000, 97000], [4], 16000, 2500);
+  s.filingUnit.dependents.push(child(6), child(10));
+  const a = s.filingUnit.adults[0];
+  Object.assign(a, { age: 40, annualQualifyingPension: 24000, nyPension: "ordinary" });
+  const p = price(s);
+  assert.ok(p.has(/school credit/));
+  assert.ok(!p.has(/additional care/));
+  // Existing one-row calculation on main. Preserve the $3,000 ceiling less $2,500.
+  assert.equal(p.income.federal.additionalLines.careExpenseBasis, 500);
+});
+
+test("Kansas keeps the income gap when the missing pension type also selects a different home", () => {
+  const s = caseFor("US-WI", [61879, 79478], []);
+  s.tenure = "owner";
+  s.household = { annualMiles: 10946, annualTaxableSpending: 11872 };
+  const [a, b] = s.filingUnit.adults;
+  Object.assign(a, { age: 58, annualHealthPremium: 1193, ...disability(25684) });
+  b.age = 72;
+  const held = run(s, "US-KS").results.find(r => r.jurisdiction === "US-KS");
+  assert.ok(held && held.tax.status === "incomplete");
+  assert.equal(held.incomeTax.status, "incomplete");
+  assert.ok(held.incomeTax.gaps.some(gap => gap.path === "disabilityLine1h"));
+  a.disabilityLine1h = 0;
+  const example = price(s, "US-KS").result.tax;
+  a.ksPension = "ordinary";
+  const entered = price(s, "US-KS").result.tax;
+  const market = 316500 * (3018555000 / 244960807700);
+  assert.equal(example.lines.find(l => l.id === "property")?.amount, (25000 * 120) / 1000);
+  assert.equal(entered.lines.find(l => l.id === "property")?.amount, market);
+  assert.equal(entered.netYearlyTax, (example.netYearlyTax ?? 0) - 3000 + market);
+  delete a.disabilityLine1h;
+  assert.equal(price(s, "US-KS").result.tax.netYearlyTax, entered.netYearlyTax);
+});
+
+test("Kansas retains the senior bill when entering the pension type still requires the same parcel", () => {
+  const s = caseFor("US-PA", [32388, 0], []);
+  s.tenure = "owner";
+  s.household = { annualMiles: 6313, annualTaxableSpending: 17281 };
+  const [a, b] = s.filingUnit.adults;
+  Object.assign(a, { age: 54, ...disability(26854) });
+  b.age = 68;
+  delete a.annualHealthPremium;
+  delete b.annualHealthPremium;
+  const assumed = price(s, "US-KS");
+  assert.equal(assumed.result.tax.lines.find(l => l.id === "property")?.amount, (25000 * 120) / 1000);
+  a.ksPension = "ordinary";
+  assert.equal(price(s, "US-KS").result.tax.netYearlyTax, assumed.result.tax.netYearlyTax);
+  a.disabilityLine1h = 26854;
+  a.disabilityPayrollExempt = true;
+  assert.equal(price(s, "US-KS").result.tax.netYearlyTax, assumed.result.tax.netYearlyTax);
 });

@@ -186,3 +186,74 @@ request, compute the fixed-cell returns for that column alone. Compare both home
 a separate explicit calculation after editing the source scenario. The visitor totals use the same
 elections as before. The fixed-seed wage comparison also checks all 50 totals, withheld DC, chart notes
 and unchanged saved answers.
+
+## Round 2 · Form 2441 and the Nevada bill
+
+The [additional cases](../../../../tests/us/p669-last-blanks/roster-home.json) cover 2026 visitor returns.
+[Form 2441 line 2(d)](https://www.irs.gov/instructions/i2441) and
+[Publication 503, Dollar Limit](https://www.irs.gov/publications/p503) count a second qualifying child even
+when only the first incurs expenses. Use one list for the federal and state worksheets. The third child
+also counts, with the same ceiling. For a child turning 13, a January 1 birthday leaves no qualifying
+period. Five months at home or providing over half of one's own support also excludes the child in the test.
+
+The renters pay $1,350 monthly, with zero premiums, spending and miles. Both children, ages four and nine,
+live at home all year. Only the four-year-old has costs, $6,000 net. Each case compares the omitted child
+with an explicit $0 row. Payroll on $140,000 is $10,710. See the
+[federal schedule](../../../../data/us/2026/federal.yaml) for the 2026 brackets and credit rates.
+
+- **Wisconsin.** Joint wages $130,000 and $10,000. Assign the $500 excess of $5,500 over $5,000 to the
+  higher earner. The federal basis is $6,000 − $5,500 = $500. Federal tax is $11,600 + 22% ×
+  ($140,000 − $32,200 − $100,800) − $4,400 − 35% × $500 = $8,565.
+  [Form 1](https://www.revenue.wi.gov/TaxForms2026/2026-Form1-Inst.pdf) gives
+  round(($140,500 − $3,746 − $2,800) × 5.3% − $804.69) = $6,295.
+  [WI-2441](https://www.revenue.wi.gov/TaxForms2026/2026-ScheduleWI-2441f.pdf) uses $6,500 × 35%.
+  Subtract that $2,275 and $300 each for school and married couple credits to get $3,420.
+  Total $8,565 + $3,420 + $10,710 = $22,695.
+- **Nebraska.** Head of household, $140,000 wages. The [Form 7203](p693-ne-nm-care.md) certificate
+  covers the enrolled child. Federal tax is $16,155 + 24% × ($140,000 − $24,150 − $105,700)
+  − $4,400 − 20% × $6,000 = $12,991. The [state schedule](p414-midwest.md) gives
+  round($2,198.88 + 4.55% × ($140,000 − $12,950 − $59,160)) = $5,288.
+  Subtract 3 × $176, [25% of $1,200](https://nebraskalegislature.gov/laws/statutes.php?statute=77-2715.07)
+  and the $1,000 reservation. Total $12,991 + $3,460 + $10,710 = $27,161.
+- **Oregon and Florida.** Same wages and filing status. Oregon counts a claimed 62-year-old relative
+  at home all year. Federal tax falls to $12,991 − $500 = $12,491. Florida adds $9,400 of disability
+  pension at age 54, included once in AGI and exempt from payroll under the assumed answer.
+  Total $12,991 + 24% × $9,400 + $10,710 = $25,957. In each case the extra federal credit is
+  20% × ($6,000 − $3,000) = $600.
+- **Existing returns.** The comparison leaves established totals intact. On main the same Florida family
+  without a pension pays $24,301 if the second child has no row and $23,701 with a $0 row. An existing
+  NYC school credit disclosure also leaves the original worksheet intact. With a $2,500 exclusion its
+  one-row basis is $500. This scope boundary matters when entering the last missing answer brings back
+  an existing total while the second care row is still absent.
+
+For both **Nevada** comparisons, ages 56 and 68, the first spouse reports disability pay outside NY line 29
+with IT-221 line 5 zero. Resolve federal line 1h at $0 before selecting a parcel. The standard joint deduction
+plus both senior amounts is $32,200 + $1,650 + $6,000 = $39,850. Use the
+[Nevada ACS owner rate and spending defaults](../../../../data/us/2026/west/NV.yaml) and the home state's
+median value. Neither household needs a senior parcel once the income answer is known.
+
+- At home, $50,000 wages plus $9,400 pension leaves $19,550 taxable. At the $19,575 table midpoint
+  federal tax rounds to $1,958. Add $3,825 payroll and $459,400 × 2,142,957,400 ÷ 412,043,853,100
+  = $2,389.25 property tax. The total is $8,172.25 with either answer.
+- From [Kentucky](../../../../data/us/2026/south-central/KY.yaml), $73,205 + $19,970 wages plus $22,143
+  pension leaves $75,468 taxable. The $75,475 midpoint gives $2,480 + 12% × ($75,475 − $24,800)
+  − $2,200 for one child = $6,361. Add $93,175 × 7.65% payroll, $24,122 × 8.24% sales,
+  9,708 × 1.609344 × 0.09 ÷ 3.785411784 × ($0.184 + $0.23805) fuel and the same owner rate on
+  $242,000. The Nevada bill is $1,258.59 and the total rounds to $16,891.91. Kentucky's entered $802
+  applies only at home.
+
+### Kansas exception
+
+A [Kansas senior parcel](../../../../data/us/2026/publication/senior-residences.json) can depend on the
+pension type being blank. Joint Wisconsin owners aged 58 and 72 have $61,879 and $79,478 wages, $1,193
+and $0 premiums, $25,684 disability pension for the first worker, 10,946 miles and $11,872 spending.
+With line 1h at $0, a blank Kansas pension type selects $25,000 × 120 mills = $3,000. Entering the
+displayed ordinary pension uses the [Wisconsin median](../../../../data/us/2026/midwest/WI.yaml)
+× the [Kansas rate](../../../../data/us/2026/midwest/KS.yaml), or
+$316,500 × 3,018,555,000 ÷ 244,960,807,700 = $3,900.10. The standard deduction leaves the full
+$900.10 difference. Both explicit-line totals exist on main. Keep the disability gap when the missing
+pension type selects the example. With an explicit pension type, the assumed $0 matches an entered $0.
+
+Only withhold the new amount if the two bills give different totals. With ages 54 and 68, $32,388 and
+$0 wages and $26,854 disability pay for the worker, both paths use the $25,000 × 120 mills = $3,000
+parcel. The full pension is earned on line 1h and exempt from payroll under the disclosed assumptions.
