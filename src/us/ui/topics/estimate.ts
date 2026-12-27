@@ -281,19 +281,16 @@ export function topicEstimate(
     quantities.workers.status !== "complete" ||
     quantities.workers.value.some(w => w.grossAnnualWages !== w.federalIncomeWages);
   const homeInputs = home && displayInputs(home, reducedWages);
-  const showBenchmark =
-    homeInputs?.cityEffectivePercentOfGross.status !== "inapplicable" &&
-    homeInputs?.countyEffectivePercentOfGross.status !== "inapplicable" &&
-    local?.status === "available";
-  const benchmark = showBenchmark ? local.benchmark?.grossAnnualWages : undefined;
-  const basicLocalRate = showBenchmark ? local.basicEffectivePercentOfGross : undefined;
-  const aboveBenchmark = showBenchmark
-    ? [
-        ...new Set(
-          local.population?.areas.flatMap(area => area.levies.filter(l => l.onlyAboveBenchmark).map(l => l.id)),
-        ),
-      ]
-    : [];
+  const benchmark = local?.status === "available" ? local.benchmark?.grossAnnualWages : undefined;
+  const basicLocalRate = local?.status === "available" ? local.basicEffectivePercentOfGross : undefined;
+  const aboveBenchmark =
+    local?.status === "available"
+      ? [
+          ...new Set(
+            local.population?.areas.flatMap(area => area.levies.filter(l => l.onlyAboveBenchmark).map(l => l.id)),
+          ),
+        ]
+      : [];
   const sources: Record<string, string> = {};
   function collectEvidence(evidence: Evidence) {
     for (const id of evidence.sources) sources[id] = data.sources[id]?.label ?? id;

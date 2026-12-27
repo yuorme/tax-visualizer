@@ -341,11 +341,10 @@ export function labelOf(id: string, calculator: string, joint: boolean, home: Us
   return who + sentence(plainNames(person ? sentence(rest) : rest));
 }
 
-export function tipOf(id: string, hint: string | undefined) {
+export function tipOf(id: string, hint: string | undefined, home: UsScenario["home"]) {
   const base = baseOf(id);
   const known = ordinary[base]?.tip ?? rareWording[base]?.tip;
-  if (hint?.startsWith("Divide annual local tax") && !hint.includes("Basic benchmark"))
-    return "Leave blank to keep the estimate. Enter a percentage to replace it.";
+  if (localOverride(id, home)) return "Leave blank to keep the estimate. Enter a percentage to replace it.";
   if (base === "premium" && hint) {
     const detail = plain(
       hint.replace("annual health premium field under Household → Advanced", "health premium box under Deductions"),
