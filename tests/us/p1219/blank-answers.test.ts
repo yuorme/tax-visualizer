@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { productionYear } from "../../../scripts/us/test-fixtures/production-year.ts";
+import { assumptionComparisons } from "../../../scripts/us/test-fixtures/assumption-estimates.ts";
 import { usScenarioHash } from "../../../src/ui/country/us-scenario.ts";
 import type { UsScenario } from "../../../src/us/contracts/household.ts";
 import { jurisdictionSchema } from "../../../src/us/contracts/values.ts";
@@ -8,7 +8,6 @@ import type { NamedBlank } from "../../../src/us/engine/household/blank-answers.
 import { applyTopicPending, fieldsFor } from "../../../src/us/ui/topics/fields.ts";
 import { topicNames, viewSchema } from "../../../src/us/ui/topics/view.ts";
 import { acceptDraft, startingDraft } from "../../../src/us/ui/wages/draft.ts";
-import { wageComparison } from "../../../src/us/ui/wages/estimate.ts";
 
 // @ts-expect-error A disclosure always names the fact.
 const noText: NamedBlank = { control: "mdRtcIncome", value: 0 };
@@ -16,7 +15,7 @@ const noText: NamedBlank = { control: "mdRtcIncome", value: 0 };
 const noLink: NamedBlank = { text: "Last year's income", value: 0 };
 void [noText, noLink];
 
-const data = productionYear(2026);
+const compare = assumptionComparisons();
 const view = viewSchema.parse({ advanced: [...topicNames] });
 
 function household(state: string, age = 30, pay = 25000, bill: number | "rent" = 2000, joint = false) {
@@ -40,7 +39,7 @@ function household(state: string, age = 30, pay = 25000, bill: number | "rent" =
 
 function read(s: UsScenario) {
   const saved = usScenarioHash(s);
-  const estimate = wageComparison({ scenario: s }, data, []);
+  const estimate = compare({ scenario: s });
   assert.equal(usScenarioHash(s), saved);
   const { home } = estimate;
   assert.equal(home.status, "available");
@@ -366,7 +365,7 @@ for (const [key, delta] of [
       // Hold spending and driving fixed when changing home. Otherwise the
       // Kentucky benchmarks also change Michigan sales and gasoline tax.
       if (away) {
-        const q = wageComparison({ scenario: { ...s, home: "US-MI" } }, data, []).quantities;
+        const q = compare({ scenario: { ...s, home: "US-MI" } }).quantities;
         assert.equal(q.annualTaxableSpending.status, "available");
         assert.equal(q.annualMiles.status, "available");
         s.household.annualTaxableSpending = q.annualTaxableSpending.value;
@@ -374,7 +373,7 @@ for (const [key, delta] of [
       }
       for (const value of [undefined, 0, 2200]) {
         s.filingUnit[key] = value;
-        const estimate = wageComparison({ scenario: s, destination: away ? "US-MI" : "US-KY" }, data, []);
+        const estimate = compare({ scenario: s, destination: away ? "US-MI" : "US-KY" });
         const result = away ? estimate.destination : estimate.home;
         assert.equal(result.status, "available");
         assert.equal(result.tax.status, "complete");

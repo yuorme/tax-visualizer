@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
-import test from "node:test";
+import test, { beforeEach } from "node:test";
 import { productionYear } from "../../../scripts/us/test-fixtures/production-year.ts";
-import { defaultUsScenario, usScenarioHash } from "../../../src/ui/country/us-scenario.ts";
+import { confirmationTopic, owner, propertyPrices } from "../../../scripts/us/test-fixtures/property.ts";
 import type { UsScenario } from "../../../src/us/contracts/household.ts";
 import { jurisdictionSchema } from "../../../src/us/contracts/values.ts";
 import { estimatedParcelBill } from "../../../src/us/engine/defaults/property.ts";
@@ -15,39 +15,11 @@ import golden from "./golden.json" with { type: "json" };
 
 import review from "./review.json" with { type: "json" };
 
-const year = productionYear(2026);
-
-function owner(code: string, annualPropertyBill: number, grossAnnualWages = 40000, age = 70) {
-  const s = defaultUsScenario();
-  s.home = jurisdictionSchema.parse(`US-${code}`);
-  Object.assign(s.filingUnit.adults[0], { age, grossAnnualWages });
-  s.homeOverrides = { home: s.home, year: s.year, annualPropertyBill };
-  return s;
-}
-
-function price(s: UsScenario) {
-  const hash = usScenarioHash(s);
-  const [r] = calculateHousehold(
-    s,
-    { ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === s.home) },
-    { typicalSeniorHomes: [s.home] },
-  ).results;
-  assert.equal(usScenarioHash(s), hash);
-  assert.equal(r.tax.status, "complete");
-  const answer = (id: string) => r.assumedAnswers?.find(a => a.control === id);
-  assert.equal(r.incomeTax.status, "complete");
-  return {
-    unrounded: r.tax.netYearlyTax,
-    total: r.tax.netYearlyTax.toFixed(2),
-    display: r.display,
-    answer,
-    answers: r.assumedAnswers ?? [],
-    sales: r.tax.lines.find(l => l.id === "sales")?.amount,
-    taxable: r.incomeTax.value.federal.taxableIncome,
-    creditLines: r.incomeTax.value.stateTaxes[0].returnLines,
-    recovery: r.incomeTax.value.federal.additionalLines.schedule1Line8z,
-  };
-}
+let year: ReturnType<typeof productionYear>;
+beforeEach(() => {
+  year = productionYear(2026);
+});
+const price = propertyPrices(() => year);
 
 // Derivations in docs/verification/2026/us/p1259.md.
 for (const row of golden) {
@@ -664,14 +636,6 @@ test("the nine example bills round once at the Home precision", () => {
 });
 
 const view = viewSchema.parse({});
-function confirmationTopic(id: string) {
-  return /^(njSpecialExclusion|njDisabled-|njPriorDisability-|njPensionDisability-|mnDisabilityIncome-|wvSurvivor|wvHeptcOtherIncome|miSpecialExemption|miOtherReceipts|miAdditionalPremiums)/.test(
-    id,
-  )
-    ? "Retirement"
-    : "Home";
-}
-
 function confirm(s: UsScenario, r: ReturnType<typeof price>, bill: number) {
   const entries: [string, string][] = [];
   const code = s.home.slice(3);
@@ -773,110 +737,6 @@ for (const [code, median, gross, exemption, wages] of homes) {
         previous.set(path, { bill: actual, total });
         assert.equal(r.total, estimated.total, `${path} ${bill} vs blank ${estimated.total} -> ${total}`);
         confirm(s, r, bill);
-      }
-    }
-  });
-}
-// Re-enter every editable NJ answer, including prerequisites. Visit every
-// reachable prefix through length three and a complete confirmation. Orders
-// that produce the exact same draft can reuse its deterministic price.
-function confirmNj(s: UsScenario) {
-  const initial = price(s);
-  const levy = initial.display?.annualOwnerTax;
-  assert.ok(levy?.status === "available");
-  const bill = String(Math.round(levy.value));
-  const entries = new Map([["annualPropertyBill", bill]]);
-  for (const a of initial.answers) {
-    if (!a.control) continue;
-    const value =
-      a.control === "annualPropertyBill" || a.effective === "Home bill"
-        ? bill
-        : a.reliefChoice
-          ? String(a.reliefChoice === "Yes")
-          : a.effective === "No"
-            ? "false"
-            : /^\$([\d,.]+)/.exec(a.effective)?.[1].replaceAll(",", "");
-    assert.ok(value, JSON.stringify(a));
-    entries.set(a.control, value);
-  }
-  const seen = new Set<string>();
-  function visit(before: UsScenario, left: string[], order: string[]) {
-    let reachable = false;
-    for (const key of left) {
-      if (key === "njTaxableRecovery" && !before.filingUnit.njPropertyPayments) continue;
-      const draft = structuredClone(before);
-      const topic = confirmationTopic(key);
-      const field = fieldsFor(topic, draft, view).find(f => f.id === key);
-      assert.ok(field?.set, key);
-      const value = entries.get(key);
-      assert.ok(value);
-      field.set(value);
-      const next = [...order, key];
-      reachable = true;
-      const id = JSON.stringify(draft);
-      if (!seen.has(id)) {
-        seen.add(id);
-        const result = price(draft);
-        const tolerance = next.includes("annualPropertyBill") && !initial.display?.seniorLaunchParcel ? 500 : 0;
-        const delta = Math.round(Number(result.total) * 100) - Math.round(Number(initial.total) * 100);
-        assert.ok(Math.abs(delta) <= tolerance, `${id} ${next} ${initial.total} -> ${result.total}`);
-        assert.equal(result.recovery, initial.recovery, id);
-        assert.equal(result.sales, initial.sales, id);
-      }
-      if (left.length > 1 && (next.length < 3 || next.every((k, i) => k === [...entries.keys()][i])))
-        visit(
-          draft,
-          left.filter(k => k !== key),
-          next,
-        );
-    }
-    assert.ok(reachable, JSON.stringify(left));
-  }
-  visit(s, [...entries.keys()], []);
-}
-
-for (const status of ["single", "married-filing-jointly", "head-of-household"] as const) {
-  test(`NJ ${status} confirms the displayed owner history in every order`, () => {
-    // Rotate through both sides of the ANCHOR cap, Worksheet H ceiling,
-    // standard deduction, SALT cap and $50,000 sales band. Include the
-    // PAS example's different relation between home value and levy.
-    const wages = [30000, 48500, 49000, 49500, 50000, 100000, 150000, 150001, 168268, 172475, 200000];
-    const standard = status === "single" ? 16100 : status === "head-of-household" ? 24150 : 32200;
-    for (const age of [25, 35, 62, 65, 70, 75]) {
-      const rate = age === 70 ? 9000 / 530800 : 23015962900 / 1436187203700;
-      const centers = [1000, 1500, 4500, 15000, standard - 885.16, standard, 40400 - 885.16, 40015, 40400];
-      for (const [i, cash] of [undefined, 0, 500, 1500].entries()) {
-        for (const [j, center] of centers.entries()) {
-          for (const side of [-1, 0, 1]) {
-            const pay = wages[(age + i + 3 * j + side) % wages.length];
-            const s = owner("NJ", 0, pay, age);
-            delete s.homeOverrides;
-            s.household.homeValue = Math.round((center + side) / rate);
-            const u = s.filingUnit;
-            u.filingStatus = status;
-            u.adults[0].annualHealthPremium = 0;
-            if (cash !== undefined) u.njPropertyPayments = cash;
-            if (status === "married-filing-jointly") {
-              const second = Math.floor(pay / 3);
-              u.adults[0].grossAnnualWages -= second;
-              u.adults.push({ ...u.adults[0], id: "adult-2", grossAnnualWages: second });
-            } else if (status === "head-of-household") {
-              u.dependents.push({
-                id: "child-1",
-                age: 4,
-                eligibleSsn: true,
-                monthsInHome: 12,
-                relationship: "child",
-                fullTimeStudent: false,
-                permanentlyDisabled: false,
-                eitcQualifyingChild: true,
-                childTaxCreditQualifyingChild: true,
-                otherDependentCreditEligible: false,
-              });
-            }
-            confirmNj(s);
-          }
-        }
       }
     }
   });

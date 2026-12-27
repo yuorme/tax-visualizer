@@ -156,6 +156,8 @@
   "tests/us/p1203/oregon-city.test.ts": 48.7,
   "tests/us/p1210/local-credits.test.ts": 1.8,
   "tests/us/p1210/results.test.ts": 43.5,
+  "tests/us/p1219/blank-answers.test.ts": 3.1,
+  "tests/us/p1219/engine-inputs.test.ts": 8.4,
   "tests/us/p1227/senior-homes.test.ts": 25.6,
   "tests/us/p1227/visitor-answers.test.ts": 85,
   "tests/us/p1232/credits.test.ts": 0.8,
