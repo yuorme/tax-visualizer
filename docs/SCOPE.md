@@ -42,8 +42,7 @@ private pension. Marriage-credit differences between the printed worksheet and N
 Compare all 50 states with the provinces. DC has no number. Launch profiles include
 single, MFJ and head of household; with and without children; child and dependent care credit; seniors; Social
 Security and pensions; renters and owners; low income with EITC; high income with itemized deductions. Married filing
-separately is post-launch, tracked in milestone "18 · US married filing separately (backlog)". These are
-the supported households that the pre-launch review rules refer to.
+separately is post-launch, tracked in milestone "18 · US married filing separately (backlog)".
 
 For federal Schedule A we assume ordinary withholding covers state income tax after nonrefundable credits
 and before refundable credits. Arkansas keeps its estimate after both kinds of credits. The Arkansas
@@ -51,7 +50,7 @@ work moved to [#1166](https://github.com/yuorme/tax-visualizer/issues/1166). The
 additional prior-year recovery income. An actual DC payment overrides the estimate.
 [Payment convention and calculations](verification/2026/us/p1151.md)
 
-**Prototype first.** The [owner’s decision of 25 December 2026](https://github.com/yuorme/tax-visualizer/issues/1227)
+The [owner’s decision of 25 December 2026](https://github.com/yuorme/tax-visualizer/issues/1227)
 allows US-only PRs an error of up to 0.1% of ordinary household income, with a $15 floor ($75 on $75,000).
 This follows the idea behind [Canada’s 0.1 percentage points](#how-scope-is-decided). Shared and Canadian PRs keep $2.
 Combine errors in signed annual tax for identical inputs, jurisdiction and year. A $9 refund shown as $9 owed

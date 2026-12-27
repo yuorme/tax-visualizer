@@ -38,11 +38,10 @@ Steps:
    - Every new/changed engine rule path has golden coverage in this PR, with independently checked expectations
      and material boundaries; passing old fixtures or capturing engine output alone does not establish coverage.
    - New data years have reference tests from outside sources.
-   - Subject to the [US-only exception](#pre-launch-us-until-640), every estimate, pin and coverage note in docs,
-     test comments and the PR body must link an open issue. Verify
-     with `gh issue view N --json state`. A closed issue or missing link blocks. A pin without evidence that
-     correct data can't fix the gap also blocks. A data error always blocks
-     (US-only pull requests: subject to the pre-launch rule below).
+   - Link every estimate, pin and coverage note in docs, test comments and the PR body to an open issue.
+     Only [US-only PRs](us-engine.md#us-only-prs) exempt disclosed usual answers and typical bills.
+     Verify with `gh issue view N --json state`. A closed issue or missing link blocks. A pin without evidence
+     that correct data can’t fix the gap also blocks. Data errors block unless within the US-only dollar limit.
    - List findings in data the engine doesn't use yet (flagged not modelled) as deferred, unless a value is plainly
      wrong. Deferred findings don't block approval; the pull request that first uses that data must resolve them
      (Milestone 10 retro).
@@ -78,7 +77,7 @@ Steps:
    whole-dollar money inputs and rate or override precision reachable through supported inputs. A computed rounding
    error that moves a result by $2 or more on such an input blocks. Rounding-only differences under $2 are minor
    (a rounding difference is not a wrong rule, rate, threshold or data value, which blocks at any amount).
-   US-only PRs use the [pre-launch rule](#pre-launch-us-until-640) for dollar findings.
+   US-only PRs use the [US-only checklist](us-engine.md#us-only-prs) for dollar findings.
    Ignore fractional-dollar US money inputs. Display rounding is minor unless it reorders a comparison.
 8. For each process change (retro proposals, `AGENTS.md`, `CLAUDE.md`, `docs/agents/`), weigh evidence for and against:
    the incident or numbers cited, missed defects, cost, overlap with existing rules. Recommend keep, revise or drop.
@@ -95,9 +94,3 @@ as blocking / should fix / minor, each with file, line and a suggested fix. Post
 the pull request (`gh pr comment <N> --body-file <file>`), headed
 "Reviewer verdict (<actual model ID>, <effort>, <task class>)", and return it. For an experiment, add
 "review experiment" to the heading. If your verdict is optional for merge, say so in the comment.
-
-## Pre-launch US (until #640)
-
-Apply the [US-only checklist](us-engine.md#pre-launch-us-until-640) for scope, dollar limits, blockers and reporting.
-Disclosed usual answers and typical bills are exempt from step 3’s issue requirement. All other non-dollar checks
-and blockers still apply.

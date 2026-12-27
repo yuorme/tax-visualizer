@@ -80,12 +80,9 @@ Keep tool output out of context to limit cost.
   Keep the PR's validation path. Defer or drop unrelated Markdown nits. In the first fix brief require a separate
   merge of `origin/<base>` first if behind. In round two check conflict resolutions and intervening base changes to
   relied-on files, inputs or outputs, then diff from that merge or, without one, the last reviewed head.
-- **Until #640.** For [US-only PRs](reviewer.md#pre-launch-us-until-640), merge when unblocked. Check reachable
-  inputs, missing facts and combined annual error before closing or downgrading. Allow 0.1% of ordinary household income
-  ($15 floor). Rare cases never block or get new questions. Fix only blockers in two rounds, then fix and verify
-  any remaining excess error. File should-fixes by PR and jurisdiction with a milestone, and minor findings above
-  $2 by PR in "19 · Minor Errors (backlog)" with `backlog`. Follow the [merge queue](merge.md#merge-queue)
-  for final fixes and automatic US page merges.
+- For [US-only PRs](us-engine.md#us-only-prs), check reachable inputs, missing facts and combined annual error
+  before closing or downgrading findings. File minor errors above $2 by PR in "19 · Minor Errors (backlog)"
+  with `backlog`.
 - Stop fixing if a fix adds a blocking wrong result absent on `main` or a second fix fails on the same field.
   Rebuild the sound part as a smaller PR on `main` or get a [written design](../retros/milestone-12-part-5.md) first.
 - Decide approval under the [final fix rule](merge.md#merge-queue). Tax logic changes always need fresh review.

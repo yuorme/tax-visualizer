@@ -23,7 +23,7 @@ verification note, with the source lines, inputs, arithmetic and expected result
 Run your own mutation sweep in scratch space. Introduce plausible errors in the changed rules one at a time and
 run the affected tests. Add coverage for reachable survivors, restore the correct code and rerun the tests.
 
-## Pre-launch US (until #640)
+## US-only PRs
 
 This section applies only to a US-only pull request: every changed path is a US path as `scripts/check-scope.mjs`
 defines it (`data/us/`, `src/us/`, `tests/us/`, US source captures) or a US verification note under
@@ -50,9 +50,6 @@ In addition to the reviewer’s non-dollar blockers, request changes for the fol
 - A missing or closed issue link on a real gap, estimate or pin, or a pin without the evidence required by step 3.
   Disclosed usual answers and typical bills need no issue.
 - A script that misreports state used for decisions.
-
-A mutation survivor in a rule with the required coverage is a should-fix. If there are no blocking findings,
-approve and list should-fix findings for the follow-up issue. The separate minor list goes in its own issue.
 
 ## Editor inputs
 - A field that depends on another, such as a credit's qualifying share of a bill, clears with it on removal, moves and
