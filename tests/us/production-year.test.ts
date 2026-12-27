@@ -3,11 +3,14 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
+import { gzipSync } from "node:zlib";
+import { dcCareData, prepareDcCare } from "../../scripts/us/dc-care.ts";
 import { productionYear } from "../../scripts/us/test-fixtures/production-year.ts";
 import { packedCopies } from "../../scripts/us/test-fixtures/year-copies.ts";
 import { openSnapshot, readSnapshot, writeSnapshot } from "../../scripts/us/test-fixtures/year-snapshot.ts";
 import { loadYear } from "../../src/us/data/load.ts";
 import { trackEvidence } from "../../src/us/engine/state/credits/evidence.ts";
+import { decodeYearBytes } from "../../src/us/ui/wages/decode.ts";
 import { federal, year as parameters } from "./p4-fed/parameters.ts";
 import { pilotColumn, pilotPrograms } from "./p4-fed/pilot-parameters.ts";
 import { newYork, pilot, texas } from "./p8b/production.ts";
@@ -17,6 +20,47 @@ import { year as southCentral } from "./p414-south-central/production.ts";
 import { year as west } from "./p414-west/production.ts";
 
 const cold = loadYear(2026);
+
+test("both worker decoders reproduce the compressed production year and reject broken base64", t => {
+  const bytes = gzipSync(JSON.stringify(cold));
+  const encoded = bytes.toString("base64");
+  const fromBase64 = Object.getOwnPropertyDescriptor(Uint8Array, "fromBase64");
+  assert.ok(fromBase64 && typeof fromBase64.value === "function");
+  const native = decodeYearBytes(encoded);
+  assert.deepEqual(native, new Uint8Array(bytes));
+  assert.throws(() => decodeYearBytes("bad!"), SyntaxError);
+
+  t.after(() => {
+    Object.defineProperty(Uint8Array, "fromBase64", fromBase64);
+  });
+  assert.ok(Reflect.deleteProperty(Uint8Array, "fromBase64"));
+  assert.deepEqual(decodeYearBytes(encoded), native);
+  assert.throws(() => decodeYearBytes("bad!"), { name: "InvalidCharacterError" });
+});
+
+test("DC care uses only the validated DC column from this commit and browser build", t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "dc-care-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const dist = path.join(root, "dist");
+  fs.mkdirSync(dist);
+  fs.writeFileSync(path.join(dist, "index.html"), "page");
+  fs.writeFileSync(path.join(dist, "us-123456789abc.js"), "worker");
+  const env = { GITHUB_ACTIONS: "true", GITHUB_SHA: "a".repeat(40) };
+  const prepared = { ...env, DC_CARE_DIGEST: prepareDcCare(cold, env.GITHUB_SHA, root) };
+  assert.deepEqual(fs.readdirSync(dist).sort(), ["index.html", "us-123456789abc.js"]);
+  const data = dcCareData(2026, prepared, root);
+  assert.deepEqual(data, { ...cold, jurisdictions: cold.jurisdictions.filter(j => j.jurisdiction === "US-DC") });
+  assert.throws(() => dcCareData(2026, env, root), /Missing DC care fixture digest/);
+  assert.throws(() => dcCareData(2025, prepared, root), /Wrong DC care fixture year/);
+  assert.throws(() => dcCareData(2026, { ...prepared, GITHUB_SHA: "b".repeat(40) }, root), /does not match/);
+  for (const file of ["dist/index.html", "dist/us-123456789abc.js", "test-results/dc-care.json"]) {
+    const name = path.join(root, file);
+    const original = fs.readFileSync(name);
+    fs.appendFileSync(name, " ");
+    assert.throws(() => dcCareData(2026, prepared, root), /does not match/, file);
+    fs.writeFileSync(name, original);
+  }
+});
 
 test("regional and federal helpers match a cold production load and own separate graphs", () => {
   const years = [parameters, midwest, southCentral, west];
