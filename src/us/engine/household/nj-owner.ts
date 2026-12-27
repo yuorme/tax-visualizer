@@ -1,11 +1,9 @@
 import type { UsScenario } from "../../contracts/household.ts";
 import type { HouseholdDefaultsResolver, SharedHouseholdQuantities } from "../../contracts/stages.ts";
 import type { FederalData, JurisdictionData, UsYearData } from "../../data/schema.ts";
-import { deductions } from "../federal/deductions.ts";
 import type { HouseholdJurisdictionResult } from "../household.ts";
-import { njLevyInputs } from "../state/credits/regions/ne/housing.ts";
 import { roundProduct } from "../state/federal-deduction/rounding.ts";
-import { disclosure, dollars } from "./senior-answers.ts";
+import { type AssumedAnswer, disclosure } from "./senior-answers.ts";
 import { withUsualAnswers } from "./usual-answers.ts";
 
 type Price = (
@@ -16,12 +14,10 @@ type Price = (
   actual?: number,
 ) => Omit<HouseholdJurisdictionResult, "healthCost">;
 
-const cents = (amount: number) => roundProduct(amount, 100) / 100;
-
-// Publication 525 asks what was deducted on the earlier return. Reuse
-// the household's facts and current limits, but exclude this recovery
-// from both AGI and the sales table on that independent return.
-export function resolveNjOwner(
+// Resolve payment and taxable part on a calculation copy before the
+// shared spending table and all elections. A payment alone tells us
+// nothing about the federal benefit on last year's return.
+export function resolveNjPayments(
   scenario: UsScenario,
   data: UsYearData,
   nj: JurisdictionData,
@@ -31,48 +27,34 @@ export function resolveNjOwner(
 ) {
   const unit = scenario.filingUnit;
   if (unit.njPropertyPayments === 0 || unit.njTaxableRecovery !== undefined) return;
-  const prior = { ...scenario, filingUnit: { ...unit, njTaxableRecovery: 0 } };
-  const q = defaults(prior, data, actual);
-  if (q.workers.status !== "complete") return;
-  const median = data.jurisdictions.find(j => j.jurisdiction === scenario.home)?.housing.medianOwnerValue;
-  const previous = withUsualAnswers(
-    prior,
-    nj,
-    s => price(s, data.federal, nj, q, scenario.home === nj.jurisdiction ? actual : undefined),
-    q,
-    [],
-    median,
-  );
-  if (previous.incomeTax.status !== "complete") return;
-  const { elections, federal, stateTaxes, estimatedStateLocalIncomeTaxPaid } = previous.incomeTax.value;
-  const payment = unit.njPropertyPayments ?? cents(stateTaxes[0].returnLines.priorYearPropertyTaxRefund ?? 0);
-  const answers = previous.assumedAnswers?.filter(a => a.control === "njPropertyPayments") ?? [];
-  const example = previous.inputs.seniorLaunchParcel;
-  let share = 0;
-  if (payment && !example && elections.federal !== "standard") {
-    const candidate = {
-      elections,
-      priorYearPropertyTaxRefund: payment,
-      deductibleRealPropertyTax: njLevyInputs(previous.inputs).annualOwnerTax,
-      eligibleGeneralSalesTax: previous.inputs.eligibleGeneralSalesTax,
-      estimatedStateLocalIncomeTaxPaid: { status: "complete" as const, value: estimatedStateLocalIncomeTaxPaid },
-    };
-    share = cents(
-      deductions(prior, candidate, federal.adjustedGrossIncome, data.federal, unit.filingStatus, q.workers.value)
-        .propertyTaxRecovery,
+  const filingUnit = { ...unit, njTaxableRecovery: 0 };
+  const answers: AssumedAnswer[] = [];
+  if (unit.njPropertyPayments === undefined) {
+    const draft = { ...scenario, filingUnit };
+    const q = defaults(draft, data, actual);
+    if (q.workers.status !== "complete") return;
+    const median = data.jurisdictions.find(j => j.jurisdiction === scenario.home)?.housing.medianOwnerValue;
+    const result = withUsualAnswers(
+      draft,
+      nj,
+      s => price(s, data.federal, nj, q, scenario.home === nj.jurisdiction ? actual : undefined),
+      q,
+      [],
+      median,
     );
+    if (result.incomeTax.status !== "complete") return;
+    const payment = result.incomeTax.value.stateTaxes[0].returnLines.priorYearPropertyTaxRefund ?? 0;
+    filingUnit.njPropertyPayments = roundProduct(payment, 100) / 100;
+    for (const answer of result.assumedAnswers ?? []) if (answer.control === "njPropertyPayments") answers.push(answer);
   }
-  if (payment) {
-    const answer = disclosure(
-      "njTaxableRecovery",
-      "Federally taxable NJ property recovery (USD)",
-      dollars(share),
-      unit.njPropertyPayments === undefined ? "Home after entering prior payments" : "Home",
+  if (filingUnit.njPropertyPayments)
+    answers.push(
+      disclosure(
+        "njTaxableRecovery",
+        "Federally taxable NJ property recovery (USD)",
+        "$0",
+        unit.njPropertyPayments === undefined ? "Home after entering prior payments" : "Home",
+      ),
     );
-    answer.note += example
-      ? " The example assumes no earlier federal tax benefit on Schedule 1 line 8z."
-      : " Schedule 1 line 8z assumes last year’s return used this year’s income, expenses and SALT cap before the recovery.";
-    answers.push(answer);
-  }
-  return { filingUnit: { ...unit, njPropertyPayments: payment, njTaxableRecovery: share }, answers };
+  return { filingUnit, answers };
 }

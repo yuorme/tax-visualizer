@@ -151,21 +151,16 @@ export function seniorAnswers(
       );
     }
     if (
-      owner &&
-      u.njTaxableRecovery === undefined &&
-      (u.njPropertyPayments ?? tax.returnLines.priorYearPropertyTaxRefund)
-    ) {
-      const recovery = incomeTax.value.federal.additionalLines.schedule1Line8z ?? 0;
+      !owner &&
+      u.njPropertyPayments === undefined &&
+      tax.refundableCredits.some(c => c.programId === "nj-anchor-prior-year-proxy" && c.amount > 0)
+    )
       add(
         "njTaxableRecovery",
         "Federally taxable NJ property recovery (USD)",
-        dollars(recovery),
-        u.njPropertyPayments === undefined ? "Home after entering prior payments" : "Home",
+        "$0",
+        "Home after entering prior payments",
       );
-      answers[answers.length - 1].note += j.seniorLaunchParcel
-        ? " The example assumes no earlier federal tax benefit on Schedule 1 line 8z."
-        : " Schedule 1 line 8z uses this return’s deductions and SALT cap as a prior-year estimate.";
-    }
     if (lines.collegeExemption)
       unavailable(
         "College attendance and support",
@@ -473,13 +468,6 @@ export function seniorAnswers(
           "njPropertyPayments",
           "New Jersey prior property payments (USD)",
           "Example ANCHOR, Senior Freeze and Stay NJ payments",
-        );
-      if (!owner && u.njPropertyPayments !== 0 && u.njTaxableRecovery === undefined)
-        add(
-          "njTaxableRecovery",
-          "Federally taxable NJ property recovery (USD)",
-          "$0",
-          "Home after entering prior payments",
         );
       if (parcel?.njClaims)
         blank(

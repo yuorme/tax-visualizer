@@ -274,6 +274,61 @@ test("NJ annuity basis never becomes another state’s property income", () => {
   }
 });
 
+test("NJ a bill displayed as zero earns no $50 credit", () => {
+  for (const homeValue of [31, 32]) {
+    const bill = homeValue === 31 ? 0 : 1;
+    const s = owner("NJ", bill, 49000, 35);
+    s.household.homeValue = homeValue;
+    const typed = price(s);
+    delete s.homeOverrides;
+    const blank = price(s);
+    for (const r of [blank, typed])
+      assert.equal(r.creditLines["credit:nj-property-tax-election:applied"] ?? 0, bill ? 50 : 0);
+    assert.equal((blank.unrounded - typed.unrounded).toFixed(2), bill ? "-0.49" : "0.50");
+  }
+});
+
+for (const withCare of [true, false]) {
+  test(`NJ blank share matches zero with ${withCare ? "unused credits" : "negative taxable income"}`, () => {
+    const s = owner("NJ", withCare ? 10000 : 12000, withCare ? 43000 : 29900, 35);
+    s.filingUnit.adults[0].annualHealthPremium = 0;
+    s.household.annualMortgageInterest = withCare ? 19500 : 20000;
+    if (withCare) {
+      s.filingUnit.filingStatus = "head-of-household";
+      s.filingUnit.dependents.push({
+        id: "child-1",
+        age: 7,
+        eligibleSsn: true,
+        monthsInHome: 12,
+        relationship: "child",
+        fullTimeStudent: false,
+        permanentlyDisabled: false,
+        eitcQualifyingChild: true,
+        childTaxCreditQualifyingChild: true,
+        otherDependentCreditEligible: false,
+      });
+      s.filingUnit.dependentCare = { persons: [{ personId: "child-1", ageAtCare: 7, netExpenses: 3000 }] };
+    }
+    const expected = withCare ? review.njNoBenefit.unusedCredits : review.njNoBenefit.negativeIncome;
+    for (const cash of [undefined, 1500]) {
+      s.filingUnit.njPropertyPayments = cash;
+      const r = price(s);
+      assert.equal(r.recovery, 0);
+      assert.equal(Number(r.total), expected);
+      assert.equal(r.answer("njTaxableRecovery")?.effective, "$0");
+    }
+    s.filingUnit.njTaxableRecovery = 0;
+    const confirmed = price(s);
+    assert.equal(Number(confirmed.total), expected);
+    assert.equal(confirmed.answer("njTaxableRecovery"), undefined);
+    s.filingUnit.njTaxableRecovery = 1500;
+    const entered = price(s);
+    assert.equal(entered.recovery, 1500);
+    assert.equal(entered.total, withCare ? "9966.72" : "14180.98");
+    assert.equal(entered.answer("njTaxableRecovery"), undefined);
+  });
+}
+
 for (const age of [35, 62]) {
   test(`NJ age ${age} ordinary bill confirmation stays under the $50,000 sales boundary`, () => {
     const s = owner("NJ", 40015, 49000, age);
@@ -288,25 +343,32 @@ for (const age of [35, 62]) {
     assert.equal(blank.sales, typed.sales);
     for (const r of [blank, typed]) {
       assert.equal(r.recovery, expected.share);
-      assert.equal(r.answer("njTaxableRecovery")?.effective, "$999.84");
+      assert.equal(r.answer("njTaxableRecovery")?.effective, "$0");
     }
+    s.filingUnit.njPropertyPayments = 1500;
+    s.filingUnit.njTaxableRecovery = 0;
+    assert.equal(price(s).total, blank.total);
+    s.homeOverrides = { home: s.home, year: s.year, annualPropertyBill: 40015 };
+    assert.equal(price(s).total, typed.total);
   });
 
-  test(`NJ age ${age} prior itemization fixes line 8z for every current election`, () => {
+  test(`NJ age ${age} blank line 8z stays zero for every current election`, () => {
     const s = owner("NJ", 16000, 49000, age);
     s.filingUnit.adults[0].annualHealthPremium = 0;
     s.filingUnit.njPropertyPayments = 1500;
     const blank = price(s);
     const expected = review.njItemized;
-    assert.equal(blank.answer("njTaxableRecovery")?.effective, "$785.16");
+    assert.equal(blank.answer("njTaxableRecovery")?.effective, "$0");
     assert.equal(blank.recovery, expected.share);
     assert.equal(Number(blank.total), expected.total);
     const field = fieldsFor("Home", s, view).find(f => f.id === "njTaxableRecovery");
     assert.ok(field?.set);
     field.set("785.16");
-    assert.equal(price(s).total, blank.total);
+    assert.equal(price(s).recovery, 785.16);
+    assert.equal(Number(price(s).total), expected.enteredCents);
     field.set("0");
-    assert.equal(Number(price(s).total), expected.enteredZero);
+    assert.equal(price(s).total, blank.total);
+    assert.equal(Number(price(s).total), expected.total);
   });
 
   test(`NJ age ${age} Schedule A spending includes the same line 8z with every entry order`, () => {
@@ -325,8 +387,9 @@ for (const age of [35, 62]) {
         if (step === "share") s.filingUnit.njTaxableRecovery = 1500;
         const r = price(s);
         if (!s.homeOverrides) continue;
-        assert.equal(r.recovery, 1500);
-        assert.equal(Number(r.total), review.salesBand);
+        const entered = s.filingUnit.njTaxableRecovery !== undefined;
+        assert.equal(r.recovery, entered ? 1500 : 0);
+        assert.equal(Number(r.total), entered ? review.salesBand.entered : review.salesBand.blank);
       }
     }
   });
@@ -343,9 +406,9 @@ test("NJ offsetting recovery cents keep the first dollar of the federal table ro
     for (const bill of [undefined, 16101]) {
       s.homeOverrides = bill === undefined ? undefined : { home: s.home, year: s.year, annualPropertyBill: bill };
       const r = price(s);
-      assert.equal(r.recovery, expected.share);
-      assert.equal(r.taxable, expected.taxable);
-      assert.equal(Number(r.total), expected.total);
+      assert.equal(r.recovery, share ?? 0);
+      assert.equal(r.taxable, share === undefined ? 31524.94 : expected.taxable);
+      assert.equal(Number(r.total), share === undefined ? expected.blank : expected.total);
     }
   }
 });
@@ -363,10 +426,10 @@ test("the NJ home sets the shared sales band at the first eligible dollar, even 
       const { results, quantities } = calculateHousehold(s, data, { typicalSeniorHomes: ["US-IN", "US-NJ"] });
       const spending = quantities.annualTaxableSpending;
       assert.ok(spending.status === "available");
-      assert.equal(spending.value, (wages === 48500 && share !== 0 ? 748 : 694) / 0.0663);
+      assert.equal(spending.value, (wages === 48500 && share === 1500 ? 748 : 694) / 0.0663);
       const nj = results.find(r => r.jurisdiction === s.home);
       assert.ok(nj?.incomeTax.status === "complete");
-      assert.equal(nj.incomeTax.value.federal.adjustedGrossIncome, wages + (share ?? 1500));
+      assert.equal(nj.incomeTax.value.federal.adjustedGrossIncome, wages + (share ?? 0));
     }
   }
 });
@@ -517,21 +580,23 @@ for (const [code, bill, wages, id, amount] of [
   });
 }
 
-test("an entered NJ payment keeps the benefit test for a younger owner with a blank bill", () => {
+test("a confirmed NJ payment keeps a zero taxable share for a younger owner with a blank bill", () => {
   const s = owner("NJ", 0, 175000, 35);
   delete s.homeOverrides;
   s.household.annualMortgageInterest = 16000;
   const before = price(s);
-  assert.equal(before.recovery, 1000);
+  assert.equal(before.recovery, 0);
   s.filingUnit.njPropertyPayments = 1000;
   const confirmed = price(s);
-  assert.equal(confirmed.recovery, 1000);
+  assert.equal(confirmed.recovery, 0);
   assert.equal(confirmed.total, before.total);
   s.filingUnit.njTaxableRecovery = 0;
-  assert.equal(price(s).total, (Number(before.total) - 240).toFixed(2));
+  assert.equal(price(s).total, before.total);
+  s.filingUnit.njTaxableRecovery = 1000;
+  assert.equal(price(s).total, (Number(before.total) + 240).toFixed(2));
 });
 
-test("Pub. 525 recovery follows the payment through confirmation, subject to prior benefit and entered zero", () => {
+test("NJ only taxes an entered share of the payment, including when itemizing", () => {
   for (const [bill, wages, premium, cash, expected, zero] of review.recovery) {
     assert.ok(bill && wages && cash && expected && zero);
     const s = owner("NJ", bill, wages, 62);
@@ -539,35 +604,33 @@ test("Pub. 525 recovery follows the payment through confirmation, subject to pri
     for (const entry of [undefined, cash]) {
       s.filingUnit.njPropertyPayments = entry;
       const r = price(s);
-      assert.equal(Number(r.total), expected);
-      assert.equal(r.recovery, cash);
-      assert.equal(r.answer("njTaxableRecovery")?.effective, `$${cash.toLocaleString("en-US")}`);
+      assert.equal(Number(r.total), zero);
+      assert.equal(r.recovery, 0);
+      assert.equal(r.answer("njTaxableRecovery")?.effective, "$0");
     }
     s.filingUnit.njTaxableRecovery = cash;
     assert.equal(Number(price(s).total), expected);
+    assert.equal(price(s).recovery, cash);
     s.filingUnit.njTaxableRecovery = 0;
     assert.equal(Number(price(s).total), zero);
   }
-  for (const [bill, expected] of [
-    [6000, 0],
-    [37500, 582.64],
-    [40000, 0],
-  ]) {
+  for (const bill of [6000, 37500, 40000]) {
     const s = owner("NJ", bill, 100000, 62);
     s.filingUnit.adults[0].annualHealthPremium = 0;
     s.household.annualMortgageInterest = bill === 6000 ? 0 : 18000;
     for (const cash of [undefined, 1500]) {
       s.filingUnit.njPropertyPayments = cash;
-      assert.equal(price(s).recovery, expected);
-      if (cash && expected) {
-        const field = fieldsFor("Home", s, view).find(f => f.id === "njTaxableRecovery");
-        assert.ok(field?.set);
-        const before = price(s);
-        field.set(String(expected));
-        assert.equal(s.filingUnit.njTaxableRecovery, expected);
-        assert.equal(price(s).total, before.total);
-      }
+      assert.equal(price(s).recovery, 0);
     }
+    const field = fieldsFor("Home", s, view).find(f => f.id === "njTaxableRecovery");
+    assert.ok(field?.set);
+    const before = price(s);
+    field.set("0");
+    assert.equal(s.filingUnit.njTaxableRecovery, 0);
+    assert.equal(price(s).total, before.total);
+    field.set("582.64");
+    assert.equal(s.filingUnit.njTaxableRecovery, 582.64);
+    assert.equal(price(s).recovery, 582.64);
   }
 });
 

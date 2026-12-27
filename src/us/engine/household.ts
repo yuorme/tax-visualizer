@@ -21,10 +21,9 @@ import { type ScoredElection, selectElection } from "./household/elections.ts";
 import { pricePensionBounds } from "./household/indiana.ts";
 import { iowaResidentProgram } from "./household/iowa-surtax.ts";
 import { neMedicalWorkers } from "./household/midwest-seniors.ts";
-import { resolveNjOwner } from "./household/nj-owner.ts";
+import { resolveNjPayments } from "./household/nj-owner.ts";
 import { priceNyRetirement } from "./household/ny-retirement.ts";
 import { ohioRange, priceOhioBounds } from "./household/ohio.ts";
-import { disclosure } from "./household/senior-answers.ts";
 import {
   checkSeniorRebates,
   priceSeniorElection,
@@ -373,15 +372,14 @@ function calculateBar(
   if (!sales) throw new Error("Default tax ledger must include the sales line");
   const eligibleGeneralSalesTax = salesDeduction(sales, data.year, actual);
   const inputs = { ...resolved, eligibleGeneralSalesTax };
-  // The ledger keeps the precise property charge. For a recovery, use the
-  // Home amount for both years' deductions so they offset to the cent.
+  // Use Home’s whole-dollar bill for the NJ deduction. Keep the precise ledger charge.
   const bill = inputs.annualOwnerTax;
   if (
     jurisdiction === "US-NJ" &&
     defaults &&
     scenario.tenure === "owner" &&
-    filingUnit.njPropertyPayments !== 0 &&
     bill.status === "available" &&
+    (filingUnit.njPropertyPayments !== 0 || Math.round(bill.value) === 0) &&
     bill.origin === "Default"
   )
     inputs.annualOwnerTax = { ...bill, value: Math.round(bill.value) };
@@ -716,26 +714,16 @@ function prepareHousehold(raw: ExampleScenario, data: ReplayYear, options: House
     estimate && options.typicalSeniorHomes?.includes("US-NJ")
       ? data.jurisdictions.find(j => j.jurisdiction === "US-NJ")
       : undefined;
-  if (
-    nj &&
-    scenario.home === "US-NJ" &&
-    scenario.tenure === "renter" &&
-    scenario.filingUnit.njPropertyPayments &&
-    scenario.filingUnit.njTaxableRecovery === undefined
-  ) {
-    scenario.filingUnit.njTaxableRecovery = 0;
-    sharedAnswers.push(disclosure("njTaxableRecovery", "Federally taxable NJ property recovery (USD)", "$0", "Home"));
-  }
   const override = options.salesTaxOverride;
   const actual =
     override?.home === scenario.home && override.year === scenario.year ? override.eligibleGeneralSalesTax : undefined;
   // Keep the NJ answers local to that column. As for an entered recovery,
   // only the home state supplies the shared Schedule A spending table.
-  const njOwner =
-    nj && scenario.tenure === "owner"
-      ? resolveNjOwner(scenario, data, nj, actual, resolveQuantities, calculateBar)
+  const njPayments =
+    nj && (scenario.tenure === "owner" || scenario.filingUnit.njPropertyPayments)
+      ? resolveNjPayments(scenario, data, nj, actual, resolveQuantities, calculateBar)
       : undefined;
-  if (njOwner && scenario.home === "US-NJ") scenario.filingUnit = njOwner.filingUnit;
+  if (njPayments && scenario.home === "US-NJ") scenario.filingUnit = njPayments.filingUnit;
   let quantities = resolveQuantities(scenario, data, actual);
   // Oregon shares include after-tax premiums. If no other medical total was supplied,
   // carry the established remainder to both Schedule A and OR-A exactly once.
@@ -774,7 +762,7 @@ function prepareHousehold(raw: ExampleScenario, data: ReplayYear, options: House
           ...overrideClaim,
         })
       : undefined;
-  return { scenario, quantities, sharedAnswers, actual, ksClaim, njOwner };
+  return { scenario, quantities, sharedAnswers, actual, ksClaim, njPayments };
 }
 
 /** Resolve the home household once, then compare each supplied jurisdiction for the same tax year. */
@@ -785,11 +773,11 @@ export function calculateHousehold(
 ): HouseholdResult {
   const only = (data as ReplayYear)[replayColumn];
   const prepared = prepareHousehold(raw, data, options);
-  const { scenario, sharedAnswers, actual, ksClaim, quantities, njOwner } = prepared;
+  const { scenario, sharedAnswers, actual, ksClaim, quantities, njPayments } = prepared;
   // Shared visitor answers (benefits and NJ recoveries) can change the
   // spending band before any state is priced. Keep a clean copy for replay.
   const replay =
-    (sharedAnswers.length || njOwner) && options.typicalSeniorHomes?.length && !options.requireExplicitAnswers
+    (sharedAnswers.length || njPayments) && options.typicalSeniorHomes?.length && !options.requireExplicitAnswers
       ? { ...parseScenario(raw), [ohioPublicationFacts]: raw[ohioPublicationFacts] }
       : undefined;
   const home = data.jurisdictions.find(j => j.jurisdiction === scenario.home);
@@ -813,15 +801,15 @@ export function calculateHousehold(
     results: (only ? [only] : data.jurisdictions).map(column => {
       const price = priceFor(column);
       const published = options.typicalSeniorHomes?.includes(column.jurisdiction);
-      const owner = column.jurisdiction === "US-NJ" ? njOwner : undefined;
+      const payments = column.jurisdiction === "US-NJ" ? njPayments : undefined;
       const result = options.requireExplicitAnswers
         ? price(scenario)
         : withUsualAnswers(
-            owner ? { ...scenario, filingUnit: owner.filingUnit } : scenario,
+            payments ? { ...scenario, filingUnit: payments.filingUnit } : scenario,
             column,
             price,
             published ? quantities : undefined,
-            owner ? [...sharedAnswers, ...owner.answers] : sharedAnswers,
+            payments ? [...sharedAnswers, ...payments.answers] : sharedAnswers,
             median,
           );
       if (!published || options.requireExplicitAnswers) return { ...result, healthCost };
