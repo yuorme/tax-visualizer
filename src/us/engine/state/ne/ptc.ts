@@ -48,6 +48,27 @@ export function neLaunchPtcPayment(valuation: Datum<"USD">, housing: ProgramSet)
   };
 }
 
+// Lincoln's school credit is allocated by school levy. Only the general
+// credit is spread over the college. Never prorate a rounded PTC payment.
+export function neBillParcel(data: ProgramSet, assessment: number, credits: number, bill: number, gross: boolean) {
+  const program = data.status === "available" && data.programs.find(p => p.program === "ne-form-ptc-v1");
+  if (!program) throw new CoverageError("nePtcQualifiedPaid", "Missing Nebraska levy parameters");
+  const levy = number(program.params, "launch-total-levy", "fraction");
+  const general = number(program.params, "launch-nonagland-credit-rate", "fraction");
+  const school = decimalSum(credits, -roundProduct(assessment, decimalProduct(general, 100)) / 100);
+  const denominator = decimalSum(decimalProduct(assessment, levy), gross ? 0 : -credits);
+  const value = decimalProduct(bill, assessment) / denominator;
+  const credit = gross
+    ? (roundShare(bill, decimalProduct(assessment, general, 100), denominator) +
+        roundShare(bill, decimalProduct(school, 100), denominator)) /
+      100
+    : 0;
+  return {
+    credit,
+    paid: neLaunchPtcPayment({ status: "available", unit: "USD", value, evidence: program.evidence }, data),
+  };
+}
+
 export const neFormPtc: CreditComponentDefinition = {
   order: 120,
   scope: "filing-unit",

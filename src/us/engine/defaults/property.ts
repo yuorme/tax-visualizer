@@ -4,9 +4,13 @@ import type { JurisdictionInputs } from "../../contracts/stages.ts";
 import type { Datum, Jurisdiction } from "../../contracts/values.ts";
 import type { JurisdictionData } from "../../data/schema.ts";
 import { seniorResidenceExample, typicalSeniorHome } from "../../data/senior-residences.ts";
+import { number } from "../federal/parameters.ts";
 import { type AssumedAnswer, disclosure, dollars } from "../household/senior-answers.ts";
 import { type VisitorScenario, visitor } from "../household/visitor-answers.ts";
 import type { HouseholdJurisdictionResult } from "../household.ts";
+import { njBillHistory } from "../state/credits/regions/ne/new-jersey.ts";
+import { neBillParcel } from "../state/ne/ptc.ts";
+import { decimalSum } from "../wage-arithmetic.ts";
 
 // Only the column copy requests the parcel. The entered market value stays in
 // shared quantities for every eligibility test and for the other columns.
@@ -73,52 +77,88 @@ export function billDefaults(
   )
     answers.push(disclosure("relief", "Property relief included in bill", "On the bill only", "Home"));
 
-  const credit = home?.propertyReliefAlreadyIncluded === false ? Math.min(bill, parcel?.exampleBillCredit ?? 0) : 0;
+  const gross = home?.propertyReliefAlreadyIncluded === false;
+  const example = parcel && seniorResidenceExample(state);
+  const levy = example?.levies[0];
+  const confirmed = parcel?.annualOwnerTax.status === "available" && Math.round(parcel.annualOwnerTax.value) === bill;
+  const keepAssessment = confirmed || s.household.homeValue !== undefined;
+  const ne =
+    state === "US-NE" &&
+    example &&
+    levy &&
+    neBillParcel(data.housingCredits, levy.taxableValue, example.billCredit ?? 0, bill, gross);
+  const credit = gross ? Math.min(bill, ne ? ne.credit : (parcel?.exampleBillCredit ?? 0)) : 0;
   const net = Math.round((bill - credit) * 100) / 100;
-  if (parcel) {
-    if (
-      parcel.ksHomestead?.svrBaseYear &&
-      !home?.ksHomestead?.otherClaimFiled &&
-      home?.ksHomestead?.svrBaseYear !== false
-    ) {
-      const { svrBaseYear, svrQualification } = parcel.ksHomestead;
+  if (parcel && levy) {
+    // The levy is already after assessment exemptions. Keep an explicitly
+    // entered assessment ahead of any value inferred from the bill.
+    const assessment = (bill * 1000) / levy.mills;
+    if (parcel.ksHomestead?.svrBaseYear && !home?.ksHomestead?.otherClaimFiled) {
+      const { svrBaseYear: base, svrQualification } = parcel.ksHomestead;
+      const advance = home?.ksRefundAdvance ?? home?.ksHomestead?.refundAdvance ?? 0;
+      const general = decimalSum(bill, gross ? 0 : advance);
+      const scaled = (value: number) => (value * general * 1000) / (levy.taxableValue * levy.mills);
+      const svrBaseYear = { value: scaled(base.value), tax: scaled(base.tax) };
+      const median = data.housing.medianOwnerValue;
+      const current = s.household.homeValue ?? (median.status === "available" ? scaled(median.value) : undefined);
+      if (current !== undefined && s.household.homeValue === undefined && median.status === "available")
+        defaults.quantities.homeValue = { ...median, value: current, origin: "Default" };
       inputs.ksHomestead = { svrBaseYear: home?.ksHomestead?.svrBaseYear ?? svrBaseYear, svrQualification };
-      if (!home?.ksHomestead?.svrBaseYear)
+      if (home?.ksHomestead?.svrBaseYear === undefined)
         answers.push({
           control: "",
           label: "Kansas base-year history",
-          effective: dollars(svrBaseYear.tax),
-          note: `Kansas freeze base tax of ${dollars(svrBaseYear.tax)} assumed. Age test applies unless a special qualification is entered. Not covered: personal base-year history.`,
+          effective: `First appraisal ${dollars(svrBaseYear.value)}, tax ${dollars(svrBaseYear.tax)}${current === undefined ? "" : `, current value ${dollars(current)}`}`,
+          note: `Kansas first appraisal ${dollars(svrBaseYear.value)}, freeze base tax ${dollars(svrBaseYear.tax)} assumed. Age test applies unless a special qualification is entered. Not covered: personal base-year history.`,
         });
     }
-    if (state === "US-NJ") inputs.seniorLaunchParcel = true;
-    const paid = parcel.nePtcQualifiedPaid;
+    if (state === "US-NJ") {
+      inputs.seniorLaunchParcel = true;
+      const restored = decimalSum(bill, gross ? 0 : (home?.njEmbeddedRelief ?? 0));
+      inputs.njHistory = njBillHistory(data, s.filingUnit, restored, parcel.annualOwnerTax);
+    }
+    const paid = ne ? ne.paid : parcel.nePtcQualifiedPaid;
     if (paid?.status === "available" && home?.nePtcQualifiedPaid === undefined) {
       // The example has only one parcel and no other payments on line 2a.
       inputs.nePtcQualifiedPaid = { ...paid, value: Math.min(Math.floor(net), paid.value) };
       inputs.seniorLaunchParcel = true;
     }
     if (parcel.nhHomesteadRelief && !home?.nhHomesteadRelief) {
-      inputs.nhHomesteadRelief = parcel.nhHomesteadRelief;
+      inputs.nhHomesteadRelief = {
+        ...parcel.nhHomesteadRelief,
+        ...(!keepAssessment &&
+          s.nhHomesteadRelief?.assessedValueAfterExemptions === undefined && {
+            assessedValueAfterExemptions: assessment,
+          }),
+      };
       inputs.seniorLaunchParcel = true;
     }
     if (parcel.wvSctcTax !== undefined && home?.wvSctcTax === undefined) {
-      inputs.wvSctcTax = Math.min(bill, parcel.wvSctcTax);
+      const rule = rules.find(p => p.program === "wv-senior-citizens-property-tax-credit-v2");
+      inputs.wvSctcTax = rule
+        ? Math.min(bill, (number(rule.params, "credit-base", "USD") * levy.mills) / 1000)
+        : Math.min(bill, parcel.wvSctcTax);
       inputs.seniorLaunchParcel = true;
     }
     if (
       parcel.miHomesteadTaxableValueExcludingFarmland !== undefined &&
       home?.miHomesteadTaxableValueExcludingFarmland === undefined
     ) {
-      inputs.miHomesteadTaxableValueExcludingFarmland = parcel.miHomesteadTaxableValueExcludingFarmland;
+      inputs.miHomesteadTaxableValueExcludingFarmland = keepAssessment
+        ? parcel.miHomesteadTaxableValueExcludingFarmland
+        : Math.round(assessment);
       inputs.seniorLaunchParcel = true;
     }
     if (state === "US-MA") {
-      inputs.maExampleAssessment = parcel.maExampleAssessment;
+      inputs.maExampleAssessment = keepAssessment ? parcel.maExampleAssessment : assessment;
       inputs.seniorLaunchParcel = true;
     }
     if (parcel.vtHomestead) {
-      inputs.vtHomestead = { ...parcel.vtHomestead, ...home?.vtHomestead };
+      inputs.vtHomestead = {
+        ...parcel.vtHomestead,
+        ...(!keepAssessment && { listedHousesiteValue: assessment }),
+        ...home?.vtHomestead,
+      };
       inputs.seniorLaunchParcel = true;
     }
   }

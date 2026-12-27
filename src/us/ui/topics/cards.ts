@@ -416,7 +416,7 @@ const notAsked: Record<string, [label: string, value?: string]> = {
     "No",
   ],
   "Illinois partial Schedule ICR payments": ["Property tax that counts for the credit"],
-  "Kansas base-year history": ["Earlier bill that the refund is compared with", "A typical one, paid on time"],
+  "Kansas base-year history": ["Earlier bill that the refund is compared with"],
   "Maine partial qualifying payments": ["Property tax that counts for the credit"],
   "Michigan home heating claims": ["Home heating credit", "No"],
   "Missouri property credit income adjustments": ["Other income for the property tax credit", "$0"],

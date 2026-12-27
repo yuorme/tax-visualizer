@@ -105,11 +105,13 @@ const separateRelief: Partial<Record<UsScenario["home"], string>> = {
 // on the return. The Home tests compare gross and net bills for every program.
 function reliefHint(home: UsScenario["home"], payment: string) {
   const assessor = "On the bill only means the assessor’s reductions are included. ";
-  if (["US-MN", "US-NJ", "US-NM", "US-WY"].includes(home))
+  if (home === "US-NJ")
+    return `${assessor}We calculate the separately paid ${payment}. Choose Yes if you already took that off too and enter the amount included. Choose No for a bill before reductions. The senior estimate keeps earlier claims with either answer.`;
+  if (["US-MN", "US-NM", "US-WY"].includes(home))
     return `${assessor}We calculate the separately paid ${payment}. Choose Yes if you already took that off too. Choose No for a bill before any reductions.`;
   const before = `Enter the bill before the ${payment}. We calculate it separately. If you subtracted it, add it back.`;
   if (home === "US-WI") return `${assessor}${before}`;
-  return `${assessor}${before} Choose No for a bill before assessor reductions.`;
+  return `${assessor}${before} Yes keeps separate refunds. Choose No for a bill before assessor reductions.`;
 }
 
 export class FieldError extends Error {
@@ -1950,7 +1952,7 @@ export function fieldsFor(
               )
                 setOptional(o, "njEmbeddedRelief", value);
             },
-            "Enter only the ANCHOR and Stay NJ benefits already subtracted from your bill, or zero for none. Include them in any total prior payments you enter. We restore the levy for deductions and count the payment once. Itemizing does not change estimated spending. Blank assumes zero only when the effect is immaterial.",
+            "Enter only the ANCHOR and Stay NJ benefits already subtracted from your bill, or zero for none. Include them in any total prior payments you enter. We restore the levy for deductions and count the payment once. Itemizing does not change estimated spending. Leave blank for an estimated $0 included.",
           );
         if (s.home === "US-KS") {
           const claim = () => {

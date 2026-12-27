@@ -142,12 +142,7 @@ function uncertain(u: FilingUnit, p: Fields, facts: JurisdictionInputs) {
     bill.status === "available" &&
     (bill.value > 0 || embedded || (net && (facts.njEmbeddedRelief ?? 0) > 0)) &&
     u.adults.some(
-      a =>
-        a.age >= number(p, "senior-age", "years") ||
-        a.legallyBlind ||
-        a.njDisabled ||
-        a.njPensionDisability ||
-        possiblePriorFreeze(a),
+      a => a.age >= number(p, "senior-age", "years") || a.legallyBlind || a.njDisabled || possiblePriorFreeze(a),
     );
   const [min, max] = careWages(u, number(p, "pension-age", "years"));
   return { pension, unbounded, special, worksheet, embedded, care: min !== max };
