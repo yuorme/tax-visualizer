@@ -169,8 +169,8 @@ interface Assumed {
   /** More about it, under its line. */
   note?: string;
   /** Why it has no box: it needs its state as home or the property tax bill first, or nothing on this page asks it. */
-  where?: "home" | "bill" | "nowhere";
-  disability?: 1 | 2;
+  where?: "home" | "bill" | "payments" | "nowhere";
+  disability?: { person: 1 | 2; text: string };
 }
 
 /** The calculator's own list, by the box that changes each one. */
@@ -252,7 +252,6 @@ function stateAnswers(
   const answers: Assumed[] = [];
   for (const answer of column.assumedAnswers) {
     if (answer === homeNote(column)) continue;
-    if (answer.control === "relief" && scenario.homeOverrides?.propertyReliefAlreadyIncluded !== undefined) continue;
     const id =
       answer.control &&
       (answer.control.startsWith("dependent-income-") ? `us-${answer.control}` : `us-topic-${answer.control}`);
@@ -263,14 +262,13 @@ function stateAnswers(
         continue;
       }
       const away = blank.homeOnly && state !== scenario.home;
-      if (!away && !names.has(id)) continue;
       const who = joint && blank.person ? (blank.person === 1 ? "You · " : "Your spouse · ") : "";
       answers.push({
         id,
         label: who + blank.text,
         value: blank.display,
-        disability: blank.value === false ? blank.person : undefined,
-        where: away ? "home" : undefined,
+        disability: blank.disability && blank.person ? { person: blank.person, text: blank.disability } : undefined,
+        where: away ? "home" : names.has(id) ? undefined : "bill",
         note: answer.paymentDetail,
       });
       continue;
@@ -278,7 +276,8 @@ function stateAnswers(
     const { label, value, where } = assumedAnswer(answer, state, joint, scenario.home);
     // Keep separate links even when both adults have the same answer.
     // Some boxes only appear once the bill they go with has been entered.
-    answers.push({ id, label, value, where: where ?? (names.has(id) ? undefined : "bill") });
+    const unavailable = answer.control === "njTaxableRecovery" ? "payments" : "bill";
+    answers.push({ id, label, value, where: where ?? (names.has(id) ? undefined : unavailable) });
   }
   if (column.ohioHistory)
     answers.push({
@@ -393,6 +392,7 @@ export function showAssumed(
     const reasons = new Set(answers.filter(({ id }) => !onPage(id)).map(({ where }) => where));
     const why = [
       reasons.has("bill") && `Enter your property tax bill in ${name} to change the answers about that bill.`,
+      reasons.has("payments") && "Enter your prior property tax relief to change how much of it was taxable.",
       reasons.has("home") && `Change “home only” answers with ${name} as your home state.`,
       reasons.has("nowhere") && "This page can’t ask about some of these yet.",
     ].filter(text => text !== false);
@@ -402,16 +402,16 @@ export function showAssumed(
 
   // Keep familiar facts in a single short line per person. Each answer can be changed independently.
   let facts = 0;
-  function factsFor(who: string, answers: [string, string][], parent = list) {
+  function factsFor(who: string, answers: [string, string, string?][], parent = list) {
     if (!answers.length) return;
     const row = element("p", who && `${who} · `, "us-facts");
-    for (const [id, text] of answers) {
+    for (const [id, text, name] of answers) {
       if (row.querySelector("button")) row.append(" · ");
       const button = link(text, () => go(id));
       button.dataset.control = id;
-      button.setAttribute("aria-label", `Change ${who || "your"} ${text}`);
+      button.setAttribute("aria-label", name ?? `Change ${who || "your"} ${text}`);
       row.append(button);
-      facts++;
+      if (parent === list) facts++;
     }
     parent.append(row);
   }
@@ -497,14 +497,20 @@ export function showAssumed(
     section.append(heading);
     list.append(section);
     group(section, main);
-    for (const person of [1, 2]) {
-      const who = joint ? (person === 1 ? "You · " : "Your spouse · ") : "";
-      const related = answers.filter(a => a.disability === person);
-      factsFor(
-        `${who}No`,
-        related.map(a => [a.id, a.label.slice(who.length)]),
-        section,
-      );
+    const disability = answers.filter(a => a.disability);
+    if (disability.length) {
+      section.append(element("p", "No disability claims", "us-note"));
+      for (const person of [1, 2]) {
+        const related = disability.filter(a => a.disability?.person === person);
+        factsFor(
+          joint ? (person === 1 ? "You" : "Spouse") : "",
+          related.map(({ id, label, disability }) => {
+            const text = disability?.text ?? label;
+            return [id, text, `Change ${text} (${label}, No)`];
+          }),
+          section,
+        );
+      }
     }
     let parent: HTMLElement = section;
     if (count > 8 && rest.length) {

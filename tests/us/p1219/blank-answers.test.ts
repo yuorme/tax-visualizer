@@ -176,3 +176,24 @@ test("KS · deductible tax follows the general payment net of the advance", () =
   s.homeOverrides.ksHomestead = { eligibleGeneralPropertyTax: 3000, refundAdvance: 400 };
   replay(s, "deductiblePropertyTaxPaid", 2600);
 });
+
+test("NJ · benefits can signal a possible prior claim before senior age", () => {
+  const s = household("NJ", 64, 2700, 4345);
+  const a = s.filingUnit.adults[0];
+  a.annualQualifyingPension = 72600;
+  a.unfiledSocialSecurity = { gross: 16400, nontaxable: 6560 };
+  a.annualHealthPremium = 2700;
+  a.healthPremiumTreatment = "section125";
+  const id = "njPriorDisability-1";
+  replay(s, id, true);
+  const before = read(s);
+  assert.match(before.find(id)?.text ?? "", /Possible/);
+  assert.ok(read(before.edit(id, "false")).total < before.total);
+});
+
+test("PA · the eligible payment can be zero even when a different payment would earn a rebate", () => {
+  const s = household("PA", 68, 25000, "rent");
+  s.household.monthlyQualifyingRent = 0;
+  replay(s, "qualifyingRentPaid", 0);
+  assert.ok(!read(household("PA", 30, 25000, "rent")).find("qualifyingRentPaid"));
+});

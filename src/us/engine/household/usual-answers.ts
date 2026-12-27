@@ -13,6 +13,7 @@ import { billDefaults, displayBill, seniorEstimate, seniorScale } from "../defau
 import { resolveJurisdictionInputs } from "../defaults/resolve.ts";
 import { number } from "../federal/parameters.ts";
 import type { HouseholdJurisdictionResult } from "../household.ts";
+import { newJerseyPropertyTaxPaid, njLevyInputs } from "../state/credits/regions/ne/housing.ts";
 import { smallMaineCareCredit } from "../state/credits/regions/ne/maine-care.ts";
 import { nameBlanks } from "./blank-answers.ts";
 import { dependentQuestions } from "./dependent-answers.ts";
@@ -338,7 +339,29 @@ export function withUsualAnswers(
         split.note = "Regular Maine care assumed. Not covered: small Star 5 provider adjustments.";
       }
     }
-    const priced = result;
+    // Read the winning levy before restoring the visitor's displayed bill.
+    const priced = { ...result, inputs: { ...result.inputs } };
+    let njPayment: number | undefined;
+    if (
+      data.jurisdiction === "US-NJ" &&
+      submitted.tenure === "owner" &&
+      submitted.filingUnit.njWorksheetH === undefined &&
+      data.housingCredits.status === "available" &&
+      result.incomeTax.status === "complete"
+    ) {
+      const base = result.incomeTax.value.stateReturn.bases[0];
+      const election = data.housingCredits.programs.find(p => p.id === "nj-property-tax-election");
+      if (election && base.returnLines.propertyTaxCreditElected !== undefined)
+        njPayment = newJerseyPropertyTaxPaid(
+          {
+            base,
+            filingUnit: scenario.filingUnit,
+            quantities: visitorQuantities,
+            jurisdictionInputs: njLevyInputs(result.inputs),
+          },
+          election,
+        );
+    }
     result = displayBill(result, data);
     // A gross bill can be netted for an election (e.g. a Kansas advance).
     if (entered?.propertyReliefAlreadyIncluded === false && result.inputs.annualOwnerTax.status === "available") {
@@ -395,7 +418,7 @@ export function withUsualAnswers(
         continue;
       answers.push(a);
     }
-    nameBlanks(submitted, scenario, data, visitorQuantities, priced, answers);
+    nameBlanks(submitted, scenario, data, visitorQuantities, priced, answers, njPayment);
   }
   if (!answers.length) return result;
   const line = result.tax.lines.find(l => l.id === "state-income");

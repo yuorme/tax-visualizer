@@ -3,7 +3,6 @@ import type { SharedHouseholdQuantities, StateBaseInput, StateIncomeTax } from "
 import type { JurisdictionData } from "../../data/schema.ts";
 import { number } from "../federal/parameters.ts";
 import type { HouseholdJurisdictionResult } from "../household.ts";
-import { newJerseyPropertyTaxPaid, njLevyInputs } from "../state/credits/regions/ne/housing.ts";
 import { possiblePriorFreeze } from "../state/credits/regions/ne/new-jersey.ts";
 import { housingIncome } from "../state/credits/regions/sa/maryland-housing.ts";
 import { kansasPropertyPayment } from "../state/ks/property.ts";
@@ -11,36 +10,39 @@ import { riLandEquivalent } from "../state/northeast.ts";
 import { decimalSum } from "../wage-arithmetic.ts";
 import { type AssumedAnswer, disclosure, dollars } from "./senior-answers.ts";
 
-type Person =
-  | "njDisabled"
-  | "njPensionDisability"
-  | "njPriorDisability"
-  | "miSpecialExemption"
-  | "mnDisabilityIncome"
-  | "gaRetirementDisability";
+// Keep the topic field's full label for the existing note and editor contract.
+// The short text on NamedBlank is what the visitor sees beside the total.
+const labels = {
+  relief: "Property relief included in bill",
+  maEligiblePropertyTax: "Massachusetts Schedule CB eligible tax (USD)",
+  deductiblePropertyTaxPaid: "Deductible real estate tax paid (USD)",
+  wiPropertyTaxPaid: "Wisconsin property tax paid during the year (USD)",
+  meDeferredTax: "Maine property tax paid by the state (USD)",
+  njPropertyPayments: "New Jersey prior property payments (USD)",
+  njDisabled: "New Jersey permanent disability",
+  njPensionDisability: "New Jersey pension disability",
+  njPriorDisability: "New Jersey prior Senior Freeze disability",
+  mdRtcEligible: "Maryland RTC-1 senior or disability eligibility",
+  mdRtcIncome: "Maryland RTC-1 prior household income (USD)",
+  miSpecialExemption: "Michigan disability exemption",
+  qualifyingRentPaid: "PA-1000 eligible rent, line 16 (USD)",
+  riPropertyClaim: "Rhode Island property relief",
+  riEligibleTax: "RI-1040H line 2 including land rent equivalent (USD)",
+  njTaxableRental: "New Jersey rental subject to property tax",
+  nePtcQualifiedPaid: "Qualifying community college property tax paid (USD)",
+  mnDisabilityIncome: "Minnesota M1R disability income (USD)",
+  gaRetirementDisability: "Georgia retirement disability",
+  njWorksheetH: "New Jersey Worksheet H line 1 (USD)",
+  nmRebateCounty: "New Mexico county of residence",
+  wvSctcTax: "West Virginia SCTC-A tax (USD)",
+};
+type Person = Extract<keyof typeof labels, keyof FilingUnit["adults"][number]>;
 type Share = "meEligiblePropertyTax" | "ilEligiblePropertyTax";
-type Control =
-  | `${Person}-${1 | 2}`
-  | "relief"
-  | "maEligiblePropertyTax"
-  | "deductiblePropertyTaxPaid"
-  | "wiPropertyTaxPaid"
-  | "meDeferredTax"
-  | "njPropertyPayments"
-  | "mdRtcEligible"
-  | "mdRtcIncome"
-  | "qualifyingRentPaid"
-  | "riPropertyClaim"
-  | "riEligibleTax"
-  | "njTaxableRental"
-  | "nePtcQualifiedPaid"
-  | "njWorksheetH"
-  | "nmRebateCounty"
-  | "wvSctcTax";
+type Control = Exclude<keyof typeof labels, Person> | `${Person}-${1 | 2}`;
 
 /** The value is the answer used, before display formatting. A weighted average isn't a selectable county. */
 export type NamedBlank = { text: string; value: number | boolean | "eligible"; average?: boolean } & (
-  | { control: Control; homeOnly?: string; person?: 1 | 2 }
+  | { control: Control; homeOnly?: true; person?: 1 | 2; disability?: string }
   | { share: Share; limitation: string }
 );
 
@@ -57,23 +59,22 @@ const usedPayment = new WeakSet<StateIncomeTax>();
 
 export function observePayment(input: StateBaseInput) {
   const state = input.data.jurisdiction;
-  if (
-    input.pass === "preliminary" ||
-    !input.jurisdictionInputs.visitorDefaults ||
-    input.quantities.tenure !== "owner" ||
-    !(state in paymentFields)
-  )
-    return;
-  const field = paymentFields[state as keyof typeof paymentFields];
+  if (input.pass === "preliminary" || !input.jurisdictionInputs.visitorDefaults) return;
+  const rent = state === "US-PA" && input.quantities.tenure === "renter";
+  if (!rent && (input.quantities.tenure !== "owner" || !(state in paymentFields))) return;
   let read = false;
-  const filingUnit = new Proxy(input.filingUnit, {
-    get(target, key, receiver) {
-      if (key === field) read = true;
-      return Reflect.get(target, key, receiver);
-    },
-  });
+  function observe<T extends object>(object: T, field: keyof T) {
+    return new Proxy(object, {
+      get(target, key, receiver) {
+        if (key === field) read = true;
+        return Reflect.get(target, key, receiver);
+      },
+    });
+  }
   return {
-    filingUnit,
+    inputs: rent
+      ? { jurisdictionInputs: observe(input.jurisdictionInputs, "annualQualifyingRent") }
+      : { filingUnit: observe(input.filingUnit, paymentFields[state as keyof typeof paymentFields]) },
     record(tax: StateIncomeTax) {
       if (read) usedPayment.add(tax);
     },
@@ -96,6 +97,7 @@ export function nameBlanks(
   quantities: SharedHouseholdQuantities,
   result: Result,
   answers: AssumedAnswer[],
+  njPayment: number | undefined,
 ) {
   if (result.tax.status !== "complete" || result.incomeTax.status !== "complete") return;
   const { jurisdiction: state, inputs: j } = result;
@@ -105,7 +107,7 @@ export function nameBlanks(
   const local = home ? submitted.homeOverrides : undefined;
   const bill = owner && j.annualOwnerTax.status === "available" ? j.annualOwnerTax.value : undefined;
   const rent = j.annualQualifyingRent.status === "available" ? j.annualQualifyingRent.value : undefined;
-  const { stateTaxes, stateReturn } = result.incomeTax.value;
+  const { stateTaxes } = result.incomeTax.value;
   const credit = (id: string) => stateTaxes[0].returnLines[`credit:${id}:applied`] ?? 0;
   const housing = data.housingCredits;
   const base = data.incomeTax.base;
@@ -114,7 +116,7 @@ export function nameBlanks(
   function add(blank: NamedBlank) {
     const away = "control" in blank && blank.homeOnly && !home;
     const control = "control" in blank && !away ? blank.control : "";
-    const label = ("control" in blank && blank.homeOnly) || blank.text;
+    const label = "control" in blank ? labels[blank.control.replace(/-[12]$/, "") as keyof typeof labels] : blank.text;
     const existing = answers.find(a =>
       control ? a.control === control : !a.control && a.label.replace(/ in a comparison$/, "") === label,
     );
@@ -135,11 +137,16 @@ export function nameBlanks(
       answer.note = `${blank.text}: ${effective} assumed. Not covered: ${"limitation" in blank ? blank.limitation : "changes outside your home state."}`;
     answers.push({ ...answer, blank: resolved });
   }
-  function adult(key: Person, text: string, applies: (a: FilingUnit["adults"][number]) => boolean) {
+  function adult(
+    key: Person,
+    text: string,
+    disability: string | undefined,
+    applies: (a: FilingUnit["adults"][number]) => boolean,
+  ) {
     u.adults.forEach((a, i) => {
       if (a[key] !== undefined || !applies(a)) return;
       const person = i ? 2 : 1;
-      add({ control: `${key}-${person}`, person, text, value: key === "mnDisabilityIncome" ? 0 : false });
+      add({ control: `${key}-${person}`, person, text, disability, value: key === "mnDisabilityIncome" ? 0 : false });
     });
   }
 
@@ -177,7 +184,7 @@ export function nameBlanks(
       if (bill !== undefined && local?.wiPropertyTaxPaid === undefined)
         add({
           control: "wiPropertyTaxPaid",
-          homeOnly: "Wisconsin property tax paid during the year (USD)",
+          homeOnly: true,
           text: "Property tax paid this year",
           value: j.wiPropertyTaxPaid ?? bill,
         });
@@ -204,20 +211,34 @@ export function nameBlanks(
         });
       break;
     case "US-NJ": {
-      const lines = stateReturn.bases[0].returnLines;
       const rule = base.status === "available" && base.programs.find(p => p.program === "nj-resident-base-v2");
       if (u.njPropertyPayments === undefined) {
         const paid =
           stateTaxes[0].returnLines.priorYearPropertyTaxRefund ??
           decimalSum(credit("nj-anchor-prior-year-proxy"), credit("nj-senior-property-programs"));
         add({ control: "njPropertyPayments", text: "Prior property tax relief received", value: paid });
-        adult("njPriorDisability", "Prior disability benefits", a => !owner || !possiblePriorFreeze(a));
+        // A benefit statement can put an owner on the prior-claim path
+        // without confirming a disability. A senior parcel already supplies
+        // its own history. There only an actual disability answer qualifies.
+        u.adults.forEach((a, i) => {
+          if (a.njPriorDisability !== undefined) return;
+          const possible = owner && !j.seniorLaunchParcel && possiblePriorFreeze(a);
+          const person = i ? 2 : 1;
+          add({
+            control: `njPriorDisability-${person}`,
+            person,
+            text: possible ? "Possible disability benefits last year" : "Disability benefits last year",
+            value: possible,
+            disability: possible ? undefined : "Prior benefits",
+          });
+        });
       }
-      adult("njDisabled", "Disability exemption", a => !a.legallyBlind);
+      adult("njDisabled", "Disability exemption", "Exemption", a => !a.legallyBlind);
       if (rule)
         adult(
           "njPensionDisability",
           "Pension exclusion for disability",
+          "Pension",
           a =>
             !!(a.njTaxablePension ?? a.annualQualifyingPension) &&
             !a.legallyBlind &&
@@ -225,24 +246,8 @@ export function nameBlanks(
         );
       if (!owner && rent && u.njTaxableRental === undefined)
         add({ control: "njTaxableRental", text: "Your rental pays property tax", value: true });
-      if (bill !== undefined && u.njWorksheetH === undefined && lines.propertyTaxCreditElected !== undefined) {
-        const election =
-          housing.status === "available" && housing.programs.find(p => p.id === "nj-property-tax-election");
-        if (election)
-          add({
-            control: "njWorksheetH",
-            text: "Property tax eligible for the deduction",
-            value: newJerseyPropertyTaxPaid(
-              {
-                base: stateReturn.bases[0],
-                filingUnit: priced.filingUnit,
-                quantities,
-                jurisdictionInputs: njLevyInputs(j),
-              },
-              election,
-            ),
-          });
-      }
+      if (u.njWorksheetH === undefined && njPayment !== undefined)
+        add({ control: "njWorksheetH", text: "Property tax eligible for the deduction", value: njPayment });
       break;
     }
     case "US-MD": {
@@ -268,14 +273,15 @@ export function nameBlanks(
       break;
     }
     case "US-MI":
-      adult("miSpecialExemption", "Disability exemption", a => !a.legallyBlind);
+      adult("miSpecialExemption", "Disability exemption", "Exemption", a => !a.legallyBlind);
       break;
     case "US-PA":
       if (
         !owner &&
-        rent &&
+        rent !== undefined &&
         (submitted.pa1000 ?? local?.pa1000)?.qualifyingRentPaid === undefined &&
-        credit("pa-property-tax-rent-rebate")
+        usedPayment.has(stateTaxes[0]) &&
+        (quantities.rentBasis === "actual-qualifying-rent" || j.northeastLaunchClaims)
       )
         add({
           control: "qualifyingRentPaid",
@@ -300,13 +306,13 @@ export function nameBlanks(
       if (local?.nePtcQualifiedPaid === undefined && (!owner || j.nePtcQualifiedPaid?.status === "available"))
         add({
           control: "nePtcQualifiedPaid",
-          homeOnly: "Qualifying community college property tax paid (USD)",
+          homeOnly: true,
           text: "Community college property tax paid",
           value: j.nePtcQualifiedPaid?.status === "available" ? j.nePtcQualifiedPaid.value : 0,
         });
       break;
     case "US-MN":
-      adult("mnDisabilityIncome", "Disability pay in wages", a => !!a.grossAnnualWages);
+      adult("mnDisabilityIncome", "Disability pay in wages", undefined, a => !!a.grossAnnualWages);
       break;
     case "US-GA": {
       const rule =
@@ -316,6 +322,7 @@ export function nameBlanks(
         adult(
           "gaRetirementDisability",
           "Retirement exclusion for disability",
+          "Retirement exclusion",
           a =>
             !!(a.grossAnnualWages || a.annualQualifyingPension) && a.age < number(rule.params, "minimum-age", "years"),
         );
@@ -328,9 +335,14 @@ export function nameBlanks(
       break;
     }
     case "US-WV":
-      if (bill && local?.annualPropertyBill !== undefined && local.wvSctcTax === undefined)
+      if (
+        bill &&
+        (local?.annualPropertyBill !== undefined || j.wvSctcTax !== undefined) &&
+        local?.wvSctcTax === undefined
+      )
         add({
           control: "wvSctcTax",
+          homeOnly: true,
           text: "Property tax toward the senior or disability credit",
           value: j.wvSctcTax ?? 0,
         });

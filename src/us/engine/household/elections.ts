@@ -113,7 +113,7 @@ function stateTaxes(
   const taxes = [];
   for (const unit of selectedUnits) {
     const payment = observePayment(input);
-    const tax = credits({ ...input, ...unit, filingUnit: payment?.filingUnit ?? input.filingUnit });
+    const tax = credits({ ...input, ...unit, ...payment?.inputs });
     if (tax.status === "incomplete") return tax;
     payment?.record(tax.value);
     if (input.data.jurisdiction === "US-MD") {
