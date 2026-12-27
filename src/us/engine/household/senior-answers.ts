@@ -31,6 +31,7 @@ export interface AssumedAnswer {
   note: string;
   reliefChoice?: "Yes" | "No";
   paymentDetail?: string;
+  billKind?: "scaled" | "senior" | "ordinary";
 }
 
 export function disclosure(control: string, label: string, effective: string, topic: string): AssumedAnswer {
@@ -153,7 +154,9 @@ export function seniorAnswers(
         `${dollars(total)} total. ${j.njHistory ? "Example amounts. " : ""}${detail ?? `ANCHOR ${dollars(total)}`}`,
       );
       if (detail)
-        answers[answers.length - 1].paymentDetail = detail.replace("Prior PAS income", "Prior household income");
+        answers[answers.length - 1].paymentDetail =
+          detail.replace("Prior PAS income", "Prior household income") +
+          (j.njHistory ? ". You can enter the payment here, but not the earlier bills." : "");
     }
     if (
       owner &&
@@ -223,13 +226,20 @@ export function seniorAnswers(
       });
     }
   }
-  if (owner && j.mnHomesteadRefundReceived && (!home || !s.homeOverrides?.mnHomesteadRefundReceived))
-    unavailable(
-      "Minnesota example’s M1PR history",
+  if (owner && j.mnHomesteadRefundReceived && (!home || !s.homeOverrides?.mnHomesteadRefundReceived)) {
+    const history =
       j.visitorPropertyIncome !== undefined
         ? `No regular refund. Estimated prior household income ${dollars(j.visitorPropertyIncome)} is over the qualifying range`
-        : `Separate refund with ${dollars(j.mnHomesteadRefundReceived.priorYearHouseholdIncome ?? 0)} prior household income`,
+        : `Separate refund with ${dollars(j.mnHomesteadRefundReceived.priorYearHouseholdIncome ?? 0)} prior household income`;
+    const retirement = j.mnRetirement;
+    unavailable(
+      "Minnesota example’s M1PR history",
+      history +
+        (retirement
+          ? `. The income test subtracts ${dollars(retirement.subtraction)} for retirement contributions (limit ${dollars(retirement.cap)})`
+          : ""),
     );
+  }
   if (!s.seniorResidence && !j.seniorLaunchParcel && !["US-ID", "US-RI", "US-AZ", "US-OR", "US-CA"].includes(state))
     return answers;
   if (!owner) {
@@ -482,12 +492,6 @@ export function seniorAnswers(
           "Federally taxable NJ property recovery (USD)",
           "$0",
           "Home after entering prior payments",
-        );
-      if (parcel?.njClaims)
-        blank(
-          "njWorksheetH",
-          "New Jersey Worksheet H line 1 (USD)",
-          dollars(Math.round(j.njHistory?.worksheetH ?? parcel.njClaims.baseTax)),
         );
       break;
     case "US-NH": {

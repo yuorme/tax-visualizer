@@ -44,12 +44,10 @@ const stateIn = ({ estimate }: Results, code?: Jurisdiction) => estimate.states.
 
 /** What the calculator says about the home it assumed for an owner without a bill. */
 const homeNote = (column: WageEstimate) =>
-  column.status === "available"
-    ? column.assumedAnswers.find(({ effective }) => /^Typical (?:home|bill)/.test(effective))
-    : undefined;
+  column.status === "available" ? column.assumedAnswers.find(answer => answer.billKind) : undefined;
 /** A typical senior's home differs from state to state, so it takes the place of the same home in each. */
 export const seniorHome = (column: WageEstimate) =>
-  !!homeNote(column)?.effective.startsWith("Typical home") ||
+  homeNote(column)?.billKind === "senior" ||
   (column.status === "available" && column.inputs.ksExampleValue !== undefined);
 
 function kansasValue({ home, destination }: Results["estimate"]) {
@@ -252,7 +250,8 @@ function propertyBill(column: WageEstimate, { tenure }: UsScenario, id: string |
       id: id ?? "",
       label: "Property tax bill",
       value: `${usd(bill.value)} a year`,
-      ...(assumed && !seniorHome(column) && { note: "A typical bill, without a senior discount." }),
+      ...(assumed?.billKind === "scaled" && { note: assumed.effective }),
+      ...(assumed?.billKind === "ordinary" && { note: "A typical bill, without a senior discount." }),
       ...(!id && { where: "home" }),
     },
   ];
@@ -269,7 +268,7 @@ function stateAnswers(
   const joint = scenario.filingUnit.adults.length > 1;
   const answers: Assumed[] = [];
   for (const answer of column.assumedAnswers) {
-    if (answer === homeNote(column)) continue;
+    if (answer.billKind) continue;
     // On a confirmed gross bill the calculator still estimates the additional
     // credit. Keep its amount below the list, without asking about relief again.
     if (

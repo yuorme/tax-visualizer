@@ -177,6 +177,104 @@ test("KS · deductible tax follows the general payment net of the advance", () =
   replay(s, "deductiblePropertyTaxPaid", 2600);
 });
 
+test("KS · the scaled first appraisal and base tax are one uneditable history", () => {
+  // Half the example value halves the $3,000 levy, $200,000 appraisal and $2,600 base.
+  const s = household("KS", 70, 40000);
+  delete s.homeOverrides;
+  s.household.homeValue = 126300;
+  s.filingUnit.adults[0].annualHealthPremium = 0;
+  const before = read(s);
+  assert.equal(before.total.toFixed(2), "8613.04");
+  for (const r of [before, read(before.edit("annualPropertyBill", "1500"))]) {
+    assert.equal(r.total, before.total);
+    const history = r.answers.filter(a => a.label === "Kansas base-year history");
+    assert.equal(history.length, 1);
+    assert.equal(history[0].control, "");
+    assert.match(history[0].effective, /first appraisal \$100,000, tax \$1,300/);
+  }
+});
+
+test("NJ · a scaled bill, the deduction and the earlier payment have distinct answers", () => {
+  // Half the example levy. ANCHOR $1,550 + Freeze $250 + Stay $187.50.
+  const s = household("NJ", 70, 40000);
+  delete s.homeOverrides;
+  s.household.homeValue = 265400;
+  const before = read(s);
+  assert.equal(before.total.toFixed(2), "8649.57");
+  assert.deepEqual(
+    before.answers.filter(a => a.billKind).map(a => a.control),
+    ["annualPropertyBill"],
+  );
+  assert.equal(before.find("njWorksheetH")?.value, 4000);
+  assert.equal(before.find("njPropertyPayments")?.value, 1987.5);
+  const cash = before.answers.find(a => a.control === "njPropertyPayments");
+  assert.match(cash?.paymentDetail ?? "", /2024 tax \$4,000, 2025 tax \$4,250, base \$4,000/);
+  const confirmed = read(before.edit("annualPropertyBill", "4500"));
+  assert.equal(confirmed.total, before.total);
+  assert.ok(!confirmed.answers.some(a => a.billKind));
+  replay(s, "njPropertyPayments", 1987.5);
+});
+
+test("NJ · the prior return supplies cents even when the current deduction is capped", () => {
+  // The prior benefit is $16,000 + $885.16 − $16,100 = $785.16.
+  const s = household("NJ", 35, 49000, 16000);
+  s.filingUnit.adults[0].annualHealthPremium = 0;
+  const before = read(s);
+  assert.equal(before.total.toFixed(2), "23822.63");
+  assert.equal(before.find("njWorksheetH")?.value, 16000);
+  assert.equal(before.find("njPropertyPayments")?.value, 1500);
+  const paid = read(before.edit("njPropertyPayments", "1500"));
+  assert.ok(!paid.answers.some(a => a.control === "njPropertyPayments"));
+  for (const r of [before, paid]) {
+    assert.equal(r.total, before.total);
+    assert.deepEqual(
+      r.answers.filter(a => a.control === "njTaxableRecovery").map(a => a.effective),
+      ["$785.16"],
+    );
+  }
+  const zero = read(paid.edit("njTaxableRecovery", "0"));
+  assert.equal(zero.total.toFixed(2), "23726.63");
+  assert.ok(!zero.answers.some(a => a.control === "njTaxableRecovery"));
+});
+
+test("NJ · zero estimated prior cash still names the blank part already in the bill", () => {
+  const s = household("NJ", 56, 29400, 4759);
+  assert.ok(s.homeOverrides);
+  s.homeOverrides.propertyReliefAlreadyIncluded = true;
+  Object.assign(s.filingUnit.adults[0], { annualHealthPremium: 1200, healthPremiumTreatment: "after-tax" });
+  const before = read(s);
+  assert.equal(before.find("njPropertyPayments")?.value, 0);
+  const embedded = "njEmbeddedRelief";
+  assert.deepEqual(
+    before.answers.filter(a => a.control === embedded).map(a => a.effective),
+    ["$0"],
+  );
+  const confirmed = read(before.edit(embedded, "0"));
+  assert.equal(confirmed.total, before.total);
+  assert.ok(!confirmed.answers.some(a => a.control === embedded));
+  // $2,380 restored to the levy at 1.75% saves $41.65, rounded to $42.
+  assert.equal(read(before.edit(embedded, "2380")).total, before.total - 42);
+});
+
+for (const joint of [false, true])
+  test(`MN · the ${joint ? "joint" : "single"} retirement limit accompanies only an estimated refund history`, () => {
+    const s = household("MN", 70, 160000, 4000, joint);
+    for (const a of s.filingUnit.adults) a.annualHealthPremium = 0;
+    s.filingUnit.adults[0].traditional401kAnnual = 20000;
+    const history = () => read(s).answers.filter(a => a.label === "Minnesota example’s M1PR history");
+    const entries = history();
+    assert.equal(entries.length, 1);
+    assert.equal(entries[0].control, "");
+    // $160,000 less $5,300 and $7,500 exceeds $142,490. With $15,000 it stays below.
+    assert.match(
+      entries[0].effective,
+      joint ? /\$45,000.*subtracts \$15,000.*limit \$15,000/ : /\$147,200.*subtracts \$7,500.*limit \$7,500/,
+    );
+    assert.ok(s.homeOverrides);
+    s.homeOverrides.mnHomesteadRefundReceived = { priorYearHouseholdIncome: 45000 };
+    assert.equal(history().length, 0);
+  });
+
 test("NJ · benefits can signal a possible prior claim before senior age", () => {
   const s = household("NJ", 64, 2700, 4345);
   const a = s.filingUnit.adults[0];

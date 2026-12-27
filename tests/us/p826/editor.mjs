@@ -32,6 +32,7 @@ async function homeEstimates(page, fits) {
   const overrides = () => JSON.parse(new URLSearchParams(new URL(page.url()).hash.slice(1)).get("draft")).homeOverrides;
   const bill = page.locator("#us-topic-annualPropertyBill");
   const relief = page.locator("#us-topic-relief");
+  const assumed = id => page.locator(`#us-assumed-list [data-control="us-topic-${id}"]`);
   const settled = () => page.locator("#us-results:not([data-busy]) #us-home-total:not(:empty)").waitFor();
   const tooltip = async (name, expected) => {
     await page.getByRole("button", { name, exact: true }).focus();
@@ -106,6 +107,9 @@ async function homeEstimates(page, fits) {
     assert.equal(await page.textContent("#us-home-total"), total);
     if (state === "US-KS") {
       const value = page.locator("#us-topic-homeValue");
+      const history = page.locator("#us-assumed-list li").filter({ hasText: "first appraisal" });
+      assert.equal(await history.count(), 1);
+      assert.match(await history.textContent(), /personal history can’t be entered.*\$533,333\.33.*\$6,933\.33/);
       assert.equal(await value.inputValue(), "673,600");
       assert.match(await page.textContent("#us-basis"), /673,600.*252,600/);
       await tooltip("About home value", /Kansas example.*252,600/);
@@ -116,12 +120,40 @@ async function homeEstimates(page, fits) {
       assert.match(answers, /Schedule 1 line 8z/);
       assert.match(answers, /Enter prior New Jersey property payments/);
       assert.doesNotMatch(answers, /Enter your property tax bill in New Jersey/);
+      assert.equal(await assumed("njTaxableRecovery").count(), 1);
+      assert.equal(await assumed("njPropertyPayments").count(), 1);
       const paid = page.locator("#us-topic-njPropertyPayments");
       await paid.fill("1500");
       await paid.blur();
     }
     await settled();
     assert.equal(await page.textContent("#us-home-total"), total);
+    await fits();
+  }
+  for (const [home, homeValue, grossAnnualWages, amount] of [
+    ["US-NJ", 265400, 40000, "$4,500"],
+    ["US-MN", 353800, 155290, "$4,000"],
+  ]) {
+    const adult = { ...draft.filingUnit.adults[0], age: 70, grossAnnualWages, annualHealthPremium: 0 };
+    if (home === "US-MN") adult.roth401kAnnual = 8000;
+    const filingUnit = { ...draft.filingUnit, adults: [adult] };
+    await page.goto("about:blank");
+    await page.goto(link({ ...draft, home, filingUnit, household: { homeValue }, homeOverrides: undefined }));
+    await settled();
+    assert.equal(await assumed("annualPropertyBill").count(), 1);
+    assert.equal(
+      await assumed("annualPropertyBill").getAttribute("aria-label"),
+      `Change Property tax bill ${amount} a year`,
+    );
+    if (home === "US-NJ") {
+      assert.match(await assumed("njPropertyPayments").getAttribute("aria-label"), /\$1,987\.5$/);
+      assert.match(await assumed("njWorksheetH").getAttribute("aria-label"), /\$4,000$/);
+      assert.match(await page.textContent("#us-assumed-list"), /base \$4,000.*earlier bills/);
+    } else {
+      const history = page.locator("#us-assumed-list li").filter({ hasText: "retirement contributions" });
+      assert.equal(await history.count(), 1);
+      assert.match(await history.textContent(), /prior return can’t be entered.*\$142,490.*limit \$7,500/);
+    }
     await fits();
   }
   for (const age of [35, 62]) {
@@ -146,11 +178,14 @@ async function homeEstimates(page, fits) {
     await paid.blur();
     await settled();
     assert.match(await page.textContent("#us-assumed-list"), /\$785\.16/);
+    assert.equal(await assumed("njPropertyPayments").count(), 0);
+    assert.match(await assumed("njTaxableRecovery").getAttribute("aria-label"), /\$785\.16$/);
     assert.equal(await page.textContent("#us-home-total"), "$23,823");
     const share = page.locator("#us-topic-njTaxableRecovery");
     await share.fill("785.16");
     await share.blur();
     await settled();
+    assert.equal(await assumed("njTaxableRecovery").count(), 0);
     assert.equal(await page.textContent("#us-home-total"), "$23,823");
     await fits();
   }

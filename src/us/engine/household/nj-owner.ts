@@ -46,7 +46,12 @@ export function resolveNjOwner(
   if (previous.incomeTax.status !== "complete") return;
   const { elections, federal, stateTaxes, estimatedStateLocalIncomeTaxPaid } = previous.incomeTax.value;
   const payment = unit.njPropertyPayments ?? cents(stateTaxes[0].returnLines.priorYearPropertyTaxRefund ?? 0);
-  const answers = previous.assumedAnswers?.filter(a => a.control === "njPropertyPayments") ?? [];
+  // A resolved zero closes the embedded-relief question on the calculation
+  // copy. Keep the assumption that led to it on the visitor's still-open bill.
+  const answers =
+    previous.assumedAnswers?.filter(
+      a => a.control === "njPropertyPayments" || (!payment && a.control === "njEmbeddedRelief"),
+    ) ?? [];
   const example = previous.inputs.seniorLaunchParcel;
   let share = 0;
   if (payment && !example && elections.federal !== "standard") {

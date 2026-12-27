@@ -37,6 +37,7 @@ declare module "../../contracts/stages.ts" {
   interface JurisdictionInputs {
     visitorDefaults?: ReadonlySet<string>;
     visitorPropertyIncome?: number;
+    mnRetirement?: { subtraction: number; cap: number };
     njPasWages?: number;
     // The forms can default a claim without a gap, including on a saved example.
     observedClaims?: Set<"538-S" | "538-H">;
@@ -373,6 +374,8 @@ export function visitorColumn(
         filingUnit.filingStatus === "married-filing-jointly" ? "retirement-joint" : "retirement-single",
         "USD/year",
       );
+      const subtraction = Math.round(Math.min(wages, contributions, cap));
+      inputs.mnRetirement = { subtraction, cap };
       const income =
         Math.round(
           decimalSum(
@@ -385,7 +388,7 @@ export function visitorColumn(
             ]),
           ),
         ) -
-        Math.round(Math.min(wages, contributions, cap)) -
+        subtraction -
         number(p, "senior-subtraction", "USD/year") -
         dependent;
       if (income >= number(refund.params, "income-maximum-exclusive", "USD/year"))

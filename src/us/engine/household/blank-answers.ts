@@ -110,7 +110,6 @@ export function nameBlanks(
   quantities: SharedHouseholdQuantities,
   result: Result,
   answers: AssumedAnswer[],
-  njPayment: number | undefined,
 ) {
   if (result.tax.status !== "complete" || result.incomeTax.status !== "complete") return;
   const { jurisdiction: state, inputs: j } = result;
@@ -239,11 +238,14 @@ export function nameBlanks(
       break;
     case "US-NJ": {
       const rule = base.status === "available" && base.programs.find(p => p.program === "nj-resident-base-v2");
-      if (u.njPropertyPayments === undefined) {
-        const paid =
-          stateTaxes[0].returnLines.priorYearPropertyTaxRefund ??
-          decimalSum(credit("nj-anchor-prior-year-proxy"), credit("nj-senior-property-programs"));
-        add({ control: "njPropertyPayments", text: "Prior property tax relief received", value: paid });
+      // resolveNjOwner copies the actual payment onto the calculation unit.
+      // Its disclosure distinguishes that copy from a visitor's entry.
+      if (u.njPropertyPayments === undefined || answers.some(a => a.control === "njPropertyPayments")) {
+        const paid = owner
+          ? u.njPropertyPayments
+          : decimalSum(credit("nj-anchor-prior-year-proxy"), credit("nj-senior-property-programs"));
+        if (paid !== undefined)
+          add({ control: "njPropertyPayments", text: "Prior property tax relief received", value: paid });
         // A benefit statement can put an owner on the prior-claim path
         // without confirming a disability. A senior parcel already supplies
         // its own history. There only an actual disability answer qualifies.
@@ -273,7 +275,8 @@ export function nameBlanks(
         );
       if (!owner && rent && u.njTaxableRental === undefined)
         add({ control: "njTaxableRental", text: "Your rental pays property tax", value: true });
-      if (u.njWorksheetH === undefined && njPayment !== undefined)
+      const njPayment = result.incomeTax.value.stateReturn.bases[0].returnLines.propertyTaxPaid;
+      if (owner && u.njWorksheetH === undefined && njPayment !== undefined)
         add({ control: "njWorksheetH", text: "Property tax eligible for the deduction", value: njPayment });
       break;
     }
