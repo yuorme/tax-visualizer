@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { productionYear } from "../../../scripts/us/test-fixtures/production-year.ts";
 import { readUsDraft } from "../../../src/ui/country/us-scenario.ts";
 import { parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
-import { loadYear } from "../../../src/us/data/load.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { profileScenario } from "../../../src/us/publication/check.ts";
 import { loadProfiles } from "../../../src/us/publication/load.ts";
@@ -11,8 +11,14 @@ import { viewSchema } from "../../../src/us/ui/topics/view.ts";
 import { wageHash, wholeDollarScenario } from "../../../src/us/ui/wages/draft.ts";
 import golden from "./golden.json" with { type: "json" };
 
-const year = loadYear(2026);
-const data = { ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === "US-NM") };
+let year: ReturnType<typeof productionYear>;
+let data: ReturnType<typeof productionYear>;
+
+test.beforeEach(() => {
+  year = productionYear(2026);
+  data = { ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === "US-NM") };
+});
+
 const profiles = loadProfiles(2026).profiles;
 const id = "nm-workers-compensation-assessment";
 const view = viewSchema.parse({});
