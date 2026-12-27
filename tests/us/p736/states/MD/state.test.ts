@@ -186,7 +186,7 @@ test("Maryland preserves the raw observations and requires each reviewed replace
     ] as const) {
       assert.ok(original);
       const entries = fixes.filter(f => f.view === view);
-      const grant = view === "statewide" && Number(sheet["default-local-refund"]) > 0;
+      const grant: boolean = view === "statewide" && Number(sheet["default-local-refund"]) > 0;
       const threshold = ["single-eitc", "mfj-eitc-two-children"].includes(sample.input.profile);
       assert.equal(entries.length, modeledAgreement(original) ? 0 : grant && threshold ? 2 : 1, `${id} ${view}`);
       for (const f of entries) {
