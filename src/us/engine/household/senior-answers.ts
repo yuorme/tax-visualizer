@@ -197,7 +197,10 @@ export function seniorAnswers(
     if (leave?.amount) unavailable("Paid leave · maximum employee share", dollars(leave.amount));
   }
   if (state === "US-MI") {
-    if (!j.miHomeHeating) unavailable("Michigan home heating claims", "No heating credit");
+    if (!j.miHomeHeating && incomeTax.status === "complete") {
+      const heating = incomeTax.value.stateTaxes[0].refundableCredits.find(c => c.programId === "mi-home-heating");
+      if (heating?.assumption) unavailable("Michigan home heating claims", heating.assumption);
+    }
     blank("miOtherReceipts", "Other Michigan household resources (USD)", "$0", "Retirement");
     blank("miAdditionalPremiums", "Additional Michigan medical premiums (USD)", "$0", "Retirement");
     adults.forEach((a, i) => {

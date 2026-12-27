@@ -223,6 +223,20 @@ cases["review: working-age Michigan renter sees the heating limit"] = async ({ p
   const section = page.locator('#us-assumed-list [data-state="Michigan"]');
   assert.match(await section.textContent(), /Home heating credit/);
   assert.match(await section.textContent(), /can’t ask/);
+  for (const home of ["US-MI", "US-WA"]) {
+    for (const grossAnnualWages of [145000, 10900]) {
+      const scenario = renter(
+        home,
+        single,
+        [adult(1, { age: 31, grossAnnualWages })],
+        {},
+        { monthlyQualifyingRent: 1137 },
+      );
+      await open(scenario, "Home", home === "US-MI" ? "US-WA" : "US-MI");
+      await assumptions(page);
+      assert.equal((await section.textContent()).includes("Home heating credit"), grossAnnualWages === 10900);
+    }
+  }
 };
 
 cases["review: a shared link leaves only the second child unanswered"] = async ({ page, open }) => {

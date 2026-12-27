@@ -1020,6 +1020,53 @@ test("Minnesota names the maximum employee share at home and away until withhold
   }
 });
 
+test("Michigan heating follows both 2026 resource tables at home and away", () => {
+  // MI-1040CR-7 lines 35–45, estimated 2026 Tables A/B. Zero premiums, so resources = wages.
+  // At A−1, 3.5% rounds to $614/$1,052, leaving $1 of $615/$1,053. At A+1 only B pays.
+  // At B, 11% rounds to $2,112/$3,573. Of the $4,005 cap, $1,893/$432 remains,
+  // paying $795/$181 after rounding at 70% then 60%. At B+1 neither method pays.
+  for (const home of ["US-MI", "US-WA"] as const) {
+    for (const [kids, standard, alternative] of [
+      [0, 17557, 19201],
+      [2, 30071, 32479],
+    ] as const) {
+      for (const pay of [standard - 1, standard + 1, alternative - 1, alternative, alternative + 1, 145000]) {
+        const s = renter(31, pay, kids);
+        s.home = home;
+        s.household.monthlyQualifyingRent = 1137;
+        const heating = () => reviewedColumn(s, "US-MI").answers.some(a => /home heating/.test(a.label));
+        assert.equal(heating(), pay <= alternative, `${home} · ${kids} children · $${pay}`);
+        if (pay === alternative) {
+          s.filingUnit.miOtherReceipts = 1;
+          assert.equal(heating(), false);
+        }
+      }
+    }
+    // One adult plus one special exemption. $21,000 is above $19,201 but below $25,837.
+    const special = renter(31, 21000);
+    special.home = home;
+    special.filingUnit.adults[0].miSpecialExemption = true;
+    assert.ok(reviewedColumn(special, "US-MI").answers.some(a => /home heating/.test(a.label)));
+    // Four exemptions reverse the order. $36,000 exceeds B ($35,348), but A
+    // still pays round(($1,272 − $1,260) × 60%) = $7 for separately billed heat.
+    const joint = renter(31, 36000, 2, true);
+    joint.home = home;
+    assert.ok(reviewedColumn(joint, "US-MI").answers.some(a => /home heating/.test(a.label)));
+    const s = renter(31, 10900);
+    s.home = home;
+    s.household.monthlyQualifyingRent = 1137;
+    const before = reviewedColumn(s, "US-MI");
+    assert.ok(before.answers.some(a => /home heating/.test(a.label)));
+    if (home === "US-MI") {
+      s.homeOverrides = { year: s.year, home, miHomeHeating: { billing: "included-in-rent", exemptions: 1 } };
+      const after = reviewedColumn(s);
+      // $615 − round($381.50) = $233, half rounds to $117, then 60% rounds to $70.
+      assert.equal((Number(before.total) - Number(after.total)).toFixed(2), "70.00");
+      assert.ok(!after.answers.some(a => /home heating/.test(a.label)));
+    }
+  }
+});
+
 test("Michigan heating claims are a limit even for a working-age renter", () => {
   const s = renter(35, 12500);
   s.home = "US-MI";
