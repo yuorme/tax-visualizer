@@ -301,8 +301,15 @@ function stateAnswers(
     const { label, value, where } = assumedAnswer(answer, state, joint, scenario.home);
     // Keep separate links even when both adults have the same answer.
     // Some boxes only appear once the bill they go with has been entered.
-    const prerequisite = answer.control === "njTaxableRecovery" ? "payments" : "bill";
-    answers.push({ id, label, value, where: where ?? (names.has(id) ? undefined : prerequisite) });
+    if (answer.control === "njTaxableRecovery") {
+      answers.push({
+        id,
+        where: names.has(id) ? undefined : "payments",
+        label: "Schedule 1 line 8z",
+        value: `${value} of last year’s payment is taxed`,
+        note: "Change this if you itemized last year and deducting the property tax reduced your federal tax.",
+      });
+    } else answers.push({ id, label, value, where: where ?? (names.has(id) ? undefined : "bill") });
   }
   if (column.ohioHistory)
     answers.push({
@@ -346,7 +353,7 @@ export function showAssumed(
   function group(parent: HTMLElement, answers: Assumed[]) {
     if (!answers.length) return;
     const rows = element("ul");
-    for (const { id, label, value, note } of answers) {
+    for (const { id, label, value, note, where } of answers) {
       const row = element("li");
       const line = onPage(id) ? link("", () => go(id)) : element("div");
       if (id) line.dataset.control = id;
@@ -354,6 +361,8 @@ export function showAssumed(
       line.append(element("span", label), " ", element("b", value));
       row.append(line);
       if (note) row.append(element("small", note));
+      if (where === "payments")
+        row.append(link("Enter prior New Jersey property payments first", () => go("us-topic-njPropertyPayments")));
       rows.append(row);
     }
     parent.append(rows);
@@ -422,7 +431,6 @@ export function showAssumed(
       column.assumedAnswers.find(a => a.control === "relief" && !a.reliefChoice);
     const why = [
       grossBill ? grossBill.note : false,
-      reasons.has("payments") && "Enter prior New Jersey property payments to change the federally taxable amount.",
       reasons.has("bill") && `Enter your property tax bill in ${name} to change the answers about that bill.`,
       reasons.has("home") && `Change “home only” answers with ${name} as your home state.`,
       reasons.has("nowhere") && "This page can’t ask about some of these yet.",

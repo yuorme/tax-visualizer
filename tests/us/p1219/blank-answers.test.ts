@@ -215,12 +215,13 @@ test("NJ · a scaled bill, the deduction and the earlier payment have distinct a
   replay(s, "njPropertyPayments", 1987.5);
 });
 
-test("NJ · the prior return supplies cents even when the current deduction is capped", () => {
-  // The prior benefit is $16,000 + $885.16 − $16,100 = $785.16.
+test("NJ · a blank taxable share is zero with either a typical or an entered payment", () => {
+  // p1259, Repeating the displayed payment and bill. $4,119.63 + $16,000
+  // + $3,607 federal. Entering $785.16 as taxable raises federal tax by $96.
   const s = household("NJ", 35, 49000, 16000);
   s.filingUnit.adults[0].annualHealthPremium = 0;
   const before = read(s);
-  assert.equal(before.total.toFixed(2), "23822.63");
+  assert.equal(before.total.toFixed(2), "23726.63");
   assert.equal(before.find("njWorksheetH")?.value, 16000);
   assert.equal(before.find("njPropertyPayments")?.value, 1500);
   const paid = read(before.edit("njPropertyPayments", "1500"));
@@ -229,12 +230,15 @@ test("NJ · the prior return supplies cents even when the current deduction is c
     assert.equal(r.total, before.total);
     assert.deepEqual(
       r.answers.filter(a => a.control === "njTaxableRecovery").map(a => a.effective),
-      ["$785.16"],
+      ["$0"],
     );
   }
   const zero = read(paid.edit("njTaxableRecovery", "0"));
   assert.equal(zero.total.toFixed(2), "23726.63");
   assert.ok(!zero.answers.some(a => a.control === "njTaxableRecovery"));
+  const entered = read(paid.edit("njTaxableRecovery", "785.16"));
+  assert.equal(entered.total.toFixed(2), "23822.63");
+  assert.ok(!entered.answers.some(a => a.control === "njTaxableRecovery"));
 });
 
 test("NJ · zero estimated prior cash still names the blank part already in the bill", () => {

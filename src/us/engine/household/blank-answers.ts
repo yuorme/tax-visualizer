@@ -238,7 +238,7 @@ export function nameBlanks(
       break;
     case "US-NJ": {
       const rule = base.status === "available" && base.programs.find(p => p.program === "nj-resident-base-v2");
-      // resolveNjOwner copies the actual payment onto the calculation unit.
+      // resolveNjPayments copies the actual payment onto the calculation unit.
       // Its disclosure distinguishes that copy from a visitor's entry.
       if (u.njPropertyPayments === undefined || answers.some(a => a.control === "njPropertyPayments")) {
         const paid = owner

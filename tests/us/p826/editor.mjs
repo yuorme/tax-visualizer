@@ -1,7 +1,7 @@
 // Standalone offline browser check after npm run build.
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
-import { card, more } from "../../e2e/helpers/finish-edits.mjs";
+import { assumptions, card, more } from "../../e2e/helpers/finish-edits.mjs";
 
 const file = new URL("../../../dist/index.html", import.meta.url).href;
 
@@ -33,6 +33,13 @@ async function homeEstimates(page, fits) {
   const bill = page.locator("#us-topic-annualPropertyBill");
   const relief = page.locator("#us-topic-relief");
   const assumed = id => page.locator(`#us-assumed-list [data-control="us-topic-${id}"]`);
+  const checkRecovery = async (expected, needsPayment = false) => {
+    const list = await page.textContent("#us-assumed-list");
+    assert.equal(await assumed("njTaxableRecovery").count(), expected);
+    for (const text of ["Schedule 1 line 8z", "$0 of last year’s payment is taxed", "itemized last year"])
+      assert.equal(list.split(text).length - 1, expected, text);
+    assert.equal(list.split("Enter prior New Jersey property payments").length - 1, Number(needsPayment));
+  };
   const settled = () => page.locator("#us-results:not([data-busy]) #us-home-total:not(:empty)").waitFor();
   const tooltip = async (name, expected) => {
     await page.getByRole("button", { name, exact: true }).focus();
@@ -90,7 +97,7 @@ async function homeEstimates(page, fits) {
   };
   for (const [state, age, wages, charge, total] of [
     ["US-KS", 70, 20000, 8000, "$10,705"],
-    ["US-NJ", 62, 40000, 20000, "$25,466"],
+    ["US-NJ", 62, 40000, 20000, "$25,286"],
   ]) {
     const scenario = {
       ...draft,
@@ -118,11 +125,16 @@ async function homeEstimates(page, fits) {
     } else {
       const answers = await page.textContent("#us-assumed-list");
       assert.match(answers, /Schedule 1 line 8z/);
+      assert.match(answers, /\$0 of last year’s payment is taxed/);
+      assert.match(answers, /itemized last year.*property tax reduced your federal tax/);
       assert.match(answers, /Enter prior New Jersey property payments/);
       assert.doesNotMatch(answers, /Enter your property tax bill in New Jersey/);
-      assert.equal(await assumed("njTaxableRecovery").count(), 1);
+      await checkRecovery(1, true);
       assert.equal(await assumed("njPropertyPayments").count(), 1);
       const paid = page.locator("#us-topic-njPropertyPayments");
+      await assumptions(page);
+      await page.getByRole("button", { name: "Enter prior New Jersey property payments first" }).click();
+      assert.ok(await paid.evaluate(el => el === document.activeElement));
       await paid.fill("1500");
       await paid.blur();
     }
@@ -146,6 +158,7 @@ async function homeEstimates(page, fits) {
       `Change Property tax bill ${amount} a year`,
     );
     if (home === "US-NJ") {
+      await checkRecovery(1, true);
       assert.match(await assumed("njPropertyPayments").getAttribute("aria-label"), /\$1,987\.5$/);
       assert.match(await assumed("njWorksheetH").getAttribute("aria-label"), /\$4,000$/);
       assert.match(await page.textContent("#us-assumed-list"), /base \$4,000.*earlier bills/);
@@ -164,10 +177,10 @@ async function homeEstimates(page, fits) {
     await page.goto(link({ ...draft, home, filingUnit, household: { homeValue: 2496895 }, homeOverrides: undefined }));
     await settled();
     assert.equal(await bill.inputValue(), "40,015");
-    assert.match(await page.textContent("#us-assumed-list"), /\$999\.84/);
-    assert.equal(await page.textContent("#us-home-total"), "$45,092");
+    assert.match(await page.textContent("#us-assumed-list"), /\$0 of last year’s payment is taxed/);
+    assert.equal(await page.textContent("#us-home-total"), "$44,997");
     await enter("40015");
-    assert.equal(await page.textContent("#us-home-total"), "$45,093");
+    assert.equal(await page.textContent("#us-home-total"), "$44,998");
     await page.goto("about:blank");
     await page.goto(
       link({ ...draft, home, filingUnit, homeOverrides: { home, year: 2026, annualPropertyBill: 16000 } }),
@@ -177,15 +190,25 @@ async function homeEstimates(page, fits) {
     await paid.fill("1500");
     await paid.blur();
     await settled();
-    assert.match(await page.textContent("#us-assumed-list"), /\$785\.16/);
     assert.equal(await assumed("njPropertyPayments").count(), 0);
-    assert.match(await assumed("njTaxableRecovery").getAttribute("aria-label"), /\$785\.16$/);
-    assert.equal(await page.textContent("#us-home-total"), "$23,823");
+    await checkRecovery(1);
+    await assumptions(page);
+    const change = page.locator('#us-assumed-list button[data-control="us-topic-njTaxableRecovery"]');
+    assert.match(await change.textContent(), /\$0 of last year’s payment is taxed/);
+    assert.equal(await page.textContent("#us-home-total"), "$23,727");
+    await change.click();
     const share = page.locator("#us-topic-njTaxableRecovery");
+    assert.ok(await share.evaluate(el => el === document.activeElement));
+    await share.fill("0");
+    await share.blur();
+    await settled();
+    assert.equal(await page.textContent("#us-home-total"), "$23,727");
+    assert.equal(await change.count(), 0);
+    await checkRecovery(0);
     await share.fill("785.16");
     await share.blur();
     await settled();
-    assert.equal(await assumed("njTaxableRecovery").count(), 0);
+    await checkRecovery(0);
     assert.equal(await page.textContent("#us-home-total"), "$23,823");
     await fits();
   }

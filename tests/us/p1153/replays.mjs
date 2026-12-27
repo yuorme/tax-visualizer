@@ -101,6 +101,10 @@ function tools(page) {
     await page.goto("about:blank");
     await page.goto(url);
     await settled();
+    const controls = await page
+      .locator("#us-assumed-list [data-control]")
+      .evaluateAll(rows => rows.map(row => row.dataset.control));
+    assert.deepEqual(controls, [...new Set(controls)], "Each assumed answer has one entry");
     await openCard(page, selected);
   };
   return {

@@ -2191,7 +2191,7 @@ export function fieldsFor(
           v => {
             if (unit.njPropertyPayments === payments) setOptional(unit, "njTaxableRecovery", v);
           },
-          "Enter the part taxable on Schedule 1 line 8z under IRS Publication 525, even if you moved. Enter zero for a prior standard deduction or no prior tax benefit. The senior example assumes no earlier federal tax benefit. For other owners we estimate it using this return’s deductions and SALT limit.",
+          "Enter the part taxable on Schedule 1 line 8z under IRS Publication 525, even if you moved. A blank means $0. Change it if you itemized last year and deducting the property tax reduced your federal tax.",
         );
       if (s.tenure === "renter")
         choice(
