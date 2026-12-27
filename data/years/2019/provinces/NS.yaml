@@ -44,7 +44,9 @@ credits:
     params: {base: 255, child: 60, rate: 0.05, threshold: 30000}
 # Historical relief: docs/verification/310-history/NS.md. Not indexed except published annual limits.
 # estimated marks prior-year/assessment proxies and ordinary full-year claimant assumptions.
-# 2019 AO10 order floors are reconstructed from its formula; conflicting low bills remain incomplete.
+# 2019/20 AO10 s.6.1: owner chose half-up on 2026-12-27 (#1066). Estimated because ties are unspecified.
+# 1% of equal-band midpoints gives 235/265/295/325. Use rounded floors in both award paths.
+# Printed Table T (230/260/290/320) is preserved in docs/verification/1066-halifax.md.
 propertyRelief:
   - program: halifax-low-income-property-exemption
     name: Halifax property tax exemption (2019/20)
@@ -60,19 +62,19 @@ propertyRelief:
             orderFloor: 110
           - through: 25000
             share: 0.8
-            tableFloor: 230
+            tableFloor: 240
             orderFloor: 240
           - through: 28000
             share: 0.6
-            tableFloor: 260
+            tableFloor: 270
             orderFloor: 270
           - through: 31000
             share: 0.4
-            tableFloor: 290
+            tableFloor: 300
             orderFloor: 300
           - through: 34000
             share: 0.2
-            tableFloor: 320
+            tableFloor: 330
             orderFloor: 330
         taxBands:
           - through: 1800
@@ -166,6 +168,8 @@ sources:
     url: https://www150.statcan.gc.ca/n1/pub/53-223-x/53-223-x2009000-eng.pdf
 
 # Historical driving defaults use a common survey baseline; see cited sources.
+  - label: "Halifax Administrative Order 10, sections 4.2(c) and 6.1, minimum payable"
+    url: https://cdn.halifax.ca/sites/default/files/documents/city-hall/legislation-by-laws/AO-10.pdf
   - label: "Property relief: Affordable Access Program – Information Guide 1"
     url: https://www.halifax.ca/sites/default/files/documents/about-halifax/Affordable%20Access%20Information%20Guide_0.pdf
   - label: "Property relief: 1"
