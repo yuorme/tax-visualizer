@@ -192,7 +192,12 @@ export function seniorAnswers(
     if (proxy)
       local("miHomesteadTaxableValueExcludingFarmland", "Michigan homestead taxable value (USD)", proxy.effective);
   }
+  if (state === "US-MN" && j.mnPaidLeaveWithheld === undefined) {
+    const leave = result.tax.lines.find(line => line.id === "mn-paid-leave");
+    if (leave?.amount) unavailable("Paid leave · maximum employee share", dollars(leave.amount));
+  }
   if (state === "US-MI") {
+    if (!j.miHomeHeating) unavailable("Michigan home heating claims", "No heating credit");
     blank("miOtherReceipts", "Other Michigan household resources (USD)", "$0", "Retirement");
     blank("miAdditionalPremiums", "Additional Michigan medical premiums (USD)", "$0", "Retirement");
     adults.forEach((a, i) => {
@@ -541,7 +546,6 @@ export function seniorAnswers(
         if (a.miSpecialExemption === undefined && !a.legallyBlind)
           add(`miSpecialExemption-${i + 1}`, `Earner ${i + 1} Michigan disability exemption`, "No", "Retirement");
       });
-      if (!j.miHomeHeating) unavailable("Michigan home heating claims", "No heating credit");
       break;
     }
     case "US-OH":

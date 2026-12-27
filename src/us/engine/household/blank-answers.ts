@@ -11,6 +11,7 @@ import { roundProduct } from "../state/federal-deduction/rounding.ts";
 import { kansasPropertyPayment } from "../state/ks/property.ts";
 import { riLandEquivalent } from "../state/northeast.ts";
 import { decimalSum } from "../wage-arithmetic.ts";
+import { ordinaryDependent } from "./dependent-answers.ts";
 import { type AssumedAnswer, disclosure, dollars } from "./senior-answers.ts";
 
 // Shared links can contain facts the form can't edit. Only describe missing answers.
@@ -37,24 +38,41 @@ export function familyLimits(unit: FilingUnit, states: UsScenario["home"][]) {
     lines.push("Massachusetts assumes you pay over half the home upkeep");
   if (care?.persons.some(p => p.residenceTestMet === undefined))
     lines.push("Care eligibility follows months at home, counting newborns from birth");
-  if (dependents.length && dependents.every(d => d.providedOverHalfOwnSupport === undefined))
-    lines.push("You provide most of each dependent’s support");
-  if (states.includes("US-OR") && care && dependents.some(d => d.orWfhdcHouseholdMember === undefined))
-    lines.push("Oregon includes children living with you in your care household");
-  if (states.includes("US-OH") && dependents.some(d => d.ohDependentExemption === undefined && section24Dependent(d)))
-    lines.push("Ohio allows a dependent exemption for children qualifying for federal dependent credits");
+  for (const [i, d] of dependents.entries()) {
+    const child = (answer: string) => lines.push(`Child ${i + 1} · ${answer}`);
+    if (d.providedOverHalfOwnSupport === undefined) child("You provide most of their support");
+    if (states.includes("US-OR") && care && d.orWfhdcHouseholdMember === undefined) {
+      const row = care.persons.find(p => p.personId === d.id);
+      const resident = row?.residenceTestMet ?? ordinaryDependent(d).resident;
+      const included =
+        resident &&
+        (d.relationship === "child" || d.relationship === "stepchild") &&
+        section24Dependent(d) &&
+        unit.maForm1?.people?.[d.id]?.dependency !== "signed-release";
+      child(
+        included
+          ? "Oregon includes this child in the care household"
+          : "Oregon uses residence and custody for care household membership",
+      );
+    }
+    if (states.includes("US-OH") && d.ohDependentExemption === undefined && section24Dependent(d))
+      child("Ohio allows a dependent exemption based on federal credits");
+    if (states.includes("US-MI") && d.permanentlyDisabled && d.miDisabilityExemptionClaimed === undefined)
+      child("Michigan assumes no separate child disability exemption");
+    if (states.includes("US-IN") && section24Dependent(d) && d.inLegalGuardianship === undefined)
+      child("Indiana assumes no legal guardianship");
+  }
+  if (states.includes("US-NY") && care?.persons.length && !unit.nyCareWorksheet)
+    lines.push("New York uses listed recipients and expenses for the care credit");
+  if (states.includes("US-PA") && care?.persons.length && !unit.paScheduleDC)
+    lines.push("Pennsylvania bases its care credit on your federal care claim");
   if (states.includes("US-CA") && care && care.caServiceLocation === undefined)
     lines.push("You paid for care in California");
-  if (
-    states.includes("US-MI") &&
-    dependents.some(d => d.permanentlyDisabled && d.miDisabilityExemptionClaimed === undefined)
-  )
-    lines.push("Michigan assumes no separate child disability exemption");
-  if (
-    states.includes("US-IA") &&
-    adults.some(a => a.annualQualifyingPension && a.iaDisabledForPensionExclusion === undefined)
-  )
-    lines.push("Iowa assumes no disability exclusion for pensions");
+  if (states.includes("US-IA"))
+    adults.forEach((a, i) => {
+      if (a.annualQualifyingPension && a.iaDisabledForPensionExclusion === undefined)
+        lines.push(`${i ? "Your spouse" : "You"} · Iowa assumes no disability exclusion for pensions`);
+    });
   return lines;
 }
 

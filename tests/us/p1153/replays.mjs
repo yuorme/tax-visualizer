@@ -191,6 +191,66 @@ function tools(page) {
 
 const cases = {};
 
+cases["review: Minnesota paid leave follows the column and respects entered withholding"] = async ({ page, open }) => {
+  const s = renter(
+    "US-MN",
+    head,
+    [adult(1, { age: 39, grossAnnualWages: 52000 })],
+    {
+      dependents: [child(7)],
+      dependentCare: { persons: [{ personId: "dependent-1", ageAtCare: 7, netExpenses: 4600 }] },
+    },
+    { monthlyQualifyingRent: 1310 },
+  );
+  const section = page.locator('#us-assumed-list [data-state="Minnesota"]');
+  for (const home of ["US-KY", "US-MN"]) {
+    await open({ ...s, home }, "Home", home === "US-KY" ? "US-MN" : "US-KY");
+    await assumptions(page);
+    assert.match(await section.textContent(), /paid leave.*maximum employee share.*\$228\.8/i);
+    assert.match(await section.textContent(), /can’t ask/);
+  }
+  for (const mnPaidLeaveWithheld of [0, 228.8]) {
+    await open({ ...s, homeOverrides: { year: 2026, home: s.home, mnPaidLeaveWithheld } }, "Home", "US-KY");
+    await assumptions(page);
+    assert.doesNotMatch(await section.textContent(), /paid leave/i);
+  }
+};
+
+cases["review: working-age Michigan renter sees the heating limit"] = async ({ page, open }) => {
+  const s = renter("US-MI", single, [adult(1, { grossAnnualWages: 12500 })], {}, { monthlyQualifyingRent: 850 });
+  await open(s, "Home", "US-KY");
+  await assumptions(page);
+  const section = page.locator('#us-assumed-list [data-state="Michigan"]');
+  assert.match(await section.textContent(), /Home heating credit/);
+  assert.match(await section.textContent(), /can’t ask/);
+};
+
+cases["review: a shared link leaves only the second child unanswered"] = async ({ page, open }) => {
+  const dependents = [
+    child(4, { orWfhdcHouseholdMember: false, ohDependentExemption: false, providedOverHalfOwnSupport: false }),
+    child(7, { id: "dependent-2" }),
+  ];
+  const s = renter(
+    "US-OR",
+    joint,
+    [adult(1, { age: 38, grossAnnualWages: 45700 }), adult(2, { age: 36, grossAnnualWages: 29200 })],
+    {
+      dependents,
+      dependentCare: { persons: dependents.map(d => ({ personId: d.id, ageAtCare: d.age, netExpenses: 4600 })) },
+    },
+    { monthlyQualifyingRent: 1310 },
+  );
+  await open(s, "Home", "US-OH");
+  await assumptions(page);
+  const limits = await page.locator("#us-assumed-list .us-limits li div:not(:has(div))").allTextContents();
+  for (const entry of ["support", "care household", "dependent exemption"]) {
+    const matching = limits.filter(line => line.includes(entry));
+    assert.equal(matching.length, 1);
+    assert.match(matching[0], /^Child 2 · /);
+    assert.doesNotMatch(matching[0], /Child 1/);
+  }
+};
+
 cases["review: long comparison groups family facts and names each link once"] = async ({ page, open }) => {
   const dependents = [3, 8].map((age, i) => child(age, { id: "dependent-" + (i + 1) }));
   const s = renter(

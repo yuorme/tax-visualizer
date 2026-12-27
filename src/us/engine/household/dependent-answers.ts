@@ -40,11 +40,13 @@ export function ordinaryDependent(d: Facts) {
   const support = d.providedOverHalfOwnSupport
     ? "They provide most of their own support"
     : "You provide most of their support";
+  const residence = `${relationships[d.relationship]} ${member ? `living at home ${since}` : "living elsewhere"}, unmarried and not claimed by anyone else`;
   return {
+    residence,
     resident,
     member,
     automatic: Number.isSafeInteger(d.age) && d.age >= 0 && resident && !d.permanentlyDisabled,
-    description: `${relationships[d.relationship]} ${member ? `living at home ${since}` : "living elsewhere"}, unmarried and not claimed by anyone else. ${support}`,
+    description: `${residence}. ${support}`,
   };
 }
 

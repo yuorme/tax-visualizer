@@ -559,7 +559,13 @@ export function showAssumed(
     if (answers.length) {
       const id = `us-dependent-income-${n}`;
       const income = assumption.relative && onPage(id);
-      list.append(element("p", assumption.description + (income ? "" : assumption.relative), "us-note"));
+      list.append(
+        element(
+          "p",
+          (assumption.withoutSupport ?? assumption.description) + (income ? "" : assumption.relative),
+          "us-note",
+        ),
+      );
       if (income) answers.push({ id, label: `Dependent ${n} · gross income`, value: `Below ${incomeLimit}` });
     }
     return answers;
