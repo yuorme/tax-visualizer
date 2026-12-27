@@ -77,7 +77,7 @@ test("Maryland explains the estimate for pensions and wages", () => {
 });
 
 const countyNote =
-  "We average county tax after credits by population. Only Montgomery County’s share includes its estimated Working Families Income Supplement.";
+  "We average county tax after credits by population. For Montgomery County’s share, we estimate the Working Families Income Supplement using federal earned income credit rules, including otherwise eligible ITIN filers.";
 const localNote =
   "We estimate local tax from your Maryland taxable income and local credits, weighted by where Maryland residents live.";
 

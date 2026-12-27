@@ -19,3 +19,17 @@ p1184-md-budget:
   vintage: "FY2027"
   retrievedOn: 2026-12-27
   publicationStatus: final
+p1184-md-sunset:
+  label: Bill 14-21, §§1–2, temporary expansion of supplement eligibility
+  publisher: Montgomery County Council
+  url: https://apps.montgomerycountymd.gov/ccllims/DownloadFilePage?FileName=2705_1_15545_Bill_14-21E_Signed_20210625.pdf
+  vintage: "2021"
+  retrievedOn: 2026-12-27
+  publicationStatus: final
+p1184-md-itin:
+  label: FY27 Working Families Income Supplement staff report, federal eligibility and ITIN filers, pp. 4–5
+  publisher: Montgomery County Council
+  url: https://montgomerycountymd.granicus.com/MetaViewer.php?clip_id=18791&meta_id=222619&view_id=169
+  vintage: "FY2027"
+  retrievedOn: 2026-12-27
+  publicationStatus: final

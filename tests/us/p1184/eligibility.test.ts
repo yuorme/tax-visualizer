@@ -1,0 +1,60 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { complete, household, near, year } from "../p414-midwest/production.ts";
+import golden from "./eligibility.json" with { type: "json" };
+
+const md = { ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === "US-MD") };
+const wages = [golden.wages];
+const grant = "montgomery-working-families-income-supplement";
+
+// Actual age on December 31. Pub. 596 counts a January 1 birthday for the lower age test.
+for (const eligibleSsn of [true, false]) {
+  for (const [age, januaryFirstBirthday, qualifies] of [
+    [23, false, false],
+    [24, false, false],
+    [24, true, true],
+    [25, false, true],
+    [25, true, true],
+  ] as const) {
+    test(`Montgomery, age ${age}, January 1 ${januaryFirstBirthday}, SSN ${eligibleSsn}`, () => {
+      const expected = !qualifies ? golden.ineligible : eligibleSsn ? golden.ordinary : golden.itin;
+      for (const named of [false, true]) {
+        const s = household("US-MD", {
+          wages,
+          adultAge: age,
+          entries: { monthlyQualifyingRent: 0 },
+          overrides: named ? { marylandLocality: "montgomery" } : {},
+        });
+        Object.assign(s.filingUnit.adults[0], { januaryFirstBirthday, eligibleSsn });
+        const r = complete(s, md);
+        assert.equal(r.income.federal.earnedIncomeCredit, qualifies && eligibleSsn ? golden.refund : 0);
+        assert.equal(r.credit("md-eitc-reconciliation:refundable"), golden.refund);
+        assert.equal(Number(r.bar.tax.netYearlyTax?.toFixed(2)), named ? expected.named : expected.average);
+        near(r.tax(grant) ?? 0, -expected.county * (named ? 1 : 1074582 / 6265347), "grant");
+        if (!named) {
+          if (!qualifies) assert.equal(r.tax(grant), undefined);
+          const note = r.bar.tax.lines.find(l => l.id === "county-income")?.assumption;
+          assert.match(note ?? "", /federal earned income credit.*ITIN/i);
+        }
+      }
+    });
+  }
+}
+
+for (const { county, city, paid, annual } of golden.entries) {
+  test(`Refund-only Maryland return with county ${county} and city ${city}`, () => {
+    const s = household("US-MD", {
+      wages,
+      entries: { monthlyQualifyingRent: 0 },
+      overrides: { countyEffectivePercentOfGross: county, cityEffectivePercentOfGross: city },
+    });
+    const r = complete(s, md);
+    assert.equal(r.tax("county-income"), (county ?? 0) * 90);
+    assert.equal(r.tax("city-income"), (city ?? 0) * 90);
+    assert.equal(r.income.estimatedStateLocalIncomeTaxPaid.value, paid);
+    assert.equal(r.credit("md-eitc-reconciliation:refundable"), golden.refund);
+    assert.equal(Number(r.bar.tax.netYearlyTax?.toFixed(2)), annual);
+    if (county === undefined) near(r.tax(grant), (-372 * 1074582) / 6265347, "city preserves grant");
+    else assert.equal(r.tax(grant), undefined);
+  });
+}

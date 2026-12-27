@@ -1,0 +1,15 @@
+{
+  "wages": 9000,
+  "refund": 664,
+  "ineligible": { "county": 0, "average": 24.5, "named": 24.5 },
+  "ordinary": { "county": 372, "average": -703.3, "named": -1011.5 },
+  "itin": { "county": 372, "average": -39.3, "named": -347.5 },
+  "entries": [
+    { "county": 1, "paid": 90, "annual": -549.5 },
+    { "county": 0, "paid": 0, "annual": -639.5 },
+    { "city": 1, "paid": 90, "annual": -613.3 },
+    { "city": 0, "paid": 0, "annual": -703.3 },
+    { "county": 1, "city": 2, "paid": 270, "annual": -369.5 },
+    { "county": 0, "city": 1, "paid": 90, "annual": -549.5 }
+  ]
+}

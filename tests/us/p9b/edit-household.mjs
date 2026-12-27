@@ -362,7 +362,7 @@ async function oregonLocalRow(page, open, fits) {
 async function householdLocalRows(page, open, fits) {
   const mdNotes = {
     county:
-      "We average county tax after credits by population. Only Montgomery County’s share includes its estimated Working Families Income Supplement.",
+      "We average county tax after credits by population. For Montgomery County’s share, we estimate the Working Families Income Supplement using federal earned income credit rules, including otherwise eligible ITIN filers.",
     city: "We estimate local tax from your Maryland taxable income and local credits, weighted by where Maryland residents live.",
   };
   const worker = { ...owner.filingUnit.adults[0], age: 35, grossAnnualWages: 30000, annualHealthPremium: 0 };
