@@ -72,6 +72,10 @@ test("OR line 14 uses half a year for a claimed relative, independently of the f
   assert.equal(price(s).credit(or), g.OR.two);
   d.relationship = "child";
   d.otherDependentCreditEligible = false;
+  const pending = run(s).results[0].tax;
+  assert.equal(pending.status, "incomplete");
+  assert.ok(pending.gaps.some(g => g.reason.includes("orWfhdcHouseholdMember")));
+  d.orWfhdcHouseholdMember = false;
   assert.equal(price(s).credit(or), g.OR.two);
 });
 test("OR and MA do not invent beneficiaries for an exclusion", () => {
@@ -83,6 +87,10 @@ test("OR and MA do not invent beneficiaries for an exclusion", () => {
   s.filingUnit.dependents[0].otherDependentCreditEligible = false;
   s.filingUnit.dependents.push(child(5));
   s.filingUnit.dependentCare?.persons.push({ personId: "child-5", ageAtCare: 5, netExpenses: 1000 });
+  const pending = run(s, "US-OR").results.find(r => r.jurisdiction === "US-OR")?.tax;
+  assert.equal(pending?.status, "incomplete");
+  assert.ok(pending.gaps.some(g => g.reason.includes("orWfhdcHouseholdMember")));
+  s.filingUnit.dependents[0].orWfhdcHouseholdMember = false;
   const x = price(s, "US-OR");
   assert.ok(x.has(/care account allocation/));
   assert.equal(x.credit(or), g.OR.reimbursed);
