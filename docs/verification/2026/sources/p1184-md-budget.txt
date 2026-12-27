@@ -1,0 +1,19 @@
+Montgomery County Working Families Income Supplement
+Selected provisions and budget figures checked 2026-12-27. Hashes from
+fetch-source in scratch. The budget page uses a form omitted by the extractor.
+
+Montgomery County Code §20-79(a)–(b), Amount of Supplement
+https://codelibrary.amlegal.com/codes/montgomerycounty/latest/montgomeryco_md/0-0-0-129735
+Base is any refund the recipient receives from the State earned income credit program.
+The annual budget can change the default 100% match with at least five votes.
+
+Montgomery County Resolution 20-1132, adopted May 21, 2026, pages 1 and 29
+https://apps.montgomerycountymd.gov/ccllims/DownloadFilePage?FileName=12819_1_26800_Resolution_20-1132_Adopted_20260521.pdf
+SHA-256 2c95491191ff8ed4c97a4b279de5f0516713945a06fd06a342aa5ec8a2be6e06
+WORKING FAMILIES INCOME SUPPLEMENT APPROPRIATION 0 33,066,050 33,066,050
+
+Montgomery County Approved FY27 Operating Budget, NDA P99P28
+https://apps.montgomerycountymd.gov/BASISOPERATING/Common/Program.aspx?ID=99D&PROGID=P99P28
+SHA-256 2458fe367fcd50653c09630317e41f7ab863b4201dffff6aa8905cb269c19625
+County Match Reduction from 60% to 56% | -3043661
+See p612-montgomery-supplement.txt for the refund base and payment mechanics.

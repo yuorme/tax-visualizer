@@ -6,7 +6,7 @@ import type { HouseholdJurisdictionResult } from "../household.ts";
 import { netBenefits } from "../state/base/regions/ne/retirement.ts";
 import { possiblePriorFreeze } from "../state/credits/regions/ne/new-jersey.ts";
 import { housingIncome } from "../state/credits/regions/sa/maryland-housing.ts";
-import { section24Dependent } from "../state/credits/shared.ts";
+import { itemizationCredit, section24Dependent } from "../state/credits/shared.ts";
 import { roundProduct } from "../state/federal-deduction/rounding.ts";
 import { kansasPropertyPayment } from "../state/ks/property.ts";
 import { riLandEquivalent } from "../state/northeast.ts";
@@ -91,6 +91,7 @@ const labels = {
   njPriorDisability: "New Jersey prior Senior Freeze disability",
   mdRtcEligible: "Maryland RTC-1 senior or disability eligibility",
   mdRtcIncome: "Maryland RTC-1 prior household income (USD)",
+  countyEffectivePercentOfGross: "County income tax, as a share of pay",
   subsidy: "Housing subsidy",
   miSpecialExemption: "Michigan disability exemption",
   qualifyingRentPaid: "PA-1000 eligible rent, line 16 (USD)",
@@ -107,7 +108,7 @@ const labels = {
   wvSctcTax: "West Virginia SCTC-A tax (USD)",
 };
 type Person = Extract<keyof typeof labels, keyof FilingUnit["adults"][number]>;
-type Share = "meEligiblePropertyTax" | "ilEligiblePropertyTax";
+type Share = "meEligiblePropertyTax" | "ilEligiblePropertyTax" | "montgomerySupplement";
 type Control = Exclude<keyof typeof labels, Person> | `${Person}-${1 | 2}`;
 
 /** The value is the answer used, before display formatting. A weighted average isn't a selectable county. */
@@ -189,14 +190,13 @@ export function nameBlanks(
   const base = data.incomeTax.base;
   const policy = (id: string) => housing.status === "available" && housing.programs.find(p => p.id === id)?.params;
 
-  function add(blank: NamedBlank) {
+  function add(blank: NamedBlank, effective = blankValue(blank)) {
     const away = "control" in blank && blank.homeOnly && !home;
     const control = "control" in blank && !away ? blank.control : "";
     const label = "control" in blank ? labels[blank.control.replace(/-[12]$/, "") as keyof typeof labels] : blank.text;
     const existing = answers.find(a =>
       control ? a.control === control : !a.control && a.label.replace(/ in a comparison$/, "") === label,
     );
-    const effective = blankValue(blank);
     const resolved = { ...blank, display: effective };
     if (existing) {
       existing.blank = resolved;
@@ -345,6 +345,23 @@ export function nameBlanks(
       break;
     }
     case "US-MD": {
+      // The winning return can include a grant even with no county tax or rent.
+      if (stateTaxes[0].localSupplement?.amount) {
+        const eitc = itemizationCredit(
+          data.incomeTax.credits,
+          "md-eitc-reconciliation-v1",
+          result.incomeTax.value.stateReturn.bases[0].filingStatus,
+        );
+        const value = number(eitc?.params ?? {}, "montgomery-supplement-percent", "percent");
+        const text = "Montgomery County supplement";
+        const itin = u.adults.some(a => !a.eligibleSsn);
+        add(
+          j.marylandLocality
+            ? { text, value, share: "montgomerySupplement", limitation: "Named county is fixed." }
+            : { text, value, control: "countyEffectivePercentOfGross", homeOnly: true },
+          `Estimated ${value}% EITC match${itin ? ", ITIN filers eligible" : ""}`,
+        );
+      }
       const p = policy("md-renters-credit");
       if (!p || (owner && u.mdRtcEligible === undefined && u.mdRtcIncome === undefined) || !rent) break;
       const lookback = number(p, "eligibility-age-lookback", "years");

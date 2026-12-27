@@ -72,10 +72,12 @@ test("Maryland explains the estimate for pensions and wages", () => {
     const found = result(s).bar.tax.lines.find(l => l.id === id);
     return found && "assumption" in found ? found.assumption : undefined;
   };
-  assert.equal(line(scenario(0, [60000]), "county-income"), localNote);
-  assert.equal(line(scenario(75000, [0]), "county-income"), localNote);
+  assert.equal(line(scenario(0, [60000]), "county-income"), countyNote);
+  assert.equal(line(scenario(75000, [0]), "county-income"), countyNote);
 });
 
+const countyNote =
+  "We average county tax after credits by population. For Montgomery County’s share, we estimate the Working Families Income Supplement using federal earned income credit rules, including otherwise eligible ITIN filers.";
 const localNote =
   "We estimate local tax from your Maryland taxable income and local credits, weighted by where Maryland residents live.";
 
@@ -99,7 +101,7 @@ for (const [county, city] of [
         assert.ok(line && line.amount !== undefined);
         return line.assumption;
       };
-      assert.equal(note("county-income"), home === "US-MD" && county !== undefined ? undefined : localNote);
+      assert.equal(note("county-income"), home === "US-MD" && county !== undefined ? undefined : countyNote);
       assert.equal(note("city-income"), home === "US-MD" && city !== undefined ? undefined : localNote);
     });
 }

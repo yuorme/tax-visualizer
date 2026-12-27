@@ -1,0 +1,16 @@
+[
+  { "wages": [13300], "kids": 0, "refund": 475, "match": 266, "before": 67.45, "annual": 21.83 },
+  { "wages": [20500, 0], "kids": 3, "refund": 3704, "match": 2074, "before": -13066.75, "annual": -13422.47 },
+  { "wages": [25000], "kids": 1, "refund": 1404, "match": 786, "before": -5437.5, "annual": -5572.31 },
+  {
+    "wages": [15000],
+    "kids": 1,
+    "age": 5,
+    "rent": 1822,
+    "refund": 1992,
+    "match": 1116,
+    "before": -8471.5,
+    "annual": -8662.91
+  },
+  { "wages": [0], "kids": 0, "refund": 0, "match": 0, "before": 0, "annual": 0 }
+]

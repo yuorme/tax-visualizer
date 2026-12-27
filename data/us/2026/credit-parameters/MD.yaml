@@ -6,12 +6,12 @@ md-eitc-reconciliation:
     value: 56
     unit: percent
     evidence:
-      sources: [p612-montgomery-budget, p612-montgomery-supplement]
+      sources: [p612-montgomery-budget, p612-montgomery-supplement, p1184-md-code, p1184-md-resolution, p1184-md-budget, p1184-md-sunset, p1184-md-itin]
       vintage: "FY2027"
-      # The budget sets a fiscal-year match. The rate for tax-year 2026 returns is unconfirmed.
+      # §20-79 permits a budget override of the full state EIC refund match. FY27 covers spring 2027.
       basis: carry-forward
       estimated: true
-      derivation: Carry the approved FY27 match forward for tax-year 2026 returns.
+      derivation: Apply the approved FY27 match to the refundable Maryland EIC on 2026 returns normally filed in that fiscal year. The tax-year rate is unconfirmed. Assume eligible ITIN filers meet all other federal EIC tests.
   local-credit-rate-multiplier:
     status: available
     value: 10

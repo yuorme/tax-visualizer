@@ -225,7 +225,7 @@ test("MD omitted gross considers ordinary pensions, recoveries and railroad excl
   assert.equal(settle(filed(s, false, 18149, { schedule1Line8z: 999.49 })).local, 0);
 });
 
-test("MD omitted gross distinguishes a material statewide charge from a fixed or immaterial result", () => {
+test("MD entered rates are fixed on both sides of the filing floor even if gross is omitted", () => {
   const s = owner([20000]);
   const input = filed(s, false, 17000);
   const facts = input.jurisdictionInputs;
@@ -240,14 +240,29 @@ test("MD omitted gross distinguishes a material statewide charge from a fixed or
   facts.countyEffectivePercentOfGross = rate(0.05);
   facts.cityEffectivePercentOfGross = rate(0.025);
   // A senior owes no state tax here. Both local rates together give $15.
-  assert.equal(settle(input).annual, 1530);
+  assert.equal(settle(input).annual, 1545);
   facts.cityEffectivePercentOfGross = rate(0.03);
-  missingGross(input);
+  assert.equal(settle(input).annual, 1546);
+  assert.equal(stateBaseCandidates(input, options).status, "complete");
   // At the threshold AGI suffices, even with different wage and gross amounts.
   federalLines(input).adjustedGrossIncome = 18150;
   const result = calculateStateBase(input, options);
   assert.equal(result.status, "complete");
   assert.equal(result.value[0].returnLines.belowFilingThreshold, 0);
+});
+
+test("MD omitted gross still distinguishes $15 and $16 of calculated Allegany tax", () => {
+  const s = owner([20000]);
+  for (const [agi, levy] of [
+    [8070, 15],
+    [8090, 16],
+  ]) {
+    const input = filed(s, false, agi);
+    if (levy === 15) assert.equal(settle(input).annual, 1530);
+    else missingGross(input);
+    federalLines(input).additionalLines = { federalGrossIncome: 20000 };
+    assert.equal(settle(input).local, levy);
+  }
 });
 
 test("MD missing gross checks the payer uncertainty even when the largest subtraction clears all tax", () => {

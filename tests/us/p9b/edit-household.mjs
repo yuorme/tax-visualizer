@@ -360,8 +360,11 @@ async function oregonLocalRow(page, open, fits) {
 }
 
 async function householdLocalRows(page, open, fits) {
-  const note =
-    "We estimate local tax from your Maryland taxable income and local credits, weighted by where Maryland residents live.";
+  const mdNotes = {
+    county:
+      "We average county tax after credits by population. For Montgomery County’s share, we estimate the Working Families Income Supplement using federal earned income credit rules, including otherwise eligible ITIN filers.",
+    city: "We estimate local tax from your Maryland taxable income and local credits, weighted by where Maryland residents live.",
+  };
   const worker = { ...owner.filingUnit.adults[0], age: 35, grossAnnualWages: 30000, annualHealthPremium: 0 };
   const single = {
     ...family,
@@ -377,12 +380,13 @@ async function householdLocalRows(page, open, fits) {
       dependents: family.filingUnit.dependents,
     },
   };
-  async function check(root, county, city, explanation = note) {
+  async function check(root, county, city, notes = mdNotes) {
     for (const [kind, value] of [
       ["county", county],
       ["city", city],
     ]) {
       const line = page.locator(`${root} [data-line="${kind}-income"]`);
+      const explanation = notes[kind];
       const expected =
         typeof value === "number" ? `$${value.toLocaleString("en-US")} · Default · ${explanation}` : value;
       assert.equal(await line.textContent(), expected);
@@ -396,32 +400,74 @@ async function householdLocalRows(page, open, fits) {
   }
   const kyNote =
     "We estimate local wage taxes from each worker’s pay and age, weighted by where residents live. Some worker limits and city credits are unverified.";
+  const kyNotes = { county: kyNote, city: kyNote };
   const kentucky = {
     ...single,
     home: "US-KY",
     filingUnit: { ...single.filingUnit, adults: [{ ...worker, grossAnnualWages: 300000 }] },
   };
-  for (const [scenario, county, city, estimates, explanation] of [
-    [single, 648, 68, { county: "$648.41", city: "$68.14" }, note],
-    [head, 0, 0, { county: "$0.00", city: "$0.00" }, note],
-    [kentucky, 3235, 1389, { county: "$3,234.51", city: "$1,388.86" }, kyNote],
+  // The grant changes the total even though the county levy is zero. Check the
+  // panel before Breakdown can expose the separate local tax explanation.
+  const itin = {
+    ...single,
+    household: { annualTaxableSpending: 0, annualMiles: 0, monthlyQualifyingRent: 0 },
+    filingUnit: { ...single.filingUnit, adults: [{ ...worker, age: 25, grossAnnualWages: 9000, eligibleSsn: false }] },
+  };
+  const maryland = page.locator('#us-assumed-list section[data-state="Maryland"]');
+  const supplement = maryland.locator("li").filter({ hasText: "Montgomery County supplement" });
+  const countyField = "us-topic-countyEffectivePercentOfGross";
+  for (const [home, entries, total] of [
+    ["US-MD", {}, "−$39"],
+    ["US-MD", { cityEffectivePercentOfGross: 1 }, "$51"],
+    ["US-MD", { marylandLocality: "montgomery" }, "−$348"],
+    ["US-TX", { countyEffectivePercentOfGross: 0 }, "−$39"],
+  ]) {
+    await open({ ...itin, home, homeOverrides: { home, year: 2026, ...entries } }, false);
+    const away = home !== "US-MD";
+    if (away) await page.selectOption("#us-destination", "US-MD");
+    await assumptions(page);
+    assert.equal(await page.locator("#us-breakdown-view").isVisible(), false);
+    assert.equal(await page.textContent(away ? awayTotal : homeTotal), total);
+    assert.ok(await supplement.isVisible());
+    const text = (await supplement.locator(":scope > *").allTextContents()).join(" ");
+    assert.match(text, /Estimated 56% EITC match, ITIN filers eligible/);
+    assert.ok(text.trim().split(/\s+/).length < 15, text);
+    await fits();
+    if (away || entries.marylandLocality) {
+      assert.equal(await supplement.locator("button").count(), 0);
+      if (away) assert.match(await maryland.textContent(), /Maryland as your home state/);
+      else assert.match(text, /Named county is fixed/);
+    } else {
+      await supplement.locator(`button[data-control="${countyField}"]`).click();
+      assert.equal(await page.evaluate(() => document.activeElement.id), countyField);
+      assert.equal(await page.locator(`#${countyField}`).getAttribute("placeholder"), "Estimated tax $0.00");
+      await page.fill(`#${countyField}`, entries.cityEffectivePercentOfGross ? "1" : "0");
+      await assumptions(page);
+      assert.equal(await supplement.count(), 0);
+      assert.equal(await page.textContent(homeTotal), entries.cityEffectivePercentOfGross ? "$205" : "$25");
+    }
+  }
+  for (const [scenario, county, city, estimates, notes] of [
+    [single, 648, 68, { county: "$648.41", city: "$68.14" }, mdNotes],
+    [head, 0, 0, { county: "$0.00", city: "$0.00" }, mdNotes],
+    [kentucky, 3235, 1389, { county: "$3,234.51", city: "$1,388.86" }, kyNotes],
     [
       { ...kentucky, filingUnit: { ...single.filingUnit, adults: [{ ...worker, grossAnnualWages: 0 }] } },
       0,
       0,
       { county: "$0.00", city: "$0.00" },
-      kyNote,
+      kyNotes,
     ],
   ]) {
     await open(scenario);
-    await check("#us-local-home", county, city, explanation);
+    await check("#us-local-home", county, city, notes);
     for (const [kind, bill] of Object.entries(estimates)) {
       const box = page.locator(`#us-topic-${kind}EffectivePercentOfGross`);
       assert.equal(await box.getAttribute("placeholder"), `Estimated tax ${bill}`);
       const tip = page.getByRole("button", {
         name: `About ${kind === "county" ? "County" : "City"} income tax, as a share of pay`,
       });
-      assert.ok((await tip.getAttribute("data-tip")).startsWith(explanation));
+      assert.ok((await tip.getAttribute("data-tip")).startsWith(notes[kind]));
     }
     await more(page);
     for (const [kind, bill] of Object.entries(estimates)) {
@@ -436,7 +482,7 @@ async function householdLocalRows(page, open, fits) {
       homeOverrides: { home: "US-TX", year: 2026, countyEffectivePercentOfGross: 2, cityEffectivePercentOfGross: 1 },
     });
     await page.selectOption("#us-destination", scenario.home);
-    await check("#us-local-away", county, city, explanation);
+    await check("#us-local-away", county, city, notes);
   }
   // Colorado's row is a fee, and its assumptions appear only in the tooltip.
   const colorado = { ...kentucky, home: "US-CO" };
@@ -456,9 +502,9 @@ async function householdLocalRows(page, open, fits) {
   assert.equal(await page.locator("#us-local-home dt", { hasText: "City income tax" }).count(), 1);
   const kyOverrides = { home: kentucky.home, year: kentucky.year };
   await open({ ...kentucky, homeOverrides: { ...kyOverrides, countyEffectivePercentOfGross: 0 } });
-  await check("#us-local-home", "$0 at 0% · User-entered", 1389, kyNote);
+  await check("#us-local-home", "$0 at 0% · User-entered", 1389, kyNotes);
   await open({ ...kentucky, homeOverrides: { ...kyOverrides, cityEffectivePercentOfGross: 1 } });
-  await check("#us-local-home", 3235, "$3,000 at 1% · User-entered", kyNote);
+  await check("#us-local-home", 3235, "$3,000 at 1% · User-entered", kyNotes);
   const overrides = { home: single.home, year: single.year };
   await open({ ...single, homeOverrides: { ...overrides, countyEffectivePercentOfGross: 2 } });
   await check("#us-local-home", "$600 at 2% · User-entered", 68);
@@ -576,10 +622,10 @@ try {
       const draft = () => JSON.parse(new URLSearchParams(new URL(page.url()).hash.slice(1)).get("draft"));
       const fits = async () => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       const copy = page.locator("#copy-link");
-      const open = async scenario => {
+      const open = async (scenario, showBreakdown = true) => {
         await page.goto("about:blank");
         await page.goto(address(scenario));
-        if (scenario.filingUnit.dependents.length > 6) return;
+        if (!showBreakdown || scenario.filingUnit.dependents.length > 6) return;
         await breakdown(page);
         await card(page, "home");
       };

@@ -1,7 +1,7 @@
 {
   "households": [
-    { "profile": "mfj-eitc-two-children", "taxable": 879, "county": 0, "city": 0, "annual": -11763.84 },
-    { "profile": "hoh-child-care", "taxable": 18279, "county": 0, "city": 0, "annual": -1348.01 },
+    { "profile": "mfj-eitc-two-children", "taxable": 879, "county": 0, "city": 0, "annual": -12080.1 },
+    { "profile": "hoh-child-care", "taxable": 18279, "county": 0, "city": 0, "annual": -1387.63 },
     { "profile": "hoh-one-child", "taxable": 34279, "county": 776.22, "city": 80.88, "annual": 6249.59 },
     { "profile": "single", "taxable": 51728, "county": 1451, "city": 150.57, "annual": 14147.18 },
     { "profile": "single", "wages": [30000], "taxable": 23400, "county": 648.41, "city": 68.14, "annual": 6268.07 },

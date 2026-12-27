@@ -27,8 +27,15 @@ Compare the two settlements with fixed federal lines, including refundable credi
 An unresolved payer split on the filing-required alternative or a difference over $15 requires the gross
 line first ([#696](https://github.com/yuorme/tax-visualizer/issues/696)). When the difference is immaterial
 retain the AGI result. For example, with $20,000 wages and $17,000 AGI the state senior credit clears tax.
-County and city rates of 0.05% and 0.025% give $15 together. Changing the city rate to 0.03% gives $16
-and requires gross. The older stale-wage fixtures use zero local rates and have zero net state tax either way.
+Under [#1184](p1184.md#eligibility-and-entries-below-the-filing-floor), entered county and city rates
+of 0.05% and 0.025% give $10 + $5 on either return. Changing the city rate to 0.03% gives $10 + $6.
+Neither needs gross. Add $20,000 × 7.65% payroll to get **$1,545** and **$1,546**. Previously the
+first case gave $1,530 and the second stopped for gross because the below-floor pass erased both entries.
+
+For the calculated boundary keep $20,000 wages and age 70. At $8,070 and $8,090 filed AGI subtract
+$7,600 as below. The senior credit clears state tax and earned income exceeds the $15,960 poverty limit.
+[Allegany](p736-md.md#allegany-18-keys) rounds 3.20% of $470 and $490 to $15 and $16 if filing is
+required. Below the floor each calculated levy is zero. Only the second difference requires gross.
 
 Use the [whole-dollar convention](../sources/p612-md-filing.txt#L35-L37) on the remaining income.
 Filed AGI of $20,724.24 or $20,724.25 less $2,574.75 gives $18,149.49 or $18,149.50, on opposite sides
