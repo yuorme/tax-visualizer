@@ -692,3 +692,195 @@ test("Schedule X keeps filed federal amounts and adds a state-only qualifying re
     }
   }
 });
+
+function splitHawaii(lower = 60000) {
+  const wages = [135000 - lower, lower];
+  const s = family("US-HI", [4, 9], wages);
+  cousin(s);
+  assert.ok(s.filingUnit.dependentCare);
+  s.filingUnit.dependentCare.persons[0].netExpenses = 12000;
+  const relative = zero(s);
+  relative.netExpenses = 3000;
+  const input = stage(
+    {
+      id: "split",
+      jurisdiction: "US-HI",
+      income: 135000,
+      wages,
+      tax: 6478,
+      status: "married-filing-jointly",
+      programs: ["hi-schedule-x-care-v1"],
+      expected: {},
+      net: 0,
+    },
+    data,
+  );
+  const household = reviewResult(s);
+  input.federalCareSource = "filed";
+  input.filingUnit = s.filingUnit;
+  assert.equal(input.federal.pass, "final");
+  const lines = input.federal.lines;
+  const filed = { ...household.lines };
+  lines.additionalLines = filed;
+  const calc = createStateCreditCalculator({ federalData: data.federal });
+  function check(expected: number, annual?: number) {
+    for (const federal of [input.federal, { pass: "preliminary" as const, linesBeforeIncomeTaxSalt: lines }]) {
+      const result = calc({ ...input, federal });
+      assert.equal(result.status, "complete");
+      assert.equal(result.value.returnLines[hi], expected);
+      if (annual !== undefined) assert.equal(18617.5 + 675 + result.value.netIncomeTax, annual);
+    }
+  }
+  return { household, input, lines: filed, relative, check };
+}
+
+const filedHi = stateGolden.hiFiled;
+test("HI split bills agree on household and both filed passes, including a combined filed payment", () => {
+  const { household, lines, check } = splitHawaii();
+  assert.equal(household.lines.careNetExpenses, 12000);
+  assert.equal(household.lines.dependentCareCredit, 1050);
+  assert.equal(household.state[hi], filedHi.split);
+  assert.equal(household.total, filedHi.total);
+  check(filedHi.split, filedHi.total);
+  lines.careNetExpenses = 15000;
+  check(filedHi.split);
+  lines.careQualifyingPersons = 2;
+  lines.careExpenseBasis = 6000;
+  lines.careTentativeCredit = lines.dependentCareCredit = 2100;
+  check(filedHi.split);
+});
+
+test("HI split bills keep filed dollars, then apply the exclusion, service date and rounding", () => {
+  const { input, lines, relative, check } = splitHawaii();
+  lines.careNetExpenses = 10000;
+  check(filedHi.stale);
+  lines.careNetExpenses = 19000;
+  lines.careExcludedBenefits = 2000;
+  lines.careExpenseBasis = 1000;
+  lines.careTentativeCredit = lines.dependentCareCredit = 350;
+  check(filedHi.cap);
+  lines.careNetExpenses = 12000;
+  lines.careExcludedBenefits = 0;
+  lines.careExpenseBasis = 3000;
+  lines.careTentativeCredit = lines.dependentCareCredit = 1050;
+  Object.assign(input.filingUnit.dependents[1], { age: 13, januaryFirstBirthday: false });
+  relative.ageAtCare = 13;
+  check(1800);
+  relative.ageAtCare = 12;
+  relative.netExpenses = 3010;
+  check(filedHi.half);
+  Object.assign(relative, { residenceTestMet: false });
+  check(stateGolden.hiOne);
+});
+
+test("HI split bills leave federal line 6 independent of state-only payments", () => {
+  const { lines, check } = splitHawaii();
+  delete lines.careNetExpenses;
+  lines.careExpenseBasis = 2000;
+  lines.careTentativeCredit = lines.dependentCareCredit = 700;
+  check(filedHi.partial);
+  lines.careExpenseBasis = 0;
+  lines.careTentativeCredit = lines.dependentCareCredit = 0;
+  lines.careNetExpenses = 0;
+  check(filedHi.onlyRelative);
+  lines.careQualifyingPersons = 0;
+  check(filedHi.onlyRelative);
+});
+
+test("HI split bills defer to filed Schedule X line 25, including zero", () => {
+  const { input, check } = splitHawaii();
+  input.jurisdictionInputs.hiScheduleXLine25 = 8000;
+  check(filedHi.worksheet);
+  input.jurisdictionInputs.hiScheduleXLine25 = 0;
+  check(0);
+});
+
+test("HI split bills stop at the filed lower wage without student or incapacity months", () => {
+  const { check } = splitHawaii(13000);
+  check(filedHi.stale);
+});
+
+test("HI split bills skip a relative already identified in the filed payments", () => {
+  const { input, lines, check } = splitHawaii();
+  input.filingUnit.maForm1 = { filedCarePersonIds: ["kid-0", "kid-1"] };
+  lines.careQualifyingPersons = 2;
+  lines.careExpenseBasis = 6000;
+  lines.careNetExpenses = 13000;
+  lines.careTentativeCredit = lines.dependentCareCredit = 2100;
+  check(filedHi.stale);
+  input.filingUnit.maForm1.filedCarePersonIds = ["kid-0"];
+  lines.careQualifyingPersons = 1;
+  lines.careExpenseBasis = 3000;
+  lines.careTentativeCredit = lines.dependentCareCredit = 1050;
+  check(stateGolden.head.hiCredit);
+});
+
+function releasedTeen(age: number) {
+  const s = family("US-OR", [7, age], [21640]);
+  const u = s.filingUnit;
+  const older = u.dependents[1];
+  older.januaryFirstBirthday = true;
+  older.childTaxCreditQualifyingChild = false;
+  assert.ok(u.dependentCare);
+  u.dependentCare.persons[0].netExpenses = 1000;
+  const home = { ...data, jurisdictions: data.jurisdictions.filter(j => j.jurisdiction === s.home) };
+  const membership = () =>
+    calculateHousehold(s, home, { typicalSeniorHomes: [s.home] }).results[0].assumedAnswers?.find(
+      a => a.label === "Oregon care household membership",
+    );
+  return { s, older, membership };
+}
+
+const teen = stateGolden.oregon.olderReleased;
+for (const age of [13, 14, 15, 17]) {
+  test(`OR primary custody at ${age} on January 1 is independent of care age`, () => {
+    const { s, older, membership } = releasedTeen(age);
+    const r = reviewResult(s);
+    assert.equal(r.lines.careQualifyingPersons, 1);
+    assert.equal(r.state[or], teen.credit);
+    assert.equal(r.total, teen.total);
+    assert.match(membership()?.note ?? "", /Dependent 2.*primary custody.*assumed.*Not covered/i);
+    assert.equal(older.orWfhdcHouseholdMember, undefined);
+    zero(s);
+    assert.equal(reviewResult(s).total, teen.total);
+    older.orWfhdcHouseholdMember = false;
+    assert.equal(reviewResult(s).total, teen.excluded);
+    assert.equal(membership(), undefined);
+    older.orWfhdcHouseholdMember = true;
+    assert.equal(reviewResult(s).total, teen.total);
+    assert.equal(membership(), undefined);
+  });
+}
+
+test("OR primary custody uses residence and relationship when no claim or care row identifies the parent", () => {
+  const { s, older, membership } = releasedTeen(15);
+  older.eitcQualifyingChild = false;
+  older.relationship = "stepchild";
+  older.monthsInHome = 7;
+  assert.equal(reviewResult(s).state[or], teen.credit);
+  assert.match(membership()?.effective ?? "", /Dependent 2.*primary custody/i);
+  for (const months of [6, 5, 0]) {
+    older.monthsInHome = months;
+    assert.equal(reviewResult(s).state[or], 700);
+  }
+  older.monthsInHome = 12;
+  older.relationship = "sibling";
+  assert.equal(reviewResult(s).state[or], 700);
+});
+
+test("OR primary custody respects the direction of a release and explicit membership", () => {
+  const { s, older } = releasedTeen(17);
+  older.eitcQualifyingChild = false;
+  older.otherDependentCreditEligible = true;
+  const u = s.filingUnit;
+  u.maForm1 = { people: { [older.id]: { dependency: "signed-release" } } };
+  assert.equal(reviewResult(s).state[or], 700);
+  older.orWfhdcHouseholdMember = true;
+  assert.equal(reviewResult(s).state[or], teen.credit);
+  delete older.orWfhdcHouseholdMember;
+  older.otherDependentCreditEligible = false;
+  u.maForm1 = { people: { [older.id]: { dependency: "released-to-other-parent" } } };
+  assert.equal(reviewResult(s).state[or], teen.credit);
+  older.orWfhdcHouseholdMember = false;
+  assert.equal(reviewResult(s).state[or], 700);
+});

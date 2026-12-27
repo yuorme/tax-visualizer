@@ -6,7 +6,7 @@ import type { JurisdictionInputs, SharedHouseholdQuantities } from "../../contra
 import type { JurisdictionData } from "../../data/schema.ts";
 import type { OwnerScenario } from "../../data/senior-residences.ts";
 import { assumptionInput } from "../defaults/resolve.ts";
-import { annualCarePeople, careEarnings, careResidence, deemedCareAdults } from "../federal/care.ts";
+import { annualCarePeople, careEarnings, careResidence, deemedCareAdults, netCareExpense } from "../federal/care.ts";
 import { number } from "../federal/parameters.ts";
 import { benefitStatements } from "../federal/seniors.ts";
 import type { HouseholdJurisdictionResult } from "../household.ts";
@@ -23,6 +23,7 @@ import {
   dependentDescription,
   homeAnswers,
   ordinaryDependent,
+  qualifyingChild,
 } from "./dependent-answers.ts";
 import {
   type AssumedAnswer,
@@ -628,13 +629,37 @@ export function answerVisitorGaps(
       case "hiCareBirthday":
         add("", "Hawaii care limit for supported relatives", "Thirteenth birthday after January 1 unless entered");
         break;
-      case "orWfhdcHouseholdMember":
+      case "orWfhdcHouseholdMember": {
+        const custody: string[] = [];
+        const ages = u.adults.map(a => a.age);
+        u.dependents = u.dependents.map((d, i) => {
+          if (
+            d.orWfhdcHouseholdMember !== undefined ||
+            (d.relationship !== "child" && d.relationship !== "stepchild") ||
+            section24Dependent(d) ||
+            u.maForm1?.people?.[d.id]?.dependency ||
+            !qualifyingChild(d, ages)
+          )
+            return d;
+          const row = u.dependentCare?.persons.find(p => p.personId === d.id);
+          // An ineligible paid service doesn't establish a release. An unpaid
+          // sibling and an omitted sibling use the same residence facts.
+          if (row && netCareExpense(row)) return d;
+          const resident = row?.residenceTestMet ?? ordinaryDependent(d).resident;
+          custody.push(
+            `Dependent ${i + 1} ${resident ? "counted in your primary custody after release" : "excluded without primary custody"}`,
+          );
+          return { ...d, orWfhdcHouseholdMember: resident };
+        });
         add(
           "",
           "Oregon care household membership",
-          "Other claimed relatives count from six months at home. Custodial children stay counted after a release. No related foster placements",
+          [...custody, "Other claimed relatives count from six months at home. No related foster placements"].join(
+            ". ",
+          ),
         );
         break;
+      }
       case "orOnlyChild":
         add(
           "",
