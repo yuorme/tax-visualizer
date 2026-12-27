@@ -1267,6 +1267,19 @@ test("every browser job uses the exact build that passed static validation", () 
     const job = ci.jobs[id];
     const download = job.steps.find(step => step.id === "browser-build");
     assert.equal(download?.uses, "actions/download-artifact@v8", id);
+    const guard = job.steps[job.steps.indexOf(download) - 1];
+    assert.equal(guard?.id, "require-browser-build", id);
+    assert.equal(guard.if, undefined, id);
+    assert.equal(guard["continue-on-error"], undefined, id);
+    const script = guard.run;
+    assert.ok(script, id);
+    assert.equal(guard.env?.BROWSER_BUILD_ID, download.with?.["artifact-ids"], id);
+    const check = (value: string) =>
+      spawnSync("bash", ["-e", "-c", script], { encoding: "utf8", env: { BROWSER_BUILD_ID: value } });
+    const missing = check("");
+    assert.equal(missing.status, 1, id);
+    assert.match(missing.stderr, /empty browser build artifact ID/, id);
+    assert.equal(check("12345").status, 0, id);
     assert.deepEqual(download.with, {
       // biome-ignore lint/suspicious/noTemplateCurlyInString: GitHub Actions expression.
       "artifact-ids": "${{ needs.node-static.outputs.browser_build }}",

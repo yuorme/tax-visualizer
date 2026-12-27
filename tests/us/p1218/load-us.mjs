@@ -9,7 +9,6 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "playwright";
-import { visibleTotal } from "../../e2e/helpers/finish-edits.mjs";
 import { settle } from "../../e2e/page.mjs";
 
 const only = process.argv[2] ?? "";
@@ -100,7 +99,7 @@ function tools(page) {
     waiting: () => status.filter({ hasText: "Loading the US view…" }).waitFor(),
     /** The US form with its first totals. */
     async usReady() {
-      await visibleTotal(page);
+      await page.locator("#us-results:not([data-busy]) #us-home-total:not(:empty)").waitFor();
       assert.equal(await status.count(), 0);
       assert.equal(await page.locator("#us-view").getAttribute("class"), "");
       assert.ok(await page.locator("#copy-link").isEnabled());
@@ -231,6 +230,8 @@ const cases = {
     });
     release();
     await page.waitForFunction(() => window.taxcmpUs && window.usLoaded);
+    // Give the cancelled visit time to overwrite Canada after the script loads.
+    await page.waitForTimeout(200);
     assert.deepEqual(await canadian(), before);
     assert.ok(await canada.isVisible());
     site.answer = fail;

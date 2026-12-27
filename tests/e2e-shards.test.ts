@@ -141,7 +141,7 @@ const stepCounts = new Map([
   ["check", 6],
   ["deploy", 4],
   ...shardNames.map(id => [id, 4] as const),
-  ...browserJobs.map(id => [id, 8] as const),
+  ...browserJobs.map(id => [id, 9] as const),
 ]);
 
 function matrixRows(matrix: Record<string, string[] | Env[]>) {

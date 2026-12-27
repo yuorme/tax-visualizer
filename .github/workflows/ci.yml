@@ -164,6 +164,11 @@ jobs:
         with: *node-with-cache
       - run: npm ci
       # Use the exact build that passed the size and inventory checks, including on a partial rerun.
+      - id: require-browser-build
+        env:
+          BROWSER_BUILD_ID: ${{ needs.node-static.outputs.browser_build }}
+        run: |
+          : "${BROWSER_BUILD_ID:?node-static returned an empty browser build artifact ID}"
       - id: browser-build
         uses: actions/download-artifact@v8
         with:
