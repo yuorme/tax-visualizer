@@ -9,6 +9,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "playwright";
+import { visibleTotal } from "../../e2e/helpers/finish-edits.mjs";
 import { settle } from "../../e2e/page.mjs";
 
 const only = process.argv[2] ?? "";
@@ -99,7 +100,7 @@ function tools(page) {
     waiting: () => status.filter({ hasText: "Loading the US view…" }).waitFor(),
     /** The US form with its first totals. */
     async usReady() {
-      await page.locator("#us-results:not([data-busy]) #us-home-total:not(:empty)").waitFor();
+      await visibleTotal(page);
       assert.equal(await status.count(), 0);
       assert.equal(await page.locator("#us-view").getAttribute("class"), "");
       assert.ok(await page.locator("#copy-link").isEnabled());
@@ -217,9 +218,19 @@ const cases = {
     await waiting();
     await toggle.click();
     assert.deepEqual(await canadian(), before);
+    // Register before releasing the response so even a fast script load is observed.
+    await page.evaluate(() => {
+      const script = [...document.scripts].find(element => element.src.endsWith(".js"));
+      script.addEventListener(
+        "load",
+        () => {
+          window.usLoaded = true;
+        },
+        { once: true },
+      );
+    });
     release();
-    await page.waitForFunction(() => window.taxcmpUs);
-    await page.waitForTimeout(200);
+    await page.waitForFunction(() => window.taxcmpUs && window.usLoaded);
     assert.deepEqual(await canadian(), before);
     assert.ok(await canada.isVisible());
     site.answer = fail;

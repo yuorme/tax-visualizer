@@ -33,6 +33,15 @@ test("the original standalone browser specs remain in the disk inventory", () =>
     "tests/us/p9c/edit-topics.mjs",
     "tests/us/p9d/select-region.mjs",
     "tests/us/p826/editor.mjs",
+    "tests/us/p838/editor.mjs",
+    "tests/us/p1153/replays.mjs",
+    "tests/us/p1165/finish-boxes.mjs",
+    "tests/us/p1165/random-edits.mjs",
+    "tests/us/p1165/random-mouse.mjs",
+    "tests/us/p1177/guard.mjs",
+    "tests/us/p1177/random-lock.mjs",
+    "tests/us/p1177/recover.mjs",
+    "tests/us/p1218/load-us.mjs",
     "tests/e2e/us/730/retirement-care.mjs",
     "tests/e2e/us/p12/pair-view.mjs",
   ])
@@ -128,7 +137,7 @@ const browserJobs = [...e2eFeatureShardNames];
 const stepCounts = new Map([
   ["scope", 4],
   ["docs", 3],
-  ["node-static", 8],
+  ["node-static", 9],
   ["check", 6],
   ["deploy", 4],
   ...shardNames.map(id => [id, 4] as const),
@@ -234,7 +243,11 @@ function assertWorkflow({ jobs, env }: typeof workflow, npmScripts = scripts, wo
     for (const matrix of matrixRows(job.strategy?.matrix ?? {})) {
       for (const step of job.steps) {
         if (step.uses) {
-          assert.match(step.uses, /^actions\/(checkout|setup-node|cache|upload-pages-artifact|deploy-pages)@v\d+$/, id);
+          assert.match(
+            step.uses,
+            /^actions\/(checkout|setup-node|cache|upload-artifact|download-artifact|upload-pages-artifact|deploy-pages)@v\d+$/,
+            id,
+          );
           continue;
         }
         assert.ok(step.run, id);
@@ -480,16 +493,14 @@ test("an untimed spec gets the mean measured duration", () => {
 
 test("readE2eTimings validates positive numeric entries for measured specs", t => {
   const timings = readE2eTimings();
-  for (const spec of countryLinkSpecs) {
-    assert.ok(timings.has(spec), `Missing timing for ${spec}. Run npm run e2e:country-links -- timings`);
-  }
-  for (const [spec, seconds] of timings) {
+  assert.deepEqual(
+    [...timings.keys()].sort(),
+    expectedCommands(countryLinkSpecs)
+      .map(command => command.join(" "))
+      .sort(),
+  );
+  for (const [spec, seconds] of timings)
     assert.ok(Number.isFinite(seconds) && seconds > 0, `invalid timing for ${spec}`);
-    assert.ok(
-      countryLinkSpecs.some(path => path === spec),
-      `unknown spec: ${spec}`,
-    );
-  }
   const root = mkdtempSync(join(tmpdir(), "tax-e2e-timings-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const path = join(root, "timings.json");
@@ -539,22 +550,65 @@ test("measureE2eTimings writes atomically on success and preserves previous timi
   assert.deepEqual(readdirSync(root), ["timings.json"]);
 });
 
-test("all ten jobs take features and reserve smoke time in the original jobs and order for full runs", () => {
-  assert.deepEqual(planBrowserJobs("us"), planE2eShards());
+test("a timing refresh measures each editor command independently", async t => {
+  const root = mkdtempSync(join(tmpdir(), "tax-e2e-contexts-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const output = join(root, "timings.json");
+  const seen: string[][] = [];
+  await measureE2eTimings([topicSpec, householdSpec], {
+    output,
+    log: () => {},
+    runSpec: command => {
+      seen.push(command);
+      return { status: 0 };
+    },
+  });
+  const expected = expectedCommands([topicSpec, householdSpec]);
+  assert.deepEqual(seen.sort(), expected);
+  assert.deepEqual(
+    [...readE2eTimings(output).keys()],
+    expected.map(command => command.join(" ")),
+  );
+});
+
+test("all eight jobs take features and reserve smoke time in the original jobs and order for full runs", () => {
+  assert.deepEqual(
+    planBrowserJobs("us")
+      .flatMap(job => job.commands)
+      .sort(),
+    planE2eShards()
+      .flatMap(job => job.commands)
+      .sort(),
+  );
   const timings = readE2eTimings();
   const total = [...timings.values()].reduce((sum, seconds) => sum + seconds, 0);
   const smoke = "tests/e2e/smoke.mjs";
   for (const scope of ["ca", "shared"]) {
     const jobs = planBrowserJobs(scope);
-    assert.equal(jobs.length, 10);
+    assert.equal(jobs.length, 8);
     assert.deepEqual(jobs.find(job => job.name === "e2e-desktop")?.commands[0], [smoke, "--shard", "desktop"]);
     assert.deepEqual(
       jobs.find(job => job.name === "e2e-responsive")?.commands.slice(0, 2),
       ["features", "responsive"].map(name => [smoke, "--shard", name]),
     );
     assert.ok(jobs.every(job => job.commands.some(([spec]) => spec !== smoke)));
-    const seconds = jobs.reduce((sum, job) => sum + job.estimatedSeconds, 0);
-    assert.ok(Math.abs(seconds - total - 262 - 44.9 - 211.1) < 1e-6);
+    const weights = new Map([
+      ...timings,
+      [`${smoke} --shard desktop`, 235.4],
+      [`${smoke} --shard features`, 37.8],
+      [`${smoke} --shard responsive`, 170.2],
+    ]);
+    let seconds = 0;
+    for (const { commands, splitAt, estimatedSeconds, name } of jobs) {
+      const queues = [commands.slice(0, splitAt), commands.slice(splitAt)];
+      const loads = queues.map(queue =>
+        queue.reduce((sum, command) => sum + Number(weights.get(command.join(" "))), 0),
+      );
+      assert.equal(estimatedSeconds, Math.max(...loads), name);
+      if (name === "e2e-responsive") assert.ok(splitAt >= 2);
+      seconds += loads[0] + loads[1];
+    }
+    assert.ok(Math.abs(seconds - total - 235.4 - 37.8 - 170.2) < 1e-6);
   }
 });
 
@@ -614,17 +668,42 @@ test("command timeouts use measured seconds per invocation and the remaining job
       },
     },
   );
-  const regionSeconds = readE2eTimings().get(region);
-  assert.ok(regionSeconds);
-  const topicSeconds = readE2eTimings().get(topicSpec);
-  assert.ok(topicSeconds);
-  assert.deepEqual(limits, [
-    Math.max(900_000, Math.round(regionSeconds * 3000)),
-    900_000,
-    Math.max(900_000, Math.round((topicSeconds * 3000) / 6)),
-    900_000,
-    850_000,
-  ]);
+  assert.deepEqual(limits, [1_105_200, 900_000, 900_000, 900_000, 850_000]);
+});
+
+test("the two queues finish every command and report failures from both", async () => {
+  const seen: string[] = [];
+  const commands = [["first"], ["second"], ["third"], ["fourth"]];
+  await assert.rejects(
+    runE2eCommands(commands, {
+      splitAt: 2,
+      log: () => {},
+      runSpec: async ([spec]) => {
+        seen.push(spec);
+        return { status: spec === "first" || spec === "fourth" ? 1 : 0 };
+      },
+    }),
+    { message: "Failing e2e specs:\nfirst\nfourth" },
+  );
+  assert.deepEqual(seen, ["first", "third", "second", "fourth"]);
+});
+
+test("scheduling weights cannot change any CI timeout", async () => {
+  const commands = planBrowserJobs("shared").flatMap(job => job.commands);
+  await runE2eCommands(commands, {
+    log: () => {},
+    jobMs: Infinity,
+    runSpec: ([spec], _, limit) => {
+      const expected =
+        spec === "tests/us/p1177/recover.mjs"
+          ? 1_324_800
+          : spec === "tests/us/p9d/select-region.mjs"
+            ? 1_105_200
+            : 900_000;
+      assert.equal(limit, expected, spec);
+      return { status: 0 };
+    },
+  });
 });
 
 test("a timeout kills a stubborn command and its child and still runs the next command", async t => {

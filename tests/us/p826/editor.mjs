@@ -1,7 +1,7 @@
 // Standalone offline browser check after npm run build.
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
-import { card, more } from "../../e2e/helpers/finish-edits.mjs";
+import { card, more, visibleTotal } from "../../e2e/helpers/finish-edits.mjs";
 
 const file = new URL("../../../dist/index.html", import.meta.url).href;
 
@@ -32,7 +32,7 @@ async function homeEstimates(page, fits) {
   const overrides = () => JSON.parse(new URLSearchParams(new URL(page.url()).hash.slice(1)).get("draft")).homeOverrides;
   const bill = page.locator("#us-topic-annualPropertyBill");
   const relief = page.locator("#us-topic-relief");
-  const settled = () => page.locator("#us-results:not([data-busy]) #us-home-total:not(:empty)").waitFor();
+  const settled = () => visibleTotal(page);
   const tooltip = async (name, expected) => {
     await page.getByRole("button", { name, exact: true }).focus();
     const tip = page.locator("#tip:visible");
@@ -314,7 +314,7 @@ try {
         await page.goto(
           `${file}#${new URLSearchParams({ s: "1", country: "US", year: "2026", draft: JSON.stringify(scenario) })}`,
         );
-        await page.locator("#us-results:not([data-busy]) #us-home-total:not(:empty)").waitFor();
+        await visibleTotal(page);
         await card(page, "retirement");
         await more(page);
         await page.selectOption(`#us-topic-${pension}-1`, "military");
@@ -412,7 +412,7 @@ try {
           }
           await fits();
           await page.reload();
-          await page.locator("#us-results:not([data-busy]) #us-home-total:not(:empty)").waitFor();
+          await visibleTotal(page);
           await card(page, "home");
           assert.equal(draft()[claim], false);
           assert.equal(draft().adults[0][pension], "military");
