@@ -3,6 +3,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import test, { type TestContext } from "node:test";
+import { isDeepStrictEqual } from "node:util";
 import { context, preview, promote, summary } from "../../../scripts/us/acceptance/batch.ts";
 import { controlProfiles, launchCases } from "../../../scripts/us/acceptance/cases.ts";
 import {
@@ -15,10 +16,62 @@ import {
 } from "../../../scripts/us/acceptance/compare.ts";
 import { csv } from "../../../scripts/us/acceptance/report.ts";
 import { type Evidence, readEvidence, statesDir } from "../../../scripts/us/acceptance/scope.ts";
+import type { Jurisdiction } from "../../../src/us/contracts/values.ts";
+import type { PublicationProfilesFile, UsYearData } from "../../../src/us/data/schema.ts";
+import { checkJurisdiction, type JurisdictionCheck } from "../../../src/us/publication/check.ts";
 
-const ctx = context();
-// Exercise worksheet rejection before sign-off, then check the live review pin separately.
-const pending = { ...ctx, launch: controlProfiles(), previous: readTable("triage", "control") };
+// Only worksheet cells and signatures change here. Reuse the pure check, never a preview.
+function publicationFor(year: UsYearData, check = checkJurisdiction): typeof checkJurisdiction {
+  const original = structuredClone(year);
+  const checks = new Map<Jurisdiction, { launch: PublicationProfilesFile; result: JurisdictionCheck }>();
+  return (data, launch, code, options) => {
+    if (data !== year || options?.clock) return check(data, launch, code, options);
+    // The previous column supplies the comparison household. Guard the whole year, including neighbours.
+    assert.ok(isDeepStrictEqual(data, original), "worksheet test changed the publication year");
+    const hit = checks.get(code);
+    if (hit && isDeepStrictEqual(launch, hit.launch)) return structuredClone(hit.result);
+    const result = check(data, launch, code, options);
+    checks.set(code, structuredClone({ launch, result }));
+    return result;
+  };
+}
+
+// Engine proxies wrap nested program parameters, so the year must remain writable.
+const live = context();
+const control = { launch: controlProfiles(), previous: readTable("triage", "control") };
+let ctx: ReturnType<typeof context>;
+let pending: typeof ctx & { checkPublication: typeof checkJurisdiction };
+test.beforeEach(() => {
+  ctx = structuredClone(live);
+  // Exercise worksheet rejection before sign-off, then check the live review pin separately.
+  pending = { ...ctx, ...structuredClone(control), checkPublication: publicationFor(ctx.data) };
+});
+
+test.before(() => {
+  const year = { ...live.data, jurisdictions: live.data.jurisdictions.slice(0, 2) };
+  const [neighbour, home] = year.jurisdictions.map(j => j.jurisdiction);
+  const launch = structuredClone(control.launch);
+  let calls = 0;
+  const check = publicationFor(year, (_data, _launch, jurisdiction) => ({
+    jurisdiction,
+    findings: [],
+    runs: [],
+    barMilliseconds: [],
+    skippedEdits: ++calls,
+  }));
+  check(year, launch, home).skippedEdits = -1;
+  const copy = check(year, structuredClone(launch), home);
+  assert.equal(copy.skippedEdits, 1);
+  copy.skippedEdits = -1;
+  assert.equal(check(year, launch, neighbour).skippedEdits, 2);
+  assert.equal(check({ ...year }, launch, home).skippedEdits, 3);
+  assert.equal(check(year, launch, home, { clock: () => 0 }).skippedEdits, 4);
+  assert.equal(check(year, launch, home).skippedEdits, 1);
+  launch.profiles[0].caseFacts = [{ jurisdiction: neighbour, tenure: "owner" }];
+  assert.equal(check(year, launch, home).skippedEdits, 5);
+  year.jurisdictions.reverse();
+  assert.throws(() => check(year, launch, home), /changed the publication year/);
+});
 
 function rejectScratchMutation(
   t: TestContext,

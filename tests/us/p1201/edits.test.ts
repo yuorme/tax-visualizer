@@ -129,10 +129,10 @@ test("NJ relief No names the embedded payment and Undo restores the original bil
   const undo = undoableChange({ draft: { scenario: before } }, s);
   assert.ok(undo);
   assert.match(undo.message, /NJ relief included in the bill/);
-  assert.equal(total(undo.snapshot.draft.scenario), 446);
+  assert.equal(total(undo.snapshot.draft.scenario), 2430.72);
   edit(s, "relief", "true");
   assert.deepEqual(s, fresh);
-  assert.equal(total(s), 3533.5);
+  assert.equal(total(s), 1816.83);
 });
 
 test("Ohio prior credit No names the recipient even without a carryforward and offers Undo", () => {

@@ -640,13 +640,13 @@ async function exercise(page, width, theme) {
   assert.equal(await total(), "$10,758");
   await fits("care-advanced-two-children");
 
-  // Removing row 2 must keep child-1 ($4,000 -> $1,050 credit -> $11,808), not child-2 ($2,000 -> $700 credit -> $12,158).
+  // Both children remain after removing row 2. Child-1's $4,000 bill saves 35% × $4,000 = $1,400, leaving $12,858 − $1,400 = $11,458.
   await page.locator(".us-care-head button").nth(1).click();
   await settled();
   assert.equal(draft().filingUnit.dependentCare.persons.length, 1);
   assert.equal(draft().filingUnit.dependentCare.persons[0].personId, "child-1");
   assert.equal(draft().filingUnit.dependentCare.persons[0].netExpenses, 4000);
-  assert.equal(await total(), "$11,808");
+  assert.equal(await total(), "$11,458");
 
   // Removing child 2 waits for child-2's refused care, then drops child-2 with it (and its $2,200 CTC -> $14,008).
   await field("care-add").click();

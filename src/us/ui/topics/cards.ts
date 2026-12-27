@@ -202,6 +202,8 @@ const rareWording: Record<string, Partial<Wording>> = {
   caSeniorHead: { label: "Your past senior head of household credit (California)" },
   ctRenterGrant: { label: "Renter’s grant you received (Connecticut)" },
   eligibleGeneralPropertyTax: { label: "Property tax that counts for the refund (Kansas)" },
+  deductiblePropertyTaxPaid: { label: "Deductible property tax paid (Kansas)" },
+  gaRetirementDisability: { label: "Your retirement exclusion for disability (Georgia)" },
   ksRefundAdvance: { label: "Refund paid to you early (Kansas)" },
   hiAdultPresenceMonths: { label: "Your months in Hawaii" },
   hiPresenceMonths: { label: "months in Hawaii" },
@@ -210,6 +212,7 @@ const rareWording: Record<string, Partial<Wording>> = {
   idFoodMonths: { label: "Your months that count for the food credit (Idaho)" },
   householdIncomeLine13: { label: "Household income for the property tax rebate (Pennsylvania)" },
   qualifyingPropertyTaxPaid: { label: "Property tax that counts for the rebate (Pennsylvania)" },
+  qualifyingRentPaid: { label: "Annual rent that counts for the rebate (Pennsylvania)" },
   supplementalCityResident: { label: "Live in Philadelphia, Pittsburgh or Scranton" },
   inLakeResidentialCreditClaimed: { label: "Property tax paid on a Lake County home (Indiana)" },
   kyExemptPension: { label: "Your pension that isn’t taxed (Kentucky)" },
@@ -221,6 +224,11 @@ const rareWording: Record<string, Partial<Wording>> = {
   maWaterSewer: { label: "Water and sewer bills (Massachusetts)" },
   mdPensionDisability: { label: "Either of you is totally disabled (Maryland)" },
   mdRtcEligible: { label: "Renter’s credit for a senior or disabled person (Maryland)" },
+  mdRtcIncome: { label: "Household income last year (Maryland)" },
+  mnDisabilityIncome: { label: "Disability pay in your wages (Minnesota)" },
+  njDisabled: { label: "Your disability exemption (New Jersey)" },
+  njPriorDisability: { label: "Your disability benefits last year (New Jersey)" },
+  njPensionDisability: { label: "Your pension exclusion for disability (New Jersey)" },
   meDeferredTax: { label: "Property tax the state paid for you (Maine)" },
   meDisabledVeteran: { label: "Veteran with a 100% disability rating (Maine)" },
   miAdditionalPremiums: { label: "Other medical premiums you paid (Michigan)" },
@@ -232,11 +240,12 @@ const rareWording: Record<string, Partial<Wording>> = {
   nhDp8Assessment: { label: "Assessed value of your home (New Hampshire)" },
   nhDp8Share: { label: "Share of the home that you own and live in (New Hampshire)" },
   njPropertyPayments: { label: "Property tax relief you received (New Jersey)" },
-  njTaxableRecovery: { label: "Taxed part of your property tax relief (New Jersey)" },
+  njTaxableRecovery: { label: "Taxed part of your property tax relief (New Jersey, Schedule 1 line 8z)" },
   njTaxablePension: { label: "Your pension that is taxed (New Jersey)" },
   njWorksheetH: { label: "Property tax that counts for the deduction (New Jersey)" },
   nmLotRent: { label: "Rent for the land under a mobile home (New Mexico)" },
   nmRebateCounty: { label: "Your county (New Mexico)" },
+  nmPitRcRent: { label: "Annual rent for the senior rebate (New Mexico)" },
   nyRealPropertyValue: { label: "Value of all the property you own (New York)" },
   nyResidenceMonths: { label: "Months in the same home (New York)" },
   ohRetirementIncome: { label: "Your pension that counts for the retirement credit (Ohio)" },
@@ -339,6 +348,7 @@ export function tipOf(id: string, hint: string | undefined) {
     return [known, hint].filter(Boolean).join(" ");
   if (known) {
     const detail = plainNames(plain((hint ?? "").split(/(?:^|\s)Estimated\. /)[0]));
+    if (base === "homeValue" && detail) return detail;
     if (detail && /^(?:county|city)EffectivePercentOfGross$/.test(base)) return `${detail} ${known}`;
     return detail &&
       /^(orWbfHours|orWbfMethod|countyEffectivePercentOfGross|cityEffectivePercentOfGross|premium|socialSecurity|annualQualifyingPension)/.test(
@@ -415,9 +425,8 @@ const notAsked: Record<string, [label: string, value?: string]> = {
     "Property tax, rent, heat and disability payments (last year’s income was too high)",
     "No",
   ],
-  "Illinois partial Schedule ICR payments": ["Property tax that counts for the credit"],
-  "Kansas base-year history": ["Earlier bill that the refund is compared with", "A typical one, paid on time"],
-  "Maine partial qualifying payments": ["Property tax that counts for the credit"],
+  "Kansas base-year history": ["Kansas example’s earlier appraisal and bill (personal history can’t be entered)"],
+  "Minnesota example’s M1PR history": ["Minnesota property tax refund (prior return can’t be entered)"],
   "Michigan home heating claims": ["Home heating credit", "No"],
   "Missouri property credit income adjustments": ["Other income for the property tax credit", "$0"],
   "Montana Schedule 2EC refund history": ["Credits paid back to you last year", "$0"],
@@ -437,12 +446,17 @@ const homeOnly: Record<string, string> = {
 
 /** An answer that a total takes for granted, in the page's words. `where` says what has to change before it has a box. */
 export function assumedAnswer(
-  { control, label, effective }: { control: string; label: string; effective: string },
+  {
+    control,
+    label,
+    effective,
+    reliefChoice,
+  }: { control: string; label: string; effective: string; reliefChoice?: "Yes" | "No" },
   state: UsScenario["home"],
   joint: boolean,
   home: UsScenario["home"],
 ): { label: string; value: string; where?: "home" | "nowhere" } {
-  const value = plainValue(effective);
+  const value = reliefChoice ? `${effective} (select ${reliefChoice} before separate payments)` : plainValue(effective);
   if (control) return { label: labelOf(control, label, joint, home), value };
   const homeBox = homeOnly[label.replace(/ in a comparison$/, "")];
   if (homeBox) return { label: labelOf(homeBox, label, joint, home), value, where: "home" };

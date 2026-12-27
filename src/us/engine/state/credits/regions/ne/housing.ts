@@ -38,7 +38,10 @@ export function newJerseyPropertyTaxPaid(input: PropertyInput, program: Program)
     const j = input.jurisdictionInputs;
     if (j.njFreezeBound === "floor") return 0;
     if (j.njFreezeBound === "cap") return number(program.params, "deduction-cap", "USD/year");
-    const eligible = input.filingUnit.njWorksheetH ?? (j.seniorLaunchParcel ? njExample().baseTax : payment);
+    const eligible =
+      input.filingUnit.njWorksheetH ??
+      j.njHistory?.worksheetH ??
+      (j.seniorLaunchParcel ? njExample().baseTax : payment);
     // Worksheet H expressly uses the PAS-1 base even after a decline in the current bill.
     return Math.round(eligible);
   }

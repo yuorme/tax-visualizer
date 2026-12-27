@@ -1,16 +1,22 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { productionYear } from "../../../scripts/us/test-fixtures/production-year.ts";
 import { defaultUsScenario, restoreUsScenario } from "../../../src/ui/country/us-scenario.ts";
 import { changeHome, type UsScenario } from "../../../src/us/contracts/household.ts";
-import { loadYear } from "../../../src/us/data/load.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { calculateEmployeePayroll, nmFiledAssessmentGap } from "../../../src/us/engine/payroll/index.ts";
 import { wageComparison } from "../../../src/us/ui/wages/estimate.ts";
 import { child } from "../p414-midwest/production.ts";
 import cases from "./nm.json" with { type: "json" };
 
-const year = loadYear(2026);
-const data = { ...year, jurisdictions: year.jurisdictions.filter(j => ["US-TX", "US-NM"].includes(j.jurisdiction)) };
+let year: ReturnType<typeof productionYear>;
+let data: ReturnType<typeof productionYear>;
+
+test.beforeEach(() => {
+  year = productionYear(2026);
+  data = { ...year, jurisdictions: year.jurisdictions.filter(j => ["US-TX", "US-NM"].includes(j.jurisdiction)) };
+});
+
 const id = "nm-workers-compensation-assessment";
 
 function plain(home: UsScenario["home"], tenure: UsScenario["tenure"], wages: number[], children: number[]) {

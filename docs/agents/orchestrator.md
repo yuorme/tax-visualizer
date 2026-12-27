@@ -42,12 +42,16 @@ Keep tool output out of context to limit cost.
   Before filing or dispatching a US engine fix, search `src/us/ui` for a page control or a page-generated link
   that supplies the triggering inputs. If neither exists, defer the fix, link it to the issue for the form question
   that would expose it and fix it before that control ships. Acceptance and review standards stay unchanged.
-- Give each brief the issue number, role file, class, model ID, effort and base. List owned files, including
-  registries, fixtures and any expectations a fix changes. Specify checks, PR and the
-  [country’s year comparison](data-collector.md#when-done) for data.
-  Keep briefs self-contained without pasting issues. For agy see [launch guidance](dispatch.md#launching-agy).
-  Link the [US engine checklist](us-engine.md) in every US engine coder brief. Give each review its own scratch
-  directory outside the worktree. Take counts and ranges from the repo or issue ([M8](../retros/milestone-8.md)).
+- Give each brief the issue number, role file, class, model ID, effort, base, checks, PR and owned files
+  (registries, fixtures and changed expectations too). For data add the [year check](data-collector.md#when-done).
+  Keep briefs self-contained. Use [repo or issue figures](../retros/milestone-8.md) without pasting issues.
+  Follow [agy guidance](dispatch.md#launching-agy). Give each review its own scratch directory outside its worktree.
+- Link the [US engine checklist](us-engine.md) in every US engine coder brief. In the first brief for an assumed
+  answer, quote the relevant words if a statute governs it. Preserve the meaning of explicit answers,
+  including zero and No, unless correcting a documented error.
+- For form changes, ask in the first brief for a sweep using the form’s bindings. Try every parent choice,
+  set each available control in turn and check totals, cleared answers, notices and Undo. Derive expected
+  behaviour independently ([M12](../retros/milestone-12-part-9.md)).
 - Reserve `rev-codex` for one Codex review here. Other sessions and concurrent reviews use temporary detached worktrees.
 - Before each review, fetch and run `git merge-tree --write-tree origin/<PR base> <head>`. Resolve any conflict first
   ([M12](../retros/milestone-12-part-7.md)). Give each fresh reviewer the reported PR number, head, diff, issue
@@ -73,9 +77,12 @@ Keep tool output out of context to limit cost.
   in [published-vs-law.md](../published-vs-law.md), distinguishing user decisions from official guidance.
 - Read only the final report. Summarise its evidence. Request a replay or open a file only for gaps or contradictions.
 - Plan `fixer-simple` for small or one-area fixes and `fixer` for multi-file or tricky fixes.
-  Resolve ownership before fixes and re-reviews. Send the fixer the verdict, branch and
-  [open-PR and push rules](../../AGENTS.md#merging). Mechanical fixes start fresh. Otherwise reuse the author's
-  session only if the plan selects the same provider and model and the session used at most 300k tokens.
+  Resolve ownership before fixes and re-reviews. Include the verdict, branch, known CI failures and
+  [open-PR and push rules](../../AGENTS.md#merging) in the fix brief. Send it without waiting for CI.
+  Watch pending runs on the reviewed head and fix CI in the background with `timeout` and
+  `gh run watch <id> --exit-status`. Forward later failures to the coder.
+  Start mechanical fixes fresh. Otherwise reuse the author’s session only with the same planned provider and
+  model and at most 300k tokens used.
 - Re-review only the fix and what it touches. File new test gaps separately unless they hide a wrong value.
   Keep the PR's validation path. Defer or drop unrelated Markdown nits. In the first fix brief require a separate
   merge of `origin/<base>` first if behind. In round two check conflict resolutions and intervening base changes to
@@ -86,7 +93,6 @@ Keep tool output out of context to limit cost.
 - Stop fixing if a fix adds a blocking wrong result absent on `main` or a second fix fails on the same field.
   Rebuild the sound part as a smaller PR on `main` or get a [written design](../retros/milestone-12-part-5.md) first.
 - Decide approval under the [final fix rule](merge.md#merge-queue). Tax logic changes always need fresh review.
-- Watch fix-round CI using `gh run watch <id> --exit-status` with `timeout` in background. Send failures to the coder.
 - Batch approved research PRs that conflict only in `sources/INDEX.md`. Once the batch includes each reviewed head
   with its own files unchanged and every added index row, follow the [merge procedure](merge.md#merge-queue).
 

@@ -1,4 +1,4 @@
-import { rows } from "../../../../federal/parameters.ts";
+import { type Fields, rows } from "../../../../federal/parameters.ts";
 import { taxableBenefitTotal } from "../../../../federal/seniors.ts";
 import {
   amount,
@@ -23,6 +23,17 @@ export const federalTaxable: StateBaseFormula = context => {
   // Reconstruct the deduction before the federal zero floor, including the nonitemizer cash deduction.
   return [base(context, Math.round(federalLines(input).deduction), 0)];
 };
+
+export function michiganSpecialExemptions(input: Pick<BaseRuleContext["input"], "filingUnit">, p: Fields) {
+  const adults = input.filingUnit.adults.filter(a => a.legallyBlind || a.miSpecialExemption).length;
+  if (!p["disability-cutoff-age"]) return adults;
+  const cutoff = number(p, "disability-cutoff-age", "years");
+  return (
+    adults +
+    eligibleDependents(input).filter(d => d.miDisabilityExemptionClaimed && d.permanentlyDisabled && d.age <= cutoff)
+      .length
+  );
+}
 
 export const personalExemptions: StateBaseFormula = context => {
   const { input, program } = context;
@@ -54,15 +65,8 @@ export const personalExemptions: StateBaseFormula = context => {
     exemptions += boxes * number(p, "age-or-blind-exemption", "USD/year");
   }
   const personal = exemptions;
-  if (p["disability-cutoff-age"]) {
-    const cutoff = number(p, "disability-cutoff-age", "years");
-    for (const dependent of eligibleDependents(input)) {
-      if (dependent.miDisabilityExemptionClaimed && dependent.permanentlyDisabled && dependent.age <= cutoff)
-        exemptions += number(p, "special-personal-exemption", "USD/year");
-    }
-  }
   if (program.program === "mi-resident-income-v2") {
-    const special = input.filingUnit.adults.filter(a => a.legallyBlind || a.miSpecialExemption).length;
+    const special = michiganSpecialExemptions(input, p);
     exemptions += special * number(p, "special-personal-exemption", "USD/year");
     return [base(context, standard, exemptions, michiganRetirement(context, personal))];
   }
