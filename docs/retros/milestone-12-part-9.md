@@ -39,7 +39,9 @@ F means the orchestrator made the final decision. A blind pair gives two verdict
 
 ## Tokens and CI
 
-**11,992,614 known tokens** across 77 coding, fix and review jobs matched by role and time.
+Private job logs supply the job count, per-PR token counts, cutoff and exclusions below, plus the
+wait times, time parked and watcher expiries under **Interruptions and post-merge findings**.
+They record **11,992,614 known tokens** across 77 coding, fix and review jobs matched by role and time.
 The full total is unknown. Counts start at 03:15 UTC on December 26, missing earlier work on #1233,
 #1235 and #1204. Gemini counts are unknown, so #1246–#1248, #1225 and #1250 show reviews alone.
 The log also contains audits, Markdown work, closed branches and open #1254. Those jobs are excluded.
@@ -122,22 +124,32 @@ spacing and lost-answer notices. Other per-PR defects and time lost are unknown.
    The combined fix was `8f97de81`. #1233’s pair preceded the window. The separate final-fix rule was missed
    on [#1241](https://github.com/yuorme/tax-visualizer/pull/1241#issuecomment-8092243175). The orchestrator
    approved Oklahoma tax logic at `f59c02b0` without the required fresh review.
+   A [fresh review after merge](https://github.com/yuorme/tax-visualizer/pull/1241#issuecomment-8111288657)
+   approved the change.
 
 ## Proposed process changes
 
 All three are in the [orchestrator guide](../agents/orchestrator.md). Check each at the next retro.
 
-1. **Send CI failures with review findings.** On #1235, `e2e-features-6` failed on three successive heads.
-   Read the finished run before dispatching each fix. Count repeat failures already visible before dispatch.
+1. **Send CI failures with review findings.** On #1235, `e2e-features-6` failed in four consecutive runs
+   on [d74ce720](https://github.com/yuorme/tax-visualizer/actions/runs/51893116285),
+   [cc41eee8](https://github.com/yuorme/tax-visualizer/actions/runs/51899316150),
+   [e43f59fa](https://github.com/yuorme/tax-visualizer/actions/runs/51902646607) and
+   [45c60657](https://github.com/yuorme/tax-visualizer/actions/runs/51905383148).
+   The first three finished after their review verdicts. The same job can catch different problems,
+   so a repeat alone does not prove anyone missed a report. Send known failures with the fix brief
+   without waiting for CI. Watch pending runs on that head and forward later failures.
+   Count failures already visible at dispatch but omitted from the brief.
 2. **Define what a blank means.** #1240 took five rounds, including one to undo a change to explicit Yes.
    On #1249 the [first](https://github.com/yuorme/tax-visualizer/pull/1249#issuecomment-8097627055) and
    [second](https://github.com/yuorme/tax-visualizer/pull/1249#issuecomment-8100029246) reviews differed on
-   an Arkansas child exception. Quote the controlling words in the first brief and preserve explicit answers
-   as on main. Count later corrections to either interpretation.
-3. **Exercise the actual form in round one.** Review led to #1238’s
-   [394 blanks in 11 states](https://github.com/yuorme/tax-visualizer/pull/1241#issuecomment-8085901124)
-   despite 30,050 random totals. On #1252 the
-   [first fix](https://github.com/yuorme/tax-visualizer/pull/1252#issuecomment-8103248263) exposed 112
+   an Arkansas child exception. If a statute governs the answer, quote its relevant words in the first
+   brief. A typical bill may have no governing statute. Preserve the meaning of explicit answers unless
+   correcting a documented error. Count later corrections to either interpretation.
+3. **Exercise the actual form in round one.** After 30,050 random totals, the wider sweep for #1238
+   showed that the fix [filled 394 blanks](https://github.com/yuorme/tax-visualizer/pull/1241#issuecomment-8085901124)
+   across the 11 changed states plus home. On #1252 the
+   [first fix](https://github.com/yuorme/tax-visualizer/pull/1252#issuecomment-8103248263) exposed 112 distinct
    parent and answer pairs with missing or incomplete notices. Try every parent choice and each available
    control in turn. Count gaps found before review and those reviewers still find after recalculation or paired resets.
 

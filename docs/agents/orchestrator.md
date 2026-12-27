@@ -45,10 +45,10 @@ Keep tool output out of context to limit cost.
 - Give each brief the issue number, role file, class, model ID, effort, base, checks, PR and owned files
   (registries, fixtures and changed expectations too). For data add the [year check](data-collector.md#when-done).
   Keep briefs self-contained. Use [repo or issue figures](../retros/milestone-8.md) without pasting issues.
-  Follow [agy launch guidance](dispatch.md#launching-agy). Give each review a scratch directory outside its worktree.
+  Follow [agy guidance](dispatch.md#launching-agy). Give each review its own scratch directory outside its worktree.
 - Link the [US engine checklist](us-engine.md) in every US engine coder brief. In the first brief for an assumed
-  answer, quote the governing statute’s relevant words and specify that only blanks change. Explicit answers,
-  including zero and No, keep their meaning on main.
+  answer, quote the relevant words if a statute governs it. Preserve the meaning of explicit answers,
+  including zero and No, unless correcting a documented error.
 - For form changes, ask in the first brief for a sweep using the form’s bindings. Try every parent choice,
   set each available control in turn and check totals, cleared answers, notices and Undo. Derive expected
   behaviour independently ([M12](../retros/milestone-12-part-9.md)).
@@ -77,9 +77,10 @@ Keep tool output out of context to limit cost.
   in [published-vs-law.md](../published-vs-law.md), distinguishing user decisions from official guidance.
 - Read only the final report. Summarise its evidence. Request a replay or open a file only for gaps or contradictions.
 - Plan `fixer-simple` for small or one-area fixes and `fixer` for multi-file or tricky fixes.
-  Resolve ownership before fixes and re-reviews. Before each fix, read the reviewed head’s finished CI.
-  Include failures with the verdict, branch and [push rules](../../AGENTS.md#merging) in one brief.
-  Watch fix CI in the background with `timeout` and `gh run watch <id> --exit-status`. Report failures to the coder.
+  Resolve ownership before fixes and re-reviews. Include the verdict, branch, known CI failures and
+  [open-PR and push rules](../../AGENTS.md#merging) in the fix brief. Send it without waiting for CI.
+  Watch pending runs on the reviewed head and fix CI in the background with `timeout` and
+  `gh run watch <id> --exit-status`. Forward later failures to the coder.
   Start mechanical fixes fresh. Otherwise reuse the author’s session only with the same planned provider and
   model and at most 300k tokens used.
 - Re-review only the fix and what it touches. File new test gaps separately unless they hide a wrong value.
