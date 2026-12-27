@@ -234,6 +234,7 @@ def compute(row, view, *, care=True, saver=True, claims=True, joint_std=None, ex
             county_tax, city_tax = local_bill - local_eic, 0
         else:
             county_tax, city_tax = local_tax(taxable, single, eic)
+        if view != "aligned":
             if "countyEffectivePercentOfGross" in overrides:
                 county_tax = gross * overrides["countyEffectivePercentOfGross"] / 100
             if "cityEffectivePercentOfGross" in overrides:
@@ -241,7 +242,7 @@ def compute(row, view, *, care=True, saver=True, claims=True, joint_std=None, ex
         # County Code §20-79 and the approved FY27 budget. The grant survives
         # the filing floor. Allegany is the aligned control in every case.
         grant = 0
-        if view != "aligned" and "countyEffectivePercentOfGross" not in overrides:
+        if eic and view != "aligned" and "countyEffectivePercentOfGross" not in overrides:
             residents = next(n for code, n, _ in localities() if code == "031")
             grant = ((56 * refund + 50) // 100) * residents / 6265347
         state = pre - nr - min(senior, pre - nr) - child - refund
@@ -348,6 +349,8 @@ def calculate(row, quantities, cells):
         "md-local-eic": aligned["local_eic"],
         "review-county": aligned["local_bill"] - aligned["local_eic"],
         "review-refund": income_refund,
+        # https://github.com/yuorme/tax-visualizer/pull/1265#issuecomment-8124643328
+        "review-montgomery": home["grant"],
         "md-schedule-1a": aligned["enhanced"],
     }
     for field in ("federal-social-security", "federal-medicare", "federal-additional-medicare"):

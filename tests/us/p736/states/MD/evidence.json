@@ -342,7 +342,7 @@
       "line": "No county had adopted"
     },
     {
-      "fields": ["default-local-refund"],
+      "fields": ["default-local-refund", "review-montgomery"],
       "file": "p1184-md-budget.txt",
       "line": "County Match Reduction from 60% to 56%",
       "estimate": {
@@ -352,12 +352,12 @@
       }
     },
     {
-      "fields": ["default-local-refund"],
+      "fields": ["default-local-refund", "review-montgomery"],
       "file": "p4-sa-census-counties.txt",
       "line": "050,24,031,Maryland,Montgomery County,1074582"
     },
     {
-      "fields": ["local-refund", "default-local-refund"],
+      "fields": ["local-refund", "default-local-refund", "review-montgomery"],
       "file": "p612-montgomery-supplement.txt",
       "line": "The County supplements the State’s refund by 56%"
     },
@@ -1057,9 +1057,129 @@
       "modeled": 1234.725,
       "replacement": "review-county",
       "review": "https://github.com/yuorme/tax-visualizer/pull/960#issuecomment-7795308386"
+    },
+    {
+      "id": "MD/single-eitc/owner",
+      "view": "statewide",
+      "finding": "md-montgomery",
+      "line": "household_refundable_local_tax_credits",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/household/income/household/household_refundable_local_tax_credits.py#L10-L13",
+      "publisher": {
+        "file": "p1184-md-budget.txt",
+        "line": "County Match Reduction from 60% to 56%"
+      },
+      "calculation": "PE sums named local refunds without resident weighting. Federal EIC 475, Maryland refundable EIC 475. FY27 estimate round(475 × .56) = 266. County share 266 × 1074582 / 6265347 = 45.6222.",
+      "modeled": 0,
+      "replacement": "review-montgomery",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/1265#issuecomment-8124643328"
+    },
+    {
+      "id": "MD/single-eitc/renter",
+      "view": "statewide",
+      "finding": "md-montgomery",
+      "line": "household_refundable_local_tax_credits",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/household/income/household/household_refundable_local_tax_credits.py#L10-L13",
+      "publisher": {
+        "file": "p1184-md-budget.txt",
+        "line": "County Match Reduction from 60% to 56%"
+      },
+      "calculation": "PE sums named local refunds without resident weighting. Federal EIC 475, Maryland refundable EIC 475. FY27 estimate round(475 × .56) = 266. County share 266 × 1074582 / 6265347 = 45.6222.",
+      "modeled": 0,
+      "replacement": "review-montgomery",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/1265#issuecomment-8124643328"
+    },
+    {
+      "id": "MD/hoh-eitc-two-children/owner",
+      "view": "statewide",
+      "finding": "md-montgomery",
+      "line": "household_refundable_local_tax_credits",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/household/income/household/household_refundable_local_tax_credits.py#L10-L13",
+      "publisher": {
+        "file": "p1184-md-budget.txt",
+        "line": "County Match Reduction from 60% to 56%"
+      },
+      "calculation": "PE sums named local refunds without resident weighting. Federal EIC 6610, Maryland refundable EIC 2975. FY27 estimate round(2975 × .56) = 1666. County share 1666 × 1074582 / 6265347 = 285.7389.",
+      "modeled": 0,
+      "replacement": "review-montgomery",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/1265#issuecomment-8124643328"
+    },
+    {
+      "id": "MD/hoh-eitc-two-children/renter",
+      "view": "statewide",
+      "finding": "md-montgomery",
+      "line": "household_refundable_local_tax_credits",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/household/income/household/household_refundable_local_tax_credits.py#L10-L13",
+      "publisher": {
+        "file": "p1184-md-budget.txt",
+        "line": "County Match Reduction from 60% to 56%"
+      },
+      "calculation": "PE sums named local refunds without resident weighting. Federal EIC 6610, Maryland refundable EIC 2975. FY27 estimate round(2975 × .56) = 1666. County share 1666 × 1074582 / 6265347 = 285.7389.",
+      "modeled": 0,
+      "replacement": "review-montgomery",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/1265#issuecomment-8124643328"
+    },
+    {
+      "id": "MD/hoh-child-care/owner",
+      "view": "statewide",
+      "finding": "md-montgomery",
+      "line": "household_refundable_local_tax_credits",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/household/income/household/household_refundable_local_tax_credits.py#L10-L13",
+      "publisher": {
+        "file": "p1184-md-budget.txt",
+        "line": "County Match Reduction from 60% to 56%"
+      },
+      "calculation": "PE sums named local refunds without resident weighting. Federal EIC 2728, Maryland refundable EIC 412. FY27 estimate round(412 × .56) = 231. County share 231 × 1074582 / 6265347 = 39.6193.",
+      "modeled": 0,
+      "replacement": "review-montgomery",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/1265#issuecomment-8124643328"
+    },
+    {
+      "id": "MD/hoh-child-care/renter",
+      "view": "statewide",
+      "finding": "md-montgomery",
+      "line": "household_refundable_local_tax_credits",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/household/income/household/household_refundable_local_tax_credits.py#L10-L13",
+      "publisher": {
+        "file": "p1184-md-budget.txt",
+        "line": "County Match Reduction from 60% to 56%"
+      },
+      "calculation": "PE sums named local refunds without resident weighting. Federal EIC 2728, Maryland refundable EIC 412. FY27 estimate round(412 × .56) = 231. County share 231 × 1074582 / 6265347 = 39.6193.",
+      "modeled": 0,
+      "replacement": "review-montgomery",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/1265#issuecomment-8124643328"
+    },
+    {
+      "id": "MD/mfj-eitc-two-children/owner",
+      "view": "statewide",
+      "finding": "md-montgomery",
+      "line": "household_refundable_local_tax_credits",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/household/income/household/household_refundable_local_tax_credits.py#L10-L13",
+      "publisher": {
+        "file": "p1184-md-budget.txt",
+        "line": "County Match Reduction from 60% to 56%"
+      },
+      "calculation": "PE sums named local refunds without resident weighting. Federal EIC 7316, Maryland refundable EIC 3292. FY27 estimate round(3292 × .56) = 1844. County share 1844 × 1074582 / 6265347 = 316.2681.",
+      "modeled": 0,
+      "replacement": "review-montgomery",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/1265#issuecomment-8124643328"
+    },
+    {
+      "id": "MD/mfj-eitc-two-children/renter",
+      "view": "statewide",
+      "finding": "md-montgomery",
+      "line": "household_refundable_local_tax_credits",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/household/income/household/household_refundable_local_tax_credits.py#L10-L13",
+      "publisher": {
+        "file": "p1184-md-budget.txt",
+        "line": "County Match Reduction from 60% to 56%"
+      },
+      "calculation": "PE sums named local refunds without resident weighting. Federal EIC 7316, Maryland refundable EIC 3292. FY27 estimate round(3292 × .56) = 1844. County share 1844 × 1074582 / 6265347 = 316.2681.",
+      "modeled": 0,
+      "replacement": "review-montgomery",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/1265#issuecomment-8124643328"
     }
   ],
-  "digest": "8a4d100a1e1779916e2bdc0d40a4f9066fbe4b0485971f5e7d819e879420c430",
+  "digest": "1f750fc5bc5805337b6552d3e42f4a4417aeaf39db78b0f0fce9f79c61b2697d",
   "probes": [
     {
       "id": "MD/single/owner",

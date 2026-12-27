@@ -1,11 +1,31 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { complete, household, near, year } from "../p414-midwest/production.ts";
+import { child, complete, household, near, year } from "../p414-midwest/production.ts";
 import golden from "./eligibility.json" with { type: "json" };
 
 const md = { ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === "US-MD") };
 const wages = [golden.wages];
 const grant = "montgomery-working-families-income-supplement";
+
+test("A gross-wage county entry reaches Schedule A and the Maryland care refund", () => {
+  for (const { rate, paid, allowed, refund, annual } of golden.care) {
+    const s = household("US-MD", {
+      wages: [15877],
+      status: "head-of-household",
+      dependents: [child(9), child(3), child(14)],
+      entries: { annualTaxableSpending: 10000, monthlyQualifyingRent: 0 },
+      overrides: { countyEffectivePercentOfGross: rate },
+    });
+    s.filingUnit.adults[0].annualHealthPremium = 7471;
+    s.filingUnit.dependentCare = { persons: [{ personId: "child-9", ageAtCare: 9, netExpenses: 7945 }] };
+    const r = complete(s, md);
+    assert.equal(r.tax("county-income"), paid);
+    assert.equal(r.income.federal.allowedSalt, paid);
+    assert.equal(r.income.federal.additionalLines.dependentCareCredit, allowed);
+    assert.equal(r.credit("md-dependent-care:refundable"), refund);
+    assert.equal(Number(r.bar.tax.netYearlyTax?.toFixed(2)), annual);
+  }
+});
 
 // Actual age on December 31. Pub. 596 counts a January 1 birthday for the lower age test.
 for (const eligibleSsn of [true, false]) {

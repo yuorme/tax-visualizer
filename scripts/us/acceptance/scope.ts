@@ -226,9 +226,10 @@ export const reviewedCaptures: Readonly<Record<string, { digest: string; review:
     review: "https://github.com/yuorme/tax-visualizer/pull/950#issuecomment-7793638955",
   },
   MD: {
-    digest: "8a4d100a1e1779916e2bdc0d40a4f9066fbe4b0485971f5e7d819e879420c430",
-    // Second independent acceptance https://github.com/yuorme/tax-visualizer/pull/1186#issuecomment-8043353449
-    review: "https://github.com/yuorme/tax-visualizer/pull/1186#issuecomment-8043076941",
+    digest: "1f750fc5bc5805337b6552d3e42f4a4417aeaf39db78b0f0fce9f79c61b2697d",
+    // Earlier reviews https://github.com/yuorme/tax-visualizer/pull/1186#issuecomment-8043353449
+    // https://github.com/yuorme/tax-visualizer/pull/1186#issuecomment-8043076941
+    review: "https://github.com/yuorme/tax-visualizer/pull/1265#issuecomment-8124643328",
   },
   ME: {
     digest: "3acc3c741342e68736d53fb88ecb55e3eb22defd509043c89ee133fa9213b9e4",

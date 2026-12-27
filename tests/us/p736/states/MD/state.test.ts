@@ -110,6 +110,7 @@ function checkLines(sample: Sample, sheet: Row) {
     }
     const field = `${prefix}local-refund`;
     const grant = amount(field);
+    if (prefix) check("review-montgomery", state.localSupplement?.amount ?? 0);
     const match = Math.floor((amount("md-eitc-reconciliation-refundable") * 56 + 50) / 100);
     assert.equal(state.localSupplement?.amount ?? 0, prefix ? (match * 1074582) / 6265347 : 0, id);
     const benefits = tax.lines.filter(l => l.category === "refundable-credit");
@@ -227,7 +228,7 @@ test("Maryland rejects offsetting $14 swaps and every blanked required zero befo
   };
   for (const [id, sheet] of tables.hand) {
     for (const [field, value] of Object.entries(sheet)) {
-      if (value === "0.0000" || field === "default-local-refund")
+      if (value === "0.0000" || field === "default-local-refund" || field === "review-montgomery")
         assert.throws(() => mutate(id, { [field]: "" }), new RegExp(`missing ${field}`));
     }
   }
