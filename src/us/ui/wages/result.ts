@@ -5,6 +5,7 @@ import { $ } from "../../../ui/dom.ts";
 import { displayEfficiency } from "../../../ui/driving-units.ts";
 import type { UsScenario } from "../../contracts/household.ts";
 import type { Evidence, Jurisdiction, ResolvedInput } from "../../contracts/values.ts";
+import { familyLimits } from "../../engine/household/blank-answers.ts";
 import { taxTypes, usd, whole, whyNone } from "../regions/chart.ts";
 import { assumedAnswer, labelOf, needOf, plain } from "../topics/cards.ts";
 import type { HalfBenefits } from "../topics/editor.ts";
@@ -342,6 +343,24 @@ function stateAnswers(
   for (const { label, input } of column.assumptions)
     if (/^NM covered/.test(label) && input.status === "available")
       each(label, "nmCoveredQuarters", "Quarters with a covered job", String(input.value));
+  // Until a pension type is chosen, one link opens both follow-up questions.
+  if (state === "US-NY") {
+    for (const i of scenario.filingUnit.adults.keys()) {
+      const pension = answers.find(a => a.id === `us-topic-nyPension-${i + 1}`);
+      if (!pension) continue;
+      pension.label = joint ? (i ? "Spouse’s pension" : "Your pension") : "Pension";
+      for (const [key, text] of [
+        ["nyAfterBirthday", "after qualifying birthday"],
+        ["nyDisabilityPay", "disability pay"],
+      ]) {
+        const index = answers.findIndex(a => a.id === `us-topic-${key}-${i + 1}` && !names.has(a.id));
+        if (index < 0) continue;
+        const [detail] = answers.splice(index, 1);
+        const amount = detail.value.split(" (")[0];
+        pension.value += key === "nyAfterBirthday" ? `, ${amount} ${text}` : `, ${text} ${amount}`;
+      }
+    }
+  }
   return answers;
 }
 
@@ -360,7 +379,16 @@ export function showAssumed(
   const expanded = new Set(Array.from(list.querySelectorAll("details[open] > summary"), el => el.textContent));
   list.replaceChildren();
   const groups: { name: string; answers: Assumed[]; note?: string }[] = [];
+  const completed: Jurisdiction[] = [];
   const onPage = (id: string) => names.has(id) || !!document.getElementById(id);
+  const changeNames = new Map<string, HTMLElement[]>();
+  function nameChange(button: HTMLElement, label: string, value: string) {
+    const name = `Change ${label} ${value}`;
+    button.setAttribute("aria-label", name);
+    const matches = changeNames.get(name) ?? [];
+    matches.push(button);
+    changeNames.set(name, matches);
+  }
   function group(parent: HTMLElement, answers: Assumed[]) {
     if (!answers.length) return;
     const rows = element("ul");
@@ -368,7 +396,7 @@ export function showAssumed(
       const row = element("li");
       const line = onPage(id) ? link("", () => go(id)) : element("div");
       if (id) line.dataset.control = id;
-      if (onPage(id)) line.setAttribute("aria-label", `Change ${label} ${value}`);
+      if (onPage(id)) nameChange(line, label, value);
       line.append(element("span", label), " ", element("b", value));
       row.append(line);
       if (note) row.append(element("small", note));
@@ -387,7 +415,7 @@ export function showAssumed(
       const shown = text.charAt(0).toUpperCase() + text.slice(1);
       const change = onPage(id) ? link(shown, () => go(id)) : element("span", shown);
       if (id) change.dataset.control = id;
-      if (onPage(id)) change.setAttribute("aria-label", `Change ${label} ${value}`);
+      if (onPage(id)) nameChange(change, label, value);
       line.append(change);
     }
     parent.append(element("p", value, "us-note"), line);
@@ -409,6 +437,7 @@ export function showAssumed(
     [away, estimate.destination],
   ] as const) {
     if (!state || stateIn(results, state)?.status !== "complete") continue;
+    completed.push(state);
     const name = jurisdictionNames[state];
     const answers = propertyBill(column, scenario, find("annualPropertyBill", state));
     for (const answer of stateAnswers(column, state, scenario, names)) {
@@ -552,7 +581,22 @@ export function showAssumed(
     for (const group of groups) group.answers = group.answers.filter(a => !shared.some(b => b.id === a.id));
   }
   groups.push({ name: "Every state", answers: [...people, ...shared, ...typical, ...zero] });
-  const count = facts + groups.reduce((sum, group) => sum + group.answers.length, 0);
+  const limits = completed.length ? familyLimits(scenario.filingUnit, completed) : [];
+  if (limits.length) {
+    const block = element("div", undefined, "us-limits");
+    block.append(element("p", "Family assumptions you can’t change here", "us-note"));
+    const items = element("ul");
+    const item = element("li");
+    const text = element("div");
+    const lines = element("div");
+    for (const line of limits) lines.append(element("div", line));
+    text.append(lines);
+    item.append(text);
+    items.append(item);
+    block.append(items);
+    list.append(block);
+  }
+  const count = facts + Number(!!limits.length) + groups.reduce((sum, group) => sum + group.answers.length, 0);
   // Show the bills, claims and other positive amounts before the No and zero answers.
   // On long lists each state keeps its own disclosure, including any reason a box isn't available.
   const quiet = ({ value, note }: Assumed) => !note && (value === "No" || value === "$0");
@@ -568,14 +612,14 @@ export function showAssumed(
     group(section, main);
     const disability = answers.filter(a => a.disability);
     if (disability.length) {
-      section.append(element("p", "No disability claims", "us-note"));
+      section.append(element("p", "Disability answers", "us-note"));
       for (const person of [1, 2]) {
         const related = disability.filter(a => a.disability?.person === person);
         factsFor(
-          joint ? (person === 1 ? "You" : "Spouse") : "",
+          joint ? (person === 1 ? "You · No" : "Spouse · No") : "No",
           related.map(({ id, label, disability }) => {
             const text = disability?.text ?? label;
-            return [id, text, `Change ${text} (${label}, No)`];
+            return [id, text, `Change ${text} (${name}, ${label}, No)`];
           }),
           section,
         );
@@ -602,6 +646,10 @@ export function showAssumed(
     );
     if (note) section.append(element("p", note, "us-note"));
   }
+  for (const [name, buttons] of changeNames)
+    if (buttons.length > 1)
+      for (const button of buttons)
+        button.setAttribute("aria-label", `${name} in ${button.closest("section")?.dataset.state}`);
   root.hidden = !count;
   $("us-assumed-title").textContent = `Based on ${count} assumed ${count === 1 ? "answer" : "answers"}`;
 }

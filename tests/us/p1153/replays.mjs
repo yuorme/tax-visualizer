@@ -13,7 +13,7 @@ import {
 } from "../../e2e/helpers/finish-edits.mjs";
 import { BUILT_HTML, openPage, PAGE_URL, readBuild } from "../../e2e/page.mjs";
 
-const [path, only = ""] = process.argv.slice(2);
+const [path, only = "", colorScheme = "light"] = process.argv.slice(2);
 const html = path ? readBuild(path) : BUILT_HTML;
 const single = "single";
 const head = "head-of-household";
@@ -190,6 +190,147 @@ function tools(page) {
 }
 
 const cases = {};
+
+cases["review: long comparison groups family facts and names each link once"] = async ({ page, open }) => {
+  const dependents = [3, 8].map((age, i) => child(age, { id: "dependent-" + (i + 1) }));
+  const s = renter(
+    "US-NJ",
+    joint,
+    [1, 2].map(n =>
+      adult(n, {
+        age: n === 1 ? 69 : 67,
+        grossAnnualWages: 20000,
+        annualQualifyingPension: 9500,
+        unfiledSocialSecurity: { gross: 15000 },
+        ...usualPremium,
+      }),
+    ),
+    {
+      dependents,
+      dependentCare: { persons: dependents.map(d => ({ personId: d.id, ageAtCare: d.age, netExpenses: 3900 })) },
+    },
+  );
+  s.tenure = "owner";
+  s.household = {};
+  await open(s, "Home", "US-MI");
+  await assumptions(page);
+  const list = page.locator("#us-assumed-list");
+  const count = Number((await page.textContent("#us-assumed-title")).match(/\d+/)[0]);
+  assert.equal(count, await list.locator("li,.us-zero > *,.us-facts button").count());
+  assert.ok(count <= 45, count);
+  assert.equal(await list.locator(".us-limits").count(), 1);
+  const names = await list
+    .locator("button")
+    .evaluateAll(items => items.map(item => item.getAttribute("aria-label") || item.textContent));
+  assert.deepEqual(names, [...new Set(names)]);
+};
+
+const linkFor = (page, id) => page.locator(`#us-assumed-list button[data-control="us-topic-${id}"]`);
+async function follow(page, id) {
+  await assumptions(page);
+  const button = linkFor(page, id);
+  assert.equal(await button.count(), 1, id);
+  await button.press("Enter");
+  await page.waitForFunction(id => document.activeElement.id === "us-topic-" + id, id);
+}
+
+for (const away of [false, true]) {
+  cases[`review: Michigan working-age zeros ${away ? "away" : "home"}`] = async ({
+    page,
+    open,
+    box,
+    enter,
+    settled,
+  }) => {
+    const s = renter(away ? "US-KY" : "US-MI", single, [
+      adult(1, { age: 32, grossAnnualWages: 22500, ...usualPremium }),
+    ]);
+    s.household = { monthlyQualifyingRent: 1275 };
+    await open(s, "Home", away ? "US-MI" : "US-KY");
+    for (const id of ["miOtherReceipts", "miAdditionalPremiums"]) {
+      assert.match(await linkFor(page, id).getAttribute("aria-label", { timeout: 1000 }), /\$0/);
+      await follow(page, id);
+      await enter(box(id), "0");
+      await settled();
+      assert.equal(await linkFor(page, id).count(), 0);
+    }
+  };
+}
+
+cases["review: Michigan spouse and repeated exemption names"] = async ({ page, open, box, settled }) => {
+  const s = renter(
+    "US-MI",
+    joint,
+    [39000, 19000].map((grossAnnualWages, i) => adult(i + 1, { age: 40, grossAnnualWages, ...usualPremium })),
+  );
+  s.household = { monthlyQualifyingRent: 1275 };
+  await open(s, "Home", "US-NJ");
+  for (const [key, state] of [
+    ["miSpecialExemption", "Michigan"],
+    ["njDisabled", "New Jersey"],
+  ])
+    assert.match(await linkFor(page, key + "-2").getAttribute("aria-label"), new RegExp(state));
+  await follow(page, "miSpecialExemption-1");
+  await box("miSpecialExemption-1").selectOption("true");
+  await settled();
+  const section = page.locator('#us-assumed-list [data-state="Michigan"]');
+  assert.doesNotMatch(await section.textContent(), /No disability claims/);
+  assert.match(await section.textContent(), /Spouse.*No/);
+};
+
+cases["review: New York pension opens both renter answers"] = async ({ page, open, box, total, enter }) => {
+  const s = renter("US-NY", single, [
+    adult(1, { age: 60, grossAnnualWages: 22000, annualQualifyingPension: 31000, ...usualPremium }),
+  ]);
+  s.household = { monthlyQualifyingRent: 1275 };
+  await open(s, "Home", "US-KY");
+  const section = page.locator('#us-assumed-list [data-state="New York"]');
+  assert.doesNotMatch(await section.textContent(), /property tax bill/);
+  assert.match(await linkFor(page, "nyPension-1").textContent(), /\$15,500.*disability pay.*\$0/i);
+  await follow(page, "nyPension-1");
+  await box("nyPension-1").selectOption("ordinary");
+  assert.equal(await total(), 8485);
+  await follow(page, "nyDisabilityPay-1");
+  await follow(page, "nyAfterBirthday-1");
+  await enter(box("nyAfterBirthday-1"), "0");
+  assert.equal(await total(), 9563);
+};
+
+for (const [state, words] of [
+  ["MA", /over half.*upkeep/],
+  ["OR", /care household/],
+  ["OH", /dependent exemption/],
+  ["NJ", /full-time student/],
+  ["CA", /care in California/],
+]) {
+  cases[`review: ${state} family limits`] = async ({ page, open }) => {
+    const saver = state === "NJ";
+    const dependents = [3, 8].map((age, i) => child(age, { id: "dependent-" + (i + 1) }));
+    const s = renter(
+      "US-" + state,
+      saver ? single : joint,
+      saver
+        ? [adult(1, { age: 24, grossAnnualWages: 24500, roth401kAnnual: 2000 })]
+        : [adult(1, { age: 37, grossAnnualWages: 48600 }), adult(2, { age: 34, grossAnnualWages: 32400 })],
+      saver
+        ? {}
+        : {
+            dependents,
+            dependentCare: { persons: dependents.map(d => ({ personId: d.id, ageAtCare: d.age, netExpenses: 4800 })) },
+          },
+    );
+    s.household = { monthlyQualifyingRent: 1200 };
+    await open(s, "Home", "US-KY");
+    await assumptions(page);
+    const limits = page.locator("#us-assumed-list .us-limits");
+    assert.equal(await limits.count(), 1);
+    const text = await limits.textContent();
+    assert.match(text, words);
+    assert.match(text, /can’t change/);
+    assert.match(text, /January 1/);
+    assert.match(text, /blind/);
+  };
+}
 cases["disclosure: Hawaii and Maine share one monthly rent"] = async ({ page, open, box }) => {
   await open(renter("US-HI", single, [adult(1, { age: 30, grossAnnualWages: 25000 })]), "Home", "US-ME");
   await assumptions(page);
@@ -616,7 +757,7 @@ try {
   // Side by side, because most of the time goes on opening the page.
   await Promise.all(
     [375, 1280].map(async width => {
-      const { page, errors, close } = await openPage(browser, { width, html });
+      const { page, errors, close } = await openPage(browser, { width, html, colorScheme });
       await page.addInitScript(() => {
         if (!navigator.clipboard) Object.defineProperty(navigator, "clipboard", { value: {} });
         navigator.clipboard.writeText = async copied => {

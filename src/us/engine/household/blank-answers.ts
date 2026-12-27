@@ -6,11 +6,57 @@ import type { HouseholdJurisdictionResult } from "../household.ts";
 import { netBenefits } from "../state/base/regions/ne/retirement.ts";
 import { possiblePriorFreeze } from "../state/credits/regions/ne/new-jersey.ts";
 import { housingIncome } from "../state/credits/regions/sa/maryland-housing.ts";
+import { section24Dependent } from "../state/credits/shared.ts";
 import { roundProduct } from "../state/federal-deduction/rounding.ts";
 import { kansasPropertyPayment } from "../state/ks/property.ts";
 import { riLandEquivalent } from "../state/northeast.ts";
 import { decimalSum } from "../wage-arithmetic.ts";
 import { type AssumedAnswer, disclosure, dollars } from "./senior-answers.ts";
+
+// Shared links can contain facts the form can't edit. Only describe missing answers.
+export function familyLimits(unit: FilingUnit, states: UsScenario["home"][]) {
+  const { adults, dependents, dependentCare: care } = unit;
+  const lines: string[] = [];
+  const filers = adults.map(a => {
+    const facts = [];
+    if (a.careFullTimeStudent === undefined) facts.push("full-time student");
+    if (a.legallyBlind === undefined) facts.push("legal blindness");
+    if (a.claimableAsDependent === undefined && a.ohExemptionAllowableToAnother === undefined)
+      facts.push("dependent claim by others");
+    return facts.join(", no ");
+  });
+  if (filers.every(f => f === filers[0])) {
+    if (filers[0]) lines.push(`Filers · No ${filers[0]}`);
+  } else
+    filers.forEach((facts, i) => {
+      if (facts) lines.push(`${i ? "Your spouse" : "You"} · No ${facts}`);
+    });
+  if ([...adults, ...dependents].some(p => p.januaryFirstBirthday === undefined))
+    lines.push("Unspecified birthdays fall after January 1");
+  if (states.includes("US-MA") && (dependents.length || care) && unit.maForm1?.paidOverHalfHomeUpkeep === undefined)
+    lines.push("Massachusetts assumes you pay over half the home upkeep");
+  if (care?.persons.some(p => p.residenceTestMet === undefined))
+    lines.push("Care eligibility follows months at home, counting newborns from birth");
+  if (dependents.length && dependents.every(d => d.providedOverHalfOwnSupport === undefined))
+    lines.push("You provide most of each dependent’s support");
+  if (states.includes("US-OR") && care && dependents.some(d => d.orWfhdcHouseholdMember === undefined))
+    lines.push("Oregon includes children living with you in your care household");
+  if (states.includes("US-OH") && dependents.some(d => d.ohDependentExemption === undefined && section24Dependent(d)))
+    lines.push("Ohio allows a dependent exemption for children qualifying for federal dependent credits");
+  if (states.includes("US-CA") && care && care.caServiceLocation === undefined)
+    lines.push("You paid for care in California");
+  if (
+    states.includes("US-MI") &&
+    dependents.some(d => d.permanentlyDisabled && d.miDisabilityExemptionClaimed === undefined)
+  )
+    lines.push("Michigan assumes no separate child disability exemption");
+  if (
+    states.includes("US-IA") &&
+    adults.some(a => a.annualQualifyingPension && a.iaDisabledForPensionExclusion === undefined)
+  )
+    lines.push("Iowa assumes no disability exclusion for pensions");
+  return lines;
+}
 
 // Keep the topic field's full label for the existing note and editor contract.
 // The short text on NamedBlank is what the visitor sees beside the total.

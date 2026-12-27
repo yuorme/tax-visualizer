@@ -192,7 +192,9 @@ export function seniorAnswers(
     if (proxy)
       local("miHomesteadTaxableValueExcludingFarmland", "Michigan homestead taxable value (USD)", proxy.effective);
   }
-  if (state === "US-MI")
+  if (state === "US-MI") {
+    blank("miOtherReceipts", "Other Michigan household resources (USD)", "$0", "Retirement");
+    blank("miAdditionalPremiums", "Additional Michigan medical premiums (USD)", "$0", "Retirement");
     adults.forEach((a, i) => {
       if (
         a.annualQualifyingPension &&
@@ -207,6 +209,7 @@ export function seniorAnswers(
           "Retirement",
         );
     });
+  }
   if (state === "US-ME" && !owner && j.annualQualifyingRent.status === "available") {
     const housing = data.housingCredits;
     const rule = housing.status === "available" && housing.programs.find(p => p.program === "me-property-fairness-v2");
@@ -534,8 +537,6 @@ export function seniorAnswers(
           "Michigan homestead taxable value (USD)",
           `${dollars(j.miHomesteadTaxableValueExcludingFarmland)} (estimated ceiling ${dollars(number(mi, "owner-taxable-value-maximum", "USD"))})`,
         );
-      blank("miOtherReceipts", "Other Michigan household resources (USD)", "$0", "Retirement");
-      blank("miAdditionalPremiums", "Additional Michigan medical premiums (USD)", "$0", "Retirement");
       adults.forEach((a, i) => {
         if (a.miSpecialExemption === undefined && !a.legallyBlind)
           add(`miSpecialExemption-${i + 1}`, `Earner ${i + 1} Michigan disability exemption`, "No", "Retirement");

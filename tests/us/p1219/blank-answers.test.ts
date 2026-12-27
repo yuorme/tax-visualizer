@@ -352,3 +352,50 @@ test("NM · a partial year of rental payments supplies the senior rebate", () =>
   replay(s, "nmPitRcRent", 12370);
   assert.ok(!read(household("NM", 75, 150000, "rent")).find("nmPitRcRent"));
 });
+
+// PR #1264 review. These are paired changes in signed annual tax. A declared
+// answer must reproduce the blank exactly and cease to be an assumption.
+for (const [key, delta] of [
+  ["miOtherReceipts", 43],
+  ["miAdditionalPremiums", -42],
+] as const)
+  test(`Michigan working-age claim · ${key} at home and away`, () => {
+    for (const away of [false, true]) {
+      const s = household(away ? "KY" : "MI", 32, 22500, "rent");
+      s.household.monthlyQualifyingRent = 1275;
+      // Hold spending and driving fixed when changing home. Otherwise the
+      // Kentucky benchmarks also change Michigan sales and gasoline tax.
+      if (away) {
+        const q = wageComparison({ scenario: { ...s, home: "US-MI" } }, data, []).quantities;
+        assert.equal(q.annualTaxableSpending.status, "available");
+        assert.equal(q.annualMiles.status, "available");
+        s.household.annualTaxableSpending = q.annualTaxableSpending.value;
+        s.household.annualMiles = q.annualMiles.value;
+      }
+      for (const value of [undefined, 0, 2200]) {
+        s.filingUnit[key] = value;
+        const estimate = wageComparison({ scenario: s, destination: away ? "US-MI" : "US-KY" }, data, []);
+        const result = away ? estimate.destination : estimate.home;
+        assert.equal(result.status, "available");
+        assert.equal(result.tax.status, "complete");
+        assert.equal(result.tax.netYearlyTax.toFixed(2), (1834.48 + (value ? delta : 0)).toFixed(2));
+        assert.deepEqual(
+          result.assumedAnswers.filter(a => a.control === key).map(a => a.effective),
+          value === undefined ? ["$0"] : [],
+        );
+      }
+    }
+  });
+
+test("NY renter · ordinary pension and half the payments after the birthday", () => {
+  const s = household("NY", 60, 22000, "rent");
+  s.household.monthlyQualifyingRent = 1275;
+  const a = s.filingUnit.adults[0];
+  a.annualQualifyingPension = 31000;
+  const before = read(s);
+  assert.equal(before.total.toFixed(2), "8485.38");
+  Object.assign(a, { nyPension: "ordinary", nyDisabilityPay: 0, nyAfterBirthday: 15500 });
+  assert.equal(read(s).total, before.total);
+  a.nyAfterBirthday = 0;
+  assert.equal(read(s).total.toFixed(2), "9562.92");
+});
