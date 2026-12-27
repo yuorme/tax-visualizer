@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
+import { createYearFixture } from "../scripts/test-fixtures/year.ts";
 import { provinceSchema } from "../src/data/schema.ts";
 import { ElectionBound as Bound } from "../src/engine/election-bounds.ts";
 import { healthServicesFund } from "../src/engine/health-services-fund.ts";
@@ -9,7 +10,6 @@ import { blank, compute, type Household, type Person } from "../src/engine/index
 import { pensionElectionBounds } from "../src/engine/pension-splitting.ts";
 import { quebecElectionCostBound } from "../src/engine/quebec-pension-search.ts";
 import { scheduleF } from "./qc-health-fund-form.ts";
-import { createYearFixture } from "./year-fixture.ts";
 
 const yearForCase = createYearFixture();
 

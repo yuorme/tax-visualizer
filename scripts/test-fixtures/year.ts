@@ -1,5 +1,5 @@
-import { loadYear } from "../src/data/load.ts";
-import type { YearData } from "../src/data/schema.ts";
+import { loadYear } from "../../src/data/load.ts";
+import type { YearData } from "../../src/data/schema.ts";
 
 // One fixture per test file. Only the validated template stays in the map.
 export function createYearFixture() {

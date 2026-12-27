@@ -3,9 +3,9 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
+import { createYearFixture } from "../scripts/test-fixtures/year.ts";
 import { type FuelRate, provinceSchema } from "../src/data/schema.ts";
 import { blank, compute, type Household, type Person, ratePeriods, yearAverage } from "../src/engine/index.ts";
-import { createYearFixture } from "./year-fixture.ts";
 
 const yearForCase = createYearFixture();
 

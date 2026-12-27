@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
+import { createYearFixture } from "../scripts/test-fixtures/year.ts";
 import { household } from "../src/engine/household.ts";
 import { blank, type Household, type Person } from "../src/engine/types.ts";
 import { type AuditedProvince, formReturns } from "./claimants-forms.ts";
 import { type Scenario, toHousehold } from "./golden/adapter.ts";
 import { SCENARIOS } from "./golden/scenarios.mjs";
-import { createYearFixture } from "./year-fixture.ts";
 
 const yearForCase = createYearFixture();
 

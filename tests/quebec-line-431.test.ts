@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
+import { createYearFixture } from "../scripts/test-fixtures/year.ts";
 import {
   blank,
   compute,
@@ -9,7 +10,6 @@ import {
   type Person,
   UnsupportedSeniorCreditsError,
 } from "../src/engine/index.ts";
-import { createYearFixture } from "./year-fixture.ts";
 
 const yearForCase = createYearFixture();
 

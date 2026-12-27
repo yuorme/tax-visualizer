@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
+import { createYearFixture } from "../scripts/test-fixtures/year.ts";
 import { federalSchema } from "../src/data/schema.ts";
 import { compute } from "../src/engine/household.ts";
 import { employeeRetirementPayrollOf, payrollOf } from "../src/engine/payroll.ts";
 import { blank, type Household, type Person } from "../src/engine/types.ts";
 import { type HistoricalPayrollYear, historicalPayrollWorksheet } from "./retirement-payroll-history-forms.ts";
-import { createYearFixture } from "./year-fixture.ts";
 
 const yearForCase = createYearFixture();
 
