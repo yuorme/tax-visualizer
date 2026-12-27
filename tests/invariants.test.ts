@@ -7,6 +7,7 @@
 // province and the household as JSON, which can be passed straight to household() or compute().
 import assert from "node:assert/strict";
 import test from "node:test";
+import { isDeepStrictEqual } from "node:util";
 import { listYears, loadYear } from "../src/data/load.ts";
 import {
   blank,
@@ -90,13 +91,29 @@ function randomHousehold(r: Rng, ro: Rng, shape: Shape = {}): Household {
 function forAll(seed: number, n: number, shape: Shape, check: (y: YearData, p: Province, hh: Household) => void) {
   const r = rng(seed),
     ro = otherRng(seed);
-  // Retain every original household as well as its other-income extension.
-  const households = Array.from({ length: n }, () => randomHousehold(r, ro, shape)).flatMap(hh => [
-    { ...hh, people: hh.people.map(x => ({ ...x, oth: 0 })) },
-    hh,
-  ]);
+  const households = Array.from({ length: n }, () => randomHousehold(r, ro, shape)).flatMap(hh => {
+    const base = { ...hh, people: hh.people.map(x => ({ ...x, oth: 0 })) };
+    // One check covers both versions only when the entire household matches, including which fields are present.
+    return isDeepStrictEqual(base, hh) ? [base] : [base, hh];
+  });
   for (const y of YEARS) for (const p of y.provinces) for (const hh of households) check(y, p, hh);
 }
+
+test("forAll checks equal pairs once and keeps the base first when other income differs", () => {
+  // Seed 3 gives only the second person in the second draw any other income.
+  const r = rng(3),
+    ro = otherRng(3);
+  const first = randomHousehold(r, ro, { two: true });
+  const second = randomHousehold(r, ro, { two: true });
+  assert.ok((second.people[1].oth ?? 0) > 0);
+  const base = { ...second, people: [second.people[0], { ...second.people[1], oth: 0 }] };
+
+  const households: Household[] = [];
+  forAll(3, 2, { two: true }, (y, p, hh) => {
+    if (y === YEARS[0] && p === y.provinces[0]) households.push(hh);
+  });
+  assert.deepEqual(households, [first, base, second]);
+});
 
 const where = (y: YearData, p: Province, hh: Household) => `${y.year} ${p.code}, household ${JSON.stringify(hh)}`;
 
