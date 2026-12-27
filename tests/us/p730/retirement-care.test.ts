@@ -24,8 +24,14 @@ import { applySocialSecurity, applyTopicPending, FieldError, fieldsFor } from ".
 import { topicNames, viewSchema } from "../../../src/us/ui/topics/view.ts";
 import { linkedDraft, wageHash, wholeDollarScenario } from "../../../src/us/ui/wages/draft.ts";
 
-const data = productionYear(2026);
-const federalLimits = federalTopicLimits(data.federal);
+let data: ReturnType<typeof productionYear>;
+let federalLimits: ReturnType<typeof federalTopicLimits>;
+
+test.beforeEach(() => {
+  data = productionYear(2026);
+  federalLimits = federalTopicLimits(data.federal);
+});
+
 const advanced = viewSchema.parse({ advanced: [...topicNames] });
 
 function complete(column: TopicEstimate["home"]) {

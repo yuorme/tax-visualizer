@@ -10,7 +10,12 @@ import { applyTopicPending, FieldError, fieldsFor } from "../../../src/us/ui/top
 import { viewSchema } from "../../../src/us/ui/topics/view.ts";
 import { wageHash, wholeDollarScenario } from "../../../src/us/ui/wages/draft.ts";
 
-const data = productionYear(2026);
+let data: ReturnType<typeof productionYear>;
+
+test.beforeEach(() => {
+  data = productionYear(2026);
+});
+
 const profiles = loadProfiles(2026).profiles;
 const view = viewSchema.parse({});
 const wbf = "or-workers-benefit-fund";

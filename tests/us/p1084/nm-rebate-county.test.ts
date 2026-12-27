@@ -8,7 +8,12 @@ import { type TopicEstimate, topicEstimate } from "../../../src/us/ui/topics/est
 import { applyTopicPending, fieldsFor } from "../../../src/us/ui/topics/fields.ts";
 import { viewSchema } from "../../../src/us/ui/topics/view.ts";
 
-const data = productionYear(2026);
+let data: ReturnType<typeof productionYear>;
+
+test.beforeEach(() => {
+  data = productionYear(2026);
+});
+
 const profiles = loadProfiles(2026).profiles;
 const eitcIds = ["single-eitc", "hoh-eitc-two-children", "mfj-eitc-two-children"] as const;
 

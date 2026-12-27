@@ -10,7 +10,12 @@ import { fieldsFor } from "../../../src/us/ui/topics/fields.ts";
 import { viewSchema } from "../../../src/us/ui/topics/view.ts";
 import fixtures from "../p8b/households.json" with { type: "json" };
 
-const data = productionYear(2026);
+let data: ReturnType<typeof productionYear>;
+
+test.beforeEach(() => {
+  data = productionYear(2026);
+});
+
 const advanced = viewSchema.parse({ advanced: ["Household", "Home", "Driving", "Retirement"] });
 function complete(column: TopicEstimate["home"]) {
   assert.equal(column.status, "available");

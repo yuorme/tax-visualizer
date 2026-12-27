@@ -680,7 +680,12 @@ test("whoever stays keeps every fact that the form doesn't show, also through a 
 
 // ---- Totals ----
 
-const data = productionYear(2026);
+let data: ReturnType<typeof productionYear>;
+
+test.beforeEach(() => {
+  data = productionYear(2026);
+});
+
 function home(s: UsScenario) {
   const { home: estimate } = topicEstimate({ scenario: s }, data);
   assert.equal(estimate.status, "available");

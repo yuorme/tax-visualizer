@@ -17,7 +17,12 @@ import { viewSchema } from "../../../src/us/ui/topics/view.ts";
 import { input as creditInput } from "../p6c-sc/helpers.ts";
 import preview from "../p736/states/ME/evidence.json" with { type: "json" };
 
-const data = productionYear(2026);
+let data: ReturnType<typeof productionYear>;
+
+test.beforeEach(() => {
+  data = productionYear(2026);
+});
+
 const { profiles } = loadProfiles(2026);
 
 function example(id = "hoh-child-care", tenure: UsScenario["tenure"] = "owner", home: UsScenario["home"] = "US-ME") {

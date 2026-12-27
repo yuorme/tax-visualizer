@@ -10,7 +10,12 @@ import { readFilingUnit, savedEntries, withCreditDefaults } from "../../../src/u
 import golden from "./dependent-golden.json" with { type: "json" };
 
 // See p1230.md for the independent returns. Exercise each state on both sides of the comparison.
-const data = forWageEditor(productionYear(2026));
+let data: ReturnType<typeof forWageEditor>;
+
+test.beforeEach(() => {
+  data = forWageEditor(productionYear(2026));
+});
+
 function family(status: FilingUnit["filingStatus"], wages: number[], ages: number[]) {
   const s = startingDraft().scenario;
   s.tenure = "renter";
