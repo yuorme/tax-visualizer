@@ -217,8 +217,20 @@ const cases = {
     await waiting();
     await toggle.click();
     assert.deepEqual(await canadian(), before);
+    // Register before releasing the response so even a fast script load is observed.
+    await page.evaluate(() => {
+      const script = [...document.scripts].find(element => element.src.endsWith(".js"));
+      script.addEventListener(
+        "load",
+        () => {
+          window.usLoaded = true;
+        },
+        { once: true },
+      );
+    });
     release();
-    await page.waitForFunction(() => window.taxcmpUs);
+    await page.waitForFunction(() => window.taxcmpUs && window.usLoaded);
+    // Give the cancelled visit time to overwrite Canada after the script loads.
     await page.waitForTimeout(200);
     assert.deepEqual(await canadian(), before);
     assert.ok(await canada.isVisible());
