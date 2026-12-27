@@ -170,6 +170,7 @@ interface Assumed {
   note?: string;
   /** Why it has no box: it needs its state as home or the property tax bill first, or nothing on this page asks it. */
   where?: "home" | "bill" | "nowhere";
+  disability?: 1 | 2;
 }
 
 /** The calculator's own list, by the box that changes each one. */
@@ -251,9 +252,29 @@ function stateAnswers(
   const answers: Assumed[] = [];
   for (const answer of column.assumedAnswers) {
     if (answer === homeNote(column)) continue;
+    if (answer.control === "relief" && scenario.homeOverrides?.propertyReliefAlreadyIncluded !== undefined) continue;
     const id =
       answer.control &&
       (answer.control.startsWith("dependent-income-") ? `us-${answer.control}` : `us-topic-${answer.control}`);
+    const { blank } = answer;
+    if (blank && !answer.reliefChoice) {
+      if ("share" in blank) {
+        answers.push({ id: "", label: blank.text, value: blank.display, note: blank.limitation });
+        continue;
+      }
+      const away = blank.homeOnly && state !== scenario.home;
+      if (!away && !names.has(id)) continue;
+      const who = joint && blank.person ? (blank.person === 1 ? "You · " : "Your spouse · ") : "";
+      answers.push({
+        id,
+        label: who + blank.text,
+        value: blank.display,
+        disability: blank.value === false ? blank.person : undefined,
+        where: away ? "home" : undefined,
+        note: answer.paymentDetail,
+      });
+      continue;
+    }
     const { label, value, where } = assumedAnswer(answer, state, joint, scenario.home);
     // Keep separate links even when both adults have the same answer.
     // Some boxes only appear once the bill they go with has been entered.
@@ -381,7 +402,7 @@ export function showAssumed(
 
   // Keep familiar facts in a single short line per person. Each answer can be changed independently.
   let facts = 0;
-  function factsFor(who: string, answers: [string, string][]) {
+  function factsFor(who: string, answers: [string, string][], parent = list) {
     if (!answers.length) return;
     const row = element("p", who && `${who} · `, "us-facts");
     for (const [id, text] of answers) {
@@ -392,7 +413,7 @@ export function showAssumed(
       row.append(button);
       facts++;
     }
-    list.append(row);
+    parent.append(row);
   }
   const q = estimate.quantities;
   const { adults, defaultPremiumPayerId } = scenario.filingUnit;
@@ -465,17 +486,26 @@ export function showAssumed(
   const count = facts + groups.reduce((sum, group) => sum + group.answers.length, 0);
   // Show the bills, claims and other positive amounts before the No and zero answers.
   // On long lists each state keeps its own disclosure, including any reason a box isn't available.
-  const quiet = ({ value }: Assumed) => value === "No" || /^\$0(?: |$)/.test(value);
+  const quiet = ({ value, note }: Assumed) => !note && (value === "No" || value === "$0");
   for (const { name, answers, note } of groups) {
     if (!answers.length) continue;
     const main = answers.filter(answer => !quiet(answer));
-    const rest = answers.filter(quiet);
+    const rest = answers.filter(answer => quiet(answer) && !answer.disability);
     const heading = element("h3", name);
     const section = element("section");
     section.dataset.state = name;
     section.append(heading);
     list.append(section);
     group(section, main);
+    for (const person of [1, 2]) {
+      const who = joint ? (person === 1 ? "You · " : "Your spouse · ") : "";
+      const related = answers.filter(a => a.disability === person);
+      factsFor(
+        `${who}No`,
+        related.map(a => [a.id, a.label.slice(who.length)]),
+        section,
+      );
+    }
     let parent: HTMLElement = section;
     if (count > 8 && rest.length) {
       const details = element("details");
@@ -485,7 +515,16 @@ export function showAssumed(
       section.append(details);
       parent = details;
     }
-    together(parent, rest, rest.some(answer => answer.value === "No") ? "“No” or $0" : "$0");
+    together(
+      parent,
+      rest.filter(answer => answer.value === "No"),
+      "No",
+    );
+    together(
+      parent,
+      rest.filter(answer => answer.value === "$0"),
+      "$0",
+    );
     if (note) section.append(element("p", note, "us-note"));
   }
   root.hidden = !count;

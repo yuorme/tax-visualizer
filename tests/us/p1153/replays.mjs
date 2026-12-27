@@ -148,6 +148,28 @@ function tools(page) {
       const answers = await group
         .locator("button[data-control]")
         .evaluateAll(buttons => buttons.map(button => [button.dataset.control, button.getAttribute("aria-label")]));
+      // #1219. Check the other blanks on these renters independently of the
+      // question being replayed. Its original exact-list checks still apply.
+      if ((await draft()).tenure === "renter") {
+        const extra = {
+          Minnesota: ["mnDisabilityIncome-1"],
+          Nebraska: panel === "home" ? ["nePtcQualifiedPaid"] : [],
+          "New Jersey": ["njDisabled-1", "njPriorDisability-1", "njPropertyPayments"],
+        }[name];
+        if (extra) {
+          const ids = extra.map(key => `us-topic-${key}`);
+          const added = answers.filter(([id]) => ids.includes(id));
+          assert.deepEqual(added.map(([id]) => id).sort(), ids);
+          for (const [id, label] of added) {
+            if (id === "us-topic-njPropertyPayments") {
+              const rental = (await draft()).filingUnit.njTaxableRental;
+              assert.ok(label.endsWith(rental === false ? " $0" : " $450"), label);
+            } else if (id.startsWith("us-topic-nj")) assert.match(label, /\bNo\b/);
+            else assert.ok(label.endsWith(" $0"), label);
+          }
+          return answers.filter(([id]) => !ids.includes(id));
+        }
+      }
       if (name !== "Oregon") return answers;
       // Full-time hours are disclosed alongside the disability question on the new page.
       const hours = answers.filter(([id]) => id.startsWith("us-topic-orWbfHours-"));

@@ -14,6 +14,7 @@ import { resolveJurisdictionInputs } from "../defaults/resolve.ts";
 import { number } from "../federal/parameters.ts";
 import type { HouseholdJurisdictionResult } from "../household.ts";
 import { smallMaineCareCredit } from "../state/credits/regions/ne/maine-care.ts";
+import { nameBlanks } from "./blank-answers.ts";
 import { dependentQuestions } from "./dependent-answers.ts";
 import { type AssumedAnswer, disclosure, dollars, seniorAnswers } from "./senior-answers.ts";
 import { resolveSeniorProperty, seniorHouseholdProgram } from "./senior-property.ts";
@@ -223,6 +224,7 @@ export function withUsualAnswers(
   estimateBill = true,
 ): Result {
   const answers = [...sharedAnswers];
+  const submitted = scenario;
   const entered = scenario.home === data.jurisdiction ? scenario.homeOverrides : undefined;
   // A relief choice describes the bill. Keep the same independent claim
   // history when the owner confirms it, even if a no-history trial would
@@ -336,6 +338,7 @@ export function withUsualAnswers(
         split.note = "Regular Maine care assumed. Not covered: small Star 5 provider adjustments.";
       }
     }
+    const priced = result;
     result = displayBill(result, data);
     // A gross bill can be netted for an election (e.g. a Kansas advance).
     if (entered?.propertyReliefAlreadyIncluded === false && result.inputs.annualOwnerTax.status === "available") {
@@ -392,6 +395,7 @@ export function withUsualAnswers(
         continue;
       answers.push(a);
     }
+    nameBlanks(submitted, scenario, data, visitorQuantities, priced, answers);
   }
   if (!answers.length) return result;
   const line = result.tax.lines.find(l => l.id === "state-income");

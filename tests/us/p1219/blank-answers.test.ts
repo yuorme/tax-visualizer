@@ -1,0 +1,178 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { productionYear } from "../../../scripts/us/test-fixtures/production-year.ts";
+import { usScenarioHash } from "../../../src/ui/country/us-scenario.ts";
+import type { UsScenario } from "../../../src/us/contracts/household.ts";
+import { jurisdictionSchema } from "../../../src/us/contracts/values.ts";
+import type { NamedBlank } from "../../../src/us/engine/household/blank-answers.ts";
+import { applyTopicPending, fieldsFor } from "../../../src/us/ui/topics/fields.ts";
+import { topicNames, viewSchema } from "../../../src/us/ui/topics/view.ts";
+import { acceptDraft, startingDraft } from "../../../src/us/ui/wages/draft.ts";
+import { wageComparison } from "../../../src/us/ui/wages/estimate.ts";
+
+// @ts-expect-error A disclosure always names the fact.
+const noText: NamedBlank = { control: "mdRtcIncome", value: 0 };
+// @ts-expect-error A number without a control needs a specific limitation.
+const noLink: NamedBlank = { text: "Last year's income", value: 0 };
+void [noText, noLink];
+
+const data = productionYear(2026);
+const view = viewSchema.parse({ advanced: [...topicNames] });
+
+function household(state: string, age = 30, pay = 25000, bill: number | "rent" = 2000, joint = false) {
+  const s = startingDraft().scenario;
+  s.home = jurisdictionSchema.parse(`US-${state}`);
+  const unit = s.filingUnit;
+  if (joint) {
+    unit.filingStatus = "married-filing-jointly";
+    unit.adults.push({ ...unit.adults[0], id: "adult-2" });
+  }
+  for (const [i, a] of unit.adults.entries()) {
+    a.age = age - i * 2;
+    a.grossAnnualWages = joint ? pay * (i ? 0.4 : 0.6) : pay;
+  }
+  if (bill === "rent") {
+    s.tenure = "renter";
+    s.household.monthlyQualifyingRent = 1500;
+  } else s.homeOverrides = { home: s.home, year: s.year, annualPropertyBill: bill };
+  return s;
+}
+
+function read(s: UsScenario) {
+  const saved = usScenarioHash(s);
+  const estimate = wageComparison({ scenario: s }, data, []);
+  assert.equal(usScenarioHash(s), saved);
+  const { home } = estimate;
+  assert.equal(home.status, "available");
+  assert.equal(home.tax.status, "complete");
+  const find = (key: string) => {
+    const hits = home.assumedAnswers.filter(
+      a => a.control === key || (a.blank && "share" in a.blank && a.blank.share === key),
+    );
+    assert.ok(hits.length <= 1, `duplicate ${key}`);
+    return hits[0]?.blank;
+  };
+  const edit = (id: string, value: string) => {
+    const copy = structuredClone(s);
+    const topic = topicNames.find(t =>
+      fieldsFor(t, copy, view, estimate).some(f => f.id === id && f.set && !f.entered),
+    );
+    assert.ok(topic, id);
+    applyTopicPending(
+      topic,
+      copy,
+      view,
+      new Map([[id, value]]),
+      false,
+      estimate.federalLimits,
+      estimate.meCare,
+      estimate.nhDp8,
+    );
+    return acceptDraft({ scenario: copy, defaults: [], view }, s).draft.scenario;
+  };
+  return { find, edit, total: home.tax.netYearlyTax, answers: home.assumedAnswers };
+}
+
+// The expected difference for entering a default is zero. The fixtures supply the
+// payments independently of the reply (12 × $1,500 rent, gross pay, or the typed bill).
+function replay(s: UsScenario, id: string, expected: NamedBlank["value"]) {
+  const before = read(s);
+  const blank = before.find(id);
+  assert.ok(blank, id);
+  assert.equal(blank.value, expected);
+  assert.ok(blank.text && "control" in blank);
+  const entered = before.edit(id, String(expected));
+  assert.notDeepEqual(entered, s);
+  const after = read(entered);
+  assert.ok(Math.abs(before.total - after.total) <= 1, `${id} ${before.total} → ${after.total}`);
+  assert.ok(!after.answers.some(a => a.control === id), id);
+  assert.ok(!read(household("TX", 35, 45000, "rent")).find(id));
+}
+
+for (const [state, id, value, age, pay, bill] of [
+  ["IN", "relief", true, 66, 71000, 8000],
+  ["MA", "maEligiblePropertyTax", 8000, 70, 40000, 8000],
+  ["KS", "deductiblePropertyTaxPaid", 11000, 38, 250000, 11000],
+  ["WI", "wiPropertyTaxPaid", 11000, 38, 250000, 11000],
+  ["ME", "meDeferredTax", 0, 65, 25000, 0],
+  ["NJ", "njPropertyPayments", 450, 30, 25000, "rent"],
+  ["NJ", "njTaxableRental", true, 30, 25000, "rent"],
+  ["NJ", "njWorksheetH", 8000, 45, 80000, 8000],
+  ["MD", "mdRtcEligible", false, 30, 25000, "rent"],
+  ["MD", "mdRtcIncome", 25000, 70, 25000, "rent"],
+  ["PA", "qualifyingRentPaid", 18000, 70, 40000, "rent"],
+  ["RI", "riPropertyClaim", "eligible", 30, 25000, "rent"],
+  ["RI", "riEligibleTax", 8000, 70, 40000, 8000],
+  ["NE", "nePtcQualifiedPaid", 0, 30, 25000, "rent"],
+  ["WV", "wvSctcTax", 0, 60, 200000, 2500],
+] as const)
+  test(`${state} · ${id}`, () => replay(household(state, age, pay, bill), id, value));
+
+for (const [state, key] of [
+  ["NJ", "njDisabled"],
+  ["NJ", "njPriorDisability"],
+  ["NJ", "njPensionDisability"],
+  ["MI", "miSpecialExemption"],
+  ["MN", "mnDisabilityIncome"],
+  ["GA", "gaRetirementDisability"],
+] as const)
+  for (const n of [1, 2])
+    test(`${key} for person ${n}`, () => {
+      const s = household(state, 45, 50000, "rent", true);
+      if (key === "njPensionDisability") for (const adult of s.filingUnit.adults) adult.annualQualifyingPension = 12000;
+      const id = `${key}-${n}`;
+      const value = key === "mnDisabilityIncome" ? 0 : false;
+      replay(s, id, value);
+      const other = read(read(s).edit(id, String(value))).find(`${key}-${3 - n}`);
+      assert.ok(other && "control" in other && other.person === 3 - n);
+    });
+
+for (const [state, key] of [
+  ["IL", "ilEligiblePropertyTax"],
+  ["ME", "meEligiblePropertyTax"],
+] as const)
+  test(`${state} · no editor for a partial qualifying payment`, () => {
+    const s = household(state, 70, 40000, 8000);
+    const before = read(s);
+    const share = before.find(key);
+    assert.ok(share && "limitation" in share && share.limitation.includes("can’t"));
+    assert.equal(share.value, 8000);
+    assert.ok(!read(household(state, 70, 40000, "rent")).find(key));
+    s.filingUnit[key] = 8000;
+    assert.equal(read(s).total, before.total);
+    s.filingUnit[key] = 0;
+    assert.ok(!read(s).find(key));
+    assert.ok(read(s).total > before.total);
+  });
+
+test("NM · a statewide average has no single county equivalent", () => {
+  const s = household("NM");
+  const before = read(s);
+  const id = "nmRebateCounty";
+  const average = before.find(id);
+  assert.ok(average?.average);
+  assert.equal(average.display, "State average of $176.69");
+  const county = read(before.edit(id, "Catron"));
+  assert.ok(!county.find(id));
+  assert.ok(Math.abs(county.total - before.total - 176.69) < 0.01);
+  const cleared = before.edit(id, "Catron");
+  delete cleared.filingUnit.nmRebateCounty;
+  assert.equal(read(cleared).total, before.total);
+});
+
+test("do not infer a disability pension question or a second payment from unrelated boxes", () => {
+  const s = household("NJ");
+  assert.ok(!read(s).find("njPensionDisability-1"));
+  s.filingUnit.njPropertyPayments = 0;
+  assert.ok(!read(s).find("njPriorDisability-1"));
+  assert.ok(!read(s).find("njPropertyPayments"));
+  assert.ok(!read(household("MA")).find("maEligiblePropertyTax"));
+  assert.ok(!read(household("MN", 35, 0, "rent")).find("mnDisabilityIncome-1"));
+});
+
+test("KS · deductible tax follows the general payment net of the advance", () => {
+  const s = household("KS", 70, 35000, 4000);
+  assert.ok(s.homeOverrides);
+  s.homeOverrides.ksHomestead = { eligibleGeneralPropertyTax: 3000, refundAdvance: 400 };
+  replay(s, "deductiblePropertyTaxPaid", 2600);
+});

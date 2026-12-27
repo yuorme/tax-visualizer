@@ -21,13 +21,16 @@ import { oregonEligiblePension } from "../state/credits/regions/w/oregon.ts";
 import { section24Dependent } from "../state/credits/shared.ts";
 import { roundProduct } from "../state/federal-deduction/rounding.ts";
 import { ctRelief } from "../state/northeast.ts";
+import type { NamedBlank } from "./blank-answers.ts";
 
 export interface AssumedAnswer {
+  blank?: NamedBlank & { display: string };
   control: string;
   label: string;
   effective: string;
   note: string;
   reliefChoice?: "Yes" | "No";
+  paymentDetail?: string;
 }
 
 export function disclosure(control: string, label: string, effective: string, topic: string): AssumedAnswer {
@@ -149,6 +152,8 @@ export function seniorAnswers(
         "New Jersey prior property payments (USD)",
         `${dollars(total)} total. ${detail ?? `ANCHOR ${dollars(total)}`}`,
       );
+      if (detail)
+        answers[answers.length - 1].paymentDetail = detail.replace("Prior PAS income", "Prior household income");
     }
     if (lines.collegeExemption)
       unavailable(
@@ -395,9 +400,6 @@ export function seniorAnswers(
     case "US-ME":
       if (!j.northeastLaunchClaims) break;
       blank("meDisabledVeteran", "Maine permanent and total VA disability rating", "No");
-      if (owner) blank("meDeferredTax", "Maine property tax paid by the state (USD)");
-      if (owner && payment && u.meEligiblePropertyTax === undefined)
-        unavailable("Maine partial qualifying payments", `${payment} eligible`);
       break;
     case "US-RI": {
       const p = params("ri-elderly-disabled-property");
@@ -602,10 +604,6 @@ export function seniorAnswers(
       }
       if (applied("nm-county-low-income-property-rebate"))
         blank("nmRebateCounty", "New Mexico county of residence", "Statewide average");
-      break;
-    case "US-IL":
-      if (owner && payment && u.ilEligiblePropertyTax === undefined)
-        unavailable("Illinois partial Schedule ICR payments", `${payment} eligible`);
       break;
     case "US-MN":
       if (owner && parcel?.billCredit && !j.mnHomesteadRefundReceived)

@@ -49,6 +49,7 @@ import { apportionLocalIncomeTax } from "../state/local-income.ts";
 import { invariantAcrossNdPensionClassifications, ndPensionClassification } from "../state/north-dakota-pension.ts";
 import { calculateStateSchedule } from "../state/schedules/index.ts";
 import { decimalSum } from "../wage-arithmetic.ts";
+import { observePayment } from "./blank-answers.ts";
 import { splitSchedule } from "./dc-schedule.ts";
 import { type IowaLocalTax, iowaSurtax } from "./iowa-surtax.ts";
 import { isSplitCandidates, type SplitCandidates } from "./split-candidates.ts";
@@ -111,8 +112,10 @@ function stateTaxes(
   const credits = createStateCreditCalculator({ federalData, selectedUnits, registry });
   const taxes = [];
   for (const unit of selectedUnits) {
-    const tax = credits({ ...input, ...unit });
+    const payment = observePayment(input);
+    const tax = credits({ ...input, ...unit, filingUnit: payment?.filingUnit ?? input.filingUnit });
     if (tax.status === "incomplete") return tax;
+    payment?.record(tax.value);
     if (input.data.jurisdiction === "US-MD") {
       const local = covered(() => marylandLocalTaxes({ ...input, ...unit }, federalData, tax.value));
       if (local.status === "incomplete") return local;
