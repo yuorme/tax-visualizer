@@ -3,7 +3,7 @@ import type { FederalReturnLines, WorkerWageBases } from "../../contracts/stages
 import type { FilingStatus } from "../../contracts/values.ts";
 import type { FederalData } from "../../data/schema.ts";
 import { decimalProduct, decimalSum } from "../wage-arithmetic.ts";
-import { byStatus, CoverageError, type Fields, group, number, positive, program } from "./parameters.ts";
+import { byStatus, CoverageError, covered, type Fields, group, number, positive, program } from "./parameters.ts";
 
 export function applicableCareRate(agi: number, status: FilingStatus, params: Fields) {
   const first = group(params["first-phase-down"], "first-phase-down");
@@ -45,20 +45,124 @@ export function netCareExpense(person: CarePerson) {
     : decimalSum(...person.netExpenses.map(payment => payment.amountPaid));
 }
 
-/** Entered payments for qualifying persons under IRC §21, before credit or liability limits. */
-export function section21Persons(unit: FilingUnit, params: Fields) {
+type Dependent = FilingUnit["dependents"][number];
+
+export function careResidence(child: Dependent, halfYear: number, attested?: boolean) {
+  if (attested !== undefined) return attested;
+  if (child.monthsInHome > halfYear) return true;
+  if (child.age !== 0) return child.monthsInHome === halfYear ? undefined : false;
+  const birthMonth = child.dcChildCare?.birthMonth;
+  if (birthMonth === undefined) return undefined;
+  const monthsAlive = halfYear * 2 - birthMonth + 1;
+  // Home time is in completed months. Life can include a partial birth month, and home time a partial last month.
+  if (child.monthsInHome * 2 > monthsAlive) return true;
+  if ((child.monthsInHome + 1) * 2 < monthsAlive - 1) return false;
+  return undefined;
+}
+
+// Keep the annual worksheet off the entered claim. In particular, a zero on line 2
+// says nothing about attendance, provider, reimbursement or age when services were paid.
+const annualCare = Symbol("Form 2441 annual people");
+type CareRoster = {
+  persons: CarePerson[];
+  possible: Dependent[];
+  birthdays: Dependent[];
+  newborns: Dependent[];
+};
+type PreparedUnit = FilingUnit & { [annualCare]?: CareRoster };
+
+function resolveCarePeople(unit: FilingUnit, params: Fields, visitor = false): CareRoster {
   const ageLimit = number(params, "qualifying-child-age-exclusive", "years");
-  return unit.dependentCare?.persons.filter(p => {
-    const dependent = unit.dependents.find(d => d.id === p.personId);
-    const resident =
-      p.residenceTestMet ??
-      (!dependent ||
-        dependent.age === 0 ||
-        dependent.monthsInHome > number(params, "ordinary-half-year-months", "months"));
-    if (!resident || dependent?.providedOverHalfOwnSupport) return false;
-    const spouse = unit.adults.some(a => a.id === p.personId);
-    return spouse ? unit.adults.length > 1 && p.incapableOfSelfCare : p.incapableOfSelfCare || p.ageAtCare < ageLimit;
+  const half = number(params, "ordinary-half-year-months", "months");
+  const children = new Map(unit.dependents.map(d => [d.id, d]));
+  const persons: CarePerson[] = [];
+  const possible: Dependent[] = [];
+  const birthdays: Dependent[] = [];
+  const newborns: Dependent[] = [];
+  function include(child: Dependent, row?: CarePerson) {
+    if (child.providedOverHalfOwnSupport) return;
+    // §21(b)(1)(A) requires a §152(c) relationship even for a named recipient.
+    // A supported relative can still qualify under the separate incapacity test.
+    if (child.relationship === "other" && !row?.incapableOfSelfCare) return;
+    const resident = careResidence(child, half, row?.residenceTestMet);
+    if (resident === false) return;
+    // A named claim attests identity, custody and (for a newborn) time alive.
+    // Neither an SSN nor an exemption release alone decides §21 eligibility.
+    const identified =
+      row || child.childTaxCreditQualifyingChild || child.otherDependentCreditEligible || child.eitcQualifyingChild;
+    const incapable = row?.incapableOfSelfCare;
+    const birthday = child.age === ageLimit && !incapable;
+    const january =
+      child.januaryFirstBirthday ?? (row?.orAgeOnJanuary1 === undefined ? undefined : row.orAgeOnJanuary1 === ageLimit);
+    if (!incapable && (child.age > ageLimit || (birthday && january))) {
+      if (!row && child.permanentlyDisabled) possible.push(child);
+      return;
+    }
+    if (!identified || (resident === undefined && (child.age !== 0 || (!row && !visitor)))) {
+      possible.push(child);
+      return;
+    }
+    if (resident === undefined && !row) newborns.push(child);
+    if (birthday && january === undefined && (!row || row.ageAtCare >= ageLimit)) {
+      if (!visitor) {
+        possible.push(child);
+        return;
+      }
+      birthdays.push(child);
+    }
+    if (!row) {
+      persons.push({ personId: child.id, ageAtCare: child.age, netExpenses: 0 });
+    } else {
+      // A later service cannot erase earlier qualifying days or contribute a fee for them.
+      persons.push(!incapable && row.ageAtCare >= ageLimit ? { ...row, netExpenses: 0 } : row);
+    }
+  }
+  for (const row of unit.dependentCare?.persons ?? []) {
+    const child = children.get(row.personId);
+    if (child) {
+      children.delete(child.id); // A failed named test must never fall through to the roster.
+      include(child, row);
+    } else if (row.residenceTestMet !== false) {
+      const spouse = unit.adults.some(a => a.id === row.personId);
+      if (
+        spouse ? unit.adults.length > 1 && row.incapableOfSelfCare : row.incapableOfSelfCare || row.ageAtCare < ageLimit
+      )
+        persons.push(row);
+    }
+  }
+  for (const child of children.values()) include(child);
+  return { persons, possible, birthdays, newborns };
+}
+
+/** Run once on the parsed household. Column and election copies share this year's facts. */
+export function prepareCare(unit: PreparedUnit, data: FederalData, visitor: boolean) {
+  if (!unit.dependentCare?.persons.length) return;
+  // Missing parameters still go through the federal stage's coverage handling.
+  const result = covered(() => {
+    const { params } = program(data, "incomeTax", "us-federal-child-dependent-care-credit-v1", unit.filingStatus);
+    return resolveCarePeople(unit, params, visitor);
   });
+  if (result.status !== "complete") return;
+  unit[annualCare] = result.value;
+  return result.value;
+}
+
+export function annualCarePeople(unit: PreparedUnit) {
+  return unit[annualCare]?.persons;
+}
+
+export function careRoster(unit: PreparedUnit, params: Fields) {
+  return unit[annualCare] ?? resolveCarePeople(unit, params);
+}
+
+export function section21Persons(unit: PreparedUnit, params: Fields) {
+  const care = unit.dependentCare;
+  // State source tracking records the §21 eligibility test for empty claims too.
+  number(params, "qualifying-child-age-exclusive", "years");
+  if (!care?.persons.length) return care?.persons;
+  if (unit[annualCare]) return unit[annualCare].persons;
+  // Standalone state stages may have a filed return. Match only named entries to its operands.
+  return resolveCarePeople(unit, params).persons.filter(p => care.persons.some(row => row.personId === p.personId));
 }
 
 export function section21Expenses(unit: FilingUnit, params: Fields) {
@@ -190,7 +294,7 @@ export function form2441(
   eligibleExpenses?: readonly number[],
 ) {
   const care = unit.dependentCare;
-  const legacy = unit.paScheduleDC;
+  const legacy = care ? undefined : unit.paScheduleDC;
   if (!care && unit.dependents.some(child => child.dcChildCare?.payments?.some(payment => payment.amountPaid > 0)))
     throw new CoverageError(
       "dependentCare",
@@ -199,7 +303,8 @@ export function form2441(
   if (!care && !legacy) return;
   const params = program(data, "incomeTax", "us-federal-child-dependent-care-credit-v1", unit.filingStatus).params;
   if (params.modelled !== true) throw new CoverageError("dependentCare", "Care credit parameters are inactive");
-  const expenses = eligibleExpenses ?? section21Expenses(unit, params);
+  const roster = !eligibleExpenses && care?.persons.length ? careRoster(unit, params) : undefined;
+  const expenses = eligibleExpenses ?? roster?.persons.map(netCareExpense) ?? legacy?.qualifyingExpenses ?? [];
   if (!expenses.length) return;
   const { netExpenses, excluded, expenseLimit } = careExpenseLimit(unit, expenses, params);
   const saved = legacy?.earnedIncomeLimit;
@@ -207,6 +312,21 @@ export function form2441(
     saved === undefined ? careEarningsBounds(unit, workers, expenses.length, params) : { lower: saved, upper: saved };
   const basis = Math.min(expenseLimit, lower);
   const maximumBasis = Math.min(expenseLimit, upper);
+  // A strict worksheet must not decide a material January 1 question by omission.
+  if (
+    expenses.length === 1 &&
+    roster?.possible.some(
+      d => d.age === number(params, "qualifying-child-age-exclusive", "years") && d.januaryFirstBirthday === undefined,
+    )
+  ) {
+    const higher = careExpenseLimit(unit, [...expenses, 0], params).expenseLimit;
+    const earnings = careEarningsBounds(unit, workers, 2, params);
+    if (Math.min(higher, earnings.lower) !== basis || Math.min(higher, earnings.upper) !== maximumBasis)
+      throw new CoverageError(
+        "dependentCare.persons",
+        "Confirm whether the child was under the age limit for any day of the year. https://github.com/yuorme/tax-visualizer/issues/692",
+      );
+  }
   const rate = applicableCareRate(Math.round(agi), unit.filingStatus, params);
   const tentative = Math.round(decimalProduct(basis, rate));
   const maximumTentative = Math.round(decimalProduct(maximumBasis, rate));

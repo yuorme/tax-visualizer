@@ -3,6 +3,7 @@ import { careEarnings, netCareExpense } from "../../../../federal/care.ts";
 import type { Fields } from "../../../../federal/parameters.ts";
 import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
 import { roundProduct, roundShare } from "../../../federal-deduction/rounding.ts";
+import { dependentCarePeople } from "../../dependent-care.ts";
 import { hasForm2441Lines } from "../../form-2441-match.ts";
 import { CoverageError, federalLines, number, positive, requiredCredit } from "../../shared.ts";
 import type { CreditRegistry } from "../../types.ts";
@@ -10,37 +11,17 @@ import { claimed, roundedPercentOf } from "./common.ts";
 
 const facts = "https://github.com/yuorme/tax-visualizer/issues/700";
 
-// For a recipient outside the roster, age during service bounds year-end eligibility.
-function expenses(unit: FilingUnit, ageUnder: number, halfYear: number, upper: boolean, childrenOnly = false) {
+// IT-216 tests December age. A service age bounds it for someone outside the household list.
+function expenses(unit: FilingUnit, ageUnder: number, halfYear: number, upper: boolean) {
   if (unit.paScheduleDC && !upper) return [];
-  const people = unit.dependentCare?.persons ?? [];
-  const payments = people
-    .filter(p => {
-      const child = unit.dependents.find(d => d.id === p.personId);
-      const spouse = unit.adults.some(a => a.id === p.personId);
-      if (spouse && (childrenOnly || unit.adults.length < 2 || !p.incapableOfSelfCare)) return false;
-      const resident = p.residenceTestMet ?? (!child || child.age === 0 || child.monthsInHome > halfYear);
-      if (!resident || child?.providedOverHalfOwnSupport) return false;
-      // NYC requires the taxpayer's own dependent. A child released to the other parent
-      // still counts for the state credit and for the denominator of the city allocation.
-      if (childrenOnly && (!child || !claimed(child))) return false;
-      if (!childrenOnly && p.incapableOfSelfCare) return true;
+  const payments = dependentCarePeople(unit, halfYear)
+    .filter(({ person: p, dependent }) => {
+      if (p.incapableOfSelfCare) return true;
       const decemberAge =
         p.nyAgeAtYearEnd === p.ageAtCare || p.nyAgeAtYearEnd === p.ageAtCare + 1 ? p.nyAgeAtYearEnd : undefined;
-      return (child?.age ?? decemberAge ?? p.ageAtCare + (upper ? 0 : 1)) < ageUnder;
+      return (dependent?.age ?? decemberAge ?? p.ageAtCare + (upper ? 0 : 1)) < ageUnder;
     })
-    .map(netCareExpense);
-  // The family ceiling counts qualifying individuals, even with no payment for that child.
-  if (!childrenOnly)
-    for (const d of unit.dependents) {
-      if (people.some(p => p.personId === d.id) || d.providedOverHalfOwnSupport) continue;
-      if (
-        d.age < ageUnder &&
-        (d.age === 0 || d.monthsInHome > halfYear) &&
-        (d.eitcQualifyingChild || d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible)
-      )
-        payments.push(0);
-    }
+    .map(({ person }) => netCareExpense(person));
   return unit.paScheduleDC ? [...unit.paScheduleDC.qualifyingExpenses, ...payments] : payments;
 }
 
@@ -119,20 +100,17 @@ export const newYorkCare: CreditRegistry = {
       const cityAge = number(params, "child-age-under", "years");
       const stateAge = number(rule.params, "qualifying-child-age-under", "years");
       const sheet = unit.nyCareWorksheet;
-      const youngDependents = unit.dependents.filter(d => {
-        const person = unit.dependentCare?.persons.find(p => p.personId === d.id);
-        return (
-          claimed(d) &&
-          d.age < cityAge &&
-          !d.providedOverHalfOwnSupport &&
-          (person?.residenceTestMet ?? (d.age === 0 || d.monthsInHome > halfYear))
-        );
-      }).length;
+      // NYC §11-1706(e) also requires §21(b)(1) and the filer's own dependent.
+      // A released child or a §152(d)-only cousin can still be in the state denominator.
+      const youngDependents = dependentCarePeople(unit, halfYear).filter(
+        ({ person, dependent: d }) =>
+          d && claimed(d) && d.age < cityAge && (d.relationship !== "other" || person.incapableOfSelfCare),
+      );
       const knownYoung = sheet
         ? (sheet.underFourDependentExpenses ??
-          (youngDependents === sheet.qualifyingPersons ? sheet.netExpenses : undefined))
-        : decimalSum(...expenses(unit, cityAge, halfYear, true, true));
-      const young = knownYoung ?? (youngDependents ? (sheet?.netExpenses ?? 0) : 0);
+          (youngDependents.length === sheet.qualifyingPersons ? sheet.netExpenses : undefined))
+        : decimalSum(...youngDependents.map(({ person }) => netCareExpense(person)));
+      const young = knownYoung ?? (youngDependents.length ? (sheet?.netExpenses ?? 0) : 0);
       if (!young) return { amount: 0 };
       const total = (upper: boolean) => sheet?.netExpenses ?? decimalSum(...expenses(unit, stateAge, halfYear, upper));
       const scale = 10 ** number(params, "under-four-expense-ratio-decimals", "count");

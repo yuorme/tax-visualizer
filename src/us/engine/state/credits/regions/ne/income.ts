@@ -136,6 +136,11 @@ function paAward(env: CreditEnvironment, params: Fields, dependents: number) {
     return { amount, forgiveness, refund: 0 };
   }
   const employee = relief(care);
+  if (
+    input.federalCareSource === "household" &&
+    input.jurisdictionInputs.visitorDefaults?.has("excludedDependentCareBenefits")
+  )
+    return employee.amount;
   const employer = relief(0);
   if (employee.forgiveness !== employer.forgiveness || employee.refund !== employer.refund)
     throw new CoverageError(

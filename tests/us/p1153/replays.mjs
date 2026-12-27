@@ -207,6 +207,7 @@ cases["2026 local estimates: New Jersey student status"] = async ({ page, open, 
   assert.match(await page.textContent("#us-assumed-list"), /at least half/);
 };
 
+const certificate = ["us-topic-neCertified-1", "Change Child 1: On DOR certificate Yes"];
 for (const [state, topic, id, exception, change, usual, more] of questions) {
   const scenario = start(state, more);
   cases[`home change: ${id}`] = async t => {
@@ -226,12 +227,14 @@ for (const [state, topic, id, exception, change, usual, more] of questions) {
     await wage("home").selectOption(state);
     await copyAndReopen();
     assert.equal((await box(id).inputValue()).replace(/,/g, ""), exception);
-    assert.deepEqual(await assumed(), []);
     if (state === "US-NE") {
-      // An approved amount without its child still has no total.
-      assert.equal(await total(), undefined);
+      assert.deepEqual(await assumed(), [certificate]);
+      assert.equal(await total(), 3968); // $4,968 less the $1,000 reservation.
+      assert.equal((await unit()).neForm7203CertifiedChildIds, undefined);
       await box("neCertified-1").selectOption("yes");
+      assert.deepEqual((await unit()).neForm7203CertifiedChildIds, ["dependent-1"]);
     }
+    assert.deepEqual(await assumed(), []);
     assert.equal(await total(), blank + change);
     // Clearing the answer brings the assumption back.
     if (state === "US-NE") await box("neCertified-1").selectOption("");
@@ -378,10 +381,19 @@ cases["a new child has no Nebraska reservation ($737)"] = async t => {
   assert.equal(await box("neReservation").inputValue(), "");
   assert.equal(await total(), -5193);
   assert.deepEqual(await assumed(), [["us-topic-neReservation", "Change Child care credit reserved for you $0"]]);
-  // A newly entered reservation still needs a certificate answer for the new child.
+  // The new reservation applies to this child without saving a certificate answer.
   await enter(box("neReservation"), "737");
-  assert.equal(await total(), undefined);
+  assert.equal(await total(), -5930);
+  assert.deepEqual(await assumed(), [
+    certificate,
+    ["us-topic-neEnrolled-1", "Change Child 1: Qualifying enrollment Yes"],
+  ]);
+  assert.equal((await unit()).neForm7203CertifiedChildIds, undefined);
+  await box("neCertified-1").selectOption("yes");
+  assert.equal(await total(), -5930);
+  assert.deepEqual((await unit()).neForm7203CertifiedChildIds, ["dependent-2"]);
   assert.deepEqual(await assumed(), []);
+  await box("neCertified-1").selectOption("");
   await enter(box("neReservation"), "");
   assert.equal(await total(), -5193);
   // Both the bill and Form PTC payment are explicitly zero. Neither relief choice changes this total.
@@ -477,6 +489,74 @@ cases["California drops a couple's No when a spouse leaves or is replaced ($4,21
   await enter(wage("age-2"), "37");
   await reload();
   await expectFreshCouple();
+};
+
+// #1258, head of household at $140,000. One $6,000 payment gives a $1,200 credit for two.
+cases["the annual care limit follows the children after edits, Undo and reload"] = async t => {
+  const { page, open, wage, box, enter, unit, total, copyAndReopen, reload } = t;
+  const one = { personId: "dependent-1", ageAtCare: 4, netExpenses: 6000 };
+  const family = renter(
+    "US-FL",
+    head,
+    [adult(1, { age: 41, grossAnnualWages: 140000 })],
+    {
+      dependents: [child(4), child(13, { id: "dependent-2" })],
+      dependentCare: { persons: [one] },
+    },
+    { monthlyQualifyingRent: 1350 },
+  );
+  await open(family, "Dependent care");
+  async function checkOne() {
+    assert.equal(await total(), 23701);
+    assert.deepEqual((await unit()).dependentCare.persons, [one]);
+    assert.equal((await unit()).dependents[1].januaryFirstBirthday, undefined);
+    assert.equal(await page.locator(".us-care-person").count(), 1);
+    assert.match(await page.textContent("#us-assumed-list"), /turned 13 after January 1/);
+  }
+  await checkOne();
+  await copyAndReopen();
+  await checkOne();
+  await box("care-add").click();
+  assert.equal(await box("care-age-2").inputValue(), "13");
+  assert.equal(await box("care-expenses-2").inputValue(), "0");
+  assert.equal(await total(), 23701);
+  await enter(box("care-age-2"), "12");
+  assert.equal(await total(), 23701);
+  await reload();
+  assert.equal(await box("care-age-2").inputValue(), "12");
+  await page.locator(".us-care-head button").nth(1).click();
+  await checkOne();
+  await enter(wage("dependent-age-2"), "14");
+  assert.equal(await total(), 24301);
+  await enter(wage("dependent-age-2"), "13");
+  await checkOne();
+  await box("care-add").click();
+  assert.equal(await total(), 23701);
+  await enter(box("care-expenses-2"), "-10");
+  await page.getByText("Enter what the care cost for the year, or remove it.", { exact: true }).waitFor();
+  assert.equal(await removeChild(page, 2).isDisabled(), true);
+  await page.click("#us-undo");
+  await removeChild(page, 2).click();
+  assert.equal(await total(), 26501);
+  await page.click("#us-undo-cleared");
+  assert.equal(await total(), 23701);
+  await reload();
+  assert.equal(await total(), 23701);
+  await removeChild(page, 2).click();
+  await reload();
+  await addChild(page).click();
+  await enter(wage("dependent-age-2"), "9");
+  assert.equal(await total(), 23701);
+  assert.deepEqual((await unit()).dependentCare.persons, [one]);
+  await enter(box("care-excluded"), "2500");
+  assert.equal(await total(), 24201);
+  await box("care-excluded-clear").click();
+  assert.equal(await total(), 23701);
+  await box("care-clear").click();
+  assert.equal(await total(), 24901);
+  await reload();
+  assert.equal((await unit()).dependentCare, undefined);
+  assert.equal(await total(), 24901);
 };
 
 const passed = [];
