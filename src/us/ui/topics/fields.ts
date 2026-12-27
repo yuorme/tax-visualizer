@@ -1797,7 +1797,9 @@ export function fieldsFor(
             ? "Annual property tax after assessor credits (USD)"
             : "Actual annual property tax bill (USD)",
         bill,
-        (parcel && !inputs?.seniorLaunchParcel && s.homeOverrides?.annualPropertyBill === undefined
+        (parcel &&
+        !inputs?.seniorLaunchParcel &&
+        (s.homeOverrides?.annualPropertyBill === undefined || !["US-KS", "US-MN", "US-NJ"].includes(s.home))
           ? `2026 senior launch example (#794). ${ownerDescription(parcel)}`
           : "") +
           (s.home === "US-CT"
