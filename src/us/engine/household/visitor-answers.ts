@@ -681,7 +681,7 @@ export function answerVisitorGaps(
         add(
           "",
           "Oregon care household membership",
-          "Other claimed relatives count from six months at home. Custodial children stay counted after a release. No related foster placements",
+          "Other claimed relatives count from six months at home. No related foster placements",
         );
         break;
       case "orOnlyChild":

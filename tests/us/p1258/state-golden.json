@@ -6,7 +6,18 @@
   "hiOne": 1500,
   "nyc": { "state": 3150, "shared": 1181, "own": 2363, "relative": 0 },
   "hiStudent": 400,
+  "hiFiled": {
+    "split": 2250,
+    "total": 23520.5,
+    "stale": 1950,
+    "cap": 2700,
+    "onlyRelative": 450,
+    "partial": 750,
+    "worksheet": 1200,
+    "half": 2252
+  },
   "oregon": {
+    "membership": { "yes": -8378.34, "no": -8478.34 },
     "one": -3222.34,
     "two": -8378.34,
     "credits": [700, 600, 550],

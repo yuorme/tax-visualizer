@@ -127,21 +127,30 @@ function oregon({ input, federalData }: CreditEnvironment, params: Fields) {
       else members.delete(dependent.id);
       continue;
     }
-    if (members.has(dependent.id)) continue;
     const record = care.persons.find(p => p.personId === dependent.id);
-    // Line 12 and OAR 150-315-0121(8)(b), example 7 preserve a custodial
-    // qualifying individual after a release. EITC alone could also identify
-    // an older child who no longer qualifies for care.
-    if (
-      (dependent.relationship === "child" || dependent.relationship === "stepchild") &&
-      persons.some(p => p.personId === dependent.id) &&
-      (record || (visitor && dependent.eitcQualifyingChild))
-    ) {
-      members.add(dependent.id);
-      continue;
+    // Lines 12 and 14 follow custody in either direction, independently of
+    // the care age. A signed release attached here belongs to the other home.
+    const isChild = dependent.relationship === "child" || dependent.relationship === "stepchild";
+    if (isChild) {
+      const release = unit.maForm1?.people?.[dependent.id]?.dependency;
+      if (release === "signed-release") {
+        members.delete(dependent.id);
+        continue;
+      }
+      // Only the visitor estimate can use an omitted qualifying person for membership.
+      if (
+        release === "released-to-other-parent" ||
+        ((record || visitor) && persons.some(p => p.personId === dependent.id))
+      ) {
+        if (record?.residenceTestMet ?? (dependent.age === 0 || dependent.monthsInHome > halfYear))
+          members.add(dependent.id);
+        continue;
+      }
     }
+    if (members.has(dependent.id)) continue;
     // Line 14 uses at least half a year. Section 21 separately requires more than half.
-    if (visitor?.has("orWfhdcHouseholdMember")) {
+    // The relative and foster assumptions cannot settle an unclaimed child's custody.
+    if (visitor?.has("orWfhdcHouseholdMember") && (!isChild || section24Dependent(dependent))) {
       const resident = record?.residenceTestMet ?? (dependent.age === 0 || dependent.monthsInHome >= halfYear);
       if (resident && section24Dependent(dependent) && dependent.relationship !== "foster-child")
         members.add(dependent.id);

@@ -3,6 +3,7 @@ import {
   applicableCareRate,
   careEarningsBounds,
   creditExpenseBounds,
+  deemedCareAdults,
   netCareExpense,
 } from "../../../../federal/care.ts";
 import type { Fields } from "../../../../federal/parameters.ts";
@@ -13,6 +14,13 @@ import { compatibleCareClaim, hasForm2441Lines, maximumCareEarnings } from "../.
 import { CoverageError, federalLines, group, number } from "../../shared.ts";
 import type { CreditComponentDefinition, CreditEnvironment } from "../../types.ts";
 import { arrayNumber, datumArray } from "./common.ts";
+
+declare module "../../../../../contracts/stages.ts" {
+  interface JurisdictionInputs {
+    /** Filed Schedule X basis after the state expense and earnings limits. */
+    hiScheduleXLine25?: number;
+  }
+}
 
 type Range = readonly [number, number];
 const fixed = (n: number): Range => [n, n];
@@ -72,6 +80,7 @@ function basisRange(
   count: number,
   stateCount: number,
   net: number | undefined,
+  stateOnlyNet: number,
   excluded: number | undefined,
   declared: boolean,
   filedBasis: Range,
@@ -98,8 +107,8 @@ function basisRange(
   const upperEarnings = earned ?? maximumCareEarnings(earningsEnv, count, federal, hasMonthsClaim);
   const hiUpper = maximumCareEarnings(earningsEnv, stateCount, worksheet, hasMonthsClaim);
   const [basisLow, basisHigh] = filedBasis;
-  const lowNet = Math.max(net ?? 0, basisLow);
-  const highNet = net ?? Infinity;
+  const lowNet = Math.max(Math.round(net ?? 0), basisLow);
+  const highNet = net === undefined ? Infinity : Math.round(net);
   // Form 2441 lines 18–25 limit the filed exclusion to each spouse's earnings.
   const lowEarn = Math.max(
     lowerEarnings,
@@ -121,7 +130,18 @@ function basisRange(
   const pay = input.workers.map(w => Math.round(w.federalIncomeWages));
   const stateEarnings = (high: number): Range => {
     if (lowEarn > high) return [Infinity, -Infinity];
-    if (lowEarn === wages && high === wages && stateFloor <= federalFloor) return fixed(wages);
+    if (lowEarn === wages && high === wages) {
+      // A second Hawaii person raises the monthly floor only if a spouse
+      // actually qualifies for deemed pay. Filed supplements still control.
+      if (
+        stateFloor <= federalFloor ||
+        (earned === wages &&
+          unit.dependentCare &&
+          !unit.dependentCare.deemedEarningsMonths?.length &&
+          !deemedCareAdults(unit).eligible.length)
+      )
+        return fixed(wages);
+    }
     // Monthly facts on a household claim already bound each spouse under Hawaii's own floors.
     if (current && earned === undefined && high === upperEarnings && lowEarn === lowerEarnings)
       return [hiEarnings?.lower ?? wages, hiUpper];
@@ -130,19 +150,23 @@ function basisRange(
   };
   const [hiLow, hiHigh] = stateEarnings(upperEarnings);
   if (hiLow > hiHigh) return;
-  const low = Math.min(lowNet, hiLow, Math.max(0, cap - maxExcluded));
+  // Only Schedule X line 21 includes the extra bills. Keep the tests for
+  // which operand bound federal line 6 on the original federal dollars.
+  const stateNet = (bound: number) =>
+    !stateOnlyNet || bound === Infinity ? bound : Math.round(decimalSum(net ?? bound, stateOnlyNet));
+  const low = Math.min(stateNet(lowNet), hiLow, Math.max(0, cap - maxExcluded));
   // Line 6 is the minimum of three lines. Enumerate which one can bind, preserving its
   // correlation with the state's larger ceiling, net payments and smaller deemed earnings.
   const high = Math.max(
-    lowNet <= basisHigh ? Math.min(highNet, basisHigh, hiHigh, cap - minExcluded) : -Infinity,
+    lowNet <= basisHigh ? Math.min(stateNet(Math.min(highNet, basisHigh)), hiHigh, cap - minExcluded) : -Infinity,
     lowEarn <= basisHigh
-      ? Math.min(highNet, stateEarnings(Math.min(upperEarnings, basisHigh))[1], cap - minExcluded)
+      ? Math.min(stateNet(highNet), stateEarnings(Math.min(upperEarnings, basisHigh))[1], cap - minExcluded)
       : -Infinity,
     federalCap - maxExcluded <= basisHigh
-      ? Math.min(highNet, hiHigh, cap - Math.max(minExcluded, federalCap - basisHigh))
+      ? Math.min(stateNet(highNet), hiHigh, cap - Math.max(minExcluded, federalCap - basisHigh))
       : -Infinity,
   );
-  return high >= 0 ? [low, high] : undefined;
+  return high >= low ? [low, high] : undefined;
 }
 
 // Schedule X lines 17 and 21–25 use Hawaii dependents and actual net bills.
@@ -152,8 +176,9 @@ function scheduleXPayments(env: CreditEnvironment, federal: Fields) {
   const half = number(federal, "ordinary-half-year-months", "months");
   const limit = number(federal, "qualifying-child-age-exclusive", "years");
   const payments: number[] = [];
-  let stateOnly = 0;
+  const stateOnly: number[] = [];
   for (const { person, dependent } of dependentCarePeople(unit, half)) {
+    const paid = person.incapableOfSelfCare || person.ageAtCare < limit ? netCareExpense(person) : 0;
     if (!person.incapableOfSelfCare) {
       const age = dependent?.age ?? person.ageAtCare;
       const january =
@@ -171,10 +196,10 @@ function scheduleXPayments(env: CreditEnvironment, federal: Fields) {
             "hiCareBirthday",
             `Confirm the relative's January 1 age for Schedule X. See ${issue}.`,
           );
-        stateOnly++;
+        if (!unit.maForm1?.filedCarePersonIds?.includes(person.personId)) stateOnly.push(paid);
       }
     }
-    payments.push(person.incapableOfSelfCare || person.ageAtCare < limit ? netCareExpense(person) : 0);
+    payments.push(paid);
   }
   return { payments, stateOnly };
 }
@@ -204,7 +229,9 @@ export const hawaiiCare: CreditComponentDefinition = {
     const lines = federal.additionalLines;
     const filed = input.federalCareSource !== "household" && hasForm2441Lines(lines);
     const claim = unit.dependentCare ?? unit.paScheduleDC;
-    if (!hasForm2441Lines(lines) && !unit.dependentCare?.persons.length && !unit.paScheduleDC) return { amount: 0 };
+    const line25 = input.jurisdictionInputs.hiScheduleXLine25;
+    if (line25 === undefined && !hasForm2441Lines(lines) && !unit.dependentCare?.persons.length && !unit.paScheduleDC)
+      return { amount: 0 };
     const worksheet = group(params["federal-worksheet"], "federal-worksheet");
     const ranges: Range[] = [];
     // With no filed lines, a standalone claim with linked IDs identifies
@@ -212,33 +239,38 @@ export const hawaiiCare: CreditComponentDefinition = {
     const linked = unit.dependentCare?.persons.every(
       p => unit.dependents.some(d => d.id === p.personId) || unit.adults.some(a => a.id === p.personId),
     );
-    if (unit.dependentCare && !filed && (input.federalCareSource === "household" || linked)) {
+    if (line25 !== undefined) {
+      if (!Number.isFinite(line25) || line25 < 0)
+        throw new CoverageError("hiScheduleXLine25", "Enter nonnegative qualifying expenses from Schedule X line 25.");
+      ranges.push(fixed(line25));
+    } else if (unit.dependentCare && !filed && (input.federalCareSource === "household" || linked)) {
       ranges.push(householdBasis(env, params, worksheet, scheduleXPayments(env, worksheet).payments));
     } else {
       const saved = compatibleCareClaim(env, worksheet);
-      const net = lines.careNetExpenses ?? saved?.net;
       const count = lines.careQualifyingPersons ?? saved?.count;
-      if ((!filed && !claim) || count === 0 || net === 0) return { amount: 0 };
+      const net = count === 0 ? 0 : (lines.careNetExpenses ?? saved?.net);
+      const bills =
+        filed && unit.dependents.some(d => d.relationship === "other") ? scheduleXPayments(env, worksheet) : undefined;
+      // Some imported totals already cover the complete list of named bills.
+      const combined =
+        bills && !unit.maForm1?.filedCarePersonIds && lines.careNetExpenses === decimalSum(...bills.payments);
+      const extra = bills && !combined ? decimalSum(...bills.stateOnly) : 0;
+      if ((!filed && !claim) || (net === 0 && !extra)) return { amount: 0 };
       const excluded = lines.careExcludedBenefits ?? (saved && (saved.excluded ?? 0));
       const federalRate = applicableCareRate(Math.round(federal.adjustedGrossIncome), unit.filingStatus, worksheet);
       const basis =
         lines.careExpenseBasis !== undefined
           ? fixed(lines.careExpenseBasis)
           : creditExpenseBounds(federal, federalRate);
-      // A filed federal count establishes §21 recipients only. An ordinary
-      // qualifying relative cannot overlap that list. Keep all filed dollars.
-      const extra =
-        filed && unit.dependents.some(d => d.relationship === "other")
-          ? scheduleXPayments(env, worksheet).stateOnly
-          : 0;
       for (const n of count === undefined ? [1, 2] : [count]) {
         const range = basisRange(
           env,
           params,
           worksheet,
           n,
-          n + extra,
-          net === undefined ? undefined : Math.round(net),
+          n + (bills?.stateOnly.length ?? 0),
+          net,
+          extra,
           excluded,
           saved !== undefined,
           basis,
