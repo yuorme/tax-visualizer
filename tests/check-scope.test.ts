@@ -706,7 +706,14 @@ interface Job {
   name?: string;
   needs?: string | string[];
   if?: Step["if"];
-  outputs?: { scope: string; validation_scope?: string; publish?: string; browser?: string; browser_reason?: string };
+  outputs?: {
+    browser_build?: string;
+    scope: string;
+    validation_scope?: string;
+    publish?: string;
+    browser?: string;
+    browser_reason?: string;
+  };
   env?: Record<string, string>;
   permissions?: Record<string, string>;
   environment?: { name: string; url: string };
@@ -838,8 +845,9 @@ function assertRequiredStepsRun(jobs: Record<string, Job>) {
   for (const job of nodeShardJobs.slice(1)) {
     for (const command of nodeShardCommands) requireStep(job, command, appScopes);
   }
+  requireStep("node-static", "browser-build", appScopes);
   for (const jobId of e2eFeatureJobs) {
-    for (const command of ["npm ci", "npm run build", "playwright", "browser-cache", countryLinksCommand]) {
+    for (const command of ["npm ci", "browser-build", "playwright", "browser-cache", countryLinksCommand]) {
       requireStep(jobId, command, appScopes);
     }
     requireStep(jobId, installCommand, appScopes, true);
@@ -898,7 +906,7 @@ test("docs and application jobs are gated by scope, with static checks and paral
 
   for (const job of appJobs) {
     const app = ci.jobs[job];
-    assert.equal(app.needs, "scope", job);
+    assert.deepEqual(app.needs, e2eFeatureJobs.includes(job) ? ["scope", "node-static"] : "scope", job);
     assert.equal(active(app.if, { scope: "docs" }), false, job);
     assert.equal(active(app.if, { scope: "shared" }), true, job);
     const checkout = app.steps.find(step => step.uses?.startsWith("actions/checkout@"));
@@ -1239,6 +1247,48 @@ test("a smoke shard repeated by another job is rejected", () => {
 
 test("a full run starts at most 20 jobs at once, GitHub's limit for this account", () => {
   assert.ok(appJobs.length <= 20, `${appJobs.length} jobs start together`);
+  // Include scope, the final gate and a possible main deployment.
+  assert.ok(appJobs.length + 3 <= 20);
+});
+
+test("every browser job uses the exact build that passed static validation", () => {
+  const producer = ci.jobs["node-static"];
+  const upload = producer.steps.at(-1);
+  assert.equal(upload?.id, "browser-build");
+  assert.equal(upload.uses, "actions/upload-artifact@v7");
+  assert.equal(upload.with?.path, "dist");
+  assert.equal(upload.with?.["if-no-files-found"], "error");
+  assert.equal(
+    producer.outputs?.browser_build,
+    // biome-ignore lint/suspicious/noTemplateCurlyInString: GitHub Actions expression.
+    "${{ steps.browser-build.outputs.artifact-id }}",
+  );
+  for (const id of e2eFeatureJobs) {
+    const job = ci.jobs[id];
+    const download = job.steps.find(step => step.id === "browser-build");
+    assert.equal(download?.uses, "actions/download-artifact@v8", id);
+    const guard = job.steps[job.steps.indexOf(download) - 1];
+    assert.equal(guard?.id, "require-browser-build", id);
+    assert.equal(guard.if, undefined, id);
+    assert.equal(guard["continue-on-error"], undefined, id);
+    const script = guard.run;
+    assert.ok(script, id);
+    assert.equal(guard.env?.BROWSER_BUILD_ID, download.with?.["artifact-ids"], id);
+    const check = (value: string) =>
+      spawnSync("bash", ["-e", "-c", script], { encoding: "utf8", env: { BROWSER_BUILD_ID: value } });
+    const missing = check("");
+    assert.equal(missing.status, 1, id);
+    assert.match(missing.stderr, /empty browser build artifact ID/, id);
+    assert.equal(check("12345").status, 0, id);
+    assert.deepEqual(download.with, {
+      // biome-ignore lint/suspicious/noTemplateCurlyInString: GitHub Actions expression.
+      "artifact-ids": "${{ needs.node-static.outputs.browser_build }}",
+      "merge-multiple": true,
+      path: "dist",
+    });
+    assert.ok(job.steps.indexOf(download) < job.steps.findIndex(step => step.run === countryLinksCommand));
+    assert.ok(!job.steps.some(step => step.run === "npm run build"));
+  }
 });
 
 for (const [description, override] of [
