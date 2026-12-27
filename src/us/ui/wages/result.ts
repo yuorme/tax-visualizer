@@ -48,7 +48,16 @@ const homeNote = (column: WageEstimate) =>
     ? column.assumedAnswers.find(({ effective }) => /^Typical (?:home|bill)/.test(effective))
     : undefined;
 /** A typical senior's home differs from state to state, so it takes the place of the same home in each. */
-export const seniorHome = (column: WageEstimate) => !!homeNote(column)?.effective.startsWith("Typical home");
+export const seniorHome = (column: WageEstimate) =>
+  !!homeNote(column)?.effective.startsWith("Typical home") ||
+  (column.status === "available" && column.inputs.ksExampleValue !== undefined);
+
+function kansasValue({ home, destination }: Results["estimate"]) {
+  return (
+    (home.status === "available" ? home.inputs.ksExampleValue : undefined) ??
+    (destination.status === "available" ? destination.inputs.ksExampleValue : undefined)
+  );
+}
 
 function typicalStates({ estimate, scenario, away }: Results) {
   return [
@@ -65,11 +74,16 @@ export function showBasis(results: Results, example: boolean, change: () => void
   const states = typicalStates(results);
   const { homeValue, monthlyQualifyingRent: rent } = estimate.quantities;
   const renter = scenario.tenure === "renter";
+  const ks = kansasValue(estimate);
   const amount = renter ? rent : homeValue;
   const home = `${amount.status === "available" ? `${usd(amount.value)} ` : ""}${renter ? "rent" : "home"}`;
   $("us-title").textContent = `Tax across the US, ${scenario.year}`;
   $("us-basis").replaceChildren(
-    states ? `Typical senior’s home in ${states}. ` : `Same ${home} in ${away ? "both states" : "every state"}. `,
+    ks !== undefined
+      ? `Kansas example ${usd(ks)}. Other states use the ${home} unless marked as examples. `
+      : states
+        ? `Typical senior’s home in ${states}. `
+        : `Same ${home} in ${away ? "both states" : "every state"}. `,
     link(example ? "Make it yours" : "Change it", change),
   );
 }
@@ -169,7 +183,7 @@ interface Assumed {
   /** More about it, under its line. */
   note?: string;
   /** Why it has no box: it needs its state as home or the property tax bill first, or nothing on this page asks it. */
-  where?: "home" | "bill" | "nowhere";
+  where?: "home" | "bill" | "payments" | "nowhere";
 }
 
 /** The calculator's own list, by the box that changes each one. */
@@ -194,7 +208,11 @@ function typicalAmounts(results: Results, name: (id: string) => string) {
     add("homeValue", q.homeValue);
     const states = typicalStates(results);
     const line = list.at(-1);
-    if (line?.id === "us-topic-homeValue" && states) line.value = `Typical in ${states}`;
+    const ks = kansasValue(estimate);
+    if (line?.id === "us-topic-homeValue") {
+      if (ks !== undefined) line.value = `${usd(ks)} in Kansas, ${line.value} for comparison`;
+      else if (states) line.value = `Typical in ${states}`;
+    }
   } else {
     add("monthlyQualifyingRent", q.monthlyQualifyingRent, " a month");
     const months = q.qualifyingRentMonths;
@@ -257,7 +275,15 @@ function stateAnswers(
     const { label, value, where } = assumedAnswer(answer, state, joint, scenario.home);
     // Keep separate links even when both adults have the same answer.
     // Some boxes only appear once the bill they go with has been entered.
-    answers.push({ id, label, value, where: where ?? (names.has(id) ? undefined : "bill") });
+    if (answer.control === "njTaxableRecovery") {
+      answers.push({
+        id,
+        where: names.has(id) ? undefined : "payments",
+        label: "Schedule 1 line 8z",
+        value: `${value} of last year’s payment is taxed`,
+        note: "Change this if you itemized last year and deducting the property tax reduced your federal tax.",
+      });
+    } else answers.push({ id, label, value, where: where ?? (names.has(id) ? undefined : "bill") });
   }
   if (column.ohioHistory)
     answers.push({
@@ -301,7 +327,7 @@ export function showAssumed(
   function group(parent: HTMLElement, answers: Assumed[]) {
     if (!answers.length) return;
     const rows = element("ul");
-    for (const { id, label, value, note } of answers) {
+    for (const { id, label, value, note, where } of answers) {
       const row = element("li");
       const line = onPage(id) ? link("", () => go(id)) : element("div");
       if (id) line.dataset.control = id;
@@ -309,6 +335,8 @@ export function showAssumed(
       line.append(element("span", label), " ", element("b", value));
       row.append(line);
       if (note) row.append(element("small", note));
+      if (where === "payments")
+        row.append(link("Enter prior New Jersey property payments first", () => go("us-topic-njPropertyPayments")));
       rows.append(row);
     }
     parent.append(rows);
@@ -465,7 +493,7 @@ export function showAssumed(
   const count = facts + groups.reduce((sum, group) => sum + group.answers.length, 0);
   // Show the bills, claims and other positive amounts before the No and zero answers.
   // On long lists each state keeps its own disclosure, including any reason a box isn't available.
-  const quiet = ({ value }: Assumed) => value === "No" || /^\$0(?: |$)/.test(value);
+  const quiet = ({ value, note }: Assumed) => !note && (value === "No" || /^\$0(?: |$)/.test(value));
   for (const { name, answers, note } of groups) {
     if (!answers.length) continue;
     const main = answers.filter(answer => !quiet(answer));

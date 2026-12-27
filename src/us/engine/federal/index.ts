@@ -117,9 +117,11 @@ export const calculateFederal = (
           : proxy;
       // Keep fractional cents through the recovery and its offsetting deduction at tax-table boundaries.
       const enhanced = deduction.senior?.enhanced ?? 0;
+      const ownerRecovery =
+        scenario.tenure === "owner" && candidate.priorYearPropertyTaxRefund && candidate.taxablePropertyTaxRecovery;
       const taxableIncome = Math.max(
         0,
-        proxy.propertyTaxRecovery || enhanced || repaymentDeduction
+        proxy.propertyTaxRecovery || ownerRecovery || enhanced || repaymentDeduction
           ? decimalSum(baseAgi, proxy.propertyTaxRecovery, -deduction.deduction, -enhanced)
           : agi - deduction.deduction,
       );

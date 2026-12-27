@@ -38,7 +38,7 @@
     "upperTier": 1000,
     "denied": 0
   },
-  "NJ": { "bill": 5000, "remainingPayment": 0, "seniorPayment": 850 },
+  "NJ": { "bill": 5000, "remainingPayment": 0, "seniorPayment": 0 },
   "OH": { "noCarry": 0, "carry": 25, "senior": 50, "election": 828, "repeat": 0, "first": 960 },
   "WV": { "single": 40000, "nonworker": 3559, "worker": 3332, "neither": 3859 },
   "pension": {

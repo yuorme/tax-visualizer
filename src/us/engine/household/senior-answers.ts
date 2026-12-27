@@ -27,6 +27,7 @@ export interface AssumedAnswer {
   label: string;
   effective: string;
   note: string;
+  reliefChoice?: "Yes" | "No";
 }
 
 export function disclosure(control: string, label: string, effective: string, topic: string): AssumedAnswer {
@@ -105,7 +106,7 @@ export function seniorAnswers(
   function local(id: string, label: string, value: string, afterBill = false) {
     if (!home) return unavailable(`${label} in a comparison`, value);
     const answer = disclosure(id, label, value, "Home");
-    if (afterBill) answer.note += " Enter your annual bill first.";
+    if (afterBill && s.homeOverrides?.annualPropertyBill === undefined) answer.note += " Enter your annual bill first.";
     answers.push(answer);
   }
   const applied = (id: string) =>
@@ -135,6 +136,31 @@ export function seniorAnswers(
   const payment = bill.status === "available" ? dollars(bill.value) : undefined;
   if (state === "US-NJ" && incomeTax.status === "complete") {
     const lines = incomeTax.value.stateReturn.bases[0].returnLines;
+    const tax = incomeTax.value.stateTaxes[0];
+    if (
+      owner &&
+      u.njPropertyPayments === undefined &&
+      (j.seniorLaunchParcel || tax.returnLines.priorYearPropertyTaxRefund !== undefined)
+    ) {
+      const total = tax.returnLines.priorYearPropertyTaxRefund ?? 0;
+      const detail = tax.refundableCredits.find(c => c.programId === "nj-anchor-prior-year-proxy")?.assumption;
+      add(
+        "njPropertyPayments",
+        "New Jersey prior property payments (USD)",
+        `${dollars(total)} total. ${j.njHistory ? "Example amounts. " : ""}${detail ?? `ANCHOR ${dollars(total)}`}`,
+      );
+    }
+    if (
+      !owner &&
+      u.njPropertyPayments === undefined &&
+      tax.refundableCredits.some(c => c.programId === "nj-anchor-prior-year-proxy" && c.amount > 0)
+    )
+      add(
+        "njTaxableRecovery",
+        "Federally taxable NJ property recovery (USD)",
+        "$0",
+        "Home after entering prior payments",
+      );
     if (lines.collegeExemption)
       unavailable(
         "College attendance and support",
@@ -189,8 +215,10 @@ export function seniorAnswers(
   }
   if (owner && j.mnHomesteadRefundReceived && (!home || !s.homeOverrides?.mnHomesteadRefundReceived))
     unavailable(
-      "Personal Minnesota M1PR history",
-      `Separate refund with ${dollars(j.mnHomesteadRefundReceived.priorYearHouseholdIncome ?? 0)} prior household income`,
+      "Minnesota example’s M1PR history",
+      j.visitorPropertyIncome !== undefined
+        ? `No regular refund. Estimated prior household income ${dollars(j.visitorPropertyIncome)} is over the qualifying range`
+        : `Separate refund with ${dollars(j.mnHomesteadRefundReceived.priorYearHouseholdIncome ?? 0)} prior household income`,
     );
   if (!s.seniorResidence && !j.seniorLaunchParcel && !["US-ID", "US-RI", "US-AZ", "US-OR", "US-CA"].includes(state))
     return answers;
@@ -435,20 +463,18 @@ export function seniorAnswers(
     case "US-NJ":
       if (!owner) blank("njTaxableRental", "New Jersey rental subject to property tax", "Yes", "Home → Advanced");
       if (!parcel && u.njPropertyPayments === undefined) break;
-      blank(
-        "njPropertyPayments",
-        "New Jersey prior property payments (USD)",
-        "Example ANCHOR, Senior Freeze and Stay NJ payments",
-      );
-      if (u.njPropertyPayments !== 0 && u.njTaxableRecovery === undefined)
-        add(
-          "njTaxableRecovery",
-          "Federally taxable NJ property recovery (USD)",
-          "$0",
-          "Home after entering prior payments",
+      if (!owner)
+        blank(
+          "njPropertyPayments",
+          "New Jersey prior property payments (USD)",
+          "Example ANCHOR, Senior Freeze and Stay NJ payments",
         );
       if (parcel?.njClaims)
-        blank("njWorksheetH", "New Jersey Worksheet H line 1 (USD)", dollars(parcel.njClaims.baseTax));
+        blank(
+          "njWorksheetH",
+          "New Jersey Worksheet H line 1 (USD)",
+          dollars(Math.round(j.njHistory?.worksheetH ?? parcel.njClaims.baseTax)),
+        );
       break;
     case "US-NH": {
       const dp8 = j.nhHomesteadRelief;
@@ -468,6 +494,11 @@ export function seniorAnswers(
       break;
     }
     case "US-VT":
+      if (parcel && j.vtHomestead?.listedHousesiteValue !== undefined && !s.homeOverrides?.vtHomestead)
+        unavailable(
+          "Vermont example’s housesite history",
+          `${dollars(j.vtHomestead.listedHousesiteValue)} listed. Current claim applies to a later bill`,
+        );
       adults.forEach((a, i) => {
         if (a.vtVeteran === undefined && u.vtVeteran === undefined)
           add(`vtVeteran-${i + 1}`, `Earner ${i + 1} Vermont veteran with proof of service`, "No");
@@ -480,10 +511,12 @@ export function seniorAnswers(
         local("wiPropertyTaxPaid", "Wisconsin property tax paid during the year (USD)", payment);
       blank("wiAdditionalHomesteadIncome", "Additional Wisconsin Schedule H receipts (USD)");
       break;
-    case "US-MI":
+    case "US-MI": {
+      const mi = params("mi-homestead-credit");
       if (!owner && u.miPreviousMonthlyRent === undefined)
         blank("miNoMove", "Michigan rental history", "No move", "Retirement");
       if (
+        mi &&
         parcel &&
         (!home || s.homeOverrides?.miHomesteadTaxableValueExcludingFarmland === undefined) &&
         j.miHomesteadTaxableValueExcludingFarmland !== undefined
@@ -491,7 +524,7 @@ export function seniorAnswers(
         local(
           "miHomesteadTaxableValueExcludingFarmland",
           "Michigan homestead taxable value (USD)",
-          dollars(j.miHomesteadTaxableValueExcludingFarmland),
+          `${dollars(j.miHomesteadTaxableValueExcludingFarmland)} (estimated ceiling ${dollars(number(mi, "owner-taxable-value-maximum", "USD"))})`,
         );
       blank("miOtherReceipts", "Other Michigan household resources (USD)", "$0", "Retirement");
       blank("miAdditionalPremiums", "Additional Michigan medical premiums (USD)", "$0", "Retirement");
@@ -501,6 +534,7 @@ export function seniorAnswers(
       });
       if (!j.miHomeHeating) unavailable("Michigan home heating claims", "No heating credit");
       break;
+    }
     case "US-OH":
       blank(
         "ohPriorLumpSumDistributionCredit",
@@ -538,8 +572,11 @@ export function seniorAnswers(
       if (claim?.refundAdvance === undefined) local("ksRefundAdvance", "Kansas refund advance (USD)", "$0", true);
       if (claim?.eligibleGeneralPropertyTax === undefined)
         local("eligibleGeneralPropertyTax", "Kansas general property tax (USD)", payment, true);
-      if (claim?.svrBaseYear === undefined)
-        unavailable("Kansas base-year history", "Example base year and timely payment");
+      if (claim?.svrBaseYear === undefined && j.ksHomestead?.svrBaseYear)
+        unavailable(
+          "Kansas base-year history",
+          `Example’s first appraisal ${dollars(j.ksHomestead.svrBaseYear.value)}, tax ${dollars(j.ksHomestead.svrBaseYear.tax)}, paid on time`,
+        );
       break;
     }
     case "US-WV":
@@ -576,7 +613,7 @@ export function seniorAnswers(
       break;
     case "US-MN":
       if (owner && parcel?.billCredit && !j.mnHomesteadRefundReceived)
-        unavailable("Personal Minnesota M1PR history", `Separate ${dollars(parcel.billCredit)} refund`);
+        unavailable("Minnesota example’s M1PR history", `Separate ${dollars(parcel.billCredit)} refund`);
       if (!owner && j.mnDisabledClaim === false)
         blank("mnRenterDisabled", "Minnesota renter disability qualification", "No", "Home → Advanced");
       break;

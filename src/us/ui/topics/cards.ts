@@ -232,7 +232,7 @@ const rareWording: Record<string, Partial<Wording>> = {
   nhDp8Assessment: { label: "Assessed value of your home (New Hampshire)" },
   nhDp8Share: { label: "Share of the home that you own and live in (New Hampshire)" },
   njPropertyPayments: { label: "Property tax relief you received (New Jersey)" },
-  njTaxableRecovery: { label: "Taxed part of your property tax relief (New Jersey)" },
+  njTaxableRecovery: { label: "Taxed part of your property tax relief (New Jersey, Schedule 1 line 8z)" },
   njTaxablePension: { label: "Your pension that is taxed (New Jersey)" },
   njWorksheetH: { label: "Property tax that counts for the deduction (New Jersey)" },
   nmLotRent: { label: "Rent for the land under a mobile home (New Mexico)" },
@@ -339,6 +339,7 @@ export function tipOf(id: string, hint: string | undefined) {
     return [known, hint].filter(Boolean).join(" ");
   if (known) {
     const detail = plainNames(plain((hint ?? "").split(/(?:^|\s)Estimated\. /)[0]));
+    if (base === "homeValue" && detail) return detail;
     if (detail && /^(?:county|city)EffectivePercentOfGross$/.test(base)) return `${detail} ${known}`;
     return detail &&
       /^(orWbfHours|orWbfMethod|countyEffectivePercentOfGross|cityEffectivePercentOfGross|premium|socialSecurity|annualQualifyingPension)/.test(
@@ -416,7 +417,7 @@ const notAsked: Record<string, [label: string, value?: string]> = {
     "No",
   ],
   "Illinois partial Schedule ICR payments": ["Property tax that counts for the credit"],
-  "Kansas base-year history": ["Earlier bill that the refund is compared with", "A typical one, paid on time"],
+  "Kansas base-year history": ["Kansas example’s earlier appraisal and bill"],
   "Maine partial qualifying payments": ["Property tax that counts for the credit"],
   "Michigan home heating claims": ["Home heating credit", "No"],
   "Missouri property credit income adjustments": ["Other income for the property tax credit", "$0"],
@@ -437,12 +438,17 @@ const homeOnly: Record<string, string> = {
 
 /** An answer that a total takes for granted, in the page's words. `where` says what has to change before it has a box. */
 export function assumedAnswer(
-  { control, label, effective }: { control: string; label: string; effective: string },
+  {
+    control,
+    label,
+    effective,
+    reliefChoice,
+  }: { control: string; label: string; effective: string; reliefChoice?: "Yes" | "No" },
   state: UsScenario["home"],
   joint: boolean,
   home: UsScenario["home"],
 ): { label: string; value: string; where?: "home" | "nowhere" } {
-  const value = plainValue(effective);
+  const value = reliefChoice ? `${effective} (select ${reliefChoice} before separate payments)` : plainValue(effective);
   if (control) return { label: labelOf(control, label, joint, home), value };
   const homeBox = homeOnly[label.replace(/ in a comparison$/, "")];
   if (homeBox) return { label: labelOf(homeBox, label, joint, home), value, where: "home" };

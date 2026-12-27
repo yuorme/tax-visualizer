@@ -1,7 +1,7 @@
 // Standalone offline browser check after npm run build.
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
-import { card, more } from "../../e2e/helpers/finish-edits.mjs";
+import { assumptions, card, more } from "../../e2e/helpers/finish-edits.mjs";
 
 const file = new URL("../../../dist/index.html", import.meta.url).href;
 
@@ -81,6 +81,87 @@ async function homeEstimates(page, fits) {
     assert.notEqual(overrides()?.propertyReliefAlreadyIncluded, false);
     await fits();
   };
+  for (const [state, age, wages, charge, total] of [
+    ["US-KS", 70, 20000, 8000, "$10,705"],
+    ["US-NJ", 62, 40000, 20000, "$25,286"],
+  ]) {
+    const scenario = {
+      ...draft,
+      home: state,
+      filingUnit: {
+        ...draft.filingUnit,
+        adults: [{ ...draft.filingUnit.adults[0], age, grossAnnualWages: wages, annualHealthPremium: 0 }],
+      },
+      homeOverrides: { home: state, year: 2026, annualPropertyBill: charge },
+    };
+    await page.goto("about:blank");
+    await page.goto(link(scenario));
+    await settled();
+    assert.equal(await page.textContent("#us-home-total"), total);
+    if (state === "US-KS") {
+      const value = page.locator("#us-topic-homeValue");
+      assert.equal(await value.inputValue(), "673,600");
+      assert.match(await page.textContent("#us-basis"), /673,600.*252,600/);
+      await tooltip("About home value", /Kansas example.*252,600/);
+      await value.fill("673600");
+      await value.blur();
+    } else {
+      const answers = await page.textContent("#us-assumed-list");
+      assert.match(answers, /Schedule 1 line 8z/);
+      assert.match(answers, /\$0 of last year’s payment is taxed/);
+      assert.match(answers, /itemized last year.*property tax reduced your federal tax/);
+      assert.match(answers, /Enter prior New Jersey property payments/);
+      assert.doesNotMatch(answers, /Enter your property tax bill in New Jersey/);
+      const paid = page.locator("#us-topic-njPropertyPayments");
+      await assumptions(page);
+      await page.getByRole("button", { name: "Enter prior New Jersey property payments first" }).click();
+      assert.ok(await paid.evaluate(el => el === document.activeElement));
+      await paid.fill("1500");
+      await paid.blur();
+    }
+    await settled();
+    assert.equal(await page.textContent("#us-home-total"), total);
+    await fits();
+  }
+  for (const age of [35, 62]) {
+    const home = "US-NJ";
+    const adult = { ...draft.filingUnit.adults[0], age, grossAnnualWages: 49000, annualHealthPremium: 0 };
+    const filingUnit = { ...draft.filingUnit, adults: [adult] };
+    await page.goto("about:blank");
+    await page.goto(link({ ...draft, home, filingUnit, household: { homeValue: 2496895 }, homeOverrides: undefined }));
+    await settled();
+    assert.equal(await bill.inputValue(), "40,015");
+    assert.match(await page.textContent("#us-assumed-list"), /\$0 of last year’s payment is taxed/);
+    assert.equal(await page.textContent("#us-home-total"), "$44,997");
+    await enter("40015");
+    assert.equal(await page.textContent("#us-home-total"), "$44,998");
+    await page.goto("about:blank");
+    await page.goto(
+      link({ ...draft, home, filingUnit, homeOverrides: { home, year: 2026, annualPropertyBill: 16000 } }),
+    );
+    await settled();
+    const paid = page.locator("#us-topic-njPropertyPayments");
+    await paid.fill("1500");
+    await paid.blur();
+    await settled();
+    await assumptions(page);
+    const change = page.locator('#us-assumed-list button[data-control="us-topic-njTaxableRecovery"]');
+    assert.match(await change.textContent(), /\$0 of last year’s payment is taxed/);
+    assert.equal(await page.textContent("#us-home-total"), "$23,727");
+    await change.click();
+    const share = page.locator("#us-topic-njTaxableRecovery");
+    assert.ok(await share.evaluate(el => el === document.activeElement));
+    await share.fill("0");
+    await share.blur();
+    await settled();
+    assert.equal(await page.textContent("#us-home-total"), "$23,727");
+    assert.equal(await change.count(), 0);
+    await share.fill("785.16");
+    await share.blur();
+    await settled();
+    assert.equal(await page.textContent("#us-home-total"), "$23,823");
+    await fits();
+  }
   const maine = { ...draft, home: "US-ME", tenure: "renter", homeOverrides: undefined };
   for (const household of [{}, { monthlyQualifyingRent: 1329 }]) {
     await page.goto("about:blank");
