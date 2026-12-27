@@ -351,7 +351,11 @@ export function withUsualAnswers(
     }
     const claims = seniorAnswers(scenario, data, result, visitorQuantities);
     if (
-      (usedHome || parcel) &&
+      (usedHome ||
+        parcel ||
+        (data.jurisdiction === "US-KS" &&
+          scenario.tenure === "owner" &&
+          scenario.filingUnit.adults.some(a => a.annualQualifyingPension && a.ksPension === "ordinary"))) &&
       !result.inputs.visitorDefaults?.has("riEligibleTax") &&
       result.inputs.annualOwnerTax.status === "available" &&
       result.inputs.annualOwnerTax.origin === "Default"
