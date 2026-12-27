@@ -64,6 +64,7 @@ jobs:
   node-static:
     outputs:
       browser_build: ${{ steps.browser-build.outputs.artifact-id }}
+      dc_care_digest: ${{ steps.build.outputs.dc_care_digest }}
     needs: scope
     if: needs.scope.outputs.validation_scope != 'docs'
     runs-on: ubuntu-latest
@@ -76,7 +77,10 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
-      - run: npm run build
+      - id: build
+        run: npm run build
+        env:
+          PREPARE_DC_CARE: "1"
       - run: npm run size
       - run: npm run e2e:inventory
       - id: browser-build
@@ -84,7 +88,9 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: browser-build-${{ github.run_attempt }}
-          path: dist
+          path: |-
+            dist
+            test-results/dc-care.json
           if-no-files-found: error
 
   node-tests-1:
@@ -174,7 +180,7 @@ jobs:
         with:
           artifact-ids: ${{ needs.node-static.outputs.browser_build }}
           merge-multiple: true
-          path: dist
+          path: .
       # Only the headless shell is needed. On cache hits, the runner image supplies the system libraries.
       - id: playwright
         run: |
@@ -191,6 +197,7 @@ jobs:
       - run: npm run e2e:country-links -- "$GITHUB_JOB" "$TEST_SCOPE"
         env:
           TEST_SCOPE: ${{ needs.scope.outputs.validation_scope }}
+          DC_CARE_DIGEST: ${{ needs.node-static.outputs.dc_care_digest }}
 
   e2e-features-2:
     needs: [scope, node-static]

@@ -14,6 +14,7 @@ import { taxYearSchema } from "../src/us/contracts/values.ts";
 import { loadYear as loadUsYear, regions } from "../src/us/data/load.ts";
 import { loadFx } from "../src/us/engine/pair/load.ts";
 import { withheldJurisdictions } from "../src/us/publication/load.ts";
+import { prepareDcCare } from "./us/dc-care.ts";
 
 const root = path.resolve(import.meta.dirname, "..");
 const dist = path.join(root, "dist");
@@ -138,7 +139,8 @@ export async function buildPage(us: Awaited<ReturnType<typeof buildUsScript>>) {
 
 async function build() {
   const t0 = Date.now();
-  const us = await buildUsScript();
+  const year = loadUsYear(taxYearSchema.value);
+  const us = await buildUsScript(year);
   const { html } = await buildPage(us);
   fs.mkdirSync(dist, { recursive: true });
   // The script goes first, so that index.html never names a file that isn't there.
@@ -146,6 +148,11 @@ async function build() {
   fs.writeFileSync(path.join(dist, "index.html"), html);
   for (const file of fs.readdirSync(dist))
     if (/^us-.*\.js$/.test(file) && file !== us.file) fs.rmSync(path.join(dist, file));
+  if (process.env.PREPARE_DC_CARE) {
+    if (!process.env.GITHUB_OUTPUT) throw new Error("Missing build output path");
+    const digest = prepareDcCare(year, process.env.GITHUB_SHA);
+    fs.appendFileSync(process.env.GITHUB_OUTPUT, `dc_care_digest=${digest}\n`);
+  }
   const kb = (text: string) => `${(Buffer.byteLength(text) / 1024).toFixed(0)} KB`;
   console.log(`dist/index.html  ${kb(html)}, dist/${us.file}  ${kb(us.text)}  (${Date.now() - t0} ms)`);
 }
