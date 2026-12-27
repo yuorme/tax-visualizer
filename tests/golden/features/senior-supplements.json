@@ -360,8 +360,8 @@
         "adults": 1,
         "spouse": false
       },
-      "cash": [3600],
-      "reported": [3600]
+      "cash": [2400],
+      "reported": [2400]
     },
     {
       "id": "2025-NU-maximum-two-pensioners",
@@ -387,8 +387,8 @@
         "adults": 2,
         "spouse": true
       },
-      "cash": [3600, 3600],
-      "reported": [3600, 3600]
+      "cash": [2400, 2400],
+      "reported": [2400, 2400]
     },
     {
       "id": "2025-BC-reporting-five-months",
@@ -659,8 +659,8 @@
         "adults": 1,
         "spouse": false
       },
-      "cash": [300],
-      "reported": [300]
+      "cash": [200],
+      "reported": [200]
     },
     {
       "id": "2025-ON-turning-75-married-1penn",
@@ -3164,8 +3164,8 @@
         "adults": 1,
         "spouse": false
       },
-      "cash": [3600],
-      "reported": [3600]
+      "cash": [2400],
+      "reported": [2400]
     },
     {
       "id": "2026-NU-maximum-two-pensioners",
@@ -3191,8 +3191,8 @@
         "adults": 2,
         "spouse": true
       },
-      "cash": [3600, 3600],
-      "reported": [3600, 3600]
+      "cash": [2400, 2400],
+      "reported": [2400, 2400]
     },
     {
       "id": "2026-BC-reporting-five-months",
@@ -3463,8 +3463,8 @@
         "adults": 1,
         "spouse": false
       },
-      "cash": [300],
-      "reported": [300]
+      "cash": [200],
+      "reported": [200]
     },
     {
       "id": "2026-ON-turning-75-married-1penn",

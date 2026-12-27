@@ -67,7 +67,7 @@ for (const y of years) {
     federal: { gis, allowance },
     expected: [recipient, partner],
   }));
-  for (const code of ["BC", "SK", "MB", "ON", "NT", ...(y.year === 2021 ? [] : ["NU"])])
+  for (const code of ["BC", "SK", "MB", "ON", "NT", "NU"])
     test(`${y.year} ${code}: independent monthly income cutoffs, periods and all four federal categories`, () => {
       const p = y.provinces.find(p => p.code === code);
       assert.ok(p);
@@ -162,16 +162,13 @@ for (const y of years) {
   });
 }
 
-test("historical coverage omits Yukon, PEI and only Nunavut's unresolved transition", () => {
+test("historical coverage omits Yukon, PEI only", () => {
   assert.deepEqual(seniorSupplementYears(years), [2019, 2020, 2021, 2022, 2023, 2024]);
   for (const y of years)
     for (const p of y.provinces)
-      assert.equal(
-        !!p.seniorSupplements,
-        !(p.code === "YT" || p.code === "PE" || (p.code === "NU" && y.year === 2021)),
-        `${y.year} ${p.code}`,
-      );
-  assert.match(seniorSupplementCoverageNotice(years), /Yukon \(2019–2024\).*Nunavut \(2021\)/);
+      assert.equal(!!p.seniorSupplements, !(p.code === "YT" || p.code === "PE"), `${y.year} ${p.code}`);
+  assert.match(seniorSupplementCoverageNotice(years), /Yukon \(2019–2024\)/);
+  assert.doesNotMatch(seniorSupplementCoverageNotice(years), /Nunavut/);
   assert.match(seniorSupplementCoverageNotice(years), /Prince Edward Island \(2019–2024\)/);
   assert.match(seniorSupplementCoverageNotice(years), /PEI's assessed Seniors Independence Initiative.*outside.*scope/);
   assert.match(seniorSupplementCoverageNotice(years), /2024 results exclude provincial temporary and one-time top-ups/);

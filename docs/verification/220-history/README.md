@@ -10,6 +10,10 @@ linked in each provincial note and in each implementing YAML's `sources`.
 
 ## Coverage and decisions
 
+**December 27, 2026 update.** The [Nunavut ruling](../1063-nu-rate.md) supersedes the original
+rate and 2021 omission below. The [Manitoba ruling](../1062-mb-junior.md) supersedes the junior
+terminal-band choice. The counts below describe the original delivery.
+
 BC, AB, SK, MB, ON, QC, NB, NS, NL and NT cover 2019–2024. NU covers 2019–2020 and 2022–2024.
 There is no NU 2021 YAML: the first $300 payment month remains unknown. The published $200 in March
 2020 is continued for that calendar year as an explicit estimate, rather than claiming verified timing.

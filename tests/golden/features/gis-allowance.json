@@ -1230,9 +1230,9 @@
         "breakdown.gisAllowance.total": 13130.82,
         "breakdown.gisAllowance.adults.0.monthly.0.income": 0,
         "cash": 8791.14,
-        "total": -16730.82,
-        "breakdown.left": 25521.96,
-        "famNet": 25521.96,
+        "total": -15530.82,
+        "breakdown.left": 24321.96,
+        "famNet": 24321.96,
         "list.0.ti": 8791.14
       }
     },
@@ -1266,9 +1266,9 @@
         "breakdown.gisAllowance.total": 15807.9,
         "breakdown.gisAllowance.adults.0.monthly.0.income": 0,
         "cash": 17582.28,
-        "total": -23007.9,
-        "breakdown.left": 40590.18,
-        "famNet": 40590.18,
+        "total": -20607.9,
+        "breakdown.left": 38190.18,
+        "famNet": 38190.18,
         "list.0.ti": 8791.14
       }
     },
@@ -1301,9 +1301,9 @@
         "breakdown.gisAllowance.total": 24599.04,
         "breakdown.gisAllowance.adults.0.monthly.0.income": 0,
         "cash": 8791.14,
-        "total": -31799.04,
-        "breakdown.left": 40590.18,
-        "famNet": 40590.18,
+        "total": -29399.04,
+        "breakdown.left": 38190.18,
+        "famNet": 38190.18,
         "list.0.ti": 8791.14
       }
     },
@@ -6964,9 +6964,9 @@
         "breakdown.gisAllowance.total": 13441.98,
         "breakdown.gisAllowance.adults.0.monthly.0.income": 0,
         "cash": 8999.49,
-        "total": -17041.98,
-        "breakdown.left": 26041.47,
-        "famNet": 26041.47,
+        "total": -15841.98,
+        "breakdown.left": 24841.47,
+        "famNet": 24841.47,
         "list.0.ti": 8999.49
       }
     },
@@ -7000,9 +7000,9 @@
         "breakdown.gisAllowance.total": 16182.84,
         "breakdown.gisAllowance.adults.0.monthly.0.income": 0,
         "cash": 17998.98,
-        "total": -23382.84,
-        "breakdown.left": 41381.82,
-        "famNet": 41381.82,
+        "total": -20982.84,
+        "breakdown.left": 38981.82,
+        "famNet": 38981.82,
         "list.0.ti": 8999.49
       }
     },
@@ -7035,9 +7035,9 @@
         "breakdown.gisAllowance.total": 25182.33,
         "breakdown.gisAllowance.adults.0.monthly.0.income": 0,
         "cash": 8999.49,
-        "total": -32382.33,
-        "breakdown.left": 41381.82,
-        "famNet": 41381.82,
+        "total": -29982.33,
+        "breakdown.left": 38981.82,
+        "famNet": 38981.82,
         "list.0.ti": 8999.49
       }
     },

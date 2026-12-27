@@ -192,7 +192,7 @@ seniorSupplements:
   - program: territorial-senior-supplement
     name: Nunavut Senior Citizen Supplementary Benefit
     params:
-      monthly: 300
+      monthly: 200   # Fixed by R-006-2015, s. 1. See docs/verification/1063-nu-rate.md.
     reporting:
       kind: t5007
       exemptThrough: 0

@@ -589,6 +589,34 @@ the official estimator. Documented in [21-provincial-supplements.md][ca-21] and
 The [Grants and Contributions Policy][nu-pol] (Schedule A-11, p. 23) prints ages 60–84 for the
 Allowance. The engine uses the federal Allowance range of 60–64 ([territories.md][nu-terr]).
 
+### Nunavut, 2019–2026 — Senior Citizen Supplementary Benefit amount
+
+**Ruling, 2026-12-27 ([#1063][i1063]).**
+[Nunavut Gazette Part II, March 31, 2015, p. 27](verification/2026/sources/1063-nu-gazette.txt)
+changes the amount “by substituting "$200"”. [Section 1][nu-reg] prescribes “$200 a month”.
+The [program page][nu-web] (read December 27, 2026) says “a monthly payment of $300.00” and
+the [2023–24 report][nu-rep] says “The SCSB has increased to $300/month”.
+The [history research][nu-196] dates the reported increase to 2021 without establishing its first month.
+
+We retain $200 in 2019–20, fill the 2021 gap at $200 and replace $300 with $200 in 2022–26.
+That reduces a full year's modelled payments by $1,200 per eligible adult in 2022–26.
+See the [Gazette, amendments and calculations](verification/1063-nu-rate.md).
+
+### Manitoba, 2019–2026 — 55 PLUS junior component terminal band
+
+**Ruling, 2026-12-27 ([#1062][i1062]).** Both tables in [M.R. 129/2008, s. 3][mb-55-129]
+([registered August 15, published August 23, 2008](https://web2.gov.mb.ca/laws/regs/annual/2008/129.pdf))
+begin “Where the eligibility criteria of section 2 are met”. The [consolidation][mb-55-reg]
+([M.R. 64/90](https://web2.gov.mb.ca/laws/regs/current/064-90.php?lang=en), checked 2026-12-27)
+retains that condition in both subsections. Section 2(1)(c)–(d) requires “$9,722.40 or less”
+or “$16,207.20 or less” respectively. The last printed rows cannot confer eligibility.
+
+The [program page](https://www.gov.mb.ca/fs/eia/55plus.html) instead offers partial benefits
+“up to $9,746.40” and “up to $16,255.20” ([November 5, 2026 extract][mb-55-web]).
+For 2019–2026 the page here formerly followed those limits. It now applies section 2 first.
+See the [independent calculations](verification/1062-mb-junior.md), superseding the boundary
+choice in [the original note][mb-p2] and [historical handoff][mb-196].
+
 ## Ambiguities in the law
 
 ### New Mexico, 2026 — PIT-RC line 4 and employee health premiums
@@ -619,21 +647,6 @@ on line 14 and $176.69 in estimated county relief on line 18c.
 **Status** — The project has not yet asked the New Mexico Taxation and Revenue Department (TRD)
 for a ruling. [#914](https://github.com/yuorme/tax-visualizer/issues/914) records the investigation.
 
-### Manitoba, 2019–2026 — 55 PLUS junior component terminal band
-
-**Ruling, 2026-12-27 ([#1062][i1062]).** Both tables in [M.R. 129/2008, s. 3][mb-55-129]
-([registered August 15, published August 23, 2008](https://web2.gov.mb.ca/laws/regs/annual/2008/129.pdf))
-begin “Where the eligibility criteria of section 2 are met”. The [consolidation][mb-55-reg]
-([M.R. 64/90](https://web2.gov.mb.ca/laws/regs/current/064-90.php?lang=en), checked 2026-12-27)
-retains that condition in both subsections. Section 2(1)(c)–(d) requires “$9,722.40 or less”
-or “$16,207.20 or less” respectively. The last printed rows cannot confer eligibility.
-
-The [program page](https://www.gov.mb.ca/fs/eia/55plus.html) instead offers partial benefits
-“up to $9,746.40” and “up to $16,255.20” ([November 5, 2026 extract][mb-55-web]).
-For 2019–2026 the page here formerly followed those limits. It now applies section 2 first.
-See the [independent calculations](verification/1062-mb-junior.md), superseding the boundary
-choice in [the original note][mb-p2] and [historical handoff][mb-196].
-
 ## Template for future entries
 
 - **Jurisdiction and tax year** — name the program, form and line in the heading.
@@ -657,10 +670,6 @@ These comparisons need additional evidence before they can be classified as conf
   paid person would leave $0 after benefits. The [statutory count][mn-care-law] gives a $6,000 ceiling
   and a $600 credit ($3,000 × 20%). The $0 result tests a hypothetical restriction ([#692][i692],
   [PR #709][pr709]).
-- **Nunavut, 2025–2026 — Senior Citizen Supplementary Benefit.** The [2015 Amount of Benefit
-  Regulations][nu-reg] say $200 per month. The [program][nu-web] and [official report][nu-rep] describe
-  $300 with GIS or Allowance, a difference of $1,200 a year per eligible adult. The [model][nu-196]
-  uses the administered rate. The authorizing change remains unlocated ([#1063][i1063]).
 - **Arkansas, 2026 — Form AR1000ES cliff at $100,000** ([p414-south-central.md][ok-note], [p6b.md][us-p6b]):
   the estimated-tax voucher produces `$3,621.73` at `$99,999` and drops to `$3,618` at `$100,000`; verify against
   the final 2026 Form AR1000F booklet when published.

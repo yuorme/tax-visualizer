@@ -35,6 +35,12 @@ propertyRelief:
       reason: "Both the separate Iqaluit municipal route and the territorial general-area route excluding Iqaluit are not modelled: neither current award percentage nor cap is established."
 
 sources:
+  - label: "Senior Citizens Benefits Act, s. 3"
+    url: https://www.nunavutlegislation.ca/en/file-download/download/public/176
+  - label: "S.Nu. 2019, c. 12, s. 4 (Allowance)"
+    url: https://www.nunavutlegislation.ca/en/file-download/download/public/2561
+  - label: "Amount of Benefit Regulations, s. 1 (R-006-2015)"
+    url: https://www.nunavutlegislation.ca/en/file-download/download/public/657
   - {label: "City of Iqaluit, By-law 1008, 2025 Mill Rate By-law, s. 2.1 (residential classification 7/8, 15.73 mills)", url: "https://iqaluit.ca/sites/default/files/by-law_no._1008_2025_mill_rate_by-law_eng.pdf"}
   - {label: "Nunavut Property Tax (2026 current page)", url: "https://www.gov.nu.ca/en/taxation-and-insurance/property-tax"}
   - {label: "Iqaluit senior citizen application, Schedule A to By-law 656", url: "https://iqaluit.ca/sites/default/files/seniorcitizenapplicationtaxes.pdf"}
@@ -125,14 +131,11 @@ seniorCredits:
   transfer: schedule2-unused-base
 
 # 2025/2026 senior supplements: current income proxies historical income; ordinary residence assumed.
-# Estimated entries: see docs/verification/21-provincial-supplements.md for explicit derivations.
 seniorSupplements:
   - program: territorial-senior-supplement
     name: Nunavut Senior Citizen Supplementary Benefit
     params:
-      monthly: 300
-    # Nunavut $300 continues the dated administrative annual-report rate; the authorizing amendment remains unlocated.
-    estimated: true
+      monthly: 200   # Fixed by R-006-2015, s. 1. See docs/verification/1063-nu-rate.md.
     reporting:
       kind: t5007
       exemptThrough: 0
