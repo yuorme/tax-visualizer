@@ -4,8 +4,12 @@ import { productionYear } from "../../../scripts/us/test-fixtures/production-yea
 import { defaultUsScenario, readUsDraft, usScenarioHash } from "../../../src/ui/country/us-scenario.ts";
 import type { UsScenario } from "../../../src/us/contracts/household.ts";
 import type { Jurisdiction } from "../../../src/us/contracts/values.ts";
+import { form2441 } from "../../../src/us/engine/federal/care.ts";
+import { calculateWageBases } from "../../../src/us/engine/federal/index.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
+import { applyCareDrafts, careDraftsFromScenario, nextCarePerson } from "../../../src/us/ui/topics/care.ts";
 import { topicEstimate } from "../../../src/us/ui/topics/estimate.ts";
+import { child, household } from "../p414-south-central/production.ts";
 import golden from "./golden.json" with { type: "json" };
 
 // Independent arithmetic and the state form lines are in docs/verification/2026/us/p1258.md.
@@ -216,4 +220,163 @@ test("the visitor gets the same complete annual tax for omission and $0 in all 5
   const omitted = totals(s);
   zero(s);
   assert.deepEqual(omitted, totals(s));
+  for (const birthday of [undefined, false, true]) {
+    const teen = family("US-CA", [4, 13]);
+    if (birthday !== undefined) teen.filingUnit.dependents[1].januaryFirstBirthday = birthday;
+    const annual = totals(teen);
+    const row = zero(teen);
+    assert.deepEqual(totals(teen), annual);
+    row.ageAtCare = 12;
+    assert.deepEqual(totals(teen), annual);
+    if (birthday === undefined) {
+      teen.filingUnit.dependents[1].januaryFirstBirthday = false;
+      assert.deepEqual(totals(teen), annual);
+    }
+  }
+});
+
+function reviewFamily(state: "NE" | "WI" | "OR" | "FL", birthday?: boolean) {
+  const wi = state === "WI";
+  const s = household(`US-${state}`, {
+    status: wi ? "married-filing-jointly" : "head-of-household",
+    wages: wi ? [130000, 10000] : [140000],
+    entries: { monthlyQualifyingRent: 1350 },
+    dependents: [child(4), child(13, { januaryFirstBirthday: birthday })],
+  });
+  const u = s.filingUnit;
+  for (const worker of u.adults) worker.age = 41;
+  u.dependentCare = {
+    persons: [{ personId: "child-4", ageAtCare: 4, netExpenses: 6000 }],
+    excludedDependentCareBenefits: wi ? 5500 : 0,
+  };
+  if (state === "NE") {
+    u.neForm7203ReservedAmount = 1000;
+    u.dependents[0].neQualifyingCareProgram = true;
+  }
+  if (state === "OR") u.dependents.push(child(62, { relationship: "other" }));
+  if (state === "FL")
+    Object.assign(u.adults[0], {
+      age: 54,
+      annualQualifyingPension: 9400,
+      nyPension: "ineligible",
+      nyDisabilityPay: 9400,
+      nyDisabilityLine5: 0,
+    });
+  return s;
+}
+
+function reviewResult(s: UsScenario) {
+  const before = structuredClone(s);
+  const [result] = calculateHousehold(
+    s,
+    { ...data, jurisdictions: data.jurisdictions.filter(j => j.jurisdiction === s.home) },
+    { typicalSeniorHomes: [s.home] },
+  ).results;
+  assert.deepEqual(s, before);
+  assert.equal(result.incomeTax.status, "complete");
+  assert.equal(result.tax.status, "complete");
+  return {
+    total: Number(result.tax.netYearlyTax.toFixed(2)),
+    lines: result.incomeTax.value.federal.additionalLines,
+    birthday:
+      result.assumedAnswers?.some(
+        a => a.effective.includes("turned 13 after January 1") && !a.control && a.note.includes("Not covered"),
+      ) ?? false,
+    state: result.incomeTax.value.stateTaxes[0].returnLines,
+  };
+}
+
+for (const state of ["NE", "WI", "OR", "FL"] as const) {
+  test(`${state} editor default of 13 and service age 12 preserve the annual limit`, () => {
+    for (const birthday of [undefined, false, true]) {
+      const s = reviewFamily(state, birthday);
+      const u = s.filingUnit;
+      const rows = careDraftsFromScenario(u);
+      const next = nextCarePerson(u, rows);
+      assert.equal(next.ageAtCare, "13");
+      assert.equal(next.netExpenses, "0");
+      for (const service of [undefined, "13", "12"]) {
+        if (service) applyCareDrafts(u, [...rows, { ...next, ageAtCare: service }]);
+        const r = reviewResult(s);
+        assert.equal(r.total, golden.editor[state][birthday ? 1 : 0]);
+        assert.equal(r.lines.careQualifyingPersons, birthday ? 1 : 2);
+        assert.equal(r.lines.careNetExpenses, 6000);
+        assert.equal(r.birthday, birthday === undefined && service !== "12");
+        if (state === "NE") {
+          u.neForm7203CertifiedChildIds = ["child-4"];
+          assert.equal(reviewResult(s).total, r.total);
+          delete u.neForm7203CertifiedChildIds;
+        }
+      }
+    }
+  });
+}
+
+test("Florida without pension gets the full $1,200 with one care row", () => {
+  const s = family("US-FL", [4, 9], [140000]);
+  const u = s.filingUnit;
+  u.adults[0].age = 41;
+  s.household.monthlyQualifyingRent = 1350;
+  assert.ok(u.dependentCare);
+  u.dependentCare.persons[0].netExpenses = 6000;
+  assert.equal(reviewResult(s).total, golden.florida);
+  const sibling = zero(s);
+  assert.equal(reviewResult(s).total, golden.florida);
+  Object.assign(sibling, { residenceTestMet: false });
+  assert.equal(reviewResult(s).total, golden.floridaOne);
+});
+
+test("Oregon counts the unpaid nine-year-old before any reimbursement question, not the teenager", () => {
+  for (const age of [14, 15]) {
+    const s = family("US-OR", [2, age, 9], [80627]);
+    const u = s.filingUnit;
+    u.dependentCare = {
+      persons: [{ personId: "kid-0", ageAtCare: 2, netExpenses: 11850 }],
+      excludedDependentCareBenefits: 5500,
+    };
+    const result = reviewResult(s);
+    assert.equal(result.lines.careQualifyingPersons, 2);
+    assert.equal(result.state["credit:or-working-family-dependent-care:applied"], golden.oregonTeen);
+    zero(s);
+    assert.equal(reviewResult(s).total, result.total);
+    u.dependents.pop();
+    const one = reviewResult(s);
+    assert.equal(one.lines.careQualifyingPersons, 1);
+    assert.equal(one.state["credit:or-working-family-dependent-care:applied"], golden.oregonOne);
+  }
+});
+
+test("Standalone federal worksheets reuse the annual rule without modifying the payment list", () => {
+  const s = family("US-TX");
+  const u = s.filingUnit;
+  const workers = calculateWageBases(s, data.federal);
+  assert.equal(workers.status, "complete");
+  const run = () => form2441(u, workers.value, 135000, 12040, data.federal);
+  assert.equal(run()?.careExpenseBasis, 6000);
+  assert.equal(u.dependentCare?.persons.length, 1);
+  u.dependents[1].providedOverHalfOwnSupport = true;
+  assert.equal(run()?.careExpenseBasis, 3000);
+  u.dependents[1].providedOverHalfOwnSupport = false;
+  assert.equal(form2441(u, workers.value, 135000, 12040, data.federal, [10000])?.careExpenseBasis, 3000);
+  u.dependentCare = { persons: [] };
+  assert.equal(run(), undefined);
+  delete u.dependentCare;
+  assert.equal(run(), undefined);
+  u.paScheduleDC = { qualifyingExpenses: [10000], receivedFederalCredit: true };
+  assert.equal(run()?.careExpenseBasis, 3000);
+});
+
+test("a newborn's time alive is disclosed when unknown and an entered residence answer wins", () => {
+  const s = family("US-TX", [4, 0]);
+  s.filingUnit.dependents[1].monthsInHome = 3;
+  const home = { ...data, jurisdictions: data.jurisdictions.filter(j => j.jurisdiction === s.home) };
+  const run = () => calculateHousehold(s, home, { typicalSeniorHomes: [s.home] }).results[0];
+  assert.ok(run().assumedAnswers?.some(a => a.label === "Newborn residence for care"));
+  assert.equal(priced(s).basis, 6000);
+  const row = zero(s);
+  assert.equal(priced(s).basis, 6000);
+  Object.assign(row, { residenceTestMet: false });
+  assert.equal(priced(s).basis, 3000);
+  Object.assign(row, { residenceTestMet: true });
+  assert.equal(priced(s).basis, 6000);
 });

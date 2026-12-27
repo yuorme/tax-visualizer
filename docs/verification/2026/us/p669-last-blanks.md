@@ -220,11 +220,10 @@ with an explicit $0 row. Payroll on $140,000 is $10,710. See the
   pension at age 54, included once in AGI and exempt from payroll under the assumed answer.
   Total $12,991 + 24% × $9,400 + $10,710 = $25,957. In each case the extra federal credit is
   20% × ($6,000 − $3,000) = $600.
-- **Existing returns.** The comparison leaves established totals intact. On main the same Florida family
-  without a pension pays $24,301 if the second child has no row and $23,701 with a $0 row. An existing
-  NYC school credit disclosure also leaves the original worksheet intact. With a $2,500 exclusion its
-  one-row basis is $500. This scope boundary matters when entering the last missing answer brings back
-  an existing total while the second care row is still absent.
+- **Existing returns on 5a1ee719.** Without a pension the Florida family originally paid $24,301
+  with one row and $23,701 with two. [Issue #1258](p1258.md) gives $23,701 in both cases.
+  Similarly, the NYC school credit disclosure leaves the $2,500 exclusion unchanged. That leaves
+  $500 for one child and $3,500 for three, even with a single payment.
 
 For both **Nevada** comparisons, ages 56 and 68, the first spouse reports disability pay outside NY line 29
 with IT-221 line 5 zero. Resolve federal line 1h at $0 before selecting a parcel. The standard joint deduction

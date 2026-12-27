@@ -1,5 +1,5 @@
 import { type FilingUnit, federallyClaimable } from "../../../../../contracts/household.ts";
-import { careEarnings, netCareExpense } from "../../../../federal/care.ts";
+import { annualCarePeople, careEarnings, netCareExpense } from "../../../../federal/care.ts";
 import type { Fields } from "../../../../federal/parameters.ts";
 import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
 import { roundProduct, roundShare } from "../../../federal-deduction/rounding.ts";
@@ -13,7 +13,10 @@ const facts = "https://github.com/yuorme/tax-visualizer/issues/700";
 // For a recipient outside the roster, age during service bounds year-end eligibility.
 function expenses(unit: FilingUnit, ageUnder: number, halfYear: number, upper: boolean, childrenOnly = false) {
   if (unit.paScheduleDC && !upper) return [];
-  const people = unit.dependentCare?.persons ?? [];
+  const entered = unit.dependentCare?.persons ?? [];
+  const annual = annualCarePeople(unit);
+  // Keep column-specific December answers for people outside the household.
+  const people = annual?.map(p => entered.find(row => row.personId === p.personId) ?? p) ?? entered;
   const payments = people
     .filter(p => {
       const child = unit.dependents.find(d => d.id === p.personId);
@@ -31,7 +34,7 @@ function expenses(unit: FilingUnit, ageUnder: number, halfYear: number, upper: b
     })
     .map(netCareExpense);
   // The family ceiling counts qualifying individuals, even with no payment for that child.
-  if (!childrenOnly)
+  if (!childrenOnly && !annual)
     for (const d of unit.dependents) {
       if (people.some(p => p.personId === d.id) || d.providedOverHalfOwnSupport) continue;
       if (

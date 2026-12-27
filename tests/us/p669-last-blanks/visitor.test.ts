@@ -823,7 +823,7 @@ for (const home of ["US-NV", "US-KY"] as const) {
   });
 }
 
-test("An existing NYC school credit assumption alone preserves the original care worksheet", () => {
+test("The NYC school credit assumption does not select the care ceiling", () => {
   const s = caseFor("US-NY", [135000, 97000], [4], 16000, 2500);
   s.filingUnit.dependents.push(child(6), child(10));
   const a = s.filingUnit.adults[0];
@@ -831,8 +831,10 @@ test("An existing NYC school credit assumption alone preserves the original care
   const p = price(s);
   assert.ok(p.has(/school credit/));
   assert.ok(!p.has(/additional care/));
-  // Existing one-row calculation on main. Preserve the $3,000 ceiling less $2,500.
-  assert.equal(p.income.federal.additionalLines.careExpenseBasis, 500);
+  // Three qualifying children give $6,000 less $2,500. Keep the one-person control.
+  assert.equal(p.income.federal.additionalLines.careExpenseBasis, 3500);
+  s.filingUnit.dependents.splice(1);
+  assert.equal(price(s).income.federal.additionalLines.careExpenseBasis, 500);
 });
 
 test("Kansas keeps the income gap when the missing pension type also selects a different home", () => {

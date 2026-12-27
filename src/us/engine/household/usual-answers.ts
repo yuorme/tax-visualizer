@@ -7,7 +7,7 @@ import {
 } from "../../contracts/household.ts";
 import type { SharedHouseholdQuantities } from "../../contracts/stages.ts";
 import type { Datum, Jurisdiction } from "../../contracts/values.ts";
-import type { FederalData, JurisdictionData } from "../../data/schema.ts";
+import type { JurisdictionData } from "../../data/schema.ts";
 import { type OwnerScenario, ordinaryOwnerBill } from "../../data/senior-residences.ts";
 import { billDefaults, displayBill, seniorEstimate, seniorScale } from "../defaults/property.ts";
 import { resolveJurisdictionInputs } from "../defaults/resolve.ts";
@@ -216,7 +216,6 @@ function homeAnswer(scenario: UsScenario, result: Result): AssumedAnswer {
 export function withUsualAnswers(
   scenario: VisitorScenario,
   data: JurisdictionData,
-  federal: FederalData,
   price: (s: OwnerScenario) => Result,
   visitorQuantities?: SharedHouseholdQuantities,
   sharedAnswers: readonly AssumedAnswer[] = [],
@@ -228,7 +227,7 @@ export function withUsualAnswers(
   // Explicit bills keep their original claim history. Only fall back to the
   // example if the ordinary visitor answers cannot produce a total.
   if (visitorQuantities && estimateBill && entered?.propertyReliefAlreadyIncluded !== undefined) {
-    const direct = withUsualAnswers(scenario, data, federal, price, visitorQuantities, sharedAnswers, median, false);
+    const direct = withUsualAnswers(scenario, data, price, visitorQuantities, sharedAnswers, median, false);
     if (direct.tax.status === "complete") return direct;
   }
   // A zero general tax or a resolved pension can settle KS before the
@@ -306,7 +305,7 @@ export function withUsualAnswers(
         scenario = estimate;
         usedHome = true;
       } else {
-        const next = answerVisitorGaps(scenario, result, visitorQuantities, answers, data, estimateBill, federal);
+        const next = answerVisitorGaps(scenario, result, visitorQuantities, answers, data, estimateBill);
         if (!next) break;
         scenario = next;
       }
@@ -319,7 +318,6 @@ export function withUsualAnswers(
     const explicit = withUsualAnswers(
       { ...beforePensionHome, filingUnit: scenario.filingUnit },
       data,
-      federal,
       price,
       visitorQuantities,
       sharedAnswers,

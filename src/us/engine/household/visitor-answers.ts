@@ -2,14 +2,13 @@ import retirement from "../../../../data/us/2026/disability-retirement.json" wit
 import { attainedAge, type FilingUnit, type UsScenario } from "../../contracts/household.ts";
 import type { JurisdictionInputs, SharedHouseholdQuantities } from "../../contracts/stages.ts";
 
-import type { FederalData, JurisdictionData } from "../../data/schema.ts";
+import type { JurisdictionData } from "../../data/schema.ts";
 import type { OwnerScenario } from "../../data/senior-residences.ts";
 import { assumptionInput } from "../defaults/resolve.ts";
-import { careEarnings, deemedCareAdults } from "../federal/care.ts";
-import { number, program } from "../federal/parameters.ts";
+import { annualCarePeople, careEarnings, deemedCareAdults } from "../federal/care.ts";
+import { number } from "../federal/parameters.ts";
 import { benefitStatements } from "../federal/seniors.ts";
 import type { HouseholdJurisdictionResult } from "../household.ts";
-import { unlistedCarePeople } from "../state/credits/regions/mw/care.ts";
 import { byStatus, section24Dependent } from "../state/credits/shared.ts";
 import { roundProduct } from "../state/federal-deduction/rounding.ts";
 import { paRetirementCompensation } from "../state/local-income.ts";
@@ -141,6 +140,13 @@ function visitorCare(
       }
       break;
     case "US-OR":
+      for (const person of annualCarePeople(unit) ?? []) {
+        if (care?.persons.some(p => p.personId === person.personId)) continue;
+        const i = unit.dependents.findIndex(d => d.id === person.personId);
+        const child = unit.dependents[i];
+        if (child?.januaryFirstBirthday === undefined && child?.age)
+          answers.push(unavailable(`Oregon child ${i + 1} January 1 age`, String(child.age - 1)));
+      }
       if (care)
         unit.dependentCare = {
           ...care,
@@ -398,26 +404,6 @@ function nyPensions(
   });
 }
 
-// Pub. 503, Dollar Limit. Supply one roster to Form 2441 and all state
-// worksheets on the visitor copy. Never add expenses or overwrite a named row.
-function completeCareRoster(unit: FilingUnit, federal: FederalData, answers: AssumedAnswer[], confirm: boolean) {
-  const care = unit.dependentCare;
-  if (!care) return;
-  const rule = program(federal, "incomeTax", "us-federal-child-dependent-care-credit-v1", unit.filingStatus);
-  const extra = unlistedCarePeople(unit, rule.params, true).known.map(d => {
-    const age = Math.max(0, d.age - Number(!d.januaryFirstBirthday));
-    return { personId: d.id, ageAtCare: age, orAgeOnJanuary1: age, netExpenses: 0 };
-  });
-  if (!extra.length && !confirm) return;
-  unit.dependentCare = { ...care, persons: [...care.persons, ...extra] };
-  answers.push(
-    unavailable(
-      "Form 2441 additional care recipients",
-      "Count qualifying children even without expenses if under the age limit for part of the year. Unanswered birthdays fall after January 1",
-    ),
-  );
-}
-
 // Only answer a question the preceding calculation actually asked. Repricing
 // can expose a different question. Never try a second value for the same fact.
 export function answerVisitorGaps(
@@ -427,7 +413,6 @@ export function answerVisitorGaps(
   answers: AssumedAnswer[],
   data: JurisdictionData,
   estimateBill = true,
-  federal?: FederalData,
 ) {
   const { jurisdiction: state, inputs: j } = result;
   if (result.incomeTax.status !== "incomplete") return;
@@ -441,13 +426,6 @@ export function answerVisitorGaps(
   const rent = j.annualQualifyingRent.status === "available" ? j.annualQualifyingRent.value : undefined;
   const bill = j.annualOwnerTax.status === "available" ? j.annualOwnerTax.value : undefined;
   const value = q.homeValue.status === "available" ? q.homeValue.value : undefined;
-  // Complete the roster only on returns that need a supplementary answer.
-  // Ordinary visitor defaults also run on returns with an established total.
-  let supplementary = false;
-  const withCareRoster = () => {
-    if (federal) completeCareRoster(u, federal, answers, paths.has("dependentCare.persons"));
-    return s;
-  };
   let currentPath: string;
   const add = (control: string, label: string, effective: string, topic = "Home") => {
     paths.add(currentPath);
@@ -500,7 +478,6 @@ export function answerVisitorGaps(
       (path === pension || path === "annualQualifyingPension") &&
       u.adults.some(a => a[pension] === "unclassified" && a.mixedPensions?.includes(state))
     ) {
-      supplementary = true;
       // The NYC line 69 IRA question can surface before the state classification.
       // Leave its path open until repricing asks for it on the classified return.
       if (state === "US-NY") currentPath = pension;
@@ -593,7 +570,7 @@ export function answerVisitorGaps(
           if (!answers.some(a => a.control === "relief"))
             add("relief", "Property relief included in bill", "On the bill only");
           paths.add(path);
-          return withCareRoster();
+          return s;
         }
         break;
       case "ne-childcare-parent": {
@@ -685,9 +662,9 @@ export function answerVisitorGaps(
         if (state === "US-PA") add("", "Pennsylvania care account funding", "Employee payroll contributions only");
         break;
       case "dependentCare.persons":
-        if (state === "US-WI" && u.dependentCare && federal) {
-          paths.add(path);
-          return withCareRoster();
+        if (state === "US-WI" && u.dependentCare) {
+          add("", "Wisconsin additional care recipients", "Only confirmed qualifying people");
+          return s;
         }
         break;
       case "wiPriorHomesteadRepayment":
@@ -707,7 +684,7 @@ export function answerVisitorGaps(
           add("", "South Carolina student or incapacity months for care", "No deemed earnings for either spouse");
           continue;
         }
-        if (q.workers.status !== "complete" || adult.some(a => a.careFullTimeStudent)) break;
+        if (q.workers.status !== "complete") break;
         // Only one spouse can claim a given month (IRC §21(d)(2)).
         const [pay] = q.workers.value
           .filter(w => adult.some(a => a.id === w.workerId))
@@ -715,19 +692,20 @@ export function answerVisitorGaps(
         if (!pay) break;
         const { workerId } = pay;
         const earnings = careEarnings(u, pay);
+        const student = adult.find(a => a.id === workerId)?.careFullTimeStudent;
         const through = (month: number) => (month === 12 ? earnings : Math.floor((earnings * month) / 12));
         u.dependentCare = {
           ...u.dependentCare,
           deemedEarningsMonths: Array.from({ length: 12 }, (_, i) => ({
             workerId,
             month: i + 1,
-            reason: "incapable",
+            reason: student ? "student" : "incapable",
             actualEarnedIncome: decimalSum(through(i + 1), -through(i)),
           })),
         };
         add(
           "",
-          "Spouse care period and monthly earnings",
+          student ? "Student months and monthly earnings" : "Spouse care period and monthly earnings",
           `Full year for earner ${u.adults.findIndex(a => a.id === workerId) + 1}, with wages spread evenly`,
         );
         break;
@@ -790,10 +768,7 @@ export function answerVisitorGaps(
         );
         break;
     }
-    if (answers.length > previous) {
-      supplementary = true;
-      continue;
-    }
+    if (answers.length > previous) continue;
     switch (path) {
       case "ca-dependent-care":
         if (u.dependentCare?.caServiceLocation !== "mixed")
@@ -805,7 +780,6 @@ export function answerVisitorGaps(
         break;
       case "nyc-dependent-care-inventory":
       case "ny-dependent-care-2026":
-        if (path === "nyc-dependent-care-inventory") supplementary = true;
         if (u.dependentCare) {
           const persons = u.dependentCare.persons.map((p, i) => {
             if (p.nyAgeAtYearEnd !== undefined || [...u.dependents, ...u.adults].some(d => d.id === p.personId))
@@ -966,7 +940,6 @@ export function answerVisitorGaps(
             `${dollars(paid)} (full after-tax premium)`,
             "Retirement",
           );
-          if (medical) supplementary = true;
           return { ...a, neEligibleHealthPremium: paid };
         };
         u.adults = u.adults.map((a, i) => resolve(a, i, false));
@@ -1021,12 +994,10 @@ export function answerVisitorGaps(
         unit("mdPensionDisability", false, "Maryland pension disability", "No", "Retirement");
         break;
       case "laOtherFamilyIncome":
-        supplementary = true;
         unit("laOtherFamilyIncome", 0, "Louisiana other gross family income (USD)", "$0", "Retirement");
         break;
       case "ohPriorDistributionRecipient":
       case "ohPriorRetirementRecipient": {
-        supplementary = true;
         const retirement = path === "ohPriorRetirementRecipient";
         const claim = retirement ? "ohPriorLumpSumRetirementCredit" : "ohPriorLumpSumDistributionCredit";
         const kind = retirement ? "retirement" : "distribution";
@@ -1040,7 +1011,6 @@ export function answerVisitorGaps(
         break;
       }
       case "ohPriorLumpSumDistributionCredit":
-        supplementary = true;
         unit(
           "ohPriorLumpSumDistributionCredit",
           false,
@@ -1050,7 +1020,6 @@ export function answerVisitorGaps(
         );
         break;
       case "ohAnnualLumpSumCarryforward":
-        supplementary = true;
         if (u.ohPriorLumpSumRetirementCredit)
           unit("ohAnnualLumpSumCarryforward", 0, "Ohio annual retirement carryforward (USD)", "$0", "Retirement");
         break;
@@ -1064,7 +1033,6 @@ export function answerVisitorGaps(
             "Full taxable pension",
             "Retirement",
           );
-          if (a.ohLumpSum) supplementary = true;
           return { ...a, ohRetirementIncome: a.annualQualifyingPension };
         });
         break;
@@ -1109,7 +1077,6 @@ export function answerVisitorGaps(
             local("eligibleGeneralPropertyTax", "Kansas general property tax (USD)", "Full bill before advances");
           }
           if (k.timelyPaidTax === undefined) {
-            if (gross < k.eligibleGeneralPropertyTax) supplementary = true;
             k.timelyPaidTax = Math.min(gross, k.eligibleGeneralPropertyTax);
             add(
               "",
@@ -1150,7 +1117,6 @@ export function answerVisitorGaps(
         const known = Math.max(u.njTaxableRecovery ?? 0, j.njEmbeddedRelief ?? 0);
         // Give a senior's existing PAS-1 example the first chance to settle a known advance.
         if (known && !estimateBill) break;
-        if (known) supplementary = true;
         unit("njPropertyPayments", known, "New Jersey prior property payments (USD)", dollars(known));
         break;
       }
@@ -1204,11 +1170,9 @@ export function answerVisitorGaps(
         unit("riAdditionalIncome", 0, "Other RI-1040H household income (USD)");
         break;
       case "riPartialMonthMember":
-        supplementary = true;
         unit("riPartialMonthMember", false, "RI-1040H dependent at home for less than a month", "No");
         break;
       case "riEligibleTax": {
-        supplementary = true;
         const tax = j.annualOwnerTax;
         const rules = data.housingCredits;
         const rule = rules.status === "available" && rules.programs.find(p => p.id === "ri-elderly-disabled-property");
@@ -1249,7 +1213,6 @@ export function answerVisitorGaps(
         pa("permanentlyDisabledUnableToWork", false, "PA-1000 qualifying disability", "No");
         break;
       case "pa1000.claimantAge":
-        supplementary = true;
         if ((s.pa1000 ?? j.pa1000)?.claimantAge === undefined) {
           s.pa1000 = { ...(s.pa1000 ?? j.pa1000), claimantAge: Math.max(...u.adults.map(a => a.age)) };
           add("", "PA-1000 claimant", "Older spouse applies");
@@ -1349,7 +1312,6 @@ export function answerVisitorGaps(
         add("mdRtcEligible", "Maryland RTC-1 senior or disability eligibility", "Ordinary lease, use age test");
         break;
       case "wvDisabled": {
-        supplementary = true;
         // Positive SCTC-A tax implies enrollment. This gap remains only if
         // neither age nor an entered certification accounts for the receipt.
         if (!home || !owner || !s.homeOverrides?.wvSctcTax) break;
@@ -1398,7 +1360,6 @@ export function answerVisitorGaps(
         break;
       case "miPreviousMonthlyRent":
         if (u.miNoMove === false && rent !== undefined) {
-          supplementary = true;
           const monthly = rent / 12;
           unit(
             "miPreviousMonthlyRent",
@@ -1562,5 +1523,5 @@ export function answerVisitorGaps(
         break;
     }
   }
-  if (answers.length > before) return supplementary ? withCareRoster() : s;
+  if (answers.length > before) return s;
 }

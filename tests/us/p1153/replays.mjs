@@ -491,6 +491,72 @@ cases["California drops a couple's No when a spouse leaves or is replaced ($4,21
   await expectFreshCouple();
 };
 
+// #1258, head of household at $140,000. One $6,000 payment gives a $1,200 credit for two.
+cases["the annual care limit follows the children after edits, Undo and reload"] = async t => {
+  const { page, open, wage, box, enter, unit, total, copyAndReopen, reload } = t;
+  const one = { personId: "dependent-1", ageAtCare: 4, netExpenses: 6000 };
+  const family = renter(
+    "US-FL",
+    head,
+    [adult(1, { age: 41, grossAnnualWages: 140000 })],
+    {
+      dependents: [child(4), child(13, { id: "dependent-2" })],
+      dependentCare: { persons: [one] },
+    },
+    { monthlyQualifyingRent: 1350 },
+  );
+  await open(family, "Dependent care");
+  async function checkOne() {
+    assert.equal(await total(), 23701);
+    assert.deepEqual((await unit()).dependentCare.persons, [one]);
+    assert.equal((await unit()).dependents[1].januaryFirstBirthday, undefined);
+    assert.equal(await page.locator(".us-care-person").count(), 1);
+    assert.match(await page.textContent("#us-assumed-list"), /turned 13 after January 1/);
+  }
+  await checkOne();
+  await copyAndReopen();
+  await checkOne();
+  await box("care-add").click();
+  assert.equal(await box("care-age-2").inputValue(), "13");
+  assert.equal(await box("care-expenses-2").inputValue(), "0");
+  assert.equal(await total(), 23701);
+  await enter(box("care-age-2"), "12");
+  assert.equal(await total(), 23701);
+  await reload();
+  assert.equal(await box("care-age-2").inputValue(), "12");
+  await page.locator(".us-care-head button").nth(1).click();
+  await checkOne();
+  await enter(wage("dependent-age-2"), "14");
+  assert.equal(await total(), 24301);
+  await enter(wage("dependent-age-2"), "13");
+  await checkOne();
+  await box("care-add").click();
+  await box("care-expenses-2").fill("-1");
+  assert.equal(await removeChild(page, 2).isDisabled(), true);
+  await page.click("#us-undo");
+  await removeChild(page, 2).click();
+  assert.equal(await total(), 26501);
+  await page.click("#us-undo-cleared");
+  assert.equal(await total(), 23701);
+  await reload();
+  assert.equal(await total(), 23701);
+  await removeChild(page, 2).click();
+  await reload();
+  await addChild(page).click();
+  await enter(wage("dependent-age-2"), "9");
+  assert.equal(await total(), 23701);
+  assert.deepEqual((await unit()).dependentCare.persons, [one]);
+  await enter(box("care-excluded"), "2500");
+  assert.equal(await total(), 24201);
+  await box("care-excluded-clear").click();
+  assert.equal(await total(), 23701);
+  await box("care-clear").click();
+  assert.equal(await total(), 24901);
+  await reload();
+  assert.equal((await unit()).dependentCare, undefined);
+  assert.equal(await total(), 24901);
+};
+
 const passed = [];
 const failed = [];
 const browser = await chromium.launch();

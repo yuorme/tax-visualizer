@@ -1,5 +1,5 @@
 import type { FilingUnit } from "../../../../../contracts/household.ts";
-import { careEarnedIncomeLimit, section21Expenses } from "../../../../federal/care.ts";
+import { careEarnedIncomeLimit, section21Persons } from "../../../../federal/care.ts";
 import { type Fields, program } from "../../../../federal/parameters.ts";
 import { decimalSum } from "../../../../wage-arithmetic.ts";
 import { careWorksheet } from "../../../base/care-coverage.ts";
@@ -99,26 +99,27 @@ function oregon({ input, federalData }: CreditEnvironment, params: Fields) {
   if (!care?.persons.length || !federalData)
     careGap("or-working-family-dependent-care", "Identify the qualifying people and expenses for Schedule OR-WFHDC.");
   const rule = program(federalData, "incomeTax", "us-federal-child-dependent-care-credit-v1", unit.filingStatus);
-  const persons = care.persons.filter(
-    person => section21Expenses({ ...unit, dependentCare: { ...care, persons: [person] } }, rule.params).length > 0,
-  );
-  if (
-    (!persons.length || (excluded && persons.length !== care.persons.length)) &&
-    !visitor?.has("orCareReimbursements")
-  )
+  const persons = section21Persons({ ...unit, dependentCare: care }, rule.params) ?? [];
+  const unidentified = care.persons.some(row => !persons.some(p => p.personId === row.personId));
+  if ((!persons.length || (excluded && unidentified)) && !visitor?.has("orCareReimbursements"))
     careGap(
       visitor ? "orCareReimbursements" : "or-working-family-dependent-care",
       "Identify the people whose care the excluded benefits paid for.",
     );
   if (!persons.length) return 0;
   const halfYear = number(rule.params, "ordinary-half-year-months", "months");
-  const members = new Set([...unit.adults.map(a => a.id), ...persons.map(p => p.personId)]);
+  // Lines 11–15 test household membership separately, including custody and foster placements.
+  const members = new Set(unit.adults.map(a => a.id));
+  for (const p of persons) {
+    if (p.incapableOfSelfCare || !unit.dependents.some(d => d.id === p.personId)) members.add(p.personId);
+  }
   for (const dependent of unit.dependents) {
-    if (members.has(dependent.id)) continue;
     if (dependent.orWfhdcHouseholdMember !== undefined) {
       if (dependent.orWfhdcHouseholdMember) members.add(dependent.id);
+      else members.delete(dependent.id);
       continue;
     }
+    if (members.has(dependent.id)) continue;
     const record = care.persons.find(p => p.personId === dependent.id);
     // Schedule OR-WFHDC line 14 says at least half the year. The federal
     // qualifying-person test above separately requires more than half.
@@ -151,7 +152,16 @@ function oregon({ input, federalData }: CreditEnvironment, params: Fields) {
   const table = rows(params["percentage-matrix-a-through-y"], "percentage-matrix-a-through-y");
   const row = table[band];
   if (!row) throw new CoverageError("percentage-matrix-a-through-y", "Missing Oregon income row");
-  const ages = persons.map(person => januaryAges(unit, person));
+  const ages = persons.map(person => {
+    const entered = care.persons.find(p => p.personId === person.personId);
+    if (entered) return januaryAges(unit, entered);
+    const child = unit.dependents.find(d => d.id === person.personId);
+    if (child && (visitor || child.januaryFirstBirthday !== undefined)) {
+      const age = Math.max(0, child.age - Number(!child.januaryFirstBirthday));
+      return [age, age];
+    }
+    return januaryAges(unit, person);
+  });
   const limits = datumArray(params, "age-group-upper-exclusive");
   function rateFor(age: number) {
     const index = limits.findIndex(limit => age < number({ limit }, "limit", "years"));

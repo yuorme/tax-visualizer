@@ -1,4 +1,5 @@
 import { type FilingUnit, federallyClaimable } from "../../../../../contracts/household.ts";
+import { annualCarePeople } from "../../../../federal/care.ts";
 import { hasForm2441Lines } from "../../form-2441-match.ts";
 import { CoverageError, federalLines, number } from "../../shared.ts";
 import type { CreditComponentDefinition, CreditEnvironment } from "../../types.ts";
@@ -170,7 +171,9 @@ export const massachusettsFamily: CreditComponentDefinition = {
         ? unit.filingStatus === "married-filing-jointly" && p.incapableOfSelfCare
         : p.incapableOfSelfCare || p.ageAtCare < tests.young;
     });
-    if (!claim?.allQualifyingPeopleIdentified) checkFiledRecipients(env, eligibleCare.length);
+    // The household identifies unpaid children too. Form 1 still tests year-end facts below.
+    if (!claim?.allQualifyingPeopleIdentified)
+      checkFiledRecipients(env, annualCarePeople(unit)?.length ?? eligibleCare.length);
 
     const filedIds = claim?.allQualifyingPeopleIdentified ? [] : (claim?.filedCarePersonIds ?? []);
     const visitor = input.federalCareSource === "household" && !!input.jurisdictionInputs.visitorDefaults;

@@ -13,6 +13,7 @@ import type { FederalData, JurisdictionData, ProgramSet, UsYearData } from "../d
 import { assumedSeniorResidence, type ExampleScenario, ohioPublicationFacts } from "../data/senior-residences.ts";
 import { createHouseholdDefaultsResolver, resolveJurisdictionInputs } from "./defaults/resolve.ts";
 import { calculateDefaultTaxes } from "./defaults/taxes.ts";
+import { prepareCare } from "./federal/care.ts";
 import { calculateFederalPayroll, calculateWageBases } from "./federal/index.ts";
 import { CoverageError, covered, number } from "./federal/parameters.ts";
 import { missingDisabilityWages } from "./federal/seniors.ts";
@@ -675,11 +676,29 @@ type ReplayYear = UsYearData & { [replayColumn]?: JurisdictionData };
 function prepareHousehold(raw: ExampleScenario, data: ReplayYear, options: HouseholdOptions) {
   let scenario: ExampleScenario = parseScenario(raw);
   if (raw[ohioPublicationFacts]) scenario[ohioPublicationFacts] = raw[ohioPublicationFacts];
-  const sharedAnswers = visitorBenefits(
-    scenario,
-    data.federal,
-    !!options.typicalSeniorHomes?.length && !options.requireExplicitAnswers,
-  );
+  const estimate = !!options.typicalSeniorHomes?.length && !options.requireExplicitAnswers;
+  const sharedAnswers = visitorBenefits(scenario, data.federal, estimate);
+  const care = prepareCare(scenario.filingUnit, data.federal, estimate);
+  for (const child of care?.birthdays ?? []) {
+    const index = scenario.filingUnit.dependents.indexOf(child) + 1;
+    const effective = `Child ${index} turned ${child.age} after January 1`;
+    sharedAnswers.push({
+      control: "",
+      label: "Birthday for the additional care limit",
+      effective,
+      note: `${effective} assumed for the annual care limit. Not covered: January 1 birthdays.`,
+    });
+  }
+  for (const child of care?.newborns ?? []) {
+    const index = scenario.filingUnit.dependents.indexOf(child) + 1;
+    const effective = `Child ${index} lived with you for more than half the time since birth`;
+    sharedAnswers.push({
+      control: "",
+      label: "Newborn residence for care",
+      effective,
+      note: `${effective} assumed. Not covered: a different count of nights since birth.`,
+    });
+  }
   // The IRS spending table is shared across columns. Resolve the visitor's
   // recovery on the parsed copy before choosing its income band.
   if (
@@ -770,15 +789,7 @@ export function calculateHousehold(
       const published = options.typicalSeniorHomes?.includes(column.jurisdiction);
       const result = options.requireExplicitAnswers
         ? price(scenario)
-        : withUsualAnswers(
-            scenario,
-            column,
-            data.federal,
-            price,
-            published ? quantities : undefined,
-            sharedAnswers,
-            median,
-          );
+        : withUsualAnswers(scenario, column, price, published ? quantities : undefined, sharedAnswers, median);
       if (!published || options.requireExplicitAnswers) return { ...result, healthCost };
       // A filed replay must start before visitorColumn, billDefaults and property trials.
       // Resolve the original inputs only for callers that request them. The chart
