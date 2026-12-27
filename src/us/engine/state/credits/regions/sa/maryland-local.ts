@@ -81,7 +81,10 @@ export function marylandLocalAssumptions(facts: CreditInput["jurisdictionInputs"
   const explanation =
     "We estimate local tax from your Maryland taxable income and local credits, weighted by where Maryland residents live.";
   return {
-    ...(county && { "county-income": explanation }),
+    ...(county && {
+      "county-income":
+        "We average county tax after credits by population. Only Montgomery County’s share includes its estimated Working Families Income Supplement.",
+    }),
     ...(city && { "city-income": explanation }),
   };
 }
@@ -139,7 +142,12 @@ export function marylandLocalTaxes(
 ): StateIncomeTax {
   const locality = input.jurisdictionInputs.marylandLocality;
   const below = input.base.returnLines.belowFilingThreshold;
-  if (!locality) return statewideLocalTaxes(input, federalData, state);
+  if (!locality) {
+    const local = statewideLocalTaxes(input, federalData, state);
+    // A county entry is already net. A city entry does not replace the county grant.
+    if (!defaultLocal(input.jurisdictionInputs.countyEffectivePercentOfGross)) return local;
+    return withMontgomerySupplement(input, local, true);
+  }
 
   const returnLines = { ...state.returnLines, countyIncomeTax: 0, cityIncomeTax: 0 };
   let credits: StateIncomeTax["localCredits"];
@@ -150,7 +158,14 @@ export function marylandLocalTaxes(
     credits = { [city ? "city-income" : "county-income"]: localCredits(earned, poverty) };
   }
   const local = { ...state, returnLines, ...(credits && { localCredits: credits }) };
-  if (locality !== "montgomery") return local;
+  return locality === "montgomery" ? withMontgomerySupplement(input, local, false) : local;
+}
+
+// The county funds a separate grant even on a refund-only return. Keep it out of Schedule A.
+function withMontgomerySupplement(input: CreditInput, state: StateIncomeTax, statewide: boolean): StateIncomeTax {
+  const refund = state.refundableCredits.find(c => c.programId === "md-eitc-reconciliation:refundable");
+  if (!refund) throw new CoverageError("localIncome", "The county supplement requires the refundable Maryland EITC");
+  if (statewide && !refund.amount) return state;
   const eitc = itemizationCredit(input.data.incomeTax.credits, "md-eitc-reconciliation-v1", input.base.filingStatus);
   const match = eitc?.params["montgomery-supplement-percent"];
   if (
@@ -161,15 +176,27 @@ export function marylandLocalTaxes(
     match.unit !== "percent"
   )
     throw new CoverageError("montgomery-supplement-percent", "Montgomery County requires a refundable EITC match rate");
-  const refund = state.refundableCredits.find(c => c.programId === "md-eitc-reconciliation:refundable");
-  if (!refund) throw new CoverageError("localIncome", "The county supplement requires the refundable Maryland EITC");
+  const award = Math.round(decimalProduct(refund.amount, match.value) / 100);
+  const evidence = [refund.evidence, match.evidence];
+  let amount = award;
+  if (statewide) {
+    const { localIncome } = input.data;
+    const population = localIncome.status === "available" ? localIncome.population : undefined;
+    const id = group(eitc.params["local-areas"], "local-areas").montgomery;
+    const residents = population?.areas.find(area => area.id === id)?.residents;
+    const total = population?.stateTotal;
+    if (residents?.status !== "available" || !residents.value || total?.status !== "available" || !total.value)
+      throw new CoverageError("local-areas", "Missing Montgomery County or Maryland population");
+    amount = (award * residents.value) / total.value;
+    evidence.push(residents.evidence, total.evidence);
+  }
   return {
-    ...local,
+    ...state,
     localSupplement: {
       programId: "montgomery-working-families-income-supplement",
       refundable: true,
-      amount: Math.round(decimalProduct(refund.amount, match.value) / 100),
-      evidence: combineEvidence([refund.evidence, match.evidence]),
+      amount,
+      evidence: combineEvidence(evidence),
     },
   };
 }
