@@ -81,6 +81,43 @@ async function homeEstimates(page, fits) {
     assert.notEqual(overrides()?.propertyReliefAlreadyIncluded, false);
     await fits();
   };
+  for (const [state, age, wages, charge, total] of [
+    ["US-KS", 70, 20000, 8000, "$10,705"],
+    ["US-NJ", 62, 40000, 20000, "$25,466"],
+  ]) {
+    const scenario = {
+      ...draft,
+      home: state,
+      filingUnit: {
+        ...draft.filingUnit,
+        adults: [{ ...draft.filingUnit.adults[0], age, grossAnnualWages: wages, annualHealthPremium: 0 }],
+      },
+      homeOverrides: { home: state, year: 2026, annualPropertyBill: charge },
+    };
+    await page.goto("about:blank");
+    await page.goto(link(scenario));
+    await settled();
+    assert.equal(await page.textContent("#us-home-total"), total);
+    if (state === "US-KS") {
+      const value = page.locator("#us-topic-homeValue");
+      assert.equal(await value.inputValue(), "673,600");
+      assert.match(await page.textContent("#us-basis"), /673,600.*252,600/);
+      await tooltip("About Home value", /Kansas example.*252,600/);
+      await value.fill("673600");
+      await value.blur();
+    } else {
+      const answers = await page.textContent("#us-assumed-list");
+      assert.match(answers, /Schedule 1 line 8z/);
+      assert.match(answers, /Enter prior New Jersey property payments/);
+      assert.doesNotMatch(answers, /Enter your property tax bill in New Jersey/);
+      const paid = page.locator("#us-topic-njPropertyPayments");
+      await paid.fill("1500");
+      await paid.blur();
+    }
+    await settled();
+    assert.equal(await page.textContent("#us-home-total"), total);
+    await fits();
+  }
   const maine = { ...draft, home: "US-ME", tenure: "renter", homeOverrides: undefined };
   for (const household of [{}, { monthlyQualifyingRent: 1329 }]) {
     await page.goto("about:blank");

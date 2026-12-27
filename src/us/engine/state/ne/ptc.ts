@@ -65,6 +65,7 @@ export function neBillParcel(data: ProgramSet, assessment: number, credits: numb
     : 0;
   return {
     credit,
+    value,
     paid: neLaunchPtcPayment({ status: "available", unit: "USD", value, evidence: program.evidence }, data),
   };
 }

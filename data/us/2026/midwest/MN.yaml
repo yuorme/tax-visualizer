@@ -1463,6 +1463,9 @@ housingCredits:
           1.4/1.3/1.2/1.1/1.0.
       params:
         senior-age: {status: available, value: 65, unit: years, evidence: *mnSenior}
+        # Current M1PR line 10, used only to test the estimated prior income.
+        retirement-single: {status: available, value: 7500, unit: USD/year, evidence: *m1pr2026}
+        retirement-joint: {status: available, value: 15000, unit: USD/year, evidence: *m1pr2026}
         senior-subtraction: {status: available, value: 5300, unit: USD/year, evidence: {sources: [p4-mw-mn-rent], vintage: "2026", basis: derived, estimated: true, derivation: "Draft Schedule M1RENT line 6."}}
         tenure: renter
         refundable: true

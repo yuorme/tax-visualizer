@@ -1762,7 +1762,19 @@ export function fieldsFor(
       );
     }
     if (s.tenure === "owner") {
-      shared("homeValue", "Home value (USD)");
+      const ksValue = inputs?.ksExampleValue ?? away?.inputs.ksExampleValue;
+      const sharedValue = q?.homeValue;
+      if (ksValue !== undefined && sharedValue?.status === "available")
+        numeric(
+          "homeValue",
+          "Home value (USD)",
+          "money",
+          s.household.homeValue,
+          { ...sharedValue, value: ksValue },
+          n => setOptional(s.household, "homeValue", n),
+          `The Kansas example uses the bill to estimate this value. Other states use the shared value of $${Math.round(sharedValue.value).toLocaleString("en-US")} unless they have their own example. Entering a value changes the comparison too.`,
+        );
+      else shared("homeValue", "Home value (USD)");
       if (s.home === "US-HI" || view.destination === "US-HI") {
         numeric(
           "monthlyQualifyingRent",
@@ -2162,7 +2174,10 @@ export function fieldsFor(
           if (unit.njPropertyPayments !== v) delete unit.njTaxableRecovery;
           setOptional(unit, "njPropertyPayments", v);
         },
-        "Enter the full ANCHOR payment including any prior property credit, Senior Freeze and Stay NJ received this year, or zero. Leave out this year's NJ-1040 property credit. Enter the current bill after municipal deductions.",
+        "Enter the full ANCHOR payment including any prior property credit, Senior Freeze and Stay NJ received this year, or zero. Leave out this year's NJ-1040 property credit." +
+          (s.homeOverrides?.annualPropertyBill === undefined && s.tenure === "owner"
+            ? " Enter the current bill after municipal deductions."
+            : ""),
       );
       const payments = unit.njPropertyPayments;
       if (payments)
@@ -2175,7 +2190,7 @@ export function fieldsFor(
           v => {
             if (unit.njPropertyPayments === payments) setOptional(unit, "njTaxableRecovery", v);
           },
-          "Enter the part taxable on Schedule 1 line 8z under IRS Publication 525, even if you moved. Enter zero for a prior standard deduction or no prior tax benefit. Blank assumes zero only when immaterial.",
+          "Enter the part taxable on Schedule 1 line 8z under IRS Publication 525, even if you moved. Enter zero for a prior standard deduction or no prior tax benefit. The senior example assumes no earlier federal tax benefit. For other owners we estimate it using this return’s deductions and SALT limit.",
         );
       if (s.tenure === "renter")
         choice(

@@ -37,6 +37,7 @@ declare module "../../contracts/stages.ts" {
   interface JurisdictionInputs {
     visitorDefaults?: ReadonlySet<string>;
     visitorPropertyIncome?: number;
+    njPasWages?: number;
     // The forms can default a claim without a gap, including on a saved example.
     observedClaims?: Set<"538-S" | "538-H">;
   }
@@ -362,10 +363,21 @@ export function visitorColumn(
         d => d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible,
       ).length;
       const dependent = number({ value: table[Math.min(count, table.length - 1)] }, "value", "USD/year");
+      // M1PR line 6 adds back elective deferrals. Line 10 separately
+      // subtracts contributions, including Roth, up to the return limit.
+      const wages = totalIncomeWages(q.workers.value);
+      const traditional = decimalSum(...q.workers.value.map(w => w.traditional401kReduction));
+      const contributions = decimalSum(traditional, ...q.workers.value.map(w => w.roth401kPayment));
+      const cap = number(
+        p,
+        filingUnit.filingStatus === "married-filing-jointly" ? "retirement-joint" : "retirement-single",
+        "USD/year",
+      );
       const income =
         Math.round(
           decimalSum(
-            totalIncomeWages(q.workers.value),
+            wages,
+            traditional,
             ...adults.flatMap(a => [
               a.annualQualifyingPension ?? 0,
               a.socialSecurityBenefits?.gross ?? 0,
@@ -373,12 +385,15 @@ export function visitorColumn(
             ]),
           ),
         ) -
+        Math.round(Math.min(wages, contributions, cap)) -
         number(p, "senior-subtraction", "USD/year") -
         dependent;
       if (income >= number(refund.params, "income-maximum-exclusive", "USD/year"))
         inputs.visitorPropertyIncome = income;
     }
   }
+  if (state === "US-NJ" && q.workers.status === "complete")
+    inputs.njPasWages = decimalSum(...q.workers.value.flatMap(w => [w.grossAnnualWages, -w.traditional401kReduction]));
   visitorCare(filingUnit, data, home?.cityEffectivePercentOfGross !== undefined, paths, answers);
   if (
     state === "US-NJ" &&

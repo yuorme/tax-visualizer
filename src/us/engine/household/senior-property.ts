@@ -5,7 +5,7 @@ import type { JurisdictionInputs } from "../../contracts/stages.ts";
 import type { CoverageGap, Covered } from "../../contracts/values.ts";
 import type { FederalData, JurisdictionData } from "../../data/schema.ts";
 import { assumedOwnerResidence, assumedSeniorResidence, ownerDescription } from "../../data/senior-residences.ts";
-import { type ScaledOwner, seniorScale } from "../defaults/property.ts";
+import { exampleForLevy, type ScaledOwner, seniorScale } from "../defaults/property.ts";
 import { CoverageError, covered, number, type Program } from "../federal/parameters.ts";
 import { hasBenefitStatements } from "../federal/seniors.ts";
 import { priceNj } from "../state/base/regions/ne/new-jersey.ts";
@@ -22,16 +22,13 @@ import {
   southCentralRetirement,
 } from "../state/base/regions/sc/retirement.ts";
 import { westPensionType } from "../state/base/regions/w/retirement.ts";
-import { njBillHistory } from "../state/credits/regions/ne/new-jersey.ts";
 import { contribution, decimal, housingAward } from "../state/credits/regions/sa/maryland-housing.ts";
 import { ptapAssessments } from "../state/credits/regions/w/ptap.ts";
 import { dcIncomeBounds } from "../state/dc/income.ts";
-import { roundProduct } from "../state/federal-deduction/rounding.ts";
 import { possibleSvrClaim } from "../state/ks/refunds.ts";
 import { claimBounds } from "../state/mi-oh-claims.ts";
 import { compareClaims, neHomesteadAge, smallBill, wisconsinClaims } from "../state/midwest-claims.ts";
 import { priceMissouriElection } from "../state/mo/retirement.ts";
-import { neLaunchPtcPayment } from "../state/ne/ptc.ts";
 import { ctRelief, priceNortheast } from "../state/northeast.ts";
 import { priceWestReturn } from "../state/west/bounds.ts";
 import { decimalSum } from "../wage-arithmetic.ts";
@@ -464,21 +461,21 @@ export function resolveSeniorProperty(
     // actual levy. Show it before M1PR and price the same claim on either path.
     const separateRefund =
       program.program === "mn-homestead-refund-v2" &&
-      (scale ||
+      (personal ||
+        scale ||
         gross !== undefined ||
         inputs.visitorPropertyIncome !== undefined ||
         inputs.mnHomesteadRefundReceived ||
         inputs.mnPriorYearPropertyTaxRefund);
     if (separateRefund) credit = 0;
     if ((scale || gross !== undefined) && data.jurisdiction === "US-NY") credit = Math.min(credit, portion(1));
-    if (scale && ne) {
-      const general = (v: number) =>
-        roundProduct(v, number(program.params, "launch-nonagland-credit-rate", "fraction") * 100) / 100;
-      // The school share follows this parcel's share of school levies. Only
-      // the general credit reduces the community college payment.
-      const school = credit - general(residence.levies[0].taxableValue);
-      credit = general(taxable[0]) + roundProduct(school, scale.ratio * 100) / 100;
-    }
+    // Nebraska's computed bill starts gross. Charge the two printed
+    // credits before presenting the net levy, using the same allocation
+    // as an owner who has entered the gross bill.
+    const history = personal || scale ? exampleForLevy(data, scenario, value, ne) : undefined;
+    if (history?.ne) credit = history.ne.credit;
+    const net = Math.max(0, value + missedExemption - credit - priorCredit);
+    const assessment = history?.assessment ?? Math.round(taxable[0]);
     const ksBenefits = ks
       ? decimalSum(...scenario.filingUnit.adults.map(a => a.socialSecurityBenefits?.gross ?? 0))
       : 0;
@@ -490,32 +487,27 @@ export function resolveSeniorProperty(
     return {
       ...inputs,
       propertyReliefAlreadyIncluded: !separateRefund,
-      ...(personal && residence.njClaims && { njHistory: njBillHistory(data, scenario.filingUnit, value) }),
+      ...(history?.njHistory && { njHistory: history.njHistory }),
       seniorLaunchParcel: true,
       ...(gross !== undefined && { exampleBillCredit: credit }),
       ...(separateRefund &&
         !inputs.mnHomesteadRefundReceived && {
           mnHomesteadRefundReceived: {
-            priorYearHouseholdIncome: inputs.visitorPropertyIncome ?? bills.minnesota.priorIncome,
+            priorYearHouseholdIncome: history?.mnIncome ?? inputs.visitorPropertyIncome ?? bills.minnesota.priorIncome,
           },
         }),
-      ...(scale &&
-        ne &&
+      ...(history?.ne &&
         inputs.nePtcQualifiedPaid?.status === "available" &&
-        inputs.nePtcQualifiedPaid.origin === "Default" && {
-          nePtcQualifiedPaid: neLaunchPtcPayment(
-            { status: "available", unit: "USD", value: taxable[0], evidence: inputs.nePtcQualifiedPaid.evidence },
-            data.housingCredits,
-          ),
-        }),
-      ...(scale && residence.maAssessedValue !== undefined && { maExampleAssessment: Math.round(taxable[0]) }),
+        inputs.nePtcQualifiedPaid.origin === "Default" && { nePtcQualifiedPaid: history.ne.paid }),
+      ...(history && residence.maAssessedValue !== undefined && { maExampleAssessment: assessment }),
       ...(data.jurisdiction === "US-MI" &&
         inputs.miHomesteadTaxableValueExcludingFarmland === undefined && {
-          miHomesteadTaxableValueExcludingFarmland: Math.round(taxable[0]),
+          miHomesteadTaxableValueExcludingFarmland: Math.round(assessment),
         }),
       ...(wv && {
         wvSctcTax:
           inputs.wvSctcTax ??
+          history?.wvSctcTax ??
           (Math.min(taxable[0], number(program.params, "credit-base", "USD")) * residence.levies[0].mills) / 1000,
       }),
       ...(ks && {
@@ -526,7 +518,7 @@ export function resolveSeniorProperty(
           ...((!claim || !ksBenefits || (personal && !claim.otherClaimFiled)) && {
             eligibleSocialSecurityAndSsi: ksBenefits,
           }),
-          svrBaseYear: residence.ksBaseYear,
+          svrBaseYear: history?.ksBaseYear ?? residence.ksBaseYear,
           eligibleGeneralPropertyTax: value,
           // Personal SVR evidence leaves lines 2–3 open. A filed PT needs its own line 11.
           ...((!possibleSvrClaim(claim) || (personal && !claim?.otherClaimFiled)) && {
@@ -539,19 +531,19 @@ export function resolveSeniorProperty(
         },
       }),
       ...(residence.vtHomestead && {
-        vtHomestead: { ...residence.vtHomestead, listedHousesiteValue: Math.round(taxable[0]), ...inputs.vtHomestead },
+        vtHomestead: { ...residence.vtHomestead, listedHousesiteValue: assessment, ...inputs.vtHomestead },
       }),
       ...(residence.nhHomesteadRelief && {
         nhHomesteadRelief: {
           ...residence.nhHomesteadRelief,
-          assessedValueAfterExemptions: Math.round(taxable[0]),
+          assessedValueAfterExemptions: assessment,
           ...dp8,
           ...(useManchesterProxy && { equalizationRatio: residence.nhHomesteadRelief.equalizationRatio }),
         },
       }),
       annualOwnerTax: {
         ...bill,
-        value: Math.max(0, value + missedExemption - credit - priorCredit),
+        value: net,
         evidence: {
           sources: [...residence.sources, ...(scale?.sources ?? [])],
           basis: "derived",

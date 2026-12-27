@@ -82,6 +82,7 @@ function estimateDetails(j: JurisdictionInputs) {
     vtHomestead: j.vtHomestead,
     wvSctcTax: j.wvSctcTax,
     ksHomestead: j.ksHomestead,
+    ksExampleValue: j.ksExampleValue,
     coDisabilityBenefitsRuledOut: j.coDisabilityBenefitsRuledOut,
     inCountyTax: j.inCountyTax,
     miCityTax: j.miCityTax,
@@ -698,22 +699,24 @@ function prepareHousehold(raw: ExampleScenario, data: ReplayYear, options: House
       note: `${effective} assumed. Not covered: a different count of nights since birth.`,
     });
   }
-  // The IRS spending table is shared across columns. Resolve the visitor's
-  // recovery on the parsed copy before choosing its income band.
-  if (
+  // The spending estimate excludes unreported recovery income. Only use
+  // zero on that copy. An owner still needs the Schedule A benefit test.
+  const estimateRecovery =
     scenario.home === "US-NJ" &&
     options.typicalSeniorHomes?.includes(scenario.home) &&
     !options.requireExplicitAnswers &&
     scenario.filingUnit.njPropertyPayments &&
-    scenario.filingUnit.njTaxableRecovery === undefined
-  ) {
+    scenario.filingUnit.njTaxableRecovery === undefined;
+  if (estimateRecovery && scenario.tenure === "renter") {
     scenario.filingUnit.njTaxableRecovery = 0;
     sharedAnswers.push(disclosure("njTaxableRecovery", "Federally taxable NJ property recovery (USD)", "$0", "Home"));
   }
+  const spendingScenario = () =>
+    estimateRecovery ? { ...scenario, filingUnit: { ...scenario.filingUnit, njTaxableRecovery: 0 } } : scenario;
   const override = options.salesTaxOverride;
   const actual =
     override?.home === scenario.home && override.year === scenario.year ? override.eligibleGeneralSalesTax : undefined;
-  let quantities = resolveQuantities(scenario, data, actual);
+  let quantities = resolveQuantities(spendingScenario(), data, actual);
   // Oregon shares include after-tax premiums. If no other medical total was supplied,
   // carry the established remainder to both Schedule A and OR-A exactly once.
   if (
@@ -732,7 +735,7 @@ function prepareHousehold(raw: ExampleScenario, data: ReplayYear, options: House
         ...scenario,
         household: { ...scenario.household, annualUnreimbursedMedical: decimalSum(shares, -premiums) },
       };
-      quantities = resolveQuantities(scenario, data, actual);
+      quantities = resolveQuantities(spendingScenario(), data, actual);
     }
   }
   const overrideClaim = options.ksHomestead?.year === scenario.year ? options.ksHomestead.claim : undefined;
@@ -766,7 +769,10 @@ export function calculateHousehold(
   // Shared visitor answers (benefits and NJ recoveries) can change the
   // spending band before any state is priced. Keep a clean copy for replay.
   const replay =
-    sharedAnswers.length && options.typicalSeniorHomes?.length && !options.requireExplicitAnswers
+    (sharedAnswers.length ||
+      (scenario.filingUnit.njPropertyPayments && scenario.filingUnit.njTaxableRecovery === undefined)) &&
+    options.typicalSeniorHomes?.length &&
+    !options.requireExplicitAnswers
       ? { ...parseScenario(raw), [ohioPublicationFacts]: raw[ohioPublicationFacts] }
       : undefined;
   const healthCost = health(quantities.workers);

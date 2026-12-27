@@ -14,6 +14,12 @@ import { decimalSum } from "../wage-arithmetic.ts";
 
 // Only the column copy requests the parcel. The entered market value stays in
 // shared quantities for every eligibility test and for the other columns.
+declare module "../../contracts/stages.ts" {
+  interface JurisdictionInputs {
+    ksExampleValue?: number;
+  }
+}
+
 export const seniorScale = Symbol("senior assessment scale");
 export type ScaledOwner = UsScenario & { [seniorScale]?: { ratio: number; median: number; sources: string[] } };
 
@@ -28,6 +34,44 @@ export function seniorEstimate(s: UsScenario, state: Jurisdiction, median?: Datu
   return {
     ...example,
     [seniorScale]: { ratio: value / median.value, median: median.value, sources: median.evidence.sources },
+  };
+}
+
+// Always start with the original roll. Input is the levy after assessment
+// exemptions, before separate refunds and advances. Nebraska can also
+// supply the amount before the two credits printed on the bill.
+export function exampleForLevy(data: JurisdictionData, s: VisitorScenario, bill: number, gross = false) {
+  const state = data.jurisdiction;
+  const example = seniorResidenceExample(state);
+  const levy = example?.levies[0];
+  if (!example || !levy) return;
+  const home = s.home === state ? s.homeOverrides : undefined;
+  const advance =
+    state === "US-KS"
+      ? (home?.ksRefundAdvance ?? home?.ksHomestead?.refundAdvance)
+      : state === "US-NJ"
+        ? home?.njEmbeddedRelief
+        : undefined;
+  const general = decimalSum(bill, gross ? 0 : (advance ?? 0));
+  const scaled = (value: number) => (value * general * 1000) / (levy.taxableValue * levy.mills);
+  const median = data.housing.medianOwnerValue;
+  const rules = data.housingCredits;
+  const wv =
+    state === "US-WV" &&
+    rules.status === "available" &&
+    rules.programs.find(p => p.program === "wv-senior-citizens-property-tax-credit-v2");
+  const ne =
+    state === "US-NE" ? neBillParcel(rules, levy.taxableValue, example.billCredit ?? 0, bill, gross) : undefined;
+  const base = example.ksBaseYear;
+  return {
+    assessment: ne?.value ?? (general * 1000) / levy.mills,
+    ne,
+    wvSctcTax: wv ? Math.min(general, (number(wv.params, "credit-base", "USD") * levy.mills) / 1000) : undefined,
+    ksBaseYear: base && { value: scaled(base.value), tax: scaled(base.tax) },
+    ksValue: base && (s.household.homeValue ?? (median.status === "available" ? scaled(median.value) : undefined)),
+    njHistory:
+      example.njClaims && njBillHistory(data, s.filingUnit, general, scaled, s[visitor]?.inputs.njPasWages ?? 0),
+    mnIncome: state === "US-MN" ? (s[visitor]?.inputs.visitorPropertyIncome ?? bills.minnesota.priorIncome) : undefined,
   };
 }
 
@@ -60,10 +104,12 @@ export function billDefaults(
   const senior = s.filingUnit.adults.some(outsideWorkingAgeCoverage);
   const rules = data.housingCredits.status === "available" ? data.housingCredits.programs : [];
   const workingRefund = !senior && rules.some(({ program }) => programs[program]?.flag === "working-age-refund");
+  const gross = home?.propertyReliefAlreadyIncluded === false;
+  const history = parcel && exampleForLevy(data, s, bill, gross);
   const m1pr = state === "US-MN" && (home?.mnHomesteadRefundReceived || parcel);
   if (m1pr && !home?.mnHomesteadRefundReceived && !home?.propertyReliefAlreadyIncluded)
     inputs.mnHomesteadRefundReceived = {
-      priorYearHouseholdIncome: inputs.visitorPropertyIncome ?? bills.minnesota.priorIncome,
+      priorYearHouseholdIncome: history?.mnIncome ?? inputs.visitorPropertyIncome ?? bills.minnesota.priorIncome,
     };
   if (home?.propertyReliefAlreadyIncluded === undefined && ((workingRefund && !home?.njEmbeddedRelief) || m1pr)) {
     inputs.propertyReliefAlreadyIncluded = false;
@@ -79,45 +125,30 @@ export function billDefaults(
   )
     answers.push(disclosure("relief", "Property relief included in bill", "On the bill only", "Home"));
 
-  const gross = home?.propertyReliefAlreadyIncluded === false;
-  const example = parcel && seniorResidenceExample(state);
-  const levy = example?.levies[0];
-  const confirmed = parcel?.annualOwnerTax.status === "available" && Math.round(parcel.annualOwnerTax.value) === bill;
-  const keepAssessment = confirmed || s.household.homeValue !== undefined;
-  const ne =
-    state === "US-NE" &&
-    example &&
-    levy &&
-    neBillParcel(data.housingCredits, levy.taxableValue, example.billCredit ?? 0, bill, gross);
+  const ne = history?.ne;
   const credit = gross ? Math.min(bill, ne ? ne.credit : (parcel?.exampleBillCredit ?? 0)) : 0;
   const net = Math.round((bill - credit) * 100) / 100;
-  if (parcel && levy) {
-    // The levy is already after assessment exemptions. Keep an explicitly
-    // entered assessment ahead of any value inferred from the bill.
-    const assessment = (bill * 1000) / levy.mills;
-    if (parcel.ksHomestead?.svrBaseYear && !home?.ksHomestead?.otherClaimFiled) {
-      const { svrBaseYear: base, svrQualification } = parcel.ksHomestead;
-      const advance = home?.ksRefundAdvance ?? home?.ksHomestead?.refundAdvance ?? 0;
-      const general = decimalSum(bill, gross ? 0 : advance);
-      const scaled = (value: number) => (value * general * 1000) / (levy.taxableValue * levy.mills);
-      const svrBaseYear = { value: scaled(base.value), tax: scaled(base.tax) };
+  if (parcel && history) {
+    const { assessment, ksBaseYear: svrBaseYear, ksValue: current } = history;
+    if (svrBaseYear && !home?.ksHomestead?.otherClaimFiled) {
       const median = data.housing.medianOwnerValue;
-      const current = s.household.homeValue ?? (median.status === "available" ? scaled(median.value) : undefined);
-      if (current !== undefined && s.household.homeValue === undefined && median.status === "available")
+      const svrQualification = parcel.ksHomestead?.svrQualification;
+      if (current !== undefined && s.household.homeValue === undefined && median.status === "available") {
+        inputs.ksExampleValue = current;
         defaults.quantities.homeValue = { ...median, value: current, origin: "Default" };
+      }
       inputs.ksHomestead = { svrBaseYear: home?.ksHomestead?.svrBaseYear ?? svrBaseYear, svrQualification };
       if (home?.ksHomestead?.svrBaseYear === undefined)
         answers.push({
           control: "",
           label: "Kansas base-year history",
-          effective: `First appraisal ${dollars(svrBaseYear.value)}, tax ${dollars(svrBaseYear.tax)}${current === undefined ? "" : `, current value ${dollars(current)}`}`,
+          effective: `Example’s first appraisal ${dollars(svrBaseYear.value)}, tax ${dollars(svrBaseYear.tax)}${current === undefined ? "" : `, current value ${dollars(current)}`}`,
           note: `Kansas first appraisal ${dollars(svrBaseYear.value)}, freeze base tax ${dollars(svrBaseYear.tax)} assumed. Age test applies unless a special qualification is entered. Not covered: personal base-year history.`,
         });
     }
     if (state === "US-NJ") {
       inputs.seniorLaunchParcel = true;
-      const restored = decimalSum(bill, gross ? 0 : (home?.njEmbeddedRelief ?? 0));
-      inputs.njHistory = njBillHistory(data, s.filingUnit, restored, parcel.annualOwnerTax);
+      inputs.njHistory = history.njHistory;
     }
     const paid = ne ? ne.paid : parcel.nePtcQualifiedPaid;
     if (paid?.status === "available" && home?.nePtcQualifiedPaid === undefined) {
@@ -128,37 +159,31 @@ export function billDefaults(
     if (parcel.nhHomesteadRelief && !home?.nhHomesteadRelief) {
       inputs.nhHomesteadRelief = {
         ...parcel.nhHomesteadRelief,
-        ...(!keepAssessment &&
-          s.nhHomesteadRelief?.assessedValueAfterExemptions === undefined && {
-            assessedValueAfterExemptions: assessment,
-          }),
+        ...(s.nhHomesteadRelief?.assessedValueAfterExemptions === undefined && {
+          assessedValueAfterExemptions: assessment,
+        }),
       };
       inputs.seniorLaunchParcel = true;
     }
     if (parcel.wvSctcTax !== undefined && home?.wvSctcTax === undefined) {
-      const rule = rules.find(p => p.program === "wv-senior-citizens-property-tax-credit-v2");
-      inputs.wvSctcTax = rule
-        ? Math.min(bill, (number(rule.params, "credit-base", "USD") * levy.mills) / 1000)
-        : Math.min(bill, parcel.wvSctcTax);
+      inputs.wvSctcTax = history.wvSctcTax;
       inputs.seniorLaunchParcel = true;
     }
     if (
       parcel.miHomesteadTaxableValueExcludingFarmland !== undefined &&
       home?.miHomesteadTaxableValueExcludingFarmland === undefined
     ) {
-      inputs.miHomesteadTaxableValueExcludingFarmland = keepAssessment
-        ? parcel.miHomesteadTaxableValueExcludingFarmland
-        : Math.round(assessment);
+      inputs.miHomesteadTaxableValueExcludingFarmland = Math.round(assessment);
       inputs.seniorLaunchParcel = true;
     }
     if (state === "US-MA") {
-      inputs.maExampleAssessment = keepAssessment ? parcel.maExampleAssessment : assessment;
+      inputs.maExampleAssessment = assessment;
       inputs.seniorLaunchParcel = true;
     }
     if (parcel.vtHomestead) {
       inputs.vtHomestead = {
         ...parcel.vtHomestead,
-        ...(!keepAssessment && { listedHousesiteValue: assessment }),
+        listedHousesiteValue: assessment,
         ...home?.vtHomestead,
       };
       inputs.seniorLaunchParcel = true;

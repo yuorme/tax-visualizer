@@ -6,9 +6,12 @@ import type { UsScenario } from "../../../src/us/contracts/household.ts";
 import { jurisdictionSchema } from "../../../src/us/contracts/values.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { assumedAnswer } from "../../../src/us/ui/topics/cards.ts";
+import { topicEstimate } from "../../../src/us/ui/topics/estimate.ts";
 import { fieldsFor } from "../../../src/us/ui/topics/fields.ts";
 import { viewSchema } from "../../../src/us/ui/topics/view.ts";
 import golden from "./golden.json" with { type: "json" };
+
+import review from "./review.json" with { type: "json" };
 
 const year = productionYear(2026);
 
@@ -30,7 +33,16 @@ function price(s: UsScenario) {
   assert.equal(usScenarioHash(s), hash);
   assert.equal(r.tax.status, "complete");
   const answer = (id: string) => r.assumedAnswers?.find(a => a.control === id);
-  return { total: r.tax.netYearlyTax.toFixed(2), display: r.display, answer };
+  assert.equal(r.incomeTax.status, "complete");
+  return {
+    unrounded: r.tax.netYearlyTax,
+    total: r.tax.netYearlyTax.toFixed(2),
+    display: r.display,
+    answer,
+    answers: r.assumedAnswers ?? [],
+    creditLines: r.incomeTax.value.stateTaxes[0].returnLines,
+    recovery: r.incomeTax.value.federal.additionalLines.schedule1Line8z,
+  };
 }
 
 // Derivations in docs/verification/2026/us/p1259.md.
@@ -191,3 +203,304 @@ test("NJ entering a displayed payment differs only by the editor's whole-dollar 
   s.filingUnit.njPropertyPayments = 3348.61;
   assert.equal(price(s).total, result.total);
 });
+
+test("value-derived and typed bills use one original roll", () => {
+  for (const [i, value] of [126300, 505200].entries()) {
+    const s = owner("KS", i ? 6000 : 1500);
+    if (!i) s.filingUnit.adults[0].annualHealthPremium = 0;
+    s.household.homeValue = value;
+    assert.equal(Number(price(s).total), review.ksByValue[i]);
+    delete s.homeOverrides;
+    assert.equal(Number(price(s).total), review.ksByValue[i]);
+  }
+  for (const [i, pension] of [42000, 30000].entries()) {
+    const s = owner("NJ", 4500);
+    if (!i) s.filingUnit.adults[0].annualHealthPremium = 0;
+    s.household.homeValue = 265400;
+    assert.equal(Number(price(s).total), review.halfNj[i]);
+    delete s.homeOverrides;
+    assert.equal(Number(price(s).total), review.halfNj[i]);
+    const p = owner("NJ", 9001, 0);
+    p.filingUnit.adults[0].annualQualifyingPension = pension;
+    assert.equal(Number(price(p).total), review.priorElection[i]);
+    assert.match(price(p).answer("njPropertyPayments")?.effective ?? "", /NJ gross \$40,000.*ANCHOR \$1,550/);
+  }
+});
+
+test("the Kansas Home field offers the claim value and explains the comparison", () => {
+  const s = owner("KS", 8000, 20000);
+  s.filingUnit.adults[0].annualHealthPremium = 0;
+  const estimate = topicEstimate({ scenario: s, destination: "US-NJ", chartMembers: [s.home, "US-NJ"] }, year, [
+    "US-DC",
+  ]);
+  const field = fieldsFor("Home", s, viewSchema.parse({ destination: "US-NJ" }), estimate).find(
+    f => f.id === "homeValue",
+  );
+  assert.ok(field?.set);
+  assert.equal(field.entry, "673600");
+  assert.match(field.hint ?? "", /shared value of \$252,600/);
+  assert.equal(Number(price(s).total), review.ksByBill);
+  field.set(field.entry);
+  assert.equal(Number(price(s).total), review.ksByBill);
+});
+
+test("PAS line 27 and M1PR lines 6, 10 and 13 follow accepted contributions", () => {
+  for (const code of ["NJ", "MN"] as const) {
+    const s = owner(code, code === "NJ" ? 9000 : 4000, code === "NJ" ? 180000 : 160000);
+    Object.assign(s.filingUnit.adults[0], { traditional401kAnnual: 20000, annualHealthPremium: 0 });
+    assert.equal(Number(price(s).total), review.deferred[code]);
+    delete s.homeOverrides;
+    assert.equal(Number(price(s).total), review.deferred[code]);
+  }
+  for (const joint of [false, true]) {
+    const limit = joint ? 15000 : 7500;
+    for (const amount of [limit - 1, limit, limit + 1, 20000]) {
+      const s = owner("MN", 4000, 147790 + Math.min(amount, limit) + 1000);
+      const a = s.filingUnit.adults[0];
+      Object.assign(a, {
+        annualHealthPremium: 1000,
+        healthPremiumTreatment: "section125",
+        traditional401kAnnual: amount,
+      });
+      if (joint) {
+        s.filingUnit.filingStatus = "married-filing-jointly";
+        s.filingUnit.adults.push({
+          ...a,
+          id: "other",
+          annualHealthPremium: 0,
+          grossAnnualWages: 0,
+          traditional401kAnnual: 0,
+        });
+      }
+      const history = () => price(s).answers.find(a => a.label === "Minnesota example’s M1PR history")?.effective ?? "";
+      assert.match(history(), /\$142,490/);
+      a.grossAnnualWages--;
+      assert.match(history(), /\$45,000/);
+    }
+  }
+});
+
+test("NJ Freeze cutoffs use PAS wages before Section 125 but after traditional deferrals", () => {
+  for (const income of [168268, 168269, 172475, 172476]) {
+    const s = owner("NJ", 9000, income + 20000);
+    Object.assign(s.filingUnit.adults[0], {
+      traditional401kAnnual: 20000,
+      annualHealthPremium: 1000,
+      healthPremiumTreatment: "section125",
+    });
+    const r = price(s);
+    assert.match(r.answer("njPropertyPayments")?.effective ?? "", income <= 168268 ? /Freeze \$500/ : /Freeze \$0/);
+    assert.equal(r.answer("njWorksheetH")?.effective, income <= 172475 ? "$8,000" : "$9,000");
+  }
+});
+
+test("M1PR line 10 also counts Roth contributions without a second line 6 addback", () => {
+  const s = owner("MN", 4000, 155290);
+  const a = s.filingUnit.adults[0];
+  Object.assign(a, { roth401kAnnual: 8000, annualHealthPremium: 0 });
+  const history = () => price(s).answers.find(a => a.label === "Minnesota example’s M1PR history")?.effective ?? "";
+  assert.match(history(), /\$142,490/);
+  a.grossAnnualWages--;
+  assert.match(history(), /\$45,000/);
+});
+
+for (const [code, bill, wages, id, amount] of [
+  ["KS", 4500, 40000, "ks-svr-deferred", 600],
+  ["NE", 8000, 40000, "ne-community-college-credit", 118],
+  ["MA", 5000, 40000, "ma-senior-circuit-breaker", 1070],
+  ["MI", 3000, 40000, "mi-homestead-credit", 1032],
+  ["NH", 1000, 15000, "nh-low-moderate-property-relief", 68.94],
+  ["WV", 1000, 15000, "wv-senior-citizens-property-tax-credit", 200],
+  ["WV", 1000, 15000, "wv-homestead-excess-property-tax-credit", 200],
+  ["VT", 4000, 40000, "vt-owner-property-credit", 0],
+] as const) {
+  test(`${id} on equivalent Box 1 pay with and without deferrals and premiums`, () => {
+    for (const [traditional401kAnnual, annualHealthPremium] of [
+      [0, 0],
+      [20000, 0],
+      [0, 1000],
+      [20000, 1000],
+    ]) {
+      const s = owner(code, bill, wages + traditional401kAnnual + annualHealthPremium);
+      Object.assign(s.filingUnit.adults[0], {
+        traditional401kAnnual,
+        annualHealthPremium,
+        healthPremiumTreatment: "section125",
+      });
+      assert.equal(
+        price(s).creditLines[`credit:${id}:applied`] ?? 0,
+        amount,
+        `${traditional401kAnnual}, ${annualHealthPremium}`,
+      );
+    }
+  });
+}
+
+test("Pub. 525 recovery follows the payment through confirmation, subject to prior benefit and entered zero", () => {
+  for (const [bill, wages, premium, cash, expected, zero] of review.recovery) {
+    assert.ok(bill && wages && cash && expected && zero);
+    const s = owner("NJ", bill, wages, 62);
+    if (premium !== null) s.filingUnit.adults[0].annualHealthPremium = premium;
+    for (const entry of [undefined, cash]) {
+      s.filingUnit.njPropertyPayments = entry;
+      const r = price(s);
+      assert.equal(Number(r.total), expected);
+      assert.equal(r.recovery, cash);
+      assert.equal(r.answer("njTaxableRecovery")?.effective, `$${cash.toLocaleString("en-US")}`);
+    }
+    s.filingUnit.njTaxableRecovery = cash;
+    assert.equal(Number(price(s).total), expected);
+    s.filingUnit.njTaxableRecovery = 0;
+    assert.equal(Number(price(s).total), zero);
+  }
+  for (const [bill, expected] of [
+    [6000, 0],
+    [37500, 582.64],
+    [40000, 0],
+  ]) {
+    const s = owner("NJ", bill, 100000, 62);
+    s.filingUnit.adults[0].annualHealthPremium = 0;
+    s.household.annualMortgageInterest = bill === 6000 ? 0 : 18000;
+    for (const cash of [undefined, 1500]) {
+      s.filingUnit.njPropertyPayments = cash;
+      assert.equal(price(s).recovery, expected);
+    }
+  }
+});
+
+// Independent inverses of the nine published examples. Dollar amounts
+// before fixed exemptions are used only to construct Home inputs.
+const homes = [
+  ["KS", 252600, 3000, 0, 40000],
+  ["NJ", 530800, 9000, 0, 40000],
+  ["MN", 353800, 4000, 0, 42000],
+  ["NE", 279200, 3520.014928, 0, 40000],
+  ["MA", 626900, 5000, 0, 40000],
+  ["MI", 269500, 3000, 0, 40000],
+  ["NH", 487100, 5744, 3446.4, 15000],
+  ["VT", 359800, 4000, 0, 40000],
+  ["WV", 176300, 2200, 200, 15000],
+] as const;
+
+// The only upward cliffs for these households. The last qualifying
+// dollar is included. The H limit and the SVR limit are independent.
+const cliffs: Record<string, number[]> = {
+  KS: [(350000 * 3000) / 252600, (350000 * 3000) / 200000],
+  MA: [1371000 * 0.01],
+  MI: [169800 * 0.03],
+};
+const view = viewSchema.parse({});
+function confirm(s: UsScenario, r: ReturnType<typeof price>, bill: number) {
+  const entries: [string, string][] = [];
+  const code = s.home.slice(3);
+  for (const a of r.answers) {
+    if (!a.control) continue;
+    const money = /^\$([\d,.]+)/.exec(a.effective)?.[1]?.replaceAll(",", "");
+    const value =
+      a.control === "annualPropertyBill" || a.effective === "Full bill before advances"
+        ? String(bill)
+        : a.reliefChoice
+          ? String(a.reliefChoice === "Yes")
+          : a.control === "nhDp8Town"
+            ? "manchester"
+            : a.control === "nhDp8Share"
+              ? "100"
+              : a.effective === "No"
+                ? "false"
+                : a.effective === "None"
+                  ? "none"
+                  : money;
+    assert.ok(value, `${code} ${a.control} ${a.effective}`);
+    entries.push([a.control, value]);
+  }
+  if (r.display?.ksExampleValue !== undefined)
+    entries.push(["homeValue", String(Math.round(r.display.ksExampleValue))]);
+  const edit = (draft: UsScenario, id: string, value: string) => {
+    if (id === "njTaxableRecovery" && !draft.filingUnit.njPropertyPayments) {
+      const payment = entries.find(([key]) => key === "njPropertyPayments");
+      assert.ok(payment);
+      edit(draft, ...payment);
+    }
+    const topic =
+      /^(njSpecialExclusion|wvSurvivor|wvHeptcOtherIncome|miSpecialExemption|miOtherReceipts|miAdditionalPremiums)/.test(
+        id,
+      )
+        ? "Retirement"
+        : "Home";
+    const nh =
+      code === "NH"
+        ? {
+            towns: [
+              { id: "manchester", label: "Manchester", equalizationRatio: 0.648, stateEducationTaxPerThousand: 0.99 },
+            ],
+            incomplete: false,
+          }
+        : undefined;
+    const field = () =>
+      fieldsFor(topic, draft, view, undefined, false, undefined, undefined, nh).find(f => f.id === id);
+    if (!field() && draft.homeOverrides?.annualPropertyBill === undefined)
+      edit(draft, "annualPropertyBill", String(bill));
+    const f = field();
+    assert.ok(f?.set, `${code} ${id}`);
+    f.set(value);
+  };
+  for (const group of [...entries.map(e => [e]), entries]) {
+    const copy = structuredClone(s);
+    for (const e of group) edit(copy, ...e);
+    const next = price(copy);
+    assert.ok(
+      Math.abs(next.unrounded - r.unrounded) < 1,
+      `${code} ${bill} ${JSON.stringify(group)} ${r.total} -> ${next.total}`,
+    );
+  }
+}
+
+for (const [code, median, gross, exemption, wages] of homes) {
+  test(`${code} levy continuity and independent Home answer confirmations`, () => {
+    const typical = owner(code, 0, wages);
+    delete typical.homeOverrides;
+    const original = price(typical);
+    const estimate = Math.round(gross - exemption);
+    const originalLevy = original.display?.annualOwnerTax;
+    assert.ok(originalLevy?.status === "available");
+    assert.equal(Math.round(originalLevy.value), estimate);
+    confirm(typical, original, estimate);
+    const amounts = new Set(Array.from({ length: 20 }, (_, i) => (i + 1) * 1000));
+    for (const center of [estimate, ...(code === "NJ" ? [4500] : code === "KS" ? [1500, 6000] : [])])
+      for (const d of [-1, 0, 1]) amounts.add(center + d);
+    const previous = new Map<string, { bill: number; total: number }>();
+    for (const bill of [...amounts].sort((a, b) => a - b)) {
+      const blank = structuredClone(typical);
+      blank.household.homeValue = Math.round((median * (bill + exemption)) / gross);
+      const typed = owner(code, bill, wages);
+      const confirmed = structuredClone(typed);
+      assert.ok(confirmed.homeOverrides);
+      confirmed.homeOverrides.propertyReliefAlreadyIncluded = code !== "MN";
+      const estimated = price(blank);
+      const levy = estimated.display?.annualOwnerTax;
+      assert.ok(levy?.status === "available");
+      assert.equal(Math.round(levy.value), bill);
+      for (const [path, s] of [
+        ["blank", blank],
+        ["typed", typed],
+        ["confirmed", confirmed],
+      ] as const) {
+        const r = path === "blank" ? estimated : price(s);
+        // The market value is whole dollars. The resulting estimate
+        // need not be a whole dollar. Compare the actual two levies.
+        const actual = path === "blank" ? levy.value : bill;
+        const total = r.unrounded;
+        const last = previous.get(path);
+        const boundary = last && cliffs[code]?.find(limit => last.bill <= limit && limit < actual);
+        if (last && !boundary)
+          assert.ok(
+            Math.round(Math.abs(total - last.total) * 100) <= Math.round((actual - last.bill) * 100),
+            `${path} ${last.bill} -> ${bill}: ${last.total} -> ${total}`,
+          );
+        previous.set(path, { bill: actual, total });
+        assert.ok(Math.abs(total - estimated.unrounded) < 1, `${path} ${bill} vs blank ${estimated.total} -> ${total}`);
+        confirm(s, r, bill);
+      }
+    }
+  });
+}

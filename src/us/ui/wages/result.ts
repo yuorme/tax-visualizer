@@ -48,7 +48,16 @@ const homeNote = (column: WageEstimate) =>
     ? column.assumedAnswers.find(({ effective }) => /^Typical (?:home|bill)/.test(effective))
     : undefined;
 /** A typical senior's home differs from state to state, so it takes the place of the same home in each. */
-export const seniorHome = (column: WageEstimate) => !!homeNote(column)?.effective.startsWith("Typical home");
+export const seniorHome = (column: WageEstimate) =>
+  !!homeNote(column)?.effective.startsWith("Typical home") ||
+  (column.status === "available" && column.inputs.ksExampleValue !== undefined);
+
+function kansasValue({ home, destination }: Results["estimate"]) {
+  return (
+    (home.status === "available" ? home.inputs.ksExampleValue : undefined) ??
+    (destination.status === "available" ? destination.inputs.ksExampleValue : undefined)
+  );
+}
 
 function typicalStates({ estimate, scenario, away }: Results) {
   return [
@@ -65,11 +74,16 @@ export function showBasis(results: Results, example: boolean, change: () => void
   const states = typicalStates(results);
   const { homeValue, monthlyQualifyingRent: rent } = estimate.quantities;
   const renter = scenario.tenure === "renter";
+  const ks = kansasValue(estimate);
   const amount = renter ? rent : homeValue;
   const home = `${amount.status === "available" ? `${usd(amount.value)} ` : ""}${renter ? "rent" : "home"}`;
   $("us-title").textContent = `Tax across the US, ${scenario.year}`;
   $("us-basis").replaceChildren(
-    states ? `Typical senior’s home in ${states}. ` : `Same ${home} in ${away ? "both states" : "every state"}. `,
+    ks !== undefined
+      ? `Kansas example ${usd(ks)}. Other states use the ${home} unless marked as examples. `
+      : states
+        ? `Typical senior’s home in ${states}. `
+        : `Same ${home} in ${away ? "both states" : "every state"}. `,
     link(example ? "Make it yours" : "Change it", change),
   );
 }
@@ -169,7 +183,7 @@ interface Assumed {
   /** More about it, under its line. */
   note?: string;
   /** Why it has no box: it needs its state as home or the property tax bill first, or nothing on this page asks it. */
-  where?: "home" | "bill" | "nowhere";
+  where?: "home" | "bill" | "payments" | "nowhere";
 }
 
 /** The calculator's own list, by the box that changes each one. */
@@ -194,7 +208,11 @@ function typicalAmounts(results: Results, name: (id: string) => string) {
     add("homeValue", q.homeValue);
     const states = typicalStates(results);
     const line = list.at(-1);
-    if (line?.id === "us-topic-homeValue" && states) line.value = `Typical in ${states}`;
+    const ks = kansasValue(estimate);
+    if (line?.id === "us-topic-homeValue") {
+      if (ks !== undefined) line.value = `${usd(ks)} in Kansas, ${line.value} for comparison`;
+      else if (states) line.value = `Typical in ${states}`;
+    }
   } else {
     add("monthlyQualifyingRent", q.monthlyQualifyingRent, " a month");
     const months = q.qualifyingRentMonths;
@@ -257,7 +275,8 @@ function stateAnswers(
     const { label, value, where } = assumedAnswer(answer, state, joint, scenario.home);
     // Keep separate links even when both adults have the same answer.
     // Some boxes only appear once the bill they go with has been entered.
-    answers.push({ id, label, value, where: where ?? (names.has(id) ? undefined : "bill") });
+    const prerequisite = answer.control === "njTaxableRecovery" ? "payments" : "bill";
+    answers.push({ id, label, value, where: where ?? (names.has(id) ? undefined : prerequisite) });
   }
   if (column.ohioHistory)
     answers.push({
@@ -371,6 +390,7 @@ export function showAssumed(
     for (const answer of answers) if (answer.where === "home") answer.label += " (home only)";
     const reasons = new Set(answers.filter(({ id }) => !onPage(id)).map(({ where }) => where));
     const why = [
+      reasons.has("payments") && "Enter prior New Jersey property payments to change the federally taxable amount.",
       reasons.has("bill") && `Enter your property tax bill in ${name} to change the answers about that bill.`,
       reasons.has("home") && `Change “home only” answers with ${name} as your home state.`,
       reasons.has("nowhere") && "This page can’t ask about some of these yet.",
