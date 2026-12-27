@@ -64,9 +64,15 @@ async function homeEstimates(page, fits) {
     // p887: $11,938.58 outside the bill, including the capped $300 school credit.
     assert.equal(await page.textContent("#us-home-total"), "$17,939");
     assert.equal(await page.textContent("#us-needs"), "");
-    const credits = page.locator('#us-assumed-list [data-control="us-topic-relief"]');
-    assert.equal(await credits.textContent(), "Property relief included in bill");
-    assert.equal(await credits.getAttribute("aria-label"), "Change Property relief included in bill $0");
+    // #1219. No is explicit. The estimated additional credits are still
+    // $17,939 less the other $11,939 and the $6,000 bill, or $0.
+    const list = page.locator("#us-assumed-list");
+    assert.equal(await list.locator('[data-control="us-topic-relief"]').count(), 0);
+    assert.match(await list.textContent(), /Estimated \$0 of additional bill credits, leaving \$6,000 payable/);
+    assert.equal(
+      await list.locator('[data-control="us-topic-wiPropertyTaxPaid"]').getAttribute("aria-label"),
+      "Change Property tax paid this year $6,000",
+    );
     assert.equal(await relief.inputValue(), "false");
     assert.equal(await bill.inputValue(), "6,000");
     assert.deepEqual(overrides(), draft.homeOverrides);

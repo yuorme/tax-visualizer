@@ -197,3 +197,56 @@ test("PA · the eligible payment can be zero even when a different payment would
   replay(s, "qualifyingRentPaid", 0);
   assert.ok(!read(household("PA", 30, 25000, "rent")).find("qualifyingRentPaid"));
 });
+
+function oneChild(s: UsScenario) {
+  s.filingUnit.filingStatus = "head-of-household";
+  s.filingUnit.dependents.push({
+    id: "dependent-1",
+    age: 3,
+    relationship: "child",
+    monthsInHome: 12,
+    eligibleSsn: true,
+    fullTimeStudent: false,
+    permanentlyDisabled: false,
+    childTaxCreditQualifyingChild: true,
+    eitcQualifyingChild: true,
+    otherDependentCreditEligible: false,
+  });
+}
+
+test("MD · a family lease assumes no subsidy, separate from senior or disability eligibility", () => {
+  const s = household("MD", 33, 3600, "rent");
+  assert.ok(!read(s).find("subsidy"));
+  oneChild(s);
+  replay(s, "subsidy", "unsubsidized");
+  const before = read(s);
+  const supported = read(before.edit("subsidy", "subsidized"));
+  assert.ok(!supported.find("subsidy"));
+  assert.ok(supported.total > before.total);
+});
+
+test("KS · a gross bill can supply both the refund payment and the itemized deduction", () => {
+  const s = household("KS", 30, 25400, 1850);
+  assert.ok(s.homeOverrides);
+  s.homeOverrides.propertyReliefAlreadyIncluded = false;
+  oneChild(s);
+  replay(s, "eligibleGeneralPropertyTax", 1850);
+  const before = read(s);
+  assert.ok(read(before.edit("eligibleGeneralPropertyTax", "0")).total > before.total);
+});
+
+test("PA · a senior's income still counts when it rules out the rebate", () => {
+  const s = household("PA", 67, 62400, "rent");
+  replay(s, "householdIncomeLine13", 62400);
+  const before = read(s);
+  assert.ok(read(before.edit("householdIncomeLine13", "46800")).total < before.total);
+  assert.ok(!read(household("PA", 30, 62400, "rent")).find("householdIncomeLine13"));
+});
+
+test("NM · a partial year of rental payments supplies the senior rebate", () => {
+  const s = household("NM", 75, 12500, "rent");
+  s.household.monthlyQualifyingRent = 1237;
+  s.household.qualifyingRentMonths = 10;
+  replay(s, "nmPitRcRent", 12370);
+  assert.ok(!read(household("NM", 75, 150000, "rent")).find("nmPitRcRent"));
+});

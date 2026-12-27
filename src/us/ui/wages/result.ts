@@ -252,6 +252,14 @@ function stateAnswers(
   const answers: Assumed[] = [];
   for (const answer of column.assumedAnswers) {
     if (answer === homeNote(column)) continue;
+    // On a confirmed gross bill the calculator still estimates the additional
+    // credit. Keep its amount below the list, without asking about relief again.
+    if (
+      answer.control === "relief" &&
+      state === scenario.home &&
+      scenario.homeOverrides?.propertyReliefAlreadyIncluded !== undefined
+    )
+      continue;
     const id =
       answer.control &&
       (answer.control.startsWith("dependent-income-") ? `us-${answer.control}` : `us-topic-${answer.control}`);
@@ -390,7 +398,13 @@ export function showAssumed(
     }
     for (const answer of answers) if (answer.where === "home") answer.label += " (home only)";
     const reasons = new Set(answers.filter(({ id }) => !onPage(id)).map(({ where }) => where));
+    const grossBill =
+      state === scenario.home &&
+      scenario.homeOverrides?.propertyReliefAlreadyIncluded === false &&
+      column.status === "available" &&
+      column.assumedAnswers.find(a => a.control === "relief" && !a.reliefChoice);
     const why = [
+      grossBill ? grossBill.note : false,
       reasons.has("bill") && `Enter your property tax bill in ${name} to change the answers about that bill.`,
       reasons.has("payments") && "Enter your prior property tax relief to change how much of it was taxable.",
       reasons.has("home") && `Change “home only” answers with ${name} as your home state.`,

@@ -3,8 +3,10 @@ import type { SharedHouseholdQuantities, StateBaseInput, StateIncomeTax } from "
 import type { JurisdictionData } from "../../data/schema.ts";
 import { number } from "../federal/parameters.ts";
 import type { HouseholdJurisdictionResult } from "../household.ts";
+import { netBenefits } from "../state/base/regions/ne/retirement.ts";
 import { possiblePriorFreeze } from "../state/credits/regions/ne/new-jersey.ts";
 import { housingIncome } from "../state/credits/regions/sa/maryland-housing.ts";
+import { roundProduct } from "../state/federal-deduction/rounding.ts";
 import { kansasPropertyPayment } from "../state/ks/property.ts";
 import { riLandEquivalent } from "../state/northeast.ts";
 import { decimalSum } from "../wage-arithmetic.ts";
@@ -16,6 +18,7 @@ const labels = {
   relief: "Property relief included in bill",
   maEligiblePropertyTax: "Massachusetts Schedule CB eligible tax (USD)",
   deductiblePropertyTaxPaid: "Deductible real estate tax paid (USD)",
+  eligibleGeneralPropertyTax: "Kansas general property tax (USD)",
   wiPropertyTaxPaid: "Wisconsin property tax paid during the year (USD)",
   meDeferredTax: "Maine property tax paid by the state (USD)",
   njPropertyPayments: "New Jersey prior property payments (USD)",
@@ -24,8 +27,10 @@ const labels = {
   njPriorDisability: "New Jersey prior Senior Freeze disability",
   mdRtcEligible: "Maryland RTC-1 senior or disability eligibility",
   mdRtcIncome: "Maryland RTC-1 prior household income (USD)",
+  subsidy: "Housing subsidy",
   miSpecialExemption: "Michigan disability exemption",
   qualifyingRentPaid: "PA-1000 eligible rent, line 16 (USD)",
+  householdIncomeLine13: "PA-1000 household income, line 13 (USD)",
   riPropertyClaim: "Rhode Island property relief",
   riEligibleTax: "RI-1040H line 2 including land rent equivalent (USD)",
   njTaxableRental: "New Jersey rental subject to property tax",
@@ -34,6 +39,7 @@ const labels = {
   gaRetirementDisability: "Georgia retirement disability",
   njWorksheetH: "New Jersey Worksheet H line 1 (USD)",
   nmRebateCounty: "New Mexico county of residence",
+  nmPitRcRent: "New Mexico PIT-RC annual rent (USD)",
   wvSctcTax: "West Virginia SCTC-A tax (USD)",
 };
 type Person = Extract<keyof typeof labels, keyof FilingUnit["adults"][number]>;
@@ -41,7 +47,7 @@ type Share = "meEligiblePropertyTax" | "ilEligiblePropertyTax";
 type Control = Exclude<keyof typeof labels, Person> | `${Person}-${1 | 2}`;
 
 /** The value is the answer used, before display formatting. A weighted average isn't a selectable county. */
-export type NamedBlank = { text: string; value: number | boolean | "eligible"; average?: boolean } & (
+export type NamedBlank = { text: string; value: number | boolean | "eligible" | "unsubsidized"; average?: boolean } & (
   | { control: Control; homeOnly?: true; person?: 1 | 2; disability?: string }
   | { share: Share; limitation: string }
 );
@@ -60,8 +66,8 @@ const usedPayment = new WeakSet<StateIncomeTax>();
 export function observePayment(input: StateBaseInput) {
   const state = input.data.jurisdiction;
   if (input.pass === "preliminary" || !input.jurisdictionInputs.visitorDefaults) return;
-  const rent = state === "US-PA" && input.quantities.tenure === "renter";
-  if (!rent && (input.quantities.tenure !== "owner" || !(state in paymentFields))) return;
+  const renter = input.quantities.tenure === "renter";
+  if (renter ? state !== "US-PA" && state !== "US-NM" : !(state in paymentFields)) return;
   let read = false;
   function observe<T extends object>(object: T, field: keyof T) {
     return new Proxy(object, {
@@ -72,9 +78,15 @@ export function observePayment(input: StateBaseInput) {
     });
   }
   return {
-    inputs: rent
-      ? { jurisdictionInputs: observe(input.jurisdictionInputs, "annualQualifyingRent") }
-      : { filingUnit: observe(input.filingUnit, paymentFields[state as keyof typeof paymentFields]) },
+    inputs:
+      state === "US-PA"
+        ? { jurisdictionInputs: observe(input.jurisdictionInputs, "annualQualifyingRent") }
+        : {
+            filingUnit: observe(
+              input.filingUnit,
+              state === "US-NM" ? "nmPitRcRent" : paymentFields[state as keyof typeof paymentFields],
+            ),
+          },
     record(tax: StateIncomeTax) {
       if (read) usedPayment.add(tax);
     },
@@ -85,6 +97,7 @@ type Result = Omit<HouseholdJurisdictionResult, "healthCost">;
 function blankValue({ value, average }: NamedBlank) {
   if (typeof value === "number") return average ? `State average of ${dollars(value)}` : dollars(value);
   if (value === "eligible") return "Age only, no disability";
+  if (value === "unsubsidized") return "No";
   return value ? "Yes" : "No";
 }
 
@@ -169,6 +182,20 @@ export function nameBlanks(
         add({ control: "maEligiblePropertyTax", text: "Property tax toward the senior credit", value: bill });
       break;
     case "US-KS":
+      if (
+        bill !== undefined &&
+        local?.annualPropertyBill !== undefined &&
+        local.ksHomestead?.eligibleGeneralPropertyTax === undefined &&
+        (credit("ks-homestead-deferred") ||
+          (!j.propertyReliefAlreadyIncluded && local.ksHomestead?.deductiblePropertyTaxPaid === undefined))
+      )
+        add({
+          control: "eligibleGeneralPropertyTax",
+          text: "General property tax before advances",
+          value:
+            j.ksHomestead?.eligibleGeneralPropertyTax ??
+            decimalSum(bill, j.propertyReliefAlreadyIncluded ? (j.ksHomestead?.refundAdvance ?? 0) : 0),
+        });
       if (
         bill !== undefined &&
         local?.annualPropertyBill !== undefined &&
@@ -258,6 +285,10 @@ export function nameBlanks(
       const eligible = priced.filingUnit.mdRtcEligible ?? u.adults.some(a => a.age - lookback >= age);
       if (u.mdRtcEligible === undefined)
         add({ control: "mdRtcEligible", text: "Senior or disability renter eligibility last year", value: eligible });
+      // Without the senior or disability route an award came through the
+      // family lease, where a subsidy would rule the credit out.
+      if (!owner && !eligible && submitted.housingSubsidyStatus === undefined && credit("md-renters-credit"))
+        add({ control: "subsidy", text: "Help with last year’s rent", value: "unsubsidized" });
       if (
         u.mdRtcIncome === undefined &&
         quantities.workers.status === "complete" &&
@@ -275,11 +306,33 @@ export function nameBlanks(
     case "US-MI":
       adult("miSpecialExemption", "Disability exemption", "Exemption", a => !a.legallyBlind);
       break;
-    case "US-PA":
+    case "US-PA": {
+      const claim = submitted.pa1000 ?? local?.pa1000;
+      const p = policy("pa-property-tax-rent-rebate");
+      if (
+        p &&
+        claim?.householdIncomeLine13 === undefined &&
+        (owner || claim?.landlordPaidTaxOrPilt !== false) &&
+        u.adults.some(a => a.age >= number(p, "ordinary-minimum-age", "years"))
+      ) {
+        // The rebate tests income even when the supplied wages and pensions
+        // alone put it out of reach. Use the selected return's benefit statements.
+        const filingUnit = priced.filingUnit;
+        const benefits = netBenefits({ filingUnit, data });
+        const included = 100 - number(p, "social-security-excluded-percent", "percent");
+        add({
+          control: "householdIncomeLine13",
+          text: "Household income for the rebate",
+          value: decimalSum(
+            ...filingUnit.adults.flatMap(a => [a.grossAnnualWages, a.annualQualifyingPension ?? 0]),
+            roundProduct(benefits.maximum, included) / 100,
+          ),
+        });
+      }
       if (
         !owner &&
         rent !== undefined &&
-        (submitted.pa1000 ?? local?.pa1000)?.qualifyingRentPaid === undefined &&
+        claim?.qualifyingRentPaid === undefined &&
         usedPayment.has(stateTaxes[0]) &&
         (quantities.rentBasis === "actual-qualifying-rent" || j.northeastLaunchClaims)
       )
@@ -289,6 +342,7 @@ export function nameBlanks(
           value: j.pa1000?.qualifyingRentPaid ?? rent,
         });
       break;
+    }
     case "US-RI": {
       const p = policy("ri-elderly-disabled-property");
       if (!p || u.riPropertyClaim === "ineligible") break;
@@ -329,6 +383,12 @@ export function nameBlanks(
       break;
     }
     case "US-NM": {
+      if (!owner && rent !== undefined && u.nmPitRcRent === undefined && usedPayment.has(stateTaxes[0]))
+        add({
+          control: "nmPitRcRent",
+          text: "Annual rent for the senior rebate",
+          value: priced.filingUnit.nmPitRcRent ?? rent,
+        });
       const rebate = credit("nm-county-low-income-property-rebate");
       if (u.nmRebateCounty === undefined && rebate)
         add({ control: "nmRebateCounty", text: "County property tax rebate", value: rebate, average: true });

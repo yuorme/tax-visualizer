@@ -245,6 +245,7 @@ const rareWording: Record<string, Partial<Wording>> = {
   njWorksheetH: { label: "Property tax that counts for the deduction (New Jersey)" },
   nmLotRent: { label: "Rent for the land under a mobile home (New Mexico)" },
   nmRebateCounty: { label: "Your county (New Mexico)" },
+  nmPitRcRent: { label: "Annual rent for the senior rebate (New Mexico)" },
   nyRealPropertyValue: { label: "Value of all the property you own (New York)" },
   nyResidenceMonths: { label: "Months in the same home (New York)" },
   ohRetirementIncome: { label: "Your pension that counts for the retirement credit (Ohio)" },
