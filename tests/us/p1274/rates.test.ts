@@ -48,7 +48,7 @@ test("#1274 uses the Michigan city returns until a wage percentage is entered", 
   assert.equal(blank.total, "1543.61");
   assert.equal(blank.field.entry, "");
   assert.equal(blank.field.entered, false);
-  assert.equal(blank.field.effective, "Estimated tax $22.58");
+  assert.equal(blank.field.effective, "Estimated annual tax $22.58");
   assert.equal(blank.charge.toFixed(2), "22.58");
   assert.equal(blank.field.resolved, null); // No percentage was used on gross wages.
   assert.doesNotMatch(blank.field.hint ?? "", /0\.246449/);
@@ -89,7 +89,7 @@ test("Detroit alone uses the filed amount, including the exemption", () => {
   const year = { ...data, jurisdictions: [{ ...mi, localIncome: { ...mi.localIncome, population } }] };
   const city = local(s, "city", year);
   assert.equal(city.field.entry, "");
-  assert.equal(city.field.effective, "Estimated tax $1,786.00");
+  assert.equal(city.field.effective, "Estimated annual tax $1,786.00");
   city.set("2.4");
   assert.equal(local(s, "city", year).charge, 1800);
 });
@@ -128,10 +128,10 @@ test("Hamilton County uses CT-40 while the Indiana city rate remains zero", () =
   // p608-in: ($70,000 − $3,000 rent − $1,000 exemption) × 1.1%.
   const county = local(s, "county");
   assert.equal(county.field.entry, "");
-  assert.equal(county.field.effective, "Estimated tax $726.00");
+  assert.equal(county.field.effective, "Estimated annual tax $726.00");
   assert.equal(local(s, "city").field.entry, "0");
   delete s.homeOverrides;
-  assert.equal(local(s, "county").field.effective, "Estimated tax $1,157.33");
+  assert.equal(local(s, "county").field.effective, "Estimated annual tax $1,157.33");
 });
 
 test("Missouri can still prefill the earnings rate when all gross wages count", () => {
@@ -157,7 +157,7 @@ for (const [home, kind] of [
     const blank = local(s, kind);
     assert.equal(blank.field.entry, "");
     const charge = blank.charge.toLocaleString("en-US", { style: "currency", currency: "USD" });
-    assert.equal(blank.field.effective, `Estimated tax ${charge}`);
+    assert.equal(blank.field.effective, `Estimated annual tax ${charge}`);
     blank.set("1");
     assert.equal(local(s, kind).field.entry, "1");
     assert.equal(local(s, kind).charge, 700);

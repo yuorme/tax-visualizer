@@ -25,10 +25,6 @@
 .us-topic-row [hidden] {
   display: none;
 }
-/* An empty local rate can show an estimated annual bill in dollars. */
-.us-topic-row input[id$="EffectivePercentOfGross"]:placeholder-shown + .per {
-  display: none;
-}
 .us-needed :is(.money, select) {
   border-color: var(--prov);
 }

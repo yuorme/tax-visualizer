@@ -7,7 +7,7 @@ import type { UsScenario } from "../../contracts/household.ts";
 import type { Evidence, Jurisdiction, ResolvedInput } from "../../contracts/values.ts";
 import { familyLimits } from "../../engine/household/blank-answers.ts";
 import { taxTypes, usd, whole, whyNone } from "../regions/chart.ts";
-import { assumedAnswer, labelOf, needOf, plain } from "../topics/cards.ts";
+import { assumedAnswer, labelOf, localOverride, needOf, plain } from "../topics/cards.ts";
 import type { HalfBenefits } from "../topics/editor.ts";
 import type { TopicEstimate } from "../topics/estimate.ts";
 import { evidenceText } from "../topics/evidence.ts";
@@ -458,13 +458,19 @@ export function showAssumed(
         ["cityEffectivePercentOfGross", "city-income", state === "US-WV" ? "City service fee" : "City income tax"],
       ] as const) {
         const amount = column.tax.lines.find(line => line.id === id)?.amount;
-        if (!amount) continue;
         const rate = column.inputs[key];
+        const override = localOverride(key, state) && rate.status === "inapplicable";
+        if (amount === undefined || (!amount && !override)) continue;
         const value = id === "sales" && rate.status === "available" ? `${quantity.format(rate.value)}%` : usd(amount);
         const control = `us-topic-${key}`;
         if (state !== scenario.home) answers.push({ id: "", label, value, where: "home" });
         else if (names.has(control) && scenario.homeOverrides?.[key] === undefined)
-          homeRates.push([control, `${label} ${value}`]);
+          homeRates.push([
+            control,
+            override
+              ? `${label} estimated at ${cents.format(amount)} · Override (% of gross pay)`
+              : `${label} ${value}`,
+          ]);
       }
     }
     for (const answer of answers) if (answer.where === "home") answer.label += " (home only)";

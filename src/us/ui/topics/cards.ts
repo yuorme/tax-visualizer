@@ -299,9 +299,16 @@ export function plainNames(text: string) {
     .replace(/\b([A-Z]{2})\b(?= |-[a-z])/g, code => (code === "DC" ? code : (stateCodes.get(code) ?? code)));
 }
 
+export function localOverride(id: string, home: UsScenario["home"]) {
+  if (id === "countyEffectivePercentOfGross") return home === "US-IN" || home === "US-IA";
+  return id === "cityEffectivePercentOfGross" && ["US-MI", "US-IA", "US-PA", "US-MO"].includes(home);
+}
+
 /** A question's label. `calculator` is the one that fields.ts gives it. */
 export function labelOf(id: string, calculator: string, joint: boolean, home: UsScenario["home"]) {
   const base = baseOf(id);
+  if (localOverride(id, home))
+    return `${id.startsWith("city") ? "City" : "County"} income tax override (% of gross pay)`;
   // The recipient comes from the question. Some ids also carry a statement number or no person number at all.
   const n = Number(/^(?:Earner|Dependent) (\d+)\b/.exec(calculator)?.[1] ?? personIn(id));
   if (isPensionKind(base)) {
@@ -337,6 +344,8 @@ export function labelOf(id: string, calculator: string, joint: boolean, home: Us
 export function tipOf(id: string, hint: string | undefined) {
   const base = baseOf(id);
   const known = ordinary[base]?.tip ?? rareWording[base]?.tip;
+  if (hint?.startsWith("Divide annual local tax") && !hint.includes("Basic benchmark"))
+    return "Leave blank to keep the estimate. Enter a percentage to replace it.";
   if (base === "premium" && hint) {
     const detail = plain(
       hint.replace("annual health premium field under Household → Advanced", "health premium box under Deductions"),

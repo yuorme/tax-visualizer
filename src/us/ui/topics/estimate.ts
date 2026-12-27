@@ -40,7 +40,7 @@ function displayInputs(
     inputs[key] = {
       status: "inapplicable",
       unit: "percent",
-      reason: line.amount === undefined ? "Unavailable" : `Estimated tax ${dollars.format(line.amount)}`,
+      reason: line.amount === undefined ? "Unavailable" : `Estimated annual tax ${dollars.format(line.amount)}`,
       evidence: line.amount === undefined ? rate.evidence : (line.evidence[0] ?? rate.evidence),
     };
   }
