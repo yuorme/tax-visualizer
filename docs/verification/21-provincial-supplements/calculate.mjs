@@ -332,14 +332,14 @@ export function newFixture() {
       const cash = oas[year].reduce((sum, monthly) => sum + mbQuarter(2, Math.max(0, income - 12 * Math.ceil(monthly / 4) * 4 - 47.99)), 0);
       cashCase(year, "MB", `nonpensioner-offset-${income}`, [old(income), { age: 50, birthMonth: 6 }], [cash, 0]);
     }
-    for (const [income, cash] of [[8930.40, 647.20], [9722.40, 73.20], [9722.41, 55.60], [9746.40, 55.60], [9746.41, 0]])
+    for (const [income, cash] of [[8930.40, 647.20], [9722.40, 73.20], [9722.41, 0], [9746.40, 0], [9746.41, 0]])
       cashCase(year, "MB", `junior-terminal-${income}`, [{ age: 60, birthMonth: 1, oth: income }], [cash]);
     const juniorText = fs.readFileSync(path.join(here, "sources/mbqc-phase2-junior-original-129-2008.txt"), "utf8");
     const coupleText = juniorText.slice(juniorText.indexOf("4(2) Where"));
     const coupleRows = [...coupleText.matchAll(/^\$\s*([\d,]+\.\d\d)\s*-\s*\$\s*([\d,]+\.\d\d)\s*\$\s*([\d,]+\.\d\d)/gm)]
       .map(row => row.slice(1).map(n => Number(n.replaceAll(",", ""))));
     for (const income of [14479.20, 14479.21, 16207.20, 16207.21, 16255.20, 16255.21]) {
-      const cash = coupleRows.find(([lo, hi]) => income >= lo && income <= hi)?.[2] ?? 0;
+      const cash = income > 16207.20 ? 0 : coupleRows.find(([lo, hi]) => income >= lo && income <= hi)?.[2] ?? 0;
       cashCase(year, "MB", `junior-couple-${income}`, [{ age: 60, birthMonth: 1, oth: income }, { age: 60, birthMonth: 1 }],
         [cash, cash], [cash * 2, 0]);
     }

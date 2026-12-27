@@ -198,12 +198,18 @@ export function seniorCashSupplementsOf(
             );
           });
           const income = Math.max(0, couple ? incomes.reduce((a, b) => a + b, 0) : incomes[0]);
+          const table = couple ? q.juniorCouple : q.juniorSingle;
+          // M.R. 64/90 s. 2 caps unrounded net income one cent below the first zero row.
+          // Allow only binary roundoff at equality, as in the GIS band comparison.
+          const ceiling = money(table[table.length - 1][0] - 0.01);
+          if (income - ceiling > Number.EPSILON * ceiling * 8) break;
+          const annual = tablePayment(table, income);
           people.forEach((x, i) => {
             if ((x.age ?? 0) >= q.minimumAge && (x.age ?? 0) < (fed.publicPensions?.params.minimumAge ?? Infinity)) {
               // M.R.64/90 ss.4(3),5(3): quarterly instalments start in the application quarter.
               // Without an application date, assume application in the first age-eligible quarter.
               const eligibleQuarters = [3, 6, 9, 12].filter(month => reached(x, q.minimumAge, month)).length;
-              amounts[i] = (tablePayment(couple ? q.juniorCouple : q.juniorSingle, income) * eligibleQuarters) / 4;
+              amounts[i] = (annual * eligibleQuarters) / 4;
             }
           });
         }

@@ -257,3 +257,23 @@ test("historical relief facts and rule edits invalidate pension search; Quebec l
   assert.deepEqual(compute(y, edited, h, cache), compute(y, edited, h));
   assert.equal(compute(y, edited, h, cache).breakdown.propertyRelief?.lines[0]?.entitled, 0);
 });
+
+test("2019 Halifax half-up floors reach the household total once in every band (#1066)", () => {
+  const y = years[0];
+  const ns = y.provinces.find(p => p.code === "NS");
+  assert.ok(ns);
+  // $35,000 × 1.196% = $418.60. Each scheduled maximum exceeds the bill less the floor.
+  for (const [income, award] of [
+    [20000, 308.6],
+    [24000, 178.6],
+    [27000, 148.6],
+    [30000, 118.6],
+    [33000, 88.6],
+  ]) {
+    const h = { ...input(), people: [{ ...blank(0), age: 45, birthMonth: 6, oth: income }], homeValue: 35000 };
+    const city = compute(y, ns, h);
+    const custom = compute(y, ns, { ...h, propertyTaxBills: { NS: 418.6 } });
+    assert.equal(city.breakdown.propertyRelief?.lines[0]?.entitled, award);
+    assert.ok(Math.abs(custom.total - city.total - award) < 1e-6);
+  }
+});
