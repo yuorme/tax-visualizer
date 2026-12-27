@@ -9,8 +9,12 @@ import { calculateStateSchedule } from "../../../src/us/engine/state/schedules/i
 import golden from "./golden.json" with { type: "json" };
 import standalone from "./standalone.json" with { type: "json" };
 
-const year = productionYear(2026);
-const data = { ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === "US-KS") };
+let year: ReturnType<typeof productionYear>;
+let data: ReturnType<typeof productionYear>;
+test.beforeEach(() => {
+  year = productionYear(2026);
+  data = { ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === "US-KS") };
+});
 
 interface Owner {
   wages?: number;

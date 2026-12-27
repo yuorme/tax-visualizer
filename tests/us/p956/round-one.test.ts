@@ -36,19 +36,21 @@ function publicationFor(year: UsYearData, check = checkJurisdiction): typeof che
   };
 }
 
-const ctx = context();
-// Exercise worksheet rejection before sign-off, then check the live review pin separately.
-const pending = {
-  ...ctx,
-  launch: controlProfiles(),
-  previous: readTable("triage", "control"),
-  checkPublication: publicationFor(ctx.data),
-};
+// Engine proxies wrap nested program parameters, so the year must remain writable.
+const live = context();
+const control = { launch: controlProfiles(), previous: readTable("triage", "control") };
+let ctx: ReturnType<typeof context>;
+let pending: typeof ctx & { checkPublication: typeof checkJurisdiction };
+test.beforeEach(() => {
+  ctx = structuredClone(live);
+  // Exercise worksheet rejection before sign-off, then check the live review pin separately.
+  pending = { ...ctx, ...structuredClone(control), checkPublication: publicationFor(ctx.data) };
+});
 
 test.before(() => {
-  const year = { ...ctx.data, jurisdictions: ctx.data.jurisdictions.slice(0, 2) };
+  const year = { ...live.data, jurisdictions: live.data.jurisdictions.slice(0, 2) };
   const [neighbour, home] = year.jurisdictions.map(j => j.jurisdiction);
-  const launch = structuredClone(pending.launch);
+  const launch = structuredClone(control.launch);
   let calls = 0;
   const check = publicationFor(year, (_data, _launch, jurisdiction) => ({
     jurisdiction,
