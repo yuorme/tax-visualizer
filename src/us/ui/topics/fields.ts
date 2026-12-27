@@ -103,8 +103,10 @@ const separateRelief: Partial<Record<UsScenario["home"], string>> = {
 
 // Only these refunds can be included in the entered amount instead of calculated
 // on the return. The Home tests compare gross and net bills for every program.
-function reliefHint(home: UsScenario["home"], payment: string) {
-  const assessor = "On the bill only means the assessor’s reductions are included. ";
+function reliefHint(home: UsScenario["home"], payment: string, choice?: string) {
+  const assessor =
+    "On the bill only means the assessor’s reductions are included. " +
+    (choice ? `Select ${choice} for that bill before separate payments. ` : "");
   if (home === "US-NJ")
     return `${assessor}We calculate the separately paid ${payment}. Choose Yes if you already took that off too and enter the amount included. Choose No for a bill before reductions. The senior estimate keeps earlier claims with either answer.`;
   if (["US-MN", "US-NM", "US-WY"].includes(home))
@@ -1911,7 +1913,7 @@ export function fieldsFor(
             ? "Your saved bill is before assessor credits. We assume $0 in additional credits. Enter the Net Property Tax from your December bill. "
             : "") +
             (separate
-              ? reliefHint(s.home, separate)
+              ? reliefHint(s.home, separate, home?.assumedAnswers.find(a => a.control === "relief")?.reliefChoice)
               : "Choose Yes if your bill already includes the assessor’s exemptions and credits. Choose No for a bill before those reductions.") +
             (s.home === "US-CT"
               ? " Use the final bill after all local relief, including the Circuit Breaker, freezes and personal exemptions or abatements."

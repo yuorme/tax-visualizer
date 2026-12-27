@@ -329,6 +329,41 @@ export function visitorColumn(
       return claim.person;
     });
   }
+  if (
+    state === "US-MN" &&
+    s.tenure === "owner" &&
+    !home?.mnHomesteadRefundReceived &&
+    data.housingCredits.status === "available" &&
+    q.workers.status === "complete"
+  ) {
+    // Current M1PR lines 8 and 9 use the same senior amount and dependent
+    // table as M1RENT. Keep the parcel income unless it would invent eligibility.
+    const rules = data.housingCredits.programs;
+    const refund = rules.find(p => p.program === "mn-homestead-refund-v2");
+    const p = rules.find(p => p.program === "mn-renter-income-copay-v2")?.params;
+    const table = p?.["dependent-subtractions"];
+    if (refund && p && Array.isArray(table)) {
+      const count = filingUnit.dependents.filter(
+        d => d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible,
+      ).length;
+      const dependent = number({ value: table[Math.min(count, table.length - 1)] }, "value", "USD/year");
+      const income =
+        Math.round(
+          decimalSum(
+            totalIncomeWages(q.workers.value),
+            ...adults.flatMap(a => [
+              a.annualQualifyingPension ?? 0,
+              a.socialSecurityBenefits?.gross ?? 0,
+              a.railroadEquivalentBenefits?.gross ?? 0,
+            ]),
+          ),
+        ) -
+        number(p, "senior-subtraction", "USD/year") -
+        dependent;
+      if (income >= number(refund.params, "income-maximum-exclusive", "USD/year"))
+        inputs.visitorPropertyIncome = income;
+    }
+  }
   visitorCare(filingUnit, data, home?.cityEffectivePercentOfGross !== undefined, paths, answers);
   if (
     state === "US-NJ" &&
@@ -412,7 +447,6 @@ export function answerVisitorGaps(
   q: SharedHouseholdQuantities,
   answers: AssumedAnswer[],
   data: JurisdictionData,
-  estimateBill = true,
 ) {
   const { jurisdiction: state, inputs: j } = result;
   if (result.incomeTax.status !== "incomplete") return;
@@ -1115,8 +1149,6 @@ export function answerVisitorGaps(
         break;
       case "njPropertyPayments": {
         const known = Math.max(u.njTaxableRecovery ?? 0, j.njEmbeddedRelief ?? 0);
-        // Give a senior's existing PAS-1 example the first chance to settle a known advance.
-        if (known && !estimateBill) break;
         unit("njPropertyPayments", known, "New Jersey prior property payments (USD)", dollars(known));
         break;
       }

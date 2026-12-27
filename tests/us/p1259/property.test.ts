@@ -115,3 +115,64 @@ test("entered local facts override inferred assessments and payments", () => {
   ne.homeOverrides.nePtcQualifiedPaid = 0;
   assert.equal(price(ne).total, "14099.25");
 });
+
+test("MN qualifying line 13 and the first excluded dollar, explicit history wins", () => {
+  for (const [wages, refund] of [
+    [147789, 2422],
+    [147790, 0],
+  ]) {
+    const s = owner("MN", 4000, wages);
+    s.filingUnit.adults[0].annualHealthPremium = 0;
+    assert.ok(s.homeOverrides);
+    const expected = price(s).total;
+    s.homeOverrides.propertyReliefAlreadyIncluded = false;
+    assert.equal(price(s).total, expected);
+    s.homeOverrides.propertyReliefAlreadyIncluded = true;
+    const before = Number(price(s).total);
+    assert.equal(expected, (before - refund).toFixed(2));
+    s.homeOverrides.propertyReliefAlreadyIncluded = false;
+    s.homeOverrides.mnHomesteadRefundReceived = { priorYearHouseholdIncome: 45000 };
+    assert.equal(price(s).total, (before - 2422).toFixed(2));
+  }
+});
+
+test("the result names the relief option for a bill before separate payments", () => {
+  for (const [code, age, included] of [
+    ["KS", 70, true],
+    ["NJ", 70, true],
+    ["WV", 70, true],
+    ["NE", 70, true],
+    ["MN", 70, false],
+    ["WY", 35, false],
+    ["NM", 35, false],
+    ["NJ", 35, false],
+  ] as const) {
+    const s = owner(code, 4000, 40000, age);
+    const result = price(s);
+    const relief = result.answer("relief");
+    assert.ok(relief && s.homeOverrides);
+    assert.equal(
+      assumedAnswer(relief, s.home, false, s.home).value,
+      `On the bill only (select ${included ? "Yes" : "No"} before separate payments)`,
+    );
+    s.homeOverrides.propertyReliefAlreadyIncluded = included;
+    assert.equal(price(s).total, result.total, code);
+  }
+});
+
+test("NJ does not assume lower prior income when confirming the example", () => {
+  for (const [wages, cash] of [
+    [210000, 3112.5],
+    [510000, 0],
+  ]) {
+    const s = owner("NJ", 9000, wages);
+    const r = price(s);
+    assert.ok(r.answer("njPropertyPayments")?.effective.startsWith(`$${cash.toLocaleString("en-US")} total`));
+    assert.equal(r.answer("njWorksheetH")?.effective, "$9,000");
+    delete s.homeOverrides;
+    assert.equal(price(s).total, r.total);
+    s.filingUnit.njPropertyPayments = cash;
+    s.filingUnit.njWorksheetH = 9000;
+    assert.equal(price(s).total, r.total);
+  }
+});

@@ -22,6 +22,7 @@ import {
   southCentralRetirement,
 } from "../state/base/regions/sc/retirement.ts";
 import { westPensionType } from "../state/base/regions/w/retirement.ts";
+import { njBillHistory } from "../state/credits/regions/ne/new-jersey.ts";
 import { contribution, decimal, housingAward } from "../state/credits/regions/sa/maryland-housing.ts";
 import { ptapAssessments } from "../state/credits/regions/w/ptap.ts";
 import { dcIncomeBounds } from "../state/dc/income.ts";
@@ -463,7 +464,11 @@ export function resolveSeniorProperty(
     // actual levy. Show it before M1PR and price the same claim on either path.
     const separateRefund =
       program.program === "mn-homestead-refund-v2" &&
-      (scale || gross !== undefined || inputs.mnHomesteadRefundReceived || inputs.mnPriorYearPropertyTaxRefund);
+      (scale ||
+        gross !== undefined ||
+        inputs.visitorPropertyIncome !== undefined ||
+        inputs.mnHomesteadRefundReceived ||
+        inputs.mnPriorYearPropertyTaxRefund);
     if (separateRefund) credit = 0;
     if ((scale || gross !== undefined) && data.jurisdiction === "US-NY") credit = Math.min(credit, portion(1));
     if (scale && ne) {
@@ -485,11 +490,14 @@ export function resolveSeniorProperty(
     return {
       ...inputs,
       propertyReliefAlreadyIncluded: !separateRefund,
+      ...(personal && residence.njClaims && { njHistory: njBillHistory(data, scenario.filingUnit, value) }),
       seniorLaunchParcel: true,
       ...(gross !== undefined && { exampleBillCredit: credit }),
       ...(separateRefund &&
         !inputs.mnHomesteadRefundReceived && {
-          mnHomesteadRefundReceived: { priorYearHouseholdIncome: bills.minnesota.priorIncome },
+          mnHomesteadRefundReceived: {
+            priorYearHouseholdIncome: inputs.visitorPropertyIncome ?? bills.minnesota.priorIncome,
+          },
         }),
       ...(scale &&
         ne &&

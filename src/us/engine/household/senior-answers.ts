@@ -27,6 +27,7 @@ export interface AssumedAnswer {
   label: string;
   effective: string;
   note: string;
+  reliefChoice?: "Yes" | "No";
 }
 
 export function disclosure(control: string, label: string, effective: string, topic: string): AssumedAnswer {

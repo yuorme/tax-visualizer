@@ -62,7 +62,9 @@ export function billDefaults(
   const workingRefund = !senior && rules.some(({ program }) => programs[program]?.flag === "working-age-refund");
   const m1pr = state === "US-MN" && (home?.mnHomesteadRefundReceived || parcel);
   if (m1pr && !home?.mnHomesteadRefundReceived && !home?.propertyReliefAlreadyIncluded)
-    inputs.mnHomesteadRefundReceived = { priorYearHouseholdIncome: bills.minnesota.priorIncome };
+    inputs.mnHomesteadRefundReceived = {
+      priorYearHouseholdIncome: inputs.visitorPropertyIncome ?? bills.minnesota.priorIncome,
+    };
   if (home?.propertyReliefAlreadyIncluded === undefined && ((workingRefund && !home?.njEmbeddedRelief) || m1pr)) {
     inputs.propertyReliefAlreadyIncluded = false;
     // The separate payment answers the embedded-amount question too.

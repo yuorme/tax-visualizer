@@ -93,9 +93,11 @@ test("all states, working and senior, round the displayed amounts as Home does",
         s.household.homeValue = value.value;
         assert.equal(price(s).total.toFixed(2), base.total.toFixed(2), label);
         enterBill(s, Math.round(base.bill));
-        assert.ok(Math.abs(price(s).total - base.total) <= 5, `${label} both`);
+        // Home accepts whole dollars. Rounding the displayed levy by up to
+        // 50 cents must leave less than a dollar of annual tax difference.
+        assert.ok(Math.abs(price(s).total - base.total) < 1, `${label} both`);
         delete s.household.homeValue;
-        assert.ok(Math.abs(price(s).total - base.total) <= 5, `${label} bill`);
+        assert.ok(Math.abs(price(s).total - base.total) < 1, `${label} bill`);
         delete s.homeOverrides;
         s.tenure = "renter";
         const tenant = price(s);

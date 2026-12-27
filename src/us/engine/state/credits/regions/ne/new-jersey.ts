@@ -35,13 +35,13 @@ export function njBillHistory(
   data: JurisdictionData,
   u: FilingUnit,
   levy: number,
-  exampleBill: JurisdictionInputs["annualOwnerTax"],
+  exampleBill?: JurisdictionInputs["annualOwnerTax"],
 ) {
   const set = data.housingCredits;
   const rule = set.status === "available" && set.programs.find(p => p.id === "nj-senior-property-programs");
   if (!rule) throw new CoverageError("nj-senior-property-programs", "Missing NJ Freeze parameters");
   const facts = njExample();
-  const confirmed = exampleBill.status === "available" && Math.round(exampleBill.value) === levy;
+  const confirmed = !exampleBill || (exampleBill.status === "available" && Math.round(exampleBill.value) === levy);
   const currentLimit = number(rule.params, "senior-freeze-income-2025", "USD/year");
   if (!confirmed) {
     const { taxableValue, mills } = facts.levies[0];
@@ -49,15 +49,17 @@ export function njBillHistory(
     facts.tax2024 = scale(facts.tax2024);
     facts.tax2025 = scale(facts.tax2025);
     facts.baseTax = scale(facts.baseTax);
-    const income = decimalSum(
-      ...u.adults.flatMap(a => [
-        a.grossAnnualWages,
-        a.njGrossPension ??
-          Math.max(a.annualQualifyingPension ?? 0, typeof a.njTaxablePension === "number" ? a.njTaxablePension : 0),
-        a.socialSecurityBenefits?.gross ?? 0,
-        a.railroadEquivalentBenefits?.gross ?? 0,
-      ]),
-    );
+  }
+  const income = decimalSum(
+    ...u.adults.flatMap(a => [
+      a.grossAnnualWages,
+      a.njGrossPension ??
+        Math.max(a.annualQualifyingPension ?? 0, typeof a.njTaxablePension === "number" ? a.njTaxablePension : 0),
+      a.socialSecurityBenefits?.gross ?? 0,
+      a.railroadEquivalentBenefits?.gross ?? 0,
+    ]),
+  );
+  if (!confirmed || income > number(rule.params, "senior-freeze-income-2024", "USD/year")) {
     facts.income2024 = Math.max(facts.income2024, income);
     facts.income2025 = Math.max(facts.income2025, income);
   }
@@ -165,7 +167,12 @@ export function njPriorPayments(input: CreditInput, portion: "anchor" | "senior"
   if (!rule || !anchor) throw new CoverageError("nj-senior-property-programs", "Missing NJ payment parameters");
   const history = owner ? j.njHistory : undefined;
   const example = { ...(history?.facts ?? njExample()), priorDisability: u.adults.some(a => a.njPriorDisability) };
-  if (history && !history.confirmed) {
+  if (
+    history &&
+    (!history.confirmed ||
+      example.income2024 > number(rule.params, "senior-freeze-income-2024", "USD/year") ||
+      input.base.adjustedGrossIncome > number(anchor.params, "owner-full-income-through", "USD/year"))
+  ) {
     example.gross2024 = Math.max(example.gross2024, input.base.adjustedGrossIncome);
     example.gross2025 = Math.max(example.gross2025, input.base.adjustedGrossIncome);
     example.ownerCreditClaimed = priorElection(input, example, rule.params, anchor.params);
@@ -177,6 +184,15 @@ export function njPriorPayments(input: CreditInput, portion: "anchor" | "senior"
   // A visitor can report an embedded amount without replacing the prior
   // claims. Settle it against ANCHOR and then Stay, leaving Freeze intact.
   const embedded = owner && j.visitorDefaults && j.propertyReliefAlreadyIncluded ? (j.njEmbeddedRelief ?? 0) : 0;
+  // A known embedded payment outweighs a smaller historical estimate.
+  // Do not invent a repayment or suggest a combined amount below that floor.
+  if (history && embedded > decimalSum(award.anchor, award.freeze, award.stay)) {
+    return {
+      amount: portion === "anchor" ? embedded : 0,
+      ...(portion === "anchor" && { advanceAlreadyReceived: embedded }),
+      assumption: "Reported relief already received on the bill. No additional payment assumed.",
+    };
+  }
   const money = (v: number) => `$${v.toLocaleString("en-US", { maximumFractionDigits: 2 })}`;
   const summary = history
     ? `2024 tax ${money(example.tax2024)}, 2025 tax ${money(example.tax2025)}, base ${money(example.baseTax)}. Prior PAS income ${money(example.income2025)}, NJ gross ${money(example.gross2025)}. Estimated current Freeze ceiling ${money(history.currentLimit)}.`

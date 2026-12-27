@@ -224,31 +224,31 @@ export function withUsualAnswers(
 ): Result {
   const answers = [...sharedAnswers];
   const entered = scenario.home === data.jurisdiction ? scenario.homeOverrides : undefined;
-  // Explicit bills keep their original claim history. Only fall back to the
-  // example if the ordinary visitor answers cannot produce a total.
-  if (visitorQuantities && estimateBill && entered?.propertyReliefAlreadyIncluded !== undefined) {
+  // A relief choice describes the bill. Keep the same independent claim
+  // history when the owner confirms it, even if a no-history trial would
+  // yield a complete return. Keep the direct path for unrelated programs.
+  if (
+    visitorQuantities &&
+    estimateBill &&
+    entered?.propertyReliefAlreadyIncluded !== undefined &&
+    !["US-KS", "US-MA", "US-MI", "US-NE", "US-NH", "US-NJ", "US-VT", "US-WV"].includes(data.jurisdiction)
+  ) {
     const direct = withUsualAnswers(scenario, data, price, visitorQuantities, sharedAnswers, median, false);
     if (direct.tax.status === "complete") return direct;
   }
-  // A zero general tax or a resolved pension can settle KS before the
-  // homestead trial. Keep the same senior bill in either case.
+  // A zero general tax settles the claim before the usual homestead trial.
+  // Classify pensions before choosing a home, exactly as for an entered type.
   let usedHome = false;
-  let beforePensionHome: VisitorScenario | undefined;
-  let unresolvedIncome: Result | undefined;
   if (
     visitorQuantities &&
     data.jurisdiction === "US-KS" &&
     scenario.tenure === "owner" &&
     !scenario.seniorResidence &&
     propertyBill(scenario, data.jurisdiction) === undefined &&
-    (entered?.ksHomestead?.eligibleGeneralPropertyTax === 0 ||
-      scenario.filingUnit.adults.some(
-        a => a.annualQualifyingPension && !a.ksPension && a.ksExemptPension === undefined,
-      ))
+    entered?.ksHomestead?.eligibleGeneralPropertyTax === 0
   ) {
     const example = seniorEstimate(scenario, data.jurisdiction, median);
     if (example) {
-      if (entered?.ksHomestead?.eligibleGeneralPropertyTax !== 0) beforePensionHome = scenario;
       scenario = example;
       usedHome = true;
     }
@@ -299,32 +299,17 @@ export function withUsualAnswers(
       // A missing federal wage split can block every state, even one that
       // already has a usable property bill. Reprice it before trying a parcel.
       const incomeGap = gaps.some(g => g.path === "disabilityLine1h" || g.path === "disabilityPayrollExempt");
-      if (incomeGap && beforePensionHome) unresolvedIncome ??= result;
       const estimate = !incomeGap && !usedHome && ownerEstimate(scenario, data, visitorQuantities, result, median);
       if (estimate) {
         scenario = estimate;
         usedHome = true;
       } else {
-        const next = answerVisitorGaps(scenario, result, visitorQuantities, answers, data, estimateBill);
+        const next = answerVisitorGaps(scenario, result, visitorQuantities, answers, data);
         if (!next) break;
         scenario = next;
       }
     }
     result = price(scenario);
-  }
-  if (beforePensionHome && unresolvedIncome && result.tax.status === "complete") {
-    // Entering the assumed Kansas pension type can bypass the senior parcel.
-    // With the type now supplied this replay cannot preselect it again.
-    const explicit = withUsualAnswers(
-      { ...beforePensionHome, filingUnit: scenario.filingUnit },
-      data,
-      price,
-      visitorQuantities,
-      sharedAnswers,
-      median,
-      estimateBill,
-    );
-    if (explicit.tax.netYearlyTax !== result.tax.netYearlyTax) return unresolvedIncome;
   }
   const parcel = result.inputs.seniorLaunchParcel;
   if (visitorQuantities) {
@@ -357,6 +342,12 @@ export function withUsualAnswers(
       result.inputs.propertyReliefAlreadyIncluded = false;
       if (entered.annualPropertyBill !== undefined)
         result.inputs.annualOwnerTax = { ...result.inputs.annualOwnerTax, value: entered.annualPropertyBill };
+    }
+    const relief = answers.find(a => a.control === "relief" && a.effective === "On the bill only");
+    if (relief) {
+      const choice = result.inputs.propertyReliefAlreadyIncluded ? "Yes" : "No";
+      relief.reliefChoice = choice;
+      relief.note = `On the bill only assumed. Select ${choice} under Home for the same bill before separate payments.`;
     }
     const claims = seniorAnswers(scenario, data, result, visitorQuantities);
     if (

@@ -437,12 +437,17 @@ const homeOnly: Record<string, string> = {
 
 /** An answer that a total takes for granted, in the page's words. `where` says what has to change before it has a box. */
 export function assumedAnswer(
-  { control, label, effective }: { control: string; label: string; effective: string },
+  {
+    control,
+    label,
+    effective,
+    reliefChoice,
+  }: { control: string; label: string; effective: string; reliefChoice?: "Yes" | "No" },
   state: UsScenario["home"],
   joint: boolean,
   home: UsScenario["home"],
 ): { label: string; value: string; where?: "home" | "nowhere" } {
-  const value = plainValue(effective);
+  const value = reliefChoice ? `${effective} (select ${reliefChoice} before separate payments)` : plainValue(effective);
   if (control) return { label: labelOf(control, label, joint, home), value };
   const homeBox = homeOnly[label.replace(/ in a comparison$/, "")];
   if (homeBox) return { label: labelOf(homeBox, label, joint, home), value, where: "home" };
