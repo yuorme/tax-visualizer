@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { productionYear } from "../../../scripts/us/test-fixtures/production-year.ts";
 import type { UsScenario } from "../../../src/us/contracts/household.ts";
 import type { FederalElection } from "../../../src/us/contracts/stages.ts";
 import type { Jurisdiction } from "../../../src/us/contracts/values.ts";
-import { loadYear } from "../../../src/us/data/load.ts";
 import {
   calculateFederal,
   calculateFederalProvisional,
@@ -14,7 +14,12 @@ import { candidate, complete, near, scenario } from "../p5/helpers.ts";
 import golden from "./golden.json" with { type: "json" };
 
 // Publication 915 "Repayments More Than Gross Benefits" (#790). Expected values are hand-computed in p790.md.
-const data = loadYear(2026);
+let data: ReturnType<typeof productionYear>;
+
+test.beforeEach(() => {
+  data = productionYear(2026);
+});
+
 type Statement = NonNullable<UsScenario["filingUnit"]["adults"][number]["socialSecurityBenefits"]>;
 type Claim = UsScenario["filingUnit"]["excessBenefitRepayment"];
 

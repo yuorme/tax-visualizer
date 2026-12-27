@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
-import { loadYear } from "../src/data/load.ts";
+import { createYearFixture } from "../scripts/test-fixtures/year.ts";
 import { blank, type Household, household, type Person } from "../src/engine/index.ts";
+
+const yearForCase = createYearFixture();
 
 const defaults: Omit<Household, "people"> = {
   active: 0,
@@ -19,7 +21,7 @@ const defaults: Omit<Household, "people"> = {
 };
 
 test("Quebec benefits use line 275 after the worker deduction", () => {
-  const y = loadYear(2026);
+  const y = yearForCase(2026);
   const p = y.provinces.find(p => p.code === "QC");
   assert.ok(p);
   const h = household(y, p, { ...defaults, people: [blank(55_000)] });
@@ -48,7 +50,7 @@ const credit = (h: ReturnType<typeof household>, name: string) => h.credits.find
 // See docs/verification/103-qc-provincial-net-income.md for the equations and coverage map.
 for (const c of fixture.cases) {
   test(`Quebec provincial income golden: ${c.id}`, () => {
-    const y = loadYear(c.year);
+    const y = yearForCase(c.year);
     const p = y.provinces.find(p => p.code === "QC");
     assert.ok(p);
     const h = household(y, p, {
@@ -74,7 +76,7 @@ for (const c of fixture.cases) {
 
 for (const year of [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]) {
   test(`${year}: a provincial-only worker deduction cannot change federal benefits or work income`, () => {
-    const y = loadYear(year);
+    const y = yearForCase(year);
     const p = y.provinces.find(p => p.code === "QC");
     assert.ok(p?.quebec);
     for (const income of [10_000, 20_000, 55_000]) {
@@ -109,7 +111,7 @@ for (const year of [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]) {
 }
 
 test("federal childcare changes federal benefits but leaves every Quebec income-tested program on line 275", () => {
-  const y = loadYear(2026);
+  const y = yearForCase(2026);
   const p = y.provinces.find(p => p.code === "QC");
   assert.ok(p);
   // Both a work-premium phase-out and the Family Allowance/solidarity phase-outs must resist a federal claim.
@@ -135,7 +137,7 @@ test("federal childcare changes federal benefits but leaves every Quebec income-
 });
 
 test("a second adult who is not a spouse does not enter Quebec family benefit income", () => {
-  const y = loadYear(2026);
+  const y = yearForCase(2026);
   const p = y.provinces.find(p => p.code === "QC");
   assert.ok(p);
   const first = { ...defaults, adults: 2, spouse: false, people: [blank(20_000), blank(0)] };
