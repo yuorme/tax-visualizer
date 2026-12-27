@@ -1644,9 +1644,9 @@
         "levy": 500
       },
       "expect": {
-        "halifax-low-income-property-exemption": "incomplete"
+        "halifax-low-income-property-exemption": 260
       },
-      "calc": "2019 table floor230 versus reconstructed AO10 floor240 leaves270 versus260; 2020 band has matching250 floor and does not conflict."
+      "calc": "AO10 half-up (#1066): min(800 × 0.8, 500 − 240) = 260."
     },
     {
       "id": "2019-yt-unknown-payment",
@@ -1686,6 +1686,306 @@
         "nwt-yellowknife-senior-property-relief": 0
       },
       "calc": "Explicit ineligible co-owner defeats the estimated sole-owner route."
+    },
+    {
+      "id": "2019-halifax-2019-band-1-below",
+      "province": "NS",
+      "input": {
+        "income": 20000,
+        "levy": 108
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 0
+      },
+      "calc": "AO10 (#1066): min(800, max(0, 108 - 110)) = 0."
+    },
+    {
+      "id": "2019-halifax-2019-band-1-at",
+      "province": "NS",
+      "input": {
+        "income": 20000,
+        "levy": 110
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 0
+      },
+      "calc": "AO10 (#1066): min(800, max(0, 110 - 110)) = 0."
+    },
+    {
+      "id": "2019-halifax-2019-band-1-above",
+      "province": "NS",
+      "input": {
+        "income": 20000,
+        "levy": 112
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 2
+      },
+      "calc": "AO10 (#1066): min(800, max(0, 112 - 110)) = 2."
+    },
+    {
+      "id": "2019-halifax-2019-band-1-binding",
+      "province": "NS",
+      "input": {
+        "income": 20000,
+        "levy": 908
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 798
+      },
+      "calc": "AO10 (#1066): min(800, max(0, 908 - 110)) = 798."
+    },
+    {
+      "id": "2019-halifax-2019-band-1-capped",
+      "province": "NS",
+      "input": {
+        "income": 20000,
+        "levy": 912
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 800
+      },
+      "calc": "AO10 (#1066): min(800, max(0, 912 - 110)) = 800."
+    },
+    {
+      "id": "2019-halifax-2019-band-2-below",
+      "province": "NS",
+      "input": {
+        "income": 24000,
+        "levy": 238
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 0
+      },
+      "calc": "AO10 (#1066): min(640, max(0, 238 - 240)) = 0."
+    },
+    {
+      "id": "2019-halifax-2019-band-2-at",
+      "province": "NS",
+      "input": {
+        "income": 24000,
+        "levy": 240
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 0
+      },
+      "calc": "AO10 (#1066): min(640, max(0, 240 - 240)) = 0."
+    },
+    {
+      "id": "2019-halifax-2019-band-2-above",
+      "province": "NS",
+      "input": {
+        "income": 24000,
+        "levy": 242
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 2
+      },
+      "calc": "AO10 (#1066): min(640, max(0, 242 - 240)) = 2."
+    },
+    {
+      "id": "2019-halifax-2019-band-2-binding",
+      "province": "NS",
+      "input": {
+        "income": 24000,
+        "levy": 878
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 638
+      },
+      "calc": "AO10 (#1066): min(640, max(0, 878 - 240)) = 638."
+    },
+    {
+      "id": "2019-halifax-2019-band-2-capped",
+      "province": "NS",
+      "input": {
+        "income": 24000,
+        "levy": 882
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 640
+      },
+      "calc": "AO10 (#1066): min(640, max(0, 882 - 240)) = 640."
+    },
+    {
+      "id": "2019-halifax-2019-band-3-below",
+      "province": "NS",
+      "input": {
+        "income": 27000,
+        "levy": 268
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 0
+      },
+      "calc": "AO10 (#1066): min(480, max(0, 268 - 270)) = 0."
+    },
+    {
+      "id": "2019-halifax-2019-band-3-at",
+      "province": "NS",
+      "input": {
+        "income": 27000,
+        "levy": 270
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 0
+      },
+      "calc": "AO10 (#1066): min(480, max(0, 270 - 270)) = 0."
+    },
+    {
+      "id": "2019-halifax-2019-band-3-above",
+      "province": "NS",
+      "input": {
+        "income": 27000,
+        "levy": 272
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 2
+      },
+      "calc": "AO10 (#1066): min(480, max(0, 272 - 270)) = 2."
+    },
+    {
+      "id": "2019-halifax-2019-band-3-binding",
+      "province": "NS",
+      "input": {
+        "income": 27000,
+        "levy": 748
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 478
+      },
+      "calc": "AO10 (#1066): min(480, max(0, 748 - 270)) = 478."
+    },
+    {
+      "id": "2019-halifax-2019-band-3-capped",
+      "province": "NS",
+      "input": {
+        "income": 27000,
+        "levy": 752
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 480
+      },
+      "calc": "AO10 (#1066): min(480, max(0, 752 - 270)) = 480."
+    },
+    {
+      "id": "2019-halifax-2019-band-4-below",
+      "province": "NS",
+      "input": {
+        "income": 30000,
+        "levy": 298
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 0
+      },
+      "calc": "AO10 (#1066): min(320, max(0, 298 - 300)) = 0."
+    },
+    {
+      "id": "2019-halifax-2019-band-4-at",
+      "province": "NS",
+      "input": {
+        "income": 30000,
+        "levy": 300
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 0
+      },
+      "calc": "AO10 (#1066): min(320, max(0, 300 - 300)) = 0."
+    },
+    {
+      "id": "2019-halifax-2019-band-4-above",
+      "province": "NS",
+      "input": {
+        "income": 30000,
+        "levy": 302
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 2
+      },
+      "calc": "AO10 (#1066): min(320, max(0, 302 - 300)) = 2."
+    },
+    {
+      "id": "2019-halifax-2019-band-4-binding",
+      "province": "NS",
+      "input": {
+        "income": 30000,
+        "levy": 618
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 318
+      },
+      "calc": "AO10 (#1066): min(320, max(0, 618 - 300)) = 318."
+    },
+    {
+      "id": "2019-halifax-2019-band-4-capped",
+      "province": "NS",
+      "input": {
+        "income": 30000,
+        "levy": 622
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 320
+      },
+      "calc": "AO10 (#1066): min(320, max(0, 622 - 300)) = 320."
+    },
+    {
+      "id": "2019-halifax-2019-band-5-below",
+      "province": "NS",
+      "input": {
+        "income": 33000,
+        "levy": 328
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 0
+      },
+      "calc": "AO10 (#1066): min(160, max(0, 328 - 330)) = 0."
+    },
+    {
+      "id": "2019-halifax-2019-band-5-at",
+      "province": "NS",
+      "input": {
+        "income": 33000,
+        "levy": 330
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 0
+      },
+      "calc": "AO10 (#1066): min(160, max(0, 330 - 330)) = 0."
+    },
+    {
+      "id": "2019-halifax-2019-band-5-above",
+      "province": "NS",
+      "input": {
+        "income": 33000,
+        "levy": 332
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 2
+      },
+      "calc": "AO10 (#1066): min(160, max(0, 332 - 330)) = 2."
+    },
+    {
+      "id": "2019-halifax-2019-band-5-binding",
+      "province": "NS",
+      "input": {
+        "income": 33000,
+        "levy": 488
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 158
+      },
+      "calc": "AO10 (#1066): min(160, max(0, 488 - 330)) = 158."
+    },
+    {
+      "id": "2019-halifax-2019-band-5-capped",
+      "province": "NS",
+      "input": {
+        "income": 33000,
+        "levy": 492
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 160
+      },
+      "calc": "AO10 (#1066): min(160, max(0, 492 - 330)) = 160."
     }
   ]
 }

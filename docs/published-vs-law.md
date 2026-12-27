@@ -373,9 +373,28 @@ Table T also misprinted band 5's lower bound as `$40,001` instead of `$44,001`, 
 Band 5 where `$570` vs `$470`). Assuming half-up rounding in 2019/20, `$24,000` income on a `$300` bill gives
 $60 relief under AO10 versus `$70` under the guide (**+$10**).
 
-**Engine and status.** The engine stores both `orderFloor` (AO10) and `tableFloor` (guide), uses AO10's
-remaining-tax formula, and marks low-bill households where the two floors disagree as `incomplete` with both
-awards reported. [#1066][i1066] tracks the unresolved awards. Documented in
+**2019/20 verification, December 27, 2026.** The [March 31, 2026 consolidation][hfx-order-url]
+records approval on April 27, 2010. The [May 3, 2022 council package][hfx-council-url]
+shows the [amendments](verification/2022/sources/310-ns-halifax-amendment-2022.txt) to income
+and maximum calculations. Section 6.1 remained unchanged. It says “shall not reduce the tax payable”
+and “1% of the median point” rounded “to the nearest $10”. Section 4.2(c) specifies “equal increments”.
+The [May 2, 2019 guide](verification/2019/sources/310-ns-halifax-guide-2019.txt), p. 5, instead prints
+“Minimum Tax Payable (deducted from rebate)” and “$110 $230 $260 $290 $320”.
+
+Equal $3,000 intervals above $22,000 give 1% midpoints of $235, $265, $295 and $325, all ties.
+Taking the guide's whole-dollar lower endpoints literally adds half a cent to each result.
+For example, ($22,001 + $25,000) / 200 = $235.005, which rounds to $240. AO10 specifies neither
+a tie direction nor that extra dollar. I found no corrected 2019/20 table or worked low-bill award
+in the municipal guides or council materials. The four calculated amounts remain estimated.
+**Owner ruling, December 27, 2026 ([#1066][i1066]).** Round ties up for 2019/20.
+Use the resulting floors for both the 2019 exemption and the preceding award in the 2020
+senior rebate. The model now credits resolved low-bill awards. At $300 less $60 the
+2020 rebate is $120, versus $115 under Table T, assuming confirmed January eligibility.
+The [band calculations and before/after comparison](verification/1066-halifax.md)
+show why the four derived floors remain estimates.
+
+**2026/27 status.** The engine still compares the guide and AO10 for that year and reports
+both awards when they differ and marks the result incomplete. See
 [municipal-follow-up.md][hfx-note], [22-property-tax-relief.md][ca-22], and [310-history/NS.md][ns-310]
 ([#22][i22], [#225][i225], [#310][i310], [PR #229][pr229], [PR #234][pr234], [PR #326][pr326], [PR #339][pr339]).
 
@@ -589,6 +608,35 @@ the official estimator. Documented in [21-provincial-supplements.md][ca-21] and
 The [Grants and Contributions Policy][nu-pol] (Schedule A-11, p. 23) prints ages 60–84 for the
 Allowance. The engine uses the federal Allowance range of 60–64 ([territories.md][nu-terr]).
 
+### Nunavut, 2019–2026 — Senior Citizen Supplementary Benefit amount
+
+**Ruling, 2026-12-27 ([#1063][i1063]).**
+[Nunavut Gazette Part II, March 31, 2015, p. 27](verification/2026/sources/1063-nu-gazette.txt)
+changes the amount “by substituting "$200"”. [Section 1][nu-reg] prescribes “$200 a month”.
+The [program page][nu-web] (read December 27, 2026) says “a monthly payment of $300.00” and
+the [2023–24 report][nu-rep] says “The SCSB has increased to $300/month”.
+The [history research][nu-196] dates the reported increase to 2021 without establishing its first month.
+
+The owner chose the amount actually paid. Keep $200 in 2019–20 and $300 in 2022–26.
+That is $1,200 more per full-year recipient in 2022–26 than the regulation provides.
+Leave 2021 uncovered because the first $300 payment month could not be verified.
+See the [Gazette, amendments and calculations](verification/1063-nu-rate.md).
+
+### Manitoba, 2019–2026 — 55 PLUS junior component terminal band
+
+**Ruling, 2026-12-27 ([#1062][i1062]).** Both tables in [M.R. 129/2008, s. 3][mb-55-129]
+([registered August 15, published August 23, 2008](https://web2.gov.mb.ca/laws/regs/annual/2008/129.pdf))
+begin “Where the eligibility criteria of section 2 are met”. The [consolidation][mb-55-reg]
+([M.R. 64/90](https://web2.gov.mb.ca/laws/regs/current/064-90.php?lang=en), checked 2026-12-27)
+retains that condition in both subsections. Section 2(1)(c)–(d) requires “$9,722.40 or less”
+or “$16,207.20 or less” respectively. The last printed rows cannot confer eligibility.
+
+The [program page](https://www.gov.mb.ca/fs/eia/55plus.html) instead offers partial benefits
+“up to $9,746.40” and “up to $16,255.20” ([November 5, 2026 extract][mb-55-web]).
+For 2019–2026 the page here formerly followed those limits. It now applies section 2 first.
+See the [independent calculations](verification/1062-mb-junior.md), superseding the boundary
+choice in [the original note][mb-p2] and [historical handoff][mb-196].
+
 ## Ambiguities in the law
 
 ### New Mexico, 2026 — PIT-RC line 4 and employee health premiums
@@ -619,25 +667,6 @@ on line 14 and $176.69 in estimated county relief on line 18c.
 **Status** — The project has not yet asked the New Mexico Taxation and Revenue Department (TRD)
 for a ruling. [#914](https://github.com/yuorme/tax-visualizer/issues/914) records the investigation.
 
-### Manitoba, 2019–2026 — 55 PLUS junior component terminal band
-
-Manitoba's 55 PLUS regulation conflicts with itself: its 2008 amendment extended the section 4 payment tables by
-one income band without raising the eligibility ceiling in section 2(1).
-
-**The conflicting official sources.**
-- [Current regulation, s. 2(1)][mb-55-reg] caps junior-component eligibility at **$9,722.40** (single) and
-  **$16,207.20** (couple).
-- [M.R. 129/2008][mb-55-129] replaced section 4's payment tables so the last paid band runs through **$9,746.40**
-  (single) and **$16,255.20** (couple), without amending section 2(1). The active
-  [Manitoba government 55 PLUS page][mb-55-web] also states the higher `$9,746.40` / `$16,255.20` ceilings.
-
-**Household impact.** Inside the disputed final band (`$9,722.41–$9,746.40` single; `$16,207.21–$16,255.20`
-couple), section 4 implies payments of **$55.60/year** (single) or **$52/year per eligible adult**
-(**$104/year** for a two-senior couple), whereas strict section 2(1) pays `$0`.
-
-**Engine and status.** The model uses section 4. Actual adjudication is unconfirmed ([#1062][i1062]).
-See [evidence-mb-phase2.md][mb-p2] and [196-history/MB.md][mb-196].
-
 ## Template for future entries
 
 - **Jurisdiction and tax year** — name the program, form and line in the heading.
@@ -661,10 +690,6 @@ These comparisons need additional evidence before they can be classified as conf
   paid person would leave $0 after benefits. The [statutory count][mn-care-law] gives a $6,000 ceiling
   and a $600 credit ($3,000 × 20%). The $0 result tests a hypothetical restriction ([#692][i692],
   [PR #709][pr709]).
-- **Nunavut, 2025–2026 — Senior Citizen Supplementary Benefit.** The [2015 Amount of Benefit
-  Regulations][nu-reg] say $200 per month. The [program][nu-web] and [official report][nu-rep] describe
-  $300 with GIS or Allowance, a difference of $1,200 a year per eligible adult. The [model][nu-196]
-  uses the administered rate. The authorizing change remains unlocated ([#1063][i1063]).
 - **Arkansas, 2026 — Form AR1000ES cliff at $100,000** ([p414-south-central.md][ok-note], [p6b.md][us-p6b]):
   the estimated-tax voucher produces `$3,621.73` at `$99,999` and drops to `$3,618` at `$100,000`; verify against
   the final 2026 Form AR1000F booklet when published.
@@ -800,6 +825,8 @@ recorded before the December 20, 2026 statute-over-worksheets policy. Documented
 [ab-est]: verification/21-provincial-supplements/sources/territories-phase2-ab-estimator-cases.txt
 [ab-p2]: verification/21-provincial-supplements/evidence-territories-phase2.md
 [ca-21]: verification/21-provincial-supplements.md
+[hfx-order-url]: https://cdn.halifax.ca/sites/default/files/documents/city-hall/legislation-by-laws/AO-10.pdf
+[hfx-council-url]: https://cdn.halifax.ca/sites/default/files/documents/city-hall/regional-council/220503rc1512.pdf
 [hfx-ao10]: verification/22-property-tax-relief/sources/atlantic-ns-halifax-ao10.txt
 [hfx-guide26]: verification/22-property-tax-relief/sources/gap-municipal-halifax-guide-2026.txt
 [hfx-note]: verification/22-property-tax-relief/municipal-follow-up.md
