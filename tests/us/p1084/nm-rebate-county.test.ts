@@ -1,14 +1,14 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { productionYear } from "../../../scripts/us/test-fixtures/production-year.ts";
 import { defaultUsScenario } from "../../../src/ui/country/us-scenario.ts";
 import { changeHome, type UsScenario } from "../../../src/us/contracts/household.ts";
-import { loadYear } from "../../../src/us/data/load.ts";
 import { loadProfiles } from "../../../src/us/publication/load.ts";
 import { type TopicEstimate, topicEstimate } from "../../../src/us/ui/topics/estimate.ts";
 import { applyTopicPending, fieldsFor } from "../../../src/us/ui/topics/fields.ts";
 import { viewSchema } from "../../../src/us/ui/topics/view.ts";
 
-const data = loadYear(2026);
+const data = productionYear(2026);
 const profiles = loadProfiles(2026).profiles;
 const eitcIds = ["single-eitc", "hoh-eitc-two-children", "mfj-eitc-two-children"] as const;
 

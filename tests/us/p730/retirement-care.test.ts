@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { globSync, readFileSync } from "node:fs";
 import test from "node:test";
+import { productionYear } from "../../../scripts/us/test-fixtures/production-year.ts";
 import { readUsDraft, usScenarioHash } from "../../../src/ui/country/us-scenario.ts";
 import { changeHome, parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
-import { loadYear } from "../../../src/us/data/load.ts";
 import { calculateFederal } from "../../../src/us/engine/federal/index.ts";
 import { calculateWageBases } from "../../../src/us/engine/federal/wages.ts";
 import {
@@ -24,7 +24,7 @@ import { applySocialSecurity, applyTopicPending, FieldError, fieldsFor } from ".
 import { topicNames, viewSchema } from "../../../src/us/ui/topics/view.ts";
 import { linkedDraft, wageHash, wholeDollarScenario } from "../../../src/us/ui/wages/draft.ts";
 
-const data = loadYear(2026);
+const data = productionYear(2026);
 const federalLimits = federalTopicLimits(data.federal);
 const advanced = viewSchema.parse({ advanced: [...topicNames] });
 

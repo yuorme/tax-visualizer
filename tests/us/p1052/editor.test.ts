@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { productionYear } from "../../../scripts/us/test-fixtures/production-year.ts";
 import { parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
-import { loadYear } from "../../../src/us/data/load.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
 import { profileScenario, resultFindings } from "../../../src/us/publication/check.ts";
@@ -17,7 +17,7 @@ import { viewSchema } from "../../../src/us/ui/topics/view.ts";
 import { input as creditInput } from "../p6c-sc/helpers.ts";
 import preview from "../p736/states/ME/evidence.json" with { type: "json" };
 
-const data = loadYear(2026);
+const data = productionYear(2026);
 const { profiles } = loadProfiles(2026);
 
 function example(id = "hoh-child-care", tenure: UsScenario["tenure"] = "owner", home: UsScenario["home"] = "US-ME") {

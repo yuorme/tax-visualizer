@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { z } from "zod";
+import { productionYear } from "../../../scripts/us/test-fixtures/production-year.ts";
 import {
   filingUnitSchema,
   parseScenario,
@@ -8,7 +9,6 @@ import {
   scenarioSchema,
   type UsScenario,
 } from "../../../src/us/contracts/household.ts";
-import { loadYear } from "../../../src/us/data/load.ts";
 import {
   newPersonId,
   personGroup,
@@ -680,7 +680,7 @@ test("whoever stays keeps every fact that the form doesn't show, also through a 
 
 // ---- Totals ----
 
-const data = loadYear(2026);
+const data = productionYear(2026);
 function home(s: UsScenario) {
   const { home: estimate } = topicEstimate({ scenario: s }, data);
   assert.equal(estimate.status, "available");

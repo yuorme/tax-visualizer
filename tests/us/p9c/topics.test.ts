@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { productionYear } from "../../../scripts/us/test-fixtures/production-year.ts";
 import { readUsDraft, usScenarioHash } from "../../../src/ui/country/us-scenario.ts";
 import { changeHome, parseScenario } from "../../../src/us/contracts/household.ts";
-import { loadYear } from "../../../src/us/data/load.ts";
 import { profileScenario } from "../../../src/us/publication/check.ts";
 import { loadProfiles } from "../../../src/us/publication/load.ts";
 import { type TopicEstimate, topicEstimate } from "../../../src/us/ui/topics/estimate.ts";
@@ -10,7 +10,7 @@ import { fieldsFor } from "../../../src/us/ui/topics/fields.ts";
 import { viewSchema } from "../../../src/us/ui/topics/view.ts";
 import fixtures from "../p8b/households.json" with { type: "json" };
 
-const data = loadYear(2026);
+const data = productionYear(2026);
 const advanced = viewSchema.parse({ advanced: ["Household", "Home", "Driving", "Retirement"] });
 function complete(column: TopicEstimate["home"]) {
   assert.equal(column.status, "available");
