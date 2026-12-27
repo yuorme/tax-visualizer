@@ -177,7 +177,7 @@ export function njPriorPayments(input: CreditInput, portion: "anchor" | "senior"
   // A visitor can report an embedded amount without replacing the prior
   // claims. Settle it against ANCHOR and then Stay, leaving Freeze intact.
   const embedded = owner && j.visitorDefaults && j.propertyReliefAlreadyIncluded ? (j.njEmbeddedRelief ?? 0) : 0;
-  const money = (v: number) => `${v.toLocaleString("en-US", { maximumFractionDigits: 2 })}`;
+  const money = (v: number) => `$${v.toLocaleString("en-US", { maximumFractionDigits: 2 })}`;
   const summary = history
     ? `2024 tax ${money(example.tax2024)}, 2025 tax ${money(example.tax2025)}, base ${money(example.baseTax)}. Prior PAS income ${money(example.income2025)}, NJ gross ${money(example.gross2025)}. Estimated current Freeze ceiling ${money(history.currentLimit)}.`
     : owner
@@ -188,6 +188,6 @@ export function njPriorPayments(input: CreditInput, portion: "anchor" | "senior"
     ...(advance && { advanceAlreadyReceived: advance }),
     amount: portion === "anchor" ? award.anchor : decimalSum(award.freeze, award.stay),
     evidence: [rule.evidence, anchor.evidence],
-    assumption: `${summary} ANCHOR ${money(award.anchor)}, Senior Freeze ${money(award.freeze)}, Stay NJ ${money(award.stay)} (#794).`,
+    assumption: `${summary} ANCHOR ${money(award.anchor)}, Senior Freeze ${money(award.freeze)}, Stay NJ ${money(award.stay)}`,
   };
 }
