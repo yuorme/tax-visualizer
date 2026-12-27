@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { productionYear } from "../../../scripts/us/test-fixtures/production-year.ts";
 import { parseScenario } from "../../../src/us/contracts/household.ts";
-import { loadYear } from "../../../src/us/data/load.ts";
 import { calculateWageBases } from "../../../src/us/engine/federal/wages.ts";
 import { calculateEmployeePayroll } from "../../../src/us/engine/payroll/index.ts";
 import golden from "./golden.json" with { type: "json" };
 
-const { federal, jurisdictions } = loadYear(2026);
+const { federal, jurisdictions } = productionYear(2026);
 const hawaii = jurisdictions.find(j => j.jurisdiction === "US-HI");
 assert.ok(hawaii);
 

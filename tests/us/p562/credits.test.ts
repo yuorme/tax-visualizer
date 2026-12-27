@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { productionYear } from "../../../scripts/us/test-fixtures/production-year.ts";
 import type { UsScenario } from "../../../src/us/contracts/household.ts";
-import { loadYear } from "../../../src/us/data/load.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { child, complete, scenario } from "../p5/helpers.ts";
 import golden from "./golden.json" with { type: "json" };
 
-const year = loadYear(2026);
+const year = productionYear(2026);
 
 function student(supported: boolean) {
   return child("student", {

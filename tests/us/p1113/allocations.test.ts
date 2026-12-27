@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { productionYear } from "../../../scripts/us/test-fixtures/production-year.ts";
 import { changeHome, type UsScenario } from "../../../src/us/contracts/household.ts";
-import { loadYear } from "../../../src/us/data/load.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { child, complete, scenario } from "../p5/helpers.ts";
 
-const data = loadYear(2026);
+const data = productionYear(2026);
 function maine(s: UsScenario) {
   const jurisdictions = data.jurisdictions.filter(j => j.jurisdiction === s.home || j.jurisdiction === "US-ME");
   const row = calculateHousehold(s, { ...data, jurisdictions }).results.find(r => r.jurisdiction === "US-ME");

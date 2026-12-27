@@ -1,13 +1,13 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { productionYear } from "../../../scripts/us/test-fixtures/production-year.ts";
 import { parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
-import { loadYear } from "../../../src/us/data/load.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { profileScenario } from "../../../src/us/publication/check.ts";
 import { loadProfiles } from "../../../src/us/publication/load.ts";
 import golden from "./golden.json" with { type: "json" };
 
-const year = loadYear(2026);
+const year = productionYear(2026);
 const data = { ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === "US-OR") };
 const profiles = loadProfiles(2026).profiles;
 function household(tenure: UsScenario["tenure"], name = "mfj-two-children") {

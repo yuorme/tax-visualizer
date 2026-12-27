@@ -1,13 +1,13 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { loadYear } from "../../../src/us/data/load.ts";
+import { productionYear } from "../../../scripts/us/test-fixtures/production-year.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { calculateStateCredits } from "../../../src/us/engine/state/credits/index.ts";
 import { calculateStateSchedule } from "../../../src/us/engine/state/schedules/index.ts";
 import { child, complete, scenario } from "../p5/helpers.ts";
 import golden from "./round1-golden.json" with { type: "json" };
 
-const year = loadYear(2026);
+const year = productionYear(2026);
 
 function newJerseyOwner() {
   const s = scenario([26800]);

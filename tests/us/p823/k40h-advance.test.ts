@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { productionYear } from "../../../scripts/us/test-fixtures/production-year.ts";
 import { changeHome } from "../../../src/us/contracts/household.ts";
 import type { Covered } from "../../../src/us/contracts/values.ts";
-import { loadYear } from "../../../src/us/data/load.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
 import type { KansasClaim } from "../../../src/us/engine/state/ks/homestead.ts";
@@ -15,7 +15,7 @@ import golden from "./k40h-advance-golden.json" with { type: "json" };
 import settlements from "./settlements.json" with { type: "json" };
 import transitions from "./transitions.json" with { type: "json" };
 
-const year = loadYear(2026);
+const year = productionYear(2026);
 const ksData = { ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === "US-KS") };
 const launch = loadProfiles(2026);
 const calculateCredits = createStateCreditCalculator({ federalData: year.federal });

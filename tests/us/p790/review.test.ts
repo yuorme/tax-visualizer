@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { productionYear } from "../../../scripts/us/test-fixtures/production-year.ts";
 import { parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
 import type { FederalElection, StateBaseInput } from "../../../src/us/contracts/stages.ts";
 import type { Jurisdiction } from "../../../src/us/contracts/values.ts";
-import { loadYear } from "../../../src/us/data/load.ts";
 import {
   calculateFederal,
   calculateFederalProvisional,
@@ -17,7 +17,7 @@ import { candidate, child, complete, near, scenario } from "../p5/helpers.ts";
 import final from "./final.json" with { type: "json" };
 import g from "./review.json" with { type: "json" };
 
-const data = loadYear(2026);
+const data = productionYear(2026);
 const saved = (s: UsScenario) => parseScenario(JSON.parse(JSON.stringify(s)));
 function renter(home: Jurisdiction = "US-TX", wages = 120000) {
   const s = scenario([wages]);

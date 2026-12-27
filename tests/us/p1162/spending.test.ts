@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { productionYear } from "../../../scripts/us/test-fixtures/production-year.ts";
 import { parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
-import { loadYear } from "../../../src/us/data/load.ts";
 import { calculateHousehold, type HouseholdJurisdictionResult } from "../../../src/us/engine/household.ts";
 import { profileScenario } from "../../../src/us/publication/check.ts";
 import { loadProfiles } from "../../../src/us/publication/load.ts";
@@ -10,7 +10,7 @@ import { viewSchema } from "../../../src/us/ui/topics/view.ts";
 import { complete, scenario } from "../p5/helpers.ts";
 import golden from "./golden.json" with { type: "json" };
 
-const year = loadYear(2026);
+const year = productionYear(2026);
 const home = "US-NJ";
 const columns = (...states: UsScenario["home"][]) => ({
   ...year,

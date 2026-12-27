@@ -1,15 +1,15 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { productionYear } from "../../../scripts/us/test-fixtures/production-year.ts";
 import { parseScenario } from "../../../src/us/contracts/household.ts";
 import { type KansasClaim, ksClaimSchema } from "../../../src/us/contracts/kansas.ts";
-import { loadYear } from "../../../src/us/data/load.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
 import { calculateStateSchedule } from "../../../src/us/engine/state/schedules/index.ts";
 import golden from "./golden.json" with { type: "json" };
 import standalone from "./standalone.json" with { type: "json" };
 
-const year = loadYear(2026);
+const year = productionYear(2026);
 const data = { ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === "US-KS") };
 
 interface Owner {
