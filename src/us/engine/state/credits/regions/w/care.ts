@@ -77,7 +77,7 @@ function januaryAges(unit: FilingUnit, person: CarePerson) {
 
 function oregon({ input, federalData }: CreditEnvironment, params: Fields) {
   const unit = input.filingUnit;
-  const care = unit.dependentCare;
+  let care = unit.dependentCare;
   const excluded = (care ?? unit.paScheduleDC)?.excludedDependentCareBenefits ?? 0;
   const months = care?.deemedEarningsMonths ?? [];
   const student = months.some(m => m.reason === "student") || unit.adults.some(a => a.careFullTimeStudent);
@@ -89,14 +89,28 @@ function oregon({ input, federalData }: CreditEnvironment, params: Fields) {
   // Oregon recomputes the earnings limit below, excluding student supplements.
   const lines = careWorksheet(input, federalData, ["careNetExpenses"]);
   if (!lines.careNetExpenses && !excluded) return 0;
+  const visitor = input.federalCareSource === "household" ? input.jurisdictionInputs.visitorDefaults : undefined;
+  const child = unit.dependents.length === 1 ? unit.dependents[0] : undefined;
+  if (visitor && excluded && care && !care.persons.length && child?.relationship === "child") {
+    if (!visitor.has("orOnlyChild")) careGap("orOnlyChild", "Identify the recipient of excluded care benefits.");
+    const age = Math.max(0, child.age - Number(!child.januaryFirstBirthday));
+    care = { ...care, persons: [{ personId: child.id, ageAtCare: age, orAgeOnJanuary1: age, netExpenses: 0 }] };
+  }
   if (!care?.persons.length || !federalData)
     careGap("or-working-family-dependent-care", "Identify the qualifying people and expenses for Schedule OR-WFHDC.");
   const rule = program(federalData, "incomeTax", "us-federal-child-dependent-care-credit-v1", unit.filingStatus);
   const persons = care.persons.filter(
     person => section21Expenses({ ...unit, dependentCare: { ...care, persons: [person] } }, rule.params).length > 0,
   );
-  if (!persons.length || (excluded && persons.length !== care.persons.length))
-    careGap("or-working-family-dependent-care", "Identify the people whose care the excluded benefits paid for.");
+  if (
+    (!persons.length || (excluded && persons.length !== care.persons.length)) &&
+    !visitor?.has("orCareReimbursements")
+  )
+    careGap(
+      visitor ? "orCareReimbursements" : "or-working-family-dependent-care",
+      "Identify the people whose care the excluded benefits paid for.",
+    );
+  if (!persons.length) return 0;
   const halfYear = number(rule.params, "ordinary-half-year-months", "months");
   const members = new Set([...unit.adults.map(a => a.id), ...persons.map(p => p.personId)]);
   for (const dependent of unit.dependents) {
@@ -106,6 +120,14 @@ function oregon({ input, federalData }: CreditEnvironment, params: Fields) {
       continue;
     }
     const record = care.persons.find(p => p.personId === dependent.id);
+    // Schedule OR-WFHDC line 14 says at least half the year. The federal
+    // qualifying-person test above separately requires more than half.
+    if (visitor?.has("orWfhdcHouseholdMember")) {
+      const resident = record?.residenceTestMet ?? (dependent.age === 0 || dependent.monthsInHome >= halfYear);
+      if (resident && section24Dependent(dependent) && dependent.relationship !== "foster-child")
+        members.add(dependent.id);
+      continue;
+    }
     if (record?.residenceTestMet === undefined && dependent.age > 0 && dependent.monthsInHome === halfYear)
       careGap("orWfhdcHouseholdMember", "Confirm Oregon household membership for a dependent present for six months.");
     if (!(record?.residenceTestMet ?? (dependent.age === 0 || dependent.monthsInHome > halfYear))) continue;
@@ -163,7 +185,7 @@ function oregon({ input, federalData }: CreditEnvironment, params: Fields) {
   });
   if (basis > 0 && other > 0 && overlap && care.orCareAlsoClaimedAsMedical !== false)
     careGap(
-      "or-working-family-dependent-care",
+      visitor ? "orCareAlsoClaimedAsMedical" : "or-working-family-dependent-care",
       "Confirm whether care was also claimed as an Oregon medical deduction; overlapping expenses need the OR-17 worksheet.",
     );
   return roundProduct(basis, rate);

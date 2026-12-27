@@ -120,6 +120,8 @@ export const plainsCareCredits: CreditRegistry = {
         const leastPerChild = reserved - (certified.length - 1) * top;
         if (confirmed === possible && leastPerChild >= perChild) return { amount: maximum };
       }
+      if (input.federalCareSource === "household" && input.jurisdictionInputs.visitorDefaults?.has(id))
+        return { amount: maximum };
       const missing = [
         missingEnrollment && "qualifying enrollment",
         missingParent && "parent or legal guardian status",

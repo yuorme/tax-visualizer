@@ -667,7 +667,12 @@ function calculateBar(
 
 const resolveQuantities = createHouseholdDefaultsResolver(calculateWageBases);
 
-function prepareHousehold(raw: ExampleScenario, data: UsYearData, options: HouseholdOptions) {
+// Fixed-cell returns re-enter calculateHousehold with this same data object.
+// Keep the home defaults, but only the requested column needs election prices.
+const replayColumn = Symbol("sales table replay column");
+type ReplayYear = UsYearData & { [replayColumn]?: JurisdictionData };
+
+function prepareHousehold(raw: ExampleScenario, data: ReplayYear, options: HouseholdOptions) {
   let scenario: ExampleScenario = parseScenario(raw);
   if (raw[ohioPublicationFacts]) scenario[ohioPublicationFacts] = raw[ohioPublicationFacts];
   const sharedAnswers = visitorBenefits(
@@ -737,21 +742,22 @@ export function calculateHousehold(
   data: UsYearData,
   options: HouseholdOptions = {},
 ): HouseholdResult {
+  const only = (data as ReplayYear)[replayColumn];
   const prepared = prepareHousehold(raw, data, options);
   const { scenario, quantities, sharedAnswers, actual, ksClaim } = prepared;
   // Shared visitor answers (benefits and NJ recoveries) can change the
   // spending band before any state is priced. Keep a clean copy for replay.
-  const submitted =
+  const replay =
     sharedAnswers.length && options.typicalSeniorHomes?.length && !options.requireExplicitAnswers
-      ? prepareHousehold(raw, data, { ...options, requireExplicitAnswers: true })
-      : prepared;
+      ? { ...parseScenario(raw), [ohioPublicationFacts]: raw[ohioPublicationFacts] }
+      : undefined;
   const healthCost = health(quantities.workers);
   const median = data.jurisdictions.find(j => j.jurisdiction === scenario.home)?.housing.medianOwnerValue;
   return {
     year: data.year,
     home: scenario.home,
     quantities,
-    results: data.jurisdictions.map(column => {
+    results: (only ? [only] : data.jurisdictions).map(column => {
       const price = (variant: VisitorScenario, shared = quantities) =>
         calculateBar(
           variant,
@@ -764,7 +770,15 @@ export function calculateHousehold(
       const published = options.typicalSeniorHomes?.includes(column.jurisdiction);
       const result = options.requireExplicitAnswers
         ? price(scenario)
-        : withUsualAnswers(scenario, column, price, published ? quantities : undefined, sharedAnswers, median);
+        : withUsualAnswers(
+            scenario,
+            column,
+            data.federal,
+            price,
+            published ? quantities : undefined,
+            sharedAnswers,
+            median,
+          );
       if (!published || options.requireExplicitAnswers) return { ...result, healthCost };
       // A filed replay must start before visitorColumn, billDefaults and property trials.
       // Resolve the original inputs only for callers that request them. The chart
@@ -775,7 +789,16 @@ export function calculateHousehold(
         healthCost,
         display: estimateDetails(result.inputs),
         get inputs() {
-          original ??= price(submitted.scenario, submitted.quantities).inputs;
+          if (original) return original;
+          // A missing benefit split can require multiple IRS spending cells.
+          const submitted = replay
+            ? prepareHousehold(
+                replay,
+                { ...data, [replayColumn]: column },
+                { ...options, requireExplicitAnswers: true },
+              )
+            : prepared;
+          original = price(submitted.scenario, submitted.quantities).inputs;
           return original;
         },
       };

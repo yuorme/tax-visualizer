@@ -7,7 +7,7 @@ import {
 } from "../../contracts/household.ts";
 import type { SharedHouseholdQuantities } from "../../contracts/stages.ts";
 import type { Datum, Jurisdiction } from "../../contracts/values.ts";
-import type { JurisdictionData } from "../../data/schema.ts";
+import type { FederalData, JurisdictionData } from "../../data/schema.ts";
 import { type OwnerScenario, ordinaryOwnerBill } from "../../data/senior-residences.ts";
 import { billDefaults, displayBill, seniorEstimate, seniorScale } from "../defaults/property.ts";
 import { resolveJurisdictionInputs } from "../defaults/resolve.ts";
@@ -94,7 +94,7 @@ const questions = [
     if (!wv) return false;
     const age = number(wv.params, "senior-age", "years");
     // Positive SCTC-A tax establishes enrollment, but can't tell us which earner qualifies.
-    // Leave Schedule M open unless another answer or age already accounts for the payment.
+    // Let the visitor fallback identify a claimant only if Schedule M still needs one.
     if (
       s.home === "US-WV" &&
       s.tenure === "owner" &&
@@ -216,6 +216,7 @@ function homeAnswer(scenario: UsScenario, result: Result): AssumedAnswer {
 export function withUsualAnswers(
   scenario: VisitorScenario,
   data: JurisdictionData,
+  federal: FederalData,
   price: (s: OwnerScenario) => Result,
   visitorQuantities?: SharedHouseholdQuantities,
   sharedAnswers: readonly AssumedAnswer[] = [],
@@ -227,12 +228,14 @@ export function withUsualAnswers(
   // Explicit bills keep their original claim history. Only fall back to the
   // example if the ordinary visitor answers cannot produce a total.
   if (visitorQuantities && estimateBill && entered?.propertyReliefAlreadyIncluded !== undefined) {
-    const direct = withUsualAnswers(scenario, data, price, visitorQuantities, sharedAnswers, median, false);
+    const direct = withUsualAnswers(scenario, data, federal, price, visitorQuantities, sharedAnswers, median, false);
     if (direct.tax.status === "complete") return direct;
   }
   // A zero general tax or a resolved pension can settle KS before the
   // homestead trial. Keep the same senior bill in either case.
   let usedHome = false;
+  let beforePensionHome: VisitorScenario | undefined;
+  let unresolvedIncome: Result | undefined;
   if (
     visitorQuantities &&
     data.jurisdiction === "US-KS" &&
@@ -246,6 +249,7 @@ export function withUsualAnswers(
   ) {
     const example = seniorEstimate(scenario, data.jurisdiction, median);
     if (example) {
+      if (entered?.ksHomestead?.eligibleGeneralPropertyTax !== 0) beforePensionHome = scenario;
       scenario = example;
       usedHome = true;
     }
@@ -293,17 +297,36 @@ export function withUsualAnswers(
     }
     if (answers.length === before) {
       if (!visitorQuantities) break;
-      const estimate = !usedHome && ownerEstimate(scenario, data, visitorQuantities, result, median);
+      // A missing federal wage split can block every state, even one that
+      // already has a usable property bill. Reprice it before trying a parcel.
+      const incomeGap = gaps.some(g => g.path === "disabilityLine1h" || g.path === "disabilityPayrollExempt");
+      if (incomeGap && beforePensionHome) unresolvedIncome ??= result;
+      const estimate = !incomeGap && !usedHome && ownerEstimate(scenario, data, visitorQuantities, result, median);
       if (estimate) {
         scenario = estimate;
         usedHome = true;
       } else {
-        const next = answerVisitorGaps(scenario, result, visitorQuantities, answers, data);
+        const next = answerVisitorGaps(scenario, result, visitorQuantities, answers, data, estimateBill, federal);
         if (!next) break;
         scenario = next;
       }
     }
     result = price(scenario);
+  }
+  if (beforePensionHome && unresolvedIncome && result.tax.status === "complete") {
+    // Entering the assumed Kansas pension type can bypass the senior parcel.
+    // With the type now supplied this replay cannot preselect it again.
+    const explicit = withUsualAnswers(
+      { ...beforePensionHome, filingUnit: scenario.filingUnit },
+      data,
+      federal,
+      price,
+      visitorQuantities,
+      sharedAnswers,
+      median,
+      estimateBill,
+    );
+    if (explicit.tax.netYearlyTax !== result.tax.netYearlyTax) return unresolvedIncome;
   }
   const parcel = result.inputs.seniorLaunchParcel;
   if (visitorQuantities) {
@@ -340,6 +363,7 @@ export function withUsualAnswers(
     const claims = seniorAnswers(scenario, data, result, visitorQuantities);
     if (
       (usedHome || parcel) &&
+      !result.inputs.visitorDefaults?.has("riEligibleTax") &&
       result.inputs.annualOwnerTax.status === "available" &&
       result.inputs.annualOwnerTax.origin === "Default"
     ) {

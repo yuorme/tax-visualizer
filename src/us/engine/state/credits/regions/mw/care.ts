@@ -28,7 +28,7 @@ function careResidence(child: Dependent, halfYear: number, attested?: boolean) {
 }
 
 /** Count roster children absent from the named payments. A birthday or disability can make the upper count larger. */
-function unlistedCarePeople(unit: FilingUnit, params: Fields) {
+export function unlistedCarePeople(unit: FilingUnit, params: Fields, assumeBirthday = false) {
   const age = number(params, "qualifying-child-age-exclusive", "years");
   const half = number(params, "ordinary-half-year-months", "months");
   const unlisted = unit.dependents.filter(
@@ -40,7 +40,7 @@ function unlistedCarePeople(unit: FilingUnit, params: Fields) {
   const possible = unlisted.filter(d => d.age <= age || d.permanentlyDisabled);
   const known = possible.filter(
     d =>
-      d.age < age &&
+      (d.age < age || (assumeBirthday && d.age === age && !d.januaryFirstBirthday)) &&
       careResidence(d, half) === true &&
       d.relationship !== "other" &&
       (d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible || d.eitcQualifyingChild),
@@ -418,7 +418,10 @@ export const careCredits: CreditRegistry = {
         return { lower: Math.min(limit, bounds.lower), upper: Math.min(limit, bounds.upper), gap: bounds.gap };
       };
       const low = basis(lowCount);
-      const high = lowCount === 1 && highCount > 1 ? basis(highCount) : low;
+      const confirmedOnly =
+        input.federalCareSource === "household" &&
+        input.jurisdictionInputs.visitorDefaults?.has("dependentCare.persons");
+      const high = !confirmedOnly && lowCount === 1 && highCount > 1 ? basis(highCount) : low;
       const agi = Math.round(federal.adjustedGrossIncome);
       const joint = input.base.filingStatus === "married-filing-jointly" ? "joint" : "other";
       const step = number(params, "phaseout-rate-step", "fraction");
