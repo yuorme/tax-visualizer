@@ -373,6 +373,28 @@ Table T also misprinted band 5's lower bound as `$40,001` instead of `$44,001`, 
 Band 5 where `$570` vs `$470`). Assuming half-up rounding in 2019/20, `$24,000` income on a `$300` bill gives
 $60 relief under AO10 versus `$70` under the guide (**+$10**).
 
+**2019/20 verification, December 27, 2026.** The [March 31, 2026 consolidation][hfx-order-url]
+records approval on April 27, 2010. The [May 3, 2022 council package][hfx-council-url]
+shows the [amendments](verification/2022/sources/310-ns-halifax-amendment-2022.txt) to income
+and maximum calculations. Section 6.1 remained unchanged. It says “shall not reduce the tax payable”
+and “1% of the median point” rounded “to the nearest $10”. Section 4.2(c) specifies “equal increments”.
+The [May 2, 2019 guide](verification/2019/sources/310-ns-halifax-guide-2019.txt), p. 5, instead prints
+“Minimum Tax Payable (deducted from rebate)” and “$110 $230 $260 $290 $320”.
+
+Equal $3,000 intervals above $22,000 give 1% midpoints of $235, $265, $295 and $325, all ties.
+Taking the guide's whole-dollar lower endpoints literally adds half a cent to each result.
+For example, ($22,001 + $25,000) / 200 = $235.005, which rounds to $240. AO10 specifies neither
+a tie direction nor that extra dollar. I found no corrected 2019/20 table or worked low-bill award
+in the municipal guides or council materials. The four calculated amounts remain estimated.
+The 2019 model shows conflicting awards as incomplete. For a qualifying senior in 2020 the default
+Halifax calculation uses the preceding AO10 award. At $300 less $60 the 50% rebate is $120,
+versus $115 at $300 less $70, assuming confirmed January eligibility.
+
+**Owner question ([#1066][i1066]).** Should the page keep both awards unresolved, use the higher
+half-up floors, or use Table T for 2019/20 Halifax homeowners in bands 2–5 where the floor binds?
+The higher floors cost those owners up to $10 in 2019 and can raise eligible seniors’ 2020
+provincial rebates by up to $5.
+
 **Engine and status.** The engine stores both `orderFloor` (AO10) and `tableFloor` (guide), uses AO10's
 remaining-tax formula, and marks low-bill households where the two floors disagree as `incomplete` with both
 awards reported. [#1066][i1066] tracks the unresolved awards. Documented in
@@ -805,6 +827,8 @@ recorded before the December 20, 2026 statute-over-worksheets policy. Documented
 [ab-est]: verification/21-provincial-supplements/sources/territories-phase2-ab-estimator-cases.txt
 [ab-p2]: verification/21-provincial-supplements/evidence-territories-phase2.md
 [ca-21]: verification/21-provincial-supplements.md
+[hfx-order-url]: https://cdn.halifax.ca/sites/default/files/documents/city-hall/legislation-by-laws/AO-10.pdf
+[hfx-council-url]: https://cdn.halifax.ca/sites/default/files/documents/city-hall/regional-council/220503rc1512.pdf
 [hfx-ao10]: verification/22-property-tax-relief/sources/atlantic-ns-halifax-ao10.txt
 [hfx-guide26]: verification/22-property-tax-relief/sources/gap-municipal-halifax-guide-2026.txt
 [hfx-note]: verification/22-property-tax-relief/municipal-follow-up.md
