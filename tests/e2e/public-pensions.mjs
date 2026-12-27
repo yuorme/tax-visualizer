@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
-import { loadCpi, loadYear } from "../../src/data/load.ts";
+import { loadYear } from "../../scripts/test-fixtures/browser-year.ts";
+import { loadCpi } from "../../src/data/load.ts";
 import { historyComparison } from "../../src/engine/history.ts";
 import { blank, compute } from "../../src/engine/index.ts";
 import { money, rate } from "../../src/ui/notes.ts";
