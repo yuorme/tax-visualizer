@@ -1,12 +1,14 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
-import { loadYear } from "../src/data/load.ts";
 import { federalSchema } from "../src/data/schema.ts";
 import { compute } from "../src/engine/household.ts";
 import { employeeRetirementPayrollOf, payrollOf } from "../src/engine/payroll.ts";
 import { blank, type Household, type Person } from "../src/engine/types.ts";
 import { type HistoricalPayrollYear, historicalPayrollWorksheet } from "./retirement-payroll-history-forms.ts";
+import { createYearFixture } from "./year-fixture.ts";
+
+const yearForCase = createYearFixture();
 
 interface Case {
   id: string;
@@ -20,7 +22,7 @@ interface Case {
 const fixture: { defaults: Omit<Household, "people">; cases: Case[] } = JSON.parse(
   fs.readFileSync(new URL("./golden/features/retirement-payroll-history.json", import.meta.url), "utf8"),
 );
-const years = new Map(fixture.cases.map(c => [c.year, loadYear(c.year)]));
+const years = new Set(fixture.cases.map(c => c.year));
 const rounded = (n: number) => Math.round(n * 1e4) / 1e4;
 function atPath(value: unknown, path: string): unknown {
   for (const key of path.split(".")) {
@@ -39,7 +41,8 @@ test("historical retirement goldens cover every year and plan with unique IDs", 
 });
 
 test("supported historical age-only inputs also work at zero employment income in every province", () => {
-  for (const y of years.values())
+  for (const year of years) {
+    const y = yearForCase(year);
     for (const p of y.provinces) {
       const person = { ...blank(0), age: 73, birthMonth: 6 };
       const result = compute(y, p, { ...fixture.defaults, people: [person] });
@@ -49,11 +52,12 @@ test("supported historical age-only inputs also work at zero employment income i
       assert.equal(result.me.breakdown.seniorCredits.federalApplied, 0);
       assert.equal(result.me.breakdown.seniorCredits.provincialApplied, 0);
     }
+  }
 });
 
 test("historical payroll age preserves Quebec's existing living-alone credit without senior-credit data", () => {
-  for (const original of years.values()) {
-    const y = structuredClone(original);
+  for (const year of years) {
+    const y = yearForCase(year);
     // Keep the original no-data fallback contract, independent of newly installed #196 coverage.
     delete y.federal.seniorCredits;
     const qc = y.provinces.find(p => p.code === "QC");
@@ -72,7 +76,7 @@ test("historical payroll age preserves Quebec's existing living-alone credit wit
 
 for (const c of fixture.cases) {
   test(`historical retirement independent golden: ${c.id}`, () => {
-    const y = years.get(c.year);
+    const y = yearForCase(c.year);
     const p = y?.provinces.find(p => p.code === c.province);
     assert.ok(y && p);
     const person = { ...blank(0), ...c.person };
@@ -110,7 +114,7 @@ for (const c of fixture.cases) {
 }
 
 test("QPP's January 2024 introduction and section 9 deemed age use the actual birthday month", () => {
-  const y = loadYear(2024);
+  const y = yearForCase(2024);
   const qc = y.provinces.find(p => p.code === "QC");
   assert.ok(qc);
   const person: Person = {
@@ -140,7 +144,7 @@ test("QPP's January 2024 introduction and section 9 deemed age use the actual bi
 });
 
 test("historical QPP dispatch is unlimited by age and driven by the program, not the selected year", () => {
-  const y = loadYear(2019);
+  const y = yearForCase(2019);
   const qc = y.provinces.find(p => p.code === "QC");
   assert.ok(qc);
   y.federal.year = 2099;
@@ -148,7 +152,7 @@ test("historical QPP dispatch is unlimited by age and driven by the program, not
   const old = employeeRetirementPayrollOf(y.federal, qc, person);
   assert.equal(old?.retirement.contributoryMonths.length, 12);
   assert.equal(rounded((old?.base ?? 0) + (old?.enh ?? 0)), 2991.45);
-  const modern = loadYear(2024).federal.payroll.employeeRetirement;
+  const modern = yearForCase(2024).federal.payroll.employeeRetirement;
   const rules = y.federal.payroll.employeeRetirement;
   assert.ok(rules && modern);
   rules.qpp = modern.qpp;

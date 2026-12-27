@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
-import { loadYear } from "../src/data/load.ts";
 import { blank, type Household, household, type Person } from "../src/engine/index.ts";
+import { createYearFixture } from "./year-fixture.ts";
+
+const yearForCase = createYearFixture();
 
 const defaults: Omit<Household, "people"> = {
   active: 0,
@@ -19,7 +21,7 @@ const defaults: Omit<Household, "people"> = {
 };
 
 test("Quebec living-alone taper includes the worker deduction exactly once", () => {
-  const y = loadYear(2025);
+  const y = yearForCase(2025);
   const p = y.provinces.find(p => p.code === "QC");
   assert.ok(p);
   const h = household(y, p, { ...defaults, people: [blank(48_000)] });
@@ -45,7 +47,7 @@ const rounded = (n: number) => Math.round(n * 1e4) / 1e4;
 // Independently calculated from the forms; no snapshot capture. See the linked verification note.
 for (const c of fixture.cases) {
   test(`Quebec living-alone golden: ${c.id}`, () => {
-    const y = loadYear(c.year);
+    const y = yearForCase(c.year);
     const p = y.provinces.find(p => p.code === "QC");
     assert.ok(p);
     const h = household(y, p, {
@@ -68,7 +70,7 @@ for (const c of fixture.cases) {
 }
 
 test("Quebec living-alone eligibility still requires one adult and enabled personal credits", () => {
-  const y = loadYear(2025);
+  const y = yearForCase(2025);
   const p = y.provinces.find(p => p.code === "QC");
   assert.ok(p);
   for (const input of [
@@ -84,7 +86,7 @@ test("Quebec living-alone eligibility still requires one adult and enabled perso
 
 test("federal childcare never reduces the Schedule B income base", () => {
   for (const year of [2025, 2026]) {
-    const y = loadYear(year);
+    const y = yearForCase(year);
     const p = y.provinces.find(p => p.code === "QC");
     assert.ok(p);
     const input = { ...defaults, people: [blank(48_000)], kids: 1, under6: 1 };

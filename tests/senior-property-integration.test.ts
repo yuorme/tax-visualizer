@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
-import { loadYear } from "../src/data/load.ts";
 import { blank, compute, type Household, household, type Person } from "../src/engine/index.ts";
+import { createYearFixture } from "./year-fixture.ts";
+
+const yearForCase = createYearFixture();
 
 interface Case {
   id: string;
@@ -36,7 +38,7 @@ const input = (c: Case): Household => ({
 });
 for (const c of fixture.cases)
   test(`combined supplement/property golden: ${c.id}`, () => {
-    const y = loadYear(c.year);
+    const y = yearForCase(c.year);
     const p = y.provinces.find(p => p.code === c.code);
     assert.ok(p);
     const h = input(c);
@@ -82,7 +84,7 @@ test("2024 Manitoba joint assistance and both on-bill advances preserve the comp
   const gross = fixture.cases.find(c => c.id === "2024-MB-1-received");
   const net = fixture.cases.find(c => c.id === "2024-MB-1-received-net");
   assert.ok(gross && net);
-  const y = loadYear(2024);
+  const y = yearForCase(2024);
   const p = y.provinces.find(p => p.code === "MB");
   assert.ok(p);
   const a = compute(y, p, input(gross));

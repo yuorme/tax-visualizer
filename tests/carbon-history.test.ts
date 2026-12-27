@@ -1,12 +1,14 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
-import { loadYear } from "../src/data/load.ts";
 import { carbonCostsOf, carbonRebatesOf } from "../src/engine/index.ts";
+import { createYearFixture } from "./year-fixture.ts";
+
+const yearForCase = createYearFixture();
 
 const fixture = JSON.parse(fs.readFileSync(new URL("./golden/features/carbon-history.json", import.meta.url), "utf8"));
 const province = (year: number, code: string) => {
-  const p = loadYear(year).provinces.find(p => p.code === code);
+  const p = yearForCase(year).provinces.find(p => p.code === code);
   assert.ok(p, `${year} ${code}`);
   return p;
 };
@@ -76,7 +78,7 @@ test("carbon history: Quebec has no modeled direct charge and 2026 has no consum
     assert.equal(carbonCostsOf(year, province(year, "QC"), { km: 10000, lPer100km: 10 }), null);
     assert.deepEqual(carbonRebatesOf(province(year, "QC"), 0, true, 2), []);
   }
-  for (const p of loadYear(2026).provinces) {
+  for (const p of yearForCase(2026).provinces) {
     assert.equal(carbonCostsOf(2026, p, { km: 10000, lPer100km: 10 }), null);
     assert.deepEqual(carbonRebatesOf(p, 0, true, 2), []);
   }

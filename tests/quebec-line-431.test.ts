@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
-import { loadYear } from "../src/data/load.ts";
 import {
   blank,
   compute,
@@ -10,6 +9,9 @@ import {
   type Person,
   UnsupportedSeniorCreditsError,
 } from "../src/engine/index.ts";
+import { createYearFixture } from "./year-fixture.ts";
+
+const yearForCase = createYearFixture();
 
 const input = (people: Partial<Person>[], extra: Partial<Household> = {}): Household => ({
   people: people.map(p => ({ ...blank(0), ...p })),
@@ -36,11 +38,11 @@ const fixture: {
     expected: { prov: number; transfer: number[]; applied: number[] };
   }[];
 } = JSON.parse(fs.readFileSync(new URL("./golden/features/quebec-line-431.json", import.meta.url), "utf8"));
-const years = new Map(fixture.cases.map(c => [c.year, loadYear(c.year)]));
+const years = new Set(fixture.cases.map(c => c.year));
 
 for (const c of fixture.cases) {
   test(`Quebec line 431 golden: ${c.id}`, () => {
-    const y = years.get(c.year);
+    const y = yearForCase(c.year);
     assert.ok(y);
     const p = y.provinces.find(p => p.code === "QC");
     assert.ok(p);
@@ -70,7 +72,8 @@ for (const c of fixture.cases) {
 }
 
 test("line 431 needs neither historical senior data nor permission to accept unsupported senior inputs", () => {
-  for (const y of years.values()) {
+  for (const year of years) {
+    const y = yearForCase(year);
     const p = y.provinces.find(p => p.code === "QC");
     assert.ok(p);
     const h = input([{ ed: 20000 }, { oth: 40000, ed: 2000 }]);
@@ -89,7 +92,8 @@ test("line 431 needs neither historical senior data nor permission to accept uns
 });
 
 test("line 431 respects spouse status and the personal-credit switch in every year", () => {
-  for (const y of years.values()) {
+  for (const year of years) {
+    const y = yearForCase(year);
     const p = y.provinces.find(p => p.code === "QC");
     assert.ok(p);
     for (const extra of [{ spouse: false }, { useBpa: false }]) {
@@ -101,7 +105,7 @@ test("line 431 respects spouse status and the personal-credit switch in every ye
 });
 
 test("personal credits off blocks an otherwise usable unused dividend credit", () => {
-  const y = loadYear(2026);
+  const y = yearForCase(2026);
   const p = y.provinces.find(p => p.code === "QC");
   assert.ok(p);
   const r = household(y, p, input([{ ed: 20000, ded: 20000 }, { oth: 40000 }], { useBpa: false }));
@@ -112,7 +116,7 @@ test("personal credits off blocks an otherwise usable unused dividend credit", (
 });
 
 test("spouse savings include the applied Quebec transfer in either direction, with or without age", () => {
-  const y = loadYear(2026);
+  const y = yearForCase(2026);
   const p = y.provinces.find(p => p.code === "QC");
   assert.ok(p);
   for (const [donor, expected] of [
@@ -134,7 +138,7 @@ test("spouse savings include the applied Quebec transfer in either direction, wi
 });
 
 test("#205: entering an under-65 age cannot enable Quebec line 431", () => {
-  const y = loadYear(2026);
+  const y = yearForCase(2026);
   const p = y.provinces.find(p => p.code === "QC");
   assert.ok(p);
   const people = [{ ed: 20000 }, { oth: 40000, ed: 2000 }];

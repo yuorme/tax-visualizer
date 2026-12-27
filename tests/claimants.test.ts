@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
-import { loadYear } from "../src/data/load.ts";
 import { compute, household } from "../src/engine/household.ts";
 import { blank, type Household, type Person } from "../src/engine/types.ts";
+import { createYearFixture } from "./year-fixture.ts";
+
+const yearForCase = createYearFixture();
 
 const fixture: {
   defaults: Omit<Household, "people">;
@@ -19,7 +21,7 @@ const fixture: {
 test("claimant feature IDs are unique and provisional 2026 rules are marked as estimates", () => {
   assert.equal(new Set(fixture.cases.map(c => c.id)).size, fixture.cases.length);
   for (const year of [2025, 2026]) {
-    const provinces = loadYear(year).provinces.filter(p => p.claimants);
+    const provinces = yearForCase(year).provinces.filter(p => p.claimants);
     assert.deepEqual(provinces.map(p => p.code).sort(), ["NB", "NL", "NS", "NU", "PE", "SK"]);
     for (const p of provinces)
       for (const rule of Object.values(p.claimants ?? {})) assert.equal(rule.estimated ?? false, year === 2026);
@@ -28,7 +30,7 @@ test("claimant feature IDs are unique and provisional 2026 rules are marked as e
 
 for (const c of fixture.cases) {
   test(`claimant golden: ${c.id}`, () => {
-    const y = loadYear(c.year);
+    const y = yearForCase(c.year);
     const p = y.provinces.find(p => p.code === c.province);
     assert.ok(p);
     const hh = { ...fixture.defaults, ...c.household, people: c.household.people.map(x => ({ ...blank(0), ...x })) };
@@ -51,7 +53,7 @@ for (const c of fixture.cases) {
 }
 
 test("PE428 applies the reduction before T2036 for mixed foreign income", () => {
-  const y = loadYear(2025);
+  const y = yearForCase(2025);
   const p = y.provinces.find(p => p.code === "PE");
   assert.ok(p);
   const hh = {
@@ -71,7 +73,7 @@ test("PE428 applies the reduction before T2036 for mixed foreign income", () => 
 });
 
 test("T2036 line 5 prevents a foreign credit from creating a phantom NL transfer", () => {
-  const y = loadYear(2025);
+  const y = yearForCase(2025);
   const p = y.provinces.find(p => p.code === "NL");
   assert.ok(p);
   const hh = {

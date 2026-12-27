@@ -1,12 +1,14 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
-import { loadYear } from "../src/data/load.ts";
 import { compute, household } from "../src/engine/household.ts";
 import { blank, type Household, type Person } from "../src/engine/types.ts";
 import { DEFAULT_INCOME, spendEst } from "../src/ui/defaults.ts";
 import { footerNotes } from "../src/ui/notes.ts";
 import { formReturns } from "./claimants-forms.ts";
+import { createYearFixture } from "./year-fixture.ts";
+
+const yearForCase = createYearFixture();
 
 interface Feature {
   id: string;
@@ -29,13 +31,13 @@ const near = (actual: number, expected: number, label: string) =>
 test("PE young-child golden IDs are unique; the credit and claimant rule end in 2025", () => {
   assert.equal(new Set(fixture.cases.map(c => c.id)).size, fixture.cases.length);
   for (const c of fixture.cases) assert.ok(Object.keys(c.expected).length > 0);
-  const p2025 = loadYear(2025).provinces.find(p => p.code === "PE");
+  const p2025 = yearForCase(2025).provinces.find(p => p.code === "PE");
   assert.ok(p2025?.childAmount);
   assert.equal(p2025.childAmount.perChild, 1200);
   assert.equal(p2025.childAmount.ages, "under6");
   assert.equal(p2025.childAmount.estimated ?? false, false);
   assert.deepEqual(p2025.claimants?.childAmount, { claimant: "lower-net-income", transfer: "none" });
-  const p2026 = loadYear(2026).provinces.find(p => p.code === "PE");
+  const p2026 = yearForCase(2026).provinces.find(p => p.code === "PE");
   assert.ok(p2026);
   assert.equal(p2026.childAmount, undefined);
   assert.equal(p2026.claimants?.childAmount, undefined);
@@ -43,7 +45,7 @@ test("PE young-child golden IDs are unique; the credit and claimant rule end in 
 
 for (const c of fixture.cases) {
   test(`PE young-child golden: ${c.id}`, () => {
-    const y = loadYear(c.year);
+    const y = yearForCase(c.year);
     const p = y.provinces.find(p => p.code === "PE");
     assert.ok(p);
     const hh = input(c);
@@ -91,7 +93,7 @@ test("PE claimant and capacity rules apply in 2025; the 2026 repeal removes the 
     assert.ok(c);
     return input(c);
   };
-  const y = loadYear(2025);
+  const y = yearForCase(2025);
   const p = y.provinces.find(p => p.code === "PE");
   assert.ok(p?.childAmount && p.claimants?.childAmount);
   const size = caseInput(2025, "size-check");
@@ -113,7 +115,7 @@ test("PE claimant and capacity rules apply in 2025; the 2026 repeal removes the 
   const age6 = household(y, p, caseInput(2025, "age-6"));
   near(age6.prov - age5.prov, 114, "2025 annual age cutoff");
 
-  const y2026 = loadYear(2026);
+  const y2026 = yearForCase(2026);
   const p2026 = y2026.provinces.find(p => p.code === "PE");
   assert.ok(p2026);
   const size2026 = caseInput(2026, "size-check");
@@ -141,7 +143,7 @@ test("PE claimant and capacity rules apply in 2025; the 2026 repeal removes the 
 
 test("PE notes describe the historical credit and omit it for 2026", () => {
   const page = { defaultIncome: DEFAULT_INCOME, spendEst };
-  const y2025 = loadYear(2025);
+  const y2025 = yearForCase(2025);
   const notes2025 = footerNotes(y2025, page);
   assert.match(notes2025, /worth up to \$114 in tax savings per child/);
   assert.match(notes2025, /Unused amounts do not transfer/);
@@ -156,19 +158,19 @@ test("PE notes describe the historical credit and omit it for 2026", () => {
   assert.ok(p?.childAmount);
   p.childAmount.perChild = 2400;
   assert.match(footerNotes(y2025, page), /worth up to \$228 in tax savings per child/);
-  const notes2026 = footerNotes(loadYear(2026), page);
+  const notes2026 = footerNotes(yearForCase(2026), page);
   assert.doesNotMatch(
     notes2026,
     /Prince Edward Island's young-child amount|worth up to \$114 in tax savings per child/,
   );
   for (let year = 2019; year <= 2024; year++) {
-    const notes = footerNotes(loadYear(year), page);
+    const notes = footerNotes(yearForCase(year), page);
     assert.match(
       notes,
       /Claimant coverage is verified for 2019–2025\. Bill 23 repealed the credit effective January 1, 2026\./,
     );
     assert.doesNotMatch(notes, /legacy claimant calculation|claimant-coverage step at 2025/);
-    const p = loadYear(year).provinces.find(p => p.code === "PE");
+    const p = yearForCase(year).provinces.find(p => p.code === "PE");
     assert.deepEqual(p?.childAmount, { perChild: 1200, ages: "under6" }, `${year}: existing amount retained`);
     assert.deepEqual(
       p?.claimants?.childAmount,
