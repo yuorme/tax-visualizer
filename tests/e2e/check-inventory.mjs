@@ -7,7 +7,7 @@ import {
   assertE2eShardCoverage,
   discoverCountryLinkFiles,
   householdContextsFor,
-  planE2eShards,
+  planBrowserJobs,
   topicContextsFor,
 } from "../../scripts/e2e-shards.ts";
 
@@ -157,7 +157,7 @@ assert.deepEqual(
 const states = [...stateCounts.values()].reduce((sum, count) => sum + count, 0);
 const full = scans.filter(scan => scan.includes(": axe ")).length;
 assertCountryLinkInventory();
-const e2eFeaturePlan = planE2eShards();
+const e2eFeaturePlan = planBrowserJobs("us");
 const files = discoverCountryLinkFiles();
 function featureCases([spec, ...args]) {
   if (spec === "tests/us/p9b/edit-household.mjs") {
