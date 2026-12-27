@@ -193,14 +193,14 @@ function months(s: UsScenario, count: number, firstPay = 0) {
 }
 
 for (const g of golden.pa)
-  test(`PA at $${g.wages} rounds both possible bases alike`, () => {
+  test(`PA at $${g.wages} covers the entire bill even at the minimum`, () => {
     const s = spouse("US-PA", g.wages, 251);
     for (let n = 0; n <= 12; n++) {
       if (n) months(s, n);
       const r = estimate(s);
       assert.equal(r.credit("pa-child-dependent-care"), golden.fixedPa);
       assert.equal(Number(r.annual.toFixed(2)), g.annual);
-      if (!n) assert.equal(r.income.federal.additionalLines.careExpenseBasis, undefined);
+      assert.equal(r.income.federal.additionalLines.careExpenseBasis, 251);
     }
   });
 test("PA household line 6 is fixed before the spouse's earnings", () => {
@@ -209,7 +209,7 @@ test("PA household line 6 is fixed before the spouse's earnings", () => {
   assert.equal(r.credit("pa-child-dependent-care"), golden.fixedPa);
 });
 for (const code of ["MD", "DC"] as const)
-  test(`${code} ranks the small total range across all elections`, () => {
+  test(`${code} ranks a fixed total across all elections`, () => {
     const s = code === "MD" ? spouse("US-MD", 32800, 251) : spouse("US-DC", 33000, 260);
     const possible = new Set<number>();
     for (let n = 1; n <= 12; n++) {
@@ -222,14 +222,14 @@ for (const code of ["MD", "DC"] as const)
         golden.md,
       );
     else {
-      assert.equal(Math.max(...possible) - Math.min(...possible), 1);
+      assert.equal(Math.max(...possible) - Math.min(...possible), 0);
       assert.deepEqual([...possible], golden.dcMonths);
     }
     delete s.filingUnit.dependentCare?.deemedEarningsMonths;
     const r = estimate(s);
     assert.equal(r.annual, Math.max(...possible));
-    assert.equal(r.income.federal.additionalLines.careExpenseBasis, undefined);
-    assert.equal(r.income.federal.additionalLines.careTentativeCredit, code === "MD" ? 103 : undefined);
+    assert.equal(r.income.federal.additionalLines.careExpenseBasis, code === "MD" ? 251 : 260);
+    assert.equal(r.income.federal.additionalLines.careTentativeCredit, code === "MD" ? 103 : 107);
   });
 test("Kansas prices the dollar both inside and outside the deemed months", () => {
   const s = spouse("US-KS", 33000, 3000, 1);

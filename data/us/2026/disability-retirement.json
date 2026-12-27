@@ -1,0 +1,9 @@
+{
+  "usualMinimumAge": 55,
+  "estimated": true,
+  "comment": "Use the BLS Table 4 median early retirement age for traditional defined benefit plans in both sectors when the plan minimum is unknown. IRS Publication 596, Disability Benefits, determines which payments are earned.",
+  "sources": [
+    "https://www.bls.gov/opub/btn/volume-12/how-do-retirement-plans-for-private-industry-and-state-and-local-government-workers-compare.htm",
+    "https://www.irs.gov/publications/p596"
+  ]
+}
