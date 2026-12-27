@@ -496,12 +496,12 @@ const cases = {
       assert.deepEqual(await draft(), original);
       assert.equal(await total(), amount);
     }
-    await check("relief", /NJ relief included in the bill/, "$446");
+    await check("relief", /NJ relief included in the bill/, "$2,431");
     await box("relief").selectOption("false");
     await box("relief").selectOption("true");
     await reload();
     assert.deepEqual(await draft(), fresh);
-    assert.equal(await total(), "$3,534");
+    assert.equal(await total(), "$1,817");
     await open(
       household(
         "US-OH",

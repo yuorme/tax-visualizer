@@ -87,6 +87,73 @@ async function homeEstimates(page, fits) {
     assert.notEqual(overrides()?.propertyReliefAlreadyIncluded, false);
     await fits();
   };
+  for (const [state, age, wages, charge, total] of [
+    ["US-KS", 70, 20000, 8000, "$10,705"],
+    ["US-NJ", 62, 40000, 20000, "$25,466"],
+  ]) {
+    const scenario = {
+      ...draft,
+      home: state,
+      filingUnit: {
+        ...draft.filingUnit,
+        adults: [{ ...draft.filingUnit.adults[0], age, grossAnnualWages: wages, annualHealthPremium: 0 }],
+      },
+      homeOverrides: { home: state, year: 2026, annualPropertyBill: charge },
+    };
+    await page.goto("about:blank");
+    await page.goto(link(scenario));
+    await settled();
+    assert.equal(await page.textContent("#us-home-total"), total);
+    if (state === "US-KS") {
+      const value = page.locator("#us-topic-homeValue");
+      assert.equal(await value.inputValue(), "673,600");
+      assert.match(await page.textContent("#us-basis"), /673,600.*252,600/);
+      await tooltip("About home value", /Kansas example.*252,600/);
+      await value.fill("673600");
+      await value.blur();
+    } else {
+      const answers = await page.textContent("#us-assumed-list");
+      assert.match(answers, /Schedule 1 line 8z/);
+      assert.match(answers, /Enter prior New Jersey property payments/);
+      assert.doesNotMatch(answers, /Enter your property tax bill in New Jersey/);
+      const paid = page.locator("#us-topic-njPropertyPayments");
+      await paid.fill("1500");
+      await paid.blur();
+    }
+    await settled();
+    assert.equal(await page.textContent("#us-home-total"), total);
+    await fits();
+  }
+  for (const age of [35, 62]) {
+    const home = "US-NJ";
+    const adult = { ...draft.filingUnit.adults[0], age, grossAnnualWages: 49000, annualHealthPremium: 0 };
+    const filingUnit = { ...draft.filingUnit, adults: [adult] };
+    await page.goto("about:blank");
+    await page.goto(link({ ...draft, home, filingUnit, household: { homeValue: 2496895 }, homeOverrides: undefined }));
+    await settled();
+    assert.equal(await bill.inputValue(), "40,015");
+    assert.match(await page.textContent("#us-assumed-list"), /\$999\.84/);
+    assert.equal(await page.textContent("#us-home-total"), "$45,092");
+    await enter("40015");
+    assert.equal(await page.textContent("#us-home-total"), "$45,093");
+    await page.goto("about:blank");
+    await page.goto(
+      link({ ...draft, home, filingUnit, homeOverrides: { home, year: 2026, annualPropertyBill: 16000 } }),
+    );
+    await settled();
+    const paid = page.locator("#us-topic-njPropertyPayments");
+    await paid.fill("1500");
+    await paid.blur();
+    await settled();
+    assert.match(await page.textContent("#us-assumed-list"), /\$785\.16/);
+    assert.equal(await page.textContent("#us-home-total"), "$23,823");
+    const share = page.locator("#us-topic-njTaxableRecovery");
+    await share.fill("785.16");
+    await share.blur();
+    await settled();
+    assert.equal(await page.textContent("#us-home-total"), "$23,823");
+    await fits();
+  }
   const maine = { ...draft, home: "US-ME", tenure: "renter", homeOverrides: undefined };
   for (const household of [{}, { monthlyQualifyingRent: 1329 }]) {
     await page.goto("about:blank");

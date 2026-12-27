@@ -426,7 +426,8 @@ test("MI senior assessment scales before applying the capped $1,900 credit", () 
   const { row } = read(s, s.home);
   assert.equal(row.netTax?.toFixed(2), "3775.64");
   assert.equal(signedState(s), -1301);
-  assert.ok(row.assumedAnswers.some(a => a.effective.includes("$66,790")));
+  // The $3,500 bill at 30 mills implies $116,666.67, below the taxable-value ceiling.
+  assert.ok(row.assumedAnswers.some(a => a.effective.includes("$116,667")));
   s.homeOverrides.miHomesteadTaxableValueExcludingFarmland = 180000;
   assert.equal(signedState(s), 599);
 });

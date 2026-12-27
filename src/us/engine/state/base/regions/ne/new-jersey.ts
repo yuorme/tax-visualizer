@@ -183,12 +183,16 @@ export function priceNj<T extends Priced>(
   const invalid = invalidAmounts(u, unbounded);
   if (invalid) return { status: "incomplete", gaps: [invalid] };
   const cash = u.njPropertyPayments;
+  // Visitor estimates arrive with a fixed share, including zero on the
+  // prior return. Only an unresolved filed payment needs the range test.
   const recovery = household && cash && u.njTaxableRecovery === undefined;
   const common = {
     ...facts,
     northeastClaimBound: "common" as const,
     ...(household &&
-      (cash !== undefined || facts.seniorLaunchParcel) && { njTaxableRecovery: u.njTaxableRecovery ?? 0 }),
+      (cash !== undefined || facts.seniorLaunchParcel || u.njTaxableRecovery !== undefined) && {
+        njTaxableRecovery: u.njTaxableRecovery ?? 0,
+      }),
   };
   const result = price(njLevyInputs(common));
   if (result.status === "incomplete" || (!pension && !special && !worksheet && !care && !recovery && !embedded))

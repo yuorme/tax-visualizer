@@ -109,7 +109,7 @@ export function seniorAnswers(
   function local(id: string, label: string, value: string, afterBill = false) {
     if (!home) return unavailable(`${label} in a comparison`, value);
     const answer = disclosure(id, label, value, "Home");
-    if (afterBill) answer.note += " Enter your annual bill first.";
+    if (afterBill && s.homeOverrides?.annualPropertyBill === undefined) answer.note += " Enter your annual bill first.";
     answers.push(answer);
   }
   const applied = (id: string) =>
@@ -150,10 +150,26 @@ export function seniorAnswers(
       add(
         "njPropertyPayments",
         "New Jersey prior property payments (USD)",
-        `${dollars(total)} total. ${detail ?? `ANCHOR ${dollars(total)}`}`,
+        `${dollars(total)} total. ${j.njHistory ? "Example amounts. " : ""}${detail ?? `ANCHOR ${dollars(total)}`}`,
       );
       if (detail)
         answers[answers.length - 1].paymentDetail = detail.replace("Prior PAS income", "Prior household income");
+    }
+    if (
+      owner &&
+      u.njTaxableRecovery === undefined &&
+      (u.njPropertyPayments ?? tax.returnLines.priorYearPropertyTaxRefund)
+    ) {
+      const recovery = incomeTax.value.federal.additionalLines.schedule1Line8z ?? 0;
+      add(
+        "njTaxableRecovery",
+        "Federally taxable NJ property recovery (USD)",
+        dollars(recovery),
+        u.njPropertyPayments === undefined ? "Home after entering prior payments" : "Home",
+      );
+      answers[answers.length - 1].note += j.seniorLaunchParcel
+        ? " The example assumes no earlier federal tax benefit on Schedule 1 line 8z."
+        : " Schedule 1 line 8z uses this return’s deductions and SALT cap as a prior-year estimate.";
     }
     if (lines.collegeExemption)
       unavailable(
@@ -209,7 +225,7 @@ export function seniorAnswers(
   }
   if (owner && j.mnHomesteadRefundReceived && (!home || !s.homeOverrides?.mnHomesteadRefundReceived))
     unavailable(
-      "Personal Minnesota M1PR history",
+      "Minnesota example’s M1PR history",
       j.visitorPropertyIncome !== undefined
         ? `No regular refund. Estimated prior household income ${dollars(j.visitorPropertyIncome)} is over the qualifying range`
         : `Separate refund with ${dollars(j.mnHomesteadRefundReceived.priorYearHouseholdIncome ?? 0)} prior household income`,
@@ -460,7 +476,7 @@ export function seniorAnswers(
           "New Jersey prior property payments (USD)",
           "Example ANCHOR, Senior Freeze and Stay NJ payments",
         );
-      if (u.njPropertyPayments !== 0 && u.njTaxableRecovery === undefined)
+      if (!owner && u.njPropertyPayments !== 0 && u.njTaxableRecovery === undefined)
         add(
           "njTaxableRecovery",
           "Federally taxable NJ property recovery (USD)",
@@ -494,7 +510,7 @@ export function seniorAnswers(
     case "US-VT":
       if (parcel && j.vtHomestead?.listedHousesiteValue !== undefined && !s.homeOverrides?.vtHomestead)
         unavailable(
-          "Vermont personal housesite history",
+          "Vermont example’s housesite history",
           `${dollars(j.vtHomestead.listedHousesiteValue)} listed. Current claim applies to a later bill`,
         );
       adults.forEach((a, i) => {
@@ -573,7 +589,7 @@ export function seniorAnswers(
       if (claim?.svrBaseYear === undefined && j.ksHomestead?.svrBaseYear)
         unavailable(
           "Kansas base-year history",
-          `First appraisal ${dollars(j.ksHomestead.svrBaseYear.value)}, tax ${dollars(j.ksHomestead.svrBaseYear.tax)}, paid on time`,
+          `Example’s first appraisal ${dollars(j.ksHomestead.svrBaseYear.value)}, tax ${dollars(j.ksHomestead.svrBaseYear.tax)}, paid on time`,
         );
       break;
     }
@@ -607,7 +623,7 @@ export function seniorAnswers(
       break;
     case "US-MN":
       if (owner && parcel?.billCredit && !j.mnHomesteadRefundReceived)
-        unavailable("Personal Minnesota M1PR history", `Separate ${dollars(parcel.billCredit)} refund`);
+        unavailable("Minnesota example’s M1PR history", `Separate ${dollars(parcel.billCredit)} refund`);
       if (!owner && j.mnDisabledClaim === false)
         blank("mnRenterDisabled", "Minnesota renter disability qualification", "No", "Home → Advanced");
       break;

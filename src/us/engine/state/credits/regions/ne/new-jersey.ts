@@ -1,5 +1,4 @@
 import { type FilingUnit, outsideWorkingAgeCoverage } from "../../../../../contracts/household.ts";
-import type { JurisdictionInputs } from "../../../../../contracts/stages.ts";
 import type { JurisdictionData } from "../../../../../data/schema.ts";
 import { seniorResidenceExample } from "../../../../../data/senior-residences.ts";
 import type { Fields } from "../../../../federal/parameters.ts";
@@ -35,36 +34,33 @@ export function njBillHistory(
   data: JurisdictionData,
   u: FilingUnit,
   levy: number,
-  exampleBill?: JurisdictionInputs["annualOwnerTax"],
+  scale: (value: number) => number,
+  wages: number,
 ) {
   const set = data.housingCredits;
   const rule = set.status === "available" && set.programs.find(p => p.id === "nj-senior-property-programs");
   if (!rule) throw new CoverageError("nj-senior-property-programs", "Missing NJ Freeze parameters");
   const facts = njExample();
-  const confirmed = !exampleBill || (exampleBill.status === "available" && Math.round(exampleBill.value) === levy);
   const currentLimit = number(rule.params, "senior-freeze-income-2025", "USD/year");
-  if (!confirmed) {
-    const { taxableValue, mills } = facts.levies[0];
-    const scale = (amount: number) => (amount * levy * 1000) / (taxableValue * mills);
-    facts.tax2024 = scale(facts.tax2024);
-    facts.tax2025 = scale(facts.tax2025);
-    facts.baseTax = scale(facts.baseTax);
-  }
-  const income = decimalSum(
-    ...u.adults.flatMap(a => [
-      a.grossAnnualWages,
-      a.njGrossPension ??
-        Math.max(a.annualQualifyingPension ?? 0, typeof a.njTaxablePension === "number" ? a.njTaxablePension : 0),
-      a.socialSecurityBenefits?.gross ?? 0,
-      a.railroadEquivalentBenefits?.gross ?? 0,
-    ]),
+  facts.tax2024 = scale(facts.tax2024);
+  facts.tax2025 = scale(facts.tax2025);
+  facts.baseTax = scale(facts.baseTax);
+  // PAS-1 a–e starts at NJ-1040 line 27, before the retirement
+  // exclusion. Line 20b basis is not an addition. Of the separate
+  // additions only SSA-1099 benefits are present in this example.
+  const line20a = Math.round(
+    decimalSum(
+      ...u.adults.map(a =>
+        typeof a.njTaxablePension === "number" ? a.njTaxablePension : (a.annualQualifyingPension ?? 0),
+      ),
+    ),
   );
-  if (!confirmed || income > number(rule.params, "senior-freeze-income-2024", "USD/year")) {
-    facts.income2024 = Math.max(facts.income2024, income);
-    facts.income2025 = Math.max(facts.income2025, income);
-  }
+  const line27 = Math.round(decimalSum(wages, u.njTaxableCareBenefits ?? 0)) + line20a;
+  const income = decimalSum(line27, ...u.adults.map(a => a.socialSecurityBenefits?.gross ?? 0));
+  facts.income2024 = Math.max(facts.income2024, income);
+  facts.income2025 = Math.max(facts.income2025, income);
   const worksheetH = facts.income2025 <= currentLimit ? facts.baseTax : levy;
-  return { facts, worksheetH, currentLimit, confirmed };
+  return { facts, worksheetH, currentLimit };
 }
 
 function priorElection(input: CreditInput, facts: ReturnType<typeof njExample>, rule: Fields, anchor: Fields) {
@@ -80,7 +76,15 @@ function priorElection(input: CreditInput, facts: ReturnType<typeof njExample>, 
     const taxableIncome = Math.max(0, facts.gross2025 - input.base.exemptions - amount);
     const result = calculateStateSchedule({
       ...input,
-      base: { ...input.base, adjustedGrossIncome: facts.gross2025, taxableIncome },
+      base: {
+        ...input.base,
+        adjustedGrossIncome: facts.gross2025,
+        taxableIncome,
+        returnLines: {
+          ...input.base.returnLines,
+          belowFilingThreshold: Number(facts.gross2025 <= input.base.returnLines.grossIncomeFilingThreshold),
+        },
+      },
     });
     if (result.status === "incomplete")
       throw new CoverageError("njPropertyPayments", "Missing NJ schedule for prior election");
@@ -148,13 +152,19 @@ export function possiblePriorFreeze(a: FilingUnit["adults"][number]) {
 
 export function njPriorPayments(input: CreditInput, portion: "anchor" | "senior"): CreditResult | undefined {
   const u = input.filingUnit;
-  if (u.njPropertyPayments !== undefined)
-    return portion === "anchor"
-      ? { amount: 0 }
-      : { amount: u.njPropertyPayments, assumption: "Entered combined ANCHOR, Senior Freeze and Stay NJ payment." };
   const owner = input.quantities.tenure === "owner";
   const possiblePtr = u.adults.some(a => a.njPriorDisability || (owner && possiblePriorFreeze(a)));
-  if (!possiblePtr && !u.adults.some(a => outsideWorkingAgeCoverage(a) || a.njDisabled)) return;
+  const senior = u.adults.some(a => outsideWorkingAgeCoverage(a) || a.njDisabled);
+  if (u.njPropertyPayments !== undefined) {
+    // Keep a working owner's separate ANCHOR on its own credit line
+    // when confirmed. The combined line settles any embedded advance.
+    const j = input.jurisdictionInputs;
+    const anchorOnly = owner && j.visitorDefaults && !senior && !possiblePtr && !j.njEmbeddedRelief;
+    return portion === (anchorOnly ? "anchor" : "senior")
+      ? { amount: u.njPropertyPayments, assumption: "Combined ANCHOR, Senior Freeze and Stay NJ payment." }
+      : { amount: 0 };
+  }
+  if (!possiblePtr && !senior) return;
   const j = input.jurisdictionInputs;
   if (!(owner ? j.seniorLaunchParcel : j.northeastLaunchClaims))
     throw new CoverageError(
@@ -167,12 +177,7 @@ export function njPriorPayments(input: CreditInput, portion: "anchor" | "senior"
   if (!rule || !anchor) throw new CoverageError("nj-senior-property-programs", "Missing NJ payment parameters");
   const history = owner ? j.njHistory : undefined;
   const example = { ...(history?.facts ?? njExample()), priorDisability: u.adults.some(a => a.njPriorDisability) };
-  if (
-    history &&
-    (!history.confirmed ||
-      example.income2024 > number(rule.params, "senior-freeze-income-2024", "USD/year") ||
-      input.base.adjustedGrossIncome > number(anchor.params, "owner-full-income-through", "USD/year"))
-  ) {
+  if (history) {
     example.gross2024 = Math.max(example.gross2024, input.base.adjustedGrossIncome);
     example.gross2025 = Math.max(example.gross2025, input.base.adjustedGrossIncome);
     example.income2024 = Math.max(example.income2024, example.gross2024);

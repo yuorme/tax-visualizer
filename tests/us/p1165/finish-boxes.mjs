@@ -810,13 +810,13 @@ const cases = {
     // $1,147.50 payroll + $2,297.60 levy - $141.13 DP-8.
     assert.equal(await total(), "$3,304");
     assert.match(await page.textContent("#us-basis"), /Typical senior’s home/);
-    // Replacing only the levy keeps the Manchester assessment and DP-8 refund.
+    // The Manchester assessment scales with the levy. The DP-8 cap still binds.
     gap.homeOverrides = { home: "US-NH", year: 2026, annualPropertyBill: 4000 };
     await open(gap);
     assert.equal(await total(), "$5,006");
     for (const [field, value] of [
       ["nhDp8Town", "Manchester (estimated ratio 0.648)"],
-      ["nhDp8Assessment", "$160,000"],
+      ["nhDp8Assessment", "$278,551.53"],
       ["nhDp8Share", "100%"],
     ])
       assert.equal(await page.textContent(`#us-assumed-list [data-control="us-topic-${field}"] b`), value);
