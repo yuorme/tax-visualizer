@@ -144,6 +144,7 @@ function checkLines(sample: Sample, sheet: Row) {
 test("Maryland Form 502, separate relief and both signed returns agree on every launch key", () => {
   assert.equal(cases.length, 30);
   let grants = 0;
+  let rawPass = 0;
   for (const sample of cases) {
     const id = key(sample);
     assert.check(id);
@@ -155,22 +156,8 @@ test("Maryland Form 502, separate relief and both signed returns agree on every 
     assert.ok(pe, id);
     assert.equal(pe.md_montgomery_eitc, "0.0000", id);
     assert.equal(pe.household_refundable_local_tax_credits, "0.0000", id);
-  }
-  assert.equal(grants, 8);
-});
-
-test("Maryland preserves the raw observations and requires each reviewed replacement", () => {
-  let rawPass = 0;
-  let county = 0;
-  let refunds = 0;
-  let grants = 0;
-  for (const sample of cases) {
-    const id = key(sample);
-    const sheet = tables.hand.get(id);
-    assert.ok(sheet, id);
     const raw = scoreCase(sample, tables, { ...evidence, findings: [] });
     const run = scoreCase(sample, tables, evidence);
-    assert.ok(acceptsRun(run), id);
     assert.ok(run.filedWorksheets?.aligned && run.filedWorksheets.statewide, id);
     assert.ok(
       Object.values(run.handDifferences).every(d => assert.within(d, 0, 0.01)),
@@ -179,6 +166,20 @@ test("Maryland preserves the raw observations and requires each reviewed replace
     assert.equal(run.delta, raw.delta);
     assert.deepEqual(run.rawStatewide, raw.rawStatewide);
     if (acceptsRun(raw)) rawPass++;
+  }
+  assert.deepEqual({ rawPass, grants }, { rawPass: 4, grants: 8 });
+});
+
+test("Maryland requires each reviewed replacement", () => {
+  let county = 0;
+  let refunds = 0;
+  let grants = 0;
+  for (const sample of cases) {
+    const id = key(sample);
+    const sheet = tables.hand.get(id);
+    assert.ok(sheet, id);
+    const raw = scoreCase(sample, tables, { ...evidence, findings: [] });
+    assert.ok(acceptsRun(scoreCase(sample, tables, evidence)), id);
     const fixes = evidence.findings.filter(f => f.id === id);
     for (const [view, original] of [
       ["aligned", raw],
@@ -215,7 +216,7 @@ test("Maryland preserves the raw observations and requires each reviewed replace
     }
   }
   assert.equal(evidence.findings.length, 34);
-  assert.deepEqual({ rawPass, county, refunds, grants }, { rawPass: 4, county: 18, refunds: 8, grants: 8 });
+  assert.deepEqual({ county, refunds, grants }, { county: 18, refunds: 8, grants: 8 });
 });
 
 test("Maryland rejects offsetting $14 swaps and every blanked required zero before netting", () => {
@@ -226,7 +227,8 @@ test("Maryland rejects offsetting $14 swaps and every blanked required zero befo
   };
   for (const [id, sheet] of tables.hand) {
     for (const [field, value] of Object.entries(sheet)) {
-      if (value === "0.0000") assert.throws(() => mutate(id, { [field]: "" }), new RegExp(`missing ${field}`));
+      if (value === "0.0000" || field === "default-local-refund")
+        assert.throws(() => mutate(id, { [field]: "" }), new RegExp(`missing ${field}`));
     }
   }
   for (const [id, plus, minus] of [
@@ -235,6 +237,7 @@ test("Maryland rejects offsetting $14 swaps and every blanked required zero befo
     ["MD/single/owner", "county-income", "state-income"],
     ["MD/single/owner", "default-city-income", "default-county-income"],
     ["MD/single/owner", "federal-social-security", "federal-medicare"],
+    ["MD/mfj-eitc-two-children/renter", "default-local-refund", "default-annual"],
     ["MD/mfj-eitc-two-children/renter", "md-child-credit", "md-eitc-reconciliation-refundable"],
     ["MD/mfj-eitc-two-children/renter", "md-renters-credit", "md-child-credit"],
   ]) {
