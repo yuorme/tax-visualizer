@@ -301,3 +301,24 @@ test("NL calendar children: independent ordinary and combined payments include s
     near(senior, c.expected, `${c.id}: calendar correction`);
   }
 });
+
+test("Manitoba 55 PLUS eligibility ends before the last printed junior rows", () => {
+  for (const y of [...years, loadYear(2025), loadYear(2026)]) {
+    const mb = y.provinces.find(p => p.code === "MB");
+    assert.ok(mb);
+    for (const [adults, ceiling, perAdult] of [
+      [1, 9722.4, 73.2],
+      [2, 16207.2, 69.2],
+    ]) {
+      for (const cents of [0, 1]) {
+        const people = Array.from({ length: adults }, (_, i) => ({
+          age: 60,
+          birthMonth: 1,
+          oth: i === 0 ? ceiling + cents / 100 : 0,
+        }));
+        const result = household(y, mb, input(people));
+        near(result.breakdown.provincialSupplements?.total ?? 0, cents ? 0 : adults * perAdult, String(y.year));
+      }
+    }
+  }
+});

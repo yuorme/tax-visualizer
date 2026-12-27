@@ -621,22 +621,18 @@ for a ruling. [#914](https://github.com/yuorme/tax-visualizer/issues/914) record
 
 ### Manitoba, 2019–2026 — 55 PLUS junior component terminal band
 
-Manitoba's 55 PLUS regulation conflicts with itself: its 2008 amendment extended the section 4 payment tables by
-one income band without raising the eligibility ceiling in section 2(1).
+**Ruling, 2026-12-27 ([#1062][i1062]).** Both tables in [M.R. 129/2008, s. 3][mb-55-129]
+([registered August 15, published August 23, 2008](https://web2.gov.mb.ca/laws/regs/annual/2008/129.pdf))
+begin “Where the eligibility criteria of section 2 are met”. The [consolidation][mb-55-reg]
+([M.R. 64/90](https://web2.gov.mb.ca/laws/regs/current/064-90.php?lang=en), checked 2026-12-27)
+retains that condition in both subsections. Section 2(1)(c)–(d) requires “$9,722.40 or less”
+or “$16,207.20 or less” respectively. The last printed rows cannot confer eligibility.
 
-**The conflicting official sources.**
-- [Current regulation, s. 2(1)][mb-55-reg] caps junior-component eligibility at **$9,722.40** (single) and
-  **$16,207.20** (couple).
-- [M.R. 129/2008][mb-55-129] replaced section 4's payment tables so the last paid band runs through **$9,746.40**
-  (single) and **$16,255.20** (couple), without amending section 2(1). The active
-  [Manitoba government 55 PLUS page][mb-55-web] also states the higher `$9,746.40` / `$16,255.20` ceilings.
-
-**Household impact.** Inside the disputed final band (`$9,722.41–$9,746.40` single; `$16,207.21–$16,255.20`
-couple), section 4 implies payments of **$55.60/year** (single) or **$52/year per eligible adult**
-(**$104/year** for a two-senior couple), whereas strict section 2(1) pays `$0`.
-
-**Engine and status.** The model uses section 4. Actual adjudication is unconfirmed ([#1062][i1062]).
-See [evidence-mb-phase2.md][mb-p2] and [196-history/MB.md][mb-196].
+The [program page](https://www.gov.mb.ca/fs/eia/55plus.html) instead offers partial benefits
+“up to $9,746.40” and “up to $16,255.20” ([November 5, 2026 extract][mb-55-web]).
+For 2019–2026 the page here formerly followed those limits. It now applies section 2 first.
+See the [independent calculations](verification/1062-mb-junior.md), superseding the boundary
+choice in [the original note][mb-p2] and [historical handoff][mb-196].
 
 ## Template for future entries
 
