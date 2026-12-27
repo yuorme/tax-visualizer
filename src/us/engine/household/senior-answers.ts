@@ -31,6 +31,7 @@ export interface AssumedAnswer {
   note: string;
   reliefChoice?: "Yes" | "No";
   paymentDetail?: string;
+  rentUtilities?: string;
   billKind?: "scaled" | "senior" | "ordinary";
 }
 
@@ -217,6 +218,7 @@ export function seniorAnswers(
         control: "monthlyQualifyingRent",
         label: "Monthly gross rent (USD)",
         effective: dollars(quantities.monthlyQualifyingRent.value),
+        rentUtilities: `${rate}% (${dollars(utilities)} a year)`,
         note: `Maine uses gross rent of ${dollars(quantities.monthlyQualifyingRent.value)} a month. After taking off ${dollars(utilities)} for utilities (assumed ${rate}%), ${dollars(gross - utilities)} qualifies for the year. Change rent under Home.`,
       });
     }

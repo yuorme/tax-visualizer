@@ -269,6 +269,17 @@ function stateAnswers(
   const answers: Assumed[] = [];
   for (const answer of column.assumedAnswers) {
     if (answer.billKind) continue;
+    // Gross rent is shared. Only Maine's utility allowance remains assumed
+    // when the visitor has entered that rent.
+    if (answer.rentUtilities) {
+      answers.push({
+        id: "",
+        label: "Utilities included in rent",
+        value: answer.rentUtilities,
+        note: "You can’t change this percentage here.",
+      });
+      continue;
+    }
     // On a confirmed gross bill the calculator still estimates the additional
     // credit. Keep its amount below the list, without asking about relief again.
     if (
@@ -383,6 +394,8 @@ export function showAssumed(
   }
   const states = typicalStates(results);
   const homeRates: [string, string][] = [];
+  const { list: typical, zero } = typicalAmounts(results, nameOf);
+  const rent = typical.find(answer => answer.id === "us-topic-monthlyQualifyingRent");
   if (states)
     list.append(
       element(
@@ -397,14 +410,17 @@ export function showAssumed(
   ] as const) {
     if (!state || stateIn(results, state)?.status !== "complete") continue;
     const name = jurisdictionNames[state];
-    // Everything here is about this state, so its name isn't repeated.
-    const answers = [
-      ...propertyBill(column, scenario, find("annualPropertyBill", state)),
-      ...stateAnswers(column, state, scenario, names).map(answer => ({
-        ...answer,
-        label: answer.label.replace(` (${name})`, "").replace(` for ${name}`, ""),
-      })),
-    ];
+    const answers = propertyBill(column, scenario, find("annualPropertyBill", state));
+    for (const answer of stateAnswers(column, state, scenario, names)) {
+      // A state may also assume how that same rent qualifies for its credit.
+      if (rent && answer.id === rent.id) {
+        const detail = `${name} assumes ${answer.value.toLowerCase()}.`;
+        rent.note = rent.note ? `${rent.note} ${detail}` : detail;
+        continue;
+      }
+      answer.label = answer.label.replace(` (${name})`, "").replace(` for ${name}`, "");
+      answers.push(answer);
+    }
     // A household calculation can replace the benchmark rate. Show the charge in this column.
     if (column.status === "available") {
       for (const [key, id, label] of [
@@ -437,8 +453,6 @@ export function showAssumed(
     ].filter(text => text !== false);
     if (answers.length) groups.push({ name, answers, note: why.join(" ") });
   }
-  const { list: typical, zero } = typicalAmounts(results, nameOf);
-
   // Keep familiar facts in a single short line per person. Each answer can be changed independently.
   let facts = 0;
   function factsFor(who: string, answers: [string, string, string?][], parent = list) {

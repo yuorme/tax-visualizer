@@ -218,6 +218,11 @@ async function homeEstimates(page, fits) {
     await page.goto(link({ ...maine, household }));
     await settled();
     assert.equal(await page.inputValue("#us-topic-monthlyQualifyingRent"), "1,329");
+    assert.equal(await assumed("monthlyQualifyingRent").count(), household.monthlyQualifyingRent === undefined ? 1 : 0);
+    const utilities = page.locator("#us-assumed-list li").filter({ hasText: "Utilities included in rent" });
+    assert.equal(await utilities.count(), 1);
+    // $1,329 × 12 × 15% = $2,392.20, rounded to whole dollars.
+    assert.match(await utilities.textContent(), /15% \(\$2,392 a year\).*can’t change this percentage/);
     await tooltip("About Gross rent", /gross rent of \$1,329.*\$2,392 for utilities.*15%.*\$13,556 qualifies/);
   }
   for (const [state, expected] of [

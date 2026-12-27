@@ -190,6 +190,18 @@ function tools(page) {
 }
 
 const cases = {};
+cases["disclosure: Hawaii and Maine share one monthly rent"] = async ({ page, open, box }) => {
+  await open(renter("US-HI", single, [adult(1, { age: 30, grossAnnualWages: 25000 })]), "Home", "US-ME");
+  await assumptions(page);
+  const list = page.locator("#us-assumed-list");
+  const rent = list.locator('button[data-control="us-topic-monthlyQualifyingRent"]');
+  assert.equal(await rent.count(), 1);
+  assert.match(await list.textContent(), /Hawaii assumes typical monthly rent in a taxed building/);
+  assert.match(await list.textContent(), /Utilities included in rent.*15%/);
+  await rent.click();
+  assert.ok(await box("monthlyQualifyingRent").evaluate(el => el === document.activeElement));
+};
+
 cases["disclosure: shared Social Security answers appear once per person"] = async ({ page, open }) => {
   const people = [1, 2].map(n => adult(n, { age: 70, unfiledSocialSecurity: { gross: 20000 } }));
   await open(renter("US-NJ", joint, people, {}, rent), "Retirement", "US-MI");
