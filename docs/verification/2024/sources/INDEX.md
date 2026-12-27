@@ -16,6 +16,7 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [1069-qc-taxation-act-1029-8-61-104](1069-qc-taxation-act-1029-8-61-104.txt) | Gazette officielle du Québec, Vol. 155, No. 46, Part 2 (2023), p. 2827 — Taxation Act §1029.8.61.104 | https://www.publicationsduquebec.gouv.qc.ca/fileadmin/gazette/pdf_encrypte/gaz_entiere/2346-A.pdf | 2026-12-21 | `08493242421b96e5ae022d56a06dc3fa8a07104e7608a848577fd2688994bda7` |
 | [258-schedule-q](258-schedule-q.txt) | Schedule Q – Retirement Income Transferred to Your Spouse | https://www.revenuquebec.ca/documents/en/formulaires/tp/2024-12/TP-1.D.Q-V(2024-12).pdf | 2026-11-28 | `6430682c976810de6fecc687c2b3ec2b7ae16acff78579025ea87e8435c36d85` |
 | [258-t1032](258-t1032.txt) | Joint Election to Split Pension Income | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t1032/t1032-24e.pdf | 2026-11-28 | `7823a7f9cdfc922d9e0931e40d2a7088b50a5e286af260029b791665c6330284` |
 | [310-bc-hog-2025-continuity](310-bc-hog-2025-continuity.txt) | BC Gov News | https://news.gov.bc.ca/releases/2024FIN0056-001688 | 2026-11-28 | `810e0f820300e36be4630369ed11749010036610764679ac5faa38244cdd80f6` |
