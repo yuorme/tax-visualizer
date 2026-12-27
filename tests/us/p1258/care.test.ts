@@ -7,10 +7,13 @@ import type { Jurisdiction } from "../../../src/us/contracts/values.ts";
 import { form2441 } from "../../../src/us/engine/federal/care.ts";
 import { calculateWageBases } from "../../../src/us/engine/federal/index.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
+import { createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
 import { applyCareDrafts, careDraftsFromScenario, nextCarePerson } from "../../../src/us/ui/topics/care.ts";
 import { topicEstimate } from "../../../src/us/ui/topics/estimate.ts";
+import { input as stage } from "../p6c-sc/helpers.ts";
 import { child, household } from "../p414-south-central/production.ts";
 import golden from "./golden.json" with { type: "json" };
+import stateGolden from "./state-golden.json" with { type: "json" };
 
 // Independent arithmetic and the state form lines are in docs/verification/2026/us/p1258.md.
 const data = productionYear(2026);
@@ -379,4 +382,313 @@ test("a newborn's time alive is disclosed when unknown and an entered residence 
   assert.equal(priced(s).basis, 3000);
   Object.assign(row, { residenceTestMet: true });
   assert.equal(priced(s).basis, 6000);
+});
+
+const ny = "credit:ny-dependent-care-2026:applied";
+const city = "credit:nyc-dependent-care-inventory:applied";
+const hi = "credit:hi-dependent-care-credit:applied";
+const or = "credit:or-working-family-dependent-care:applied";
+
+function cousin(s: UsScenario, index = 1): UsScenario["filingUnit"]["dependents"][number] {
+  return Object.assign(s.filingUnit.dependents[index], {
+    relationship: "other" as const,
+    childTaxCreditQualifyingChild: false,
+    eitcQualifyingChild: false,
+    otherDependentCreditEligible: true,
+    grossIncome: 0,
+  });
+}
+
+for (const status of ["head", "joint"] as const) {
+  const head = status === "head";
+  const amounts = stateGolden[status];
+  for (const home of ["US-NY", "US-HI"] as const) {
+    test(`${home} ${status} counts a supported cousin independently of Form 2441`, () => {
+      const s = head ? family(home, [7, 10], [75000]) : family(home);
+      cousin(s);
+      const care = s.filingUnit.dependentCare;
+      assert.ok(care);
+      care.persons[0].netExpenses = head ? (home === "US-NY" ? 6000 : 16000) : 15000;
+      const total = home === "US-NY" ? amounts.ny : amounts.hi;
+      assert.deepEqual(priced(s), { ...stateGolden.federalOne, total });
+      zero(s);
+      assert.deepEqual(priced(s), { ...stateGolden.federalOne, total });
+      const state = reviewResult(s).state;
+      assert.equal(state[home === "US-NY" ? ny : hi], home === "US-NY" ? amounts.nyCredit : amounts.hiCredit);
+    });
+  }
+}
+
+test("a relative's care row never substitutes for the federal qualifying-child relationship", () => {
+  const s = family("US-TX");
+  const d = cousin(s);
+  const row = zero(s);
+  assert.equal(priced(s).count, 1);
+  row.netExpenses = 1000;
+  assert.equal(priced(s).count, 1);
+  d.age = row.ageAtCare = 68;
+  d.permanentlyDisabled = true;
+  Object.assign(row, { incapableOfSelfCare: true });
+  assert.equal(priced(s).count, 2);
+  Object.assign(row, { residenceTestMet: false });
+  assert.equal(priced(s).count, 1);
+});
+
+for (const home of ["US-NY", "US-HI"] as const) {
+  const id = home === "US-NY" ? ny : hi;
+  const both = home === "US-NY" ? stateGolden.joint.nyCredit : stateGolden.joint.hiCredit;
+  const one = home === "US-NY" ? stateGolden.nyOne : stateGolden.hiOne;
+  function pair() {
+    const s = family(home, [4, 12]);
+    const d = cousin(s);
+    const care = s.filingUnit.dependentCare;
+    assert.ok(care);
+    care.persons[0].netExpenses = 15000;
+    return { s, d, award: () => reviewResult(s).state[id] };
+  }
+
+  test(`${home} tests dependency, home, incapacity and the actual age cutoff`, () => {
+    const { s, d, award } = pair();
+    d.grossIncome = 5299;
+    assert.equal(award(), both);
+    d.grossIncome = 5300;
+    assert.equal(award(), one);
+    d.grossIncome = 0;
+    d.dcChildCare = { birthMonth: 1, receivedDistrictSubsidy: false, claimedByAnotherTaxpayer: true };
+    assert.equal(award(), one);
+    delete d.dcChildCare;
+    d.monthsInHome = 0;
+    assert.equal(award(), one);
+    d.monthsInHome = 12;
+    d.otherDependentCreditEligible = false; // Another taxpayer's qualifying child.
+    assert.equal(award(), one);
+    d.otherDependentCreditEligible = true;
+    d.age = 13;
+    d.januaryFirstBirthday = false;
+    assert.equal(award(), home === "US-HI" ? both : one);
+    d.januaryFirstBirthday = true;
+    assert.equal(award(), one);
+    d.age = 68;
+    d.permanentlyDisabled = true;
+    const p = zero(s);
+    Object.assign(p, { incapableOfSelfCare: true });
+    assert.equal(award(), both);
+    Object.assign(p, { residenceTestMet: false });
+    assert.equal(award(), one);
+  });
+
+  test(`${home} discloses a newborn relative's residence and respects time alive and explicit answers`, () => {
+    const { s, d, award } = pair();
+    d.age = 0;
+    d.eligibleSsn = false;
+    d.monthsInHome = 3;
+    const homeData = { ...data, jurisdictions: data.jurisdictions.filter(j => j.jurisdiction === home) };
+    const assumed = () =>
+      calculateHousehold(s, homeData, { typicalSeniorHomes: [home] }).results[0].assumedAnswers?.some(a =>
+        a.label.includes("residence for state care"),
+      );
+    assert.ok(assumed());
+    assert.equal(award(), both);
+    d.dcChildCare = { birthMonth: 1, receivedDistrictSubsidy: false, claimedByAnotherTaxpayer: false };
+    assert.ok(!assumed());
+    assert.equal(award(), one);
+    d.dcChildCare.birthMonth = 9;
+    assert.equal(award(), both);
+    Object.assign(zero(s), { residenceTestMet: false });
+    assert.equal(award(), one);
+  });
+
+  test(`${home} two cousins, one bill and no federal qualifying child`, () => {
+    const { s, award } = pair();
+    cousin(s, 0);
+    assert.equal(award(), both);
+    assert.equal(reviewResult(s).lines.dependentCareCredit ?? 0, 0);
+    Object.assign(zero(s), { residenceTestMet: false });
+    assert.equal(award(), one);
+    if (home === "US-NY") {
+      s.filingUnit.nyCareWorksheet = { qualifyingPersons: 0, netExpenses: 0 };
+      assert.equal(award(), 0);
+    }
+  });
+}
+
+test("NYC allocates IT-216 to actual payments for claimed §21 dependents under four", () => {
+  const s = family("US-NY", [2, 3], [25000]);
+  const u = s.filingUnit;
+  u.nycCareResidence = "full-year";
+  cousin(s);
+  assert.ok(u.dependentCare);
+  const a = u.dependentCare.persons[0];
+  const b = zero(s);
+  const check = (expected: number) => {
+    const r = reviewResult(s);
+    assert.equal(r.state[ny], stateGolden.nyc.state);
+    assert.equal(r.state[city], expected);
+  };
+  a.netExpenses = 6000;
+  check(stateGolden.nyc.own);
+  a.netExpenses = b.netExpenses = 3000;
+  check(stateGolden.nyc.shared);
+  a.netExpenses = 0;
+  b.netExpenses = 6000;
+  check(stateGolden.nyc.relative);
+  u.nyCareWorksheet = { qualifyingPersons: 2, netExpenses: 6000, underFourDependentExpenses: 3000 };
+  check(stateGolden.nyc.shared);
+});
+
+test("Schedule X uses its own count for the student monthly floor too", () => {
+  const s = family("US-HI", [4, 12], [50000, 0]);
+  cousin(s);
+  const u = s.filingUnit;
+  u.adults[1].careFullTimeStudent = true;
+  assert.ok(u.dependentCare);
+  u.dependentCare.deemedEarningsMonths = Array.from({ length: 5 }, (_, i) => ({
+    workerId: "adult-1",
+    month: i + 1,
+    actualEarnedIncome: 0,
+    reason: "student",
+  }));
+  const result = reviewResult(s);
+  assert.equal(result.lines.careExpenseBasis, 1250);
+  assert.equal(result.state[hi], stateGolden.hiStudent);
+});
+
+for (const [index, credit] of stateGolden.oregon.credits.entries()) {
+  test(`OR household with a released exemption and ${index + 1} ${index ? "children" : "child"}`, () => {
+    const s = family("US-OR", [7, 10, 11].slice(0, index + 1), [21640]);
+    const u = s.filingUnit;
+    const released = u.dependents[0];
+    released.childTaxCreditQualifyingChild = false;
+    assert.ok(u.dependentCare);
+    u.dependentCare.persons[0].netExpenses = 1000;
+    const result = reviewResult(s);
+    assert.equal(result.state[or], credit);
+    if (index < 2) assert.equal(result.total, index ? stateGolden.oregon.two : stateGolden.oregon.one);
+    released.orWfhdcHouseholdMember = true;
+    assert.equal(reviewResult(s).total, result.total);
+    released.orWfhdcHouseholdMember = false;
+    assert.equal(reviewResult(s).state[or], index ? stateGolden.oregon.credits[index - 1] : 0);
+    if (index) {
+      delete released.orWfhdcHouseholdMember;
+      u.dependentCare.persons[0].personId = "kid-1";
+      u.dependentCare.persons[0].ageAtCare = 10;
+      assert.equal(reviewResult(s).state[or], credit);
+    }
+  });
+}
+
+test("OR standalone uses the filed persons and benefits on both passes", () => {
+  const input = stage(
+    {
+      id: "filed",
+      jurisdiction: "US-OR",
+      income: 84000,
+      wages: [49000, 35000],
+      tax: 4000,
+      status: "married-filing-jointly",
+      childAges: [4, 13],
+      programs: ["or-working-family-dependent-care-v1"],
+      expected: {},
+      net: 0,
+    },
+    data,
+  );
+  input.federalCareSource = "filed";
+  input.filingUnit.dependents[1].januaryFirstBirthday = false;
+  input.filingUnit.dependentCare = {
+    persons: [{ personId: "child-0", ageAtCare: 4, netExpenses: 13500 }],
+    excludedDependentCareBenefits: 2000,
+  };
+  const calc = createStateCreditCalculator({ federalData: data.federal });
+  assert.equal(input.federal.pass, "final");
+  const lines = input.federal.lines;
+  for (const [count, expected] of [
+    [2, stateGolden.oregon.filed],
+    [1, stateGolden.oregon.filedOne],
+    [0, 0],
+  ]) {
+    lines.additionalLines = {
+      careNetExpenses: count ? 13500 : 0,
+      careQualifyingPersons: count,
+      careExcludedBenefits: count ? 2000 : 0,
+      careExpenseBasis: count === 2 ? 4000 : count ? 1000 : 0,
+    };
+    for (const federal of [input.federal, { pass: "preliminary" as const, linesBeforeIncomeTaxSalt: lines }]) {
+      const result = calc({ ...input, federal });
+      assert.equal(result.status, "complete");
+      assert.equal(result.value.returnLines[or], expected);
+    }
+  }
+});
+
+test("Schedule X discloses a relative's missing birthday and keeps a post-birthday payment out", () => {
+  const s = family("US-HI", [4, 13]);
+  const d = cousin(s);
+  assert.ok(s.filingUnit.dependentCare);
+  s.filingUnit.dependentCare.persons[0].netExpenses = 15000;
+  const home = { ...data, jurisdictions: data.jurisdictions.filter(j => j.jurisdiction === s.home) };
+  const answers = () => calculateHousehold(s, home, { typicalSeniorHomes: [s.home] }).results[0].assumedAnswers;
+  assert.ok(answers()?.some(a => a.label.includes("Hawaii care limit") && a.note.includes("January 1")));
+  assert.equal(reviewResult(s).state[hi], stateGolden.joint.hiCredit);
+  d.januaryFirstBirthday = false;
+  const row = zero(s);
+  row.netExpenses = 1000;
+  assert.ok(!answers()?.some(a => a.label.includes("Hawaii care limit")));
+  assert.equal(reviewResult(s).state[hi], stateGolden.joint.hiCredit);
+  row.ageAtCare = 12;
+  assert.equal(reviewResult(s).state[hi], stateGolden.head.hiCredit);
+});
+
+test("Schedule X keeps filed federal amounts and adds a state-only qualifying relative", () => {
+  for (const student of [false, true]) {
+    const input = stage(
+      {
+        id: "schedule-x",
+        jurisdiction: "US-HI",
+        income: student ? 50000 : 135000,
+        wages: student ? [50000, 0] : [75000, 60000],
+        tax: 4000,
+        status: "married-filing-jointly",
+        childAges: [4, 9],
+        programs: ["hi-schedule-x-care-v1"],
+        expected: {},
+        net: 0,
+      },
+      data,
+    );
+    input.federalCareSource = "filed";
+    input.filingUnit.dependents[1] = child(9, {
+      relationship: "other",
+      eitcQualifyingChild: false,
+      childTaxCreditQualifyingChild: false,
+      otherDependentCreditEligible: true,
+    });
+    input.filingUnit.dependentCare = {
+      persons: [{ personId: "child-0", ageAtCare: 4, netExpenses: 0 }],
+      excludedDependentCareBenefits: 2500,
+      deemedEarningsMonths: [],
+    };
+    const calc = createStateCreditCalculator({ federalData: data.federal });
+    assert.equal(input.federal.pass, "final");
+    const lines = input.federal.lines;
+    lines.additionalLines = {
+      careNetExpenses: 15000,
+      careQualifyingPersons: 1,
+      careExcludedBenefits: 0,
+      careEarnedIncomeLimit: student ? 1250 : 60000,
+      careExpenseBasis: student ? 1250 : 3000,
+    };
+    for (const federal of [input.federal, { pass: "preliminary" as const, linesBeforeIncomeTaxSalt: lines }]) {
+      const result = calc({ ...input, federal });
+      assert.equal(result.status, "complete");
+      assert.equal(result.value.returnLines[hi], student ? stateGolden.hiStudent : stateGolden.joint.hiCredit);
+    }
+    if (!student) {
+      lines.additionalLines = {};
+      input.filingUnit.dependentCare.persons[0].netExpenses = 15000;
+      const saved = calc(input);
+      assert.equal(saved.status, "complete");
+      assert.equal(saved.value.returnLines[hi], stateGolden.joint.hiCredit);
+    }
+  }
 });

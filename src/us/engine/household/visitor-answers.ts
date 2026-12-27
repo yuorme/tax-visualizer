@@ -1,3 +1,4 @@
+import dependentLimits from "../../../../data/us/2026/dependent-defaults.json" with { type: "json" };
 import retirement from "../../../../data/us/2026/disability-retirement.json" with { type: "json" };
 import { attainedAge, type FilingUnit, type UsScenario } from "../../contracts/household.ts";
 import type { JurisdictionInputs, SharedHouseholdQuantities } from "../../contracts/stages.ts";
@@ -5,10 +6,11 @@ import type { JurisdictionInputs, SharedHouseholdQuantities } from "../../contra
 import type { JurisdictionData } from "../../data/schema.ts";
 import type { OwnerScenario } from "../../data/senior-residences.ts";
 import { assumptionInput } from "../defaults/resolve.ts";
-import { annualCarePeople, careEarnings, deemedCareAdults } from "../federal/care.ts";
+import { annualCarePeople, careEarnings, careResidence, deemedCareAdults } from "../federal/care.ts";
 import { number } from "../federal/parameters.ts";
 import { benefitStatements } from "../federal/seniors.ts";
 import type { HouseholdJurisdictionResult } from "../household.ts";
+import { careDependent } from "../state/credits/dependent-care.ts";
 import { byStatus, section24Dependent } from "../state/credits/shared.ts";
 import { roundProduct } from "../state/federal-deduction/rounding.ts";
 import { paRetirementCompensation } from "../state/local-income.ts";
@@ -119,6 +121,19 @@ function visitorCare(
     );
   }
   if (!care?.persons.length && !unit.paScheduleDC) return;
+  if (state === "US-HI" || (state === "US-NY" && !unit.nyCareWorksheet)) {
+    const half = dependentLimits.monthsAtHomeOver;
+    for (const [i, d] of unit.dependents.entries()) {
+      if (
+        d.relationship === "other" &&
+        d.age === 0 &&
+        !care?.persons.some(p => p.personId === d.id) &&
+        careResidence(d, half) === undefined &&
+        careDependent(d, half)
+      )
+        answers.push(unavailable(`Dependent ${i + 1} residence for state care`, "Lived with you since birth"));
+    }
+  }
   switch (state) {
     case "US-ME":
       if (!unit.meCareProviderExpenses) {
@@ -610,11 +625,14 @@ export function answerVisitorGaps(
           add("", "Massachusetts unlisted care recipients", "No additional qualifying people");
         }
         break;
+      case "hiCareBirthday":
+        add("", "Hawaii care limit for supported relatives", "Thirteenth birthday after January 1 unless entered");
+        break;
       case "orWfhdcHouseholdMember":
         add(
           "",
           "Oregon care household membership",
-          "Other claimed relatives count from six months at home. No custody releases or related foster placements",
+          "Other claimed relatives count from six months at home. Custodial children stay counted after a release. No related foster placements",
         );
         break;
       case "orOnlyChild":

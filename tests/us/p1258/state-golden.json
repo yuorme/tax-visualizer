@@ -1,0 +1,16 @@
+{
+  "head": { "ny": 8281.7, "hi": 8627.5, "nyCredit": 2400, "hiCredit": 2400 },
+  "joint": { "ny": 23841.1, "hi": 23520.5, "nyCredit": 1500, "hiCredit": 2250 },
+  "federalOne": { "count": 1, "basis": 3000, "credit": 1050 },
+  "nyOne": 750,
+  "hiOne": 1500,
+  "nyc": { "state": 3150, "shared": 1181, "own": 2363, "relative": 0 },
+  "hiStudent": 400,
+  "oregon": {
+    "one": -3222.34,
+    "two": -8378.34,
+    "credits": [700, 600, 550],
+    "filed": 1240,
+    "filedOne": 800
+  }
+}

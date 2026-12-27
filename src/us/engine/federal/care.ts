@@ -81,14 +81,15 @@ function resolveCarePeople(unit: FilingUnit, params: Fields, visitor = false): C
   const newborns: Dependent[] = [];
   function include(child: Dependent, row?: CarePerson) {
     if (child.providedOverHalfOwnSupport) return;
+    // §21(b)(1)(A) requires a §152(c) relationship even for a named recipient.
+    // A supported relative can still qualify under the separate incapacity test.
+    if (child.relationship === "other" && !row?.incapableOfSelfCare) return;
     const resident = careResidence(child, half, row?.residenceTestMet);
     if (resident === false) return;
     // A named claim attests identity, custody and (for a newborn) time alive.
     // Neither an SSN nor an exemption release alone decides §21 eligibility.
     const identified =
-      row ||
-      (child.relationship !== "other" &&
-        (child.childTaxCreditQualifyingChild || child.otherDependentCreditEligible || child.eitcQualifyingChild));
+      row || child.childTaxCreditQualifyingChild || child.otherDependentCreditEligible || child.eitcQualifyingChild;
     const incapable = row?.incapableOfSelfCare;
     const birthday = child.age === ageLimit && !incapable;
     const january =
