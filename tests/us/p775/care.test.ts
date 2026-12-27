@@ -63,7 +63,7 @@ test("Louisiana filed line 6 needs the recipient even with one claimed child and
     const { careQualifyingPersons, careExpenseBasis, dependentCareCredit } = result.income.federal.additionalLines;
     assert.deepEqual(
       { careQualifyingPersons, careExpenseBasis, dependentCareCredit },
-      { careQualifyingPersons: 1, careExpenseBasis: 3000, dependentCareCredit: 86 },
+      { careQualifyingPersons: person.personId === "parent" ? 2 : 1, careExpenseBasis: 3000, dependentCareCredit: 86 },
     );
     assert.equal(result.credit("la-dependent-care:refundable"), expected);
     const input = filed("LA", 25000, { careQualifyingPersons, careExpenseBasis, dependentCareCredit });

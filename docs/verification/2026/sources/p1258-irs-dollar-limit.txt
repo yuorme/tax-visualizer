@@ -1,0 +1,340 @@
+Title: IRS 2026 draft Publication 503, dollar limit
+URL: https://www.irs.gov/pub/irs-dft/p503--dft.pdf
+Fetched: 2026-12-26
+SHA-256 of the original: 7d2218243ce4e924ce530c57f94ae5804de660d0e291321e460ca772c93409c1
+Publication date modified: 2026-10-28
+PDF pages: 11-13 of 21
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 11 of 21 ---
+
+TREASURY/IRS AND OMB USE ONLY DRAFT
+DRAFT
+DRAFTProvider refusal. If the provider refuses to give you
+the identifying information, you should report on Form
+2441 whatever information you have (such as the name
+and address). Enter “See Attached Statement” on any line
+for which you don’t have the information. Then attach a
+statement explaining that you requested the information
+from the care provider, but the provider didn’t give you
+the information. Be sure to write your name and SSN on
+this statement. The statement will show that you used due
+diligence in trying to furnish the necessary information.
+U.S. citizens and resident aliens living abroad. If you
+are living abroad, your care provider may not have, and
+may not be required to get, a U.S. taxpayer identification
+number (for example, an SSN or an EIN). If so, enter
+“LAFCP” (Living Abroad Foreign Care Provider) in the
+space for the care provider’s taxpayer identification num
+ber.
+How To Figure the Credit
+Your credit is a percentage of your work-related expenses.
+Your expenses are subject to the earned income limit and
+the dollar limit. The percentage is based on your adjusted
+gross income.
+Figuring Total Work-Related
+Expenses
+To figure the credit for 2026 work-related expenses, count
+only those you paid by December 31, 2026.
+Expenses prepaid in an earlier year. If you pay for
+services before they are provided, you can count the pre
+paid expenses only in the year the care is received. Claim
+the expenses for the later year as if they were actually paid
+in that later year.
+Expenses not paid until the following year. Don’t
+count 2025 expenses that you paid in 2026 as work-rela
+ted expenses for 2026. You may be able to claim an addi
+tional credit for them on your 2026 return, but you must
+figure it separately. See Payments for prior-year expenses
+under Amount of Credit, later.
+Tip: If you had expenses in 2026 that you didn’t pay
+until 2027, you can’t count them when figuring your 2026
+credit. You may be able to claim a credit for them on your
+2027 return.
+Expenses reimbursed. If your employer reimburses
+your employment-related expenses under a dependent
+care assistance program, you can’t count the expenses
+that are reimbursed as work-related expenses.
+If a state social services agency pays you a nontaxable
+amount to reimburse you for some of your child and de
+pendent care expenses, you can’t count the expenses that
+are reimbursed as work-related expenses.
+Example. You paid work-related expenses of $3,000.
+You are reimbursed $2,000 by a state social services
+agency. You can use only $1,000 to figure your credit.
+Medical expenses. Some expenses for the care of quali
+fying persons who aren’t able to care for themselves may
+qualify as work-related expenses and also as medical ex
+penses. You can use them either way, but you can’t use
+the same expenses to claim both a credit and a medical
+expense deduction.
+If you use these expenses to figure the credit and they
+are more than the earned income limit or the dollar limit,
+discussed later, you can add the excess to your medical
+expenses. However, if you use your total expenses to fig
+ure your medical expense deduction, you can’t use any
+part of them to figure your credit. For information on med
+ical expenses, see Pub. 502, Medical and Dental Expen
+ses.
+Caution: Amounts excluded from your income under
+your employer’s dependent care benefits plan can’t be
+used to claim a medical expense deduction.
+Dependent Care Benefits
+If you receive dependent care benefits, your dollar limit
+for purposes of the credit may be reduced. See Reduced
+Dollar Limit, later. But, even if you can’t take the credit,
+you may be able to take an exclusion or deduction for the
+dependent care benefits.
+Dependent care benefits. Dependent care benefits in
+clude:
+1. Amounts your employer paid directly to either you or
+your care provider for the care of your qualifying per
+son while you work,
+2. The fair market value of care in a daycare facility pro
+vided or sponsored by your employer, and
+3. Pre-tax contributions you made under a dependent
+care flexible spending arrangement.
+Your salary may have been reduced to pay for these ben
+efits. If you received dependent care benefits as an em
+ployee, they should be shown in box 10 of your Form W-2,
+Wage and Tax Statement. See Statement for employee,
+later. Benefits you received as a partner should be shown
+in box 13 of your Schedule K-1 (Form 1065) with code O.
+See the instructions for Form 2441, line 12, for how to
+report the dependent care benefits you received on Form
+2441.
+Exclusion or deduction. If your employer provides de
+pendent care benefits under a qualified plan, you may
+be able to exclude these benefits from your income. Your
+employer can tell you whether your benefit plan qualifies.
+To claim the exclusion, you must complete Part III of Form
+2441.
+If you are self-employed and receive benefits from a
+qualified dependent care benefit plan, you are treated
+as both employer and employee. Therefore, you wouldn’t
+get an exclusion from wages. Instead, you would get a
+10 Publication 503 (2026)
+
+--- PDF page 12 of 21 ---
+
+TREASURY/IRS AND OMB USE ONLY DRAFT
+DRAFT
+DRAFTdeduction on Schedule C (Form 1040), line 14; Sched
+ule E (Form 1040), line 19 or 28; or Schedule F (Form
+1040), line 15. To claim the deduction, you must use Form
+2441.
+The amount you can exclude or deduct is limited to the
+smallest of:
+1. The total amount of dependent care benefits you re
+ceived during the year,
+2. The total amount of qualified expenses you incurred
+during the year,
+3. Your earned income,
+4. Your spouse’s earned income, or
+5. The maximum amount allowed under your depend
+ent care plan. Beginning in 2026, employers may in
+crease the maximum amount that can be excluded
+from an employee’s income through a dependent
+care assistance program. The maximum amount is
+increased to $7,500 (previously $5,000). For married
+employees filing separate returns who are treated
+as married under the rules in What’s Your Filing Sta
+tus, earlier, the maximum amount is increased to
+$3,750 (previously $2,500). Your employer can tell
+you whether your dependent care plan was amended
+to increase the amount that can be excluded.
+The definition of earned income for the exclusion or
+deduction is the same as the definition used when figuring
+the credit except that earned income for the exclusion or
+deduction doesn’t include any dependent care benefits
+you receive.
+Tip: You can elect to include your nontaxable combat
+pay in earned income when figuring your exclusion or
+deduction, even if you elect not to include it in earned
+income for the earned income credit or the credit for child
+and dependent care expenses.
+Statement for employee. Your employer must give you
+a Form W-2 (or similar statement), showing in box 10
+the total amount of dependent care benefits provided to
+you during the year under a qualified plan. Your employer
+will also include in your wages shown in box 1 of your
+Form W-2 any dependent care benefits that exceed the
+maximum amount of dependent care benefits allowed to
+be excluded.
+Effect of exclusion on credit. If you exclude dependent
+care benefits from your income, the amount of the exclu
+ded benefits:
+1. Isn’t included in your work-related expenses; and
+2. Reduces the dollar limit, discussed later.
+Earned Income Limit
+The amount of work-related expenses you use to figure
+your credit can’t be more than:
+1. Your earned income for the year if you are single at
+the end of the year, or
+2. The smaller of your or your spouse’s earned income
+for the year if you are married at the end of the year.
+Earned income for the purpose of figuring the credit is
+defined under You Must Have Earned Income, earlier.
+Tip: For purposes of item (2), use your spouse’s earned
+income for the entire year, even if you were married for
+only part of the year.
+Example. You remarried on December 3. Your earned
+income for the year was $18,000. Your new spouse’s
+earned income for the year was $2,000. You paid work-re
+lated expenses of $3,000 for the care of your 5-year-old
+child and qualified to claim the credit. The amount of ex
+penses you use to figure your credit can’t be more than
+$2,000 (the smaller of your earned income or that of your
+spouse).
+Separated spouse. If you are legally separated or mar
+ried and living apart from your spouse (as described un
+der What’s Your Filing Status, earlier), you aren’t consid
+ered married for purposes of the earned income limit. Use
+only your income in figuring the earned income limit.
+Surviving spouse. If your spouse died during the year
+and you file a joint return as a surviving spouse, you may,
+but aren’t required to, take into account the earned income
+of your spouse who died during the year.
+Community property laws. Disregard community prop
+erty laws when you figure earned income for this credit.
+Community property laws are explained in Pub. 555.
+Self-employment earnings. If you are self-employed,
+include your net earnings in earned income. For purpo
+ses of the child and dependent care credit, net earnings
+from self-employment generally means the amount from
+Schedule SE (Form 1040), line 3, minus any deduction for
+self-employment tax on Schedule 1 (Form 1040), line 15.
+Include your self-employment earnings in earned income,
+even if they are less than $400 and you didn’t file Sched
+ule SE (Form 1040).
+Clergy or church employee. If you are a member of
+the clergy or a church employee, see the Instructions for
+Form 2441 for details.
+Statutory employee. If you filed Schedule C (Form
+1040) to report income as a statutory employee, also in
+clude as earned income the amount from line 1 of that
+Schedule C (Form 1040).
+Net loss. You must reduce your earned income by any
+net loss from self-employment.
+Optional method if earnings are low or a net loss.
+If your net earnings from self-employment are low or you
+have a net loss, you may be able to figure your net earn
+ings by using an optional method instead of the regular
+method. See Pub. 334, Tax Guide for Small Business,
+for details. If you use an optional method to figure net
+Publication 503 (2026) 11
+
+--- PDF page 13 of 21 ---
+
+TREASURY/IRS AND OMB USE ONLY DRAFT
+DRAFT
+DRAFTearnings for self-employment tax purposes, include those
+net earnings in your earned income for this credit. In this
+case, subtract any deduction you claimed on Schedule
+1 (Form 1040), line 15, from the total of the amounts on
+Schedule SE (Form 1040), lines 3 and 4b, to figure your
+net earnings.
+You or your spouse is a student or not able to care
+for self. Your spouse who is either a full-time student
+or not able to care for themselves is treated as having
+earned income. Their earned income for each month is
+considered to be at least $250 if there is one qualifying
+person in your home, or at least $500 if there are two or
+more qualifying persons at any time during the year.
+Spouse works. If your spouse works during that
+month, use the higher of $250 (or $500) or their actual
+earned income for that month.
+Spouse qualifies for part of month. If your spouse
+is a full-time student or not able to care for themselves for
+only part of a month, the full $250 (or $500) still applies for
+that month.
+You are a student or not able to care for yourself.
+These rules also apply if you are a student or not able
+to care for yourself and are filing a joint return. For each
+month or part of a month you are a student or not able to
+care for yourself, your earned income is considered to be
+at least $250 (or $500). If you also work during that month,
+use the higher of $250 (or $500) or your actual earned
+income for that month.
+Both spouses qualify. If, in the same month, both you
+and your spouse are either full-time students or not able to
+care for yourselves, only one spouse can be considered to
+have this earned income of $250 (or $500) for that month.
+Example 1. Jim works and keeps up a home for him
+self and his wife, Sharon. Because of an accident, Sharon
+isn’t able to care for herself for 11 months during the tax
+year.
+During the 11 months, Jim pays $3,300 of work-related
+expenses for Sharon’s care. These expenses also qual
+ify as medical expenses. Their adjusted gross income is
+$29,000 and the entire amount is Jim’s earned income.
+Jim and Sharon’s earned income limit is the smallest of
+the following amounts.
+Jim and Sharon’s Earned Income Limit
+1) Work-related expenses Jim paid . . . . . . . . . $ 3,300
+2) Jim’s earned income . . . . . . . . . . . . . . . . . $ 29,000
+3) Income considered earned by Sharon
+(11 × $250) . . . . . . . . . . . . . . . . . . . . . $ 2,750
+Jim and Sharon can use $2,750 to figure the credit and
+treat the balance of $550 ($3,300 − $2,750) as a medical
+expense. However, if they use the $3,300 first as a med
+ical expense, they can’t use any part of that amount to
+figure the credit.
+Example 2. For all of the year, Karen is a full-time
+student and Mark, Karen’s husband, is an individual who
+is incapable of self-care. Karen and Mark have no earned
+income and pay expenses of $5,000 for Mark’s care. Ei
+ther Karen or Mark may be deemed to have $3,000 of
+earned income. However, earned income may be attrib
+uted to only one spouse. Therefore, the lesser of Karen’s
+and Mark’s earned income is zero. Karen and Mark may
+not take the expenses into account and may not claim the
+credit for the year.
+Dollar Limit
+There is a dollar limit on the amount of your work-related
+expenses you can use to figure the credit. This limit is
+$3,000 if you had one qualifying person, or $6,000 if you
+had two or more qualifying persons.
+Tip: The maximum amount of work-related expenses you
+can take into account for purposes of the credit is $6,000
+if you have two or more qualifying persons even if you
+only incurred expenses for just one of them. For example,
+if you have two qualifying children, one age 3 and one
+age 11, and you incur $6,000 of qualifying work-related
+expenses for the 3-year-old, and no qualifying work-rela
+ted expenses for the 11-year-old, you can use $6,000 to
+figure the credit. In this situation, you should list $6,000 for
+the 3-year-old child and -0- for the 11-year-old child. The
+$6,000 limit would be used to compute your credit unless
+you have already excluded or deducted dependent care
+benefits paid to you (or on your behalf) by your employer.
+Yearly limit. The dollar limit is a yearly limit. The amount
+of the dollar limit remains the same no matter how long,
+during the year, you have a qualifying person in your
+household. Use the $3,000 limit if you had one qualifying
+person at any time during the year. Use $6,000 if you had
+more than one qualifying person at any time during the
+year.
+Example 1. You pay $500 a month for after-school
+care for your son. He turned 13 on May 1 and is no longer
+a qualifying person. You can use the $2,000 of expenses
+for his care January through April to figure your credit
+because it isn’t more than the $3,000 yearly limit.
+Example 2. In July of this year, to permit your spouse
+to begin a new job, you enrolled your 3-year-old daughter
+in a nursery school that provides preschool childcare. You
+paid $400 per month for the childcare. You can use the full
+$2,400 you paid ($400 × 6 months) as qualified expenses
+because it isn’t more than the $3,000 yearly limit.
+Reduced Dollar Limit
+If you received dependent care benefits that you exclude
+or deduct from your income, you must subtract that
+amount from the dollar limit that applies to you. Your re
+duced dollar limit is figured on Form 2441, Part III. See
+Dependent Care Benefits, earlier, for information on ex
+cluding or deducting these benefits.
+Caution: If you exclude or deduct dependent care ben
+efits that equal or exceed the $3,000 or $6,000 limit used
+to figure the credit, you can’t claim the credit. For example,
+12 Publication 503 (2026)

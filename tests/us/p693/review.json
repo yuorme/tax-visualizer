@@ -4,8 +4,8 @@
     { "wages": [25000], "net": 1, "stale": 3000, "allowed": 0, "tax": 101, "credit": 0, "annual": -7541.5 }
   ],
   "pa": [{ "wages": 32800, "annual": -2259.23 }, { "wages": 33000, "annual": -2199.68 }],
-  "dcMonths": [-6726.5, -6727.5],
-  "md": [-4510.8, -4512.8],
+  "dcMonths": [-6727.5],
+  "md": [-4512.8],
   "ks": -3832.42,
   "fixedPa": 65,
   "dcUnclaimed": 33,

@@ -103,7 +103,7 @@ test("OR uses January age, household members in residence, and the youngest qual
   s.filingUnit.dependents.push(child(1, { monthsInHome: 2 }));
   assert.equal(result(s).credit(ids.OR), 700);
   s.filingUnit.dependents[1].monthsInHome = 12;
-  assert.equal(result(s).credit(ids.OR), 600); // H for household of three.
+  assert.equal(result(s).credit(ids.OR), 650); // H for three, youngest under three.
   care.persons.push({ personId: "child-1", ageAtCare: 1, netExpenses: 30000 });
   assert.equal(result(s).credit(ids.OR), 14066); // 21,640 lower earnings × 65%.
 });
