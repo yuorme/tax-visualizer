@@ -9,11 +9,15 @@ import { topicNames, viewSchema } from "../../../src/us/ui/topics/view.ts";
 import { complete } from "../p5/helpers.ts";
 import golden from "./golden.json" with { type: "json" };
 
-const year = productionYear(2026);
-const data = {
-  ...year,
-  jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === "US-NJ" || j.jurisdiction === "US-IN"),
-};
+let data: ReturnType<typeof productionYear>;
+
+test.beforeEach(() => {
+  const year = productionYear(2026);
+  data = {
+    ...year,
+    jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === "US-NJ" || j.jurisdiction === "US-IN"),
+  };
+});
 
 function edit(s: UsScenario, id: string, value: string | number) {
   const field = topicNames.flatMap(topic => fieldsFor(topic, s, viewSchema.parse({}))).find(f => f.id === id);

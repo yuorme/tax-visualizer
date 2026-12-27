@@ -6,7 +6,12 @@ import { changeHome, type UsScenario } from "../../../src/us/contracts/household
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { child, complete, scenario } from "../p5/helpers.ts";
 
-const data = productionYear(2026);
+let data: ReturnType<typeof productionYear>;
+
+test.beforeEach(() => {
+  data = productionYear(2026);
+});
+
 function maine(s: UsScenario) {
   const jurisdictions = data.jurisdictions.filter(j => j.jurisdiction === s.home || j.jurisdiction === "US-ME");
   const row = calculateHousehold(s, { ...data, jurisdictions }).results.find(r => r.jurisdiction === "US-ME");

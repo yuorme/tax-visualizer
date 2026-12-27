@@ -6,7 +6,11 @@ import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { child, complete, scenario } from "../p5/helpers.ts";
 import golden from "./golden.json" with { type: "json" };
 
-const year = productionYear(2026);
+let year: ReturnType<typeof productionYear>;
+
+test.beforeEach(() => {
+  year = productionYear(2026);
+});
 
 function student(supported: boolean) {
   return child("student", {

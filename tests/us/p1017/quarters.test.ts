@@ -11,8 +11,14 @@ import { viewSchema } from "../../../src/us/ui/topics/view.ts";
 import { wageHash, wholeDollarScenario } from "../../../src/us/ui/wages/draft.ts";
 import golden from "./golden.json" with { type: "json" };
 
-const year = productionYear(2026);
-const data = { ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === "US-NM") };
+let year: ReturnType<typeof productionYear>;
+let data: ReturnType<typeof productionYear>;
+
+test.beforeEach(() => {
+  year = productionYear(2026);
+  data = { ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === "US-NM") };
+});
+
 const profiles = loadProfiles(2026).profiles;
 const id = "nm-workers-compensation-assessment";
 const view = viewSchema.parse({});

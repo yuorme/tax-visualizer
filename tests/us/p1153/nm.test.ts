@@ -9,8 +9,14 @@ import { wageComparison } from "../../../src/us/ui/wages/estimate.ts";
 import { child } from "../p414-midwest/production.ts";
 import cases from "./nm.json" with { type: "json" };
 
-const year = productionYear(2026);
-const data = { ...year, jurisdictions: year.jurisdictions.filter(j => ["US-TX", "US-NM"].includes(j.jurisdiction)) };
+let year: ReturnType<typeof productionYear>;
+let data: ReturnType<typeof productionYear>;
+
+test.beforeEach(() => {
+  year = productionYear(2026);
+  data = { ...year, jurisdictions: year.jurisdictions.filter(j => ["US-TX", "US-NM"].includes(j.jurisdiction)) };
+});
+
 const id = "nm-workers-compensation-assessment";
 
 function plain(home: UsScenario["home"], tenure: UsScenario["tenure"], wages: number[], children: number[]) {

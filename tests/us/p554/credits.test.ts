@@ -7,7 +7,11 @@ import { child, complete, scenario } from "../p5/helpers.ts";
 import { calculate, entry, input } from "../p6c-w/helpers.ts";
 import golden from "./golden.json" with { type: "json" };
 
-const year = productionYear(2026);
+let year: ReturnType<typeof productionYear>;
+
+test.beforeEach(() => {
+  year = productionYear(2026);
+});
 
 function renter(home: "US-NM" | "US-HI" | "US-WA") {
   const s = scenario(home === "US-WA" ? [10000, 10000] : [20000]);

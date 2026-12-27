@@ -15,11 +15,17 @@ import { viewSchema } from "../../../src/us/ui/topics/view.ts";
 import senior from "../p852/returns.json" with { type: "json" };
 import golden from "./golden.json" with { type: "json" };
 
-const year = productionYear(2026);
-const data = {
-  ...year,
-  jurisdictions: year.jurisdictions.filter(j => ["US-IN", "US-KS", "US-MO"].includes(j.jurisdiction)),
-};
+let year: ReturnType<typeof productionYear>;
+let data: ReturnType<typeof productionYear>;
+
+test.beforeEach(() => {
+  year = productionYear(2026);
+  data = {
+    ...year,
+    jurisdictions: year.jurisdictions.filter(j => ["US-IN", "US-KS", "US-MO"].includes(j.jurisdiction)),
+  };
+});
+
 const profiles = loadProfiles(2026).profiles;
 const view = viewSchema.parse({ topic: "Home", destination: "US-KS" });
 const field = "ksFederalEitcReceived";

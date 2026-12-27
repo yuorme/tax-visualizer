@@ -10,7 +10,12 @@ import { calculate, candidate, scenario } from "../p5/helpers.ts";
 import seniorReturns from "../p771/senior-returns.json" with { type: "json" };
 import golden from "./golden.json" with { type: "json" };
 
-const data = productionYear(2026);
+let data: ReturnType<typeof productionYear>;
+
+test.beforeEach(() => {
+  data = productionYear(2026);
+});
+
 const resolve = createHouseholdDefaultsResolver(calculateWageBases);
 function homeReturn(s: UsScenario) {
   const year = { ...data, jurisdictions: data.jurisdictions.filter(j => j.jurisdiction === s.home) };

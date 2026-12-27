@@ -7,8 +7,13 @@ import { profileScenario } from "../../../src/us/publication/check.ts";
 import { loadProfiles } from "../../../src/us/publication/load.ts";
 import golden from "./golden.json" with { type: "json" };
 
-const year = productionYear(2026);
-const data = { ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === "US-OR") };
+let data: ReturnType<typeof productionYear>;
+
+test.beforeEach(() => {
+  const year = productionYear(2026);
+  data = { ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === "US-OR") };
+});
+
 const profiles = loadProfiles(2026).profiles;
 function household(tenure: UsScenario["tenure"], name = "mfj-two-children") {
   const profile = profiles.find(p => p.id === name);

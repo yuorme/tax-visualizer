@@ -7,7 +7,11 @@ import { child, complete, scenario } from "../p5/helpers.ts";
 import { calculate, input } from "../p6c-w/helpers.ts";
 import golden from "./golden.json" with { type: "json" };
 
-const year = productionYear(2026);
+let year: ReturnType<typeof productionYear>;
+
+test.beforeEach(() => {
+  year = productionYear(2026);
+});
 
 function student(supported: boolean) {
   return child("student", {

@@ -14,7 +14,12 @@ import { candidate, complete, near, scenario } from "../p5/helpers.ts";
 import golden from "./golden.json" with { type: "json" };
 
 // Publication 915 "Repayments More Than Gross Benefits" (#790). Expected values are hand-computed in p790.md.
-const data = productionYear(2026);
+let data: ReturnType<typeof productionYear>;
+
+test.beforeEach(() => {
+  data = productionYear(2026);
+});
+
 type Statement = NonNullable<UsScenario["filingUnit"]["adults"][number]["socialSecurityBenefits"]>;
 type Claim = UsScenario["filingUnit"]["excessBenefitRepayment"];
 

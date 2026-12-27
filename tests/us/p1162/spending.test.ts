@@ -10,13 +10,19 @@ import { viewSchema } from "../../../src/us/ui/topics/view.ts";
 import { complete, scenario } from "../p5/helpers.ts";
 import golden from "./golden.json" with { type: "json" };
 
-const year = productionYear(2026);
+let year: ReturnType<typeof productionYear>;
+
 const home = "US-NJ";
 const columns = (...states: UsScenario["home"][]) => ({
   ...year,
   jurisdictions: year.jurisdictions.filter(j => states.includes(j.jurisdiction)),
 });
-const local = columns(home);
+let local: ReturnType<typeof columns>;
+
+test.beforeEach(() => {
+  year = productionYear(2026);
+  local = columns(home);
+});
 
 function reported(tenure: UsScenario["tenure"] = "owner") {
   const profile = loadProfiles(2026).profiles.find(p => p.id === "hoh-child-care");

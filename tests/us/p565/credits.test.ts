@@ -7,11 +7,17 @@ import { child, complete, scenario } from "../p5/helpers.ts";
 import { input } from "../p6c-w/helpers.ts";
 import golden from "./golden.json" with { type: "json" };
 
-const year = productionYear(2026);
-const utah = year.jurisdictions.find(j => j.jurisdiction === "US-UT");
-assert.ok(utah);
-const utahYear = { ...year, jurisdictions: [utah] };
-const credits = createStateCreditCalculator({ federalData: year.federal });
+let utahYear: ReturnType<typeof productionYear>;
+let credits: ReturnType<typeof createStateCreditCalculator>;
+
+test.beforeEach(() => {
+  const year = productionYear(2026);
+  const utah = year.jurisdictions.find(j => j.jurisdiction === "US-UT");
+  assert.ok(utah);
+  utahYear = { ...year, jurisdictions: [utah] };
+  credits = createStateCreditCalculator({ federalData: year.federal });
+});
+
 const noPriorClaim = { priorIncome: 0, priorQualifyingRent: 0, survivingSpouse: false };
 
 for (const g of golden.jointStandard) {

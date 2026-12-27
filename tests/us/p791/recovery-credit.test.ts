@@ -7,7 +7,11 @@ import { calculateStateSchedule } from "../../../src/us/engine/state/schedules/i
 import { child, complete, scenario } from "../p5/helpers.ts";
 import golden from "./round1-golden.json" with { type: "json" };
 
-const year = productionYear(2026);
+let year: ReturnType<typeof productionYear>;
+
+test.beforeEach(() => {
+  year = productionYear(2026);
+});
 
 function newJerseyOwner() {
   const s = scenario([26800]);

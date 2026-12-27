@@ -15,10 +15,16 @@ import golden from "./k40h-advance-golden.json" with { type: "json" };
 import settlements from "./settlements.json" with { type: "json" };
 import transitions from "./transitions.json" with { type: "json" };
 
-const year = productionYear(2026);
-const ksData = { ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === "US-KS") };
 const launch = loadProfiles(2026);
-const calculateCredits = createStateCreditCalculator({ federalData: year.federal });
+let year: ReturnType<typeof productionYear>;
+let ksData: ReturnType<typeof productionYear>;
+let calculateCredits: ReturnType<typeof createStateCreditCalculator>;
+
+test.beforeEach(() => {
+  year = productionYear(2026);
+  ksData = { ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === "US-KS") };
+  calculateCredits = createStateCreditCalculator({ federalData: year.federal });
+});
 
 function scenario(id: string, tenure: "owner" | "renter" = "owner") {
   const profile = launch.profiles.find(p => p.id === id);

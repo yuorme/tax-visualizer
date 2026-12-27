@@ -6,9 +6,16 @@ import { calculateWageBases } from "../../../src/us/engine/federal/wages.ts";
 import { calculateEmployeePayroll } from "../../../src/us/engine/payroll/index.ts";
 import golden from "./golden.json" with { type: "json" };
 
-const { federal, jurisdictions } = productionYear(2026);
-const hawaii = jurisdictions.find(j => j.jurisdiction === "US-HI");
-assert.ok(hawaii);
+let federal: ReturnType<typeof productionYear>["federal"];
+let hawaii: ReturnType<typeof productionYear>["jurisdictions"][number];
+
+test.beforeEach(() => {
+  const year = productionYear(2026);
+  federal = year.federal;
+  const column = year.jurisdictions.find(j => j.jurisdiction === "US-HI");
+  assert.ok(column);
+  hawaii = column;
+});
 
 for (const fixture of golden) {
   test(`Hawaii TDI: ${fixture.id}`, () => {

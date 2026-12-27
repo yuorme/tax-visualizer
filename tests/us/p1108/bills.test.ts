@@ -7,7 +7,11 @@ import { topicEstimate } from "../../../src/us/ui/topics/estimate.ts";
 import { applyTopicPending, fieldsFor } from "../../../src/us/ui/topics/fields.ts";
 import { viewSchema } from "../../../src/us/ui/topics/view.ts";
 
-const data = productionYear(2026);
+let data: ReturnType<typeof productionYear>;
+
+test.beforeEach(() => {
+  data = productionYear(2026);
+});
 
 // Independent 2026 bill and signed annual tax examples in p1108.md. No income,
 // taxable spending, miles or other credits. Columns are age 35 and age 70.
