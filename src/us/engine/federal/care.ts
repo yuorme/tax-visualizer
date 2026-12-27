@@ -156,6 +156,8 @@ export function careRoster(unit: PreparedUnit, params: Fields) {
 
 export function section21Persons(unit: PreparedUnit, params: Fields) {
   const care = unit.dependentCare;
+  // State source tracking records the §21 eligibility test for empty claims too.
+  number(params, "qualifying-child-age-exclusive", "years");
   if (!care?.persons.length) return care?.persons;
   if (unit[annualCare]) return unit[annualCare].persons;
   // Standalone state stages may have a filed return. Match only named entries to its operands.

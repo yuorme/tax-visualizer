@@ -531,7 +531,9 @@ cases["the annual care limit follows the children after edits, Undo and reload"]
   await enter(wage("dependent-age-2"), "13");
   await checkOne();
   await box("care-add").click();
-  await box("care-expenses-2").fill("-1");
+  assert.equal(await total(), 23701);
+  await enter(box("care-expenses-2"), "-10");
+  await page.getByText("Enter what the care cost for the year, or remove it.", { exact: true }).waitFor();
   assert.equal(await removeChild(page, 2).isDisabled(), true);
   await page.click("#us-undo");
   await removeChild(page, 2).click();
