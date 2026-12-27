@@ -227,6 +227,15 @@ test("value-derived and typed bills use one original roll", () => {
   }
 });
 
+test("NE gross levy preserves the half-cent on the printed general credit", () => {
+  const s = owner("NE", 0);
+  delete s.homeOverrides;
+  s.household.homeValue = 94500;
+  const bill = price(s).display?.annualOwnerTax;
+  assert.ok(bill?.status === "available");
+  assert.equal(bill.value.toFixed(5), "1191.40838");
+});
+
 test("the Kansas Home field offers the claim value and explains the comparison", () => {
   const s = owner("KS", 8000, 20000);
   s.filingUnit.adults[0].annualHealthPremium = 0;
@@ -335,6 +344,20 @@ for (const [code, bill, wages, id, amount] of [
     }
   });
 }
+
+test("an entered NJ payment keeps the benefit test for a younger owner with a blank bill", () => {
+  const s = owner("NJ", 0, 175000, 35);
+  delete s.homeOverrides;
+  s.household.annualMortgageInterest = 16000;
+  const before = price(s);
+  assert.equal(before.recovery, 1000);
+  s.filingUnit.njPropertyPayments = 1000;
+  const confirmed = price(s);
+  assert.equal(confirmed.recovery, 1000);
+  assert.equal(confirmed.total, before.total);
+  s.filingUnit.njTaxableRecovery = 0;
+  assert.equal(price(s).total, (Number(before.total) - 240).toFixed(2));
+});
 
 test("Pub. 525 recovery follows the payment through confirmation, subject to prior benefit and entered zero", () => {
   for (const [bill, wages, premium, cash, expected, zero] of review.recovery) {
@@ -488,7 +511,7 @@ for (const [code, median, gross, exemption, wages] of homes) {
         const r = path === "blank" ? estimated : price(s);
         // The market value is whole dollars. The resulting estimate
         // need not be a whole dollar. Compare the actual two levies.
-        const actual = path === "blank" ? levy.value : bill;
+        const actual: number = path === "blank" ? levy.value : bill;
         const total = r.unrounded;
         const last = previous.get(path);
         const boundary = last && cliffs[code]?.find(limit => last.bill <= limit && limit < actual);

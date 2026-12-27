@@ -31,7 +31,7 @@ import { compareClaims, neHomesteadAge, smallBill, wisconsinClaims } from "../st
 import { priceMissouriElection } from "../state/mo/retirement.ts";
 import { ctRelief, priceNortheast } from "../state/northeast.ts";
 import { priceWestReturn } from "../state/west/bounds.ts";
-import { decimalSum } from "../wage-arithmetic.ts";
+import { decimalProduct, decimalSum } from "../wage-arithmetic.ts";
 import type { ScoredElection } from "./elections.ts";
 import { priceMidwest } from "./midwest-seniors.ts";
 import { visitor } from "./visitor-answers.ts";
@@ -434,8 +434,12 @@ export function resolveSeniorProperty(
       taxable[0] = Math.max(0, taxable[0] - number(program.params, "exempt-value", "USD"));
     const wv = data.jurisdiction === "US-WV" && wvHomestead(scenario.filingUnit, program.params, inputs) === true;
     if (wv) taxable[0] = Math.max(0, taxable[0] - number(program.params, "exemption", "USD"));
-    const levy = (i: number) =>
-      Math.min((taxable[i] * residence.levies[i].mills) / 1000, residence.levies[i].ceiling ?? Infinity);
+    const levy = (i: number) => {
+      const { mills, ceiling } = residence.levies[i];
+      // Keep Nebraska's gross levy exact through the allocation of printed credits.
+      const amount = ne ? decimalProduct(taxable[i], mills, 0.001) : (taxable[i] * mills) / 1000;
+      return Math.min(amount, ceiling ?? Infinity);
+    };
     const value = residence.levies.reduce((sum, _, i) => sum + levy(i), 0);
     // For an entered gross charge, keep the same assessment and levy shares.
     const portion = (i: number) => (gross !== undefined && value ? (gross * levy(i)) / value : levy(i));

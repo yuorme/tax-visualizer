@@ -642,7 +642,7 @@ test("NH DP-8 assessment and ownership each replace only their own answer", () =
         s.nhHomesteadRelief = { [field]: value };
         const { total, result } = price(s);
         assert.deepEqual(result.display?.nhHomesteadRelief, {
-          assessedValueAfterExemptions: 160000,
+          assessedValueAfterExemptions: bill ? 2298 / 0.01436 : 160000,
           qualifyingHomesteadPercent: 100,
           equalizationRatio: 0.648,
           stateEducationTaxPerThousand: 0.99,
