@@ -4,6 +4,7 @@
 // and another build's path.
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
+import { tsImport } from "tsx/esm/api";
 import { BUILT_HTML, openPage, PAGE_URL, readBuild } from "../../e2e/page.mjs";
 
 const [seed = "1165", actions = "5000", path] = process.argv.slice(2);
@@ -44,9 +45,16 @@ const hash = new URLSearchParams({
   draft: JSON.stringify(start),
   topics: JSON.stringify(view),
 });
+// Unanswered NM bill depends only on NV median home value and NM effective rate for this working-age owner.
+const { loadYear } = await tsImport("../../../src/us/data/load.ts", import.meta.url);
+const { topicEstimate } = await tsImport("../../../src/us/ui/topics/estimate.ts", import.meta.url);
+const base = { country: "US", year: 2026, ...start, nmComparisonPropertyBill: undefined };
+const { destination: away } = topicEstimate({ scenario: base, destination: "US-NM" }, loadYear(2026), []);
+assert.equal(away.inputs.annualOwnerTax.status, "available");
+const nmBill = Math.round(away.inputs.annualOwnerTax.value).toLocaleString("en-US");
 
 /** Runs in the page. Focus, blur and insertText raise the browser's own events, several hundred times a second. */
-async function play({ seed, actions }) {
+async function play({ seed, actions, nmBill }) {
   let state = seed;
   const random = () => {
     state = (state + 0x6d2b79f5) | 0;
@@ -96,6 +104,12 @@ async function play({ seed, actions }) {
   const groupOf = id => /^us-topic-nm(?:Days|Fee)-(\d)/.exec(id)?.[1] ?? id;
   const locked = id => refused && !edited.has(groupOf(id));
   let open = null; // { id, text, arrived }
+  let pauseAt = null;
+  const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+  const saves = () => [
+    JSON.parse(new URLSearchParams(location.hash.slice(1)).get("draft")),
+    JSON.parse(localStorage.getItem("taxcmp-us")).scenario,
+  ];
 
   const money = text =>
     /^(\d{1,3}(,\d{3})+|\d+)(\.\d*)?$/.test(text) ? Math.round(Number(text.replaceAll(",", ""))) : null;
@@ -141,6 +155,7 @@ async function play({ seed, actions }) {
     edited.clear();
   }
   function finish() {
+    pauseAt = null;
     if (!open) return;
     const { id, text, arrived } = open;
     open = null;
@@ -161,8 +176,7 @@ async function play({ seed, actions }) {
       throw new Error(`${did}: ${what} is ${JSON.stringify(got)}, expected ${JSON.stringify(want)}`);
     };
     const same = (what, got, want) => JSON.stringify(got) === JSON.stringify(want) || fail(what, got, want);
-    const linked = JSON.parse(new URLSearchParams(location.hash.slice(1)).get("draft"));
-    const { country, year, ...saved } = JSON.parse(localStorage.getItem("taxcmp-us")).scenario;
+    const [linked, { country, year, ...saved }] = saves();
     for (const [where, s] of Object.entries({ link: linked, "device save": saved })) {
       const [adult] = s.filingUnit.adults;
       same(`${where} wages`, adult.grossAnnualWages, accepted.wages);
@@ -189,7 +203,14 @@ async function play({ seed, actions }) {
       same(`the lock on ${id}`, byId(id).disabled, locked(id));
     same("the region lock", bar("west").disabled, refused);
     for (const [id, text] of Object.entries(form)) if (open?.id !== id) same(id, byId(id).value, text);
-    for (const [id, old] of topicBoxes()) if (open?.id !== id) same(id, byId(id)?.value, waiting.get(id) ?? old);
+    for (const [id, old] of topicBoxes()) {
+      if (open?.id === id) continue;
+      const got = byId(id)?.value;
+      // Filled only when a reply arrives while the box is closed; edit-topics.mjs checks the prefill itself.
+      if (id === bill && accepted.bill === undefined && !waiting.has(bill)) {
+        if (got !== "" && got !== nmBill) fail(id, got, `"" or ${JSON.stringify(nmBill)}`);
+      } else same(id, got, waiting.get(id) ?? old);
+    }
     if (open) same(`open ${open.id}`, byId(open.id).value.trim(), open.text);
   }
   function topicBoxes() {
@@ -236,10 +257,14 @@ async function play({ seed, actions }) {
         const arrived = open?.arrived ?? byId(id).value;
         const old = byId(id).value;
         did = `type ${JSON.stringify(text)} in ${id}`;
+        const typedAt = performance.now();
         byId(id).select();
         if (text) document.execCommand("insertText", false, text);
         else if (old) document.execCommand("delete");
-        if (text || old || open) open = { id, text: byId(id).value, arrived };
+        if (text || old || open) {
+          open = { id, text: byId(id).value, arrived };
+          pauseAt = id === wage && !refused && (money(open.text) ?? accepted.wages) !== accepted.wages ? typedAt : null;
+        }
       }
     } else if (kind === "leave") {
       document.activeElement.blur();
@@ -297,6 +322,7 @@ async function play({ seed, actions }) {
       const undo = byId("us-undo");
       if (undo) {
         undo.click();
+        pauseAt = null;
         open = null;
         waiting.clear();
         edited.clear();
@@ -306,7 +332,27 @@ async function play({ seed, actions }) {
       }
     } else {
       // Let a worker reply land, sometimes while a box is open.
-      await new Promise(resolve => setTimeout(resolve, random() < 0.1 ? 400 : 0));
+      const long = random() < 0.1;
+      const started = performance.now();
+      if (long && pauseAt !== null && started - pauseAt < 300) {
+        await sleep(Math.max(0, 150 - (started - pauseAt)));
+        if (performance.now() - pauseAt < 300) check("wait before pause");
+      }
+      await sleep(long ? Math.max(0, 400 - (performance.now() - started)) : 0);
+      if (pauseAt !== null && (long || performance.now() - pauseAt >= 300)) {
+        const deadline = performance.now() + 10_000;
+        while (
+          byId("us-results").hasAttribute("data-busy") ||
+          saves().some(s => s.filingUnit.adults[0].grossAnnualWages === accepted.wages)
+        ) {
+          if (performance.now() >= deadline) throw new Error("wait: paused wage was not saved in time");
+          await sleep(20);
+        }
+        accepted.wages = money(open.text);
+        form[wage] = accepted.wages.toLocaleString("en-US");
+        open.arrived = open.text.trim();
+        pauseAt = null;
+      }
     }
     log.push(did);
     if (JSON.stringify(accepted) !== before) accepts++;
@@ -326,7 +372,7 @@ try {
   await page.goto("about:blank");
   await page.goto(`${PAGE_URL}#${hash}`);
   await page.locator("#us-results:not([data-busy]) #us-region-plot .us-col[aria-label] .us-col-code").first().waitFor();
-  const { accepts, refusals } = await page.evaluate(play, { seed: Number(seed), actions: Number(actions) });
+  const { accepts, refusals } = await page.evaluate(play, { seed: Number(seed), actions: Number(actions), nmBill });
   assert.deepEqual(errors, []);
   assert.ok(accepts > Number(actions) / 100 && refusals > Number(actions) / 100, `${accepts} / ${refusals}`);
   console.log(

@@ -40,21 +40,50 @@ export function hideTip() {
 }
 const tipTarget = (t: EventTarget | null) =>
   closest(t, ".info") || closest(t, ".stack i, .col .ben, .net-bar, button.code");
-document.addEventListener("pointerover", e => {
+let hovered: HTMLElement | null = null;
+let lastPoint = "";
+document.addEventListener(
+  "pointerdown",
+  e => {
+    if (e.pointerType !== "mouse") return;
+    hovered = tipTarget(e.target);
+    lastPoint = `${e.clientX},${e.clientY}`;
+  },
+  true,
+);
+document.addEventListener("pointermove", e => {
+  if (e.pointerType !== "mouse") return;
+  const point = `${e.clientX},${e.clientY}`;
+  if (point === lastPoint) return;
+  lastPoint = point;
   const b = tipTarget(e.target);
-  if (b && e.pointerType === "mouse") showTip(b);
+  if (b === hovered) return;
+  hovered = b;
+  if (b) showTip(b);
+});
+document.addEventListener("pointerover", e => {
+  if (e.isTrusted || e.pointerType !== "mouse") return;
+  const b = tipTarget(e.target);
+  if (b) showTip(b);
 });
 document.addEventListener("pointerout", e => {
+  if (e.pointerType !== "mouse") return;
+  if (!e.relatedTarget) {
+    hovered = null;
+    lastPoint = "";
+  }
   const b = tipTarget(e.target);
-  if (b && e.pointerType === "mouse" && !b.contains(e.relatedTarget instanceof Node ? e.relatedTarget : null))
-    hideTip();
+  if (!b || b.contains(e.relatedTarget instanceof Node ? e.relatedTarget : null)) return;
+  if (hovered === b) hovered = null;
+  if (tipFor === b) hideTip();
 });
 document.addEventListener("focusin", e => {
   const b = closest(e.target, ".info, button.code");
   if (b) showTip(b);
 });
 document.addEventListener("focusout", e => {
-  if (closest(e.target, ".info, button.code")) hideTip();
+  const b = closest(e.target, ".info, button.code");
+  if (b && tipFor === b) hideTip();
 });
 document.addEventListener(
   "click",
@@ -72,7 +101,10 @@ document.addEventListener(
   true,
 );
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape" && tipFor) hideTip();
+  if (e.key === "Escape" && tipFor) {
+    if (tipFor.matches(":hover")) hovered = tipFor;
+    hideTip();
+  }
 });
 addEventListener(
   "scroll",
