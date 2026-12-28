@@ -1700,6 +1700,31 @@ async function typeKeys(page, box, prefix, suffix) {
 
 async function reviewedBillEdits(page, [code, key, pay, bill, total, answers]) {
   const box = page.locator(`#us-topic-${key}`);
+  const row = page.locator(".us-topic-row", { has: box });
+  for (const away of [false, true]) {
+    const owner = away
+      ? { ...billOwner("NV", pay, undefined, answers), [comparison(code)]: bill }
+      : billOwner(code, pay, bill, answers);
+    await openBills(page, owner, away ? code : "NV");
+    await box.typeOnly("2300");
+    await box.press("Enter");
+    assert.equal((await readPage(page)).saved.filingUnit[key], 2300);
+    await box.typeOnly("12x");
+    await box.press("Enter");
+    assert.equal((await readPage(page)).locked, true);
+    await more(page, false);
+    await more(page);
+    assert.equal(await box.inputValue(), "12x");
+    assert.equal(await box.getAttribute("aria-invalid"), "true");
+    assert.equal(await box.getAttribute("aria-describedby"), "us-form-error");
+    await row.locator("#us-form-error").waitFor({ state: "visible" });
+    await box.press("Tab");
+    assert.equal(await page.evaluate(() => document.activeElement.id), "us-undo");
+    await page.keyboard.press("Enter");
+    assert.equal(await box.inputValue(), "2,300");
+    await row.locator("button.linkbtn").click();
+    assert.equal((await readPage(page)).saved.filingUnit[key], undefined);
+  }
   if (["meDeferredTax", "maEligiblePropertyTax", "riEligibleTax"].includes(key)) {
     await openBills(page, billOwner(code, pay, bill, answers), "NV");
     await box.typeOnly("2300");

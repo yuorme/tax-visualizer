@@ -206,9 +206,9 @@ export function topicEditor(
   const rareFields = $("us-rare-fields");
   const careRoot = $("us-care");
 
-  // Enter keeps the focused row in place. On closing, show saved amounts with the other Home answers.
+  // Show saved amounts on close, but keep pending inputs attached to their error and Undo.
   rare.ontoggle = () => {
-    if (!rare.open && card === "home") render(lastScenario, lastEstimate);
+    if (!rare.open && card === "home" && !pending.size) render(lastScenario, lastEstimate);
   };
 
   // The old result stays clickable during an edit. Hold focus here until the
