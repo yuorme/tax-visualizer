@@ -813,6 +813,7 @@ export function calculateHousehold(
             published ? quantities : undefined,
             payments ? [...sharedAnswers, ...payments.answers] : sharedAnswers,
             median,
+            data.federal,
           );
       if (!published || options.requireExplicitAnswers) return { ...result, healthCost };
       // A filed replay must start before visitorColumn, billDefaults and property trials.
