@@ -111,10 +111,7 @@ export function sameLink(a: string, b: string) {
     const params = new URLSearchParams(hash.slice(1));
     params.sort();
     return linkText(
-      Array.from(params, ([key, text]) => [
-        key,
-        key === "draft" || key === "topics" ? JSON.parse(text) : text,
-      ]),
+      Array.from(params, ([key, text]) => [key, key === "draft" || key === "topics" ? JSON.parse(text) : text]),
     );
   };
   return a === b || read(a) === read(b);

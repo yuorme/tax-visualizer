@@ -1,3 +1,4 @@
+import limits from "../../../../data/us/2026/dependent-defaults.json" with { type: "json" };
 import type { FilingUnit } from "../../contracts/household.ts";
 import {
   ordinaryDependent,
@@ -14,14 +15,82 @@ export const incomeLimit = relativeIncomeLimit.toLocaleString("en-US", {
   maximumFractionDigits: 0,
 });
 
+// A short stay alone doesn't settle custody or temporary absences. Disability can
+// remove the age test. Only a qualifying relative needs the income test.
+export function manualCredit(unit: FilingUnit, index: number) {
+  const d = unit.dependents[index];
+  if (
+    ordinaryDependent(d).automatic ||
+    d.childTaxCreditQualifyingChild ||
+    d.otherDependentCreditEligible ||
+    d.eitcQualifyingChild
+  )
+    return;
+  const child =
+    d.relationship !== "other" &&
+    (d.permanentlyDisabled ||
+      qualifyingChild(
+        d,
+        unit.adults.map(a => a.age),
+      ));
+  if (child && d.providedOverHalfOwnSupport) return "eitcQualifyingChild";
+  if (d.providedOverHalfOwnSupport || (!child && (d.grossIncome ?? 0) >= relativeIncomeLimit)) return;
+  return child && d.eligibleSsn && d.age < limits.childTaxCreditAgeUnder
+    ? "childTaxCreditQualifyingChild"
+    : "otherDependentCreditEligible";
+}
+
+// The assumption list creates its links after collecting all the descriptions.
+// Use those links for both the accepted answer markers and navigation, even
+// when another edit is already pending in the form.
+function showCreditNote(n: number, credit: string, description: string) {
+  const list = document.getElementById("us-assumed-list");
+  const needs = document.getElementById("us-needs");
+  if (!list || !needs) return;
+  const explanation = Array.from(list.querySelectorAll<HTMLElement>(".us-note")).find(
+    p => p.textContent === description,
+  );
+  if (!explanation || explanation.hidden) return;
+  const answer = (key: string) => list.querySelector<HTMLButtonElement>(`button[data-control="us-${key}-${n}"]`);
+  const target = answer(credit);
+  if (
+    !target ||
+    !answer("childTaxCreditQualifyingChild") ||
+    !answer("otherDependentCreditEligible") ||
+    !answer("eitcQualifyingChild")
+  ) {
+    explanation.remove();
+    return;
+  }
+  explanation.hidden = true;
+  explanation.id = `us-credit-help-${n}`;
+  const line = document.createElement("p");
+  const link = document.createElement("button");
+  link.type = "button";
+  link.className = "linkbtn";
+  link.textContent = `Dependent ${n} · Credits left off`;
+  link.setAttribute("aria-describedby", explanation.id);
+  link.onclick = () => target.click();
+  const info = document.createElement("button");
+  info.type = "button";
+  info.className = "info";
+  info.textContent = "i";
+  info.setAttribute("aria-label", `About credits left off for dependent ${n}`);
+  info.dataset.tip = description;
+  line.append(link, " ", info);
+  needs.append(line);
+}
+
 export function creditAssumption(unit: FilingUnit, index: number, assumeClaim = true) {
   const d = unit.dependents[index];
   const { automatic, description, residence } = ordinaryDependent(d);
-  if (!automatic)
-    return {
-      description: `Dependent ${index + 1} · Our usual answers assume this person lives with you all year and has no permanent disability. For a separate home, a short stay or a disability, check each credit below. Unanswered credits count as No.`,
-      relative: "",
-    };
+  if (!automatic) {
+    const credit = assumeClaim && manualCredit(unit, index);
+    if (!credit) return;
+    const help = `Dependent ${index + 1} · Our usual example assumes this person lives with you all year and has no permanent disability. For a separate home, a short stay or a disability, check which credits apply. Unanswered credits count as No.`;
+    if (typeof document !== "undefined") queueMicrotask(() => showCreditNote(index + 1, credit, help));
+    return { description: help, relative: "" };
+  }
   const child = qualifyingChild(
     d,
     unit.adults.map(a => a.age),
