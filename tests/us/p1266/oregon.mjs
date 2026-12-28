@@ -89,8 +89,9 @@ async function run() {
     await page.click("#us-topic-care-add");
     await page.fill("#us-topic-care-expenses-1", "1000");
     await card(page, "household");
-    // Build the family once. Exercise the choices in both columns and split
-    // the reloads between them. Keep the longer edit sequence on the comparison.
+    // Build the family once. Exercise the choices in both columns and reload No
+    // in each. Keep the longer edit sequence on the comparison.
+    let savedLink;
     for (away of [false, true]) {
       await total("No total yet");
       await focus(2);
@@ -117,8 +118,9 @@ async function run() {
           ),
           answer,
         );
-        if (away !== (value === "false")) continue;
+        if (away && value !== "false") continue;
         const url = page.url();
+        if (!away && value === "true") savedLink = new URL(url);
         await calculator();
         await page.reload();
         await total(expected);
@@ -227,6 +229,26 @@ async function run() {
     await reset(3);
     await total("$13,062");
     await calculator();
+    // A shared link can include a January age the page cannot edit.
+    const params = new URLSearchParams(savedLink.hash.slice(1));
+    const saved = JSON.parse(params.get("draft"));
+    saved.filingUnit.adults[0].grossAnnualWages = 120000;
+    saved.filingUnit.dependentCare.persons[0].orAgeOnJanuary1 = 6;
+    params.set("draft", JSON.stringify(saved));
+    savedLink.hash = params.toString();
+    away = false;
+    await page.goto("about:blank");
+    await page.goto(savedLink.href);
+    await total("$29,822");
+    await card(page, "children", false);
+    await page.fill("#us-dependent-age-1", "8");
+    await total("$29,822");
+    await page.reload();
+    await total("$29,822");
+    const unit = draft().filingUnit;
+    assert.equal(unit.dependents[0].age, 8);
+    assert.equal(unit.dependents[1][key], true);
+    assert.equal(unit.dependentCare.persons[0].ageAtCare, 7);
     assert.deepEqual(blocked, []);
     assert.deepEqual(errors, []);
     console.log("PASS Oregon home and comparison, 375 and 1280, light and dark");

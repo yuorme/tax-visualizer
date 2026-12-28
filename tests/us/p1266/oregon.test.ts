@@ -465,12 +465,19 @@ function careFamily(income: number, expenses: number, age: number, spouse?: numb
 }
 
 for (const { income, joint, expenses, credit, total } of golden.january) {
-  test(`January ages and custody agree after rounding or the earnings cap at $${income}`, () => {
+  test(`Oregon keeps the January age stop before rounding or applying the earnings cap at $${income}`, () => {
     const { check, teens, row } = filed(income, expenses, 1, 6, joint);
     const f = careFamily(income, expenses, 6, joint ? 0 : undefined);
     for (const member of [undefined, false, true]) {
       f.children[1][key] = teens[0][key] = member;
-      for (const age of [undefined, 5, 6]) {
+      delete f.row.orAgeOnJanuary1;
+      delete row.orAgeOnJanuary1;
+      check(null, "orAgeOnJanuary1");
+      const missing = personal(f.s);
+      assert.equal(missing.incomeTax.status, "incomplete");
+      assert.ok(missing.incomeTax.gaps.some(g => g.path === "orAgeOnJanuary1"));
+      assert.equal(page(f.s).result.netTax?.toFixed(2), total.toFixed(2));
+      for (const age of [5, 6]) {
         f.row.orAgeOnJanuary1 = row.orAgeOnJanuary1 = age;
         check(credit);
         const result = personal(f.s);
@@ -499,6 +506,9 @@ test("January age changes the filed credit and personal return with the same two
 test("an unclaimed sibling cannot make the saved custody answer relevant after reload", () => {
   const { teens, check } = filed(90000, 10000, 2);
   Object.assign(teens[1], { relationship: "sibling", eitcQualifyingChild: false });
+  // A filed return has no visitor default for the sibling. Four members can qualify.
+  check(null);
+  teens[1][key] = false;
   check(0);
   for (const away of [false, true]) {
     const s = family(away);
@@ -554,7 +564,7 @@ test("both saved Yes answers have Reset even when only resetting both changes ta
   }
 });
 
-test("500 partial Oregon returns publish exactly the invariant totals and ask only consequential questions", () => {
+test("500 partial Oregon returns agree with every Yes/No completion at a fixed January age", () => {
   let seed = 1281;
   const pick = (n: number) => {
     seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
@@ -568,15 +578,8 @@ test("500 partial Oregon returns publish exactly the invariant totals and ask on
       age,
       pick(2) ? (pick(4) ? pick(40000) : 0) : undefined,
     );
-    const removed: { id: string; set: (yes: boolean) => void }[] = [];
-    if (pick(3))
-      removed.push({
-        id: "orAgeOnJanuary1",
-        set: yes => {
-          row.orAgeOnJanuary1 = age - Number(!yes);
-        },
-      });
-    else row.orAgeOnJanuary1 = age - pick(2);
+    row.orAgeOnJanuary1 = age - pick(2);
+    const open: typeof children = [];
     const count = 1 + pick(4);
     for (let n = 1; n <= count; n++) {
       const teen = { ...children[1], id: `teen-${n}`, age: 14 + pick(3) };
@@ -587,37 +590,39 @@ test("500 partial Oregon returns publish exactly the invariant totals and ask on
       teen.childTaxCreditQualifyingChild = teen.eitcQualifyingChild && !pick(4);
       delete teen[key];
       if (teen.childTaxCreditQualifyingChild || !teen.eitcQualifyingChild) continue;
-      if (pick(3))
-        removed.push({
-          id: teen.id,
-          set: yes => {
-            teen[key] = yes;
-          },
-        });
+      if (pick(3)) open.push(teen);
       else teen[key] = !!pick(2);
     }
     const unanswered = children.filter(d => d[key] === undefined);
     const partial = personal(s);
-    const totals = Array.from({ length: 2 ** removed.length }, (_, mask) => {
-      for (const [bit, fact] of removed.entries()) fact.set(!!(mask & (1 << bit)));
+    const totals = Array.from({ length: 2 ** open.length }, (_, mask) => {
+      for (const [bit, teen] of open.entries()) teen[key] = !!(mask & (1 << bit));
       const complete = personal(s);
       assert.equal(complete.tax.status, "complete", `completion ${mask} of family ${i}`);
       return complete.tax.netYearlyTax;
     });
     const expected = new Set(totals).size === 1 ? totals[0] : null;
     assert.equal(partial.tax.netYearlyTax, expected, `family ${i}`);
-    const relevant = removed
-      .filter((_, bit) => totals.some((v, mask) => v !== totals[mask ^ (1 << bit)]))
-      .map(f => f.id);
+    const relevant = open.filter((_, bit) => totals.some((v, mask) => v !== totals[mask ^ (1 << bit)]));
     const asked = unanswered.filter(d => partial.inputs.orCareMembers?.has(d.id));
-    assert.deepEqual(
-      asked.map(d => d.id),
-      relevant.filter(k => k !== "orAgeOnJanuary1"),
-      `family ${i}`,
-    );
-    if (partial.incomeTax.status === "incomplete")
-      for (const gap of partial.incomeTax.gaps)
-        assert.ok(gap.path === key ? asked.length : relevant.includes(gap.path), `family ${i}: ${gap.path}`);
+    assert.deepEqual(asked, relevant, `family ${i}`);
+    if (expected === null) {
+      assert.equal(partial.incomeTax.status, "incomplete");
+      assert.ok(partial.incomeTax.gaps.some(g => g.path === key));
+    }
+  }
+});
+
+test("the poverty ceiling still settles a saved January age that became stale", () => {
+  const { s, children, row } = careFamily(120000, 1000, 7);
+  children[1][key] = true;
+  row.orAgeOnJanuary1 = 6;
+  for (const age of [7, 8]) {
+    children[0].age = age;
+    assert.equal(personal(s).tax.netYearlyTax?.toFixed(2), golden.aboveTable.toFixed(2));
+    const { result, fields } = page(s);
+    assert.equal(result.netTax?.toFixed(2), golden.aboveTable.toFixed(2));
+    assert.deepEqual(fields, []);
   }
 });
 
