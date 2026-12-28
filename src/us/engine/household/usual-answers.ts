@@ -7,7 +7,7 @@ import {
 } from "../../contracts/household.ts";
 import type { SharedHouseholdQuantities } from "../../contracts/stages.ts";
 import type { Datum, Jurisdiction } from "../../contracts/values.ts";
-import type { JurisdictionData } from "../../data/schema.ts";
+import type { FederalData, JurisdictionData } from "../../data/schema.ts";
 import { type OwnerScenario, ordinaryOwnerBill } from "../../data/senior-residences.ts";
 import { billDefaults, displayBill, seniorEstimate, seniorScale } from "../defaults/property.ts";
 import { resolveJurisdictionInputs } from "../defaults/resolve.ts";
@@ -221,6 +221,7 @@ export function withUsualAnswers(
   visitorQuantities?: SharedHouseholdQuantities,
   sharedAnswers: readonly AssumedAnswer[] = [],
   median?: Datum<"USD">,
+  federal?: FederalData,
   estimateBill = true,
 ): Result {
   const answers = [...sharedAnswers];
@@ -235,7 +236,7 @@ export function withUsualAnswers(
     entered?.propertyReliefAlreadyIncluded !== undefined &&
     !["US-KS", "US-MA", "US-MI", "US-NE", "US-NH", "US-NJ", "US-VT", "US-WV"].includes(data.jurisdiction)
   ) {
-    const direct = withUsualAnswers(scenario, data, price, visitorQuantities, sharedAnswers, median, false);
+    const direct = withUsualAnswers(scenario, data, price, visitorQuantities, sharedAnswers, median, federal, false);
     if (direct.tax.status === "complete") return direct;
   }
   // A zero general tax settles the claim before the usual homestead trial.
@@ -353,7 +354,7 @@ export function withUsualAnswers(
       relief.reliefChoice = choice;
       relief.note = `On the bill only assumed. Select ${choice} under Home for the same bill before separate payments.`;
     }
-    const claims = seniorAnswers(scenario, data, result, visitorQuantities);
+    const claims = seniorAnswers(scenario, data, result, visitorQuantities, federal);
     if (
       (usedHome ||
         parcel ||
