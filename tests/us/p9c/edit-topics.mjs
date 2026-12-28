@@ -1642,6 +1642,28 @@ async function qualifyingBills(page) {
   }
   await page.reload();
   assert.deepEqual((await readPage(page)).totals, ["$10,900", "$11,478"]);
+  for (const [i, key] of keys.entries()) {
+    const box = field(key);
+    for (const bill of [3300, 0]) {
+      await field(bills[i]).fill(String(bill));
+      await box.typeOnly("8000");
+      await box.press("Enter");
+      const accepted = await readPage(page);
+      assert.equal(accepted.totals[i], (bill ? ["$7,500", "$9,638"] : ["$5,900", "$6,503"])[i]);
+      assert.equal(accepted.saved.filingUnit[key], 8000);
+      assert.equal(accepted.fields[key], "8,000");
+      await box.typeOnly("12x");
+      await box.press("Enter");
+      const refused = await readPage(page);
+      assert.equal(refused.locked, true);
+      assert.match(refused.unfinished, /The last amount you entered was \$8,000\./);
+      assert.doesNotMatch(refused.unfinished, /totals still use/i);
+      assert.deepEqual(refused.saved, accepted.saved);
+      assert.deepEqual(refused.totals, accepted.totals);
+      await page.click("#us-undo");
+      assert.equal(await box.inputValue(), "8,000");
+    }
+  }
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 }
 
@@ -1677,9 +1699,20 @@ async function typeKeys(page, box, prefix, suffix) {
 }
 
 async function reviewedBillEdits(page, [code, key, pay, bill, total, answers]) {
+  const box = page.locator(`#us-topic-${key}`);
+  if (["meDeferredTax", "maEligiblePropertyTax", "riEligibleTax"].includes(key)) {
+    await openBills(page, billOwner(code, pay, bill, answers), "NV");
+    await box.typeOnly("2300");
+    await box.press("Enter");
+    assert.equal((await readPage(page)).totals[0], total);
+    await more(page, false);
+    await box.waitFor({ state: "visible" });
+    assert.equal(await box.inputValue(), "2,300");
+    await page.locator(".us-topic-row", { has: box }).locator("button.linkbtn").click();
+    assert.equal((await readPage(page)).saved.filingUnit[key], undefined);
+  }
   const s = billOwner(code, pay, bill, { ...answers, [key]: 2300 });
   await openBills(page, s, "NV");
-  const box = page.locator(`#us-topic-${key}`);
   const before = await readPage(page);
   assert.equal(before.totals[0], total);
   for (const [prefix, suffix] of [
@@ -1691,6 +1724,7 @@ async function reviewedBillEdits(page, [code, key, pay, bill, total, answers]) {
     await box.press("Tab");
     const refused = await readPage(page);
     assert.equal(refused.locked, true);
+    assert.match(refused.unfinished, /The totals still use \$2,300\./);
     assert.deepEqual(refused.totals, before.totals);
     assert.deepEqual(refused.saved, before.saved);
     assert.equal(await page.locator("#us-region-plot [data-state=US-NM]").isDisabled(), true);

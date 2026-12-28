@@ -206,6 +206,11 @@ export function topicEditor(
   const rareFields = $("us-rare-fields");
   const careRoot = $("us-care");
 
+  // Enter keeps the focused row in place. On closing, show saved amounts with the other Home answers.
+  rare.ontoggle = () => {
+    if (!rare.open && card === "home") render(lastScenario, lastEstimate);
+  };
+
   // The old result stays clickable during an edit. Hold focus here until the
   // current estimate identifies the children who still need an answer.
   const orPath = "orWfhdcHouseholdMember";
