@@ -84,6 +84,8 @@ for (const home of ["US-PA", "US-FL"] as const) {
     assert.equal(assumedAnswer(note, "US-PA", false, home).where, undefined);
     assert.equal(pa().total, here ? "14446.09" : "14651.89");
     s.pa1000.householdIncomeLine13 = 50081;
+    assert.ok(pa().find(disability)); // Line 14 is still blank.
+    s.pa1000.qualifyingPropertyTaxPaid = 3000;
     assert.ok(!pa().find(disability));
     s.pa1000.householdIncomeLine13 = 30000;
     s.pa1000.permanentlyDisabledUnableToWork = false;
@@ -188,6 +190,8 @@ test("PA · either spouse, both amounts blank, a one-cent supplement and explici
     assert.ok(read(s).find(city));
     assert.ok(read(s).find(income));
     s.pa1000.householdIncomeLine13 = 33390;
+    s.pa1000.permanentlyDisabledUnableToWork = true;
+    s.pa1000.claimantAge = u.adults[0].age;
     s.pa1000.qualifyingPropertyTaxPaid = 380.01;
     assert.ok(read(s).find(city));
     s.pa1000.qualifyingPropertyTaxPaid = 380;
@@ -331,9 +335,11 @@ test("PA · disability can remove Schedule B proration until an adjusted payment
   s.pa1000 = { widowedDuringYear: true, widowedDays: 36, supplementalCityResident: false };
   assert.ok(read(s).find(disability));
   s.pa1000.qualifyingPropertyTaxPaid = 3000;
+  assert.ok(read(s).find(disability)); // Income and claimant still open.
+  s.pa1000.claimantAge = 54;
+  s.pa1000.householdIncomeLine13 = 30000;
   assert.ok(!read(s).find(disability));
   delete s.pa1000.qualifyingPropertyTaxPaid;
-  s.pa1000.householdIncomeLine13 = 30000;
   // 36/365 rounds to 10%. The $300 prorated payment caps the $380 rebate.
   s.pa1000.permanentlyDisabledUnableToWork = false;
   const prorated = read(s).total;
@@ -343,14 +349,17 @@ test("PA · disability can remove Schedule B proration until an adjusted payment
 
 test("MO reads the benefit split while Montana reads gross receipts", () => {
   const s = household("US-MO", 71, 38000);
+  s.household.qualifyingRentMonths = 12;
   const a = s.filingUnit.adults[0];
   a.traditional401kAnnual = 0;
   a.unfiledSocialSecurity = { gross: 9000 };
   assert.ok(read(s).find(mo));
   assert.ok(!read(s, "US-MT").find(mt));
   a.unfiledSocialSecurity.nontaxable = 9000;
-  assert.ok(!read(s).find(mo));
+  assert.ok(read(s).find(mo)); // Taxable split is still estimated.
   delete a.unfiledSocialSecurity;
+  a.socialSecurityBenefits = { gross: 9000, taxable: 0, nontaxable: 9000 };
+  assert.ok(!read(s).find(mo));
   a.socialSecurityBenefits = { gross: 9000, taxable: 0, nontaxable: 0 };
   assert.ok(read(s).find(mo));
   assert.ok(!read(s, "US-MT").find(mt));
@@ -416,10 +425,13 @@ test("MO and MT · pension, payroll and deferral limits in the reviews", () => {
     ["US-MT", 44999, 43],
   ] as const) {
     const s = household(state, 71, 0);
+    s.household.qualifyingRentMonths = 12;
     const a = s.filingUnit.adults[0];
     for (const delta of [0, 1]) {
       a.annualQualifyingPension = last + delta;
       assert.equal(award(s), delta ? 0 : expected);
+      for (const home of [state, "US-FL"] as const)
+        assert.equal(!!read({ ...s, home }, state).find(state === "US-MO" ? mo : mt), !delta);
       delete a.annualQualifyingPension;
       a.grossAnnualWages = last + 32500 + delta;
       a.traditional401kAnnual = 32500;
@@ -464,6 +476,7 @@ for (const [state, key, wages, expected] of [
   for (const home of [state, "US-FL"] as const)
     test(`${state} from ${home} · deferral, premium and housing blanks can combine`, () => {
       const s = household(home, 71, wages);
+      s.household.qualifyingRentMonths = 12;
       const a = s.filingUnit.adults[0];
       const visible = () => !!read(s, state).find(key);
       assert.ok(visible());
@@ -477,7 +490,11 @@ for (const [state, key, wages, expected] of [
       delete s.household.monthlyQualifyingRent;
       assert.ok(visible());
       a.annualHealthPremium = 0;
+      // $43,201 is under the highest MO ceiling. $50,000 exceeds Montana's.
+      assert.equal(visible(), state === "US-MO");
+      s.household.monthlyQualifyingRent = 1137;
       assert.ok(!visible());
+      delete s.household.monthlyQualifyingRent;
       if (state === "US-MT") {
         a.grossAnnualWages = 44999;
         s.household.qualifyingRentMonths = 6;
@@ -489,3 +506,183 @@ for (const [state, key, wages, expected] of [
       }
     });
 }
+
+for (const home of ["US-MO", "US-FL"] as const) {
+  test(`MO from ${home} · after-tax premiums can reach the final $287 credit inside the range`, () => {
+    for (const premium of [1672, 5001]) {
+      const s = household(home, 71, 38200 + premium);
+      s.household.qualifyingRentMonths = 12;
+      const a = s.filingUnit.adults[0];
+      a.traditional401kAnnual = 0;
+      a.healthPremiumTreatment = "after-tax";
+      delete a.annualHealthPremium;
+      const blank = read(s, "US-MO");
+      assert.ok(blank.find(mo));
+      a.annualHealthPremium = premium;
+      const entered = read(s, "US-MO");
+      assert.ok(entered.find(mo));
+      assert.equal(award({ ...s, home: "US-MO" }), 287);
+      if (premium === 1672) {
+        assert.equal(blank.total, home === "US-MO" ? "6313.55" : "6279.51");
+        assert.equal(entered.total, blank.total);
+      } else {
+        assert.equal(blank.total, home === "US-MO" ? "7494.27" : "7462.82");
+        assert.equal(entered.total, home === "US-MO" ? "7051.27" : "7019.82");
+      }
+      a.annualHealthPremium--;
+      assert.ok(!read(s, "US-MO").find(mo));
+      delete a.annualHealthPremium;
+      assert.ok(read(s, "US-MO").find(mo));
+    }
+  });
+}
+
+for (const home of ["US-PA", "US-FL"] as const) {
+  test(`PA from ${home} · two months expose Schedule B proration hidden at twelve`, () => {
+    const s = household(home, 54, 52000);
+    s.filingUnit.filingStatus = "married-filing-jointly";
+    s.filingUnit.adults.push({ ...s.filingUnit.adults[0], id: "adult-2", age: 52, grossAnnualWages: 0 });
+    const claim = {
+      widowedDuringYear: true,
+      widowedDays: 180,
+      householdIncomeLine13: 30000,
+      landlordPaidTaxOrPilt: true,
+    };
+    s.pa1000 = claim;
+    const pa = () => read(s, "US-PA");
+    assert.ok(pa().find(disability));
+    for (const months of [12, 2]) {
+      s.household.qualifyingRentMonths = months;
+      s.pa1000 = claim;
+      assert.ok(pa().find(disability));
+      s.pa1000 = { ...claim, permanentlyDisabledUnableToWork: false };
+      const no = pa().total;
+      s.pa1000.permanentlyDisabledUnableToWork = true;
+      const yes = pa().total;
+      if (months === 12) assert.equal(no, yes);
+      else {
+        // 180/365 rounds to 49%. 20% of $2,274 × 49% is $222.85 instead of $380.
+        assert.equal(no, home === "US-PA" ? "9500.19" : "9846.28");
+        assert.equal(yes, home === "US-PA" ? "9343.04" : "9689.13");
+      }
+      s.pa1000 = { ...claim, claimantAge: 54, qualifyingRentPaid: 1137 * months };
+      assert.ok(!pa().find(disability));
+    }
+  });
+
+  test(`PA from ${home} · ordinary age qualification settles disability even with rent blank`, () => {
+    const s = household(home, 71, 30000);
+    delete s.household.monthlyQualifyingRent;
+    s.pa1000 = { widowedDuringYear: true, householdIncomeLine13: 30000, landlordPaidTaxOrPilt: true };
+    for (const age of [71, 65, 64]) {
+      s.filingUnit.adults[0].age = age;
+      assert.equal(!!read(s, "US-PA").find(disability), age < 65);
+    }
+  });
+}
+
+for (const [state, key, last] of [
+  ["US-MO", mo, 53800],
+  ["US-MT", mt, 44999],
+] as const) {
+  test(`${state} · only pay above the highest limit settles receipts with rent blank`, () => {
+    const s = household(state, 71, last);
+    delete s.household.monthlyQualifyingRent;
+    const a = s.filingUnit.adults[0];
+    a.traditional401kAnnual = 0;
+    assert.ok(read(s).find(key));
+    a.grossAnnualWages++;
+    assert.ok(!read(s).find(key));
+    a.annualHealthPremium = 1;
+    assert.ok(read(s).find(key));
+    a.healthPremiumTreatment = "after-tax";
+    assert.equal(!!read(s).find(key), state === "US-MO");
+  });
+
+  test(`${state} · a zero rent, month count or bill is binding with payroll blank`, () => {
+    const s = household(state, 71, 28000);
+    for (const amount of [0, 1]) {
+      s.household = { monthlyQualifyingRent: amount };
+      assert.equal(!!read(s).find(key), !!amount);
+      s.household = { qualifyingRentMonths: amount };
+      assert.equal(!!read(s).find(key), !!amount);
+      const owner = household(state, 71, 28000, amount);
+      owner.household.homeValue = 25000;
+      assert.equal(!!read(owner).find(key), !!amount);
+    }
+  });
+
+  test(`${state} · only price receipts when the entire payroll and lease are entered`, () => {
+    const s = household(state, 71, 28000);
+    const a = s.filingUnit.adults[0];
+    a.annualHealthPremium = 10;
+    a.healthPremiumTreatment = "section125";
+    a.traditional401kAnnual = 0;
+    s.household = { monthlyQualifyingRent: 1, qualifyingRentMonths: 6 };
+    assert.ok(!read(s).find(key));
+    for (const field of ["annualHealthPremium", "healthPremiumTreatment", "traditional401kAnnual"] as const) {
+      const open = structuredClone(s);
+      delete open.filingUnit.adults[0][field];
+      assert.ok(read(open).find(key), field);
+    }
+    delete s.household.qualifyingRentMonths;
+    assert.ok(read(s).find(key));
+  });
+}
+
+test("MO age 65 overrides a No to other routes, MT starts at 62", () => {
+  const s = household("US-MO", 64, 28000);
+  s.homeOverrides = { year: s.year, home: s.home, moPtcEligible: false };
+  assert.ok(!read(s).find(mo));
+  s.homeOverrides.moPtcEligible = true;
+  assert.ok(read(s).find(mo));
+  s.homeOverrides.moPtcEligible = false;
+  s.filingUnit.adults[0].age = 65;
+  assert.ok(read(s).find(mo));
+  for (const age of [61, 62]) {
+    s.filingUnit.adults[0].age = age;
+    assert.equal(!!read(s, "US-MT").find(mt), age === 62);
+  }
+});
+
+test("MO · eligibility alone still open at 64, even when the entered rent would give zero", () => {
+  const s = household("US-MO", 64, 28000);
+  s.filingUnit.adults[0].traditional401kAnnual = 0;
+  s.household = { monthlyQualifyingRent: 1, qualifyingRentMonths: 12 };
+  assert.ok(read(s).find(mo));
+  s.homeOverrides = { year: s.year, home: s.home, moPtcEligible: true };
+  assert.ok(!read(s).find(mo));
+  s.household.monthlyQualifyingRent = 1137;
+  assert.ok(read(s).find(mo));
+});
+
+test("PA · age and No close only the routes they rule out", () => {
+  const s = household("US-PA", 40, 52000, 3000);
+  for (const age of [17, 18, 49, 50, 64, 65]) {
+    s.filingUnit.adults[0].age = age;
+    s.pa1000 = { claimantAge: age, widowedDuringYear: false };
+    assert.equal(!!read(s).find(city), age >= 18);
+    s.pa1000 = { claimantAge: age, permanentlyDisabledUnableToWork: false };
+    assert.equal(!!read(s).find(city), age >= 50);
+    s.pa1000.widowedDuringYear = false;
+    assert.equal(!!read(s).find(city), age >= 65);
+  }
+});
+
+test("PA · the payment for this tenure and the landlord answer control the claim", () => {
+  for (const amount of [0, 1]) {
+    for (const owner of [false, true]) {
+      const s = household("US-PA", 40, 52000, owner ? amount : undefined);
+      if (!owner) s.household.monthlyQualifyingRent = amount;
+      assert.equal(!!read(s).find(city), owner && !!amount);
+      assert.equal(!!read(s).find(income), !!amount);
+      s.pa1000 = owner ? { qualifyingPropertyTaxPaid: amount } : { qualifyingRentPaid: amount };
+      assert.equal(!!read(s).find(disability), !!amount);
+      if (owner) continue;
+      s.pa1000.landlordPaidTaxOrPilt = false;
+      assert.ok(!read(s).find(income));
+      s.pa1000.landlordPaidTaxOrPilt = true;
+      assert.equal(!!read(s).find(income), !!amount);
+    }
+  }
+});

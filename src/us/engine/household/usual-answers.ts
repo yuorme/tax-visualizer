@@ -404,8 +404,7 @@ export function withUsualAnswers(
       answers.push(a);
     }
     nameBlanks(submitted, scenario, data, visitorQuantities, priced, answers);
-    if (data.jurisdiction === "US-PA")
-      namePaAnswers(submitted, scenario, data, priced, answers, visitorQuantities, federal);
+    if (data.jurisdiction === "US-PA") namePaAnswers(submitted, scenario, data, priced, answers, price);
   }
   if (!answers.length) return result;
   const line = result.tax.lines.find(l => l.id === "state-income");

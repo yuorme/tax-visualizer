@@ -43,12 +43,7 @@ export function disclosure(control: string, label: string, effective: string, to
 
 type Result = Omit<HouseholdJurisdictionResult, "healthCost">;
 type Adult = FilingUnit["adults"][number];
-export type ReceiptTrial = (
-  last: number,
-  params: Fields,
-  adults: Adult[],
-  workers: SharedHouseholdQuantities["workers"],
-) => boolean;
+export type ReceiptTrial = (last: number, params: Fields) => boolean;
 export const pensionTypes: Partial<Record<Jurisdiction, keyof Adult>> = {
   "US-AL": "alPension",
   "US-AR": "arPension",
@@ -309,8 +304,7 @@ export function seniorAnswers(
         const premium = mo && w.healthPremiumTreatment === "after-tax" ? amount(w.healthPremium, "healthPremium") : 0;
         floor[i] = Math.min(floor[i], w.federalIncomeWages - Math.round(premium));
       });
-      if (Math.round(decimalSum(...floor)) <= limit.value && (example || tryReceipts?.(limit.value, p, workers, wages)))
-        return true;
+      if (Math.round(decimalSum(...floor)) <= limit.value) return !!example || !!tryReceipts?.(limit.value, p);
       if (!mo || !adults.some(a => !a.healthPremiumTreatment && a.annualHealthPremium !== 0)) break;
     }
     return false;
