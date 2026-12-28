@@ -101,7 +101,10 @@ document.addEventListener(
   true,
 );
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape" && tipFor) hideTip();
+  if (e.key === "Escape" && tipFor) {
+    if (tipFor.matches(":hover")) hovered = tipFor;
+    hideTip();
+  }
 });
 addEventListener(
   "scroll",
