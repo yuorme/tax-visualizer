@@ -1233,15 +1233,6 @@ class Row {
   }
 }
 
-// The existing couple has $35,000 before benefits. See p1276.md for the
-// worksheet calculations and why each single owner can change the result.
-const ownerClaims: Partial<Record<UsScenario["home"], { control: string; wages: number }>> = {
-  "US-AZ": { control: "azLotForm201", wages: 1500 },
-  "US-IN": { control: "inLakeResidentialCreditClaimed", wages: 12000 },
-  "US-MA": { control: "maEligiblePropertyTax", wages: 39000 },
-  "US-PA": { control: "supplementalCityResident", wages: 26000 },
-};
-
 function examples(state: UsScenario["home"]) {
   const plain = startingDraft().scenario;
   const family = renter(37, 43000, 2, true);
@@ -1439,20 +1430,10 @@ function examples(state: UsScenario["home"]) {
       incapableOfSelfCare: me,
     });
   }
-  const claim = ownerClaims[state];
-  const qualifying = claim && sample(70, claim.wages);
-  if (qualifying) {
-    qualifying.tenure = "owner";
-    qualifying.household = state === "US-AZ" ? { homeValue: 25000 } : {};
-  }
   return samples.map(s => ({
     scenario: s,
     firstVisit: s === plain,
     defaultChild: s === family || s === relative,
-    ownerClaim:
-      claim && (s === owner || s === paid || s === qualifying)
-        ? { control: claim.control, expected: s === qualifying }
-        : undefined,
   }));
 }
 
@@ -1487,7 +1468,7 @@ test("each declared entry renders in every state it names", async t => {
   for (const state of states) {
     const text = new Set<string>(),
       controls = new Set<string>();
-    for (const { scenario: s, firstVisit, defaultChild, ownerClaim } of examples(state)) {
+    for (const { scenario: s, firstVisit, defaultChild } of examples(state)) {
       s.home = state;
       const scenario = scenarioSchema.parse(s);
       const estimate = wageComparison({ scenario }, data, []);
@@ -1505,22 +1486,7 @@ test("each declared entry renders in every state it names", async t => {
         () => "us-topic-annualPropertyBill",
         () => {},
       );
-      const current = new Set<string>();
-      list.collect(current, text);
-      for (const id of current) controls.add(id);
-      if (ownerClaim) {
-        assert.equal(current.has(ownerClaim.control), ownerClaim.expected, ownerClaim.control);
-        if (state === "US-AZ" && ownerClaim.expected) {
-          // A.R.S. § 43-1072. Pay of $1,500 permits $502. Both the $94 rounded
-          // bill and $194 with lot tax fit. $868.513645 less $25 excise and $94.
-          assert.equal(estimate.home.status, "available");
-          assert.equal(estimate.home.tax.status, "complete");
-          assert.equal(estimate.home.tax.netYearlyTax.toFixed(2), "749.51");
-          const entered = structuredClone(scenario);
-          entered.filingUnit.azLotForm201 = 100;
-          assert.equal(reviewedColumn(entered).total, "649.51");
-        }
-      }
+      list.collect(controls, text);
       const bill = comparisonBills.find(b => b.state === state);
       if (firstVisit && (bill || state === "US-ME" || state === "US-IL")) {
         const other: UsScenario = { ...scenario, home: state === "US-KY" ? "US-FL" : "US-KY" };

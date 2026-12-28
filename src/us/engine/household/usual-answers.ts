@@ -14,7 +14,6 @@ import { resolveJurisdictionInputs } from "../defaults/resolve.ts";
 import { number } from "../federal/parameters.ts";
 import type { HouseholdJurisdictionResult } from "../household.ts";
 import { smallMaineCareCredit } from "../state/credits/regions/ne/maine-care.ts";
-import { mootAnswers } from "./answer-limits.ts";
 import { nameBlanks } from "./blank-answers.ts";
 import { dependentQuestions } from "./dependent-answers.ts";
 import { type AssumedAnswer, disclosure, dollars, seniorAnswers } from "./senior-answers.ts";
@@ -222,9 +221,10 @@ export function withUsualAnswers(
   visitorQuantities?: SharedHouseholdQuantities,
   sharedAnswers: readonly AssumedAnswer[] = [],
   median?: Datum<"USD">,
+  omitPropertyReceipts = false,
   estimateBill = true,
 ): Result {
-  let answers = [...sharedAnswers];
+  const answers = [...sharedAnswers];
   const submitted = scenario;
   const entered = scenario.home === data.jurisdiction ? scenario.homeOverrides : undefined;
   // A relief choice describes the bill. Keep the same independent claim
@@ -236,7 +236,16 @@ export function withUsualAnswers(
     entered?.propertyReliefAlreadyIncluded !== undefined &&
     !["US-KS", "US-MA", "US-MI", "US-NE", "US-NH", "US-NJ", "US-VT", "US-WV"].includes(data.jurisdiction)
   ) {
-    const direct = withUsualAnswers(scenario, data, price, visitorQuantities, sharedAnswers, median, false);
+    const direct = withUsualAnswers(
+      scenario,
+      data,
+      price,
+      visitorQuantities,
+      sharedAnswers,
+      median,
+      omitPropertyReceipts,
+      false,
+    );
     if (direct.tax.status === "complete") return direct;
   }
   // A zero general tax settles the claim before the usual homestead trial.
@@ -354,8 +363,7 @@ export function withUsualAnswers(
       relief.reliefChoice = choice;
       relief.note = `On the bill only assumed. Select ${choice} under Home for the same bill before separate payments.`;
     }
-    const hidden = mootAnswers(scenario, data, priced, visitorQuantities);
-    const claims = seniorAnswers(scenario, data, result, visitorQuantities, hidden);
+    const claims = seniorAnswers(scenario, data, result, visitorQuantities, omitPropertyReceipts);
     if (
       (usedHome ||
         parcel ||
@@ -400,7 +408,6 @@ export function withUsualAnswers(
       answers.push(a);
     }
     nameBlanks(submitted, scenario, data, visitorQuantities, priced, answers);
-    if (hidden?.size) answers = answers.filter(a => !hidden.has(a.control));
   }
   if (!answers.length) return result;
   const line = result.tax.lines.find(l => l.id === "state-income");
