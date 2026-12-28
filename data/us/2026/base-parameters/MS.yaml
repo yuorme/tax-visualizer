@@ -11,7 +11,7 @@ ms-base:
       vintage: "2026"
       basis: derived
       estimated: true
-      derivation: "Pre-launch US materiality threshold of $15 per household-year (docs/SCOPE.md, US launch
-        scope, until #640). The Mississippi base raises the birth-year Head of Family residence gap (#755) only
-        when Single and Head of Family tax differ by more than this; otherwise it uses the higher-tax status,
+      derivation: "The calculation retains the fixed $15 annual household bound used before launch (#640).
+        The Mississippi base raises the birth-year Head of Family residence gap (#755) only
+        when Single and Head of Family tax differ by more than $15. Otherwise it uses the higher-tax status,
         Single on a tie. The cited source sets the Head of Family residence rule the gap concerns."

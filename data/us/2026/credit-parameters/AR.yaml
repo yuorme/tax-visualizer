@@ -38,4 +38,4 @@ ar-dependent-care:
       vintage: "2026"
       basis: derived
       estimated: true
-      derivation: Pre-launch household materiality in docs/SCOPE.md (#640), applied to missing provider facts.
+      derivation: The calculation retains the pre-launch $15 bound for missing provider facts (#640).

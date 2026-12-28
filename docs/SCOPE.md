@@ -105,7 +105,7 @@ Your total may be off by more than the usual limit if any of these apply to you.
 - You live in New York City and enter a city rate by hand. You could miss [about $466 in child care credit](https://github.com/yuorme/tax-visualizer/issues/700).
 - In Maryland the lower earner paid for child care. The [refund can be about $57 too high](https://github.com/yuorme/tax-visualizer/issues/984).
 - In Massachusetts your spouse needed care during the year but recovered before December 31. [Tax can be about $440 too low](https://github.com/yuorme/tax-visualizer/issues/707).
-- Ohio lets you deduct your after-tax health premiums in full. [Tax can be about $89 too high](https://github.com/yuorme/tax-visualizer/issues/664) on [$3,000 of premiums](https://github.com/yuorme/tax-visualizer/issues/1082).
+- In Ohio you qualify to deduct your after-tax health premiums in full. The [$89.14 overestimate](verification/2026/us/p664-oh.md#medical-worksheet) on [$3,000 of premiums](https://github.com/yuorme/tax-visualizer/issues/1082) assumes neither your employer nor your spouse’s offered a subsidized plan you could join, and you were ineligible for Medicare Part A even if you applied.
 - Your child lived with you for six whole months but over half the nights. You could miss [about $1,050 in care credit](https://github.com/yuorme/tax-visualizer/issues/679).
 
 List these limits beside affected totals. Rare cases never block a US PR or get a new question.

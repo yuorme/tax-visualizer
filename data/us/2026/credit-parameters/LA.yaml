@@ -31,7 +31,7 @@ la-dependent-care:
       vintage: "2026"
       basis: derived
       estimated: true
-      derivation: Pre-launch household materiality in docs/SCOPE.md (#640), applied to missing claim and provider facts.
+      derivation: The calculation retains the pre-launch $15 bound for missing claim and provider facts (#640).
 la-workforce-child-care:
   # IT-540 uses each child's highest certified rating and rounds the combined product.
   stars-to-multiplier:
