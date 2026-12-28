@@ -616,6 +616,42 @@ const cases = {
 
 /** The folder as someone would download it, opened by double-clicking index.html. */
 const folderCases = {
+  // Set US_BASE_DIST to a separate build of main to compare all 150 displayed amounts across builds.
+  async "three offline households show the same totals in all 50 states"({ page, usReady }, folder) {
+    const [owner, family] = JSON.parse(readFileSync(new URL("../p8b/households.json", import.meta.url), "utf8"));
+    async function totals(directory, household) {
+      await page.goto("about:blank");
+      await page.goto(pathToFileURL(path.join(directory, "index.html")).href + usLink(household));
+      await usReady();
+      assert.equal(await page.inputValue("#us-home"), household.home);
+      assert.equal(
+        Number((await page.inputValue("#us-wages-1")).replaceAll(",", "")),
+        household.filingUnit.adults[0].grossAnnualWages,
+      );
+      const amounts = await page
+        .locator("#us-amounts [data-state]")
+        .evaluateAll(rows =>
+          Object.fromEntries(rows.map(row => [row.dataset.state, row.querySelector("b").textContent])),
+        );
+      assert.equal(amounts["US-DC"], "No total");
+      delete amounts["US-DC"];
+      assert.equal(Object.keys(amounts).length, 50);
+      for (const [state, amount] of Object.entries(amounts)) assert.match(amount, /^−?\$[\d,]+$/, state);
+      return amounts;
+    }
+    for (const { country, year, ...household } of [draft, owner.scenario, family.scenario]) {
+      const actual = await totals(folder, household);
+      if (process.env.US_BASE_DIST) assert.deepEqual(actual, await totals(process.env.US_BASE_DIST, household));
+    }
+  },
+  async "a damaged US year shows the calculation error offline"({ page }, folder) {
+    const damaged = script.replace(".H4sI", ".A4sI");
+    assert.ok(damaged !== script);
+    writeFileSync(path.join(folder, name), damaged);
+    await page.goto(pathToFileURL(path.join(folder, "index.html")).href + usLink(draft));
+    await page.locator("#us-chart-status").filter({ hasText: "These taxes couldn’t be worked out" }).waitFor();
+    assert.deepEqual(await page.locator("#us-home-total,#us-away-total").allTextContents(), ["—", "—"]);
+  },
   async "a folder opened from disk works offline"({ page, toggle, canadian, usReady }, folder) {
     const file = pathToFileURL(path.join(folder, "index.html")).href;
     await page.goto(file + quebec);
