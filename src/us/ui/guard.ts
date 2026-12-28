@@ -80,15 +80,21 @@ export function editGuard(roots: readonly HTMLElement[], undo: () => void, show:
     hold(options: {
       name: string;
       value?: string;
+      lastEntry?: string;
       lock: boolean;
       canUndo: boolean;
       /** The group of an age during care on another card, which the visitor can open from here. */
       elsewhere?: string;
       place: () => HTMLElement | undefined;
     }) {
-      const { name, value, elsewhere } = options;
-      const use =
-        value === undefined ? "" : value ? ` The totals still use ${value}.` : " The totals still leave it blank.";
+      const { name, value, lastEntry, elsewhere } = options;
+      const use = lastEntry
+        ? ` The last amount you entered was ${lastEntry}.`
+        : value === undefined
+          ? ""
+          : value
+            ? ` The totals still use ${value}.`
+            : " The totals still leave it blank.";
       text.textContent = `${name} isn’t finished.${use}${options.lock ? " Finish or undo it to change anything else." : ""}`;
       reason = `Finish or undo ${name} first`;
       locked = options.lock;

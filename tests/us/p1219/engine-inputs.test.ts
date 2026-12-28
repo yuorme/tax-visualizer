@@ -274,13 +274,13 @@ form.omit(
 family("MD").box("mdRtcEligible", "age test");
 family("MD").box("mdRtcIncome", "current wages, pensions and benefits");
 family("MD").box("mdPensionDisability", "no");
-family("ME").limit("meEligiblePropertyTax", "full bill", "payment toward the property tax credit");
+family("ME").box("meEligiblePropertyTax", "full bill");
 family("ME").box("meDeferredTax", "0");
 family("ME").box("meDisabledVeteran", "no");
 family("ME").box("meCareProviderExpenses.star5", "0", "meStar5");
 family("ME").box("meCareProviderExpenses.regular", "remainder", "meStar5");
 family("ME").limit("meAdultCareExpenses", "none outside federal care", "adult day care");
-family("IL").limit("ilEligiblePropertyTax", "full bill", "property tax toward the credit");
+family("IL").box("ilEligiblePropertyTax", "full bill");
 family("MI").omit("miCityOtherIncome", "none", "additional city income", true);
 family("MI").box("miNoMove", "yes");
 family("MI").box("miPreviousMonthlyRent", "current rent after a move");
@@ -377,14 +377,7 @@ home(
 ).box("combinedSalesPercent", "local estimate");
 home("IA IN KY MD OH").box("countyEffectivePercentOfGross", "local estimate");
 home("AL CO DE IA KY MD MI MO NY OH OR PA WV").box("cityEffectivePercentOfGross", "local estimate");
-// The editor cannot collect these two comparison bills yet (#1113).
-for (const state of ["IL", "ME"])
-  group("", state).limit(
-    state.toLowerCase() + "ComparisonPropertyBill",
-    "typical bill",
-    "Property tax bill (home only)",
-  );
-for (const state of "PA OK NM AL AR CA DE FL GA ID KY MS NC SC TX VA WA MA RI".split(" "))
+for (const state of "PA OK NM AL AR CA DE FL GA ID KY MS NC SC TX VA WA MA RI IL ME".split(" "))
   group("", state).box(state.toLowerCase() + "ComparisonPropertyBill", "typical bill or senior example");
 for (const prefix of ["", local + "."]) {
   const pa = group(prefix + "pa1000", "PA");
@@ -1484,13 +1477,13 @@ test("each declared entry renders in every state it names", async t => {
       );
       list.collect(controls, text);
       const bill = comparisonBills.find(b => b.state === state);
-      if (firstVisit && (bill || state === "US-ME" || state === "US-IL")) {
+      if (firstVisit && bill) {
         const other: UsScenario = { ...scenario, home: state === "US-KY" ? "US-FL" : "US-KY" };
         const estimate = wageComparison({ scenario: other, destination: state }, data, []);
         render(
           { scenario: other, estimate, defaults, away: state },
           names,
-          (_, code) => (code === state ? bill && "us-topic-" + bill.key : "us-topic-annualPropertyBill"),
+          (_, code) => (code === state ? "us-topic-" + bill.key : "us-topic-annualPropertyBill"),
           () => {},
         );
         const section = list.children.find(row => row instanceof Row && row.dataset.state === jurisdictionNames[state]);

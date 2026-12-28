@@ -551,9 +551,10 @@ test("senior claim assumptions name the editable box or explain what is not cove
     "US-CT": "ctRenterGrant",
     "US-HI": "hiAdultPresenceMonths-1 hiDisability-1 monthlyQualifyingRent",
     "US-ID": "idFoodMonths-1",
+    "US-IL": "ilEligiblePropertyTax",
     "US-MA": "maAdditionalIncome maEligiblePropertyTax maAssessedValue maWaterSewer",
     "US-MD": "mdRtcEligible",
-    "US-ME": "meDisabledVeteran meDeferredTax",
+    "US-ME": "meDisabledVeteran meDeferredTax meEligiblePropertyTax",
     "US-MI": "miHomesteadTaxableValueExcludingFarmland miOtherReceipts miAdditionalPremiums miSpecialExemption-1",
     "US-NE": "nePtcQualifiedPaid",
     "US-NH": "nhDp8Town nhDp8Assessment nhDp8Share",
@@ -575,7 +576,7 @@ test("senior claim assumptions name the editable box or explain what is not cove
     const ids = row.assumedAnswers.map(a => a.control).filter(Boolean);
     assert.equal(new Set(ids).size, ids.length, home);
     for (const id of controls[home]?.split(" ") ?? []) assert.ok(ids.includes(id), `${home} ${id}`);
-    if (["US-AK", "US-CO", "US-IL", "US-KS", "US-ME", "US-MI", "US-MO", "US-MT", "US-SD", "US-UT"].includes(home))
+    if (["US-AK", "US-CO", "US-KS", "US-MI", "US-MO", "US-MT", "US-SD", "US-UT"].includes(home))
       assert.match(estimate.chart[0].assumption ?? "", /not covered:/i, home);
     const view = viewSchema.parse({});
     const fields = (["Home", "Household", "Retirement", "Dependent care"] as const).flatMap(topic =>

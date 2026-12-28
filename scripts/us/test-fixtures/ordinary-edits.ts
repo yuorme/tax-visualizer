@@ -439,6 +439,12 @@ export function* topicEdits(states: Home[], estimate: (s: UsScenario) => TopicEs
         for (const value of field.choices?.map(([v]) => v) ?? [amount(id)]) {
           const scenario = structuredClone(start);
           const pending = new Map([[id, value]]);
+          if (id === "meEligiblePropertyTax" || id === "ilEligiblePropertyTax") {
+            const state = id.slice(0, 2);
+            const bill =
+              start.home === `US-${state.toUpperCase()}` ? "annualPropertyBill" : `${state}ComparisonPropertyBill`;
+            pending.set(bill, "3300");
+          }
           const a = scenario.filingUnit.adults[Number(id.at(-1)) - 1];
           if (/^socialSecurity(Taxable|Nontaxable)/.test(id)) a.unfiledSocialSecurity = { gross: 24000 };
           if (/^(mn|va)DisabilityIncome/.test(id) && !a.grossAnnualWages) a.grossAnnualWages = 20000;
@@ -519,5 +525,5 @@ export function* topicEdits(states: Home[], estimate: (s: UsScenario) => TopicEs
     "nhDp8Town",
   ])
     assert.ok(covered.has(id), id);
-  assert.equal(covered.size, 343, "Check new form controls and their test values before updating the inventory");
+  assert.equal(covered.size, 347, "Check new form controls and their test values before updating the inventory");
 }
