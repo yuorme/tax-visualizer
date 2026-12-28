@@ -189,7 +189,17 @@ async function play({ seed, actions }) {
       same(`the lock on ${id}`, byId(id).disabled, locked(id));
     same("the region lock", bar("west").disabled, refused);
     for (const [id, text] of Object.entries(form)) if (open?.id !== id) same(id, byId(id).value, text);
-    for (const [id, old] of topicBoxes()) if (open?.id !== id) same(id, byId(id)?.value, waiting.get(id) ?? old);
+    for (const [id, old] of topicBoxes()) {
+      if (open?.id === id) continue;
+      if (id === bill && accepted.bill === undefined && !waiting.has(bill)) {
+        const el = byId(bill);
+        const expected = /^\d+$/.test(el?.placeholder ?? "") ? Number(el.placeholder).toLocaleString("en-US") : null;
+        if (expected !== null) same(id, el?.value, expected);
+        else if (el?.value !== "" && !/^(\d{1,3}(,\d{3})+|\d+)$/.test(el?.value ?? "")) fail(id, el?.value, "");
+      } else {
+        same(id, byId(id)?.value, waiting.get(id) ?? old);
+      }
+    }
     if (open) same(`open ${open.id}`, byId(open.id).value.trim(), open.text);
   }
   function topicBoxes() {
@@ -207,115 +217,209 @@ async function play({ seed, actions }) {
   let accepts = 0;
   let refusals = 0;
   const log = [];
-  for (let i = 0; i < actions; i++) {
-    const kind = pick([
-      "type",
-      "type",
-      "type",
-      "type",
-      "leave",
-      "enter",
-      "region",
-      "topic",
-      "checkbox",
-      "undo",
-      "wait",
-    ]);
-    counts[kind] = (counts[kind] ?? 0) + 1;
-    let did = kind;
-    const before = JSON.stringify(accepted);
-    if (kind === "type") {
-      const id = pick([wage, ...(topic === "Household" ? [age] : []), ...topicBoxes().map(([key]) => key)]);
-      // Mostly valid text, so that a refusal soon ends.
-      const text = pick((texts[id] ?? texts[id.includes("Days") ? "days" : "fee"])[random() < 0.85 ? 0 : 1]);
-      const box = byId(id);
-      if (!box.disabled && open?.id !== id) finish();
-      box.focus();
-      // The box may be locked, or finishing the last one may have given this row to another statement.
-      if (document.activeElement === byId(id)) {
-        const arrived = open?.arrived ?? byId(id).value;
-        const old = byId(id).value;
-        did = `type ${JSON.stringify(text)} in ${id}`;
-        byId(id).select();
-        if (text) document.execCommand("insertText", false, text);
-        else if (old) document.execCommand("delete");
-        if (text || old || open) open = { id, text: byId(id).value, arrived };
-      }
-    } else if (kind === "leave") {
-      document.activeElement.blur();
-      finish();
-    } else if (kind === "enter") {
-      const enter = { key: "Enter", bubbles: true, cancelable: true };
-      const box = document.activeElement;
-      box.dispatchEvent(new KeyboardEvent("keydown", enter));
-      const kept = open;
-      finish();
-      if (kept) open = null;
-      if (kept && document.activeElement !== byId(kept.id) && byId(kept.id)) throw new Error("Enter lost the focus");
-      document.activeElement.blur();
-    } else if (kind === "region") {
-      const target = pick(["west", "northeast"]);
-      did = `region ${target}`;
-      const radio = bar(target);
-      if (!radio.disabled) finish();
-      radio.focus();
-      if (target !== region && !radio.disabled) {
-        radio.click();
-        region = target;
-        decide();
-      }
-    } else if (kind === "topic") {
-      const target = pick(["Home", "Dependent care", "Household"]);
-      did = `topic ${target}`;
-      const select = button(target);
-      select.focus();
-      document.activeElement.blur();
-      finish();
-      if (!select.disabled) {
-        if (topic !== target) select.click();
-        byId("us-rare").open = true;
-        topic = target;
-        decide();
-      }
-    } else if (kind === "checkbox") {
-      if (topic !== "Household") {
-        document.activeElement.blur();
-        finish();
-        if (refused) {
-          check(did);
-          continue;
+  const results = byId("us-results");
+  // Track the page's own pause and calculation state for an open wage box instead of guessing with a fixed delay.
+  let pauseTimer = 0;
+  let typedAt = 0;
+  let pausePending = false;
+  let pauseDone = false;
+  let pausePromise = null;
+  let calcDone = true;
+  let calcResolve = null;
+  let calcPromise = null;
+  const busyObserver = new MutationObserver(records => {
+    if (!results.hasAttribute("data-busy") || records.some(r => r.oldValue === null)) {
+      calcDone = true;
+      calcResolve?.();
+      calcResolve = null;
+    }
+  });
+  busyObserver.observe(results, { attributes: true, attributeFilter: ["data-busy"], attributeOldValue: true });
+  function clearPause() {
+    clearTimeout(pauseTimer);
+    pauseTimer = 0;
+    pausePending = false;
+    pauseDone = false;
+    pausePromise = null;
+    calcDone = true;
+    calcResolve = null;
+    calcPromise = null;
+  }
+  function startPause() {
+    clearPause();
+    pausePending = true;
+    typedAt = performance.now();
+    pausePromise = new Promise(resolve => {
+      pauseTimer = setTimeout(() => {
+        pauseDone = true;
+        resolve();
+      }, 300);
+    });
+    busyObserver.takeRecords();
+    calcDone = !results.hasAttribute("data-busy");
+    calcPromise = calcDone
+      ? Promise.resolve()
+      : new Promise(resolve => {
+          calcResolve = resolve;
+        });
+  }
+  function acceptPause() {
+    pausePending = false;
+    if (!open || open.id !== wage || refused) return;
+    const trimmed = open.text.trim();
+    const amount = trimmed ? money(open.text) : null;
+    if (amount === null) return;
+    if (accepted.wages !== amount) {
+      accepted.wages = amount;
+      form[wage] = amount.toLocaleString("en-US");
+    }
+    open.arrived = trimmed;
+  }
+  const finishAndClear = () => {
+    clearPause();
+    finish();
+  };
+  try {
+    for (let i = 0; i < actions; i++) {
+      const kind = pick([
+        "type",
+        "type",
+        "type",
+        "type",
+        "leave",
+        "enter",
+        "region",
+        "topic",
+        "checkbox",
+        "undo",
+        "wait",
+      ]);
+      counts[kind] = (counts[kind] ?? 0) + 1;
+      let did = kind;
+      const before = JSON.stringify(accepted);
+      if (kind === "type") {
+        const id = pick([wage, ...(topic === "Household" ? [age] : []), ...topicBoxes().map(([key]) => key)]);
+        // Mostly valid text, so that a refusal soon ends.
+        const text = pick((texts[id] ?? texts[id.includes("Days") ? "days" : "fee"])[random() < 0.85 ? 0 : 1]);
+        const box = byId(id);
+        if (!box.disabled && open?.id !== id) finishAndClear();
+        box.focus();
+        // The box may be locked, or finishing the last one may have given this row to another statement.
+        if (document.activeElement === byId(id)) {
+          const arrived = open?.arrived ?? byId(id).value;
+          const old = byId(id).value;
+          did = `type ${JSON.stringify(text)} in ${id}`;
+          byId(id).select();
+          if (text) document.execCommand("insertText", false, text);
+          else if (old) document.execCommand("delete");
+          if (text || old || open) {
+            open = { id, text: byId(id).value, arrived };
+            if (id === wage) startPause();
+            else clearPause();
+          }
         }
-        button("Household").click();
-        topic = "Household";
-      }
-      const box = byId("us-ssn-1");
-      if (!box.disabled) finish();
-      box.focus();
-      box.click();
-      decide();
-    } else if (kind === "undo") {
-      const undo = byId("us-undo");
-      if (undo) {
-        undo.click();
-        open = null;
-        waiting.clear();
-        edited.clear();
-        form[wage] = accepted.wages.toLocaleString("en-US");
-        form[age] = String(accepted.age);
+      } else if (kind === "leave") {
+        document.activeElement.blur();
+        finishAndClear();
+      } else if (kind === "enter") {
+        const enter = { key: "Enter", bubbles: true, cancelable: true };
+        const box = document.activeElement;
+        box.dispatchEvent(new KeyboardEvent("keydown", enter));
+        const kept = open;
+        finishAndClear();
+        if (kept) open = null;
+        if (kept && document.activeElement !== byId(kept.id) && byId(kept.id)) throw new Error("Enter lost the focus");
+        document.activeElement.blur();
+      } else if (kind === "region") {
+        const target = pick(["west", "northeast"]);
+        did = `region ${target}`;
+        const radio = bar(target);
+        if (!radio.disabled) finishAndClear();
+        radio.focus();
+        if (target !== region && !radio.disabled) {
+          radio.click();
+          region = target;
+          decide();
+        }
+      } else if (kind === "topic") {
+        const target = pick(["Home", "Dependent care", "Household"]);
+        did = `topic ${target}`;
+        const select = button(target);
+        select.focus();
+        document.activeElement.blur();
+        finishAndClear();
+        if (!select.disabled) {
+          if (topic !== target) select.click();
+          byId("us-rare").open = true;
+          topic = target;
+          decide();
+        }
+      } else if (kind === "checkbox") {
+        if (topic !== "Household") {
+          document.activeElement.blur();
+          finishAndClear();
+          if (refused) {
+            check(did);
+            continue;
+          }
+          button("Household").click();
+          topic = "Household";
+        }
+        const box = byId("us-ssn-1");
+        if (!box.disabled) finishAndClear();
+        box.focus();
+        box.click();
         decide();
+      } else if (kind === "undo") {
+        const undo = byId("us-undo");
+        if (undo) {
+          undo.click();
+          clearPause();
+          open = null;
+          waiting.clear();
+          edited.clear();
+          form[wage] = accepted.wages.toLocaleString("en-US");
+          form[age] = String(accepted.age);
+          decide();
+        }
+      } else {
+        // Let a worker reply or typing pause land, sometimes while a box is open.
+        const long = random() < 0.1;
+        if (pausePending) {
+          if (long) {
+            if (!pauseDone || !calcDone) check("wait before pause");
+            await pausePromise;
+            if (!calcDone) {
+              check("wait while busy");
+              await calcPromise;
+            }
+            acceptPause();
+          } else {
+            await new Promise(resolve => setTimeout(resolve, 0));
+            if (!pauseDone && performance.now() - typedAt >= 250) await pausePromise;
+            if (pauseDone && calcDone) acceptPause();
+          }
+        } else if (long && results.hasAttribute("data-busy")) {
+          busyObserver.takeRecords();
+          await new Promise(resolve => {
+            calcResolve = resolve;
+          });
+        } else {
+          await new Promise(resolve => setTimeout(resolve, 0));
+        }
       }
-    } else {
-      // Let a worker reply land, sometimes while a box is open.
-      await new Promise(resolve => setTimeout(resolve, random() < 0.1 ? 400 : 0));
+      log.push(did);
+      if (JSON.stringify(accepted) !== before) accepts++;
+      if (refused) refusals++;
+      try {
+        check(did);
+      } catch (error) {
+        throw new Error(`Action ${i + 1}: ${error.message}\nLast actions:\n${log.slice(-8).join("\n")}`);
+      }
     }
-    log.push(did);
-    if (JSON.stringify(accepted) !== before) accepts++;
-    if (refused) refusals++;
-    try {
-      check(did);
-    } catch (error) {
-      throw new Error(`Action ${i + 1}: ${error.message}\nLast actions:\n${log.slice(-8).join("\n")}`);
-    }
+  } finally {
+    clearPause();
+    busyObserver.disconnect();
   }
   return { counts, accepts, refusals };
 }
