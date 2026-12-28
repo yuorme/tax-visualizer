@@ -4,6 +4,7 @@ import { pruneDcDisabilityClaimants, type UsScenario } from "../../contracts/hou
 import { jurisdictionSchema } from "../../contracts/values.ts";
 import type { TextBoxes } from "../boxes.ts";
 import { personGroup } from "../people.ts";
+import { usd } from "../regions/chart.ts";
 import { seniorHome } from "../wages/result.ts";
 import {
   baseOf,
@@ -929,6 +930,10 @@ export function topicEditor(
               : known && !/\bEnter\b/.test(f.effective)
                 ? "Assumed"
                 : "";
+      if (f.id === "cityEffectivePercentOfGross" && !f.entered && estimate?.home.status === "available") {
+        const city = estimate.home.inputs.miCityTax?.tax;
+        if (city?.status === "available") origin.textContent = usd(city.value);
+      }
       origin.classList.toggle("sr-only", origin.textContent === "User-entered");
       if (estimate && f.id === "homeValue" && !f.entered) {
         const states = [

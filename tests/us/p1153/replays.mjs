@@ -154,20 +154,27 @@ function tools(page) {
         .evaluateAll(buttons => buttons.map(button => [button.dataset.control, button.getAttribute("aria-label")]));
       // #1219. Check the other blanks on these renters independently of the
       // question being replayed. Its original exact-list checks still apply.
-      if ((await draft()).tenure === "renter") {
+      const { tenure, filingUnit } = await draft();
+      if (tenure === "renter") {
+        const rental = filingUnit.njTaxableRental;
         const extra = {
           Minnesota: ["mnDisabilityIncome-1"],
           Nebraska: panel === "home" ? ["nePtcQualifiedPaid"] : [],
           "New Jersey": ["njDisabled-1", "njPriorDisability-1", "njPropertyPayments"],
         }[name];
         if (extra) {
+          if (name === "New Jersey" && rental !== false) extra.push("njTaxableRecovery");
           const ids = extra.map(key => `us-topic-${key}`);
           const added = answers.filter(([id]) => ids.includes(id));
           assert.deepEqual(added.map(([id]) => id).sort(), ids);
           for (const [id, label] of added) {
             if (id === "us-topic-njPropertyPayments") {
-              const rental = (await draft()).filingUnit.njTaxableRental;
               assert.ok(label.endsWith(rental === false ? " $0" : " $450"), label);
+            } else if (id === "us-topic-njTaxableRecovery") {
+              assert.equal(
+                label,
+                "Schedule 1 line 8z · $0 of your NJ property tax relief is assumed taxable. Enter prior New Jersey property payments first",
+              );
             } else if (id.startsWith("us-topic-nj")) assert.match(label, /\bNo\b/);
             else assert.ok(label.endsWith(" $0"), label);
           }
