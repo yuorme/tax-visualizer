@@ -369,14 +369,20 @@ test("saved town-only parcels resolve immediately, blank towns bound listed town
   assert.equal(view.town?.entry, "manchester");
   assert.equal(view.rates?.effective, "Ratio 0.99 · $0.99/$1,000");
 
-  // Blank town and blank share at $15,156 span $0–$15.00 across listed towns (complete); $15,157 spans $0–$15.01 (held).
+  // Keep the original Manchester-only list for its $15.00/$15.01 boundary.
+  assert.ok(manchester);
+  const original = structuredClone(data);
+  const nh = original.jurisdictions.find(j => j.jurisdiction === "US-NH");
+  assert.ok(nh);
+  original.nhDp8Towns = [manchester];
+  nh.nhDp8Towns = original.nhDp8Towns;
   for (const [assessment, complete] of [
     [15156, true],
     [15157, false],
   ] as const) {
     const blankTown = ownerProfile("single-eitc", "US-NH");
     blankTown.nhHomesteadRelief = { assessedValueAfterExemptions: assessment };
-    const result = editor(blankTown);
+    const result = editor(blankTown, undefined, original);
     assert.equal(result.tax.status, complete ? "complete" : "incomplete");
     assert.equal(result.tax.eligibleForRanking, complete);
   }
@@ -385,6 +391,25 @@ test("saved town-only parcels resolve immediately, blank towns bound listed town
   const unknownTown = ownerProfile("single-eitc", "US-NH");
   unknownTown.nhHomesteadRelief = { town: "hooksett", assessedValueAfterExemptions: 15156 };
   assert.equal(editor(unknownTown).tax.status, "incomplete");
+});
+
+test("the full NH list bounds a blank parcel using Alton and offers both Concord districts (#732)", () => {
+  // $8,067 × 1.86 / 1,000 = $15.00462, then $15.00648 at $8,068.
+  for (const [assessment, status] of [
+    [8067, "complete"],
+    [8068, "incomplete"],
+    [15156, "incomplete"],
+  ] as const) {
+    const scenario = ownerProfile("single-eitc");
+    scenario.nhHomesteadRelief = { assessedValueAfterExemptions: assessment };
+    const result = editor(scenario);
+    assert.equal(result.tax.status, status);
+    assert.equal(result.town?.entry, "");
+    assert.deepEqual(
+      result.town?.choices,
+      data.nhDp8Towns?.map(t => [t.id, t.label]),
+    );
+  }
 });
 
 test("clearing fields never revives a shadowed legacy homeOverrides.nhHomesteadRelief", () => {

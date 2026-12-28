@@ -1,0 +1,636 @@
+Title: NH Property Tax Rates by Town: 2026 and 2025 NH DRA List and PDF Links
+URL: https://owlsnestrealestate.com/guides/nh-property-tax-rates-by-town
+Fetched: 2026-12-23
+SHA-256 of the original: d4edb9d34b62d580363a616bf3805359ec78298377bccb05869d4e5ba485c319
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+[image: NH Property Tax Rates by Town: 2026 and 2025 NH DRA List and PDF Links]
+
+Buying Guides
+
+# NH Property Tax Rates by Town: 2026 and 2025 NH DRA List and PDF Links
+
+November 4, 2026
+
+[image: Tom DeMatteo]
+
+Written by Tom DeMatteo
+
+Broker/Owner, Owl's Nest Real Estate · November 4, 2026 · Updated December 7, 2026 · 18 min read
+
+This page lists the latest certified NH property tax rate for every one of the state's 234 towns and cities, from the NH Department of Revenue Administration (DRA): the 2026 rate for the 139 towns the DRA had set as of November 20, 2026, and the 2025 rate for the other 95. The last complete year is 2025, when rates ran from $5.33 per $1,000 of assessed value in Moultonborough to $36.54 in Charlestown among towns with a real housing market. The simple average of the 234 rates for 2025 is $17.10 per $1,000 (a plain average, not weighted by population or value), and the median town sits at about $16.90.
+
+Key takeaways
+
+- The full list is the searchable table just below: every town's latest certified NH DRA tax rate, split into municipal, county, local school and state school lines, with a Year column. It shows the 2026 rate for the 139 towns set so far and the 2025 rate for the other 95.
+- The official PDFs are the DRA's 2025 municipal tax rates and 2025 village district tax rates, plus the running 2026 municipal tax rates and 2026 village district tax rates.
+- 2026 rates are being set now, town by town. The DRA's running 2026 list covered 139 of 234 towns as of November 20, 2026, including Campton at $18.11 and Thornton at $12.11. Plymouth was not on it yet. A town's 2025 rate stays its latest certified figure until its 2026 rate is set.
+- Around our offices, the latest certified rates are $23.77 in Plymouth (2025; 2026 not set yet), $18.11 in Campton (2026, up from $17.46 in 2025), $12.11 in Thornton (2026, up from $11.74) and $9.96 in Waterville Valley (2025; 2026 not set yet) (NH DRA).
+- The rate alone misleads. Towns assess at different percentages of market value, and a village district can add a fifth rate: Campton's 2026 rate of $18.11 becomes $25.12 inside Waterville Estates.
+
+## In this guide
+
+- NH property tax rates by town 2026 and 2025: the full NH DRA list
+- What are the 2026 and 2025 property tax rates in the Plymouth and Campton area?
+- How is a New Hampshire property tax rate built?
+- Does a low NH property tax rate mean a low tax bill?
+- What is New Hampshire's effective property tax rate (Tax Foundation)?
+- Which NH towns have the lowest and highest property tax rates?
+- What is a village district, and which addresses pay one?
+- NH property tax rates by town 2026: when the NH DRA sets them
+- What does property tax cost in Plymouth, Campton and Thornton?
+- How do you estimate the property tax on a house before you buy?
+- Frequently asked questions
+
+## NH property tax rates by town 2026 and 2025: the full NH DRA list
+
+The table below is the full list of NH property tax rates by town: all 234 incorporated towns and cities, each with its latest certified rate, its four component lines and a Year column that says which tax year the rate is for. The DRA sets rates town by town in the fall, so the list is a combined one: 139 towns show their 2026 rate, taken from the NH DRA's running Completed Public Tax Rates 2026 file as of November 20, 2026, and the other 95 show their 2025 rate, from the DRA's 2025 Municipal and Village District Tax Rates file (last modified January 26, 2026), because they have no 2026 rate yet. No rate in the table is an estimate.
+
+To use the table, type a town into the Find a town box, or press Lowest rate or Highest rate to re-sort all 234. Because the list mixes two tax years until the DRA finishes, read a sorted order as a guide, not as a statewide ranking for either year. A village district with its own rate appears indented under its town, with the combined total. The estimator at the top opens on Plymouth at a $400,000 assessment ($9,508 a year at Plymouth's 2025 rate, its latest); pick any town and type the assessment from its tax card. The estimate is the rate × assessment ÷ 1,000, not a tax bill.
+
+NH DRA · 2025 and 2026 Tax Rates · 234 Towns
+
+### New Hampshire Property Tax Rates by Town (2025 and 2026)
+
+Every town's latest certified rate per $1,000 of assessed value, split into its four parts. The state has set 139 of 234 rates for 2026 so far; the other towns show 2025 until theirs is set. Search a town, sort the table, or estimate the tax on a price.
+
+Town
+Assessed value
+
+2025 tax at that value
+
+$9,508/ yr
+
+$792 a month at $23.77 per $1,000
+
+Find a town
+
+Municipal and Village District Tax Rates, 2025 and 2026, dollars per $1,000 of assessed value
+Town | Year | Total | Municipal | County | Local school | State school
+Acworth | 2026 | $17.08 | $5.01 | $1.97 | $9.03 | $1.07
+Albany | 2025 | $6.99 | $0.29 | $0.69 | $4.95 | $1.06
+Alexandria | 2025 | $19.87 | $6.43 | $1.51 | $10.44 | $1.49
+Allenstown | 2026 | $26.37 | $7.32 | $2.00 | $15.75 | $1.30
+Alstead | 2026 | $18.95 | $5.40 | $2.22 | $10.22 | $1.11
+Alton | 2025 | $13.50 | $4.09 | $1.51 | $6.04 | $1.86
+Amherst | 2026 | $17.76 | $3.78 | $0.99 | $11.98 | $1.01
+Andover | 2025 | $14.65 | $3.59 | $1.50 | $8.58 | $0.98
+Andover Fire Dist #1 | | $15.09
+Antrim | 2026 | $26.02 | $8.52 | $1.45 | $14.80 | $1.25
+Ashland | 2026 | $21.69 | $7.29 | $1.49 | $11.66 | $1.25
+Atkinson | 2026 | $10.58 | $2.12 | $0.58 | $6.96 | $0.92
+Auburn | 2026 | $14.93 | $2.29 | $0.68 | $10.86 | $1.10
+Barnstead | 2026 | $18.51 | $3.94 | $1.01 | $12.43 | $1.13
+Barrington | 2026 | $17.60 | $2.99 | $1.79 | $11.82 | $1.00
+Bartlett | 2025 | $6.02 | $1.36 | $0.84 | $2.61 | $1.21
+Kearsarge Lighting | | $6.29
+Lower Bartlett Water | | $7.39
+North Conway Water | | $7.27
+Bath | 2026 | $14.40 | $3.53 | $1.06 | $8.90 | $0.91
+Bedford | 2026 | $14.73 | $3.38 | $0.94 | $9.45 | $0.96
+Belmont | 2026 | $19.61 | $6.40 | $0.99 | $11.14 | $1.08
+Bennington | 2026 | $20.77 | $7.57 | $1.12 | $11.02 | $1.06
+Benton | 2026 | $8.68 | $0.61 | $1.10 | $5.98 | $0.99
+Berlin | 2025 | $33.60 | $16.20 | $3.50 | $12.66 | $1.24
+Bethlehem | 2025 | $16.19 | $4.50 | $1.18 | $9.28 | $1.23
+Bethlehem Village | | $16.67
+Boscawen | 2026 | $21.80 | $6.37 | $2.01 | $12.33 | $1.09
+Bow | 2025 | $20.05 | $4.62 | $1.64 | $12.58 | $1.21
+Bradford | 2026 | $17.47 | $6.37 | $1.61 | $8.46 | $1.03
+Lake Todd Village | | $17.75
+Brentwood | 2025 | $17.13 | $4.11 | $0.57 | $11.41 | $1.04
+Bridgewater | 2025 | $6.35 | $1.71 | $1.03 | $2.46 | $1.15
+Bridgewater-Hebron | | $6.67
+Bristol | 2025 | $13.16 | $5.11 | $1.10 | $5.86 | $1.09
+Brookfield | 2025 | $13.15 | $4.55 | $0.71 | $6.92 | $0.97
+Brookline | 2026 | $25.56 | $5.92 | $1.05 | $17.52 | $1.07
+Campton | 2026 | $18.11 | $5.48 | $1.18 | $10.37 | $1.08
+Campton Village | | $18.33
+Waterville Estates | | $25.12
+Canaan | 2026 | $19.65 | $5.97 | $1.03 | $11.75 | $0.90
+Candia | 2026 | $14.84 | $3.60 | $0.63 | $9.57 | $1.04
+Canterbury | 2025 | $20.49 | $4.00 | $2.21 | $12.70 | $1.58
+Carroll | 2026 | $12.82 | $3.26 | $3.03 | $5.21 | $1.32
+Center Harbor | 2026 | $12.74 | $5.10 | $1.26 | $5.00 | $1.38
+Charlestown | 2026 | $22.81 | $5.58 | $1.98 | $14.26 | $0.99
+Chatham | 2026 | $12.75 | $0.56 | $0.77 | $10.37 | $1.05
+Chester | 2026 | $17.19 | $4.72 | $0.67 | $10.71 | $1.09
+Chesterfield | 2025 | $21.65 | $4.65 | $3.38 | $12.05 | $1.57
+Chesterfield Fire | | $22.59
+Spofford Fire | | $23.12
+Chichester | 2026 | $18.83 | $4.88 | $1.84 | $11.00 | $1.11
+Claremont | 2025 | $30.54 | $10.64 | $2.45 | $16.22 | $1.23
+Clarksville | 2025 | $17.85 | $4.08 | $4.91 | $6.37 | $2.49
+Colebrook | 2026 | $19.32 | $7.48 | $2.62 | $8.21 | $1.01
+Colebrook Village Fire | | $20.25
+Columbia | 2025 | $21.71 | $4.33 | $5.31 | $10.05 | $2.02
+Concord | 2026 | $20.68 | $6.89 | $1.69 | $11.01 | $1.09
+Conway | 2025 | $11.54 | $2.50 | $0.81 | $7.12 | $1.11
+Center Conway Fire | | $12.40
+Fire Assessment | | $12.52
+Kearsarge Lighting | | $11.80
+North Conway Water | | $12.73
+Cornish | 2026 | $17.28 | $2.89 | $2.02 | $11.32 | $1.05
+Croydon | 2025 | $8.98 | $0.36 | $1.52 | $6.28 | $0.82
+Dalton | 2026 | $17.02 | $4.09 | $3.60 | $8.12 | $1.21
+Danbury | 2025 | $23.70 | $7.37 | $2.42 | $12.45 | $1.46
+Danville | 2026 | $18.50 | $3.89 | $0.63 | $12.93 | $1.05
+Deerfield | 2026 | $15.44 | $3.17 | $0.59 | $10.69 | $0.99
+Deering | 2026 | $15.14 | $5.25 | $0.94 | $7.91 | $1.04
+Derry | 2025 | $18.99 | $5.39 | $0.62 | $11.84 | $1.14
+Dorchester | 2026 | $16.01 | $6.41 | $1.09 | $7.53 | $0.98
+Dover | 2025 | $19.68 | $6.91 | $1.83 | $9.78 | $1.16
+Dublin | 2026 | $17.90 | $5.59 | $2.16 | $9.12 | $1.03
+Dummer | 2026 | $9.76 | $2.13 | $2.64 | $4.09 | $0.90
+Dunbarton | 2026 | $16.99 | $2.89 | $1.61 | $11.46 | $1.03
+Durham | 2026 | $20.81 | $5.89 | $1.80 | $11.94 | $1.18
+East Kingston | 2025 | $15.94 | $3.61 | $0.55 | $10.76 | $1.02
+Easton | 2025 | $8.98 | $0.87 | $1.05 | $5.99 | $1.07
+Eaton | 2026 | $10.07 | $4.37 | $0.78 | $3.96 | $0.96
+Effingham | 2025 | $15.38 | $5.45 | $0.66 | $8.30 | $0.97
+Ellsworth | 2026 | $8.92 | $2.73 | $1.03 | $4.31 | $0.85
+Enfield | 2026 | $18.89 | $6.41 | $1.30 | $10.03 | $1.15
+Eastman Village | | $20.84
+Epping | 2026 | $16.50 | $4.01 | $0.62 | $10.86 | $1.01
+Epsom | 2025 | $17.54 | $2.74 | $1.64 | $12.12 | $1.04
+Errol | 2025 | $9.45 | $0.80 | $2.89 | $4.64 | $1.12
+Exeter | 2026 | $19.54 | $4.98 | $0.68 | $12.79 | $1.09
+Farmington | 2026 | $18.66 | $6.10 | $1.93 | $9.55 | $1.08
+Fitzwilliam | 2026 | $20.83 | $4.54 | $2.66 | $12.49 | $1.14
+Francestown | 2026 | $15.77 | $4.47 | $0.94 | $9.35 | $1.01
+Franconia | 2025 | $15.94 | $6.74 | $1.73 | $5.87 | $1.60
+Franklin | 2025 | $17.63 | $9.42 | $1.99 | $5.01 | $1.21
+Freedom | 2026 | $7.53 | $3.05 | $0.80 | $2.67 | $1.01
+Fremont | 2026 | $16.52 | $3.11 | $0.64 | $11.75 | $1.02
+Gilford | 2025 | $11.85 | $4.03 | $1.06 | $5.61 | $1.15
+Gunstock Acres | | $12.53
+Gilmanton | 2026 | $16.35 | $4.78 | $0.88 | $9.70 | $0.99
+Sawyer Lake | | $17.69
+Gilsum | 2026 | $18.62 | $3.93 | $2.13 | $11.53 | $1.03
+Goffstown | 2026 | $21.75 | $7.03 | $1.18 | $12.35 | $1.19
+Gorham | 2025 | $23.45 | $9.03 | $2.54 | $10.92 | $0.96
+Goshen | 2026 | $12.97 | $5.14 | $2.12 | $4.72 | $0.99
+Grafton | 2026 | $18.85 | $4.63 | $1.03 | $12.24 | $0.95
+Grantham | 2026 | $21.40 | $4.75 | $2.81 | $12.45 | $1.39
+Eastman Village | | $23.74
+Greenfield | 2026 | $21.83 | $8.83 | $1.02 | $10.96 | $1.02
+Greenland | 2026 | $14.70 | $3.86 | $0.72 | $8.94 | $1.18
+Greenville | 2025 | $16.72 | $7.29 | $1.03 | $7.31 | $1.09
+Groton | 2025 | $15.23 | $1.31 | $2.56 | $10.06 | $1.30
+Hampstead | 2026 | $19.49 | $3.50 | $0.68 | $14.20 | $1.11
+Hampton | 2026 | $12.78 | $4.75 | $0.67 | $6.24 | $1.12
+Hampton Beach Village - EXEMPT | | $12.85
+Hampton Beach Village (2000) | | $13.28
+Hampton Falls | 2026 | $14.29 | $2.65 | $0.72 | $9.79 | $1.13
+Hancock | 2026 | $17.38 | $5.83 | $1.03 | $9.44 | $1.08
+Hanover | 2025 | $12.78 | $3.30 | $1.12 | $7.23 | $1.13
+Fire District #1 | | $13.91
+Fire District #2 | | $13.84
+Fire District #3 | | $13.30
+Harrisville | 2026 | $14.71 | $3.70 | $2.24 | $7.67 | $1.10
+Hart's Location | 2025 | $2.62 | $0.92 | $0.49 | $0.48 | $0.73
+Haverhill | 2025 | $22.74 | $6.67 | $1.06 | $13.89 | $1.12
+Haverhill Corner | | $23.45
+Mountain Lakes | | $25.67
+North Haverhill Water & Light | | $23.48
+Woodsville Fire | | $25.39
+Hebron | 2025 | $9.06 | $3.10 | $1.61 | $2.81 | $1.54
+Bridgewater-Hebron | | $9.55
+Henniker | 2026 | $25.35 | $7.29 | $1.95 | $14.92 | $1.19
+Hill | 2026 | $16.13 | $5.32 | $1.60 | $8.20 | $1.01
+Hillsborough | 2026 | $21.25 | $8.33 | $1.05 | $10.74 | $1.13
+Emerald Lake Village | | $23.63
+Hinsdale | 2025 | $31.08 | $8.83 | $2.87 | $18.03 | $1.35
+Holderness | 2026 | $10.58 | $2.58 | $1.49 | $5.14 | $1.37
+Hollis | 2026 | $19.33 | $4.40 | $1.20 | $12.49 | $1.24
+Hooksett | 2025 | $17.19 | $4.28 | $1.78 | $9.98 | $1.15
+Hopkinton | 2025 | $23.35 | $5.34 | $1.61 | $15.36 | $1.04
+Contoocook Village | | $24.69
+Hopkinton Village | | $23.62
+Hudson | 2026 | $18.05 | $5.64 | $1.24 | $9.94 | $1.23
+Jackson | 2025 | $8.61 | $3.25 | $0.75 | $3.54 | $1.07
+Jackson Water | | $10.70
+Jaffrey | 2026 | $20.54 | $6.43 | $2.15 | $10.87 | $1.09
+Jefferson | 2025 | $21.66 | $3.34 | $3.96 | $12.70 | $1.66
+Keene | 2025 | $34.37 | $13.61 | $3.26 | $15.93 | $1.57
+Kensington | 2026 | $14.73 | $2.71 | $0.63 | $10.34 | $1.05
+Kingston | 2026 | $18.37 | $6.08 | $0.69 | $10.48 | $1.12
+Laconia | 2025 | $12.98 | $5.21 | $0.93 | $5.72 | $1.12
+Lancaster | 2026 | $23.39 | $9.39 | $3.09 | $9.69 | $1.22
+Landaff | 2026 | $13.12 | $5.60 | $0.91 | $5.67 | $0.94
+Langdon | 2025 | $28.41 | $5.29 | $2.96 | $18.53 | $1.63
+Lebanon | 2026 | $22.16 | $8.15 | $1.18 | $11.67 | $1.16
+Lee | 2026 | $18.89 | $3.99 | $1.71 | $12.22 | $0.97
+Lempster | 2026 | $16.04 | $3.99 | $1.80 | $9.28 | $0.97
+Lincoln | 2025 | $12.66 | $6.63 | $1.53 | $2.84 | $1.66
+Lisbon | 2025 | $21.30 | $7.44 | $1.06 | $11.71 | $1.09
+Litchfield | 2026 | $14.35 | $2.72 | $0.94 | $9.73 | $0.96
+Littleton | 2026 | $15.52 | $3.95 | $1.34 | $9.22 | $1.01
+Londonderry | 2026 | $15.28 | $3.82 | $0.63 | $9.79 | $1.04
+Loudon | 2025 | $22.75 | $4.46 | $2.67 | $14.06 | $1.56
+Hardy Road Village | | $24.67
+Lyman | 2025 | $14.05 | $3.81 | $1.20 | $7.90 | $1.14
+Lyme | 2025 | $28.19 | $6.41 | $1.49 | $18.60 | $1.69
+Lyndeborough | 2026 | $20.39 | $7.20 | $1.01 | $11.03 | $1.15
+Madbury | 2026 | $18.83 | $3.74 | $1.66 | $12.49 | $0.94
+Madison | 2025 | $8.98 | $2.39 | $0.72 | $4.89 | $0.98
+Eidelweiss Village | | $12.25
+Manchester | 2026 | $14.36 | $7.21 | $0.99 | $5.17 | $0.99
+Marlborough | 2025 | $31.24 | $6.53 | $3.35 | $19.89 | $1.47
+Marlow | 2026 | $19.97 | $5.20 | $2.00 | $11.83 | $0.94
+Mason | 2026 | $15.83 | $5.43 | $0.96 | $8.45 | $0.99
+Meredith | 2025 | $10.62 | $3.44 | $1.03 | $4.95 | $1.20
+Maple Ridge Road Village | | $11.27
+Merrimack | 2026 | $15.08 | $3.28 | $0.97 | $9.83 | $1.00
+Fire Protection Area | | $15.31
+Middleton | 2025 | $15.79 | $3.84 | $1.86 | $8.98 | $1.11
+Sunrise Lake Village | | $15.89
+Milan | 2026 | $14.76 | $2.76 | $2.51 | $8.49 | $1.00
+Milford | 2026 | $18.95 | $4.84 | $1.04 | $12.04 | $1.03
+Milton | 2025 | $14.76 | $5.00 | $1.68 | $7.08 | $1.00
+Monroe | 2026 | $11.76 | $-2.78 | $1.53 | $11.99 | $1.02
+Mont Vernon | 2025 | $21.04 | $5.77 | $0.95 | $13.22 | $1.10
+Moultonborough | 2026 | $5.18 | $1.64 | $0.83 | $1.69 | $1.02
+Nashua | 2026 | $18.43 | $7.63 | $1.10 | $8.59 | $1.11
+Nelson | 2026 | $13.05 | $4.16 | $1.90 | $6.14 | $0.85
+Granite Lake Village | | $13.63
+New Boston | 2026 | $16.63 | $4.17 | $0.96 | $10.54 | $0.96
+New Castle | 2026 | $3.85 | $2.22 | $0.57 | $0.13 | $0.93
+New Durham | 2025 | $14.14 | $3.95 | $1.79 | $7.48 | $0.92
+Copple Crown Village | | $17.54
+New Hampton | 2025 | $13.96 | $4.83 | $0.99 | $6.97 | $1.17
+New Ipswich | 2025 | $17.03 | $2.65 | $0.95 | $12.39 | $1.04
+New London | 2026 | $12.59 | $3.95 | $1.95 | $5.38 | $1.31
+New London-Springfield | | $14.14
+Newbury | 2026 | $9.88 | $3.18 | $1.72 | $3.94 | $1.04
+Lake Todd Village | | $10.18
+Newfields | 2025 | $16.95 | $2.80 | $0.63 | $12.42 | $1.10
+Newington | 2026 | $8.41 | $5.42 | $0.65 | $1.34 | $1.00
+Newmarket | 2026 | $20.68 | $5.22 | $0.68 | $13.70 | $1.08
+Newport | 2025 | $25.09 | $7.97 | $2.27 | $13.61 | $1.24
+Newton | 2026 | $18.35 | $3.99 | $0.62 | $12.70 | $1.04
+North Hampton | 2026 | $13.40 | $4.50 | $0.84 | $6.81 | $1.25
+Little Boar's Head | | $13.51
+Northfield | 2026 | $16.53 | $3.97 | $2.03 | $9.30 | $1.23
+Tilton-Northfield Fire | | $18.93
+Northumberland | 2025 | $27.33 | $10.04 | $3.61 | $12.40 | $1.28
+Northwood | 2025 | $11.91 | $2.01 | $0.52 | $8.46 | $0.92
+Gulf Village District | | $12.66
+Northwood Cove | | $12.54
+Nottingham | 2025 | $13.20 | $2.30 | $0.53 | $9.37 | $1.00
+Orange | 2026 | $17.22 | $4.12 | $1.06 | $11.22 | $0.82
+Orford | 2026 | $17.52 | $4.58 | $1.08 | $10.85 | $1.01
+Ossipee | 2025 | $12.77 | $3.69 | $0.74 | $7.22 | $1.12
+Center Ossipee Fire | | $14.31
+Ossipee Corner Light | | $14.02
+West Ossipee Fire | | $14.36
+Pelham | 2026 | $14.41 | $4.09 | $0.93 | $8.43 | $0.96
+Pembroke | 2026 | $22.74 | $5.73 | $1.74 | $14.23 | $1.04
+Peterborough | 2026 | $21.60 | $8.86 | $1.04 | $10.64 | $1.06
+Piermont | 2025 | $22.46 | $6.21 | $1.30 | $13.53 | $1.42
+Pittsburg | 2026 | $9.65 | $2.69 | $2.84 | $3.02 | $1.10
+Pittsfield | 2025 | $17.82 | $4.82 | $1.48 | $10.57 | $0.95
+Plainfield | 2026 | $18.40 | $3.45 | $2.08 | $11.86 | $1.01
+Plaistow | 2026 | $16.98 | $4.85 | $0.63 | $10.54 | $0.96
+Plymouth | 2025 | $23.77 | $9.97 | $1.15 | $11.55 | $1.10
+Portsmouth | 2025 | $11.51 | $5.26 | $0.58 | $4.57 | $1.10
+Randolph | 2025 | $10.98 | $3.63 | $2.32 | $4.00 | $1.03
+Raymond | 2025 | $22.96 | $4.60 | $0.85 | $15.92 | $1.59
+Richmond | 2025 | $19.13 | $2.79 | $2.74 | $12.30 | $1.30
+Rindge | 2025 | $13.79 | $2.44 | $2.01 | $8.36 | $0.98
+Rochester | 2025 | $15.30 | $4.45 | $1.77 | $7.98 | $1.10
+Rollinsford | 2026 | $18.15 | $4.03 | $2.08 | $10.82 | $1.22
+Roxbury | 2025 | $16.71 | $3.49 | $2.25 | $9.96 | $1.01
+Rumney | 2026 | $14.92 | $3.76 | $1.26 | $8.88 | $1.02
+Rye | 2025 | $8.37 | $2.24 | $0.79 | $3.68 | $1.66
+Jenness Beach | | $8.54
+Rye Beach Village | | $8.74
+Rye Water District | | $8.92
+Salem | 2026 | $13.47 | $4.36 | $0.62 | $7.49 | $1.00
+Salisbury | 2026 | $17.96 | $4.54 | $2.11 | $10.05 | $1.26
+Sanbornton | 2025 | $13.21 | $5.28 | $0.95 | $5.83 | $1.15
+Sandown | 2026 | $20.89 | $3.48 | $0.73 | $15.50 | $1.18
+Sandwich | 2026 | $10.00 | $2.91 | $0.91 | $5.13 | $1.05
+Seabrook | 2025 | $12.40 | $5.38 | $0.66 | $5.20 | $1.16
+Sharon | 2026 | $15.77 | $4.35 | $0.94 | $9.43 | $1.05
+Shelburne | 2026 | $15.37 | $4.79 | $2.65 | $6.86 | $1.07
+Somersworth | 2025 | $19.27 | $5.59 | $1.74 | $10.70 | $1.24
+South Hampton | 2025 | $14.47 | $3.39 | $0.62 | $9.41 | $1.05
+Springfield | 2026 | $13.24 | $3.16 | $1.89 | $7.24 | $0.95
+Eastman Village | | $14.83
+New London-Springfield | | $14.43
+Stark | 2026 | $11.94 | $2.02 | $2.57 | $6.08 | $1.27
+Stewartstown | 2026 | $15.57 | $2.19 | $3.05 | $9.15 | $1.18
+Stoddard | 2025 | $11.28 | $2.14 | $2.25 | $5.67 | $1.22
+Aten Road Village | | $12.97
+Granite Lake Village | | $12.11
+Strafford | 2026 | $14.12 | $2.62 | $1.63 | $8.85 | $1.02
+Stratford | 2025 | $27.92 | $6.44 | $4.62 | $14.73 | $2.13
+Stratham | 2026 | $14.50 | $2.22 | $0.64 | $10.55 | $1.09
+Sugar Hill | 2025 | $11.94 | $4.87 | $0.98 | $4.91 | $1.18
+Sullivan | 2026 | $22.19 | $5.11 | $2.19 | $13.86 | $1.03
+Sunapee | 2026 | $11.00 | $2.98 | $2.53 | $4.27 | $1.22
+Surry | 2026 | $21.35 | $1.90 | $2.57 | $15.69 | $1.19
+Sutton | 2026 | $17.30 | $5.57 | $1.61 | $9.07 | $1.05
+Swanzey | 2026 | $21.11 | $6.91 | $2.45 | $10.63 | $1.12
+North Swanzey Water & Fire | | $21.68
+Tamworth | 2026 | $16.77 | $3.66 | $0.87 | $11.21 | $1.03
+Temple | 2026 | $15.63 | $3.75 | $0.97 | $9.91 | $1.00
+Thornton | 2026 | $12.11 | $2.60 | $1.14 | $7.40 | $0.97
+Waterville Estates | | $18.85
+Tilton | 2026 | $12.32 | $4.01 | $0.90 | $6.42 | $0.99
+Tilton-Northfield Fire | | $14.37
+Troy | 2025 | $21.54 | $8.90 | $2.44 | $9.03 | $1.17
+Tuftonboro | 2025 | $6.40 | $2.22 | $0.72 | $2.50 | $0.96
+Unity | 2025 | $19.65 | $6.00 | $1.96 | $10.70 | $0.99
+Wakefield | 2026 | $9.20 | $2.47 | $0.84 | $4.82 | $1.07
+Walpole | 2025 | $17.26 | $3.81 | $2.31 | $10.00 | $1.14
+North Walpole Village | | $19.67
+Walpole Fire | | $17.85
+Warner | 2026 | $17.81 | $5.84 | $1.57 | $9.39 | $1.01
+Warner Village Water | | $19.46
+Warren | 2026 | $13.75 | $4.39 | $0.98 | $7.46 | $0.92
+Washington | 2025 | $15.95 | $5.75 | $2.63 | $6.34 | $1.23
+Ashuelot Pond Dam | | $18.11
+Highland Haven | | $16.25
+Waterville Valley | 2025 | $9.96 | $6.86 | $0.98 | $1.08 | $1.04
+Weare | 2026 | $15.36 | $3.19 | $0.94 | $10.27 | $0.96
+Webster | 2026 | $16.65 | $4.93 | $1.85 | $8.67 | $1.20
+Pillsbury Lake | | $17.75
+Wentworth | 2025 | $28.54 | $10.49 | $1.89 | $14.57 | $1.59
+Westmoreland | 2026 | $16.07 | $3.35 | $1.98 | $9.83 | $0.91
+Whitefield | 2025 | $16.21 | $5.31 | $2.50 | $7.33 | $1.07
+Wilmot | 2026 | $16.70 | $5.19 | $1.52 | $9.02 | $0.97
+Wilton | 2025 | $26.98 | $8.65 | $1.25 | $15.60 | $1.48
+Winchester | 2025 | $19.67 | $5.54 | $2.02 | $11.11 | $1.00
+Windham | 2026 | $14.57 | $2.46 | $0.62 | $10.46 | $1.03
+Breezy Gale | | $15.62
+Moeckel Pond Village | | $14.91
+Windsor | 2026 | $8.59 | $3.03 | $0.93 | $3.78 | $0.85
+Wolfeboro | 2025 | $8.36 | $3.21 | $0.71 | $3.37 | $1.07
+Woodstock | 2025 | $12.37 | $5.86 | $1.09 | $4.24 | $1.18
+
+Source: NH Department of Revenue Administration, Municipal and Village District Tax Rates, 2025 and 2026. Rates are dollars per $1,000 of assessed value, which can differ from market value; districts listed under a town pay their own total. The estimate is the DRA rate times the value you enter, not a tax bill.
+
+### List of NH property tax rates by town as a PDF
+
+The NH Department of Revenue property tax rates are published as two PDFs for each tax year. For 2025, the last complete year, they are the 2025 municipal tax rates and the 2025 village district tax rates. For 2026 they are the running 2026 municipal tax rates and 2026 village district tax rates, which the DRA adds to as each rate is set. All four sit on the DRA's municipal and village district tax rates page alongside the spreadsheets our table is built from, and that page is where each new year's files appear.
+
+There is no NH property tax rates map on this page, only a sortable table of NH property taxes by town. The DRA's 2025 file lists 253 places because it also includes 19 unincorporated places in the North Country with a nonzero rate, which we leave out because they have almost no homes for sale.
+
+## What are the 2026 and 2025 property tax rates in the Plymouth and Campton area?
+
+The Plymouth NH tax rate is $23.77 per $1,000 of assessed value for 2025, its latest certified rate (Plymouth had no 2026 rate as of November 20, 2026). Campton's is $18.11 and Thornton's $12.11, both for 2026. The area also spans one of the widest ranges in New Hampshire: Wentworth's 2025 rate of $28.54 is more than four times Bridgewater's $6.35, and both towns are in Grafton County. Our Wentworth NH town guide covers that rate and what to check before buying there. The table below adds what the searchable one doesn't show: the school share of each rate, the day the DRA set it, and the tax on a $400,000 assessment.
+
+Town | Year | Total rate | Local school line (share of rate) | Rate set by DRA | Tax on $400,000 assessed
+Plymouth | 2025 | $23.77 | $11.55 (49%) | Dec 9, 2025 | $9,508
+Campton | 2026 | $18.11 | $10.37 (57%) | Nov 19, 2026 | $7,244
+Thornton | 2026 | $12.11 | $7.40 (61%) | Oct 30, 2026 | $4,844
+Waterville Valley | 2025 | $9.96 | $1.08 (11%) | Nov 6, 2025 | $3,984
+Holderness | 2026 | $10.58 | $5.14 (49%) | Nov 20, 2026 | $4,232
+Ashland | 2026 | $21.69 | $11.66 (54%) | Oct 29, 2026 | $8,676
+Rumney | 2026 | $14.92 | $8.88 (60%) | Nov 4, 2026 | $5,968
+Lincoln | 2025 | $12.66 | $2.84 (22%) | Oct 28, 2025 | $5,064
+Woodstock | 2025 | $12.37 | $4.24 (34%) | Dec 16, 2025 | $4,948
+Wentworth | 2025 | $28.54 | $14.57 (51%) | Nov 3, 2025 | $11,416
+
+These NH real estate tax rates are dollars per $1,000 of assessed value for the tax year shown in the Year column, from the NH DRA. All five 2026 rates are higher than the same town's 2025 rate (both years are compared further down). The last column is arithmetic, not anyone's actual bill.
+
+The pattern in the Plymouth-area rates is mostly about schools and tax base. Waterville Valley's local education line is $1.08 (2025), because most of its homes and condos are second homes spread over a large assessed base; Plymouth's local education line is $11.55 (2025). Lincoln ($6.63) and Waterville Valley ($6.86) carry the highest municipal lines of the lower-rate towns (both 2025), which in our read reflects the cost of running a resort town's roads and services for far more visitors than residents.
+
+From the MLS · Updated Daily
+
+## Homes for Sale in Plymouth, Campton and Thornton
+
+97 listings
+
+Active
+
+$429,900
+
+6 Armsby Circle, Campton, NH, 03223
+
+3 Beds2 BathsP5120800 MLS
+
+Active
+
+$830,900
+
+1 Ryan Road, Thornton, NH, 03285
+
+3 Beds3 BathsP5120795 MLS
+
+Active
+
+$1,295,000
+
+29 Tecumseh Trail, Thornton, NH, 03285
+
+4 Beds4 BathsP5120793 MLS
+
+View All 97 Listings in Plymouth, Campton & Thornton
+
+## How is a New Hampshire property tax rate built?
+
+Every property tax rate in NH is four separate rates added together, each set by dividing a budget by the town's total assessed value. The municipal rate funds the town (roads, police, fire, the library), the county rate pays the town's share of the county budget, the local education rate funds the school district, and the state education property tax is a state tax that is collected locally and stays with local schools.
+
+The local education line is usually the biggest (see the school-share column in the Plymouth-area table above), which is why a town's annual school budget vote matters more to next year's rate than almost anything else on the warrant.
+
+The municipal line can even be negative. Benton showed −$1.53 on the DRA's 2025 sheet, and Monroe (−$3.34) and a number of unincorporated places also had negative municipal lines, because offsets applied to the municipal line exceeded it. Benton's 2026 municipal line is back above zero at $0.61. No one is paid to own property there; the bill uses the total rate, which is why we read the total first.
+
+For the deeper background on why New Hampshire leans on property tax, current use, exemptions, abatements and proration at closing, see our guide to New Hampshire property taxes explained. For how property tax fits with the state's other taxes, see New Hampshire taxes explained.
+
+## Does a low NH property tax rate mean a low tax bill?
+
+No. A low New Hampshire property tax rate only means a low bill if the town's assessments are as current as the high-rate town's you are comparing it with. Each town assesses on its own schedule, and RSA 75:8-a only requires a full revaluation every five years. In between, assessments drift away from market value while the rate absorbs the difference, which is why comparing New Hampshire property tax by town on the rate alone misleads.
+
+The NH DRA measures that drift every year with its equalization study, which compares each town's assessments with arm's-length sale prices and publishes a ratio for the town. A ratio of 80% means assessments run about 20% below market. Multiply a town's rate by its ratio and you get a rough tax per $1,000 of market value: a $20.00 rate at an 80% ratio works out to about $16.00.
+
+Two lessons come out of that arithmetic. First, two towns' rates can be further apart than their real costs, because the town with older assessments has to charge a higher rate on a smaller base. Second, a town assessing well below market can look average on rate and still be cheap to own today, but its assessments will jump at the next revaluation. Lincoln is revaluing in the fall of 2026 (Town of Lincoln, September 8, 2026), so a Lincoln buyer should expect the assessment to rise and the rate to fall, and should ask the assessor what the combined effect is likely to be. Ask any town's assessing office for its latest equalization ratio before you compare it with another.
+
+Compare dollars, not rates. Pull the tax card and the last bill for the actual house, ask when the town last revalued, and if you are comparing two towns, compare similar houses. A home's sale price does not reset its assessment in New Hampshire, so the bill you inherit is the seller's bill until the next revaluation.
+
+## What is New Hampshire's effective property tax rate (Tax Foundation)?
+
+New Hampshire's effective property tax rate on owner-occupied homes was 1.50% for calendar year 2024, the fifth highest in the country, according to the Tax Foundation's Facts & Figures 2026 (Table 33, based on Census American Community Survey data). The U.S. figure in the same table was 0.90%. The Tax Foundation's Property Taxes by State and County, 2026 puts the 2023 rate at 1.62%, so the effective rate fell between those two years. If you're looking for the New Hampshire effective property tax rate 2025 Tax Foundation figure, the latest published one is 1.50%, for 2024 data. The Tax Foundation's 2025 data year hasn't been published yet.
+
+An effective rate is total residential property tax paid divided by total home value, so it already accounts for under-assessment. It is the closest thing to a statewide "real" rate, but it is an average across very different towns. On a $400,000 home, 1.50% is $6,000 a year; the same home could pay well under half that in a lake town and close to double it in a high-rate city.
+
+The Tax Foundation's New Hampshire page also notes that property taxes made up 59.5% of state and local tax collections in fiscal 2023, the trade-off for having no broad income or sales tax.
+
+## Which NH towns have the lowest and highest property tax rates?
+
+New Hampshire property taxes by town differed by a factor of almost seven in 2025, the last year with a complete list. A statewide ranking can only be made for a complete year, so the rankings here are 2025 rankings, with the 2026 rate added for each town that has one. The lowest 2025 property tax rates in New Hampshire belong to towns with very large tax bases relative to their year-round population: lake towns, the seacoast and ski towns. The highest belong to towns funding full-size school systems from modest property values. Here are the extremes among real housing markets, plus the larger cities, all from the DRA's 2025 list of New Hampshire property tax rates by town. For the full order, press Lowest rate or Highest rate on the table above. To set a town's rate against its home values, see our guide to the cheapest places to live in New Hampshire.
+
+Group (2025 ranking) | Town | 2025 total rate per $1,000 | 2026 rate
+Lowest | Moultonborough | $5.33 | $5.18
+Lowest | New Castle | $5.73 | $3.85
+Lowest | Bartlett | $6.02 | Not set as of Nov 20, 2026
+Lowest | Bridgewater | $6.35 ($6.67 with its village district) | Not set as of Nov 20, 2026
+Lowest | Tuftonboro | $6.40 | Not set as of Nov 20, 2026
+Highest | Charlestown | $36.54 | $22.81
+Highest | Keene | $34.37 | Not set as of Nov 20, 2026
+Highest | Berlin | $33.60 | Not set as of Nov 20, 2026
+Highest | Marlborough | $31.24 | Not set as of Nov 20, 2026
+Highest | Canaan | $31.16 | $19.65
+City | Concord | $29.11 | $20.68
+City | Manchester | $20.24 | $14.36
+City | Nashua | $16.83 | $18.43
+City | Portsmouth | $11.51 | Not set as of Nov 20, 2026
+
+The 2026 column shows why a ranking has to wait for the full list. New Castle's 2026 rate of $3.85 is below Moultonborough's $5.18, and Charlestown, Canaan, Concord and Manchester all set 2026 rates far below their 2025 ones. A drop of that size usually follows a town-wide revaluation, where assessed values rise and the rate falls, so it is not a tax cut by itself. With 95 towns still to be set, nobody can say yet which town will be lowest or highest for 2026.
+
+Hart's Location had the lowest 2025 rate of any incorporated town, $2.62 (its 2026 rate is not set yet), but it has a few dozen residents and almost no homes for sale, so we leave it out of comparisons. The unincorporated places in the far north have even lower figures, some near $1, because they have no town government of their own.
+
+The low end is not where houses are cheap. Moultonborough's rate is low because miles of Lake Winnipesaukee and Squam shoreline give it an enormous assessed value; the same is true of Bridgewater on Newfound Lake and of Holderness, at $10.58 for 2026 (up from $9.42 in 2025). For lake-town shopping, our Lakes Region homes for sale page is the place to start, and Newfound owners can see our page on selling a house in Bridgewater.
+
+## What is a village district, and which addresses pay one?
+
+A village district is a separate unit of local government inside a town, with its own budget and its own tax rate added to the town's. Districts run things like water systems, private road networks, fire precincts and recreation facilities for a defined area, and the DRA certifies their rates at the same time as the town rates. Of the 253 places on the 2025 list, 70 have at least one village district or separate rate area, 107 in all. Several districts show a $0.00 rate on the 2025 sheet, so being inside one does not always change the bill.
+
+Near Plymouth, the districts that matter most are these:
+
+Address inside | Year | Town rate | District rate | Total | Tax on $400,000 assessed
+Campton Village District | 2026 | $18.11 | $0.22 | $18.33 | $7,332
+Waterville Estates (Campton side) | 2026 | $18.11 | $7.01 | $25.12 | $10,048
+Waterville Estates (Thornton side) | 2026 | $12.11 | $6.74 | $18.85 | $7,540
+Bridgewater-Hebron District (Bridgewater) | 2025 | $6.35 | $0.32 | $6.67 | $2,668
+Bridgewater-Hebron District (Hebron) | 2025 | $9.06 | $0.49 | $9.55 | $3,820
+
+The Campton and Thornton rows are 2026 rates. In 2025 the same three totals were $17.69 (Campton Village District), $23.13 (Waterville Estates, Campton side) and $17.16 (Waterville Estates, Thornton side). Bridgewater and Hebron had no 2026 rate as of November 20, 2026, so their rows are 2025.
+
+Waterville Estates is the example that surprises buyers. The district straddles the Campton–Thornton line, so two houses in the same community pay different totals depending on which town they sit in, and both pay more than the town rate a buyer sees on a listing summary. Our guide to owning in Waterville Estates covers what that district rate pays for.
+
+Two other wrinkles show up in the table. On the 2025 sheet Concord lists Penacook as a separate rate area at $30.74, which replaces Concord's 2025 rate of $29.11 rather than adding to it (for 2026 the DRA's municipal list shows Concord at $20.68 and Penacook at $20.19), and Waterville Valley has no village district on the 2025 sheet. Always check whether the specific address is inside a district before you rely on the town rate.
+
+## NH property tax rates by town 2026: when the NH DRA sets them
+
+The NH DRA sets state of NH property tax rates town by town in the fall, after town and school budgets are final and the town has reported its assessed values. For 2025, the DRA set the first rates on October 3, 2025 and the last on January 22, 2026; 126 of the 253 rates were set in November. Plymouth's 2025 rate was set on December 9, 2025, Campton's on December 2 and Thornton's on December 1.
+
+That timing explains the two-bill pattern most towns use. The first-half bill, usually due around July 1, is an estimate based on the prior year's tax. The second-half bill, usually due in December, uses the newly set rate and trues up the year. A buyer who closes in the summer should expect the December bill to differ from the July one.
+
+So if you are searching for NH property tax rates by town 2026, or a 2026 PDF: the DRA does not release them in one batch. It keeps a running "Completed Public Tax Rates 2026" file, the 2026 municipal tax rates PDF, and adds each town as its rate is set, with a matching 2026 village district PDF. The latest copy, dated "as of November 20, 2026", listed 139 of the 234 towns and cities. The other 95, including Plymouth, Waterville Valley, Lincoln, Meredith, Laconia and Conway, had no 2026 rate yet. The first 2026 rates on that list were set on October 8, 2026 and the latest on November 20. Of the 139 towns, 93 set a higher rate than in 2025 and 46 a lower one.
+
+Town | 2025 rate | 2026 rate | Date set (NH DRA)
+Campton | $17.46 | $18.11 | Nov 19, 2026
+Thornton | $11.74 | $12.11 | Oct 30, 2026
+Holderness | $9.42 | $10.58 | Nov 20, 2026
+Ashland | $19.19 | $21.69 | Oct 29, 2026
+Rumney | $14.50 | $14.92 | Nov 4, 2026
+Ellsworth | $7.36 | $8.92 | Nov 3, 2026
+Sandwich | $9.25 | $10.00 | Nov 10, 2026
+Center Harbor | $11.84 | $12.74 | Nov 13, 2026
+Moultonborough | $5.33 | $5.18 | Nov 9, 2026
+Tilton | $11.29 | $12.32 | Nov 13, 2026
+Plymouth | $23.77 | Not set as of Nov 20, 2026 | 2025 rate was set Dec 9, 2025
+Waterville Valley | $9.96 | Not set as of Nov 20, 2026
+Weare | $21.64 | $15.36 | Nov 20, 2026
+Exeter | $18.76 | $19.54 | Oct 28, 2026
+Sandown | $17.80 | $20.89 | Nov 4, 2026
+Wakefield | $8.71 | $9.20 | Nov 4, 2026
+Alton | $13.50 | Not set as of Nov 20, 2026
+Loudon | $22.75 | Not set as of Nov 20, 2026
+Laconia | $12.98 | Not set as of Nov 20, 2026
+Raymond | $22.96 | Not set as of Nov 20, 2026
+Gilford | $11.85 | Not set as of Nov 20, 2026
+
+We will move the remaining towns to 2026 in the searchable table as the DRA sets them; last year the list was not complete until late January. Until then, a town marked 2025 has no 2026 rate: check the DRA's 2026 PDF for it, or look at the December bill, which is the first to use the new rate.
+
+## What does property tax cost in Plymouth, Campton and Thornton?
+
+At each town's latest certified DRA rate, a home assessed at $400,000 pays $9,508 a year in Plymouth (2025 rate; its 2026 rate was not set as of November 20, 2026), $7,244 in Campton and $4,844 in Thornton (both 2026 rates). That is a $4,664 annual difference between Plymouth and Thornton on the same assessment, a gap that will move when Plymouth's 2026 rate is set. The arithmetic is assessment ÷ 1,000 × rate:
+
+- Plymouth (2025 rate): $400,000 ÷ 1,000 × $23.77 = $9,508 a year, or $792.33 a month in escrow.
+- Campton (2026 rate): $400,000 ÷ 1,000 × $18.11 = $7,244 a year, or $603.67 a month. At the 2025 rate of $17.46 it was $6,984.
+- Thornton (2026 rate): $400,000 ÷ 1,000 × $12.11 = $4,844 a year, or $403.67 a month. At the 2025 rate of $11.74 it was $4,696.
+
+These are examples on a round assessment, not a real bill; for a real number, use the property's tax card and last bill.
+
+Buyers who are flexible between the three towns can weigh the tax difference against what each offers. Plymouth has the downtown, Plymouth State University and the hospital within walking distance of many streets; Thornton's lower rate comes with a longer drive to services. Our comparison of Plymouth vs Campton vs Thornton covers the rest, and the Plymouth NH property tax guide walks through one Plymouth bill line by line.
+
+## How do you estimate the property tax on a house before you buy?
+
+Start with the assessment on the town's tax card, not the asking price. Multiply the assessment by the town's total rate (plus any village district rate) and divide by 1,000. If the house sold recently for much more than its assessment, plan for the gap to close at the next revaluation, and use the town's equalization ratio to judge how big that gap is likely to be.
+
+Then add the tax to the rest of the monthly payment. Our New Hampshire mortgage calculator uses the same latest certified DRA rate for each town (2026 where set, 2025 otherwise) and applies it to the price you enter, so you can see how the town choice moves the full payment (its town picker does not include village district rates, so add those yourself). If you already own and want to know where your home's market value sits compared with its assessment, our free home valuation gives a comps-based range.
+
+## Frequently asked questions
+
+### What is the average property tax rate in New Hampshire?
+
+The simple average of the 234 town and city rates on the NH DRA's 2025 list is $17.10 per $1,000 of assessed value, and the median town rate is about $16.90. That is a plain average of town rates, not weighted by population or home values. The Tax Foundation's effective rate, which divides total residential tax by total home value, was 1.50% for 2024.
+
+### Which town in NH has the lowest property tax rate?
+
+For 2025, the last year with a complete list, Moultonborough had the lowest property tax rate among towns with a real housing market at $5.33 per $1,000, followed by New Castle at $5.73 and Bartlett at $6.02 (NH DRA). Hart's Location was lower at $2.62 but has almost no homes for sale. For 2026, Moultonborough is set at $5.18 and New Castle at $3.85; Bartlett had no 2026 rate as of November 20, 2026, and a 2026 ranking has to wait until all 234 rates are set. A low rate usually reflects a large tax base, not low house prices.
+
+### Which town in NH has the highest property tax rate?
+
+Charlestown had the highest 2025 property tax rate in New Hampshire at $36.54 per $1,000, followed by Keene at $34.37 and Berlin at $33.60 (NH DRA). 2025 is the last year with a complete list. Charlestown's 2026 rate is $22.81; Keene and Berlin had no 2026 rate as of November 20, 2026. These towns fund full school systems from comparatively modest property values, so the local education line is large.
+
+### Are the 2026 NH property tax rates out yet?
+
+A little over half are, but not as one complete list. The NH DRA adds each town to its running 2026 municipal tax rates PDF as the rate is set. The copy dated November 20, 2026 listed 139 of 234 towns, including Campton ($18.11) and Thornton ($12.11) but not Plymouth. The table on this page shows the 2026 rate for those 139 towns and the 2025 rate for the other 95. Until a town's 2026 rate is set, its 2025 rate is the latest certified figure, and the December bill is the first to use a new rate.
+
+### How do you calculate property tax in New Hampshire?
+
+Divide the assessed value by 1,000 and multiply by the town's total rate, adding any village district rate for that address. A $400,000 assessment in Campton at the 2026 rate of $18.11 is $7,244 a year. The assessment, not the sale price, drives the bill.
+
+### What does the NH property tax rate include?
+
+Every NH property tax rate combines a municipal rate, a county rate, a local education rate and the state education property tax. In Plymouth's 2025 rate of $23.77 (its latest; the 2026 rate is not set yet), those lines are $9.97, $1.15, $11.55 and $1.10. Some addresses also pay a village district rate on top.
+
+### What is the difference between the effective property tax rate and the DRA tax rate?
+
+The DRA tax rate is the town's certified dollars per $1,000 of assessed value; the effective rate is tax paid divided by market value, so it also reflects how far assessments sit from sale prices. Example only: a $500,000 home assessed at $400,000 in Plymouth (2025 DRA rate $23.77) owes $9,508, an effective rate of 1.90%, while the DRA rate alone reads as 2.38% of value. Plymouth's actual ratio will differ; ask its assessor.
+
+### Where can I find the official NH DRA tax rates list or PDF?
+
+The NH Department of Revenue Administration publishes the official NH municipal tax rates every year on its municipal and village district tax rates page, as a spreadsheet and as two PDFs, one for town rates and one for village district rates. The table on this page is built directly from two DRA files: the running 2026 file as of November 20, 2026, for the 139 towns set so far, and the 2025 file, last modified January 26, 2026, for the other 95.
+
+Looking in New Hampshire?
+
+See what is for sale right now
+
+Search every active MLS listing in the White Mountains and Lakes Region, or tell a local agent what you are looking for and we will send matches.
+
+Search Homes for SaleTalk to a Local Agent
+
+Prefer to talk? Call 401-648-5308.
+
+[image: Tom DeMatteo]
+
+About the Author
+
+Tom DeMatteo
+
+Broker/Owner, Owl's Nest Real Estate
+
+Tom DeMatteo is the broker/owner of Owl's Nest Real Estate in Campton, NH. He helps buyers and sellers across the White Mountains, Pemi Valley, and Lakes Region — and operates the brokerage's vacation-rental management business at Owl's Nest Resort and beyond.
+
+Meet TomGet in Touch
+
+Keep Reading
+
+## More Guides
+
+[image: New Hampshire Mortgage Calculator (PITI with Town Tax Rates)]
+
+November 4, 2026
+
+### New Hampshire Mortgage Calculator (PITI with Town Tax Rates)
+
+[image: New Hampshire Taxes 2026: Sales, Income, Meals, Property and Transfer Tax]
+
+October 8, 2026
+
+### New Hampshire Taxes 2026: Sales, Income, Meals, Property and Transfer Tax
+
+[image: Living at Owl's Nest Golf Resort: Golf, Dues, Neighborhoods, Costs]
+
+August 11, 2026
+
+### Living at Owl's Nest Golf Resort: Golf, Dues, Neighborhoods, Costs
+
+View All Guides
