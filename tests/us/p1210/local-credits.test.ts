@@ -77,7 +77,10 @@ test("Montgomery County: the local credit stops at the $376 of tax, apart from t
   // Across the state, each of the 24 localities taxes $11,750 at its own first rate and the credit cancels all of it.
   // Weighted by residents that is $2,254,264,213 / 6,265,347.
   const statewide = finished(resident("US-MD", { wages: [25000], ...family() }));
-  listed(statewide, [{ id: "md-local-earned-income-credit", amount: 2254264213 / 6265347, line: "local" }]);
+  listed(statewide, [
+    { id: "md-local-earned-income-credit", amount: 2254264213 / 6265347, line: "local" },
+    { id: "montgomery-working-families-income-supplement", amount: (786 * 1074582) / 6265347, line: "benefits" },
+  ]);
   assert.equal(statewide.ledger.local.amount, 0);
 });
 

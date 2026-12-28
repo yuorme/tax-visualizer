@@ -1,0 +1,35 @@
+p1184-md-code:
+  label: County Code §20-79, refund base and annual budget authority
+  publisher: Montgomery County
+  url: https://codelibrary.amlegal.com/codes/montgomerycounty/latest/montgomeryco_md/0-0-0-129735
+  vintage: "2026"
+  retrievedOn: 2026-12-27
+  publicationStatus: final
+p1184-md-resolution:
+  label: FY27 appropriation for the Working Families Income Supplement, Resolution 20-1132 p. 29
+  publisher: Montgomery County Council
+  url: https://apps.montgomerycountymd.gov/ccllims/DownloadFilePage?FileName=12819_1_26800_Resolution_20-1132_Adopted_20260521.pdf
+  vintage: "FY2027"
+  retrievedOn: 2026-12-27
+  publicationStatus: final
+p1184-md-budget:
+  label: Approved FY27 Working Families Income Supplement match
+  publisher: Montgomery County
+  url: https://apps.montgomerycountymd.gov/BASISOPERATING/Common/Program.aspx?ID=99D&PROGID=P99P28
+  vintage: "FY2027"
+  retrievedOn: 2026-12-27
+  publicationStatus: final
+p1184-md-sunset:
+  label: Bill 14-21, §§1–2, temporary expansion of supplement eligibility
+  publisher: Montgomery County Council
+  url: https://apps.montgomerycountymd.gov/ccllims/DownloadFilePage?FileName=2705_1_15545_Bill_14-21E_Signed_20210625.pdf
+  vintage: "2021"
+  retrievedOn: 2026-12-27
+  publicationStatus: final
+p1184-md-itin:
+  label: FY27 Working Families Income Supplement staff report, federal eligibility and ITIN filers, pp. 4–5
+  publisher: Montgomery County Council
+  url: https://montgomerycountymd.granicus.com/MetaViewer.php?clip_id=18791&meta_id=222619&view_id=169
+  vintage: "FY2027"
+  retrievedOn: 2026-12-27
+  publicationStatus: final

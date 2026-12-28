@@ -108,9 +108,22 @@ function checkLines(sample: Sample, sheet: Row) {
       check(field, line.status === "inapplicable" ? 0 : (line.amount ?? NaN));
       total += amount(field);
     }
-    assert.equal(state.localSupplement?.amount ?? 0, 0, id);
-    check(`${prefix}local-refund`, 0);
-    assert.equal(tax.lines.filter(l => l.category === "refundable-credit").length, 0);
+    const field = `${prefix}local-refund`;
+    const grant = amount(field);
+    if (prefix) check("review-montgomery", state.localSupplement?.amount ?? 0);
+    const match = Math.floor((amount("md-eitc-reconciliation-refundable") * 56 + 50) / 100);
+    assert.equal(state.localSupplement?.amount ?? 0, prefix ? (match * 1074582) / 6265347 : 0, id);
+    const benefits = tax.lines.filter(l => l.category === "refundable-credit");
+    check(field, state.localSupplement?.amount ?? 0);
+    assert.equal(benefits.length, grant ? 1 : 0);
+    if (grant) {
+      assert.equal(prefix, "default-");
+      assert.equal(benefits[0].id, "montgomery-working-families-income-supplement");
+      check(field, -(benefits[0].amount ?? NaN));
+    } else {
+      assert.equal(state.localSupplement, undefined);
+    }
+    total -= grant;
     check(`${prefix}annual`, tax.netYearlyTax);
     assert.ok(assert.within(total, tax.netYearlyTax, 0.001), id);
     const local = amount(`${prefix}county-income`) + amount(`${prefix}city-income`);
@@ -131,19 +144,21 @@ function checkLines(sample: Sample, sheet: Row) {
 
 test("Maryland Form 502, separate relief and both signed returns agree on every launch key", () => {
   assert.equal(cases.length, 30);
-  assert.equal(evidence.findings.length, 26);
+  let grants = 0;
   let rawPass = 0;
-  let county = 0;
-  let refunds = 0;
   for (const sample of cases) {
     const id = key(sample);
     assert.check(id);
     const sheet = tables.hand.get(id);
     assert.ok(sheet, id);
     checkLines(sample, sheet);
+    if (Number(sheet["default-local-refund"])) grants++;
+    const pe = tables.supplement.get(id);
+    assert.ok(pe, id);
+    assert.equal(pe.md_montgomery_eitc, "0.0000", id);
+    assert.equal(pe.household_refundable_local_tax_credits, "0.0000", id);
     const raw = scoreCase(sample, tables, { ...evidence, findings: [] });
     const run = scoreCase(sample, tables, evidence);
-    assert.ok(acceptsRun(run), id);
     assert.ok(run.filedWorksheets?.aligned && run.filedWorksheets.statewide, id);
     assert.ok(
       Object.values(run.handDifferences).every(d => assert.within(d, 0, 0.01)),
@@ -152,6 +167,20 @@ test("Maryland Form 502, separate relief and both signed returns agree on every 
     assert.equal(run.delta, raw.delta);
     assert.deepEqual(run.rawStatewide, raw.rawStatewide);
     if (acceptsRun(raw)) rawPass++;
+  }
+  assert.deepEqual({ rawPass, grants }, { rawPass: 4, grants: 8 });
+});
+
+test("Maryland requires each reviewed replacement", () => {
+  let county = 0;
+  let refunds = 0;
+  let grants = 0;
+  for (const sample of cases) {
+    const id = key(sample);
+    const sheet = tables.hand.get(id);
+    assert.ok(sheet, id);
+    const raw = scoreCase(sample, tables, { ...evidence, findings: [] });
+    assert.ok(acceptsRun(scoreCase(sample, tables, evidence)), id);
     const fixes = evidence.findings.filter(f => f.id === id);
     for (const [view, original] of [
       ["aligned", raw],
@@ -159,26 +188,36 @@ test("Maryland Form 502, separate relief and both signed returns agree on every 
     ] as const) {
       assert.ok(original);
       const entries = fixes.filter(f => f.view === view);
-      assert.equal(entries.length, modeledAgreement(original) ? 0 : 1, `${id} ${view}`);
-      if (!entries.length) continue;
-      const f = entries[0];
-      if (Number(sheet["county-income"]) > 0) {
-        assert.equal(view, "aligned");
-        assert.equal(f.finding, "md-allegany");
-        assert.equal(f.line, "local_income_tax_before_refundable_credits");
-        assert.equal(f.replacement, "review-county");
-        county++;
-      } else {
-        assert.ok(["single-eitc", "mfj-eitc-two-children"].includes(sample.input.profile));
-        assert.equal(f.finding, "md-threshold");
-        assert.equal(f.line, "state_refundable_credits");
-        assert.equal(f.replacement, "review-refund");
-        refunds++;
+      const grant: boolean = view === "statewide" && Number(sheet["default-local-refund"]) > 0;
+      const threshold = ["single-eitc", "mfj-eitc-two-children"].includes(sample.input.profile);
+      assert.equal(entries.length, modeledAgreement(original) ? 0 : grant && threshold ? 2 : 1, `${id} ${view}`);
+      for (const f of entries) {
+        if (f.finding === "md-montgomery") {
+          assert.ok(grant, id);
+          assert.equal(f.line, "household_refundable_local_tax_credits");
+          assert.equal(f.replacement, "review-montgomery");
+          assert.equal(f.modeled, 0);
+          assert.equal(sheet[f.replacement], sheet["default-local-refund"]);
+          grants++;
+        } else if (Number(sheet["county-income"]) > 0) {
+          assert.equal(view, "aligned");
+          assert.equal(f.finding, "md-allegany");
+          assert.equal(f.line, "local_income_tax_before_refundable_credits");
+          assert.equal(f.replacement, "review-county");
+          county++;
+        } else {
+          assert.ok(threshold);
+          assert.equal(f.finding, "md-threshold");
+          assert.equal(f.line, "state_refundable_credits");
+          assert.equal(f.replacement, "review-refund");
+          refunds++;
+        }
+        assert.ok(!acceptsRun(scoreCase(sample, tables, { ...evidence, findings: fixes.filter(x => x !== f) })), id);
       }
-      assert.ok(!acceptsRun(scoreCase(sample, tables, { ...evidence, findings: fixes.filter(x => x !== f) })), id);
     }
   }
-  assert.deepEqual({ rawPass, county, refunds }, { rawPass: 8, county: 18, refunds: 8 });
+  assert.equal(evidence.findings.length, 34);
+  assert.deepEqual({ county, refunds, grants }, { county: 18, refunds: 8, grants: 8 });
 });
 
 test("Maryland rejects offsetting $14 swaps and every blanked required zero before netting", () => {
@@ -189,7 +228,8 @@ test("Maryland rejects offsetting $14 swaps and every blanked required zero befo
   };
   for (const [id, sheet] of tables.hand) {
     for (const [field, value] of Object.entries(sheet)) {
-      if (value === "0.0000") assert.throws(() => mutate(id, { [field]: "" }), new RegExp(`missing ${field}`));
+      if (value === "0.0000" || field === "default-local-refund" || field === "review-montgomery")
+        assert.throws(() => mutate(id, { [field]: "" }), new RegExp(`missing ${field}`));
     }
   }
   for (const [id, plus, minus] of [
@@ -198,6 +238,7 @@ test("Maryland rejects offsetting $14 swaps and every blanked required zero befo
     ["MD/single/owner", "county-income", "state-income"],
     ["MD/single/owner", "default-city-income", "default-county-income"],
     ["MD/single/owner", "federal-social-security", "federal-medicare"],
+    ["MD/mfj-eitc-two-children/renter", "default-local-refund", "default-annual"],
     ["MD/mfj-eitc-two-children/renter", "md-child-credit", "md-eitc-reconciliation-refundable"],
     ["MD/mfj-eitc-two-children/renter", "md-renters-credit", "md-child-credit"],
   ]) {

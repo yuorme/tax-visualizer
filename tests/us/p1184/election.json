@@ -1,0 +1,5 @@
+{
+  "wages": [20067, 20483],
+  "standard": { "federal": -4284, "refund": 279, "annual": 9094.895 },
+  "itemized": { "federal": -3464, "refund": 1093, "match": 612, "annual": 8995.93 }
+}
