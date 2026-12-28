@@ -13,9 +13,14 @@ Per issue, record the agent, task class, model ID, effort, tokens, rounds to app
 post-merge defects and time lost to blockers or interruptions. For non-docs PRs, report median and slowest
 required `check` times, the change from the last retro's median when available, and the slowest job by median.
 
-Propose up to three process changes in one PR for the user, each tied to a number in the retro.
-The user can lift the cap.
-Each change should also remove or merge a rule where it can. Drop a rule that a later retro shows had no effect.
+The orchestrator writes the retro and a fresh reviewer always reviews it before the user merges it. Process changes
+get the closest check because they steer every later session. For each one the reviewer recomputes the evidence, asks
+whether the rule would have prevented the cost and follows [step 8](reviewer.md).
+
+Propose only the process changes the evidence justifies, usually one to five and none if nothing does. Put them in one
+PR for the user, each tied to a number in the retro. Be parsimonious: edit or merge an existing rule before adding one,
+and remove or merge a rule with each change where you can. The user can lift the cap.
+Drop a rule that a later retro shows had no effect.
 
 Aim for 200 lines across `AGENTS.md` and `CLAUDE.md` and under about 100 per `docs/agents/` role file.
 If adding a rule would exceed a budget, move a section to its role file, skill or `docs/` and preserve its wording.
