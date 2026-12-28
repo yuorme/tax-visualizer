@@ -82,6 +82,7 @@ test("KY publisher rates and resident counts match the full per-worker inventory
     "ky-city-10000": [656, 175, 900],
     "ky-city-81624": [1402, 150, 15000],
     "ky-city-15742": [1177, 100, 400],
+    "ky-city-27856": [3005, 150, 15000],
     "ky-city-80706": [1757, 175, 17500],
     "ky-city-02674": [1099, 130, 13000],
     "ky-city-02638": [1742, 150, 5000],
@@ -228,7 +229,7 @@ test("KY overrides replace each component independently and Schedule A counts ea
       assert.equal(incomeTax.status, "complete");
       const amount = (id: string) => tax.lines.find(l => l.id === id)?.amount;
       const c = county === undefined ? 3234.505531425 : 3000 * county;
-      const t = city === undefined ? 1388.861207869 : 3000 * city;
+      const t = city === undefined ? 1389.839639183 : 3000 * city;
       near(amount("county-income"), c, "county");
       near(amount("city-income"), t, "city");
       for (const [id, rate] of [

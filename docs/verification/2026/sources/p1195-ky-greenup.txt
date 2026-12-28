@@ -1,0 +1,10 @@
+Title: Greenup, Kentucky occupational tax
+URL: https://greenupky.net/wp-content/uploads/2015/06/OCCUPATIONAL-TAX-FORMS.pdf#page=3
+Fetched: 2026-12-27
+SHA-256 of the original: 3f2ee8904a79c4e044464cadf7053ffcdfcc3a75ec4d007095adf34023fe2e98
+Reading of the scanned document using local OCR.
+================================================================================
+
+Annual reconciliation p. 3 removes documented out-of-town pay from gross wages before applying the fee.
+Rate: 1%. Period: undated.
+No annual wage or fee ceiling or minimum wage exclusion shown.
