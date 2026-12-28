@@ -40,11 +40,12 @@ this job’s known increment.
 
 ## Coder briefs
 
-- For a change to an existing calculation, say "extend only the branch without a result". Start a change over several
-  fields or files from a written design ([M12](../retros/milestone-12-part-11.md)).
-- Carry the owner's whole-dollar input rule in every coder brief, and name inventory tests `p1177` and `p1238` when
-  adding a field or note. If a task needs a file held by another open PR, wait or stack instead of working around it
-  ([M12](../retros/milestone-12-part-11.md)).
+- To fill a missing result, extend only the branch that has none and keep every correct answer. Documented errors
+  follow [orchestrator.md](orchestrator.md). When a change makes several fields or files depend on each other, start
+  from a written design ([M12](../retros/milestone-12-part-11.md)).
+- For US money inputs carry the owner's whole-dollar rule (rates can be fractional). For a new US field or note name
+  the inventory tests `p1177` and `p1238`. If a task needs a file that another open PR owns, wait or stack; the
+  exemptions in `AGENTS.md` stay ([M12](../retros/milestone-12-part-11.md)).
 
 ## Launching Claude Code from Codex
 

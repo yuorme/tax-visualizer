@@ -2,7 +2,8 @@
 
 **Eleven counted merges.** The US launch (#1257) returned US pull requests to standard review rules, and CI
 median time fell by over six minutes to 10m45s. Three PRs (#1281, #1282, #1287) took 14 of the 30 review rounds
-chasing show-or-hide rules, while #1288 started from a written design and had no wrong totals in round 1.
+(11 RC rounds and three approvals), with display-rule findings driving repeated rounds on #1281 and #1287, while
+#1288 started from a written design and had no wrong totals in round 1.
 
 Session end triggered this retro. It covers merges after [part 10](milestone-12-part-10.md) up to #1292 at
 07:10 UTC on December 28. Owner-merged #1257 (launch) and Markdown-only #1279 (part 10) are excluded.
@@ -18,7 +19,7 @@ session's job logs for coding, fixes and reviews.
 | --- | --- | --- | ---: | --- |
 | #1274 / #1275 | Normal | 3 · RC, RC M, OK M | 558,658 | Restored `%` unit labels and Texas tooltip copy. |
 | #1268 / #1283 | Normal | 2 · RC, OK | 397,465 | Dropped Web Crypto so HTTP and offline files load. |
-| #1278 / #1280 | Normal | 2 · RC, OK M | 564,218 | Removed order-test cache that hid three wrong totals. |
+| #1278 / #1280 | Normal | 2 · RC, OK M | 564,218 | Removed order-test cache that hid three injected $100 errors. |
 | #1276 / #1282 | Normal | 4 · RC ×4, OK | 1,921,249 | Limited hiding to MO and MT bounds; tested blank pairs. |
 | #1266 / #1281 | Normal | 6 · RC ×5, OK | 2,091,514 | Kept Oregon totals; always showed saved answers. |
 | #1284, #1285 / #1287 | Normal | 4 · RC ×3, OK | 1,401,898 | Showed MO, MT and PA notes when facts leave them open. |
@@ -34,6 +35,9 @@ effort also applied to both fixes on #1275, initial data coding on #1290, and th
 
 The 64 coding, fix and review jobs used 9,876,893 known tokens. The #1113 design (216,270) and the #1273
 feasibility check (130,302) used 346,572 more, for 10,223,465 total across 66 jobs. Every job had a log.
+
+Interruptions: #1282 waited for a test file, #1287 waited for a performance decision, and #1290 waited for a rerun
+of `main` after an unrelated browser check failed; time lost was not recorded.
 
 ## CI
 
@@ -69,16 +73,19 @@ order tests, every run except #1289 (7m10s queue wait) finished in 9m46s to 11m2
 - Oregon families can answer who counts in the care-credit household, and a missing child birthday no longer
   blanks out the total (#1281, #1289).
 - Maine and Illinois homeowners can enter the qualifying part of a property tax bill (#1288).
-- Missouri, Montana and Pennsylvania assumed-answer notes show whenever entered facts leave a credit open,
-  and dependents with omitted credits show one combined note (#1282, #1287, #1292).
+- Missouri, Montana and Pennsylvania assumed-answer notes show whenever entered facts leave a credit open
+  (#1282, #1287). For a dependent, #1292 shows one note when a manual claim remains possible and all three credits
+  are untouched and off; an explicit No suppresses it.
 - Kentucky local wage taxes were checked against current official sources: 26 schedules agreed, one changed
   (Flemingsburg rose from 1% to 1.5%), and 38 could not be confirmed (#1290).
 - Deduplicating repeated US source and evidence notes made the US file smaller without changing totals (#1283).
 
 ## What we learned
 
-- Display rules that try to compute exact relevance failed repeatedly (#1281 rounds 2 to 5, #1287 rounds 1 to
-  3). Showing an item whenever entered facts don't rule it out needs no fragile filter.
+- Display rules that try to compute exact relevance failed repeatedly: #1281 had display findings in round 1 and
+  rounds 2, 4 and 5 (round 3 also found a wrong award, an ignored December age and a lost total), and #1287 had
+  display findings in rounds 1 to 3. Showing a question or note whenever entered facts don't rule it out needs no
+  fragile filter.
 - Rewriting working tax logic to add a question broke a known total (#1281). Starting from a written design
   (#1288) produced zero wrong totals in round 1.
 - Testing one blank at a time missed pairs (#1282). Expanding a two-note fix into a 20-state sweep added
@@ -89,24 +96,27 @@ order tests, every run except #1289 (7m10s queue wait) finished in 9m46s to 11m2
 
 ## Verdict on part 10's changes
 
-1. **Resolve US assumptions once.** Kept to. Zero rounds were spent on inferred facts; #1289 resolved a
-   child's birthday once on the care roster without inferring residence or ID.
+1. **Resolve US assumptions once.** Mostly kept to. #1289 resolved a child's birthday once on the care roster
+   without inferring residence or ID; #1281 round 3 caught one inferred January age.
 2. **Avoid accidental repeats and isolate mutable data.** Caught in review. #1280 cached results in an order
-   test and hid three wrong totals; round 1 caught and removed it. No mutable-data leaks occurred.
+   test and hid three injected $100 errors; round 1 caught and removed it. No mutable-data leaks occurred.
 3. **Report the slowest CI job.** Kept to. Zero of the 10 merges after #1279 had an unreported job over eight
    minutes; every review named the slowest job.
 
 ## Proposed process changes
 
-1. **Show more after two failed display-rule reviews.** #1281 (rounds 2 to 5) and #1287 (rounds 1 to 3) spent
-   seven rounds refining hide rules. The [orchestrator guide](../agents/orchestrator.md) now requires the next
-   version to show the item whenever entered facts don't rule it out.
-2. **Extend only the blank branch, and design multi-file changes first.** #1288 started from a written design
-   and had zero wrong totals in round 1, versus 14 rounds on #1281, #1282 and #1287. The
-   [dispatch guide](../agents/dispatch.md) adds both brief rules.
-3. **Carry whole-dollar, inventory-test and file-ownership rules in briefs.** #1291 needed pre-review rework
-   for whole-dollar inputs, #1288 missed `p1177` and `p1238`, and #1292 worked around a held file. The
-   [dispatch guide](../agents/dispatch.md) adds all three brief checks.
+1. **Show more after two failed display-rule rounds.** Display findings recurred across #1281 (rounds 1, 2, 4 and
+   5) and #1287 (rounds 1 to 3). The [orchestrator guide](../agents/orchestrator.md) now requires showing a
+   question or note whenever entered facts don't rule it out after two failed review rounds (a blind pair is one).
+2. **Fill missing results without breaking working ones, and design interacting changes first.** #1288 started from
+   a written design and had zero wrong totals in round 1, versus 14 total rounds (11 RC, three approvals) on #1281,
+   #1282 and #1287. The [dispatch guide](../agents/dispatch.md) scopes the branch rule to missing results (keeping
+   documented-error rules) and requires a design for interacting multi-field or multi-file changes.
+3. **Carry whole-dollar, inventory-test and file-ownership rules in briefs.** #1291 needed pre-review rework for
+   whole-dollar inputs, #1288 missed `p1177` and `p1238`, and #1292 worked around a held file. The
+   [dispatch guide](../agents/dispatch.md) scopes the whole-dollar rule to US money inputs (rates can be
+   fractional), names `p1177` and `p1238` for new US fields or notes, and requires waiting or stacking on held
+   files while keeping `AGENTS.md` exemptions.
 
 ## Open at the end
 
