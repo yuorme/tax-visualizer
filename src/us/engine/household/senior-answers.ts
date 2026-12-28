@@ -9,7 +9,7 @@ import type { SharedHouseholdQuantities } from "../../contracts/stages.ts";
 import type { Jurisdiction } from "../../contracts/values.ts";
 import type { FederalData, JurisdictionData } from "../../data/schema.ts";
 import { seniorResidenceExample } from "../../data/senior-residences.ts";
-import { amount, covered, type Fields, number } from "../federal/parameters.ts";
+import { amount, covered, number } from "../federal/parameters.ts";
 import { calculateWageBases } from "../federal/wages.ts";
 import type { HouseholdJurisdictionResult } from "../household.ts";
 import { netBenefits } from "../state/base/regions/ne/retirement.ts";
@@ -43,7 +43,6 @@ export function disclosure(control: string, label: string, effective: string, to
 
 type Result = Omit<HouseholdJurisdictionResult, "healthCost">;
 type Adult = FilingUnit["adults"][number];
-export type ReceiptTrial = (last: number, params: Fields) => boolean;
 export const pensionTypes: Partial<Record<Jurisdiction, keyof Adult>> = {
   "US-AL": "alPension",
   "US-AR": "arPension",
@@ -97,7 +96,7 @@ export function seniorAnswers(
   result: Result,
   quantities: SharedHouseholdQuantities,
   federal?: FederalData,
-  tryReceipts?: ReceiptTrial,
+  personalReceipts = false,
 ): AssumedAnswer[] {
   const { inputs: j, jurisdiction: state, incomeTax } = result;
   const u = s.filingUnit;
@@ -253,8 +252,13 @@ export function seniorAnswers(
           : ""),
     );
   }
-  const example = s.seniorResidence || j.seniorLaunchParcel;
-  if (!example && !tryReceipts && !["US-ID", "US-RI", "US-AZ", "US-OR", "US-CA"].includes(state)) return answers;
+  if (
+    !personalReceipts &&
+    !s.seniorResidence &&
+    !j.seniorLaunchParcel &&
+    !["US-ID", "US-RI", "US-AZ", "US-OR", "US-CA"].includes(state)
+  )
+    return answers;
   if (!owner) {
     if (j.mdLaunchRtc && u.mdRtcEligible !== false) {
       blank("mdRtcEligible", "Maryland RTC-1 senior or disability eligibility", "Ordinary lease, use age test");
@@ -272,10 +276,29 @@ export function seniorAnswers(
   const params = (id: string) =>
     (credits.status === "available" ? credits.programs.find(p => p.id === id)?.params : undefined) ??
     (housing.status === "available" ? housing.programs.find(p => p.id === id)?.params : undefined);
-  function showReceipts() {
+  function receiptsOverLimit() {
     const mo = state === "US-MO";
     const p = params(mo ? "mo-property-relief-deferred" : "mt-elderly-homeowner-renter-credit");
-    if (!p || !federal) return true;
+    if (!p || !federal) return false;
+    // Count wages only. Payroll caps each blank request at the earner's maximum.
+    const floor = adults.map(() => Infinity);
+    for (const treatment of ["section125", "after-tax"] as const) {
+      const workers = adults.map(a => ({
+        ...a,
+        annualHealthPremium: a.annualHealthPremium ?? a.grossAnnualWages,
+        healthPremiumTreatment: a.healthPremiumTreatment ?? treatment,
+        traditional401kAnnual: a.traditional401kAnnual ?? a.grossAnnualWages,
+      }));
+      const wages = calculateWageBases({ ...s, filingUnit: { ...u, adults: workers } }, federal);
+      if (wages.status !== "complete") return false;
+      wages.value.forEach((w, i) => {
+        // Missouri can also subtract after-tax premiums on Form 5695.
+        const premium = mo && w.healthPremiumTreatment === "after-tax" ? amount(w.healthPremium, "healthPremium") : 0;
+        floor[i] = Math.min(floor[i], w.federalIncomeWages - Math.round(premium));
+      });
+      if (!mo) break;
+    }
+    const income = Math.round(decimalSum(...floor));
     const usd = (key: string) => number(p, key, "USD/year");
     const limit = covered(() =>
       mo
@@ -287,27 +310,7 @@ export function seniorAnswers(
           )
         : usd("gross-household-income-limit-exclusive") - 1,
     );
-    if (limit.status !== "complete") return true;
-    // Count wages only. Payroll caps each blank request at the earner's maximum.
-    const floor = adults.map(() => Infinity);
-    for (const treatment of ["section125", "after-tax"] as const) {
-      const workers = adults.map(a => ({
-        ...a,
-        annualHealthPremium: a.annualHealthPremium ?? a.grossAnnualWages,
-        healthPremiumTreatment: a.healthPremiumTreatment ?? treatment,
-        traditional401kAnnual: a.traditional401kAnnual ?? a.grossAnnualWages,
-      }));
-      const wages = calculateWageBases({ ...s, filingUnit: { ...u, adults: workers } }, federal);
-      if (wages.status !== "complete") return true;
-      wages.value.forEach((w, i) => {
-        // Missouri can also subtract after-tax premiums on Form 5695.
-        const premium = mo && w.healthPremiumTreatment === "after-tax" ? amount(w.healthPremium, "healthPremium") : 0;
-        floor[i] = Math.min(floor[i], w.federalIncomeWages - Math.round(premium));
-      });
-      if (Math.round(decimalSum(...floor)) <= limit.value) return !!example || !!tryReceipts?.(limit.value, p);
-      if (!mo || !adults.some(a => !a.healthPremiumTreatment && a.annualHealthPremium !== 0)) break;
-    }
-    return false;
+    return limit.status === "complete" && income > limit.value;
   }
   switch (state) {
     case "US-ID": {
@@ -676,7 +679,7 @@ export function seniorAnswers(
         unavailable("Iowa rental reimbursement history", `${dollars(j.iaPriorRentIncome)} prior income`);
       break;
     case "US-MO":
-      if (showReceipts()) unavailable("Missouri property credit income adjustments", "No additional receipts");
+      if (!receiptsOverLimit()) unavailable("Missouri property credit income adjustments", "No additional receipts");
       break;
     case "US-AK":
       unavailable("Alaska municipal senior sales relief", "No sales card or hardship rebate");
@@ -688,7 +691,8 @@ export function seniorAnswers(
       );
       break;
     case "US-MT":
-      if (showReceipts()) unavailable("Montana Schedule 2EC refund history", "No prior refundable credits received");
+      if (!receiptsOverLimit())
+        unavailable("Montana Schedule 2EC refund history", "No prior refundable credits received");
       break;
     case "US-SD":
       unavailable("South Dakota sales and property refunds", "Prior income above both refund limits");

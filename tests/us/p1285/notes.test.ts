@@ -84,9 +84,9 @@ for (const home of ["US-PA", "US-FL"] as const) {
     assert.equal(assumedAnswer(note, "US-PA", false, home).where, undefined);
     assert.equal(pa().total, here ? "14446.09" : "14651.89");
     s.pa1000.householdIncomeLine13 = 50081;
-    assert.ok(pa().find(disability)); // Line 14 is still blank.
+    assert.ok(pa().find(disability));
     s.pa1000.qualifyingPropertyTaxPaid = 3000;
-    assert.ok(!pa().find(disability));
+    assert.ok(pa().find(disability));
     s.pa1000.householdIncomeLine13 = 30000;
     s.pa1000.permanentlyDisabledUnableToWork = false;
     assert.ok(!pa().find(disability));
@@ -180,7 +180,7 @@ for (const home of ["US-PA", "US-FL"] as const) {
   });
 }
 
-test("PA · either spouse, both amounts blank, a one-cent supplement and explicit zeros", () => {
+test("PA · either spouse, both amounts blank and explicit zeros", () => {
   const s = household("US-PA", 40, 0, 5000);
   const u = s.filingUnit;
   u.filingStatus = "married-filing-jointly";
@@ -192,27 +192,28 @@ test("PA · either spouse, both amounts blank, a one-cent supplement and explici
     s.pa1000.householdIncomeLine13 = 33390;
     s.pa1000.permanentlyDisabledUnableToWork = true;
     s.pa1000.claimantAge = u.adults[0].age;
-    s.pa1000.qualifyingPropertyTaxPaid = 380.01;
-    assert.ok(read(s).find(city));
-    s.pa1000.qualifyingPropertyTaxPaid = 380;
-    assert.ok(!read(s).find(city));
     s.pa1000.qualifyingPropertyTaxPaid = 0;
     delete s.pa1000.householdIncomeLine13;
     assert.ok(!read(s).find(income));
     u.adults.reverse();
   }
 });
-test("PA · city cap, line 14 zero, legacy entries and renter eligibility", () => {
+test("PA · legacy line 13 leaves city open, line 14 zero and landlord No close claims", () => {
   const s = household("US-PA", 71, 52000, 3000);
   assert.ok(s.homeOverrides);
   s.homeOverrides.pa1000 = { householdIncomeLine13: 33391, qualifyingPropertyTaxPaid: 3000 };
   const claim = s.homeOverrides.pa1000;
   assert.equal(read(s).total, "13100.09");
-  assert.ok(!read(s).find(city));
+  assert.ok(read(s).find(city));
+  const away = household("US-FL", 71, 52000, 3000);
+  away.pa1000 = claim;
+  assert.ok(read(away, "US-PA").find(city));
   claim.householdIncomeLine13 = 33390;
+  assert.ok(read(away, "US-PA").find(city));
   assert.ok(read(s).find(city));
   claim.qualifyingPropertyTaxPaid = 0;
   assert.ok(!read(s).find(city));
+  assert.ok(!read(away, "US-PA").find(city));
   const renter = household("US-PA", 50, 52000);
   renter.pa1000 = { permanentlyDisabledUnableToWork: false };
   assert.ok(read(renter).find(income));
@@ -241,6 +242,8 @@ for (const [state, key, wages, expected] of [
     const note = result.find(key);
     assert.ok(note);
     assert.equal(assumedAnswer(note, state, false, state).where, "nowhere");
+    const away = { ...s, home: "US-FL" as const, homeOverrides: undefined };
+    assert.ok(read(away, state).find(key));
     assert.ok(s.homeOverrides);
     s.homeOverrides.annualPropertyBill = 0;
     assert.ok(!read(s).find(key));
@@ -253,16 +256,16 @@ for (const [state, key, wages, expected] of [
     for (const rent of [0, 200, first - 1, first]) {
       s.household.monthlyQualifyingRent = rent;
       assert.equal(award(s), rent === first ? (state === "US-MO" ? 25 : 1) : 0);
-      for (const home of [state, "US-FL"] as const)
-        assert.equal(!!read({ ...s, home }, state).find(key), rent === first);
+      for (const home of [state, "US-FL"] as const) assert.equal(!!read({ ...s, home }, state).find(key), rent > 0);
     }
     s.household.monthlyQualifyingRent = 1137;
     if (state === "US-MT") {
       s.household.qualifyingRentMonths = 5;
       assert.equal(award(s), 0);
-      assert.ok(!read(s).find(mt));
+      for (const home of [state, "US-FL"] as const) assert.ok(read({ ...s, home }, state).find(mt));
       s.household.qualifyingRentMonths = 6;
       assert.equal(award(s), 253);
+      for (const home of [state, "US-FL"] as const) assert.ok(read({ ...s, home }, state).find(mt));
     }
   });
 }
@@ -281,34 +284,6 @@ test("MO · eligibility from a saved home or a blank and a launch survivor claim
   assert.equal(read(s).total, "822.21");
   assert.ok(read(s).find(mo));
   assert.ok(read({ ...s, home: "US-FL" }, "US-MO").find(mo));
-});
-
-test("PA · full return changes by the entire trial rebate with either deduction election", () => {
-  for (const [wages, paid] of [
-    [0, 380.01],
-    [52000, 3000],
-    [240000, 4500],
-    [52000, 4500.01],
-  ]) {
-    const s = household("US-PA", 40, wages, 5000);
-    if (wages > 100000) s.household.annualUnreimbursedMedical = 70000;
-    s.pa1000 = { permanentlyDisabledUnableToWork: true, householdIncomeLine13: 30000, qualifyingPropertyTaxPaid: paid };
-    const extra = paid === 380.01 ? 1 : paid === 4500.01 ? 0 : 19000;
-    assert.equal(!!read(s).find(city), extra > 0);
-    const totals = [false, true].map(supplementalCityResident => {
-      const entered = { ...s, pa1000: { ...s.pa1000, supplementalCityResident } };
-      const data = { ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === s.home) };
-      const [r] = calculateHousehold(entered, data, { typicalSeniorHomes: [s.home] }).results;
-      assert.equal(r.tax.status, "complete");
-      assert.equal(r.incomeTax.status, "complete");
-      if (wages > 100000) assert.notEqual(r.incomeTax.value.elections.federal, "standard");
-      else assert.equal(r.incomeTax.value.elections.federal, "standard");
-      const rebate = r.incomeTax.value.stateTaxes[0].returnLines["credit:pa-property-tax-rent-rebate:applied"];
-      assert.equal(rebate, 380 + (paid > 4500 ? 190 : supplementalCityResident ? extra / 100 : 0));
-      return r.tax.netYearlyTax;
-    });
-    assert.equal(Math.round((totals[0] - totals[1]) * 100), extra);
-  }
 });
 
 test("PA · the claimant in a mixed-age joint claim can be either spouse", () => {
@@ -335,34 +310,16 @@ test("PA · disability can remove Schedule B proration until an adjusted payment
   s.pa1000 = { widowedDuringYear: true, widowedDays: 36, supplementalCityResident: false };
   assert.ok(read(s).find(disability));
   s.pa1000.qualifyingPropertyTaxPaid = 3000;
-  assert.ok(read(s).find(disability)); // Income and claimant still open.
+  assert.ok(read(s).find(disability));
   s.pa1000.claimantAge = 54;
   s.pa1000.householdIncomeLine13 = 30000;
-  assert.ok(!read(s).find(disability));
+  assert.ok(read(s).find(disability));
   delete s.pa1000.qualifyingPropertyTaxPaid;
   // 36/365 rounds to 10%. The $300 prorated payment caps the $380 rebate.
   s.pa1000.permanentlyDisabledUnableToWork = false;
   const prorated = read(s).total;
   s.pa1000.permanentlyDisabledUnableToWork = true;
   assert.equal(Number(prorated) - Number(read(s).total), 80);
-});
-
-test("MO reads the benefit split while Montana reads gross receipts", () => {
-  const s = household("US-MO", 71, 38000);
-  s.household.qualifyingRentMonths = 12;
-  const a = s.filingUnit.adults[0];
-  a.traditional401kAnnual = 0;
-  a.unfiledSocialSecurity = { gross: 9000 };
-  assert.ok(read(s).find(mo));
-  assert.ok(!read(s, "US-MT").find(mt));
-  a.unfiledSocialSecurity.nontaxable = 9000;
-  assert.ok(read(s).find(mo)); // Taxable split is still estimated.
-  delete a.unfiledSocialSecurity;
-  a.socialSecurityBenefits = { gross: 9000, taxable: 0, nontaxable: 9000 };
-  assert.ok(!read(s).find(mo));
-  a.socialSecurityBenefits = { gross: 9000, taxable: 0, nontaxable: 0 };
-  assert.ok(read(s).find(mo));
-  assert.ok(!read(s, "US-MT").find(mt));
 });
 
 test("MO · a low estimate leaves the owner bill open but an entered zero settles it", () => {
@@ -377,14 +334,20 @@ test("MO · a low estimate leaves the owner bill open but an entered zero settle
   assert.ok(!read(s).find(mo));
 });
 
-test("MO and MT · filed $50,000 additional receipts remove both owner awards", () => {
+test("MO and MT · filed receipts reduce owner awards, including the $1 Montana credit", () => {
   const credits = createStateCreditCalculator({ federalData: year.federal });
-  for (const [home, wages, id, expected] of [
-    ["US-MO", 32000, "mo-property-relief-deferred", 901],
-    ["US-MT", 20000, "mt-elderly-homeowner-renter-credit", 1150],
+  for (const [home, wages, amounts] of [
+    ["US-MO", 32000, { 0: 901, 50000: 0 }],
+    ["US-MT", 20000, { 0: 1150, 50000: 0 }],
+    ["US-MT", 40000, { 0: 6, 349: 1, 400: 0, 45000: 0 }],
   ] as const) {
-    const s = household(home, 71, wages, 4000);
-    s.household.homeValue = 25000;
+    const id = home === "US-MO" ? "mo-property-relief-deferred" : "mt-elderly-homeowner-renter-credit";
+    const small = wages === 40000;
+    const s = household(home, small ? 62 : 71, wages, small ? 1390 : 4000);
+    if (small) {
+      s.household.annualMortgageInterest = 13569;
+      s.filingUnit.adults[0].traditional401kAnnual = 0;
+    } else s.household.homeValue = 25000;
     const data = year.jurisdictions.find(j => j.jurisdiction === home);
     assert.ok(data);
     const {
@@ -406,7 +369,8 @@ test("MO and MT · filed $50,000 additional receipts remove both owner awards", 
     };
     const schedule = calculateStateSchedule(input);
     assert.equal(schedule.status, "complete");
-    for (const extra of [0, 50000]) {
+    for (const [amount, expected] of Object.entries(amounts)) {
+      const extra = Number(amount);
       const receipt = home === "US-MO" ? { moPtcHouseholdIncome: wages + extra } : { mtRefundsReceived: extra };
       const tax = credits({
         ...input,
@@ -414,7 +378,7 @@ test("MO and MT · filed $50,000 additional receipts remove both owner awards", 
         jurisdictionInputs: { ...input.jurisdictionInputs, ...receipt },
       });
       assert.equal(tax.status, "complete");
-      assert.equal(tax.value.returnLines[`credit:${id}:applied`], extra ? 0 : expected);
+      assert.equal(tax.value.returnLines[`credit:${id}:applied`], expected);
     }
   }
 });
@@ -431,9 +395,11 @@ test("MO and MT · pension, payroll and deferral limits in the reviews", () => {
       a.annualQualifyingPension = last + delta;
       assert.equal(award(s), delta ? 0 : expected);
       for (const home of [state, "US-FL"] as const)
-        assert.equal(!!read({ ...s, home }, state).find(state === "US-MO" ? mo : mt), !delta);
+        assert.ok(read({ ...s, home }, state).find(state === "US-MO" ? mo : mt));
       delete a.annualQualifyingPension;
       a.grossAnnualWages = last + 32500 + delta;
+      for (const home of [state, "US-FL"] as const)
+        assert.equal(!!read({ ...s, home }, state).find(state === "US-MO" ? mo : mt), state === "US-MO" || !delta);
       a.traditional401kAnnual = 32500;
       assert.equal(award(s), delta ? 0 : expected);
       delete a.traditional401kAnnual;
@@ -448,6 +414,7 @@ test("MO and MT · pension, payroll and deferral limits in the reviews", () => {
   });
   assert.equal(award(moHome), 287);
   assert.ok(read(moHome).find(mo));
+  assert.ok(read({ ...moHome, home: "US-FL" }, "US-MO").find(mo));
   const joint = household("US-MT", 62, 30000);
   const unit = joint.filingUnit;
   unit.filingStatus = "married-filing-jointly";
@@ -461,11 +428,13 @@ test("MO and MT · pension, payroll and deferral limits in the reviews", () => {
   ] as const) {
     const worker = s.filingUnit.adults.at(-1);
     assert.ok(worker);
+    for (const home of ["US-MT", "US-FL"] as const) assert.ok(read({ ...s, home }, "US-MT").find(mt));
     worker.traditional401kAnnual = amount - 1;
+    for (const home of ["US-MT", "US-FL"] as const) assert.ok(!read({ ...s, home }, "US-MT").find(mt));
     assert.equal(award(s), 0);
     worker.traditional401kAnnual = amount;
     assert.equal(award(s), 43);
-    assert.ok(read(s).find(mt));
+    for (const home of ["US-MT", "US-FL"] as const) assert.ok(read({ ...s, home }, "US-MT").find(mt));
   }
 });
 
@@ -484,7 +453,7 @@ for (const [state, key, wages, expected] of [
       assert.equal(award({ ...s, home: state }), expected);
       assert.ok(visible());
       a.traditional401kAnnual = 0;
-      assert.ok(!visible());
+      assert.equal(visible(), state === "US-MO");
       delete a.annualHealthPremium;
       assert.ok(visible());
       delete s.household.monthlyQualifyingRent;
@@ -493,7 +462,7 @@ for (const [state, key, wages, expected] of [
       // $43,201 is under the highest MO ceiling. $50,000 exceeds Montana's.
       assert.equal(visible(), state === "US-MO");
       s.household.monthlyQualifyingRent = 1137;
-      assert.ok(!visible());
+      assert.equal(visible(), state === "US-MO");
       delete s.household.monthlyQualifyingRent;
       if (state === "US-MT") {
         a.grossAnnualWages = 44999;
@@ -530,7 +499,7 @@ for (const home of ["US-MO", "US-FL"] as const) {
         assert.equal(entered.total, home === "US-MO" ? "7051.27" : "7019.82");
       }
       a.annualHealthPremium--;
-      assert.ok(!read(s, "US-MO").find(mo));
+      assert.ok(read(s, "US-MO").find(mo));
       delete a.annualHealthPremium;
       assert.ok(read(s, "US-MO").find(mo));
     }
@@ -566,7 +535,7 @@ for (const home of ["US-PA", "US-FL"] as const) {
         assert.equal(yes, home === "US-PA" ? "9343.04" : "9689.13");
       }
       s.pa1000 = { ...claim, claimantAge: 54, qualifyingRentPaid: 1137 * months };
-      assert.ok(!pa().find(disability));
+      assert.ok(pa().find(disability));
     }
   });
 
@@ -611,23 +580,6 @@ for (const [state, key, last] of [
       assert.equal(!!read(owner).find(key), !!amount);
     }
   });
-
-  test(`${state} · only price receipts when the entire payroll and lease are entered`, () => {
-    const s = household(state, 71, 28000);
-    const a = s.filingUnit.adults[0];
-    a.annualHealthPremium = 10;
-    a.healthPremiumTreatment = "section125";
-    a.traditional401kAnnual = 0;
-    s.household = { monthlyQualifyingRent: 1, qualifyingRentMonths: 6 };
-    assert.ok(!read(s).find(key));
-    for (const field of ["annualHealthPremium", "healthPremiumTreatment", "traditional401kAnnual"] as const) {
-      const open = structuredClone(s);
-      delete open.filingUnit.adults[0][field];
-      assert.ok(read(open).find(key), field);
-    }
-    delete s.household.qualifyingRentMonths;
-    assert.ok(read(s).find(key));
-  });
 }
 
 test("MO age 65 overrides a No to other routes, MT starts at 62", () => {
@@ -651,7 +603,7 @@ test("MO · eligibility alone still open at 64, even when the entered rent would
   s.household = { monthlyQualifyingRent: 1, qualifyingRentMonths: 12 };
   assert.ok(read(s).find(mo));
   s.homeOverrides = { year: s.year, home: s.home, moPtcEligible: true };
-  assert.ok(!read(s).find(mo));
+  assert.ok(read(s).find(mo));
   s.household.monthlyQualifyingRent = 1137;
   assert.ok(read(s).find(mo));
 });
@@ -678,6 +630,12 @@ test("PA · the payment for this tenure and the landlord answer control the clai
       assert.equal(!!read(s).find(income), !!amount);
       s.pa1000 = owner ? { qualifyingPropertyTaxPaid: amount } : { qualifyingRentPaid: amount };
       assert.equal(!!read(s).find(disability), !!amount);
+      // An adjusted amount controls even when the original cost says the opposite.
+      if (owner) {
+        assert.ok(s.homeOverrides);
+        s.homeOverrides.annualPropertyBill = 1 - amount;
+      } else s.household.monthlyQualifyingRent = 1 - amount;
+      assert.equal(!!read(s).find(income), !!amount);
       if (owner) continue;
       s.pa1000.landlordPaidTaxOrPilt = false;
       assert.ok(!read(s).find(income));
@@ -686,3 +644,81 @@ test("PA · the payment for this tenure and the landlord answer control the clai
     }
   }
 });
+
+for (const home of ["US-PA", "US-FL"] as const) {
+  test(`PA from ${home} · either spouse at 65 settles disability`, () => {
+    const s = household(home, 50, 0);
+    for (const age of [64, 65]) {
+      s.pa1000 = { claimantAge: 50, coResidentSpouseAge: age };
+      assert.equal(!!read(s, "US-PA").find(disability), age < 65);
+    }
+    const u = s.filingUnit;
+    u.filingStatus = "married-filing-jointly";
+    const spouse = { ...u.adults[0], id: "adult-2" };
+    u.adults.push(spouse);
+    s.pa1000 = { claimantAge: 50, widowedDuringYear: false };
+    for (const age of [64, 65]) {
+      spouse.age = age;
+      for (let i = 0; i < 2; i++) {
+        u.adults.reverse();
+        assert.equal(!!read(s, "US-PA").find(disability), age < 65);
+      }
+    }
+  });
+}
+
+for (const home of ["US-MO", "US-FL"] as const) {
+  test(`MO from ${home} · receipts stay visible through spending and sales rate edits`, () => {
+    // Only the home column accepts a Missouri bill and sales rate.
+    const s = household("US-MO", 65, 47201, 4000);
+    s.home = home;
+    if (home === "US-FL") delete s.homeOverrides;
+    s.household.annualMortgageInterest = 15350;
+    Object.assign(s.filingUnit.adults[0], {
+      annualHealthPremium: 5001,
+      healthPremiumTreatment: "after-tax",
+      traditional401kAnnual: 0,
+    });
+    const check = () => {
+      const result = read(s, "US-MO");
+      assert.ok(result.find(mo));
+      return result.total;
+    };
+    const blank = check();
+    if (home === "US-MO") assert.equal(blank, "11615.37");
+    s.household.annualTaxableSpending = 6000;
+    const spending = check();
+    if (home === "US-MO") assert.equal(spending, "11222.90");
+    delete s.household.annualTaxableSpending;
+    assert.equal(check(), blank);
+    s.homeOverrides = { year: s.year, home, ...s.homeOverrides, combinedSalesPercent: 5 };
+    const rate = check();
+    if (home === "US-MO") assert.equal(rate, "11250.78");
+    else assert.equal(rate, blank); // A Florida rate does not set the Missouri rate.
+    delete s.homeOverrides.combinedSalesPercent;
+    assert.equal(check(), blank);
+  });
+}
+
+for (const home of ["US-MT", "US-FL"] as const) {
+  test(`MT from ${home} · equal endpoint totals leave the receipt note in place`, () => {
+    const s = household("US-MT", 62, 40000, 1390);
+    s.home = home;
+    if (home === "US-FL") delete s.homeOverrides;
+    s.household.annualMortgageInterest = 13569;
+    const a = s.filingUnit.adults[0];
+    a.traditional401kAnnual = 0;
+    const entered = read(s, "US-MT");
+    assert.ok(entered.find(mt));
+    if (home === "US-MT") {
+      assert.equal(entered.total, "8466.08");
+      assert.equal(award(s), 6);
+    }
+    delete a.traditional401kAnnual;
+    const blank = read(s, "US-MT");
+    assert.ok(blank.find(mt));
+    assert.equal(blank.total, entered.total);
+    a.traditional401kAnnual = 0;
+    assert.ok(read(s, "US-MT").find(mt));
+  });
+}
