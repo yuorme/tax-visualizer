@@ -40,21 +40,52 @@ export function hideTip() {
 }
 const tipTarget = (t: EventTarget | null) =>
   closest(t, ".info") || closest(t, ".stack i, .col .ben, .net-bar, button.code");
+let mouseX = NaN,
+  mouseY = NaN;
+let hoverDeferred: HTMLElement | null = null;
+const mouseMoved = (e: PointerEvent) => e.clientX !== mouseX || e.clientY !== mouseY;
+const noteMouse = (e: PointerEvent) => {
+  if (e.pointerType !== "mouse") return;
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+};
+document.addEventListener("pointerdown", noteMouse, true);
+document.addEventListener("pointerup", noteMouse, true);
+document.addEventListener("pointermove", e => {
+  if (e.pointerType !== "mouse") return;
+  const moved = mouseMoved(e);
+  noteMouse(e);
+  if (moved && hoverDeferred) {
+    const b = tipTarget(e.target);
+    if (b === hoverDeferred) showTip(b);
+    hoverDeferred = null;
+  }
+});
 document.addEventListener("pointerover", e => {
   const b = tipTarget(e.target);
-  if (b && e.pointerType === "mouse") showTip(b);
+  if (!b || e.pointerType !== "mouse") return;
+  // Layout or scroll can slide a trigger under a stationary mouse; wait for the pointer to move before opening it.
+  if (e.isTrusted && !mouseMoved(e)) {
+    hoverDeferred = b;
+    return;
+  }
+  hoverDeferred = null;
+  showTip(b);
 });
 document.addEventListener("pointerout", e => {
   const b = tipTarget(e.target);
-  if (b && e.pointerType === "mouse" && !b.contains(e.relatedTarget instanceof Node ? e.relatedTarget : null))
-    hideTip();
+  if (b && e.pointerType === "mouse" && !b.contains(e.relatedTarget instanceof Node ? e.relatedTarget : null)) {
+    if (hoverDeferred === b) hoverDeferred = null;
+    if (tipFor === b) hideTip();
+  }
 });
 document.addEventListener("focusin", e => {
   const b = closest(e.target, ".info, button.code");
   if (b) showTip(b);
 });
 document.addEventListener("focusout", e => {
-  if (closest(e.target, ".info, button.code")) hideTip();
+  const b = closest(e.target, ".info, button.code");
+  if (b && tipFor === b) hideTip();
 });
 document.addEventListener(
   "click",

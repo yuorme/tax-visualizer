@@ -834,6 +834,7 @@ async function exercise(page) {
   assert.equal(await field("cityEffectivePercentOfGross").inputValue(), cityBasic);
   assert.equal(await field("countyEffectivePercentOfGross").inputValue(), countyBasic);
   assert.equal(draft().homeOverrides, undefined);
+  assert.equal(await page.locator("#tip").isHidden(), true);
   await tipFor("cityEffectivePercentOfGross").focus();
   assert.match(await page.locator("#tip").textContent(), /gross wages.*single worker earning/s);
   assert.ok(
