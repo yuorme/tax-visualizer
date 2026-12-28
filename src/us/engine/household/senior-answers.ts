@@ -96,6 +96,7 @@ export function seniorAnswers(
   result: Result,
   quantities: SharedHouseholdQuantities,
   federal?: FederalData,
+  personalReceipts = false,
 ): AssumedAnswer[] {
   const { inputs: j, jurisdiction: state, incomeTax } = result;
   const u = s.filingUnit;
@@ -251,7 +252,12 @@ export function seniorAnswers(
           : ""),
     );
   }
-  if (!s.seniorResidence && !j.seniorLaunchParcel && !["US-ID", "US-RI", "US-AZ", "US-OR", "US-CA"].includes(state))
+  if (
+    !personalReceipts &&
+    !s.seniorResidence &&
+    !j.seniorLaunchParcel &&
+    !["US-ID", "US-RI", "US-AZ", "US-OR", "US-CA"].includes(state)
+  )
     return answers;
   if (!owner) {
     if (j.mdLaunchRtc && u.mdRtcEligible !== false) {

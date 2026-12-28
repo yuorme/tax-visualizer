@@ -16,6 +16,7 @@ import type { HouseholdJurisdictionResult } from "../household.ts";
 import { smallMaineCareCredit } from "../state/credits/regions/ne/maine-care.ts";
 import { nameBlanks } from "./blank-answers.ts";
 import { dependentQuestions } from "./dependent-answers.ts";
+import { namePaAnswers, personalReceipts } from "./property-answers.ts";
 import { type AssumedAnswer, disclosure, dollars, seniorAnswers } from "./senior-answers.ts";
 import { resolveSeniorProperty, seniorHouseholdProgram } from "./senior-property.ts";
 import { answerVisitorGaps, njCareAllocation, type VisitorScenario, visitorColumn } from "./visitor-answers.ts";
@@ -354,7 +355,8 @@ export function withUsualAnswers(
       relief.reliefChoice = choice;
       relief.note = `On the bill only assumed. Select ${choice} under Home for the same bill before separate payments.`;
     }
-    const claims = seniorAnswers(scenario, data, result, visitorQuantities, federal);
+    const receipts = result.tax.status === "complete" && personalReceipts(submitted, data, answers);
+    const claims = seniorAnswers(scenario, data, result, visitorQuantities, federal, receipts);
     if (
       (usedHome ||
         parcel ||
@@ -399,6 +401,7 @@ export function withUsualAnswers(
       answers.push(a);
     }
     nameBlanks(submitted, scenario, data, visitorQuantities, priced, answers);
+    if (data.jurisdiction === "US-PA") namePaAnswers(submitted, data, priced, answers);
   }
   if (!answers.length) return result;
   const line = result.tax.lines.find(l => l.id === "state-income");
