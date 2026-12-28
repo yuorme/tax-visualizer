@@ -7,7 +7,7 @@ import type { UsScenario } from "../../contracts/household.ts";
 import type { Evidence, Jurisdiction, ResolvedInput } from "../../contracts/values.ts";
 import { familyLimits } from "../../engine/household/blank-answers.ts";
 import { taxTypes, usd, whole, whyNone } from "../regions/chart.ts";
-import { assumedAnswer, labelOf, localOverride, needOf, plain } from "../topics/cards.ts";
+import { assumedAnswer, labelOf, localOverride, needOf, njRecoveryTip, plain } from "../topics/cards.ts";
 import type { HalfBenefits } from "../topics/editor.ts";
 import type { TopicEstimate } from "../topics/estimate.ts";
 import { evidenceText } from "../topics/evidence.ts";
@@ -181,6 +181,7 @@ interface Assumed {
   value: string;
   /** More about it, under its line. */
   note?: string;
+  tip?: string;
   /** Why it has no box: it needs its state as home or the property tax bill first, or nothing on this page asks it. */
   where?: "home" | "bill" | "payments" | "nowhere";
   disability?: { person: 1 | 2; text: string };
@@ -318,8 +319,8 @@ function stateAnswers(
         id,
         where: names.has(id) ? undefined : "payments",
         label: "Schedule 1 line 8z",
-        value: `${value} of last year’s payment is taxed`,
-        note: "Change this if you itemized last year and deducting the property tax reduced your federal tax.",
+        value: `${value} of your NJ property tax relief is assumed taxable.`,
+        tip: njRecoveryTip,
       });
     } else answers.push({ id, label, value, where: where ?? (names.has(id) ? undefined : "bill") });
   }
@@ -392,16 +393,28 @@ export function showAssumed(
   function group(parent: HTMLElement, answers: Assumed[]) {
     if (!answers.length) return;
     const rows = element("ul");
-    for (const { id, label, value, note, where } of answers) {
+    for (const { id, label, value, note, tip, where } of answers) {
       const row = element("li");
-      const line = onPage(id) ? link("", () => go(id)) : element("div");
+      const target = where === "payments" ? "us-topic-njPropertyPayments" : id;
+      const line = onPage(target) ? link("", () => go(target)) : element("div");
       if (id) line.dataset.control = id;
-      if (onPage(id)) nameChange(line, label, value);
-      line.append(element("span", label), " ", element("b", value));
-      row.append(line);
+      if (onPage(target)) nameChange(line, label, value);
+      if (tip) {
+        line.textContent = `${label} · ${value}`;
+        if (where === "payments")
+          line.setAttribute("aria-label", `${line.textContent} Enter prior New Jersey property payments first`);
+        const info = element("button", "i", "info");
+        info.type = "button";
+        info.setAttribute("aria-label", `About ${label}`);
+        info.dataset.tip = tip;
+        const pair = element("div");
+        pair.append(line, info);
+        row.append(pair);
+      } else {
+        line.append(element("span", label), " ", element("b", value));
+        row.append(line);
+      }
       if (note) row.append(element("small", note));
-      if (where === "payments")
-        row.append(link("Enter prior New Jersey property payments first", () => go("us-topic-njPropertyPayments")));
       rows.append(row);
     }
     parent.append(rows);
@@ -462,14 +475,16 @@ export function showAssumed(
         const override = localOverride(key, state) && rate.status === "inapplicable";
         if (amount === undefined || (!amount && !override)) continue;
         const value = id === "sales" && rate.status === "available" ? `${quantity.format(rate.value)}%` : usd(amount);
+        const charge =
+          (column.inputs.miCityTax && id === "city-income") || (column.inputs.inCountyTax && id === "county-income")
+            ? value
+            : cents.format(amount);
         const control = `us-topic-${key}`;
         if (state !== scenario.home) answers.push({ id: "", label, value, where: "home" });
         else if (names.has(control) && scenario.homeOverrides?.[key] === undefined)
           homeRates.push([
             control,
-            override
-              ? `${label} estimated at ${cents.format(amount)} · Override (% of gross pay)`
-              : `${label} ${value}`,
+            override ? `${label} estimated at ${charge} · Override (% of gross pay)` : `${label} ${value}`,
           ]);
       }
     }
