@@ -6,7 +6,13 @@ import type { JurisdictionInputs, SharedHouseholdQuantities } from "../../contra
 import type { JurisdictionData } from "../../data/schema.ts";
 import type { OwnerScenario } from "../../data/senior-residences.ts";
 import { assumptionInput } from "../defaults/resolve.ts";
-import { annualCarePeople, careEarnings, careResidence, deemedCareAdults } from "../federal/care.ts";
+import {
+  annualCarePeople,
+  assumedCareBirthday,
+  careEarnings,
+  careResidence,
+  deemedCareAdults,
+} from "../federal/care.ts";
 import { number } from "../federal/parameters.ts";
 import { benefitStatements } from "../federal/seniors.ts";
 import type { HouseholdJurisdictionResult } from "../household.ts";
@@ -161,7 +167,7 @@ function visitorCare(
         if (care?.persons.some(p => p.personId === person.personId)) continue;
         const i = unit.dependents.findIndex(d => d.id === person.personId);
         const child = unit.dependents[i];
-        if (child?.januaryFirstBirthday === undefined && child?.age)
+        if (child?.januaryFirstBirthday === undefined && child?.age && !assumedCareBirthday(unit, child.id))
           answers.push(unavailable(`Oregon child ${i + 1} January 1 age`, String(child.age - 1)));
       }
       if (care)
@@ -171,7 +177,12 @@ function visitorCare(
             if (p.orAgeOnJanuary1 !== undefined) return p;
             const member = [...unit.dependents, ...unit.adults].find(m => m.id === p.personId);
             const age = Math.max(0, (member?.age ?? p.ageAtCare) - Number(!member?.januaryFirstBirthday));
-            answers.push(unavailable(`Oregon care recipient ${i + 1} January 1 age`, String(age)));
+            if (
+              age < p.ageAtCare &&
+              member?.januaryFirstBirthday === undefined &&
+              !assumedCareBirthday(unit, p.personId)
+            )
+              answers.push(unavailable(`Oregon care recipient ${i + 1} January 1 age`, String(age)));
             return { ...p, orAgeOnJanuary1: age };
           }),
         };

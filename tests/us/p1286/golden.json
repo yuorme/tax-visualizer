@@ -1,0 +1,5 @@
+{
+  "one": { "credit": 990, "texas": 8743.3, "oregonNo": 14265.66 },
+  "two": { "credit": 1170, "texas": 8563.3 },
+  "excluded": { "january": -11498.28, "later": -13598.28 }
+}
