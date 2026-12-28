@@ -546,6 +546,8 @@ export function fieldsFor(
     for (const answer of assumed) {
       const field = fields.find(f => f.id === answer.control);
       if (!field || answer.control === "relief") continue;
+      // A county entry replaces the Montgomery grant. Keep the levy estimate and its own help here.
+      if (answer.control === "countyEffectivePercentOfGross") continue;
       if (field.entered) {
         // Entering gross rent still leaves Maine's utility deduction estimated.
         if (answer.control === "monthlyQualifyingRent" && answer.label === "Monthly gross rent (USD)")
