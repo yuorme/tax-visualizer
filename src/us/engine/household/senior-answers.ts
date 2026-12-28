@@ -9,7 +9,7 @@ import type { SharedHouseholdQuantities } from "../../contracts/stages.ts";
 import type { Jurisdiction } from "../../contracts/values.ts";
 import type { FederalData, JurisdictionData } from "../../data/schema.ts";
 import { seniorResidenceExample } from "../../data/senior-residences.ts";
-import { amount, covered, number } from "../federal/parameters.ts";
+import { amount, covered, type Fields, number } from "../federal/parameters.ts";
 import { calculateWageBases } from "../federal/wages.ts";
 import type { HouseholdJurisdictionResult } from "../household.ts";
 import { netBenefits } from "../state/base/regions/ne/retirement.ts";
@@ -43,6 +43,12 @@ export function disclosure(control: string, label: string, effective: string, to
 
 type Result = Omit<HouseholdJurisdictionResult, "healthCost">;
 type Adult = FilingUnit["adults"][number];
+export type ReceiptTrial = (
+  last: number,
+  params: Fields,
+  adults: Adult[],
+  workers: SharedHouseholdQuantities["workers"],
+) => boolean;
 export const pensionTypes: Partial<Record<Jurisdiction, keyof Adult>> = {
   "US-AL": "alPension",
   "US-AR": "arPension",
@@ -96,7 +102,7 @@ export function seniorAnswers(
   result: Result,
   quantities: SharedHouseholdQuantities,
   federal?: FederalData,
-  tryReceipts?: (last: number) => boolean,
+  tryReceipts?: ReceiptTrial,
 ): AssumedAnswer[] {
   const { inputs: j, jurisdiction: state, incomeTax } = result;
   const u = s.filingUnit;
@@ -274,26 +280,7 @@ export function seniorAnswers(
   function showReceipts() {
     const mo = state === "US-MO";
     const p = params(mo ? "mo-property-relief-deferred" : "mt-elderly-homeowner-renter-credit");
-    if (!p || !federal) return !!example;
-    // Count wages only. Payroll caps each blank request at the earner's maximum.
-    const floor = adults.map(() => Infinity);
-    for (const treatment of ["section125", "after-tax"] as const) {
-      const workers = adults.map(a => ({
-        ...a,
-        annualHealthPremium: a.annualHealthPremium ?? a.grossAnnualWages,
-        healthPremiumTreatment: a.healthPremiumTreatment ?? treatment,
-        traditional401kAnnual: a.traditional401kAnnual ?? a.grossAnnualWages,
-      }));
-      const wages = calculateWageBases({ ...s, filingUnit: { ...u, adults: workers } }, federal);
-      if (wages.status !== "complete") return !!example;
-      wages.value.forEach((w, i) => {
-        // Missouri can also subtract after-tax premiums on Form 5695.
-        const premium = mo && w.healthPremiumTreatment === "after-tax" ? amount(w.healthPremium, "healthPremium") : 0;
-        floor[i] = Math.min(floor[i], w.federalIncomeWages - Math.round(premium));
-      });
-      if (!mo) break;
-    }
-    const income = Math.round(decimalSum(...floor));
+    if (!p || !federal) return true;
     const usd = (key: string) => number(p, key, "USD/year");
     const limit = covered(() =>
       mo
@@ -305,8 +292,28 @@ export function seniorAnswers(
           )
         : usd("gross-household-income-limit-exclusive") - 1,
     );
-    if (limit.status !== "complete") return !!example;
-    return income <= limit.value && (example || tryReceipts?.(limit.value));
+    if (limit.status !== "complete") return true;
+    // Count wages only. Payroll caps each blank request at the earner's maximum.
+    const floor = adults.map(() => Infinity);
+    for (const treatment of ["section125", "after-tax"] as const) {
+      const workers = adults.map(a => ({
+        ...a,
+        annualHealthPremium: a.annualHealthPremium ?? a.grossAnnualWages,
+        healthPremiumTreatment: a.healthPremiumTreatment ?? treatment,
+        traditional401kAnnual: a.traditional401kAnnual ?? a.grossAnnualWages,
+      }));
+      const wages = calculateWageBases({ ...s, filingUnit: { ...u, adults: workers } }, federal);
+      if (wages.status !== "complete") return true;
+      wages.value.forEach((w, i) => {
+        // Missouri can also subtract after-tax premiums on Form 5695.
+        const premium = mo && w.healthPremiumTreatment === "after-tax" ? amount(w.healthPremium, "healthPremium") : 0;
+        floor[i] = Math.min(floor[i], w.federalIncomeWages - Math.round(premium));
+      });
+      if (Math.round(decimalSum(...floor)) <= limit.value && (example || tryReceipts?.(limit.value, p, workers, wages)))
+        return true;
+      if (!mo || !adults.some(a => !a.healthPremiumTreatment && a.annualHealthPremium !== 0)) break;
+    }
+    return false;
   }
   switch (state) {
     case "US-ID": {

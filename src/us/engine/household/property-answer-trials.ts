@@ -1,29 +1,32 @@
-import type { UsScenario } from "../../contracts/household.ts";
-import type { JurisdictionInputs, SharedHouseholdQuantities } from "../../contracts/stages.ts";
+import { propertyBill, type UsScenario } from "../../contracts/household.ts";
+import type { SharedHouseholdQuantities } from "../../contracts/stages.ts";
 import type { FederalData, JurisdictionData } from "../../data/schema.ts";
+import { assumptionInput } from "../defaults/resolve.ts";
 import { covered, number, rows } from "../federal/parameters.ts";
 import type { HouseholdJurisdictionResult } from "../household.ts";
 import { pennsylvaniaCredits } from "../state/credits/regions/ne/pennsylvania.ts";
 import { calculateStateSchedule } from "../state/schedules/index.ts";
 import { decimalProduct } from "../wage-arithmetic.ts";
-import { type AssumedAnswer, disclosure } from "./senior-answers.ts";
+import { type AssumedAnswer, disclosure, dollars, type ReceiptTrial } from "./senior-answers.ts";
 import { type VisitorScenario, visitor } from "./visitor-answers.ts";
 
 type Result = Omit<HouseholdJurisdictionResult, "healthCost">;
 type Claim = NonNullable<UsScenario["pa1000"]>;
-const choices = (answer?: boolean) => (answer === undefined ? [true, false] : [answer]);
 
-// Compare only answers to one question on the same eligibility route.
-function changes<T>(values: T[], price: (value: T) => number | undefined) {
-  let first: number | undefined;
-  for (const value of new Set(values)) {
-    const amount = price(value);
-    if (amount === undefined) continue;
-    const cents = Math.round(amount * 100);
-    first ??= cents;
-    if (cents !== first) return true;
-  }
-  return false;
+// A typical bill or rent is not an upper bound. With fixed rent, a blank
+// month count already gives the full year. Zero months fixes the cost at zero.
+function enteredCost(s: UsScenario, result: Result) {
+  if (s.tenure === "owner") return propertyBill(s, result.jurisdiction);
+  if (s.household.qualifyingRentMonths === 0 || s.household.monthlyQualifyingRent === 0) return 0;
+  const rent = result.inputs.annualQualifyingRent;
+  if (s.household.monthlyQualifyingRent !== undefined && rent.status === "available") return rent.value;
+}
+
+// Only suppress a disclosure when both trial answers settle the same amount.
+function changes<T>(a: T, b: T, price: (answer: T) => number | undefined) {
+  const low = price(a);
+  const high = price(b);
+  return low === undefined || high === undefined || Math.round(low * 100) !== Math.round(high * 100);
 }
 
 // Re-elect the full return. In particular, a Montana refund can change the
@@ -34,42 +37,80 @@ export function receiptTrials(
   result: Result,
   answers: AssumedAnswer[],
   price: (s: VisitorScenario) => Result,
-) {
+): ReceiptTrial | undefined {
   const defaults = scenario[visitor];
   const state = result.jurisdiction;
   if (!defaults || result.tax.status !== "complete" || scenario.seniorResidence || result.inputs.seniorLaunchParcel)
     return;
   if (answers.some(a => a.label === "Montana refundable credit receipts")) return;
-  const bill = scenario.tenure === "owner" ? result.inputs.annualOwnerTax : result.inputs.annualQualifyingRent;
-  if (bill.status !== "available" || !bill.value) return;
-  const total = (inputs: Partial<JurisdictionInputs>) => {
-    const variant = { ...scenario, [visitor]: { ...defaults, inputs: { ...defaults.inputs, ...inputs } } };
-    const { tax } = price(variant);
-    return tax.status === "complete" ? tax.netYearlyTax : undefined;
-  };
-  return (last: number) => {
-    if (state === "US-MT")
-      return changes([0, last + 1, bill.value, last], mtRefundsReceived => total({ mtRefundsReceived }));
-    const entered = submitted.home === state ? submitted.homeOverrides?.moPtcEligible : undefined;
-    // MO-PTS accepts a total, not additional receipts. Start from the
-    // selected MO-1040 AGI and restore the amounts excluded on MO-A and
-    // the nontaxable share of benefits before adding a trial amount.
-    if (result.incomeTax.status !== "complete") return false;
-    const base = result.incomeTax.value.stateReturn.bases[0];
-    let known = base.returnLines.combinedAdjustedGrossIncome ?? base.adjustedGrossIncome;
-    let benefits = 0;
-    for (const a of scenario.filingUnit.adults) {
-      const pension = result.inputs.moPensions?.[a.id];
-      known += (pension?.military ?? 0) + (pension?.railroad ?? 0) + (a.railroadEquivalentBenefits?.taxable ?? 0);
-      for (const b of [a.socialSecurityBenefits, a.railroadEquivalentBenefits])
-        if (b) benefits += b.nontaxable ?? b.gross - b.taxable;
+  const cost = enteredCost(submitted, result);
+  if (cost === 0) return;
+  const owner = submitted.tenure === "owner";
+  const eligible = submitted.home === state ? submitted.homeOverrides?.moPtcEligible : undefined;
+  return (last, params, adults, workers) => {
+    // A gap elsewhere on a trial return cannot reopen a failed age or residence test.
+    const possible = covered(() => {
+      if (state === "US-MO")
+        return eligible !== false || adults.some(a => a.age >= number(params, "senior-age", "years"));
+      const months = submitted.household.qualifyingRentMonths;
+      return (
+        adults.some(a => a.age >= number(params, "minimum-age", "years")) &&
+        (owner || months === undefined || months >= number(params, "minimum-housing-months", "months"))
+      );
+    });
+    if (possible.status === "complete" && !possible.value) return false;
+    const inputs = { ...defaults.inputs };
+    const quantities = { ...defaults.quantities, workers };
+    if (cost === undefined) {
+      // A tax equivalent as large as the income ceiling covers even the
+      // smallest positive 2EC multiplier and the largest MO-PTS column.
+      const full = last + 1;
+      if (owner) {
+        inputs.annualOwnerTax = assumptionInput(full, "USD/year", scenario, "Trial final bill");
+        inputs.propertyReliefAlreadyIncluded = true;
+      } else {
+        const rent = covered(() => Math.ceil(full / number(params, "rent-equivalent-fraction", "fraction")));
+        if (rent.status !== "complete") return true;
+        inputs.annualQualifyingRent = assumptionInput(rent.value, "USD/year", scenario, "Trial qualifying rent");
+        quantities.rentBasis = "actual-qualifying-rent";
+      }
     }
-    known += Math.max(0, benefits);
-    return choices(entered).some(moPtcEligible =>
-      changes([undefined, Math.max(known, last + 1), known + bill.value, known + last], moPtcHouseholdIncome =>
-        total({ moPtcEligible, moPtcHouseholdIncome }),
-      ),
-    );
+    // Benefit defaults were filled before pricing the columns. MO-PTS uses
+    // net benefits, so a blank split can still report repayments. Montana
+    // always counts gross benefits, regardless of the split.
+    if (state === "US-MO") {
+      adults = adults.map((a, i) => {
+        if (!a.socialSecurityBenefits) return a;
+        const b = { ...a.socialSecurityBenefits };
+        if (answers.some(x => x.control === `socialSecurityTaxable-${i + 1}`)) b.taxable = 0;
+        if (answers.some(x => x.control === `socialSecurityNontaxable-${i + 1}`)) {
+          if (b.taxable) delete b.nontaxable;
+          else b.nontaxable = 0;
+        }
+        return { ...a, socialSecurityBenefits: b };
+      });
+      inputs.moPtcAwardBound = "high";
+    }
+    const filingUnit = { ...scenario.filingUnit, adults };
+    let deductionMayOffset = false;
+    const moved = changes(false, true, high => {
+      // Missouri reads total household income. Leave the low end to MO-PTS
+      // so each election restores its own excluded pension and benefit amounts.
+      const receipt =
+        state === "US-MT"
+          ? { mtRefundsReceived: high ? last + 1 : 0 }
+          : { moPtcEligible: eligible ?? true, moPtcHouseholdIncome: high ? last + 1 : undefined };
+      const trial = { ...defaults, quantities, inputs: { ...inputs, ...receipt } };
+      const { tax, incomeTax } = price({ ...scenario, filingUnit, [visitor]: trial });
+      // An itemizer can lose a deduction when 2EC is positive. Even
+      // coincident endpoint totals don't rule out a smaller positive award.
+      if (!high && owner && state === "US-MT" && incomeTax.status === "complete")
+        deductionMayOffset = incomeTax.value.stateTaxes.some(
+          t => t.returnLines["credit:mt-elderly-homeowner-renter-credit:applied"] > 0,
+        );
+      return tax.status === "complete" ? tax.netYearlyTax : undefined;
+    });
+    return moved || deductionMayOffset;
   };
 }
 
@@ -92,21 +133,33 @@ export function namePaAnswers(
     return;
   const owner = scenario.tenure === "owner";
   const claim = submitted.pa1000 ?? (submitted.home === "US-PA" ? submitted.homeOverrides?.pa1000 : undefined) ?? {};
-  const missing = (key: "supplementalCityResident" | "householdIncomeLine13") =>
-    claim[key] === undefined && !answers.some(a => a.control === key);
+  const { stateReturn, elections, federal, stateTaxes } = result.incomeTax.value;
+  const id = "pa-property-tax-rent-rebate";
+  const actual = stateTaxes[0].refundableCredits.find(c => c.programId === id);
+  // A narrow unresolved range can settle at its lower end without ever
+  // requesting a line 13 default. Read that decision from the winning return.
+  const lower = actual?.assumption && !result.inputs.visitorDefaults?.has("pa1000.householdIncomeLine13");
+  const incomeNote = disclosure(
+    "householdIncomeLine13",
+    "PA-1000 household income, line 13 (USD)",
+    lower
+      ? `Lower rebate of ${dollars(actual.amount)} with income unconfirmed`
+      : "Wages, pensions and half of net benefits",
+    "Home",
+  );
+  const existing = answers.findIndex(a => a.control === incomeNote.control);
+  if (existing >= 0 && lower) answers[existing] = incomeNote;
+  const missing = (key: keyof Claim) => claim[key] === undefined && !answers.some(a => a.control === key);
   let city = owner && missing("supplementalCityResident");
   let income = missing("householdIncomeLine13");
-  if (!city && !income) return;
+  let disability = missing("permanentlyDisabledUnableToWork");
+  if (!city && !income && !disability) return;
   const field = owner ? "qualifyingPropertyTaxPaid" : "qualifyingRentPaid";
-  const bill = owner ? result.inputs.annualOwnerTax : result.inputs.annualQualifyingRent;
-  const full = bill.status === "available" ? bill.value : 0;
-  const paid = claim[field] ?? full;
   const housing = data.housingCredits;
-  const rule = housing.status === "available" && housing.programs.find(p => p.id === "pa-property-tax-rent-rebate");
+  const rule = housing.status === "available" && housing.programs.find(p => p.id === id);
   if (!rule) return;
   const rebate = pennsylvaniaCredits[rule.program];
   if (!rebate || !("calculate" in rebate)) return;
-  const { stateReturn, elections, federal } = result.incomeTax.value;
   const input = {
     data,
     filingUnit: scenario.filingUnit,
@@ -135,49 +188,61 @@ export function namePaAnswers(
   }));
   if (limits.status !== "complete") return;
   const { last, supplement, burden } = limits.value;
-  // Try the widest non-burden payment as well as the full bill. A large
-  // bill can earn the supplement at both addresses and mask a smaller claim.
+  const paid = claim[field] ?? enteredCost(submitted, result) ?? last;
+  // At the city income cap the base is smallest and the non-burden
+  // interval widest. A blank line 14 can use just part of a large bill.
   const line13 = claim.householdIncomeLine13 ?? supplement;
   const boundary = Math.floor(decimalProduct(line13, burden)) / 100;
-  const payments = claim[field] === undefined ? new Set([Math.min(paid, boundary), paid, 0]) : [paid];
-  const condition = owner ? "supplementalCityResident" : "landlordPaidTaxOrPilt";
+  const cityPayment = claim.qualifyingPropertyTaxPaid ?? Math.min(paid, boundary);
   const ages =
     claim.claimantAge === undefined && claim.coResidentSpouseAge === undefined
       ? new Set(scenario.filingUnit.adults.map(a => a.age))
       : [claim.claimantAge];
-  for (const claimantAge of ages)
-    for (const permanentlyDisabledUnableToWork of choices(claim.permanentlyDisabledUnableToWork))
-      for (const widowedDuringYear of choices(claim.widowedDuringYear)) {
-        const route = { ...claim, claimantAge, permanentlyDisabledUnableToWork, widowedDuringYear };
-        if (city) {
-          for (const qualifyingPropertyTaxPaid of payments) {
-            const base = { ...route, householdIncomeLine13: line13, qualifyingPropertyTaxPaid };
-            if (changes([false, true], supplementalCityResident => award({ ...base, supplementalCityResident }))) {
-              answers.push(disclosure("supplementalCityResident", "PA supplemental rebate city", "No", "Home"));
-              city = false;
-              break;
-            }
-          }
-        }
-        if (income) {
-          for (const value of choices(claim[condition])) {
-            const base = { ...route, [field]: paid, [condition]: value };
-            if (
-              changes([0, last + 1, full, last], householdIncomeLine13 => award({ ...base, householdIncomeLine13 }))
-            ) {
-              answers.push(
-                disclosure(
-                  "householdIncomeLine13",
-                  "PA-1000 household income, line 13 (USD)",
-                  "Wages, pensions and half of net benefits",
-                  "Home",
-                ),
-              );
-              income = false;
-              break;
-            }
-          }
-        }
-        if (!income && !city) return;
-      }
+  for (const claimantAge of ages) {
+    const route = {
+      ...claim,
+      claimantAge,
+      [field]: paid,
+      householdIncomeLine13: claim.householdIncomeLine13 ?? 0,
+      supplementalCityResident: claim.supplementalCityResident ?? true,
+      landlordPaidTaxOrPilt: claim.landlordPaidTaxOrPilt ?? true,
+      permanentlyDisabledUnableToWork: claim.permanentlyDisabledUnableToWork ?? true,
+      widowedDuringYear: claim.widowedDuringYear ?? true,
+    };
+    if (
+      city &&
+      changes(false, true, supplementalCityResident =>
+        award({
+          ...route,
+          householdIncomeLine13: line13,
+          qualifyingPropertyTaxPaid: cityPayment,
+          supplementalCityResident,
+        }),
+      )
+    ) {
+      answers.push(disclosure("supplementalCityResident", "PA supplemental rebate city", "No", "Home"));
+      city = false;
+    }
+    if (income && changes(0, last + 1, householdIncomeLine13 => award({ ...route, householdIncomeLine13 }))) {
+      answers.push(incomeNote);
+      income = false;
+    }
+    // An independent widow claim can mask disability. If confirmed,
+    // disability can still remove Schedule B proration of an unadjusted bill.
+    const disabilityMoves = (facts: Claim) =>
+      changes(false, true, permanentlyDisabledUnableToWork =>
+        award({ ...facts, widowedDuringYear: claim.widowedDuringYear ?? false, permanentlyDisabledUnableToWork }),
+      );
+    if (
+      disability &&
+      (disabilityMoves(route) ||
+        (claim.widowedDuringYear &&
+          claim[field] === undefined &&
+          paid > 0 &&
+          disabilityMoves({ ...route, [field]: undefined, widowedDays: claim.widowedDays ?? 1 })))
+    ) {
+      answers.push(disclosure("permanentlyDisabledUnableToWork", "PA-1000 qualifying disability", "No", "Home"));
+      disability = false;
+    }
+  }
 }

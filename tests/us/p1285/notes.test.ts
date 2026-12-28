@@ -12,6 +12,7 @@ import { wageComparison } from "../../../src/us/ui/wages/estimate.ts";
 const year = productionYear(2026);
 const income = "householdIncomeLine13";
 const city = "supplementalCityResident";
+const disability = "permanentlyDisabledUnableToWork";
 const mo = "Missouri property credit income adjustments";
 const mt = "Montana Schedule 2EC refund history";
 type State = UsScenario["home"];
@@ -36,7 +37,9 @@ function read(s: UsScenario, state: State = s.home) {
   assert.equal(r.status, "available");
   assert.equal(r.tax.status, "complete");
   const find = (key: string) => {
-    const matches = r.assumedAnswers.filter(a => (a.control || a.label) === key);
+    const matches = r.assumedAnswers.filter(
+      a => (a.control || a.label) === key || (key === mt && a.label === "Montana refundable credit receipts"),
+    );
     assert.ok(matches.length <= 1, key);
     return matches[0];
   };
@@ -45,6 +48,69 @@ function read(s: UsScenario, state: State = s.home) {
 
 for (const home of ["US-PA", "US-FL"] as const) {
   const here = home === "US-PA";
+  test(`PA from ${home} · a small estimated bill leaves both the bill and line 14 open`, () => {
+    const s = household(home, 40, 0, 1000);
+    delete s.homeOverrides;
+    delete s.paComparisonPropertyBill;
+    s.household.homeValue = 25000;
+    const claim = { permanentlyDisabledUnableToWork: true, widowedDuringYear: false, householdIncomeLine13: 30000 };
+    s.pa1000 = claim;
+    assert.equal(read(s, "US-PA").find(city)?.effective, "No");
+    for (const payment of [0, 1000]) {
+      const paid = { ...s, pa1000: { ...claim, qualifyingPropertyTaxPaid: payment } };
+      const bill = household(home, 40, 0, payment);
+      bill.household = s.household;
+      bill.pa1000 = claim;
+      for (const variant of [paid, bill]) {
+        assert.equal(!!read(variant, "US-PA").find(city), payment > 0);
+        if (!payment) continue;
+        const total = (supplementalCityResident: boolean) =>
+          read({ ...variant, pa1000: { ...variant.pa1000, supplementalCityResident } }, "US-PA").total;
+        assert.equal(Math.round((Number(total(false)) - Number(total(true))) * 100), 19000);
+        if (variant === bill) {
+          assert.equal(total(false), here ? "1263.31" : "1410.99");
+          assert.equal(total(true), here ? "1073.31" : "1220.99");
+        }
+      }
+    }
+  });
+  test(`PA from ${home} · disability can matter after entering line 13`, () => {
+    const s = household(home, 40, 52000, 3000);
+    s.pa1000 = { widowedDuringYear: false, supplementalCityResident: false };
+    const pa = () => read(s, "US-PA");
+    const note = pa().find(disability);
+    assert.ok(note);
+    assert.equal(note.effective, "No");
+    assert.equal(assumedAnswer(note, "US-PA", false, home).where, undefined);
+    assert.equal(pa().total, here ? "14446.09" : "14651.89");
+    s.pa1000.householdIncomeLine13 = 50081;
+    assert.ok(!pa().find(disability));
+    s.pa1000.householdIncomeLine13 = 30000;
+    s.pa1000.permanentlyDisabledUnableToWork = false;
+    assert.ok(!pa().find(disability));
+    assert.equal(pa().total, here ? "14446.09" : "14651.89");
+    s.pa1000.permanentlyDisabledUnableToWork = true;
+    assert.ok(!pa().find(disability));
+    assert.equal(pa().total, here ? "14066.09" : "14271.89");
+  });
+  test(`PA from ${home} · line 13 describes the lower rebate for unresolved $15 claims`, () => {
+    for (const owner of [true, false]) {
+      const s = household(home, 40, 20000, owner ? 3000 : undefined);
+      s.pa1000 = {
+        permanentlyDisabledUnableToWork: true,
+        widowedDuringYear: false,
+        supplementalCityResident: false,
+        ...(owner ? { qualifyingPropertyTaxPaid: 15 } : { qualifyingRentPaid: 75, landlordPaidTaxOrPilt: true }),
+      };
+      const blank = read(s, "US-PA");
+      const note = blank.find(income);
+      assert.ok(note);
+      assert.match(assumedAnswer(note, "US-PA", false, home).value, /lower rebate.*\$0/i);
+      assert.equal(Math.round(Number(blank.total) * 100), (here ? 667048 : 684141) - (owner ? 0 : 300000));
+      s.pa1000.householdIncomeLine13 = 20000;
+      assert.equal(Number(blank.total) - Number(read(s, "US-PA").total), 15);
+    }
+  });
   test(`PA from ${home} · line 13 entry and removal after a widow or disability claim`, () => {
     const s = household(home, 60, 0, 3000);
     s.filingUnit.adults[0].annualQualifyingPension = 52000;
@@ -168,7 +234,7 @@ for (const [state, key, wages, expected] of [
     s.household.homeValue = 25000;
     assert.equal(award(s), expected);
     const result = read(s);
-    const note = result.find(key) ?? (state === "US-MT" && result.find("Montana refundable credit receipts"));
+    const note = result.find(key);
     assert.ok(note);
     assert.equal(assumedAnswer(note, state, false, state).where, "nowhere");
     assert.ok(s.homeOverrides);
@@ -258,6 +324,50 @@ test("PA · the claimant in a mixed-age joint claim can be either spouse", () =>
   }
 });
 
+test("PA · disability can remove Schedule B proration until an adjusted payment is entered", () => {
+  const s = household("US-PA", 54, 52000, 3000);
+  s.filingUnit.filingStatus = "married-filing-jointly";
+  s.filingUnit.adults.push({ ...s.filingUnit.adults[0], id: "adult-2", age: 52, grossAnnualWages: 0 });
+  s.pa1000 = { widowedDuringYear: true, widowedDays: 36, supplementalCityResident: false };
+  assert.ok(read(s).find(disability));
+  s.pa1000.qualifyingPropertyTaxPaid = 3000;
+  assert.ok(!read(s).find(disability));
+  delete s.pa1000.qualifyingPropertyTaxPaid;
+  s.pa1000.householdIncomeLine13 = 30000;
+  // 36/365 rounds to 10%. The $300 prorated payment caps the $380 rebate.
+  s.pa1000.permanentlyDisabledUnableToWork = false;
+  const prorated = read(s).total;
+  s.pa1000.permanentlyDisabledUnableToWork = true;
+  assert.equal(Number(prorated) - Number(read(s).total), 80);
+});
+
+test("MO reads the benefit split while Montana reads gross receipts", () => {
+  const s = household("US-MO", 71, 38000);
+  const a = s.filingUnit.adults[0];
+  a.traditional401kAnnual = 0;
+  a.unfiledSocialSecurity = { gross: 9000 };
+  assert.ok(read(s).find(mo));
+  assert.ok(!read(s, "US-MT").find(mt));
+  a.unfiledSocialSecurity.nontaxable = 9000;
+  assert.ok(!read(s).find(mo));
+  delete a.unfiledSocialSecurity;
+  a.socialSecurityBenefits = { gross: 9000, taxable: 0, nontaxable: 0 };
+  assert.ok(read(s).find(mo));
+  assert.ok(!read(s, "US-MT").find(mt));
+});
+
+test("MO · a low estimate leaves the owner bill open but an entered zero settles it", () => {
+  const s = household("US-MO", 40, 38000, 0);
+  const a = s.filingUnit.adults[0];
+  a.traditional401kAnnual = 0;
+  s.household.homeValue = 25000;
+  assert.ok(!read(s).find(mo));
+  delete s.homeOverrides;
+  assert.ok(read(s).find(mo));
+  s.homeOverrides = { year: s.year, home: s.home, moPtcEligible: false };
+  assert.ok(!read(s).find(mo));
+});
+
 test("MO and MT · filed $50,000 additional receipts remove both owner awards", () => {
   const credits = createStateCreditCalculator({ federalData: year.federal });
   for (const [home, wages, id, expected] of [
@@ -343,6 +453,39 @@ test("MO and MT · pension, payroll and deferral limits in the reviews", () => {
     assert.equal(award(s), 0);
     worker.traditional401kAnnual = amount;
     assert.equal(award(s), 43);
-    assert.ok(read(s).find(mt) ?? read(s).find("Montana refundable credit receipts"));
+    assert.ok(read(s).find(mt));
   }
 });
+
+for (const [state, key, wages, expected] of [
+  ["US-MO", mo, 43201, 287],
+  ["US-MT", mt, 50000, 43],
+] as const) {
+  for (const home of [state, "US-FL"] as const)
+    test(`${state} from ${home} · deferral, premium and housing blanks can combine`, () => {
+      const s = household(home, 71, wages);
+      const a = s.filingUnit.adults[0];
+      const visible = () => !!read(s, state).find(key);
+      assert.ok(visible());
+      a.traditional401kAnnual = 5001;
+      assert.equal(award({ ...s, home: state }), expected);
+      assert.ok(visible());
+      a.traditional401kAnnual = 0;
+      assert.ok(!visible());
+      delete a.annualHealthPremium;
+      assert.ok(visible());
+      delete s.household.monthlyQualifyingRent;
+      assert.ok(visible());
+      a.annualHealthPremium = 0;
+      assert.ok(!visible());
+      if (state === "US-MT") {
+        a.grossAnnualWages = 44999;
+        s.household.qualifyingRentMonths = 6;
+        assert.ok(visible());
+        s.household.monthlyQualifyingRent = 2200;
+        assert.equal(award({ ...s, home: state }), 36);
+        s.household.monthlyQualifyingRent = 0;
+        assert.ok(!visible());
+      }
+    });
+}
