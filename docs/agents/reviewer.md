@@ -38,11 +38,10 @@ Steps:
    - Every new/changed engine rule path has golden coverage in this PR, with independently checked expectations
      and material boundaries; passing old fixtures or capturing engine output alone does not establish coverage.
    - New data years have reference tests from outside sources.
-   - Subject to the [US-only exception](#pre-launch-us-until-640), every estimate, pin and coverage note in docs,
-     test comments and the PR body must link an open issue. Verify
-     with `gh issue view N --json state`. A closed issue or missing link blocks. A pin without evidence that
-     correct data can't fix the gap also blocks. A data error always blocks
-     (US-only pull requests: subject to the pre-launch rule below).
+   - Link every estimate, pin and coverage note in docs, test comments and the PR body to an open issue.
+     Only [US-only PRs](us-engine.md#us-only-prs) exempt disclosed usual answers and typical bills.
+     Verify with `gh issue view N --json state`. A closed issue or missing link blocks. A pin without evidence
+     that correct data can’t fix the gap also blocks. Data errors block unless within the US-only dollar limit.
    - List findings in data the engine doesn't use yet (flagged not modelled) as deferred, unless a value is plainly
      wrong. Deferred findings don't block approval; the pull request that first uses that data must resolve them
      (Milestone 10 retro).
@@ -62,9 +61,9 @@ Steps:
    check, run a probe household with the fact omitted and with each possible value, through the full household
    pipeline and the filed-lines stage (US state credits) where one exists. For a numeric fact, "each possible
    value" means each side of every threshold the guard uses. Vary at least one input the guard does not read.
-   Check whether a wrong number already existed on the base: report it as a should-fix for a follow-up issue
-   unless the PR's change reaches it, in which case it blocks.
-   Re-running figures quoted in the brief or PR does not count. Batch independent commands in one call.
+   Give each untouched base defect its own issue. It never counts as a should-fix or delays this PR.
+   Fix all PR should-fixes before merge. Wrong numbers the PR touches block, subject to the
+   [dollar limit](us-engine.md#us-only-prs) for US-only PRs. Go beyond quoted figures. Batch independent commands.
    Then test the tests. In your own scratch directory outside the worktree, break 5 to 10
    changed rule paths the way a plausible misreading would, and run only the affected test files. Start with paths no
    golden case locks. A survivor is a should-fix unless no supported year can reach it. Stop at the budget and say
@@ -78,7 +77,7 @@ Steps:
    whole-dollar money inputs and rate or override precision reachable through supported inputs. A computed rounding
    error that moves a result by $2 or more on such an input blocks. Rounding-only differences under $2 are minor
    (a rounding difference is not a wrong rule, rate, threshold or data value, which blocks at any amount).
-   US-only PRs use the [pre-launch rule](#pre-launch-us-until-640) for dollar findings.
+   For US-only PRs apply step 6's dollar limit instead.
    Ignore fractional-dollar US money inputs. Display rounding is minor unless it reorders a comparison.
 8. For each process change (retro proposals, `AGENTS.md`, `CLAUDE.md`, `docs/agents/`), weigh evidence for and against:
    the incident or numbers cited, missed defects, cost, overlap with existing rules. Recommend keep, revise or drop.
@@ -95,9 +94,3 @@ as blocking / should fix / minor, each with file, line and a suggested fix. Post
 the pull request (`gh pr comment <N> --body-file <file>`), headed
 "Reviewer verdict (<actual model ID>, <effort>, <task class>)", and return it. For an experiment, add
 "review experiment" to the heading. If your verdict is optional for merge, say so in the comment.
-
-## Pre-launch US (until #640)
-
-Apply the [US-only checklist](us-engine.md#pre-launch-us-until-640) for scope, dollar limits, blockers and reporting.
-Disclosed usual answers and typical bills are exempt from step 3’s issue requirement. All other non-dollar checks
-and blockers still apply.

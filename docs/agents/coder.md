@@ -34,7 +34,7 @@ before requesting review. Use **Final checks** and **When done** to finish.
 - Keep amounts, rates and thresholds in `data/years/` for Canada or `data/us/` for the US. Cite every value.
 - Link real gaps, estimates and pins in docs, test comments and the PR body to open issues. US-only PRs need
   no separate approval or issue for usual answers or typical bills disclosed under the
-  [US launch rules](../../AGENTS.md#us-launch).
+  [US rules](../../AGENTS.md#us-rules).
 - Follow AGENTS.md's golden-baseline policy: diagnose failures, preserve existing cases and add separate fixtures.
 - For golden changes, the PR body gives changed cell and case counts by year and jurisdiction, reasons, a few
   before/after examples and rule-to-golden mapping. Identify cells combining two changes and explain how they

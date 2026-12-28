@@ -14,7 +14,7 @@ before assigning files. Read **Tests and commits** before adding cases, then **W
   whole rule (a schedule, payroll program or default) can't be expressed (Milestone 10 retro).
 - Pin an engine gap only with evidence that correct data can't fix it. Fix data errors directly.
 - Every estimate, pin and coverage note in docs, test comments and the PR body must link an open issue.
-  Apply the [US-only exemption](us-engine.md#pre-launch-us-until-640) for disclosed usual answers and typical bills.
+  Apply the [US-only exemption](us-engine.md#us-only-prs) for disclosed usual answers and typical bills.
 - For your assigned year and jurisdictions, also collect official parameters for dependent-care and
   narrow-population credits the engine doesn't model yet, flagged as such, so they need no back-fill later.
 - Run `npm ci`: a new worktree has no `node_modules`.
