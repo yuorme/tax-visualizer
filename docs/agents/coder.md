@@ -34,7 +34,7 @@ before requesting review. Use **Final checks** and **When done** to finish.
 - Keep amounts, rates and thresholds in `data/years/` for Canada or `data/us/` for the US. Cite every value.
 - Link real gaps, estimates and pins in docs, test comments and the PR body to open issues. US-only PRs need
   no separate approval or issue for usual answers or typical bills disclosed under the
-  [US launch rules](../../AGENTS.md#us-launch).
+  [US rules](../../AGENTS.md#us-rules).
 - Follow AGENTS.md's golden-baseline policy: diagnose failures, preserve existing cases and add separate fixtures.
 - For golden changes, the PR body gives changed cell and case counts by year and jurisdiction, reasons, a few
   before/after examples and rule-to-golden mapping. Identify cells combining two changes and explain how they
@@ -43,6 +43,14 @@ before requesting review. Use **Final checks** and **When done** to finish.
 - Add or update tests for what you change: reference tests for new data, unit tests for new engine programs.
 - Derive worksheets, check scripts and random-test models from the law, the page or the plan. Never take figures,
   field lists or clearing rules from the code they check ([M12](../retros/milestone-12-part-7.md)).
+- For US calculations, resolve each assumed answer once at the precision shown on the page in a calculation
+  copy of the household. Preserve raw entries and track which answers were assumed for disclosure, saves and links.
+  If an inference fails for one ordinary household, stop inferring that fact and disclose the usual answer you use.
+  If there is no usual answer, stop and ask the orchestrator. A typical bill can differ from a visitor's actual
+  bill without invalidating the estimate ([M12](../retros/milestone-12-part-10.md)).
+- Avoid accidentally checking identical input twice for the same expectation. Keep deliberate repeatability
+  checks and the golden and targeted coverage AGENTS.md requires. Load years through the shared test helpers.
+  Tests may share read-only data. Give each test that changes year data its own copy, including derived objects.
 - For test-infrastructure PRs, report [comparable CI medians](retros.md#recording-ci-times) in the PR.
 - For UI work, check the page at 375 px, 430 px and desktop width, in light and dark mode
   (`npm run compare -- origin/<base>` shows what changed in text and control state).

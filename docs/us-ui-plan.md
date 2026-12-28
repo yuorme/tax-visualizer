@@ -8,10 +8,6 @@ layout below.
 
 ## Launch
 
-Steps 14–16 ship together in one Complex PR for #1211. On 25 December 2026 the owner decided that until the
-US launch, US page PRs, including Complex ones, merge automatically after independent review and green CI.
-[Owner merge conditions](../AGENTS.md#merging) always take precedence.
-
 1. Split the page. Done in [#1223](https://github.com/yuorme/tax-visualizer/pull/1223).
 2. Always show a total ([#1227](https://github.com/yuorme/tax-visualizer/issues/1227)). Fill missing senior bills
    first. Use typical senior homes where applicable, otherwise the working-age bill without a senior discount.

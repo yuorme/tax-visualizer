@@ -878,7 +878,7 @@ export function topicEditor(
       row.classList.toggle("us-needed", (needed.has(f.id) || !!halfOf(f.id, lastScenario)) && !f.entered);
       nameRow(parts, f);
       const { tip, origin, control: el, action } = parts;
-      tip.dataset.tip = tipOf(f.id, f.hint);
+      tip.dataset.tip = tipOf(f, lastScenario.home);
       tip.hidden = !tip.dataset.tip;
       el.setAttribute("aria-describedby", origin.id);
       const known = f.effective && !/^(?:Unknown|Unclassified|Unconfirmed)$/.test(f.effective);
