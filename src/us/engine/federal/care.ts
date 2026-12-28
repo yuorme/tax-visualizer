@@ -67,6 +67,7 @@ type CareRoster = {
   persons: CarePerson[];
   possible: Dependent[];
   birthdays: Dependent[];
+  unresolvedBirthday: boolean;
   newborns: Dependent[];
 };
 type PreparedUnit = FilingUnit & { [annualCare]?: CareRoster };
@@ -78,6 +79,7 @@ function resolveCarePeople(unit: FilingUnit, params: Fields, visitor = false): C
   const persons: CarePerson[] = [];
   const possible: Dependent[] = [];
   const birthdays: Dependent[] = [];
+  let unresolvedBirthday = false;
   const newborns: Dependent[] = [];
   function include(child: Dependent, row?: CarePerson) {
     if (child.providedOverHalfOwnSupport) return;
@@ -98,18 +100,21 @@ function resolveCarePeople(unit: FilingUnit, params: Fields, visitor = false): C
       if (!row && child.permanentlyDisabled) possible.push(child);
       return;
     }
-    if (!identified || (resident === undefined && (child.age !== 0 || (!row && !visitor)))) {
-      possible.push(child);
-      return;
-    }
-    if (resident === undefined && !row) newborns.push(child);
+    // Resolve the birthday independently of identity and residence. A later
+    // birthday alone cannot give an unclaimed child a second place on line 2.
     if (birthday && january === undefined && (!row || row.ageAtCare >= ageLimit)) {
       if (!visitor) {
+        unresolvedBirthday = true;
         possible.push(child);
         return;
       }
       birthdays.push(child);
     }
+    if (!identified || (resident === undefined && (child.age !== 0 || (!row && !visitor)))) {
+      possible.push(child);
+      return;
+    }
+    if (resident === undefined && !row) newborns.push(child);
     if (!row) {
       persons.push({ personId: child.id, ageAtCare: child.age, netExpenses: 0 });
     } else {
@@ -131,7 +136,7 @@ function resolveCarePeople(unit: FilingUnit, params: Fields, visitor = false): C
     }
   }
   for (const child of children.values()) include(child);
-  return { persons, possible, birthdays, newborns };
+  return { persons, possible, birthdays, unresolvedBirthday, newborns };
 }
 
 /** Run once on the parsed household. Column and election copies share this year's facts. */
@@ -149,6 +154,10 @@ export function prepareCare(unit: PreparedUnit, data: FederalData, visitor: bool
 
 export function annualCarePeople(unit: PreparedUnit) {
   return unit[annualCare]?.persons;
+}
+
+export function assumedCareBirthday(unit: PreparedUnit, id: string) {
+  return unit[annualCare]?.birthdays.some(child => child.id === id);
 }
 
 export function careRoster(unit: PreparedUnit, params: Fields) {
@@ -313,12 +322,7 @@ export function form2441(
   const basis = Math.min(expenseLimit, lower);
   const maximumBasis = Math.min(expenseLimit, upper);
   // A strict worksheet must not decide a material January 1 question by omission.
-  if (
-    expenses.length === 1 &&
-    roster?.possible.some(
-      d => d.age === number(params, "qualifying-child-age-exclusive", "years") && d.januaryFirstBirthday === undefined,
-    )
-  ) {
+  if (expenses.length === 1 && roster?.unresolvedBirthday) {
     const higher = careExpenseLimit(unit, [...expenses, 0], params).expenseLimit;
     const earnings = careEarningsBounds(unit, workers, 2, params);
     if (Math.min(higher, earnings.lower) !== basis || Math.min(higher, earnings.upper) !== maximumBasis)

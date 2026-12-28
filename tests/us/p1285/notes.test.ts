@@ -286,6 +286,34 @@ test("MO · eligibility from a saved home or a blank and a launch survivor claim
   assert.ok(read({ ...s, home: "US-FL" }, "US-MO").find(mo));
 });
 
+test("PA · full return changes by the entire trial rebate with either deduction election", () => {
+  for (const [wages, paid] of [
+    [0, 380.01],
+    [52000, 3000],
+    [240000, 4500],
+    [52000, 4500.01],
+  ]) {
+    const s = household("US-PA", 40, wages, 5000);
+    if (wages > 100000) s.household.annualUnreimbursedMedical = 70000;
+    s.pa1000 = { permanentlyDisabledUnableToWork: true, householdIncomeLine13: 30000, qualifyingPropertyTaxPaid: paid };
+    const extra = paid === 380.01 ? 1 : paid === 4500.01 ? 0 : 19000;
+    assert.equal(read(s).find(city)?.effective, "No");
+    const totals = [false, true].map(supplementalCityResident => {
+      const entered = { ...s, pa1000: { ...s.pa1000, supplementalCityResident } };
+      const data = { ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === s.home) };
+      const [r] = calculateHousehold(entered, data, { typicalSeniorHomes: [s.home] }).results;
+      assert.equal(r.tax.status, "complete");
+      assert.equal(r.incomeTax.status, "complete");
+      if (wages > 100000) assert.notEqual(r.incomeTax.value.elections.federal, "standard");
+      else assert.equal(r.incomeTax.value.elections.federal, "standard");
+      const rebate = r.incomeTax.value.stateTaxes[0].returnLines["credit:pa-property-tax-rent-rebate:applied"];
+      assert.equal(rebate, 380 + (paid > 4500 ? 190 : supplementalCityResident ? extra / 100 : 0));
+      return r.tax.netYearlyTax;
+    });
+    assert.equal(Math.round((totals[0] - totals[1]) * 100), extra);
+  }
+});
+
 test("PA · the claimant in a mixed-age joint claim can be either spouse", () => {
   const s = household("US-PA", 49, 0, 3000);
   const u = s.filingUnit;
