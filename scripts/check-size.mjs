@@ -6,8 +6,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { gzipSync } from "node:zlib";
 
-// Compressed bytes, about 10% over the first split build. Raise a limit only in a PR that says what the bytes are for.
-const LIMITS = { "index.html": 520_000, "US script": 1_675_000 };
+// About 10% over the first split page and the packed US script. Explain any increase in the PR.
+const LIMITS = { "index.html": 520_000, "US script": 1_510_000 };
 
 const dist = path.resolve(import.meta.dirname, "../dist");
 const html = fs.readFileSync(path.join(dist, "index.html"), "utf8");
