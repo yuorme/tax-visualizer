@@ -31,7 +31,7 @@ import {
 } from "./shared.ts";
 import type { CreditEnvironment, CreditInput, CreditRegistry } from "./types.ts";
 
-// Pre-launch US coverage policy. This is a bound on uncertainty, independent of the statutory credit cap.
+// The calculation bounds the spread between possible awards separately from the statutory credit cap.
 const elcMateriality = materiality.annualTaxUsd;
 type CarePayment = NonNullable<
   NonNullable<CreditInput["filingUnit"]["dependents"][number]["dcChildCare"]>["payments"]

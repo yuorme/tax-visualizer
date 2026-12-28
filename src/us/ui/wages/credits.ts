@@ -1,3 +1,4 @@
+import limits from "../../../../data/us/2026/dependent-defaults.json" with { type: "json" };
 import type { FilingUnit } from "../../contracts/household.ts";
 import {
   ordinaryDependent,
@@ -14,14 +15,42 @@ export const incomeLimit = relativeIncomeLimit.toLocaleString("en-US", {
   maximumFractionDigits: 0,
 });
 
+// A short stay alone doesn't settle custody or temporary absences. Disability can
+// remove the age test. Only a qualifying relative needs the income test.
+export function manualCredit(unit: FilingUnit, index: number) {
+  const d = unit.dependents[index];
+  if (
+    ordinaryDependent(d).automatic ||
+    d.childTaxCreditQualifyingChild ||
+    d.otherDependentCreditEligible ||
+    d.eitcQualifyingChild
+  )
+    return;
+  const child =
+    d.relationship !== "other" &&
+    (d.permanentlyDisabled ||
+      qualifyingChild(
+        d,
+        unit.adults.map(a => a.age),
+      ));
+  if (child && d.providedOverHalfOwnSupport) return "eitcQualifyingChild";
+  if (d.providedOverHalfOwnSupport || (!child && (d.grossIncome ?? 0) >= relativeIncomeLimit)) return;
+  return child && d.eligibleSsn && d.age < limits.childTaxCreditAgeUnder
+    ? "childTaxCreditQualifyingChild"
+    : "otherDependentCreditEligible";
+}
+
 export function creditAssumption(unit: FilingUnit, index: number, assumeClaim = true) {
   const d = unit.dependents[index];
   const { automatic, description, residence } = ordinaryDependent(d);
-  if (!automatic)
+  if (!automatic) {
+    const credit = assumeClaim && manualCredit(unit, index);
+    if (!credit) return;
     return {
-      description: `Dependent ${index + 1} · Our usual answers assume this person lives with you all year and has no permanent disability. For a separate home, a short stay or a disability, check each credit below. Unanswered credits count as No.`,
-      relative: "",
+      credit,
+      tip: "Our usual example assumes this person lives with you all year and has no permanent disability. For a separate home, a short stay or a disability, check which credits apply. Unanswered credits count as No.",
     };
+  }
   const child = qualifyingChild(
     d,
     unit.adults.map(a => a.age),
