@@ -42,11 +42,11 @@ Only new fields or program entries in `src/data/schema.ts` and the specified
 - Limit new engine features to the latest two tax years. State coverage explicitly. At merge the coder or
   orchestrator files a separate History issue for any backfill. Corrections may span all affected years.
 
-## US launch
+## US rules
 
 Read the [launch scope](docs/SCOPE.md#us-launch-scope) and [exclusions](docs/SCOPE.md#not-covered-in-the-us).
-Use the [US engine checklist](docs/agents/us-engine.md) before coding, on review and after fixes. Until #640
-apply its US-only path test and blockers. US-only PRs allow the greater of $15 and 0.1% of ordinary household
+Use the [US engine checklist](docs/agents/us-engine.md) before coding, on review and after fixes. Apply
+its US-only path test and blockers. US-only PRs allow the greater of $15 and 0.1% of ordinary household
 income. Combine errors in signed annual tax for identical inputs, jurisdiction and year before taking the
 absolute value. Shared, mixed and Canadian PRs keep reviewer step 7, including the $2 rounding test.
 
@@ -88,6 +88,5 @@ Require a PR and passing `check` for `main` except for emergency admin bypass. U
 hashes for `.git-blame-ignore-revs`. Never squash or rebase.
 
 Only the owner merges changes to the merge process, `AGENTS.md`, `CLAUDE.md`, `docs/agents/`, `.claude/` or
-`.codex/`, and PRs for issues labelled `needs-human`. The owner also merges significant layout changes except
-on the US page until launch. Open owner merges as drafts and confirm the `needs-human` label.
-Until launch, other US page PRs merge automatically after review and green CI, including Complex PRs.
+`.codex/`, and PRs for issues labelled `needs-human`. The owner also merges significant layout changes.
+Open owner merges as drafts and confirm the `needs-human` label.

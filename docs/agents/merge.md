@@ -34,23 +34,15 @@ Every branch needs cold review and posted verdicts. For engine or rule changes t
 [golden requirements](../../AGENTS.md#rules-that-keep-the-numbers-trustworthy). A reviewer’s model alone
 never requires owner approval.
 
-**Final fixes.** A fresh reviewer must approve any change to tax logic, even after round two. For a pre-launch
-US-only PR after round two, the orchestrator may approve alone only for an exact replay on the unchanged
-reviewed head or a tests-only change that weakens no case, assertion, tolerance or coverage. Record the reviewed
-and final SHAs, what changed, the replay results and the decision on the PR. A checker supplies evidence only.
-All other fixes need a fresh review of the changes. No exception waives initial reviews, blockers, CI or owner merge.
-
-A final PR has all required approvals posted and no planned commits. No blockers or open should-fixes
-remain except should-fixes deferred under the [pre-launch US-only rule](us-engine.md#pre-launch-us-until-640).
+**Final fixes.** Every fix needs fresh review. Fix all blockers and should-fixes before merge.
+A final PR has all required approvals posted and no planned commits.
 Check [owner merge conditions](../../AGENTS.md#merging) first.
 
 1. For owner merges, CI labels process paths. The opener adds `--label needs-human` for labelled issues and
    significant layouts requiring owner merge. Confirm the label when opening the draft and add it if missing.
    When final, confirm it again, run `gh pr ready N` and notify the owner.
-2. Under the [25 December 2026 decision](../us-ui-plan.md#launch), queue all other US page PRs for automatic
-   merge until the US launch, including Complex ones.
-3. For other Complex PRs, the orchestrator merges after green CI. Never use `--auto` or `update-branch` for them.
-4. Queue all remaining PRs for automatic merge.
+2. For other Complex PRs, the orchestrator merges after green CI. Never use `--auto` or `update-branch` for them.
+3. Queue all remaining PRs for automatic merge.
 
 For automatic merges, announce that the PR is final and run `gh pr merge N --auto --merge`.
 GitHub merges when CI passes and the repo deletes the branch.
