@@ -17,6 +17,7 @@ import { number } from "../federal/parameters.ts";
 import { benefitStatements } from "../federal/seniors.ts";
 import type { HouseholdJurisdictionResult } from "../household.ts";
 import { careDependent } from "../state/credits/dependent-care.ts";
+import { oregonJanuaryRange } from "../state/credits/regions/w/care.ts";
 import { byStatus, section24Dependent } from "../state/credits/shared.ts";
 import { roundProduct } from "../state/federal-deduction/rounding.ts";
 import { paRetirementCompensation } from "../state/local-income.ts";
@@ -175,13 +176,9 @@ function visitorCare(
           ...care,
           persons: care.persons.map((p, i) => {
             if (p.orAgeOnJanuary1 !== undefined) return p;
-            const member = [...unit.dependents, ...unit.adults].find(m => m.id === p.personId);
-            const age = Math.max(0, (member?.age ?? p.ageAtCare) - Number(!member?.januaryFirstBirthday));
-            if (
-              age < p.ageAtCare &&
-              member?.januaryFirstBirthday === undefined &&
-              !assumedCareBirthday(unit, p.personId)
-            )
+            const { lower, upper, knownAge } = oregonJanuaryRange(unit, p);
+            const age = knownAge ?? lower;
+            if (lower !== upper && knownAge === undefined && !assumedCareBirthday(unit, p.personId))
               answers.push(unavailable(`Oregon care recipient ${i + 1} January 1 age`, String(age)));
             return { ...p, orAgeOnJanuary1: age };
           }),
