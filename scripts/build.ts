@@ -10,8 +10,9 @@ import path from "node:path";
 import { gzipSync } from "node:zlib";
 import * as esbuild from "esbuild";
 import { loadCanadaBuild } from "../src/canada/build.ts";
-import { taxYearSchema } from "../src/us/contracts/values.ts";
+import { evidenceSchema, taxYearSchema } from "../src/us/contracts/values.ts";
 import { loadYear as loadUsYear, regions } from "../src/us/data/load.ts";
+import { sourcesSchema, type UsYearData } from "../src/us/data/schema.ts";
 import { loadFx } from "../src/us/engine/pair/load.ts";
 import { withheldJurisdictions } from "../src/us/publication/load.ts";
 import { prepareDcCare } from "./us/dc-care.ts";
@@ -86,6 +87,28 @@ function assertApart(name: string, { sources }: Bundle, others: RegExp) {
   if (wrong.length) throw new Error(`${name} must not include ${wrong.join(", ")}`);
 }
 
+/** Index only the source catalogue and evidence fields. JSON keys retain their original order. */
+export function packUsYear(year: UsYearData) {
+  if (!sourcesSchema.safeParse(year.sources).success) throw new Error("Cannot pack US year: unexpected sources shape");
+  const sources = new Map<string, number>();
+  const notes = new Map<string, number>();
+  const data = JSON.stringify(year, function (key, value) {
+    const table = this === year.sources ? sources : key === "evidence" ? notes : undefined;
+    if (!table) return value;
+    const json = JSON.stringify(value);
+    const index = table.get(json);
+    if (index !== undefined) return index;
+    if (table === notes && !evidenceSchema.safeParse(value).success)
+      throw new Error(`Cannot pack US year: unexpected evidence shape: ${json}`);
+    table.set(json, table.size);
+    return table.size - 1;
+  });
+  // The map keys are already serialized JSON, in index order.
+  const entries = (table: Map<string, number>) => [...table.keys()].join(",");
+  const bytes = gzipSync(`{"data":${data},"sources":[${entries(sources)}],"notes":[${entries(notes)}]}`);
+  return `${createHash("sha256").update(bytes).digest("base64")}.${bytes.toString("base64")}`;
+}
+
 /**
  * The US script. Its calculator is a worker that runs the same script, so the code that the form and the calculator
  * share ships once. The script is one named function, because a function can give a worker its own source; a script
@@ -93,7 +116,7 @@ function assertApart(name: string, { sources }: Bundle, others: RegExp) {
  */
 export async function buildUsScript(us = loadUsYear(taxYearSchema.value)) {
   const data = new Map([
-    ["virtual:us/compressedYear", JSON.stringify(gzipSync(JSON.stringify(us)).toString("base64"))],
+    ["virtual:us/compressedYear", JSON.stringify(packUsYear(us))],
     ["virtual:us/regions", JSON.stringify(regions)],
     // P12: the dated exchange rate for the California–province pair.
     ["virtual:us/fx", JSON.stringify(loadFx(us.year))],
