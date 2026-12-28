@@ -614,43 +614,92 @@ const cases = {
   },
 };
 
+async function stateTotals(view, household) {
+  await tools(view).usReady();
+  assert.equal(await view.inputValue("#us-home"), household.home);
+  assert.equal(
+    Number((await view.inputValue("#us-wages-1")).replaceAll(",", "")),
+    household.filingUnit.adults[0].grossAnnualWages,
+  );
+  const amounts = await view
+    .locator("#us-amounts [data-state]")
+    .evaluateAll(rows => Object.fromEntries(rows.map(row => [row.dataset.state, row.querySelector("b").textContent])));
+  const dc = amounts["US-DC"];
+  delete amounts["US-DC"];
+  assert.equal(Object.keys(amounts).length, 50);
+  for (const [state, amount] of Object.entries(amounts))
+    assert.match(amount, /^−?\$[\d,]+$/, `Missing ${state} total over ${new URL(view.url()).protocol}`);
+  assert.equal(dc, "No total");
+  return amounts;
+}
+
+async function checkDamage(open, errors) {
+  const [, encoded] = script.match(/["'](H4sI[A-Za-z0-9+/]+={0,2})["']/);
+  const bytes = Buffer.from(encoded, "base64");
+  const cut = bytes.subarray(0, -1).toString("base64");
+  // Flip a CRC byte. The payload itself still expands to valid JSON.
+  bytes[bytes.length - 8] ^= 1;
+  for (const damaged of [cut, bytes.toString("base64")]) {
+    const view = await open(script.replace(encoded, damaged));
+    await view.locator("#us-chart-status").filter({ hasText: "These taxes couldn’t be worked out" }).waitFor();
+    assert.equal(await view.locator("#us-results[data-busy]").count(), 0);
+    assert.deepEqual(await view.locator("#us-home-total,#us-away-total").allTextContents(), ["—", "—"]);
+  }
+
+  // Cutting the script itself prevents even the worker from starting.
+  assert.deepEqual(errors, []);
+  const view = await open(script.slice(0, script.indexOf(encoded) + 100));
+  await view.getByRole("button", { name: "Try again" }).waitFor();
+  assert.match(await tools(view).status.textContent(), /The US view didn't load/);
+  assert.equal(errors.splice(0).length, 1, "the browser reports the truncated script");
+}
+
+// Fulfil requests locally while Chromium applies the real origin and sandbox rules.
+async function packedOrigins({ page, errors }) {
+  let source = script;
+  const frame = `<iframe sandbox="allow-scripts" src="/tax/${usLink(draft)}"></iframe>`;
+  await page.route("**/*", route => {
+    const { pathname } = new URL(route.request().url());
+    if (pathname === `/tax/${name}`) return route.fulfill({ contentType: "text/javascript", body: source });
+    return route.fulfill({ contentType: "text/html; charset=utf-8", body: pathname === "/embed" ? frame : html });
+  });
+  await page.goto(`http://tax.test/tax/${usLink(draft)}`);
+  assert.equal(await page.evaluate(() => isSecureContext), false);
+  const totals = await stateTotals(page, draft);
+
+  async function openSandbox(code) {
+    source = code;
+    await page.goto("https://tax.test/embed");
+    const view = page.frames()[1];
+    assert.equal(await view.evaluate(() => self.origin), "null");
+    return view;
+  }
+  assert.deepEqual(await stateTotals(await openSandbox(script), draft), totals);
+  await checkDamage(openSandbox, errors);
+}
+
 /** The folder as someone would download it, opened by double-clicking index.html. */
 const folderCases = {
   // Set US_BASE_DIST to a separate build of main to compare all 150 displayed amounts across builds.
-  async "three offline households show the same totals in all 50 states"({ page, usReady }, folder) {
+  async "three offline households show the same totals in all 50 states"({ page }, folder) {
     const [owner, family] = JSON.parse(readFileSync(new URL("../p8b/households.json", import.meta.url), "utf8"));
     async function totals(directory, household) {
       await page.goto("about:blank");
       await page.goto(pathToFileURL(path.join(directory, "index.html")).href + usLink(household));
-      await usReady();
-      assert.equal(await page.inputValue("#us-home"), household.home);
-      assert.equal(
-        Number((await page.inputValue("#us-wages-1")).replaceAll(",", "")),
-        household.filingUnit.adults[0].grossAnnualWages,
-      );
-      const amounts = await page
-        .locator("#us-amounts [data-state]")
-        .evaluateAll(rows =>
-          Object.fromEntries(rows.map(row => [row.dataset.state, row.querySelector("b").textContent])),
-        );
-      assert.equal(amounts["US-DC"], "No total");
-      delete amounts["US-DC"];
-      assert.equal(Object.keys(amounts).length, 50);
-      for (const [state, amount] of Object.entries(amounts)) assert.match(amount, /^−?\$[\d,]+$/, state);
-      return amounts;
+      return stateTotals(page, household);
     }
     for (const { country, year, ...household } of [draft, owner.scenario, family.scenario]) {
       const actual = await totals(folder, household);
       if (process.env.US_BASE_DIST) assert.deepEqual(actual, await totals(process.env.US_BASE_DIST, household));
     }
   },
-  async "a damaged US year shows the calculation error offline"({ page }, folder) {
-    const damaged = script.replace(".H4sI", ".A4sI");
-    assert.ok(damaged !== script);
-    writeFileSync(path.join(folder, name), damaged);
-    await page.goto(pathToFileURL(path.join(folder, "index.html")).href + usLink(draft));
-    await page.locator("#us-chart-status").filter({ hasText: "These taxes couldn’t be worked out" }).waitFor();
-    assert.deepEqual(await page.locator("#us-home-total,#us-away-total").allTextContents(), ["—", "—"]);
+  async "a damaged US year or script shows an error offline"({ page, errors }, folder) {
+    await checkDamage(async damaged => {
+      writeFileSync(path.join(folder, name), damaged);
+      await page.goto("about:blank");
+      await page.goto(pathToFileURL(path.join(folder, "index.html")).href + usLink(draft));
+      return page;
+    }, errors);
   },
   async "a folder opened from disk works offline"({ page, toggle, canadian, usReady }, folder) {
     const file = pathToFileURL(path.join(folder, "index.html")).href;
@@ -721,6 +770,8 @@ async function run(label, options, play) {
   }
 }
 try {
+  const origins = "offline pack over plain HTTP and inside a sandboxed HTTPS artifact";
+  if (origins.includes(only)) await run(origins, { viewport: { width: 375, height: 850 } }, packedOrigins);
   for (const width of [375, 1280])
     for (const [title, play] of Object.entries(cases)) {
       if (!title.includes(only)) continue;

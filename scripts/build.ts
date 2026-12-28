@@ -15,6 +15,7 @@ import { loadYear as loadUsYear, regions } from "../src/us/data/load.ts";
 import { sourcesSchema, type UsYearData } from "../src/us/data/schema.ts";
 import { loadFx } from "../src/us/engine/pair/load.ts";
 import { withheldJurisdictions } from "../src/us/publication/load.ts";
+import { restoreUsYear } from "../src/us/ui/wages/restore-year.ts";
 import { prepareDcCare } from "./us/dc-care.ts";
 
 const root = path.resolve(import.meta.dirname, "..");
@@ -106,7 +107,13 @@ export function packUsYear(year: UsYearData) {
   // The map keys are already serialized JSON, in index order.
   const entries = (table: Map<string, number>) => [...table.keys()].join(",");
   const bytes = gzipSync(`{"data":${data},"sources":[${entries(sources)}],"notes":[${entries(notes)}]}`);
-  return `${createHash("sha256").update(bytes).digest("base64")}.${bytes.toString("base64")}`;
+  return bytes.toString("base64");
+}
+
+/** A wrong but in-range reference can survive gzip and the worker's index checks. */
+export async function verifyUsYear(year: UsYearData, encoded: string) {
+  const restored = await restoreUsYear(encoded);
+  if (JSON.stringify(restored) !== JSON.stringify(year)) throw new Error("Packed US year differs from the original");
 }
 
 /**
@@ -115,8 +122,10 @@ export function packUsYear(year: UsYearData) {
  * file opened from a folder can't be read back in any other way.
  */
 export async function buildUsScript(us = loadUsYear(taxYearSchema.value)) {
+  const encoded = packUsYear(us);
+  await verifyUsYear(us, encoded);
   const data = new Map([
-    ["virtual:us/compressedYear", JSON.stringify(packUsYear(us))],
+    ["virtual:us/compressedYear", JSON.stringify(encoded)],
     ["virtual:us/regions", JSON.stringify(regions)],
     // P12: the dated exchange rate for the California–province pair.
     ["virtual:us/fx", JSON.stringify(loadFx(us.year))],

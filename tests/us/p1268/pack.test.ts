@@ -1,15 +1,13 @@
 import assert from "node:assert/strict";
-import { hash } from "node:crypto";
 import test from "node:test";
 import { gunzipSync, gzipSync } from "node:zlib";
-import { packUsYear } from "../../../scripts/build.ts";
+import { packUsYear, verifyUsYear } from "../../../scripts/build.ts";
 import { productionYear } from "../../../scripts/us/test-fixtures/production-year.ts";
 import { restoreUsYear } from "../../../src/us/ui/wages/restore-year.ts";
 
 const year = productionYear(2026);
 const encoded = packUsYear(year);
-const [digest, payload] = encoded.split(".");
-const unpack = () => JSON.parse(gunzipSync(Buffer.from(payload, "base64")).toString());
+const unpack = () => JSON.parse(gunzipSync(Buffer.from(encoded, "base64")).toString());
 
 test("the entire US year round trips in JSON order without sharing any objects or arrays", async () => {
   const restored = await restoreUsYear(encoded);
@@ -51,19 +49,20 @@ test("new nested fields must not silently become shared", () => {
   assert.throws(() => packUsYear({ ...year, federal }), /unexpected evidence shape/);
 });
 
-test("even valid gzip with a changed reference fails before calculation", async () => {
+test("the build rejects swapped in-range references even after recompression", async () => {
   const pack = unpack();
-  const first = Object.keys(pack.data.sources)[0];
-  pack.data.sources[first] = 1;
-  const bytes = gzipSync(JSON.stringify(pack));
-  await assert.rejects(restoreUsYear(`${digest}.${bytes.toString("base64")}`), /Damaged US year/);
+  const refs = pack.data.sources;
+  const [first, second] = Object.keys(refs);
+  assert.notEqual(refs[first], refs[second]);
+  [refs[first], refs[second]] = [refs[second], refs[first]];
+  const swapped = gzipSync(JSON.stringify(pack)).toString("base64");
+  await assert.rejects(verifyUsYear(year, swapped), /Packed US year differs from the original/);
 });
 
 test("out-of-range references are rejected even in a freshly compressed pack", async () => {
   const pack = unpack();
   function without(table: "sources" | "notes") {
-    const bytes = gzipSync(JSON.stringify({ ...pack, [table]: [] }));
-    return `${hash("sha256", bytes, "base64")}.${bytes.toString("base64")}`;
+    return gzipSync(JSON.stringify({ ...pack, [table]: [] })).toString("base64");
   }
   await assert.rejects(restoreUsYear(without("notes")), /Invalid US evidence reference/);
   await assert.rejects(restoreUsYear(without("sources")), /Invalid US source reference/);

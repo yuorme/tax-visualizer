@@ -2,12 +2,9 @@ import type { Evidence } from "../../contracts/values.ts";
 import type { UsYearData } from "../../data/schema.ts";
 import { decodeYearBytes } from "./decode.ts";
 
-/** Verify the complete pack, including in-range references, before any calculation can use it. */
+/** Reading the whole gzip stream checks its CRC-32 and uncompressed length before expansion. */
 export async function restoreUsYear(encoded: string): Promise<UsYearData> {
-  const separator = encoded.indexOf(".");
-  const bytes = decodeYearBytes(encoded.slice(separator + 1));
-  const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
-  if (btoa(String.fromCharCode(...hash)) !== encoded.slice(0, separator)) throw new Error("Damaged US year");
+  const bytes = decodeYearBytes(encoded);
   const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
   const { data, sources, notes } = await new Response(stream).json();
 
