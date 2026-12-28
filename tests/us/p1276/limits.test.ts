@@ -86,9 +86,15 @@ for (const [state, last, ceiling] of [
       assert.equal(visible(), true);
       a.annualHealthPremium = 117000;
       assert.equal(visible(), true);
-      // $24,500 plus the larger $11,250 catch-up, even for an older worker.
+      // At 71, $24,500 + $8,000. The last possible pay is $70,700 MO or $77,499 MT.
+      a.annualHealthPremium = 0;
+      a.grossAnnualWages = last + 32500;
+      assert.equal(visible(), true);
+      a.grossAnnualWages++;
+      assert.equal(visible(), false);
+      if (state === "US-MT") a.age = 62;
       a.annualHealthPremium = 3000;
-      a.grossAnnualWages = last + 3000 + 35750;
+      a.grossAnnualWages = last + 3000 + (state === "US-MT" ? 35750 : 32500);
       assert.equal(visible(), true);
       a.grossAnnualWages++;
       assert.equal(visible(), false);
@@ -101,6 +107,18 @@ for (const [state, last, ceiling] of [
       delete a.traditional401kAnnual;
       assert.equal(visible(), true);
     });
+
+  test(`${state} · only an entered zero settles the housing cost`, () => {
+    const s = household(state, 28000, 0);
+    assert.ok(!read(s).keys.includes(label));
+    s.home = "US-FL";
+    assert.ok(!read(s, state).keys.includes(label));
+    const owner = household(state, 28000);
+    owner.homeOverrides = { year: owner.year, home: state, annualPropertyBill: 0, propertyReliefAlreadyIncluded: true };
+    assert.ok(!read(owner).keys.includes(label));
+    const other = state === "US-MO" ? "US-MT" : "US-MO";
+    assert.ok(read(owner, other).keys.includes(labels[other]));
+  });
 
   test(`${state} · a zero award on a typical bill cannot settle receipts`, () => {
     const s = household(state, 28000, undefined, 70);
@@ -124,6 +142,59 @@ for (const [state, last, ceiling] of [
     assert.equal(propertyReceiptsMoot(household(state, 145000, 1137), column, data.federal), false);
   });
 }
+
+test("MT Schedule 2EC starts at six qualifying months", () => {
+  const s = household("US-MT", 28000, 1137);
+  s.household.qualifyingRentMonths = 5;
+  const five = read(s);
+  assert.ok(!five.keys.includes(labels["US-MT"]));
+  s.household.qualifyingRentMonths = 6;
+  const six = read(s);
+  assert.ok(six.keys.includes(labels["US-MT"]));
+  assert.equal(Number(five.total) - Number(six.total), 253);
+});
+
+test("MO Form 5695 allows after-tax premiums, MT counts the wages", () => {
+  const s = household("US-MO", 41200, 1137);
+  const a = s.filingUnit.adults[0];
+  a.healthPremiumTreatment = "after-tax";
+  a.annualHealthPremium = 3000;
+  a.traditional401kAnnual = 0;
+  assert.ok(read(s).keys.includes(labels["US-MO"]));
+  a.grossAnnualWages = 45000;
+  assert.ok(!read(s, "US-MT").keys.includes(labels["US-MT"]));
+  a.healthPremiumTreatment = "section125";
+  assert.ok(read(s, "US-MT").keys.includes(labels["US-MT"]));
+  // A pre-tax premium can bring pay below the mandatory Roth threshold.
+  a.grossAnnualWages = 160000;
+  a.annualHealthPremium = 89300;
+  delete a.traditional401kAnnual;
+  delete a.healthPremiumTreatment;
+  assert.ok(read(s).keys.includes(labels["US-MO"]));
+  a.healthPremiumTreatment = "after-tax";
+  assert.ok(!read(s).keys.includes(labels["US-MO"]));
+});
+
+test("MT · a second blank deferral or a traditional request ahead of Roth can reach $44,999", () => {
+  const joint = household("US-MT", 30000, 1137, 62);
+  couple(joint, 20000, 61);
+  joint.filingUnit.adults[0].traditional401kAnnual = 0;
+  const single = household("US-MT", 52000, 1137, 62);
+  single.filingUnit.adults[0].roth401kAnnual = 30000;
+  for (const [s, amount] of [
+    [joint, 5001],
+    [single, 7001],
+  ] as const) {
+    const earner = s.filingUnit.adults.at(-1);
+    assert.ok(earner);
+    const visible = () => read(s).keys.includes(labels["US-MT"]);
+    assert.ok(visible());
+    earner.traditional401kAnnual = amount - 1;
+    assert.ok(!visible());
+    earner.traditional401kAnnual = amount;
+    assert.ok(visible());
+  }
+});
 
 test("MT Schedule 2EC counts either spouse at 62 on December 31", () => {
   const s = household("US-MT", 18000, 1137, 61);
@@ -248,6 +319,49 @@ test("PA-1000 · a personal bill leaves city eligibility open before and after e
   const city = read(s);
   assert.ok(!city.keys.includes("supplementalCityResident"));
   assert.equal(Number(income.total) - Number(city.total), 190);
+});
+
+test("PA-1000 city supplement ends above $33,390 or with no eligible payment", () => {
+  const s = household("US-PA", 52000);
+  s.homeOverrides = { year: s.year, home: s.home, annualPropertyBill: 3000 };
+  const visible = () => read(s).keys.includes("supplementalCityResident");
+  s.pa1000 = { householdIncomeLine13: 33391 };
+  assert.ok(!visible());
+  s.pa1000.householdIncomeLine13 = 33390;
+  assert.ok(visible());
+  const last = read(s);
+  s.pa1000.supplementalCityResident = true;
+  assert.equal(Number(last.total) - Number(read(s).total), 190);
+  delete s.pa1000.supplementalCityResident;
+  s.pa1000.qualifyingPropertyTaxPaid = 0;
+  assert.ok(!visible());
+  s.pa1000.householdIncomeLine13 = 30000;
+  for (const paid of [380, 381, 4500, 4501]) {
+    s.pa1000.qualifyingPropertyTaxPaid = paid;
+    assert.equal(visible(), paid === 381 || paid === 4500);
+  }
+});
+
+test("PA-1000 city without a parcel · disability, widow and senior routes in both columns", () => {
+  for (const [age, claim] of [
+    [40, { permanentlyDisabledUnableToWork: true }],
+    [50, { widowedDuringYear: true }],
+    [65, {}],
+  ] as const)
+    for (const away of [false, true]) {
+      const s = household(away ? "US-FL" : "US-PA", 0, undefined, age);
+      delete s.seniorResidence;
+      if (away) s.paComparisonPropertyBill = 5000;
+      else s.homeOverrides = { year: s.year, home: s.home, annualPropertyBill: 5000 };
+      const price = () => read(s, away ? "US-PA" : undefined);
+      s.pa1000 = { ...claim, householdIncomeLine13: 30000 };
+      assert.ok(price().keys.includes("supplementalCityResident"));
+      s.pa1000.qualifyingPropertyTaxPaid = 3000;
+      const no = price();
+      assert.ok(no.keys.includes("supplementalCityResident"));
+      s.pa1000.supplementalCityResident = true;
+      assert.equal(Number(no.total) - Number(price().total), 190);
+    }
 });
 
 test("PA-1000 line 13 alone restores the final rent band and accepts zero", () => {

@@ -21,6 +21,7 @@ import { oregonEligiblePension } from "../state/credits/regions/w/oregon.ts";
 import { section24Dependent } from "../state/credits/shared.ts";
 import { roundProduct } from "../state/federal-deduction/rounding.ts";
 import { ctRelief } from "../state/northeast.ts";
+import { paCityCanMatter } from "./answer-limits.ts";
 import type { NamedBlank } from "./blank-answers.ts";
 
 export interface AssumedAnswer {
@@ -94,6 +95,7 @@ export function seniorAnswers(
   result: Result,
   quantities: SharedHouseholdQuantities,
   omitPropertyReceipts: boolean,
+  submitted: UsScenario,
 ): AssumedAnswer[] {
   const { inputs: j, jurisdiction: state, incomeTax } = result;
   const u = s.filingUnit;
@@ -182,11 +184,7 @@ export function seniorAnswers(
   if (owner && state === "US-PA" && payment) {
     if (j.pa1000?.qualifyingPropertyTaxPaid === undefined)
       add("qualifyingPropertyTaxPaid", "PA-1000 eligible tax, line 14 (USD)", `${payment} from the home bill`);
-    // A personal bill can replace the parcel while line 13 is still open.
-    if (
-      (j.seniorLaunchParcel || adults.some(outsideWorkingAgeCoverage)) &&
-      j.pa1000?.supplementalCityResident === undefined
-    )
+    if (j.pa1000?.supplementalCityResident === undefined && paCityCanMatter(submitted, data))
       add("supplementalCityResident", "PA supplemental rebate city", "No");
   }
   if (
@@ -259,11 +257,7 @@ export function seniorAnswers(
   }
   // An entered bill can replace the example parcel without settling receipts.
   if (!omitPropertyReceipts) {
-    if (
-      state === "US-MO" &&
-      (s.seniorResidence || j.seniorLaunchParcel || j.moPtcEligible || adults.some(outsideWorkingAgeCoverage))
-    )
-      unavailable("Missouri property credit income adjustments", "No additional receipts");
+    if (state === "US-MO") unavailable("Missouri property credit income adjustments", "No additional receipts");
     if (state === "US-MT" && !j.visitorDefaults?.has("mtRefundsReceived"))
       unavailable("Montana Schedule 2EC refund history", "No prior refundable credits received");
   }

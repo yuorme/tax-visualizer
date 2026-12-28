@@ -363,7 +363,7 @@ export function withUsualAnswers(
       relief.reliefChoice = choice;
       relief.note = `On the bill only assumed. Select ${choice} under Home for the same bill before separate payments.`;
     }
-    const claims = seniorAnswers(scenario, data, result, visitorQuantities, omitPropertyReceipts);
+    const claims = seniorAnswers(scenario, data, result, visitorQuantities, omitPropertyReceipts, submitted);
     if (
       (usedHome ||
         parcel ||
