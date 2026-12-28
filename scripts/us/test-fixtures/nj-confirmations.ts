@@ -69,9 +69,14 @@ function confirmNj(s: UsScenario, year: UsYearData) {
   visit(s, [...entries.keys()], []);
 }
 
-const ages = [25, 35, 62, 65, 70, 75];
+// Keep the expensive PAS example independent of the other joint returns.
+const jointAges = [[25, 62], [35, 65, 75], [70]];
+const ages = jointAges.flat().sort((a, b) => a - b);
 
-export function confirmOwnerHistory(status: "single" | "married-filing-jointly" | "head-of-household", half?: 0 | 1) {
+export function confirmOwnerHistory(
+  status: "single" | "married-filing-jointly" | "head-of-household",
+  group?: 0 | 1 | 2,
+) {
   test(`NJ ${status} confirms the displayed owner history in every order`, () => {
     const year = productionYear(2026);
     // Rotate through both sides of the ANCHOR cap, Worksheet H ceiling,
@@ -79,8 +84,7 @@ export function confirmOwnerHistory(status: "single" | "married-filing-jointly" 
     // PAS example's different relation between home value and levy.
     const wages = [30000, 48500, 49000, 49500, 50000, 100000, 150000, 150001, 168268, 172475, 200000];
     const standard = status === "single" ? 16100 : status === "head-of-household" ? 24150 : 32200;
-    // Alternate ages so each joint worker gets a mix of working and retired households.
-    for (const age of ages.filter((_, i) => half === undefined || i % 2 === half)) {
+    for (const age of group === undefined ? ages : jointAges[group]) {
       const rate = age === 70 ? 9000 / 530800 : 23015962900 / 1436187203700;
       const centers = [1000, 1500, 4500, 15000, standard - 885.16, standard, 40400 - 885.16, 40015, 40400];
       for (const [i, cash] of [undefined, 0, 500, 1500].entries()) {
