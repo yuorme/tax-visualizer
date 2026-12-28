@@ -341,7 +341,100 @@ async function checkChoice(t, id, value, name, edit = el => el.selectOption(valu
   assert.equal(await t.total(), amount);
 }
 
+async function checkRate(t, kind, amount) {
+  const { page, box } = t;
+  const key = `${kind}EffectivePercentOfGross`;
+  const name = `${kind === "city" ? "City" : "County"} income tax override (% of gross pay)`;
+  const input = box(key);
+  const label = page.locator(`label[for="us-topic-${key}"]`);
+  assert.ok(await label.isVisible());
+  assert.equal(await label.textContent(), name);
+  assert.equal(await page.getByRole("textbox", { name, exact: true }).getAttribute("id"), `us-topic-${key}`);
+  assert.equal(await input.inputValue(), "");
+  assert.equal(await input.getAttribute("placeholder"), "");
+  const unit = page.locator(`#us-topic-${key} + .per`);
+  assert.ok(await unit.isVisible());
+  assert.equal(await unit.textContent(), "%");
+  const tip = page.getByRole("button", { name: `About ${name}`, exact: true });
+  assert.equal(
+    await tip.getAttribute("data-tip"),
+    "Leave blank to keep the estimate. Enter a percentage to replace it.",
+  );
+  const note = page.locator(`#us-assumed-list [data-control="us-topic-${key}"]`);
+  const text = await note.textContent();
+  assert.match(text, /income tax estimated at \$[\d,]+\.\d\d · Override \(% of gross pay\)/);
+  if (amount) assert.ok(text.includes(amount));
+  await page.locator("#us-assumed").evaluate(el => (el.open = true));
+  await note.click();
+  await page.waitForFunction(id => document.activeElement?.id === id, `us-topic-${key}`);
+}
+
 const cases = {
+  async "local override units and links before typing"(t) {
+    for (const [home, kind] of [
+      ["US-IN", "county"],
+      ["US-IA", "county"],
+      ["US-IA", "city"],
+      ["US-PA", "city"],
+      ["US-MO", "city"],
+      ["US-MI", "city"],
+    ]) {
+      await t.open(household(home, single, [adult(1, 35, 70000, { annualHealthPremium: 2000 })]), on("Home"));
+      await t.topic("Home");
+      const total = await t.total();
+      await checkRate(t, kind);
+      await t.box(`${kind}EffectivePercentOfGross`).press("Tab");
+      assert.equal(await t.total(), total);
+    }
+  },
+  async "Michigan city tax stays an estimate through focus, Undo, sharing and reload"(t) {
+    const { page, box, draft, saved, total, undo, enter } = t;
+    const parent = adult(1, 73, 18409, { annualHealthPremium: undefined });
+    await t.open(
+      household("US-MI", head, [parent], [child("dependent-1", 5)], {
+        household: { homeValue: 544562, annualMortgageInterest: 7311 },
+        unit: { dependentCare: { persons: [{ personId: "dependent-1", ageAtCare: 5, netExpenses: 3000 }] } },
+      }),
+      on("Home"),
+    );
+    const key = "cityEffectivePercentOfGross";
+    const rate = box(key);
+    const percent = page.locator(`#us-topic-${key} + .per`);
+    async function assumed() {
+      await t.topic("Home");
+      assert.equal(await total(), "$1,544"); // #1274, $1,543.61 before display rounding
+      assert.equal(await rate.inputValue(), "");
+      await checkRate(t, "city", "$22.58");
+      assert.match(await page.locator('#us-local-home [data-line="city-income"]').textContent(), /^\$23 at 0\.12%/);
+      assert.equal(await box(`${key}-origin`).textContent(), "Assumed");
+      assert.equal((await draft()).homeOverrides?.[key], undefined);
+      assert.equal((await saved()).homeOverrides?.[key], undefined);
+    }
+    await assumed();
+    await rate.focus();
+    await rate.press("Tab");
+    await assumed();
+    await enter(rate, "101");
+    await undo.click();
+    await assumed();
+    await page.click("#copy-link");
+    await page.locator("#share-status").getByText("Link copied", { exact: true }).waitFor();
+    const link = await page.evaluate(() => window.copied);
+    await enter(rate, "0");
+    assert.equal(await total(), "$1,521");
+    assert.equal(await percent.isVisible(), true);
+    assert.equal((await draft()).homeOverrides[key], 0);
+    await page.goto("about:blank");
+    await page.goto(link);
+    await t.settled();
+    await assumed();
+    await t.reload();
+    await assumed();
+    await enter(rate, "0.24644940799084983");
+    assert.equal(await total(), "$1,566");
+    await enter(rate, "");
+    await assumed();
+  },
   async "round two: resetting either New Mexico care amount names and restores both"(t) {
     await t.open(newMexico, on("Dependent care"));
     await t.reload();
