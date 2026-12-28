@@ -835,13 +835,35 @@ async function exercise(page) {
   assert.equal(await field("countyEffectivePercentOfGross").inputValue(), countyBasic);
   assert.equal(draft().homeOverrides, undefined);
   assert.equal(await page.locator("#tip").isHidden(), true);
-  await tipFor("cityEffectivePercentOfGross").focus();
-  assert.match(await page.locator("#tip").textContent(), /gross wages.*single worker earning/s);
-  assert.ok(
-    (await page.locator("#tip").textContent()).includes(
-      `total ${Number(cityBasic) + Number(countyBasic)}% of gross wages`,
-    ),
-  );
+  const cityInfo = tipFor("cityEffectivePercentOfGross");
+  const countyInfo = tipFor("countyEffectivePercentOfGross");
+  const checkMoCityTip = async () => {
+    const text = await page.locator("#tip:visible").textContent();
+    assert.match(text, /gross wages.*single worker earning/s);
+    assert.ok(text.includes(`total ${Number(cityBasic) + Number(countyBasic)}% of gross wages`));
+  };
+  await cityInfo.focus();
+  await checkMoCityTip();
+  await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+  await checkMoCityTip();
+  await countyInfo.dispatchEvent("pointerout", { pointerType: "mouse", bubbles: true });
+  await countyInfo.dispatchEvent("focusout", { bubbles: true });
+  await checkMoCityTip();
+  await cityInfo.hover();
+  await checkMoCityTip();
+  const cityBox = await cityInfo.boundingBox();
+  await page.keyboard.press("Escape");
+  assert.equal(await page.locator("#tip").isHidden(), true);
+  await page.mouse.move(cityBox.x + cityBox.width / 2 + 1, cityBox.y + cityBox.height / 2);
+  assert.equal(await page.locator("#tip").isHidden(), true);
+  // Leaving the icon or the window and re-entering reopens the tooltip, including at the same coordinates.
+  await cityInfo.dispatchEvent("pointerout", { pointerType: "mouse", bubbles: true });
+  await page.mouse.move(cityBox.x + cityBox.width / 2 + 1, cityBox.y + cityBox.height / 2);
+  await checkMoCityTip();
+  await page.mouse.move(0, 0);
+  assert.equal(await page.locator("#tip").isHidden(), true);
+  await cityInfo.hover();
+  await checkMoCityTip();
   await page.keyboard.press("Escape");
   await fill("cityEffectivePercentOfGross", 0);
   assert.equal(await origin("cityEffectivePercentOfGross"), "User-entered");

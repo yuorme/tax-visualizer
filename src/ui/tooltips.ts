@@ -40,44 +40,42 @@ export function hideTip() {
 }
 const tipTarget = (t: EventTarget | null) =>
   closest(t, ".info") || closest(t, ".stack i, .col .ben, .net-bar, button.code");
-let mouseX = NaN,
-  mouseY = NaN;
-let hoverDeferred: HTMLElement | null = null;
-const mouseMoved = (e: PointerEvent) => e.clientX !== mouseX || e.clientY !== mouseY;
-const noteMouse = (e: PointerEvent) => {
-  if (e.pointerType !== "mouse") return;
-  mouseX = e.clientX;
-  mouseY = e.clientY;
-};
-document.addEventListener("pointerdown", noteMouse, true);
-document.addEventListener("pointerup", noteMouse, true);
+let hovered: HTMLElement | null = null;
+let lastPoint = "";
+document.addEventListener(
+  "pointerdown",
+  e => {
+    if (e.pointerType !== "mouse") return;
+    hovered = tipTarget(e.target);
+    lastPoint = `${e.clientX},${e.clientY}`;
+  },
+  true,
+);
 document.addEventListener("pointermove", e => {
   if (e.pointerType !== "mouse") return;
-  const moved = mouseMoved(e);
-  noteMouse(e);
-  if (moved && hoverDeferred) {
-    const b = tipTarget(e.target);
-    if (b === hoverDeferred) showTip(b);
-    hoverDeferred = null;
-  }
+  const point = `${e.clientX},${e.clientY}`;
+  if (point === lastPoint) return;
+  lastPoint = point;
+  const b = tipTarget(e.target);
+  if (b === hovered) return;
+  hovered = b;
+  if (b) showTip(b);
 });
 document.addEventListener("pointerover", e => {
+  if (e.isTrusted || e.pointerType !== "mouse") return;
   const b = tipTarget(e.target);
-  if (!b || e.pointerType !== "mouse") return;
-  // Layout or scroll can slide a trigger under a stationary mouse; wait for the pointer to move before opening it.
-  if (e.isTrusted && !mouseMoved(e)) {
-    hoverDeferred = b;
-    return;
-  }
-  hoverDeferred = null;
-  showTip(b);
+  if (b) showTip(b);
 });
 document.addEventListener("pointerout", e => {
-  const b = tipTarget(e.target);
-  if (b && e.pointerType === "mouse" && !b.contains(e.relatedTarget instanceof Node ? e.relatedTarget : null)) {
-    if (hoverDeferred === b) hoverDeferred = null;
-    if (tipFor === b) hideTip();
+  if (e.pointerType !== "mouse") return;
+  if (!e.relatedTarget) {
+    hovered = null;
+    lastPoint = "";
   }
+  const b = tipTarget(e.target);
+  if (!b || b.contains(e.relatedTarget instanceof Node ? e.relatedTarget : null)) return;
+  if (hovered === b) hovered = null;
+  if (tipFor === b) hideTip();
 });
 document.addEventListener("focusin", e => {
   const b = closest(e.target, ".info, button.code");
