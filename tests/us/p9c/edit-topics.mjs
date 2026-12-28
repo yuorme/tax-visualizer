@@ -834,13 +834,63 @@ async function exercise(page) {
   assert.equal(await field("cityEffectivePercentOfGross").inputValue(), cityBasic);
   assert.equal(await field("countyEffectivePercentOfGross").inputValue(), countyBasic);
   assert.equal(draft().homeOverrides, undefined);
-  await tipFor("cityEffectivePercentOfGross").focus();
-  assert.match(await page.locator("#tip").textContent(), /gross wages.*single worker earning/s);
-  assert.ok(
-    (await page.locator("#tip").textContent()).includes(
-      `total ${Number(cityBasic) + Number(countyBasic)}% of gross wages`,
-    ),
-  );
+  assert.equal(await page.locator("#tip").isHidden(), true);
+  const cityInfo = tipFor("cityEffectivePercentOfGross");
+  const countyInfo = tipFor("countyEffectivePercentOfGross");
+  const checkMoCityTip = async () => {
+    const text = await page.locator("#tip:visible").textContent();
+    assert.match(text, /gross wages.*single worker earning/s);
+    assert.ok(text.includes(`total ${Number(cityBasic) + Number(countyBasic)}% of gross wages`));
+  };
+  await cityInfo.focus();
+  await checkMoCityTip();
+  await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+  await checkMoCityTip();
+  await countyInfo.dispatchEvent("pointerout", { pointerType: "mouse", bubbles: true });
+  await countyInfo.dispatchEvent("focusout", { bubbles: true });
+  await checkMoCityTip();
+  const slideUnderMouse = async () => {
+    await page.evaluate(() => document.activeElement?.blur());
+    await cityInfo.scrollIntoViewIfNeeded();
+    const box = await cityInfo.boundingBox();
+    const [cx, cy] = [box.x + box.width / 2, box.y + box.height / 2];
+    const moved = await page.evaluate(() => {
+      const before = scrollY;
+      scrollBy(0, before >= 40 ? -40 : 40);
+      return scrollY - before;
+    });
+    assert.notEqual(moved, 0);
+    await page.mouse.move(cx, cy);
+    await page.evaluate(dy => scrollBy(0, -dy), moved);
+    await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+    assert.equal(await cityInfo.evaluate(el => el.matches(":hover")), true);
+    assert.equal(await page.locator("#tip").isHidden(), true);
+    return [cx, cy];
+  };
+  let [cx, cy] = await slideUnderMouse();
+  await cityInfo.dispatchEvent("pointermove", { pointerType: "mouse", clientX: cx, clientY: cy, bubbles: true });
+  assert.equal(await page.locator("#tip").isHidden(), true);
+  await cityInfo.focus();
+  await checkMoCityTip();
+  await page.keyboard.press("Escape");
+  assert.equal(await page.locator("#tip").isHidden(), true);
+  await page.mouse.move(cx + 1, cy);
+  assert.equal(await page.locator("#tip").isHidden(), true);
+  [cx, cy] = await slideUnderMouse();
+  await page.mouse.click(cx, cy);
+  await checkMoCityTip();
+  await page.keyboard.press("Escape");
+  assert.equal(await page.locator("#tip").isHidden(), true);
+  await page.mouse.move(cx + 1, cy);
+  assert.equal(await page.locator("#tip").isHidden(), true);
+  // Leaving the icon or the window and re-entering reopens the tooltip, including at the same coordinates.
+  await cityInfo.dispatchEvent("pointerout", { pointerType: "mouse", bubbles: true });
+  await page.mouse.move(cx + 1, cy);
+  await checkMoCityTip();
+  await page.mouse.move(0, 0);
+  assert.equal(await page.locator("#tip").isHidden(), true);
+  await cityInfo.hover();
+  await checkMoCityTip();
   await page.keyboard.press("Escape");
   await fill("cityEffectivePercentOfGross", 0);
   assert.equal(await origin("cityEffectivePercentOfGross"), "User-entered");
