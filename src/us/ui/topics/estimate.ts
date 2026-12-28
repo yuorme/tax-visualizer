@@ -31,12 +31,6 @@ function displayInputs(
 ): HouseholdJurisdictionResult["inputs"] | NonNullable<HouseholdJurisdictionResult["display"]> {
   const inputs = { ...(result.display ?? result.inputs) };
   const state = result.jurisdiction;
-  // NJ rounds its deduction input, but the property line charges the actual estimate.
-  const bill = inputs.annualOwnerTax;
-  if (state === "US-NJ" && bill.status === "available" && bill.origin === "Default") {
-    const charge = result.tax.lines.find(l => l.id === "property")?.amount;
-    if (charge !== undefined && Math.round(charge) === bill.value) inputs.annualOwnerTax = { ...bill, value: charge };
-  }
   function showBill(kind: "county" | "city") {
     const key = `${kind}EffectivePercentOfGross` as const;
     const rate = inputs[key];

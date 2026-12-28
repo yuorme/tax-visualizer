@@ -9,8 +9,6 @@ export interface WageDraft {
   scenario: UsScenario;
   /** Editor defaults still in use. Required filing-unit facts are always present in the engine contract. */
   defaults: string[];
-  /** Older links and device saves rounded these answers to whole dollars. */
-  exact?: true;
   view?: TopicView;
   /** The highest number in the id of anyone who has been removed. New people get a higher one. */
   retired?: number;
@@ -29,12 +27,11 @@ export function startingDraft(): WageDraft {
 }
 
 /** Normalize both form entries and older saved/shared inputs. Counts, percentages and physical units keep their precision. */
-export function wholeDollarScenario(raw: UsScenario, exact = false): UsScenario {
+export function wholeDollarScenario(raw: UsScenario): UsScenario {
   const scenario = structuredClone(raw);
   for (const adult of scenario.filingUnit.adults) {
     adult.grossAnnualWages = Math.round(adult.grossAnnualWages);
     for (const key of ["annualHealthPremium", "traditional401kAnnual", "roth401kAnnual"] as const) {
-      if (exact && key === "annualHealthPremium") continue;
       if (adult[key] !== undefined) adult[key] = Math.round(adult[key]);
     }
     if (
@@ -69,18 +66,16 @@ export function wholeDollarScenario(raw: UsScenario, exact = false): UsScenario 
     "annualCharitableGifts",
     "annualUnreimbursedMedical",
   ] as const) {
-    if (exact && key === "annualTaxableSpending") continue;
     if (scenario.household[key] !== undefined) scenario.household[key] = Math.round(scenario.household[key]);
   }
-  if (!exact && scenario.homeOverrides?.annualPropertyBill !== undefined)
+  if (scenario.homeOverrides?.annualPropertyBill !== undefined)
     scenario.homeOverrides.annualPropertyBill = Math.round(scenario.homeOverrides.annualPropertyBill);
   return scenario;
 }
 
-export function wageHash({ scenario, defaults, view, retired, exact }: WageDraft) {
+export function wageHash({ scenario, defaults, view, retired }: WageDraft) {
   const hash = usScenarioHash(scenario);
   const extras = new URLSearchParams();
-  if (exact) extras.set("exact", "1");
   if (defaults.length) extras.set("defaults", defaults.join(","));
   if (view) extras.set("topics", JSON.stringify(view));
   if (retired) extras.set("retired", String(retired));
@@ -91,8 +86,8 @@ export function wageHash({ scenario, defaults, view, retired, exact }: WageDraft
 }
 
 /** The household as the editor opens it from a link or a device save. */
-export function openedScenario(raw: UsScenario, exact = false): UsScenario {
-  const rounded = wholeDollarScenario(raw, exact);
+export function openedScenario(raw: UsScenario): UsScenario {
+  const rounded = wholeDollarScenario(raw);
   try {
     return restoreUsScenario(rounded);
   } catch {
@@ -140,24 +135,13 @@ export function acceptDraft(edited: WageDraft, previous: UsScenario = edited.sce
   if (problem) throw new Error(problem);
   try {
     const plain: UsScenario = JSON.parse(JSON.stringify(edited.scenario));
-    const opened = openedScenario(restoreUsScenario(plain), true);
-    const draft: WageDraft = { ...edited, scenario: linkText(opened) === linkText(plain) ? plain : opened };
-    // Only extend a link when the old reader would lose precision.
-    const amounts = [
-      opened.homeOverrides?.annualPropertyBill,
-      opened.household.annualTaxableSpending,
-      ...opened.filingUnit.adults.map(a => a.annualHealthPremium),
-    ];
-    if (amounts.some(n => n !== undefined && !Number.isInteger(n))) draft.exact = true;
-    else delete draft.exact;
+    const opened = openedScenario(restoreUsScenario(plain));
+    const draft = { ...edited, scenario: linkText(opened) === linkText(plain) ? plain : opened };
     const hash = wageHash(draft);
     const params = new URLSearchParams(hash.slice(1));
     const read = supportedVersion(params, hash) ? readUsDraft(params) : null;
     const reopened = read && linkedDraft(read, hash);
-    if (
-      !reopened ||
-      linkText({ ...reopened, scenario: openedScenario(reopened.scenario, reopened.exact) }) !== linkText(draft)
-    )
+    if (!reopened || linkText({ ...reopened, scenario: openedScenario(reopened.scenario) }) !== linkText(draft))
       throw new TypeError("The link opens as another household");
     return { draft, hash };
   } catch (error) {
@@ -175,7 +159,6 @@ export function linkedDraft(scenario: UsScenario, hash: string): WageDraft {
   const draft = {
     scenario,
     defaults: restoredDefaults(scenario.filingUnit, params.get("defaults")?.split(",").filter(Boolean) ?? []),
-    ...(params.get("exact") === "1" && { exact: true as const }),
     ...retiredId(Number(params.get("retired"))),
   };
   try {
@@ -201,7 +184,6 @@ export function savedDraft(): WageDraft {
       scenario,
       defaults: restoredDefaults(scenario.filingUnit, raw.defaults),
       ...(view.success && { view: view.data }),
-      ...(raw.exact === true && { exact: true as const }),
       ...retiredId(raw.retired),
     };
     acceptDraft(draft);

@@ -76,13 +76,13 @@ test("Texas owner: distinct sales, county, city and bill entries affect only the
     ?.set?.("2999.50");
   const changed = topicEstimate(request, data);
   const tax = complete(changed.home);
-  assert.equal(tax.netYearlyTax, 27325.5);
+  assert.equal(tax.netYearlyTax, 27326);
   for (const [id, value] of Object.entries({
     "federal-income": 13176,
     "county-income": 1000,
     "city-income": 2000,
     sales: 500,
-    property: 2999.5,
+    property: 3000,
   }))
     assert.equal(tax.lines.find(l => l.id === id)?.amount, value, id);
   assert.deepEqual(changed.destination, baseline.destination);
@@ -102,11 +102,11 @@ test("Texas renting family: spending changes both columns; the rate changes Texa
   const fields = fieldsFor("Household", s, advanced);
   fields.find(f => f.id === "annualTaxableSpending")?.set?.("19999.5");
   const edited = topicEstimate(request, data);
-  assert.equal(complete(edited.home).netYearlyTax, 19999.5 * 0.082 + 6200 + 1450 + 4843);
-  assert.ok(Math.abs(complete(edited.destination).netYearlyTax - 16676.95505) < 1e-8);
+  assert.equal(complete(edited.home).netYearlyTax, 14133);
+  assert.ok(Math.abs(complete(edited.destination).netYearlyTax - 16677) < 1e-8);
   fields.find(f => f.id === "combinedSalesPercent")?.set?.("10");
   const final = topicEstimate(request, data);
-  assert.equal(complete(final.home).netYearlyTax, 19999.5 * 0.1 + 6200 + 1450 + 4843);
+  assert.equal(complete(final.home).netYearlyTax, 14493);
   assert.deepEqual(final.destination, edited.destination);
 });
 

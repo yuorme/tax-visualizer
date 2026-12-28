@@ -341,7 +341,7 @@ async function checkChoice(t, id, value, name, edit = el => el.selectOption(valu
   assert.equal(await t.total(), amount);
 }
 
-async function checkRate(t, kind, amount) {
+async function checkRate(t, kind, amount, whole) {
   const { page, box } = t;
   const key = `${kind}EffectivePercentOfGross`;
   const name = `${kind === "city" ? "City" : "County"} income tax override (% of gross pay)`;
@@ -362,8 +362,13 @@ async function checkRate(t, kind, amount) {
   );
   const note = page.locator(`#us-assumed-list [data-control="us-topic-${key}"]`);
   const text = await note.textContent();
-  assert.match(text, /income tax estimated at \$[\d,]+\.\d\d · Override \(% of gross pay\)/);
-  if (amount) assert.ok(text.includes(amount));
+  if (amount)
+    assert.equal(
+      text,
+      `${kind === "city" ? "City" : "County"} income tax estimated at ${amount} · Override (% of gross pay)`,
+    );
+  else if (whole) assert.match(text, /income tax estimated at \$[\d,]+ · Override \(% of gross pay\)/);
+  else assert.match(text, /income tax estimated at \$[\d,]+\.\d\d · Override \(% of gross pay\)/);
   await page.locator("#us-assumed").evaluate(el => (el.open = true));
   await note.click();
   await page.waitForFunction(id => document.activeElement?.id === id, `us-topic-${key}`);
@@ -382,38 +387,9 @@ const cases = {
       await t.open(household(home, single, [adult(1, 35, 70000, { annualHealthPremium: 2000 })]), on("Home"));
       await t.topic("Home");
       const total = await t.total();
-      await checkRate(t, kind);
+      await checkRate(t, kind, undefined, home === "US-MI" || home === "US-IN");
       await t.box(`${kind}EffectivePercentOfGross`).press("Tab");
       assert.equal(await t.total(), total);
-    }
-  },
-  async "North Carolina bill, spending and driving match the linked assumptions"(t) {
-    await t.open(
-      household("US-NC", single, [adult(1, 39, 62819)], [], {
-        household: { homeValue: 487321, annualMortgageInterest: 24377, annualCharitableGifts: 15512 },
-      }),
-      on("Home"),
-    );
-    for (const [id, text] of [
-      ["annualPropertyBill", "3092.409948631115"],
-      ["annualTaxableSpending", "13642.105263157895"],
-      ["annualMiles", "14771.595151296551"],
-      ["litresPer100Km", "26.1349537037037"],
-    ]) {
-      const note = t.page.locator(`#us-assumed-list button[data-control="us-topic-${id}"]`);
-      assert.equal(await note.count(), 1);
-      assert.ok((await note.textContent()).includes(text));
-      await t.page.locator("#us-assumed").evaluate(el => (el.open = true));
-      await note.click();
-      const box = t.box(id);
-      assert.equal(await box.inputValue(), text);
-      assert.ok(await box.evaluate(el => el.scrollWidth <= el.clientWidth), id);
-      await t.enter(box, text);
-      assert.equal(await t.total(), "$12,294");
-      assert.equal(await note.count(), 0);
-      await t.reload();
-      assert.equal(await box.inputValue(), text);
-      assert.equal(await t.total(), "$12,294");
     }
   },
   async "Indiana linked county survives a rate, reload, zero and clearing"(t) {
@@ -430,7 +406,7 @@ const cases = {
     const key = "countyEffectivePercentOfGross";
     const box = t.box(key);
     const before = Number((await t.total()).replace(/[$,]/g, ""));
-    await checkRate(t, "county", "$726.00");
+    await checkRate(t, "county", "$726");
     for (const [text, change] of [
       ["1.25", 149],
       ["0", -726],
@@ -446,7 +422,7 @@ const cases = {
       assert.equal(await box.inputValue(), text);
       assert.equal(await t.total(), `$${(before + change).toLocaleString("en-US")}`);
     }
-    await checkRate(t, "county", "$726.00");
+    await checkRate(t, "county", "$726");
   },
   async "Michigan city tax stays an estimate through focus, Undo, sharing and reload"(t) {
     const { page, box, draft, saved, total, undo, enter } = t;
@@ -465,12 +441,10 @@ const cases = {
       await t.topic("Home");
       assert.equal(await total(), "$1,544"); // #1274, $1,543.61 before display rounding
       assert.equal(await rate.inputValue(), "");
-      await checkRate(t, "city", "$22.58");
-      assert.equal(
-        await page.locator('#us-local-home [data-line="city-income"]').textContent(),
-        "$23 · City returns · Default",
-      );
-      assert.equal(await box(`${key}-origin`).textContent(), "Estimated annual tax $22.58");
+      await checkRate(t, "city", "$23");
+      assert.match(await page.locator('#us-local-home [data-line="city-income"]').textContent(), /^\$23 at 0\.12%/);
+      assert.equal(await box(`${key}-origin`).textContent(), "$23");
+      assert.ok(await box(`${key}-origin`).isVisible());
       assert.equal((await draft()).homeOverrides?.[key], undefined);
       assert.equal((await saved()).homeOverrides?.[key], undefined);
     }

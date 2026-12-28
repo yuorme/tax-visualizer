@@ -134,7 +134,6 @@ export interface TopicField {
   // Explicit input and effective engine value can differ, e.g. a payroll reduction capped at wages.
   entry: string;
   effective: string;
-  beside?: string;
   /** Formatted amount used in the total. Null means no amount is available to name. */
   resolved?: string | null;
   hint?: string;
@@ -152,7 +151,7 @@ const round = (n: number, digits: number) => Number(n.toFixed(digits)).toString(
 const formatCents = (n: number) => round(n, 2);
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2 });
 const validNumber = /^(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i;
-type NumericKind = "amount" | "cents" | "age" | "days" | "money" | "percent" | "months" | "distance" | "efficiency";
+type NumericKind = "cents" | "age" | "days" | "money" | "percent" | "months" | "distance" | "efficiency";
 
 function markMixed(adult: UsScenario["filingUnit"]["adults"][number], state: UsScenario["home"], mixed: boolean) {
   const states = new Set(adult.mixedPensions);
@@ -581,15 +580,15 @@ export function fieldsFor(
     help = "",
   ) {
     function display(n: number) {
-      if (kind === "efficiency") return n === 0 && !metric ? "∞" : String(displayEfficiency(n, view.units));
-      if (kind === "distance") return String(metric ? metricDistance(n, "us") : n);
+      if (kind === "efficiency") return n === 0 && !metric ? "∞" : round(displayEfficiency(n, view.units), 6);
+      if (kind === "distance") return round(metric ? metricDistance(n, "us") : n, 0);
       if (kind === "money") return String(Math.round(n));
       return String(n);
     }
     const evidence = resolved && "evidence" in resolved ? resolved.evidence : undefined;
     const source = evidence && evidenceText(evidence, estimate?.sources ?? {});
     const prefill = resolved?.status === "available" ? display(resolved.value) : "";
-    const field: TopicField = {
+    fields.push({
       id,
       label,
       entered: entry !== undefined,
@@ -608,7 +607,7 @@ export function fieldsFor(
           (kind === "percent" && n > 100) ||
           (kind === "age" && !Number.isSafeInteger(n)) ||
           (kind === "months" && (!Number.isInteger(n) || n > 12)) ||
-          ((kind === "money" || kind === "amount") && !Number.isSafeInteger(Math.round(n)))
+          (kind === "money" && !Number.isSafeInteger(Math.round(n)))
         )
           throw new Error(
             `Enter ${label.toLowerCase()} ${kind === "percent" ? "from 0 to 100" : kind === "months" ? "as whole months from 0 to 12" : "as a nonnegative number"}, or clear the field for its default.`,
@@ -620,9 +619,7 @@ export function fieldsFor(
         if (!Number.isFinite(value)) throw new Error(`Enter a finite value for ${label.toLowerCase()}.`);
         write(value);
       },
-    };
-    fields.push(field);
-    return field;
+    });
   }
   function choice(
     id: string,
@@ -665,18 +662,17 @@ export function fieldsFor(
     resolved?: ResolvedInput,
     hint = "",
   ) {
-    return numeric(
+    numeric(
       key,
       label,
-      key === "annualPropertyBill"
-        ? "amount"
-        : key === "ksRefundAdvance" ||
-            key === "dcIncomeTaxPaid" ||
-            key === "wiPropertyTaxPaid" ||
-            key === "dcPropertyTaxPaid" ||
-            key === "nePtcQualifiedPaid"
-          ? "money"
-          : "percent",
+      key === "annualPropertyBill" ||
+        key === "ksRefundAdvance" ||
+        key === "dcIncomeTaxPaid" ||
+        key === "wiPropertyTaxPaid" ||
+        key === "dcPropertyTaxPaid" ||
+        key === "nePtcQualifiedPaid"
+        ? "money"
+        : "percent",
       s.homeOverrides?.[key],
       resolved,
       n => {
@@ -1017,7 +1013,7 @@ export function fieldsFor(
     shared(
       "annualTaxableSpending",
       "Annual taxable spending (USD)",
-      "amount",
+      "money",
       "Enter household spending before sales tax to override the table estimate, including when railroad benefit repayments affect the income row.",
     );
     const salesExample = s.filingUnit.adults.some(outsideWorkingAgeCoverage) && seniorResidenceExample(s.home)?.sales;
@@ -1055,7 +1051,7 @@ export function fieldsFor(
           : localHelp(inputs?.countyEffectivePercentOfGross),
       );
       const useFee = wv && s.homeOverrides?.cityEffectivePercentOfGross === undefined;
-      const city = scoped(
+      scoped(
         "cityEffectivePercentOfGross",
         "City effective % of gross wages",
         useFee ? undefined : inputs?.cityEffectivePercentOfGross,
@@ -1063,8 +1059,6 @@ export function fieldsFor(
           ? "Leave blank to use the municipal service fee based on covered worker-weeks. Enter a percentage of household gross wages to replace the fee."
           : localHelp(inputs?.cityEffectivePercentOfGross),
       );
-      if (s.home === "US-MI" && !city.entered && inputs?.miCityTax?.tax.status === "available")
-        city.beside = city.effective;
       for (const kind of ["county", "city"]) {
         const bill = home?.tax.lines.find(line => line.id === `${kind}-income` && line.householdLocal);
         if (!bill) continue;
@@ -1079,6 +1073,7 @@ export function fieldsFor(
       if (useFee) {
         // Show the actual fee in Basic and as the Advanced placeholder. The
         // benchmark percentage would change the charge if entered as an override.
+        const city = fields[fields.length - 1];
         const fee = home?.tax.lines.find(line => line.id === "city-income");
         if (fee?.amount !== undefined) {
           city.resolved = usd(fee.amount);
@@ -1122,11 +1117,10 @@ export function fieldsFor(
     );
     for (const [i, adult] of adults.entries()) {
       const worker = workers[i];
-      const premium = numeric(
+      numeric(
         `premium-${i + 1}`,
         `Earner ${i + 1} annual health premium (USD)`,
-        // Hawaii's wage cap can leave a fraction of a cent.
-        s.home === "US-HI" || !Number.isInteger(adult.annualHealthPremium ?? 0) ? "amount" : "money",
+        "money",
         adult.annualHealthPremium,
         worker?.healthPremium,
         n => {
@@ -1134,11 +1128,6 @@ export function fieldsFor(
           setOptional(adult, "annualHealthPremium", n);
         },
       );
-      if (s.home === "US-HI" && !premium.entered && premium.entry.includes(".")) {
-        premium.beside = `Assumed $${premium.entry}`;
-        premium.entry = "";
-        premium.effective = premium.beside;
-      }
       choice(
         `treatment-${i + 1}`,
         `Earner ${i + 1} premium treatment`,
@@ -1533,16 +1522,18 @@ export function fieldsFor(
       const { state, key: id, hint } = bill;
       if (!showsComparisonBill(s, view, state)) continue;
       const label = "label" in bill ? bill.label : `${state.slice(3)} final annual property tax bill (USD)`;
-      const field = numeric(
+      fields.push({
         id,
         label,
-        "amount",
-        s[id],
-        view.destination === state ? away?.inputs.annualOwnerTax : undefined,
-        value => setComparisonBill(s, bill, value),
+        alwaysEditable: true,
+        entered: s[id] !== undefined,
+        entry: s[id]?.toString() ?? "",
+        effective: "",
         hint,
-      );
-      field.alwaysEditable = true;
+        set(v) {
+          setComparisonBill(s, bill, v ? parseCents(v, label, id) : undefined);
+        },
+      });
       askPayment(state);
     }
     if (showsState(s.home, view, "US-PA")) {

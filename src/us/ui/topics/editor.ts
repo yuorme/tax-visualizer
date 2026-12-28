@@ -4,9 +4,11 @@ import { pruneDcDisabilityClaimants, type UsScenario } from "../../contracts/hou
 import { jurisdictionSchema } from "../../contracts/values.ts";
 import type { TextBoxes } from "../boxes.ts";
 import { personGroup } from "../people.ts";
+import { usd } from "../regions/chart.ts";
 import { seniorHome } from "../wages/result.ts";
 import {
   baseOf,
+  billElsewhere,
   boxesFor,
   type Card,
   cardOfTopic,
@@ -754,6 +756,12 @@ export function topicEditor(
       return { ...f, entered: !!half.text, entry: half.text ?? "", effective: half.text ?? "", hideClear: !half.text };
     const away = estimate?.destination.status === "available" ? estimate.destination : undefined;
     if (f.entered || !estimate) return f;
+    const there = billElsewhere(f.id);
+    if (there && there === view.destination?.slice(3)) {
+      const bill = away?.inputs.annualOwnerTax;
+      const text = bill?.status === "available" ? String(Math.round(bill.value)) : "";
+      return { ...f, entry: text, effective: text };
+    }
     if (f.id.startsWith("nmCoveredQuarters-")) {
       const used = [estimate.home, away]
         .flatMap(column => (column?.status === "available" ? column.assumptions : []))
@@ -922,7 +930,10 @@ export function topicEditor(
               : known && !/\bEnter\b/.test(f.effective)
                 ? "Assumed"
                 : "";
-      if (f.beside) origin.textContent = f.beside;
+      if (f.id === "cityEffectivePercentOfGross" && !f.entered && estimate?.home.status === "available") {
+        const city = estimate.home.inputs.miCityTax?.tax;
+        if (city?.status === "available") origin.textContent = usd(city.value);
+      }
       origin.classList.toggle("sr-only", origin.textContent === "User-entered");
       if (estimate && f.id === "homeValue" && !f.entered) {
         const states = [
@@ -941,8 +952,12 @@ export function topicEditor(
             ? ""
             : f.effective;
         const raw = pending.get(f.id) ?? f.entry;
-        const text = isMoney(f) || f.id === "annualMiles" ? grouped(raw) : raw;
-        row.classList.toggle("us-long", text.length > 12);
+        const text =
+          isMoney(f) || f.id === "annualMiles"
+            ? grouped(raw)
+            : f.id === "litresPer100Km" && /^\d+\.\d{3,}$/.test(raw)
+              ? String(Math.round(Number(raw) * 10) / 10)
+              : raw;
         if (estimate && !f.entered && !pending.has(f.id)) prefills.set(el, text);
         // The worker's reply brings the default back. Blanking it until then would drop the visitor's selection.
         if (estimate || text || !el.value || el.value !== prefills.get(el)) boxes.show(el, text);

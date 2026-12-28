@@ -14,9 +14,6 @@ import { evidenceText } from "../topics/evidence.ts";
 import { creditAssumption, incomeLimit } from "./credits.ts";
 import type { WageEstimate } from "./estimate.ts";
 
-// A displayed answer must survive being read back as a number.
-export const answerDollars = (value: number) => (Number.isInteger(value) ? usd(value) : `$${value}`);
-const miles = (value: number) => (Number.isInteger(value) ? value.toLocaleString("en-US") : String(value));
 const quantity = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
 type Column = Extract<WageEstimate, { status: "available" }>;
 
@@ -200,10 +197,10 @@ function typicalAmounts(results: Results, name: (id: string) => string) {
     if (input?.status !== "available" || input.origin !== "Default") return;
     const value =
       input.unit === "L/100km"
-        ? `${displayEfficiency(input.value, "us")} mpg`
+        ? `${Math.round(displayEfficiency(input.value, "us"))} mpg`
         : input.unit === "miles/year"
-          ? `${miles(input.value)} miles a year`
-          : `${answerDollars(input.value)}${unit}`;
+          ? `${Math.round(input.value).toLocaleString("en-US")} miles a year`
+          : `${usd(input.value)}${unit}`;
     (input.value ? list : zero).push({ id: `us-topic-${id}`, label: name(id), value });
   }
   if (defaults.has("tenure"))
@@ -254,7 +251,7 @@ function propertyBill(column: WageEstimate, { tenure }: UsScenario, id: string |
     {
       id: id ?? "",
       label: "Property tax bill",
-      value: `${answerDollars(bill.value)} a year`,
+      value: `${usd(bill.value)} a year`,
       ...(assumed?.billKind === "scaled" && { note: assumed.effective }),
       ...(assumed?.billKind === "ordinary" && { note: "A typical bill, without a senior discount." }),
       ...(!id && { where: "home" }),
@@ -477,15 +474,17 @@ export function showAssumed(
         const rate = column.inputs[key];
         const override = localOverride(key, state) && rate.status === "inapplicable";
         if (amount === undefined || (!amount && !override)) continue;
-        const value = id === "sales" && rate.status === "available" ? `${rate.value}%` : usd(amount);
+        const value = id === "sales" && rate.status === "available" ? `${quantity.format(rate.value)}%` : usd(amount);
+        const charge =
+          (column.inputs.miCityTax && id === "city-income") || (column.inputs.inCountyTax && id === "county-income")
+            ? value
+            : cents.format(amount);
         const control = `us-topic-${key}`;
         if (state !== scenario.home) answers.push({ id: "", label, value, where: "home" });
         else if (names.has(control) && scenario.homeOverrides?.[key] === undefined)
           homeRates.push([
             control,
-            override
-              ? `${label} estimated at ${cents.format(amount)} · Override (% of gross pay)`
-              : `${label} ${value}`,
+            override ? `${label} estimated at ${charge} · Override (% of gross pay)` : `${label} ${value}`,
           ]);
       }
     }
@@ -794,9 +793,9 @@ export function showBreakdown(root: HTMLElement, results: Results) {
 const cents = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 
 function assumptionValue(input: Extract<ResolvedInput, { status: "available" }>) {
-  if (input.unit === "L/100km") return `${displayEfficiency(input.value, "us")} US mpg`;
-  if (input.unit === "miles/year") return `${miles(input.value)} miles/year`;
-  if (input.unit.startsWith("USD")) return answerDollars(input.value) + input.unit.slice(3);
+  if (input.unit === "L/100km") return `${quantity.format(displayEfficiency(input.value, "us"))} US mpg`;
+  if (input.unit === "miles/year") return `${Math.round(input.value).toLocaleString("en-US")} miles/year`;
+  if (input.unit.startsWith("USD")) return usd(input.value) + input.unit.slice(3);
   return `${quantity.format(input.value)} ${input.unit}`;
 }
 
@@ -864,11 +863,11 @@ function ratesAndSources(
       override &&
       `${cents.format(override.wageTax)} on wages at ${override.percent}% (User-entered) · ${cents.format(override.retirementTax)} on retirement (City returns)`;
     const rate = miCity
-      ? " · City returns"
+      ? `${miCity.effectivePercentOfGross !== undefined ? ` at ${quantity.format(miCity.effectivePercentOfGross)}%` : ""} · City returns`
       : ct40
         ? " · CT-40"
         : !serviceFee && !line.householdLocal && input.status === "available" && input.unit === "percent"
-          ? ` at ${input.value}%`
+          ? ` at ${id === "city-income" && input.origin === "User-entered" ? input.value : quantity.format(input.value)}%`
           : "";
     const origin = input.status === "available" ? ` · ${input.origin}` : "";
     const amount = element("dd");
