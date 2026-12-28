@@ -105,7 +105,6 @@ async function play({ seed, actions, nmBill }) {
   const locked = id => refused && !edited.has(groupOf(id));
   let open = null; // { id, text, arrived }
   let pauseAt = null;
-  let prefilled = null;
   const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
   const saves = () => [
     JSON.parse(new URLSearchParams(location.hash.slice(1)).get("draft")),
@@ -205,13 +204,12 @@ async function play({ seed, actions, nmBill }) {
     same("the region lock", bar("west").disabled, refused);
     for (const [id, text] of Object.entries(form)) if (open?.id !== id) same(id, byId(id).value, text);
     for (const [id, old] of topicBoxes()) {
-      const el = byId(id);
-      const blankBill = id === bill && accepted.bill === undefined && !waiting.has(bill);
-      const busy = blankBill && byId("us-results").hasAttribute("data-busy");
-      if (id === bill && (!blankBill || open?.id === id)) prefilled = null;
-      else if (blankBill && !busy) prefilled = el;
-      const expected = blankBill ? (busy && prefilled !== el ? "" : nmBill) : (waiting.get(id) ?? old);
-      if (open?.id !== id) same(id, el?.value, expected);
+      if (open?.id === id) continue;
+      const got = byId(id)?.value;
+      // Filled only when a reply arrives while the box is closed; edit-topics.mjs checks the prefill itself.
+      if (id === bill && accepted.bill === undefined && !waiting.has(bill)) {
+        if (got !== "" && got !== nmBill) fail(id, got, `"" or ${JSON.stringify(nmBill)}`);
+      } else same(id, got, waiting.get(id) ?? old);
     }
     if (open) same(`open ${open.id}`, byId(open.id).value.trim(), open.text);
   }
