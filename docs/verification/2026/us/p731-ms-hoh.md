@@ -63,13 +63,12 @@ Beyond federal Head of Household (`26 U.S.C. § 2(b)` and `§ 7703(b)`), Mississ
    Form 80-100 p. 6 nor the MS DOR FAQ nor Form 89-350 ([cached withholding guide][ms-guide], lines 861–876)
    settles whether a dependent child born during the tax year who lived in the home from birth satisfies
    Form 80-100's "living in the home with you for the entire year" requirement; the household contract also
-   lacks birth-date and residence-since-birth facts. Under the pre-launch `$15` materiality rule
-   (`docs/agents/us-engine.md` and `docs/SCOPE.md`, until #640), when no dependent lived there all year and a
+   lacks birth-date and residence-since-birth facts. When no dependent lived there all year and a
    newborn (`age === 0` IRC § 152 dependent) is present, `other-bases.ts` prices the household's optimal
    Mississippi tax under both Head of Family and Single (choosing the better of standard vs. itemized for each
    status) and emits `filingUnit.mississippiHeadOfFamilyResidence` ([#755][issue755]) only when
    `|Single − Head of Family| > $15` (or when schedule/credit data are unavailable to price the difference).
-   The `$15` is project policy, not a Mississippi amount; it is read from `head-of-family-residence-gap-materiality`
+   The calculation uses a fixed `$15` bound from `head-of-family-residence-gap-materiality`
    in `data/us/2026/base-parameters/MS.yaml` (`estimated: true`). When the difference is `$15` or less, it completes
    with the higher-tax status, which is Single in every case found; Single also breaks a tie, as the strict
    reading of the full-year rule. Above `$15`, the household calculator (`resolveMississippiNewborn` in
