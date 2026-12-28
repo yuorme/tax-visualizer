@@ -14,6 +14,7 @@ import {
   cards,
   choiceOf,
   labelOf,
+  paymentBill,
   placeOf,
   tipOf,
 } from "./cards.ts";
@@ -370,7 +371,7 @@ export function topicEditor(
     if (id.startsWith("orWbf")) return id.replace(/^\w+/, "orWbf");
     if (id.startsWith("socialSecurity")) return `social-security ${id.replace(/.*-/, "retirement-")}`;
     if (topic === "Retirement" && /-\d+$/.test(id)) return id.replace(/.*-/, "retirement-");
-    return linkedBoxes.find(boxes => boxes.includes(id))?.[0] ?? id;
+    return paymentBill(id, lastScenario.home) ?? linkedBoxes.find(boxes => boxes.includes(id))?.[0] ?? id;
   }
 
   /** A care person's card. It keeps its elements when people above it leave. */
@@ -813,7 +814,7 @@ export function topicEditor(
     const seen = new Set<string>();
     const all = cards[name].topics.flatMap(topic =>
       askedBy(topic, s, estimate).flatMap((f): Placed[] => {
-        const place = placeOf(topic, f.id, s.tenure === "renter");
+        const place = placeOf(topic, f.id, s.tenure === "renter", s.home);
         if (place.card !== name || seen.has(f.id)) return [];
         seen.add(f.id);
         return [{ f, topic, order: needed.has(f.id) && place.order < 0 ? 99 : place.order }];
@@ -1143,7 +1144,7 @@ export function topicEditor(
       if (id === orPath || id.startsWith("care-") || id === "dc-care") return "children";
       for (const topic of topicNames)
         if (askedBy(topic, lastScenario, lastEstimate).some(f => f.id === id))
-          return placeOf(topic, id, lastScenario.tenure === "renter").card;
+          return placeOf(topic, id, lastScenario.tenure === "renter", lastScenario.home).card;
     },
 
     render,

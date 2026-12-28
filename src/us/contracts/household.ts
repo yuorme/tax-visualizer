@@ -1310,15 +1310,21 @@ export const comparisonBills = [
     "RI-1040H credit",
     "the tax paid or payable for this year after local exemptions, freezes and credits. Enter any adjusted line 2 amount separately, including the qualifying land rent equivalent.",
   ),
+  paidBill(
+    "IL",
+    "Illinois",
+    "Schedule ICR credit",
+    "property tax paid this year after exemptions and freezes, usually the prior year’s levy. Include qualifying back taxes. Exclude unpaid installments, interest, penalties and fees.",
+  ),
+  paidBill(
+    "ME",
+    "Maine",
+    "Property Tax Fairness Credit",
+    "the full tax you paid this year after exemptions. Enter deferred tax paid by Maine separately.",
+  ),
 ] as const satisfies readonly { state: Jurisdiction; key: string; name: string; hint: string }[];
 
-// Saved comparisons can include the cash payments before the editor can collect
-// the corresponding qualifying amounts. Keep the form's list unchanged (#1113).
-export const savedComparisonBills = [
-  ...comparisonBills,
-  comparisonKey("IL", "Illinois"),
-  comparisonKey("ME", "Maine"),
-] as const;
+export const savedComparisonBills = comparisonBills;
 
 type ComparisonBillKey = (typeof savedComparisonBills)[number]["key"];
 const optionalBill = moneyInCents.optional();
@@ -1468,7 +1474,7 @@ export const scenarioSchema = z
 /** US views submit monetary entries in whole USD. The engine also accepts historical fractional-dollar fixtures. */
 export type UsScenario = z.infer<typeof scenarioSchema>;
 
-const qualifyingPayments = [
+export const qualifyingPayments = [
   { state: "US-ME", key: "meEligiblePropertyTax" },
   { state: "US-IL", key: "ilEligiblePropertyTax" },
 ] as const;

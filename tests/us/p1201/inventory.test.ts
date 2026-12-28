@@ -2,16 +2,10 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { z } from "zod";
 import { defaultUsScenario } from "../../../src/ui/country/us-scenario.ts";
-import {
-  changeHome,
-  parseScenario,
-  savedComparisonBills,
-  scenarioSchema,
-  type UsScenario,
-} from "../../../src/us/contracts/household.ts";
+import { changeHome, parseScenario, scenarioSchema, type UsScenario } from "../../../src/us/contracts/household.ts";
 import { clearedAnswers, undoableChange } from "../../../src/us/ui/cleared.ts";
 import { removePeople } from "../../../src/us/ui/people.ts";
-import { applyTopicPending, setComparisonBill } from "../../../src/us/ui/topics/fields.ts";
+import { applyTopicPending } from "../../../src/us/ui/topics/fields.ts";
 import { viewSchema } from "../../../src/us/ui/topics/view.ts";
 
 // Enumerate the *saved* contract, including unmounted fields, old claims, union alternatives and amounts
@@ -84,12 +78,12 @@ const stateOf = (path: string) => {
   const key = path.replace(/^(filingUnit|homeOverrides)\./, "");
   return `US-${key.slice(0, 2).toUpperCase()}` as UsScenario["home"];
 };
-test("every saved amount has a classification, including bills outside the editor", () => {
+test("every saved amount has a classification, including every comparison bill", () => {
   assert.ok(all.includes("filingUnit.adults[].unfiledSocialSecurity.gross"));
   assert.ok(all.includes("homeOverrides.ksHomestead.svrBaseYear.tax"));
   assert.ok(all.includes("homeOverrides.pa1000.qualifyingPropertyTaxPaid"));
   assert.ok(all.includes("filingUnit.nmPitRc.qualifyingCare{}[].dailyFee"));
-  assert.ok(comparisons.length >= 20);
+  assert.equal(comparisons.length, 21);
   for (const key of other)
     assert.ok(
       all.some(path => path === key || path.startsWith(`${key}.`)),
@@ -335,8 +329,6 @@ function fresh(path: string, facts: Facts) {
 for (const [index, path] of [...parcels, ...comparisons, "homeOverrides.inLakeResidentialCreditClaimed"].entries()) {
   test(`${path} · fresh household after each edit and Undo, then 200 seeded edits`, () => {
     const comparison = comparisons.includes(path);
-    // For the two unmounted #1113 controls exercise the saved bill directly, without opening the editor gate.
-    const locked = ["ilComparisonPropertyBill", "meComparisonPropertyBill"].includes(path);
     let model = initial;
     let current = fresh(path, model);
     assert.notEqual(at(current, path), undefined);
@@ -366,17 +358,12 @@ for (const [index, path] of [...parcels, ...comparisons, "homeOverrides.inLakeRe
           facts[action] = false;
         } else {
           const value = action === "same" ? model.bill : action === "clear" ? undefined : 3500 + n;
-          if (locked) {
-            const bill = savedComparisonBills.find(b => b.key === path);
-            assert.ok(bill);
-            setComparisonBill(next, bill, value);
-          } else
-            applyTopicPending(
-              "Home",
-              next,
-              viewSchema.parse({ destination: comparison ? stateOf(path) : undefined }),
-              new Map([[comparison ? path : "annualPropertyBill", value?.toString() ?? ""]]),
-            );
+          applyTopicPending(
+            "Home",
+            next,
+            viewSchema.parse({ destination: comparison ? stateOf(path) : undefined }),
+            new Map([[comparison ? path : "annualPropertyBill", value?.toString() ?? ""]]),
+          );
           facts.bill = value;
           if (action !== "same") facts.original = false;
         }

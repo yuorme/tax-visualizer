@@ -1,7 +1,7 @@
 // Which card of the page each question sits on, in the words the visitor reads. The questions themselves, and what they
 // write, come from fields.ts.
 import { jurisdictionNames } from "../../../ui/country/jurisdiction-names.ts";
-import type { UsScenario } from "../../contracts/household.ts";
+import { qualifyingPayments, type UsScenario } from "../../contracts/household.ts";
 import type { TopicField } from "./fields.ts";
 import type { Topic } from "./view.ts";
 
@@ -275,11 +275,28 @@ const isPensionKind = (base: string) => /^[a-z]{2}Pension$/.test(base);
 /** The property tax bill for the same home in another state. */
 export const billElsewhere = (id: string) => /^([a-z]{2})ComparisonPropertyBill$/.exec(id)?.[1].toUpperCase();
 
+/** A qualifying payment is finished with the bill for its own state. */
+export function paymentBill(id: string, home: UsScenario["home"]) {
+  const payment = qualifyingPayments.find(p => p.key === id);
+  if (payment) return boxesFor("annualPropertyBill", payment.state, home)[0];
+}
+
 /** The card, and whether the question is an ordinary one. Everything else is folded away. */
-export function placeOf(topic: Topic, id: string, renter: boolean): { card: Card; order: number } {
+export function placeOf(
+  topic: Topic,
+  id: string,
+  renter: boolean,
+  home?: UsScenario["home"],
+): { card: Card; order: number } {
+  const bill = home && paymentBill(id, home);
+  if (bill || billElsewhere(id)) {
+    const at = Object.keys(ordinary).indexOf("annualPropertyBill");
+    // Home bill, home payment, comparison bill, comparison payment.
+    const parent = bill === "annualPropertyBill" ? at : at + 0.5;
+    return { card: "home", order: bill ? parent + 0.25 : parent };
+  }
   const base = baseOf(id);
   if (base === "orWfhdcHouseholdMember") return { card: "children", order: 0 };
-  if (billElsewhere(id)) return { card: "home", order: Object.keys(ordinary).indexOf("annualPropertyBill") + 0.5 };
   const order = Object.keys(ordinary).indexOf(base);
   // An owner is only asked for the rent of the land under a mobile home.
   const common = order >= 0 && !(base === "monthlyQualifyingRent" && !renter);

@@ -134,18 +134,19 @@ for (const [state, key] of [
   ["IL", "ilEligiblePropertyTax"],
   ["ME", "meEligiblePropertyTax"],
 ] as const)
-  test(`${state} · no editor for a partial qualifying payment`, () => {
+  test(`${state} · the full qualifying payment links to the editable amount`, () => {
     const s = household(state, 70, 40000, 8000);
     const before = read(s);
     const share = before.find(key);
-    assert.ok(share && "limitation" in share && share.limitation.includes("can’t"));
+    assert.ok(share && "control" in share && share.control === key);
     assert.equal(share.value, 8000);
     assert.ok(!read(household(state, 70, 40000, "rent")).find(key));
-    s.filingUnit[key] = 8000;
-    assert.equal(read(s).total, before.total);
-    s.filingUnit[key] = 0;
-    assert.ok(!read(s).find(key));
-    assert.ok(read(s).total > before.total);
+    assert.equal(read(before.edit(key, "8000")).total, before.total);
+    const zero = read(before.edit(key, "0"));
+    assert.ok(!zero.find(key));
+    assert.ok(zero.total > before.total);
+    assert.ok(!read(household(state, 70, 40000, 0)).find(key));
+    assert.ok(!read(household(state, 70, 300000, 3300)).find(key));
   });
 
 test("NM · a statewide average has no single county equivalent", () => {

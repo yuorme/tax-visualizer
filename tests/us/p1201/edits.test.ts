@@ -30,7 +30,7 @@ function total(s: UsScenario, state = s.home) {
   return Number(chart[0].total?.toFixed(2));
 }
 
-// Signed annual totals and credit arithmetic in docs/verification/2026/us/p1201.md.
+// Signed annual totals and credit arithmetic in docs/verification/2026/us/p1201.md and p1113.md.
 for (const [state, wages, bill, details, personal, start, wrong, right, fallback] of [
   [
     "US-MA",
@@ -54,6 +54,8 @@ for (const [state, wages, bill, details, personal, start, wrong, right, fallback
     485,
     3055.8,
   ],
+  ["US-ME", 40000, 4600, { meEligiblePropertyTax: 2300 }, { meDisabledVeteran: false }, 8500, 9800, 8500, 7500],
+  ["US-IL", 40000, 5000, { ilEligiblePropertyTax: 1000 }, {}, 9753, 11453, 11253, 9353],
   ["US-ME", 40000, 1600, { meDeferredTax: 2000 }, { meDisabledVeteran: false }, 7200, 5500, 7500, 7500],
   [
     "US-PA",

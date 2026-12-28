@@ -5,6 +5,7 @@ import { chromium } from "playwright";
 import { tsImport } from "tsx/esm/api";
 import { topicContextsFor } from "../../../scripts/e2e-shards.ts";
 import {
+  assumptions,
   awayTotal,
   breakdown,
   card,
@@ -14,6 +15,7 @@ import {
   homeTotal,
   more,
   observeDc,
+  settled,
 } from "../../e2e/helpers/finish-edits.mjs";
 
 const { exerciseDcCare } = await tsImport("../../e2e/helpers/edit-dc-care.mjs", import.meta.url);
@@ -1530,6 +1532,119 @@ async function exercise(page) {
   await fits();
 }
 
+// #1113. Keep the credit basis, the cash bill and the visitor's device draft separate.
+function billOwner(code, wages = 40000, bill, answers = {}) {
+  const s = defaultUsScenario();
+  s.home = `US-${code}`;
+  s.household = { annualTaxableSpending: 0, annualMiles: 0 };
+  Object.assign(s.filingUnit.adults[0], { age: 70, grossAnnualWages: wages, annualHealthPremium: 0 });
+  Object.assign(s.filingUnit, answers);
+  if (bill !== undefined) s.homeOverrides = { home: s.home, year: s.year, annualPropertyBill: bill };
+  return s;
+}
+
+async function openBills(page, s, destination, html = file) {
+  const topics = { topic: "Home", advanced: ["Home"], units: "us", destination: `US-${destination}` };
+  await page.goto("about:blank");
+  await page.goto(`${html}${new URL(link(s)).hash}&topics=${encodeURIComponent(JSON.stringify(topics))}`);
+  await settled(page);
+}
+
+async function readPage(page) {
+  await settled(page);
+  const { draft, device, ...seen } = await page.evaluate(() => {
+    const input = id => document.getElementById(id);
+    return {
+      draft: JSON.parse(new URLSearchParams(location.hash.slice(1)).get("draft")),
+      device: JSON.parse(localStorage.getItem("taxcmp-us"))?.scenario,
+      totals: [input("us-home-total").textContent, input("us-away-total").textContent],
+      locked: input("us-home").disabled,
+      unfinished: input("us-unfinished")?.textContent,
+      cleared: input("us-cleared")?.textContent,
+      fields: Object.fromEntries(
+        Array.from(document.querySelectorAll("#us-topics input"), el => [el.id.slice(9), el.value]),
+      ),
+    };
+  });
+  const { country, year, ...stored } = device;
+  assert.deepEqual(draft, stored);
+  return { saved: draft, ...seen };
+}
+
+async function qualifyingBills(page) {
+  const field = id => page.locator(`#us-topic-${id}`);
+  const reset = id => page.locator(".us-topic-row", { has: field(id) }).locator("button.linkbtn");
+  const keys = ["meEligiblePropertyTax", "ilEligiblePropertyTax"];
+  const bills = ["annualPropertyBill", "ilComparisonPropertyBill"];
+  await openBills(page, billOwner("ME"), "IL");
+  for (const [i, key] of keys.entries()) {
+    await card(page, "deductions");
+    await assumptions(page);
+    const button = page.locator(`#us-assumed-list button[data-control="us-topic-${key}"]`);
+    assert.equal(await button.count(), 1);
+    await button.press("Enter");
+    const box = field(key);
+    assert.equal(await box.evaluate(el => el === document.activeElement), true);
+    assert.equal(await box.inputValue(), "");
+    assert.equal(await box.getAttribute("placeholder"), "3,000");
+    assert.equal(await field(`${key}-origin`).textContent(), "Assumed");
+    assert.equal(await reset(key).isVisible(), false);
+    const row = page.locator(".us-topic-row", { has: box });
+    assert.equal(await row.evaluate(el => el.previousElementSibling.querySelector("input").id), `us-topic-${bills[i]}`);
+    assert.match(await row.locator(".info").getAttribute("data-tip"), i ? /seller reimbursements/ : /10 acres/);
+    assert.match(await row.locator("label").textContent(), /Amount that qualifies for the credit \((Maine|Illinois)\)/);
+    const before = await readPage(page);
+    await box.fill("2300");
+    const pending = await readPage(page);
+    assert.equal(pending.locked, true);
+    assert.match(pending.unfinished, /\$3,000/);
+    assert.match(await page.textContent("#us-form-error"), /property tax bill/);
+    assert.deepEqual(pending.saved, before.saved);
+    assert.deepEqual(pending.totals, before.totals);
+    assert.equal(await field(bills[i]).isEnabled(), true);
+    assert.equal(await field(bills[1 - i]).isDisabled(), true);
+    assert.equal(await field(keys[1 - i]).isDisabled(), true);
+    await page.click("#us-undo");
+    assert.equal(await box.inputValue(), "");
+    if (i) await box.fill("2300");
+    await field(bills[i]).fill("3300");
+    if (!i) await box.fill("2300");
+    const partial = await readPage(page);
+    assert.equal(partial.saved.filingUnit[key], 2300);
+    assert.equal(partial.totals[i], i ? "$9,688" : "$8,500");
+    assert.equal(await button.count(), 0);
+    await reset(key).click();
+    const blank = await readPage(page);
+    assert.equal(blank.saved.filingUnit[key], undefined);
+    assert.equal(blank.totals[i], i ? "$9,638" : "$7,500");
+    assert.equal(await box.getAttribute("placeholder"), "3,300");
+    await box.fill("0");
+    assert.equal((await readPage(page)).totals[i], i ? "$9,803" : "$9,200");
+    await box.fill("4000");
+    const capped = await readPage(page);
+    assert.equal(capped.totals[i], blank.totals[i]);
+    assert.equal(capped.saved.filingUnit[key], 4000);
+    await box.fill("2300");
+    await box.fill("-1");
+    await reset(bills[i]).click();
+    const removed = await readPage(page);
+    assert.equal(removed.locked, false);
+    assert.match(removed.cleared, /eligible tax/);
+    assert.equal(removed.saved.filingUnit[key], undefined);
+    await page.click("#us-undo-cleared");
+    assert.deepEqual((await readPage(page)).saved, partial.saved);
+    await field(bills[i]).fill("oops");
+    await box.fill("500");
+    await field(bills[i]).fill("5000");
+    const replaced = await readPage(page);
+    assert.equal(replaced.saved.filingUnit[key], 500);
+    assert.equal(replaced.totals[i], i ? "$11,478" : "$10,900");
+  }
+  await page.reload();
+  assert.deepEqual((await readPage(page)).totals, ["$10,900", "$11,478"]);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+}
+
 const contexts = topicContextsFor(process.argv.slice(2));
 const browser = await chromium.launch();
 try {
@@ -1541,6 +1656,7 @@ try {
     finishEdits(page);
     const errors = [];
     page.on("pageerror", e => errors.push(e.message));
+    if (width === 375 && colorScheme === "light") await qualifyingBills(page);
     await exercise(page);
     await exerciseDcCare(page);
     assert.deepEqual(errors, []);
