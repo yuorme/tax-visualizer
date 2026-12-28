@@ -85,6 +85,7 @@ Steps:
    Ignore fractional-dollar US money inputs. Display rounding is minor unless it reorders a comparison.
 8. For each process change (retro proposals, `AGENTS.md`, `CLAUDE.md`, `docs/agents/`), weigh evidence for and against:
    the incident or numbers cited, missed defects, cost, overlap with existing rules. Recommend keep, revise or drop.
+   In a retro these need your closest check. Follow the [retro checks](retros.md#milestone-retros).
 
 Write scratch scripts outside the worktree with an editor. Avoid heredocs. Read only summaries or failures
 from long output and sample large fixtures by script.

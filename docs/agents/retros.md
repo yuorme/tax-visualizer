@@ -17,8 +17,9 @@ The orchestrator writes the retro and a fresh reviewer always reviews it before 
 get the closest check because they steer every later session. For each one the reviewer recomputes the evidence, asks
 whether the rule would have prevented the cost and follows [step 8](reviewer.md).
 
-Propose one to five process changes in one PR for the user, each tied to a number in the retro. Be parsimonious: use
-as few as the evidence supports, and edit, merge or remove a rule before adding one. The user can lift the cap.
+Propose only the process changes the evidence justifies, usually one to five and none if nothing does. Put them in one
+PR for the user, each tied to a number in the retro. Be parsimonious: edit or merge an existing rule before adding one,
+and remove or merge a rule with each change where you can. The user can lift the cap.
 Drop a rule that a later retro shows had no effect.
 
 Aim for 200 lines across `AGENTS.md` and `CLAUDE.md` and under about 100 per `docs/agents/` role file.
