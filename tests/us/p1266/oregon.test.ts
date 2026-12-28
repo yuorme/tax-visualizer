@@ -350,6 +350,77 @@ test("both saved No answers remain visible when only resetting both changes the 
   assert.deepEqual(page(reopened).fields, []);
 });
 
+function medicalFamily(away: boolean, wages: number) {
+  const s = family(away);
+  s.filingUnit.adults[0].grossAnnualWages = wages;
+  s.household.annualUnreimbursedMedical = 19000;
+  assert.ok(s.filingUnit.dependentCare);
+  Object.assign(s.filingUnit.dependentCare.persons[0], { netExpenses: 10000, incapableOfSelfCare: true });
+  return s;
+}
+
+function reload(s: UsScenario) {
+  const { hash } = acceptDraft({ scenario: s, defaults: [] });
+  const reopened = readUsDraft(new URLSearchParams(hash.slice(1)));
+  assert.ok(reopened);
+  return reopened;
+}
+
+test("medical overlap cannot hide a saved answer across the two-member poverty ceiling", () => {
+  for (const away of [false, true]) {
+    for (const wages of [64920, 64921, 65000]) {
+      const s = medicalFamily(away, wages);
+      const totals = [];
+      for (const value of [false, true]) {
+        answer(s, 2, value);
+        const reopened = reload(s);
+        const { fields, result } = page(reopened);
+        assert.deepEqual(
+          fields.map(f => [f.id, f.entry, !!f.choices]),
+          [[id(2), String(value), true]],
+        );
+        assert.ok(result.netTax !== null);
+        totals.push(result.netTax);
+        if (wages !== 65000) continue;
+        assert.equal(result.netTax.toFixed(2), value ? "7438.60" : "9938.60");
+        reopened.filingUnit.dependents[1].childTaxCreditQualifyingChild = true;
+        const claimed = reload(reopened);
+        const after = page(claimed);
+        assert.equal(after.result.netTax?.toFixed(2), value ? "5089.60" : "7589.60");
+        assert.deepEqual(
+          after.fields.map(f => [f.id, f.effective, f.resetOnly, f.choices]),
+          value ? [] : [[id(2), "No", true, undefined]],
+        );
+        if (!value) {
+          answer(claimed, 2);
+          assert.equal(page(claimed).result.netTax?.toFixed(2), "5089.60");
+        }
+      }
+      // Size three pays 25%. Size two pays 4% at the ceiling and zero above it.
+      assert.equal((totals[0] - totals[1]).toFixed(2), wages === 64920 ? "2100.00" : "2500.00");
+    }
+  }
+});
+
+test("medical overlap after a combined Reset leaves both saved No answers accessible", () => {
+  for (const away of [false, true]) {
+    const s = medicalFamily(away, 90000);
+    const children = s.filingUnit.dependents;
+    Object.assign(children[1], { [key]: false, childTaxCreditQualifyingChild: true });
+    children.push({ ...children[1], id: "third", age: 15 });
+    const reopened = reload(s);
+    for (const [i, expected] of [12798, 12798, 12398].entries()) {
+      const { fields, result } = page(reopened);
+      assert.equal(Math.round(result.netTax ?? NaN), expected);
+      assert.deepEqual(
+        fields.map(f => [f.id, f.effective, f.resetOnly, f.choices]),
+        [2, 3].slice(i).map(n => [id(n), "No", true, undefined]),
+      );
+      if (i < 2) answer(reopened, 2 + i);
+    }
+  }
+});
+
 test("cohabiting parents count the teen only on the claiming return", () => {
   const s = family();
   const teens = s.filingUnit.dependents;
@@ -533,6 +604,26 @@ test("an unclaimed sibling cannot make the saved custody answer relevant after r
       const { fields, result } = page(reopened);
       assert.equal(result.netTax?.toFixed(2), golden.sibling.toFixed(2));
       assert.deepEqual(fields, []);
+    }
+  }
+});
+
+test("changing the answered teen to an unclaimed sibling hides No and offers only Reset for Yes", () => {
+  for (const value of [false, true]) {
+    const s = family();
+    const teen = s.filingUnit.dependents[1];
+    teen.eitcQualifyingChild = false;
+    answer(s, 2, value);
+    teen.relationship = "sibling";
+    const { fields, result } = page(s);
+    assert.equal(result.netTax?.toFixed(2), value ? "-5085.34" : "-5185.34");
+    assert.deepEqual(
+      fields.map(f => [f.id, f.effective, f.resetOnly, f.choices]),
+      value ? [[id(2), "Yes", true, undefined]] : [],
+    );
+    if (value) {
+      answer(s, 2);
+      assert.equal(page(s).result.netTax?.toFixed(2), "-5185.34");
     }
   }
 });

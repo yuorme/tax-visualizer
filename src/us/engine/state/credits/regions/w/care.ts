@@ -268,9 +268,19 @@ function membershipTrials(env: CreditEnvironment, params: Fields, reset: boolean
           : jurisdictionInputs,
     },
   };
+  function price(collect?: Trial) {
+    try {
+      return oregon(trialEnv, params, collect);
+    } catch (error) {
+      // A different missing fact can stop a hypothetical Reset after membership is known.
+      // Keep those controls unless we can prove that every size pays the same credit.
+      if (!reset || !(error instanceof CoverageError)) throw error;
+      return undefined;
+    }
+  }
   // At either membership stop, collect the child and continue as No.
   const trial: Trial = { missing: new Set() };
-  const first = oregon(trialEnv, params, trial);
+  const first = price(trial);
   const movable = [];
   const questions = new Map<string, "ask" | "saved">();
   for (const [i, child] of dependents.entries()) {
@@ -288,10 +298,11 @@ function membershipTrials(env: CreditEnvironment, params: Fields, reset: boolean
   for (const child of movable) child[membership] = false;
   const awards = new Set([first]);
   for (let yes = 0; yes <= movable.length; yes++) {
+    if (awards.has(undefined)) break;
     if (yes) movable[yes - 1][membership] = true;
-    if (yes !== priced) awards.add(oregon(trialEnv, params));
+    if (yes !== priced) awards.add(price());
   }
-  if (awards.size === 1) return first;
+  if (awards.size === 1 && first !== undefined) return first;
   for (const [id, mode] of questions) jurisdictionInputs.orCareMembers?.set(id, mode);
 }
 
@@ -308,14 +319,8 @@ function oregonCredit(env: CreditEnvironment, params: Fields) {
     result = membershipTrials(env, params, false) ?? error;
   }
 
-  if (jurisdictionInputs.orCareMembers && filingUnit.dependents.some(d => d[membership] !== undefined)) {
-    try {
-      membershipTrials(env, params, true);
-    } catch (error) {
-      // A missing fact after a hypothetical Reset cannot invalidate the entered return.
-      if (!(error instanceof CoverageError)) throw error;
-    }
-  }
+  if (jurisdictionInputs.orCareMembers && filingUnit.dependents.some(d => d[membership] !== undefined))
+    membershipTrials(env, params, true);
   if (result instanceof CoverageError) throw result;
   return result;
 }

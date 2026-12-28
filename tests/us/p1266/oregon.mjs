@@ -224,11 +224,58 @@ async function run() {
       assert.equal(await box(n).textContent(), "No");
       assert.equal(draft().filingUnit.dependents[n - 1][key], false);
     }
+    const twoNo = page.url();
     await reset(2);
     await total("$13,462");
     await reset(3);
     await total("$13,062");
     await calculator();
+    async function medicalBills(url) {
+      await page.goto("about:blank");
+      await page.goto(url);
+      await settled(page);
+      await card(page, "deductions");
+      await page.fill("#us-topic-annualUnreimbursedMedical", "19000");
+      await card(page, "children");
+      await page.check("#us-topic-care-incapable-1");
+      await settled(page);
+    }
+    await medicalBills(twoNo);
+    await total("$12,798");
+    await page.reload();
+    await total("$12,798");
+    await card(page, "children", false);
+    for (const n of [2, 3]) {
+      assert.equal(await box(n).textContent(), "No");
+      await reset(n);
+      await total(n === 2 ? "$12,798" : "$12,398");
+    }
+    away = false;
+    await display(375, "dark");
+    await medicalBills(savedLink.href);
+    await page.fill("#us-topic-care-expenses-1", "10000");
+    await card(page, "household");
+    await page.fill("#us-wages-1", "65000");
+    await card(page, "children", false);
+    for (const value of ["true", "false"]) {
+      if (value === "false") await choose(root + 2, value);
+      const expected = value === "true" ? "$7,439" : "$9,939";
+      await total(expected);
+      await page.reload();
+      await total(expected);
+      await card(page, "children", false);
+      assert.equal(await box(2).inputValue(), value);
+    }
+    await childDetails(page, 2);
+    await page.check("#us-childTaxCreditQualifyingChild-2");
+    await total("$7,590");
+    await page.reload();
+    await total("$7,590");
+    await card(page, "children", false);
+    assert.equal(await box(2).textContent(), "No");
+    await reset(2);
+    await total("$5,090");
+    assert.equal(await box(2).count(), 0);
     // A shared link can include a January age the page cannot edit.
     const params = new URLSearchParams(savedLink.hash.slice(1));
     const saved = JSON.parse(params.get("draft"));
@@ -236,7 +283,7 @@ async function run() {
     saved.filingUnit.dependentCare.persons[0].orAgeOnJanuary1 = 6;
     params.set("draft", JSON.stringify(saved));
     savedLink.hash = params.toString();
-    away = false;
+    await display(1280, "light");
     await page.goto("about:blank");
     await page.goto(savedLink.href);
     await total("$29,822");
