@@ -92,6 +92,8 @@ Keep tool output out of context to limit cost.
   with `backlog`.
 - Stop fixing if a fix adds a blocking wrong result absent on `main` or a second fix fails on the same field.
   Rebuild the sound part as a smaller PR on `main` or get a [written design](../retros/milestone-12-part-5.md) first.
+  When the rule that shows or hides a question or note fails two review rounds (a blind pair is one round), the next
+  version shows the item whenever entered facts don't rule it out ([M12](../retros/milestone-12-part-11.md)).
 - Decide approval under the [final fix rule](merge.md#merge-queue). Tax logic changes always need fresh review.
 - Batch approved research PRs that conflict only in `sources/INDEX.md`. Once the batch includes each reviewed head
   with its own files unchanged and every added index row, follow the [merge procedure](merge.md#merge-queue).

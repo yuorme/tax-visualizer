@@ -38,6 +38,15 @@ reads in the dispatch log.
 Close completed, failed and cancelled jobs with `quota-router log-job end <id>`. Add `--tokens N` only for
 this job’s known increment.
 
+## Coder briefs
+
+- To fill a missing result, extend only the branch that has none and keep every correct answer. Documented errors
+  follow [orchestrator.md](orchestrator.md). When a change makes several fields or files depend on each other, start
+  from a written design ([M12](../retros/milestone-12-part-11.md)).
+- For US money inputs carry the owner's whole-dollar rule (rates can be fractional). For a new US field or note name
+  the inventory tests `p1177` and `p1238`. If a task needs a file that another open PR owns, wait or stack; the
+  exemptions in `AGENTS.md` stay ([M12](../retros/milestone-12-part-11.md)).
+
 ## Launching Claude Code from Codex
 
 In the agent’s assigned worktree, run `claude -p --agent <role> --model <cli-id> --effort <level>` with the brief
