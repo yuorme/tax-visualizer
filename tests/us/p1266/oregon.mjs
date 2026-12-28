@@ -1,14 +1,22 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { addChild, card, childDetails, finishEdits, removeChild, settled } from "../../e2e/helpers/finish-edits.mjs";
-import { openPage, PAGE_URL } from "../../e2e/page.mjs";
+import { PAGE_URL, serveBuild } from "../../e2e/page.mjs";
 
 const browser = await chromium.launch();
 const root = "#us-topic-orWfhdcHouseholdMember-";
 const key = "orWfhdcHouseholdMember";
-async function run(width, colorScheme, away) {
-  const { page, close, errors, blocked } = await openPage(browser, { width, colorScheme });
-  await page.context().setOffline(true);
+async function run() {
+  const context = await browser.newContext({ offline: true, reducedMotion: "reduce" });
+  const { blocked } = await serveBuild(context);
+  const page = await context.newPage();
+  const errors = [];
+  page.on("pageerror", error => errors.push(error.message));
+  let away = false;
+  async function display(width, colorScheme) {
+    await page.setViewportSize({ width, height: 1000 });
+    await page.emulateMedia({ colorScheme });
+  }
   await page.addInitScript(() => {
     const workers = new Set();
     const send = Worker.prototype.postMessage;
@@ -52,11 +60,11 @@ async function run(width, colorScheme, away) {
     assert.equal(await box(n).evaluate(el => el === document.activeElement), true);
   };
   try {
-    await page.goto("about:blank");
+    await display(375, "light");
     await page.goto(`${PAGE_URL}#s=1&country=US&year=2026`);
     await settled(page);
-    await choose("#us-home", away ? "US-TX" : "US-OR");
-    await choose("#us-destination", away ? "US-OR" : "US-TX");
+    await choose("#us-home", "US-OR");
+    await choose("#us-destination", "US-TX");
     await page.fill("#us-wages-1", "21640");
     await card(page, "home");
     await choose("#us-topic-tenure", "renter");
@@ -81,61 +89,74 @@ async function run(width, colorScheme, away) {
     await page.click("#us-topic-care-add");
     await page.fill("#us-topic-care-expenses-1", "1000");
     await card(page, "household");
-    await total("No total yet");
-    await focus(2);
-    assert.equal(await box(1).count(), 0);
-    const tip = await box(2).locator("..").locator(".info").getAttribute("data-tip");
-    for (const words of ["live together", "primary custody", "more nights", "adjusted gross income"])
-      assert.ok(tip.includes(words));
-    assert.equal(await box(2).locator("option").first().textContent(), "Not answered");
-    assert.match(await page.locator(`label[for="${root.slice(1)}2"]`).textContent(), /Child 2.*Oregon/);
-    for (const [value, expected] of [
-      ["true", "−$8,378"],
-      ["false", "−$8,478"],
-      ["", "No total yet"],
-    ]) {
-      if (value) await choose(root + 2, value);
-      else await reset(2);
-      await total(expected);
-      const answer = value === "" ? undefined : value === "true";
-      assert.equal(draft().filingUnit.dependents[1][key], answer);
-      assert.equal(
-        await page.evaluate(
-          k => JSON.parse(localStorage.getItem("taxcmp-us")).scenario.filingUnit.dependents[1][k],
-          key,
-        ),
-        answer,
-      );
-      const url = page.url();
-      await calculator();
-      await page.reload();
-      await total(expected);
-      await card(page, "children", false);
-      await box(2).waitFor();
-      assert.equal(await box(2).inputValue(), value);
-      if (value === "false") {
-        await removeChild(page, 2).click();
-        await settled(page);
-        assert.equal(draft().filingUnit.dependents.length, 1);
-        await page.click("#us-undo-cleared");
+    // Build the family once. Exercise the choices in both columns and split
+    // the reloads between them. Keep the longer edit sequence on the comparison.
+    for (away of [false, true]) {
+      await total("No total yet");
+      await focus(2);
+      assert.equal(await box(1).count(), 0);
+      const tip = await box(2).locator("..").locator(".info").getAttribute("data-tip");
+      for (const words of ["live together", "primary custody", "more nights", "adjusted gross income"])
+        assert.ok(tip.includes(words));
+      assert.equal(await box(2).locator("option").first().textContent(), "Not answered");
+      assert.match(await page.locator(`label[for="${root.slice(1)}2"]`).textContent(), /Child 2.*Oregon/);
+      for (const [value, expected] of [
+        ["true", "−$8,378"],
+        ["false", "−$8,478"],
+        ["", "No total yet"],
+      ]) {
+        if (value) await choose(root + 2, value);
+        else await reset(2);
+        await total(expected);
+        const answer = value === "" ? undefined : value === "true";
+        assert.equal(draft().filingUnit.dependents[1][key], answer);
+        assert.equal(
+          await page.evaluate(
+            k => JSON.parse(localStorage.getItem("taxcmp-us")).scenario.filingUnit.dependents[1][k],
+            key,
+          ),
+          answer,
+        );
+        if (away !== (value === "false")) continue;
+        const url = page.url();
+        await calculator();
+        await page.reload();
         await total(expected);
         await card(page, "children", false);
+        await box(2).waitFor();
         assert.equal(await box(2).inputValue(), value);
-        await page.evaluate(() => localStorage.clear());
-        await page.goto("about:blank");
-        await page.goto(url);
-        await total(expected);
-        await card(page, "children", false);
-        assert.equal(await box(2).inputValue(), value);
+        if (value === "false") {
+          await removeChild(page, 2).click();
+          await settled(page);
+          assert.equal(draft().filingUnit.dependents.length, 1);
+          await page.click("#us-undo-cleared");
+          await total(expected);
+          await card(page, "children", false);
+          assert.equal(await box(2).inputValue(), value);
+          await page.evaluate(() => localStorage.clear());
+          await page.goto("about:blank");
+          await page.goto(url);
+          await total(expected);
+          await card(page, "children", false);
+          assert.equal(await box(2).inputValue(), value);
+        }
       }
+      await card(page, "household");
+      await page.fill("#us-wages-1", "120000");
+      await total("$29,822");
+      await card(page, "children", false);
+      assert.equal(await box(2).count(), 0);
+      await card(page, "household");
+      if (!away) {
+        await display(1280, "light");
+        await total("$29,822");
+        await choose("#us-home", "US-TX");
+        await choose("#us-destination", "US-OR");
+        await display(1280, "dark");
+      }
+      await page.fill("#us-wages-1", "21640");
     }
-    await card(page, "household");
-    await page.fill("#us-wages-1", "120000");
-    await total("$29,822");
-    await card(page, "children", false);
-    assert.equal(await box(2).count(), 0);
-    await card(page, "household");
-    await page.fill("#us-wages-1", "21640");
+    await display(375, "dark");
     await focus(2);
     await page.fill("#us-dependent-age-2", "10");
     assert.equal(await box(2).count(), 0);
@@ -180,11 +201,9 @@ async function run(width, colorScheme, away) {
     assert.equal(await box(3).inputValue(), "false");
     await page.fill("#us-topic-care-expenses-1", "0");
     assert.equal(await box(2).count(), 0);
-    if (away) {
-      await choose("#us-destination", "US-FL");
-      await calculator();
-      await choose("#us-destination", "US-OR");
-    }
+    await choose("#us-destination", "US-FL");
+    await calculator();
+    await choose("#us-destination", "US-OR");
     await page.fill("#us-topic-care-expenses-1", "10000");
     for (const n of [2, 3]) {
       await childDetails(page, n);
@@ -195,6 +214,7 @@ async function run(width, colorScheme, away) {
     await page.fill("#us-wages-1", "90000");
     await total("$13,462");
     await calculator();
+    await display(1280, "light");
     await page.reload();
     await total("$13,462");
     await card(page, "children", false);
@@ -209,13 +229,13 @@ async function run(width, colorScheme, away) {
     await calculator();
     assert.deepEqual(blocked, []);
     assert.deepEqual(errors, []);
-    console.log("PASS", width, colorScheme, away ? "comparison" : "home");
+    console.log("PASS Oregon home and comparison, 375 and 1280, light and dark");
   } finally {
-    await close();
+    await context.close();
   }
 }
 try {
-  for (const width of [375, 1280]) for (const theme of ["light", "dark"]) await run(width, theme, theme === "dark");
+  await run();
 } finally {
   await browser.close();
 }

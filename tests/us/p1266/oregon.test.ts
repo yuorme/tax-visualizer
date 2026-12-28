@@ -383,15 +383,15 @@ test("joint filers with a resident stepchild use the combined earnings and the c
   }
 });
 
-function filed(income: number, expenses: number, teens = 1) {
+function filed(income: number, expenses: number, teens = 1, age = 7, joint = false) {
   const input = stage(
     {
       id: "membership",
       jurisdiction: "US-OR",
       income,
-      status: "head-of-household",
+      status: joint ? "married-filing-jointly" : "head-of-household",
       tax: 0,
-      childAges: [7, 14, 15].slice(0, 1 + teens),
+      childAges: [age, 14, 15].slice(0, 1 + teens),
       programs: ["or-working-family-dependent-care-v1"],
       expected: {},
       net: 0,
@@ -400,29 +400,29 @@ function filed(income: number, expenses: number, teens = 1) {
   );
   input.federalCareSource = "filed";
   for (const d of input.filingUnit.dependents.slice(1)) d.childTaxCreditQualifyingChild = false;
-  input.filingUnit.dependentCare = { persons: [{ personId: "child-0", ageAtCare: 7, netExpenses: expenses }] };
+  input.filingUnit.dependentCare = { persons: [{ personId: "child-0", ageAtCare: age, netExpenses: expenses }] };
   assert.equal(input.federal.pass, "final");
   const lines = input.federal.lines;
   lines.additionalLines = {
     careNetExpenses: expenses,
     careQualifyingPersons: 1,
     careExcludedBenefits: 0,
-    careExpenseBasis: expenses,
+    careExpenseBasis: joint ? 0 : expenses,
   };
   const calculate = createStateCreditCalculator({ federalData: year.federal });
-  function check(expected: number | null) {
+  function check(expected: number | null, gap: string = key) {
     for (const federal of [input.federal, { pass: "preliminary" as const, linesBeforeIncomeTaxSalt: lines }]) {
       const result = calculate({ ...input, federal });
       if (expected === null) {
         assert.equal(result.status, "incomplete");
-        assert.ok(result.gaps.some(g => g.path === key));
+        assert.ok(result.gaps.some(g => g.path === gap));
       } else {
         assert.equal(result.status, "complete");
         assert.equal(result.value.returnLines["credit:or-working-family-dependent-care:applied"], expected);
       }
     }
   }
-  return { teens: input.filingUnit.dependents.slice(1), check };
+  return { row: input.filingUnit.dependentCare.persons[0], teens: input.filingUnit.dependents.slice(1), check };
 }
 
 test("filed credit compares rounded dollars at the poverty ceiling and on either side", () => {
@@ -442,5 +442,205 @@ test("equal endpoint credits can hide a different credit at size three", () => {
   for (const [n, credit] of golden.interior.entries()) {
     for (const [i, d] of teens.entries()) d[key] = i < n;
     check(credit);
+  }
+});
+
+const oregon = { ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === "US-OR") };
+function personal(s: UsScenario) {
+  return calculateHousehold(s, oregon, { requireExplicitAnswers: true }).results[0];
+}
+
+function careFamily(income: number, expenses: number, age: number, spouse?: number) {
+  const s = family();
+  const u = s.filingUnit;
+  Object.assign(u.adults[0], { grossAnnualWages: income, orSevereDisability: false });
+  if (spouse !== undefined) {
+    u.filingStatus = "married-filing-jointly";
+    u.adults.push({ ...u.adults[0], id: "spouse", grossAnnualWages: spouse });
+  }
+  s.orWbfHours = Object.fromEntries(u.adults.filter(a => a.grossAnnualWages).map(a => [a.id, 2080]));
+  u.dependents[0].age = age;
+  u.dependentCare = { persons: [{ personId: u.dependents[0].id, ageAtCare: age, netExpenses: expenses }] };
+  return { s, row: u.dependentCare.persons[0], children: u.dependents };
+}
+
+for (const { income, joint, expenses, credit, total } of golden.january) {
+  test(`January ages and custody agree after rounding or the earnings cap at $${income}`, () => {
+    const { check, teens, row } = filed(income, expenses, 1, 6, joint);
+    const f = careFamily(income, expenses, 6, joint ? 0 : undefined);
+    for (const member of [undefined, false, true]) {
+      f.children[1][key] = teens[0][key] = member;
+      for (const age of [undefined, 5, 6]) {
+        f.row.orAgeOnJanuary1 = row.orAgeOnJanuary1 = age;
+        check(credit);
+        const result = personal(f.s);
+        assert.equal(result.tax.netYearlyTax?.toFixed(2), total.toFixed(2));
+        assert.equal(result.inputs.orCareMembers?.size, 0);
+      }
+    }
+  });
+}
+
+test("January age changes the filed credit and personal return with the same two members", () => {
+  const { check, teens, row } = filed(21640, 1000, 1, 6);
+  const f = careFamily(21640, 1000, 6);
+  f.children[1][key] = teens[0][key] = false;
+  check(null, "orAgeOnJanuary1");
+  const result = personal(f.s);
+  assert.equal(result.incomeTax.status, "incomplete");
+  assert.ok(result.incomeTax.gaps.some(g => g.path === "orAgeOnJanuary1"));
+  for (const { age, credit, total } of golden.ageStep) {
+    f.row.orAgeOnJanuary1 = row.orAgeOnJanuary1 = age;
+    check(credit);
+    assert.equal(personal(f.s).tax.netYearlyTax, total);
+  }
+});
+
+test("an unclaimed sibling cannot make the saved custody answer relevant after reload", () => {
+  const { teens, check } = filed(90000, 10000, 2);
+  Object.assign(teens[1], { relationship: "sibling", eitcQualifyingChild: false });
+  check(0);
+  for (const away of [false, true]) {
+    const s = family(away);
+    const u = s.filingUnit;
+    assert.ok(u.dependentCare);
+    u.dependentCare.persons[0].netExpenses = 10000;
+    u.dependents.push({
+      ...u.dependents[1],
+      id: "sibling",
+      relationship: "sibling",
+      age: 15,
+      eitcQualifyingChild: false,
+    });
+    answer(s, 2, false);
+    u.adults[0].grossAnnualWages = 90000;
+    const { hash } = acceptDraft({ scenario: s, defaults: [] });
+    const reopened = readUsDraft(new URLSearchParams(hash.slice(1)));
+    assert.ok(reopened);
+    assert.equal(reopened.filingUnit.dependents[1][key], false);
+    for (const value of [false, true, undefined]) {
+      reopened.filingUnit.dependents[1][key] = value;
+      const { fields, result } = page(reopened);
+      assert.equal(result.netTax?.toFixed(2), golden.sibling.toFixed(2));
+      assert.deepEqual(fields, []);
+    }
+  }
+});
+
+test("two saved Yes answers count separately on both filed passes", () => {
+  const { teens, check } = filed(21640, 1000, 2);
+  for (const teen of teens) Object.assign(teen, { [key]: true, monthsInHome: 5, eitcQualifyingChild: false });
+  for (const [i, credit] of golden.savedYesCredit.entries()) {
+    if (i) delete teens[i - 1][key];
+    check(credit);
+  }
+});
+
+test("both saved Yes answers have Reset even when only resetting both changes tax", () => {
+  const s = family();
+  const u = s.filingUnit;
+  u.adults[0].grossAnnualWages = 10500;
+  u.dependents.push({ ...u.dependents[1], id: "third", age: 15 });
+  for (const teen of u.dependents.slice(1))
+    Object.assign(teen, { [key]: true, monthsInHome: 5, eitcQualifyingChild: false });
+  for (const [i, total] of golden.savedYes.entries()) {
+    const { fields, result } = page(s);
+    assert.equal(Math.round(result.netTax ?? NaN), total);
+    assert.deepEqual(
+      fields.map(f => [f.id, f.effective, f.resetOnly, f.choices]),
+      [2, 3].slice(i).map(n => [id(n), "Yes", true, undefined]),
+    );
+    if (fields.length) answer(s, 2 + i);
+  }
+});
+
+test("500 partial Oregon returns publish exactly the invariant totals and ask only consequential questions", () => {
+  let seed = 1281;
+  const pick = (n: number) => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return Math.floor((seed / 2 ** 32) * n);
+  };
+  for (let i = 0; i < 500; i++) {
+    const age = [3, 6, 7, 1 + pick(12)][pick(4)];
+    const { s, row, children } = careFamily(
+      5000 + pick(105000),
+      [1, 5, 1 + pick(15000)][pick(3)],
+      age,
+      pick(2) ? (pick(4) ? pick(40000) : 0) : undefined,
+    );
+    const removed: { id: string; set: (yes: boolean) => void }[] = [];
+    if (pick(3))
+      removed.push({
+        id: "orAgeOnJanuary1",
+        set: yes => {
+          row.orAgeOnJanuary1 = age - Number(!yes);
+        },
+      });
+    else row.orAgeOnJanuary1 = age - pick(2);
+    const count = 1 + pick(4);
+    for (let n = 1; n <= count; n++) {
+      const teen = { ...children[1], id: `teen-${n}`, age: 14 + pick(3) };
+      children[n] = teen;
+      teen.relationship = pick(2) ? "stepchild" : "child";
+      teen.monthsInHome = [5, 7, 12, 12][pick(4)];
+      teen.eitcQualifyingChild = teen.monthsInHome > 6;
+      teen.childTaxCreditQualifyingChild = teen.eitcQualifyingChild && !pick(4);
+      delete teen[key];
+      if (teen.childTaxCreditQualifyingChild || !teen.eitcQualifyingChild) continue;
+      if (pick(3))
+        removed.push({
+          id: teen.id,
+          set: yes => {
+            teen[key] = yes;
+          },
+        });
+      else teen[key] = !!pick(2);
+    }
+    const unanswered = children.filter(d => d[key] === undefined);
+    const partial = personal(s);
+    const totals = Array.from({ length: 2 ** removed.length }, (_, mask) => {
+      for (const [bit, fact] of removed.entries()) fact.set(!!(mask & (1 << bit)));
+      const complete = personal(s);
+      assert.equal(complete.tax.status, "complete", `completion ${mask} of family ${i}`);
+      return complete.tax.netYearlyTax;
+    });
+    const expected = new Set(totals).size === 1 ? totals[0] : null;
+    assert.equal(partial.tax.netYearlyTax, expected, `family ${i}`);
+    const relevant = removed
+      .filter((_, bit) => totals.some((v, mask) => v !== totals[mask ^ (1 << bit)]))
+      .map(f => f.id);
+    const asked = unanswered.filter(d => partial.inputs.orCareMembers?.has(d.id));
+    assert.deepEqual(
+      asked.map(d => d.id),
+      relevant.filter(k => k !== "orAgeOnJanuary1"),
+      `family ${i}`,
+    );
+    if (partial.incomeTax.status === "incomplete")
+      for (const gap of partial.incomeTax.gaps)
+        assert.ok(gap.path === key ? asked.length : relevant.includes(gap.path), `family ${i}: ${gap.path}`);
+  }
+});
+
+test("a January age gap alone never opens a custody menu, even for a saved answer", () => {
+  // $41,000 falls in row J for both five and six members.
+  const { s, children, row } = careFamily(41000, 1000, 6);
+  for (let i = 0; i < 3; i++)
+    children.push({ ...children[1], id: `claimed-${i}`, childTaxCreditQualifyingChild: true });
+  for (const member of [undefined, true, false]) {
+    children[1][key] = member;
+    delete row.orAgeOnJanuary1;
+    const result = personal(s);
+    assert.equal(result.inputs.orCareMembers?.size, 0);
+    assert.equal(result.incomeTax.status, "incomplete");
+    assert.ok(result.incomeTax.gaps.some(g => g.path === "orAgeOnJanuary1"));
+    for (const { age, credit } of golden.ageStep) {
+      row.orAgeOnJanuary1 = age;
+      const { incomeTax } = personal(s);
+      assert.equal(incomeTax.status, "complete");
+      assert.equal(
+        incomeTax.value.stateTaxes[0].returnLines["credit:or-working-family-dependent-care:applied"],
+        credit,
+      );
+    }
   }
 });

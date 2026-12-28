@@ -67,17 +67,20 @@ function california(env: CreditEnvironment, params: Fields) {
 type CarePerson = NonNullable<FilingUnit["dependentCare"]>["persons"][number];
 
 // A birthday on January 1 is the exception to December age minus one. Age at service can narrow the range.
-function januaryAges(unit: FilingUnit, person: CarePerson) {
-  const member = [...unit.adults, ...unit.dependents].find(member => member.id === person.personId);
+function januaryAges(unit: FilingUnit, person: CarePerson, visitor: boolean) {
+  const adult = unit.adults.find(a => a.id === person.personId);
+  const member = adult ?? unit.dependents.find(d => d.id === person.personId);
   const lower = Math.max(0, (member?.age ?? person.ageAtCare) - 1);
   const upper = person.ageAtCare;
-  const adult = unit.adults.find(a => a.id === person.personId);
-  const knownAge =
-    adult?.januaryFirstBirthday === undefined
-      ? undefined
-      : Math.max(0, adult.age - (adult.januaryFirstBirthday ? 0 : 1));
-  const age = person.orAgeOnJanuary1 ?? knownAge;
-  if (age !== undefined && (age < lower || age > upper || (knownAge !== undefined && knownAge !== age)))
+  const known =
+    member && (member.januaryFirstBirthday !== undefined || visitor)
+      ? Math.max(0, member.age - Number(!member.januaryFirstBirthday))
+      : undefined;
+  const age = person.orAgeOnJanuary1 ?? known;
+  if (
+    age !== undefined &&
+    (age < lower || age > upper || (adult && adult.januaryFirstBirthday !== undefined && known !== age))
+  )
     careGap("orAgeOnJanuary1", "January age must agree with age at service and year end.");
   return [age ?? lower, age ?? upper];
 }
@@ -124,60 +127,53 @@ function oregon({ input, federalData }: CreditEnvironment, params: Fields) {
   if (!persons.length) return 0;
   const halfYear = number(rule.params, "ordinary-half-year-months", "months");
   // Lines 11–15 test household membership separately, including custody and foster placements.
-  const members = new Set(unit.adults.map(a => a.id));
-  for (const p of persons) {
-    if (p.incapableOfSelfCare || !unit.dependents.some(d => d.id === p.personId)) members.add(p.personId);
-  }
-  const careRows = care.persons;
+  const recipients = new Map(persons.map(p => [p.personId, p]));
+  const careRows = new Map(care.persons.map(p => [p.personId, p]));
+  let assumed = false;
   function membership(dependent: FilingUnit["dependents"][number]) {
-    const record = careRows.find(p => p.personId === dependent.id);
+    const record = careRows.get(dependent.id);
+    const recipient = recipients.get(dependent.id);
     const resident = record?.residenceTestMet ?? (dependent.age === 0 || dependent.monthsInHome > halfYear);
     // Lines 12 and 14 follow custody in either direction, independently of the care age.
     const isChild = dependent.relationship === "child" || dependent.relationship === "stepchild";
     if (isChild) {
       const release = unit.maForm1?.people?.[dependent.id]?.dependency;
       if (release === "signed-release") return false;
-      if (
-        release === "released-to-other-parent" ||
-        ((record || visitor) && persons.some(p => p.personId === dependent.id))
-      )
-        return resident || members.has(dependent.id);
+      if (release === "released-to-other-parent" || ((record || visitor) && recipient))
+        return resident || !!recipient?.incapableOfSelfCare;
     }
-    if (members.has(dependent.id)) return true;
+    if (recipient?.incapableOfSelfCare) return true;
     // Line 14 uses at least half a year. Section 21 separately requires more than half.
-    // For a saved entry, consider the visitor rule that would apply after Reset.
+    const half = record?.residenceTestMet === undefined && dependent.age > 0 && dependent.monthsInHome === halfYear;
+    if (!resident && !half) return false;
     const claimed = section24Dependent(dependent);
-    if (
-      visitor &&
-      (visitor.has("orWfhdcHouseholdMember") || dependent.orWfhdcHouseholdMember !== undefined) &&
-      (!isChild || claimed)
-    ) {
-      const present = record?.residenceTestMet ?? (dependent.age === 0 || dependent.monthsInHome >= halfYear);
-      return present && claimed && dependent.relationship !== "foster-child";
-    }
-    if (record?.residenceTestMet === undefined && dependent.age > 0 && dependent.monthsInHome === halfYear)
-      return undefined;
-    if (!resident) return false;
-    if (!claimed || dependent.relationship === "other" || dependent.relationship === "foster-child") return undefined;
-    return true;
+    const foster = dependent.relationship === "foster-child";
+    if (!half && claimed && !foster && dependent.relationship !== "other") return true;
+    if (!visitor) return !isChild && !claimed ? false : undefined;
+    if (isChild && !claimed) return undefined;
+    // Use the same visitor facts for every column, including after a reset.
+    if (dependent.orWfhdcHouseholdMember === undefined) assumed = true;
+    return claimed && !foster;
   }
 
+  let fixed = unit.adults.length;
+  const listed = new Set([...unit.adults, ...unit.dependents].map(m => m.id));
+  for (const id of recipients.keys()) if (!listed.has(id)) fixed++;
   const missing: string[] = [];
   const saved = new Map<string, "ask" | "saved">();
   let savedYes = 0;
   for (const dependent of unit.dependents) {
     const { id, orWfhdcHouseholdMember: entered } = dependent;
     const inferred = membership(dependent);
-    if (entered === undefined && inferred === undefined) missing.push(id);
     if (entered !== undefined && entered !== inferred) {
       saved.set(id, inferred === undefined ? "ask" : "saved");
       if (entered) savedYes++;
-    }
-    if (entered ?? inferred) members.add(id);
-    else members.delete(id);
+    } else if (inferred === undefined) missing.push(id);
+    else if (inferred) fixed++;
   }
 
-  function credit(size: number) {
+  // Lines 16–29. This refundable credit has no tax-liability ceiling.
+  function credit(size: number, age: number) {
     if (size < 2) return 0; // The table starts at two.
     const poverty = arrayNumber(params, "poverty-guidelines-household-two-through-eight", size - 2, "USD/year");
     const agi = Math.max(federalAgi(input), input.base.adjustedGrossIncome);
@@ -187,24 +183,9 @@ function oregon({ input, federalData }: CreditEnvironment, params: Fields) {
     const table = rows(params["percentage-matrix-a-through-y"], "percentage-matrix-a-through-y");
     const row = table[band];
     if (!row) throw new CoverageError("percentage-matrix-a-through-y", "Missing Oregon income row");
-    const ages = persons.map(person => {
-      const entered = careRows.find(p => p.personId === person.personId);
-      if (entered) return januaryAges(unit, entered);
-      const child = unit.dependents.find(d => d.id === person.personId);
-      if (child && (visitor || child.januaryFirstBirthday !== undefined)) {
-        const age = Math.max(0, child.age - Number(!child.januaryFirstBirthday));
-        return [age, age];
-      }
-      return januaryAges(unit, person);
-    });
     const limits = datumArray(params, "age-group-upper-exclusive");
-    function rateFor(age: number) {
-      const index = limits.findIndex(limit => age < number({ limit }, "limit", "years"));
-      return arrayNumber(row, "rates", index === -1 ? limits.length : index, "fraction");
-    }
-    const rate = rateFor(Math.min(...ages.map(([low]) => low)));
-    if (rate !== rateFor(Math.min(...ages.map(([, high]) => high))))
-      careGap("orAgeOnJanuary1", "Enter January 1 age to select the Oregon percentage.");
+    const index = limits.findIndex(limit => age < number({ limit }, "limit", "years"));
+    const rate = arrayNumber(row, "rates", index === -1 ? limits.length : index, "fraction");
     const expenses = Math.round(decimalSum(lines.careNetExpenses ?? 0, excluded));
     const cap = number(params, count === 1 ? "expense-cap-one" : "expense-cap-two-or-more", "USD/year");
     if (!rate) return 0;
@@ -237,41 +218,44 @@ function oregon({ input, federalData }: CreditEnvironment, params: Fields) {
     return roundProduct(basis, rate);
   }
 
-  // Only the count enters the table. Every unresolved child can supply the last
-  // member across any adjacent pair of reachable sizes, regardless of identity.
+  // Only the youngest January age matters. Each person's range spans at most one birthday.
+  const ranges = persons.map(p => januaryAges(unit, careRows.get(p.personId) ?? p, !!visitor));
+  const ages = new Set([Math.min(...ranges.map(r => r[0])), Math.min(...ranges.map(r => r[1]))]);
   const max = number(params, "maximum-household-size", "count");
-  const smallest = Math.min(members.size, max);
-  const largest = Math.min(members.size + missing.length, max);
-  const first = credit(smallest);
-  let varies = false;
-  for (let size = smallest + 1; size <= largest; size++) {
-    if (credit(size) !== first) varies = true;
-  }
-
-  const questions = input.jurisdictionInputs.orCareMembers;
-  if (questions && saved.size) {
-    // Resetting saved Yes answers can reduce the count. Resetting No answers can
-    // increase it. Each can cross any step in this wider range with the right peers.
-    const low = members.size - savedYes;
-    const high = Math.min(members.size + missing.length + saved.size - savedYes, max);
-    let affected = varies;
-    for (let size = low; !affected && size <= high; size++) {
-      if (size >= smallest && size <= largest) continue;
+  const low = Math.min(fixed, max);
+  const high = Math.min(fixed + missing.length + saved.size, max);
+  const start = Math.min(fixed + savedYes, max) - low;
+  const end = start + missing.length + 1;
+  const awards = Array.from(ages, age =>
+    Array.from({ length: high - low + 1 }, (_, i) => {
       try {
-        affected = credit(size) !== first;
+        return credit(low + i, age);
       } catch (error) {
-        // A gap after a hypothetical reset cannot invalidate an entered return.
         if (!(error instanceof CoverageError)) throw error;
-        affected = true;
+        return error;
       }
-    }
-    if (affected) for (const [id, mode] of saved) questions.set(id, mode);
-  }
-  if (varies) {
-    for (const id of missing) questions?.set(id, "ask");
+    }),
+  );
+
+  // Each movable member can cross any adjacent size step with the right peers.
+  // Compare within an age row so an age change alone never asks about custody.
+  const varies = (row: (number | CoverageError)[]) => row.some(value => value !== row[0]);
+  const questions = input.jurisdictionInputs.orCareMembers;
+  if (awards.some(varies)) for (const [id, mode] of saved) questions?.set(id, mode);
+  // A missing worksheet after a hypothetical Reset cannot invalidate an entered return.
+  const active = awards.map(row =>
+    row.slice(start, end).map(value => {
+      if (value instanceof CoverageError) throw value;
+      return value;
+    }),
+  );
+  const custody = active.some(varies);
+  if (custody) for (const id of missing) questions?.set(id, "ask");
+  if (custody || (assumed && !visitor?.has("orWfhdcHouseholdMember")))
     careGap("orWfhdcHouseholdMember", "Confirm household membership under the Oregon custody and relationship rules.");
-  }
-  return first;
+  if (active.some(row => row[0] !== active[0][0]))
+    careGap("orAgeOnJanuary1", "Enter January 1 age to determine the Oregon credit.");
+  return active[0][0];
 }
 
 export const careCredits: CreditRegistry = {
