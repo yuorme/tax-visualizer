@@ -62,11 +62,13 @@ export const countryLinkSpecs = [
   "tests/us/p1177/random-lock.mjs",
   recoverySpec,
   "tests/us/p1218/load-us.mjs",
+  "tests/us/p1266/oregon.mjs",
   "tests/e2e/us/730/retirement-care.mjs",
   "tests/e2e/us/p12/pair-view.mjs",
 ] as const;
 
 // Per-command medians in seconds from 52120964622, 52115496831 and 52102647900.
+// The initial Oregon replay timing is local until CI measurements are available.
 // Refresh with `npm run e2e:country-links -- timings`.
 const timingsPath = new URL("./e2e-shard-timings.json", import.meta.url);
 

@@ -62,7 +62,12 @@ usual answer or a typical property bill without separate approval. Mark it as as
 the control that changes it. With no control, say what isn't covered. Never silently omit a tax. If the state's
 income tax cannot be calculated at all, leave the state blank and explain why.
 
-Examples include [Oregon hours](verification/2026/us/p736-or.md#full-time-assumption) and
+For [Oregon’s care credit](verification/2026/us/p1266.md), ask about a blank custody answer only
+when membership is unresolved and the answer can change the credit or allow a total. There is no
+usual custody answer. Show every saved answer with Reset while the child remains in the household
+and Oregon is the home or comparison, even if the answer no longer affects the total.
+
+Examples of assumptions include [Oregon hours](verification/2026/us/p736-or.md#full-time-assumption) and
 [Ohio retirement claims](verification/2026/us/p664-oh.md#blank-prior-credit). The errors below are examples,
 including stress cases, not upper bounds.
 

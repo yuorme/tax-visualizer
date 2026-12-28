@@ -1,0 +1,23 @@
+{
+  "january": [
+    { "income": 21640, "joint": false, "expenses": 1, "credit": 1, "total": -7779.34 },
+    { "income": 33000, "joint": true, "expenses": 2000, "credit": 0, "total": -5860.71 }
+  ],
+  "ageStep": [{ "age": 5, "credit": 730, "total": -8508.34 }, { "age": 6, "credit": 700, "total": -8478.34 }],
+  "staleJanuary": [{ "income": 65000, "teens": 1, "no": 10766.6 }, { "income": 90000, "teens": 2, "no": 18002.7 }],
+  "sibling": 18002.7,
+  "savedYesCredit": [550, 600, 700],
+  "savedYes": [-4735, -4735, -4835],
+  "released": { "yes": -8378.34, "no": -8478.34 },
+  "aboveTable": 29822.22,
+  "overrides": { "both": 13462, "one": 13462, "neither": 13062 },
+  "jointCredit": { "yes": 1400, "no": 1220 },
+  "filed": [
+    { "income": 21640, "expenses": 1000, "no": 700, "yes": 600 },
+    { "income": 21640, "expenses": 1, "no": 1, "yes": 1 },
+    { "income": 81960, "expenses": 1000, "no": 0, "yes": 40 },
+    { "income": 81961, "expenses": 1000, "no": 0, "yes": 0 },
+    { "income": 120000, "expenses": 1000, "no": 0, "yes": 0 }
+  ],
+  "interior": [3, 4, 3]
+}
