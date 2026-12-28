@@ -5,6 +5,9 @@ import { qualifyingPayments, type UsScenario } from "../../contracts/household.t
 import type { TopicField } from "./fields.ts";
 import type { Topic } from "./view.ts";
 
+export const njRecoveryTip =
+  "Check the return for each year you deducted property tax. If that deduction reduced your federal tax, enter the taxable part from IRS Publication 525. Stay NJ paid in 2026 relates to 2024.";
+
 export const cardNames = ["household", "children", "home", "retirement", "spending", "deductions"] as const;
 export type Card = (typeof cardNames)[number];
 
@@ -241,7 +244,10 @@ const rareWording: Record<string, Partial<Wording>> = {
   nhDp8Assessment: { label: "Assessed value of your home (New Hampshire)" },
   nhDp8Share: { label: "Share of the home that you own and live in (New Hampshire)" },
   njPropertyPayments: { label: "Property tax relief you received (New Jersey)" },
-  njTaxableRecovery: { label: "Taxed part of your property tax relief (New Jersey, Schedule 1 line 8z)" },
+  njTaxableRecovery: {
+    label: "Taxed part of your property tax relief (New Jersey, Schedule 1 line 8z)",
+    tip: njRecoveryTip,
+  },
   njTaxablePension: { label: "Your pension that is taxed (New Jersey)" },
   njWorksheetH: { label: "Property tax that counts for the deduction (New Jersey)" },
   nmLotRent: { label: "Rent for the land under a mobile home (New Mexico)" },

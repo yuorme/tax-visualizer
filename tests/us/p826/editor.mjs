@@ -33,12 +33,23 @@ async function homeEstimates(page, fits) {
   const bill = page.locator("#us-topic-annualPropertyBill");
   const relief = page.locator("#us-topic-relief");
   const assumed = id => page.locator(`#us-assumed-list [data-control="us-topic-${id}"]`);
+  const recovery = "Schedule 1 line 8z · $0 of your NJ property tax relief is assumed taxable.";
+  const recoveryTip =
+    "Check the return for each year you deducted property tax. If that deduction reduced your federal tax, enter the taxable part from IRS Publication 525. Stay NJ paid in 2026 relates to 2024.";
   const checkRecovery = async (expected, needsPayment = false) => {
     const list = await page.textContent("#us-assumed-list");
     assert.equal(await assumed("njTaxableRecovery").count(), expected);
-    for (const text of ["Schedule 1 line 8z", "$0 of last year’s payment is taxed", "itemized last year"])
-      assert.equal(list.split(text).length - 1, expected, text);
-    assert.equal(list.split("Enter prior New Jersey property payments").length - 1, Number(needsPayment));
+    for (const text of ["Schedule 1 line 8z", recovery]) assert.equal(list.split(text).length - 1, expected, text);
+    const tip = page.locator('#us-assumed-list [aria-label="About Schedule 1 line 8z"]');
+    assert.equal(await tip.count(), expected);
+    if (expected) assert.equal(await tip.getAttribute("data-tip"), recoveryTip);
+    assert.ok(!list.includes(recoveryTip));
+    assert.equal(
+      await page
+        .getByRole("button", { name: /Enter prior New Jersey property payments first/, includeHidden: true })
+        .count(),
+      Number(needsPayment),
+    );
   };
   const settled = () => page.locator("#us-results:not([data-busy]) #us-home-total:not(:empty)").waitFor();
   const tooltip = async (name, expected) => {
@@ -125,15 +136,18 @@ async function homeEstimates(page, fits) {
     } else {
       const answers = await page.textContent("#us-assumed-list");
       assert.match(answers, /Schedule 1 line 8z/);
-      assert.match(answers, /\$0 of last year’s payment is taxed/);
-      assert.match(answers, /itemized last year.*property tax reduced your federal tax/);
-      assert.match(answers, /Enter prior New Jersey property payments/);
+      assert.ok(answers.includes(recovery));
+      assert.doesNotMatch(answers, /Enter prior New Jersey property payments/);
       assert.doesNotMatch(answers, /Enter your property tax bill in New Jersey/);
       await checkRecovery(1, true);
       assert.equal(await assumed("njPropertyPayments").count(), 1);
       const paid = page.locator("#us-topic-njPropertyPayments");
       await assumptions(page);
-      await page.getByRole("button", { name: "Enter prior New Jersey property payments first" }).click();
+      await tooltip(
+        "About Schedule 1 line 8z",
+        /^Check the return for each year.*Stay NJ paid in 2026 relates to 2024\.$/,
+      );
+      await page.getByRole("button", { name: /Enter prior New Jersey property payments first/ }).click();
       assert.ok(await paid.evaluate(el => el === document.activeElement));
       await paid.fill("1500");
       await paid.blur();
@@ -178,7 +192,7 @@ async function homeEstimates(page, fits) {
     await settled();
     // $2,496,895 × 0.016025740126847505, before rounding for the NJ deduction.
     assert.equal(await bill.inputValue(), "40014.590394024905");
-    assert.match(await page.textContent("#us-assumed-list"), /\$0 of last year’s payment is taxed/);
+    assert.ok((await page.textContent("#us-assumed-list")).includes(recovery));
     assert.equal(await page.textContent("#us-home-total"), "$44,997");
     await enter(await bill.inputValue());
     assert.equal(overrides().annualPropertyBill, 40014.590394024905);
@@ -198,11 +212,15 @@ async function homeEstimates(page, fits) {
     await checkRecovery(1);
     await assumptions(page);
     const change = page.locator('#us-assumed-list button[data-control="us-topic-njTaxableRecovery"]');
-    assert.match(await change.textContent(), /\$0 of last year’s payment is taxed/);
+    assert.equal(await change.textContent(), recovery);
     assert.equal(await page.textContent("#us-home-total"), "$23,727");
     await change.click();
     const share = page.locator("#us-topic-njTaxableRecovery");
     assert.ok(await share.evaluate(el => el === document.activeElement));
+    assert.equal(
+      await page.locator(".us-topic-row", { has: share }).locator(".info").getAttribute("data-tip"),
+      recoveryTip,
+    );
     await share.fill("0");
     await share.blur();
     await settled();
