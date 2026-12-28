@@ -5,17 +5,14 @@ import type { UsYearData } from "../../../src/us/data/schema.ts";
 import { fieldsFor } from "../../../src/us/ui/topics/fields.ts";
 import { viewSchema } from "../../../src/us/ui/topics/view.ts";
 import { productionYear } from "./production-year.ts";
-import { confirmationTopic, owner, propertyPrices } from "./property.ts";
+import { confirmationTopic, owner, propertyPrice } from "./property.ts";
 
 const view = viewSchema.parse({});
 
 // Re-enter every editable NJ answer, including prerequisites. Visit every
-// reachable prefix through length three and a complete confirmation. Orders
-// that produce the exact same draft can reuse its deterministic price.
+// reachable prefix through length three and a complete confirmation.
 function confirmNj(s: UsScenario, year: UsYearData) {
-  // Orders converge within one starting household. Release its returns before the next.
-  const price = propertyPrices(() => year);
-  const initial = price(s);
+  const initial = propertyPrice(s, year);
   const levy = initial.display?.annualOwnerTax;
   assert.ok(levy?.status === "available");
   const bill = String(Math.round(levy.value));
@@ -50,7 +47,7 @@ function confirmNj(s: UsScenario, year: UsYearData) {
       const id = JSON.stringify(draft);
       if (!seen.has(id)) {
         seen.add(id);
-        const result = price(draft);
+        const result = propertyPrice(draft, year);
         const tolerance = next.includes("annualPropertyBill") && !initial.display?.seniorLaunchParcel ? 500 : 0;
         const delta = Math.round(Number(result.total) * 100) - Math.round(Number(initial.total) * 100);
         assert.ok(Math.abs(delta) <= tolerance, `${id} ${next} ${initial.total} -> ${result.total}`);
@@ -69,14 +66,8 @@ function confirmNj(s: UsScenario, year: UsYearData) {
   visit(s, [...entries.keys()], []);
 }
 
-// Keep the expensive PAS example independent of the other joint returns.
-const jointAges = [[25, 62], [35, 65, 75], [70]];
-const ages = jointAges.flat().sort((a, b) => a - b);
-
-export function confirmOwnerHistory(
-  status: "single" | "married-filing-jointly" | "head-of-household",
-  group?: 0 | 1 | 2,
-) {
+export function confirmOwnerHistory(status: "single" | "married-filing-jointly" | "head-of-household", part: number) {
+  const parts = status === "married-filing-jointly" ? 8 : 4;
   test(`NJ ${status} confirms the displayed owner history in every order`, () => {
     const year = productionYear(2026);
     // Rotate through both sides of the ANCHOR cap, Worksheet H ceiling,
@@ -84,12 +75,16 @@ export function confirmOwnerHistory(
     // PAS example's different relation between home value and levy.
     const wages = [30000, 48500, 49000, 49500, 50000, 100000, 150000, 150001, 168268, 172475, 200000];
     const standard = status === "single" ? 16100 : status === "head-of-household" ? 24150 : 32200;
-    for (const age of group === undefined ? ages : jointAges[group]) {
+    // Deal whole households round-robin so every file sees all six ages
+    // and all payment levels. Keep every edit and replay with its starting draft.
+    let household = 0;
+    for (const age of [25, 35, 62, 65, 70, 75]) {
       const rate = age === 70 ? 9000 / 530800 : 23015962900 / 1436187203700;
       const centers = [1000, 1500, 4500, 15000, standard - 885.16, standard, 40400 - 885.16, 40015, 40400];
       for (const [i, cash] of [undefined, 0, 500, 1500].entries()) {
         for (const [j, center] of centers.entries()) {
           for (const side of [-1, 0, 1]) {
+            if (household++ % parts !== part - 1) continue;
             const pay = wages[(age + i + 3 * j + side) % wages.length];
             const s = owner("NJ", 0, pay, age);
             delete s.homeOverrides;

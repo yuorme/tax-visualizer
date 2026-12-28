@@ -1,3 +1,3 @@
 import { confirmOwnerHistory } from "../../../scripts/us/test-fixtures/nj-confirmations.ts";
 
-confirmOwnerHistory("married-filing-jointly", 1);
+confirmOwnerHistory("married-filing-jointly", 2);

@@ -1,9 +1,8 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { registerHooks } from "node:module";
-import test from "node:test";
+import test, { beforeEach } from "node:test";
 import { z } from "zod";
-import { assumptionComparisons, distinctEstimates } from "../../../scripts/us/test-fixtures/assumption-estimates.ts";
 import { productionYear } from "../../../scripts/us/test-fixtures/production-year.ts";
 import { jurisdictionNames } from "../../../src/ui/country/jurisdiction-names.ts";
 import { comparisonBills, scenarioSchema, type UsScenario } from "../../../src/us/contracts/household.ts";
@@ -638,7 +637,10 @@ function saver() {
   s.filingUnit.adults[0].roth401kAnnual = 2000;
   return s;
 }
-const compare = assumptionComparisons();
+let data: ReturnType<typeof productionYear>;
+beforeEach(() => {
+  data = productionYear(2026);
+});
 const states = productionYear(2026)
   .jurisdictions.map(j => j.jurisdiction)
   .filter(s => s !== "US-DC");
@@ -834,7 +836,7 @@ for (const [state, make, path, set, change] of [
     );
     for (const line of lines()) assert.ok(line.split(/\s+/).length < 15, line);
     const total = () => {
-      const t = compare({ scenario: s }).states[0].netTax;
+      const t = wageComparison({ scenario: s }, data, []).states[0].netTax;
       assert.equal(typeof t, "number");
       return Number(t);
     };
@@ -916,11 +918,9 @@ if (process.env.US_INPUT_REPORT)
       pension,
       owners,
     ];
-    const data = productionYear(2026);
-    const price = distinctEstimates(
-      ({ scenario, chartMembers }: { scenario: UsScenario; chartMembers: UsScenario["home"][] }) =>
-        new Map(wageComparison({ scenario, chartMembers }, data, []).states.map(r => [r.jurisdiction, r.netTax])),
-    );
+    function price(scenario: UsScenario, chartMembers: UsScenario["home"][]) {
+      return new Map(wageComparison({ scenario, chartMembers }, data, []).states.map(r => [r.jurisdiction, r.netTax]));
+    }
     for (const [path, fact] of facts) {
       const observed = new Set<string>();
       const comparable = new Set<string>();
@@ -938,8 +938,8 @@ if (process.env.US_INPUT_REPORT)
           for (const value of alternatives(path, schema)) {
             const other = change(s, path, value);
             if (!other) continue;
-            const before = price({ scenario: s, chartMembers: members }),
-              after = price({ scenario: other, chartMembers: members });
+            const before = price(s, members),
+              after = price(other, members);
             for (const state of members) {
               const x = before.get(state);
               const y = after.get(state);
@@ -989,7 +989,7 @@ function reviewedFamily(state: UsScenario["home"], age = 38, wages = 45700, kids
 
 function reviewedColumn(s: UsScenario, state = s.home) {
   const away = s.home !== state;
-  const result = compare({ scenario: scenarioSchema.parse(s), destination: away ? state : undefined });
+  const result = wageComparison({ scenario: scenarioSchema.parse(s), destination: away ? state : undefined }, data, []);
   const column = away ? result.destination : result.home;
   assert.equal(column.status, "available");
   assert.equal(column.tax.status, "complete");
@@ -1467,7 +1467,7 @@ test("each declared entry renders in every state it names", async t => {
     for (const { scenario: s, firstVisit, defaultChild } of examples(state)) {
       s.home = state;
       const scenario = scenarioSchema.parse(s);
-      const estimate = compare({ scenario });
+      const estimate = wageComparison({ scenario }, data, []);
       const defaults = new Set(firstVisit ? startingDraft().defaults : defaultChild ? childDefaults : []);
       const view = viewSchema.parse({ advanced: [...topicNames] });
       const names = new Map<string, string>(
@@ -1486,7 +1486,7 @@ test("each declared entry renders in every state it names", async t => {
       const bill = comparisonBills.find(b => b.state === state);
       if (firstVisit && (bill || state === "US-ME" || state === "US-IL")) {
         const other: UsScenario = { ...scenario, home: state === "US-KY" ? "US-FL" : "US-KY" };
-        const estimate = compare({ scenario: other, destination: state });
+        const estimate = wageComparison({ scenario: other, destination: state }, data, []);
         render(
           { scenario: other, estimate, defaults, away: state },
           names,

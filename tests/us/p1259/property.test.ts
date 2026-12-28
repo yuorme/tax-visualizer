@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test, { beforeEach } from "node:test";
 import { productionYear } from "../../../scripts/us/test-fixtures/production-year.ts";
-import { confirmationTopic, owner, propertyPrices } from "../../../scripts/us/test-fixtures/property.ts";
+import { confirmationTopic, owner, propertyPrice } from "../../../scripts/us/test-fixtures/property.ts";
 import type { UsScenario } from "../../../src/us/contracts/household.ts";
 import { jurisdictionSchema } from "../../../src/us/contracts/values.ts";
 import { estimatedParcelBill } from "../../../src/us/engine/defaults/property.ts";
@@ -19,7 +19,7 @@ let year: ReturnType<typeof productionYear>;
 beforeEach(() => {
   year = productionYear(2026);
 });
-const price = propertyPrices(() => year);
+const price = (s: UsScenario) => propertyPrice(s, year);
 
 // Derivations in docs/verification/2026/us/p1259.md.
 for (const row of golden) {
