@@ -17,6 +17,13 @@ import {
 import type { CreditEnvironment, CreditRegistry } from "../../types.ts";
 import { arrayNumber, datumArray, federalAgi, payrollEvidence } from "./common.ts";
 
+// One collection per Oregon calculation. A visitor retry gets a new collection.
+declare module "../../../../../contracts/stages.ts" {
+  interface JurisdictionInputs {
+    orCareMembers?: Map<string, "ask" | "saved">;
+  }
+}
+
 function careGap(path: string, reason: string): never {
   throw new CoverageError(path, `${reason} See https://github.com/yuorme/tax-visualizer/issues/669.`);
 }
@@ -121,112 +128,150 @@ function oregon({ input, federalData }: CreditEnvironment, params: Fields) {
   for (const p of persons) {
     if (p.incapableOfSelfCare || !unit.dependents.some(d => d.id === p.personId)) members.add(p.personId);
   }
-  for (const dependent of unit.dependents) {
-    if (dependent.orWfhdcHouseholdMember !== undefined) {
-      if (dependent.orWfhdcHouseholdMember) members.add(dependent.id);
-      else members.delete(dependent.id);
-      continue;
-    }
-    const record = care.persons.find(p => p.personId === dependent.id);
-    // Lines 12 and 14 follow custody in either direction, independently of
-    // the care age. A signed release attached here belongs to the other home.
+  const careRows = care.persons;
+  function membership(dependent: FilingUnit["dependents"][number]) {
+    const record = careRows.find(p => p.personId === dependent.id);
+    const resident = record?.residenceTestMet ?? (dependent.age === 0 || dependent.monthsInHome > halfYear);
+    // Lines 12 and 14 follow custody in either direction, independently of the care age.
     const isChild = dependent.relationship === "child" || dependent.relationship === "stepchild";
     if (isChild) {
       const release = unit.maForm1?.people?.[dependent.id]?.dependency;
-      if (release === "signed-release") {
-        members.delete(dependent.id);
-        continue;
-      }
-      // Only the visitor estimate can use an omitted qualifying person for membership.
+      if (release === "signed-release") return false;
       if (
         release === "released-to-other-parent" ||
         ((record || visitor) && persons.some(p => p.personId === dependent.id))
-      ) {
-        if (record?.residenceTestMet ?? (dependent.age === 0 || dependent.monthsInHome > halfYear))
-          members.add(dependent.id);
-        continue;
-      }
+      )
+        return resident || members.has(dependent.id);
     }
-    if (members.has(dependent.id)) continue;
+    if (members.has(dependent.id)) return true;
     // Line 14 uses at least half a year. Section 21 separately requires more than half.
-    // The relative and foster assumptions cannot settle an unclaimed child's custody.
-    if (visitor?.has("orWfhdcHouseholdMember") && (!isChild || section24Dependent(dependent))) {
-      const resident = record?.residenceTestMet ?? (dependent.age === 0 || dependent.monthsInHome >= halfYear);
-      if (resident && section24Dependent(dependent) && dependent.relationship !== "foster-child")
-        members.add(dependent.id);
-      continue;
+    // For a saved entry, consider the visitor rule that would apply after Reset.
+    const claimed = section24Dependent(dependent);
+    if (
+      visitor &&
+      (visitor.has("orWfhdcHouseholdMember") || dependent.orWfhdcHouseholdMember !== undefined) &&
+      (!isChild || claimed)
+    ) {
+      const present = record?.residenceTestMet ?? (dependent.age === 0 || dependent.monthsInHome >= halfYear);
+      return present && claimed && dependent.relationship !== "foster-child";
     }
     if (record?.residenceTestMet === undefined && dependent.age > 0 && dependent.monthsInHome === halfYear)
-      careGap("orWfhdcHouseholdMember", "Confirm Oregon household membership for a dependent present for six months.");
-    if (!(record?.residenceTestMet ?? (dependent.age === 0 || dependent.monthsInHome > halfYear))) continue;
-    if (
-      !section24Dependent(dependent) ||
-      dependent.relationship === "other" ||
-      dependent.relationship === "foster-child"
-    )
-      careGap(
-        "orWfhdcHouseholdMember",
-        "Confirm household membership under the Oregon custody and relationship rules.",
-      );
-    members.add(dependent.id);
+      return undefined;
+    if (!resident) return false;
+    if (!claimed || dependent.relationship === "other" || dependent.relationship === "foster-child") return undefined;
+    return true;
   }
-  const size = Math.min(members.size, number(params, "maximum-household-size", "count"));
-  if (size < 2) return 0; // No qualifying household on lines 11–15. The table starts at two.
-  const poverty = arrayNumber(params, "poverty-guidelines-household-two-through-eight", size - 2, "USD/year");
-  const agi = Math.max(federalAgi(input), input.base.adjustedGrossIncome);
-  const thresholds = datumArray(params, "fpl-ratio-upper-a-through-x");
-  const band = thresholds.findIndex(limit => agi <= roundProduct(poverty, number({ limit }, "limit", "multiplier")));
-  if (band < 0) return 0;
-  const table = rows(params["percentage-matrix-a-through-y"], "percentage-matrix-a-through-y");
-  const row = table[band];
-  if (!row) throw new CoverageError("percentage-matrix-a-through-y", "Missing Oregon income row");
-  const ages = persons.map(person => {
-    const entered = care.persons.find(p => p.personId === person.personId);
-    if (entered) return januaryAges(unit, entered);
-    const child = unit.dependents.find(d => d.id === person.personId);
-    if (child && (visitor || child.januaryFirstBirthday !== undefined)) {
-      const age = Math.max(0, child.age - Number(!child.januaryFirstBirthday));
-      return [age, age];
+
+  const missing: string[] = [];
+  const saved = new Map<string, "ask" | "saved">();
+  let savedYes = 0;
+  for (const dependent of unit.dependents) {
+    const { id, orWfhdcHouseholdMember: entered } = dependent;
+    const inferred = membership(dependent);
+    if (entered === undefined && inferred === undefined) missing.push(id);
+    if (entered !== undefined && entered !== inferred) {
+      saved.set(id, inferred === undefined ? "ask" : "saved");
+      if (entered) savedYes++;
     }
-    return januaryAges(unit, person);
-  });
-  const limits = datumArray(params, "age-group-upper-exclusive");
-  function rateFor(age: number) {
-    const index = limits.findIndex(limit => age < number({ limit }, "limit", "years"));
-    return arrayNumber(row, "rates", index === -1 ? limits.length : index, "fraction");
+    if (entered ?? inferred) members.add(id);
+    else members.delete(id);
   }
-  const rate = rateFor(Math.min(...ages.map(([low]) => low)));
-  if (rate !== rateFor(Math.min(...ages.map(([, high]) => high))))
-    careGap("orAgeOnJanuary1", "Enter January 1 age to select the Oregon percentage.");
-  const expenses = Math.round(decimalSum(lines.careNetExpenses ?? 0, excluded));
-  const cap = number(params, count === 1 ? "expense-cap-one" : "expense-cap-two-or-more", "USD/year");
-  if (!rate) return 0;
-  const expenseLimit = Math.min(expenses, Math.max(0, cap - excluded));
-  const earnings = careEarnedIncomeLimit(unit, input.workers, count, rule.params, expenseLimit, "incapable");
-  const basis = Math.min(expenseLimit, earnings);
-  // Code 351 excludes dependents. OR-A can cover their expenses only when
-  // some medical spending remains outside the adults' reported shares.
-  const other = amount(input.quantities.annualUnreimbursedMedical, "annualUnreimbursedMedical");
-  const premiums = input.workers.reduce(
-    (sum, w) => sum + (w.healthPremiumTreatment === "after-tax" ? amount(w.healthPremium, "premium") : 0),
-    0,
-  );
-  const unassigned = other + premiums - unit.adults.reduce((sum, a) => sum + (a.orMedical ?? 0), 0);
-  const itemized = input.elections.state === "itemized" && input.base.returnLines.orMedicalDeduction > 0;
-  const overlap = persons.some(p => {
-    // Pub. 502 excludes ordinary child care, even if the child has separate medical bills.
-    if (!p.incapableOfSelfCare || (!p.netExpenses && !excluded)) return false;
-    const adult = unit.adults.find(a => a.id === p.personId);
-    if (!adult) return itemized && unassigned > 0;
-    const special = input.base.returnLines.specialMedical > 0 && adult.age >= input.base.returnLines.medicalMinimumAge;
-    return (itemized || special) && (adult.orMedical ?? unassigned) > 0;
-  });
-  if (basis > 0 && other > 0 && overlap && care.orCareAlsoClaimedAsMedical !== false)
-    careGap(
-      visitor ? "orCareAlsoClaimedAsMedical" : "or-working-family-dependent-care",
-      "Confirm whether care was also claimed as an Oregon medical deduction; overlapping expenses need the OR-17 worksheet.",
+
+  function credit(size: number) {
+    if (size < 2) return 0; // The table starts at two.
+    const poverty = arrayNumber(params, "poverty-guidelines-household-two-through-eight", size - 2, "USD/year");
+    const agi = Math.max(federalAgi(input), input.base.adjustedGrossIncome);
+    const thresholds = datumArray(params, "fpl-ratio-upper-a-through-x");
+    const band = thresholds.findIndex(limit => agi <= roundProduct(poverty, number({ limit }, "limit", "multiplier")));
+    if (band < 0) return 0;
+    const table = rows(params["percentage-matrix-a-through-y"], "percentage-matrix-a-through-y");
+    const row = table[band];
+    if (!row) throw new CoverageError("percentage-matrix-a-through-y", "Missing Oregon income row");
+    const ages = persons.map(person => {
+      const entered = careRows.find(p => p.personId === person.personId);
+      if (entered) return januaryAges(unit, entered);
+      const child = unit.dependents.find(d => d.id === person.personId);
+      if (child && (visitor || child.januaryFirstBirthday !== undefined)) {
+        const age = Math.max(0, child.age - Number(!child.januaryFirstBirthday));
+        return [age, age];
+      }
+      return januaryAges(unit, person);
+    });
+    const limits = datumArray(params, "age-group-upper-exclusive");
+    function rateFor(age: number) {
+      const index = limits.findIndex(limit => age < number({ limit }, "limit", "years"));
+      return arrayNumber(row, "rates", index === -1 ? limits.length : index, "fraction");
+    }
+    const rate = rateFor(Math.min(...ages.map(([low]) => low)));
+    if (rate !== rateFor(Math.min(...ages.map(([, high]) => high))))
+      careGap("orAgeOnJanuary1", "Enter January 1 age to select the Oregon percentage.");
+    const expenses = Math.round(decimalSum(lines.careNetExpenses ?? 0, excluded));
+    const cap = number(params, count === 1 ? "expense-cap-one" : "expense-cap-two-or-more", "USD/year");
+    if (!rate) return 0;
+    const expenseLimit = Math.min(expenses, Math.max(0, cap - excluded));
+    const earnings = careEarnedIncomeLimit(unit, input.workers, count, rule.params, expenseLimit, "incapable");
+    const basis = Math.min(expenseLimit, earnings);
+    // Code 351 excludes dependents. OR-A can cover their expenses only when
+    // some medical spending remains outside the adults' reported shares.
+    const other = amount(input.quantities.annualUnreimbursedMedical, "annualUnreimbursedMedical");
+    const premiums = input.workers.reduce(
+      (sum, w) => sum + (w.healthPremiumTreatment === "after-tax" ? amount(w.healthPremium, "premium") : 0),
+      0,
     );
-  return roundProduct(basis, rate);
+    const unassigned = other + premiums - unit.adults.reduce((sum, a) => sum + (a.orMedical ?? 0), 0);
+    const itemized = input.elections.state === "itemized" && input.base.returnLines.orMedicalDeduction > 0;
+    const overlap = persons.some(p => {
+      // Pub. 502 excludes ordinary child care, even if the child has separate medical bills.
+      if (!p.incapableOfSelfCare || (!p.netExpenses && !excluded)) return false;
+      const adult = unit.adults.find(a => a.id === p.personId);
+      if (!adult) return itemized && unassigned > 0;
+      const special =
+        input.base.returnLines.specialMedical > 0 && adult.age >= input.base.returnLines.medicalMinimumAge;
+      return (itemized || special) && (adult.orMedical ?? unassigned) > 0;
+    });
+    if (basis > 0 && other > 0 && overlap && care?.orCareAlsoClaimedAsMedical !== false)
+      careGap(
+        visitor ? "orCareAlsoClaimedAsMedical" : "or-working-family-dependent-care",
+        "Confirm whether care was also claimed as an Oregon medical deduction; overlapping expenses need the OR-17 worksheet.",
+      );
+    return roundProduct(basis, rate);
+  }
+
+  // Only the count enters the table. Every unresolved child can supply the last
+  // member across any adjacent pair of reachable sizes, regardless of identity.
+  const max = number(params, "maximum-household-size", "count");
+  const smallest = Math.min(members.size, max);
+  const largest = Math.min(members.size + missing.length, max);
+  const first = credit(smallest);
+  let varies = false;
+  for (let size = smallest + 1; size <= largest; size++) {
+    if (credit(size) !== first) varies = true;
+  }
+
+  const questions = input.jurisdictionInputs.orCareMembers;
+  if (questions && saved.size) {
+    // Resetting saved Yes answers can reduce the count. Resetting No answers can
+    // increase it. Each can cross any step in this wider range with the right peers.
+    const low = members.size - savedYes;
+    const high = Math.min(members.size + missing.length + saved.size - savedYes, max);
+    let affected = varies;
+    for (let size = low; !affected && size <= high; size++) {
+      if (size >= smallest && size <= largest) continue;
+      try {
+        affected = credit(size) !== first;
+      } catch (error) {
+        // A gap after a hypothetical reset cannot invalidate an entered return.
+        if (!(error instanceof CoverageError)) throw error;
+        affected = true;
+      }
+    }
+    if (affected) for (const [id, mode] of saved) questions.set(id, mode);
+  }
+  if (varies) {
+    for (const id of missing) questions?.set(id, "ask");
+    careGap("orWfhdcHouseholdMember", "Confirm household membership under the Oregon custody and relationship rules.");
+  }
+  return first;
 }
 
 export const careCredits: CreditRegistry = {

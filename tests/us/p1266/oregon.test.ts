@@ -4,15 +4,18 @@ import { productionYear } from "../../../scripts/us/test-fixtures/production-yea
 import { defaultUsScenario, readUsDraft } from "../../../src/ui/country/us-scenario.ts";
 import type { UsScenario } from "../../../src/us/contracts/household.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
+import { createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
 import { undoableChange } from "../../../src/us/ui/cleared.ts";
 import { removePeople } from "../../../src/us/ui/people.ts";
 import { labelOf, placeOf } from "../../../src/us/ui/topics/cards.ts";
 import { topicEstimate } from "../../../src/us/ui/topics/estimate.ts";
-import { applyTopicPending, fieldsFor, oregonCareQuestions } from "../../../src/us/ui/topics/fields.ts";
+import { applyTopicPending, fieldsFor, pitCgMovedId } from "../../../src/us/ui/topics/fields.ts";
 import { viewSchema } from "../../../src/us/ui/topics/view.ts";
 import { acceptDraft } from "../../../src/us/ui/wages/draft.ts";
+import { input as stage } from "../p6c-sc/helpers.ts";
+import golden from "./golden.json" with { type: "json" };
 
-// See docs/verification/2026/us/p1266.md for the two returns.
+// See docs/verification/2026/us/p1266.md for the independent returns and table boundaries.
 const year = productionYear(2026);
 const topic = "Dependent care";
 const key = "orWfhdcHouseholdMember";
@@ -42,23 +45,18 @@ function family(away = false) {
   return s;
 }
 
-async function page(s: UsScenario, destination: UsScenario["home"] = s.home === "US-OR" ? "US-TX" : "US-OR") {
+function page(s: UsScenario, destination: UsScenario["home"] = s.home === "US-OR" ? "US-TX" : "US-OR") {
   const view = viewSchema.parse({ topic, destination });
   const estimate = topicEstimate({ scenario: s, destination, chartMembers: ["US-OR"] }, year, ["US-DC"]);
   const result = estimate.states.find(r => r.jurisdiction === "US-OR");
   assert.ok(result);
-  const membership = await oregonCareQuestions(s, destination, estimate, async scenario =>
-    topicEstimate({ scenario, destination }, year, ["US-DC"]),
-  );
-  assert.ok(membership);
-  const fields = fieldsFor(topic, s, view, estimate, false, undefined, undefined, undefined, membership).filter(f =>
-    f.id.startsWith(key),
-  );
+  const membership = estimate.orCareMembers;
+  const fields = fieldsFor(topic, s, view, estimate).filter(f => f.id.startsWith(key));
   return { view, result, fields, membership };
 }
 
-async function answer(s: UsScenario, n: number, value?: boolean) {
-  const { view, fields, membership } = await page(s);
+function answer(s: UsScenario, n: number, value?: boolean) {
+  const { view, fields, membership } = page(s);
   const field = fields.find(f => f.id === id(n));
   assert.ok(field?.set, `missing editable question for child ${n}`);
   const entry = value === undefined ? "" : field.choices?.find(([, label]) => label === (value ? "Yes" : "No"))?.[0];
@@ -78,20 +76,20 @@ async function answer(s: UsScenario, n: number, value?: boolean) {
 }
 
 for (const away of [false, true]) {
-  test(`Oregon ${away ? "comparison" : "home"} asks only for child 2 and preserves each answer`, async () => {
+  test(`Oregon ${away ? "comparison" : "home"} asks only for child 2 and preserves each answer`, () => {
     const s = family(away);
     for (const [value, expected] of [
       [undefined, null],
-      [true, -8378.34],
-      [false, -8478.34],
+      [true, golden.released.yes],
+      [false, golden.released.no],
       [undefined, null],
     ] as const) {
-      await answer(s, 2, value);
+      answer(s, 2, value);
       const { draft, hash } = acceptDraft({ scenario: s, defaults: [] });
       const reopened = readUsDraft(new URLSearchParams(hash.slice(1)));
       assert.ok(reopened);
       assert.deepEqual(reopened, draft.scenario);
-      const { result, fields } = await page(reopened);
+      const { result, fields } = page(reopened);
       assert.equal(result.netTax, expected);
       if (expected === null) {
         assert.equal(result.status, "blank");
@@ -112,37 +110,41 @@ for (const away of [false, true]) {
       const undo = undoableChange({ draft }, removed);
       assert.ok(undo);
       assert.equal(undo.snapshot.draft.scenario.filingUnit.dependents[1][key], value);
-      assert.deepEqual((await page(removed)).fields, []);
+      assert.deepEqual(page(removed).fields, []);
     }
   });
 }
 
-test("two open questions, independent answers and removal by identity", async () => {
+test("two open questions, independent answers and removal by identity", () => {
   const s = family(true);
   const children = s.filingUnit.dependents;
   children.push({ ...children[1], id: "third", relationship: "stepchild", age: 16 });
   assert.deepEqual(
-    (await page(s)).fields.map(f => f.id),
+    page(s).fields.map(f => f.id),
     [id(2), id(3)],
   );
-  await answer(s, 2, true);
-  assert.equal((await page(s)).result.netTax, null);
-  await answer(s, 3, false);
+  answer(s, 2, true);
+  assert.equal(page(s).result.netTax, null);
+  answer(s, 3, false);
   assert.deepEqual(
-    (await page(s)).fields.map(f => f.entry),
+    page(s).fields.map(f => f.entry),
     ["true", "false"],
   );
-  assert.deepEqual((await page(s, "US-CA")).fields, []);
+  assert.deepEqual(page(s, "US-CA").fields, []);
+  const from = structuredClone(s.filingUnit);
   removePeople(s, [children[1].id]);
+  const edits = new Map([[id(3), "false"]]);
+  assert.equal(pitCgMovedId(id(2), from, s.filingUnit, edits), undefined);
+  assert.equal(pitCgMovedId(id(3), from, s.filingUnit, edits), id(2));
   assert.deepEqual(
-    (await page(s)).fields.map(f => [f.id, f.entry]),
+    page(s).fields.map(f => [f.id, f.entry]),
     [[id(2), "false"]],
   );
-  assert.equal((await page(s)).result.netTax, -8478.34);
+  assert.equal(page(s).result.netTax, -8478.34);
   assert.equal(s.filingUnit.dependents[1].id, "third");
 });
 
-test("no question where Oregon already resolves the child", async () => {
+test("no question where Oregon already resolves the child", () => {
   for (const facts of [
     { age: 10 },
     { monthsInHome: 5 },
@@ -152,22 +154,23 @@ test("no question where Oregon already resolves the child", async () => {
   ]) {
     const s = family();
     Object.assign(s.filingUnit.dependents[1], facts);
-    assert.deepEqual((await page(s)).fields, []);
+    assert.deepEqual(page(s).fields, []);
   }
   const s = family();
-  await answer(s, 2, true);
+  answer(s, 2, true);
   delete s.filingUnit.dependentCare;
-  assert.deepEqual((await page(s)).fields, []);
-  assert.equal((await page(s)).result.netTax, -7778.34);
+  assert.deepEqual(page(s).fields, []);
+  assert.equal(page(s).result.netTax, -7778.34);
 });
 
-test("300 Oregon care households keep all existing totals and resolve only open questions", async () => {
+test("300 Oregon care households keep all existing totals and resolve only open questions", () => {
   let seed = 1266;
   const pick = (limit: number) => {
     seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
     return Math.floor((seed / 2 ** 32) * limit);
   };
   let open = 0;
+  let asked = 0;
   for (let i = 0; i < 300; i++) {
     const s = family(i % 2 === 0);
     const u = s.filingUnit;
@@ -206,7 +209,7 @@ test("300 Oregon care households keep all existing totals and resolve only open 
       )?.tax.netYearlyTax ?? null;
     const before = price();
     const original = structuredClone(s);
-    const { fields, result } = await page(s);
+    const { fields, result } = page(s);
     assert.deepEqual(s, original);
     assert.equal(result.netTax, before);
     const blanks = fields.filter(f => !f.entered);
@@ -217,57 +220,227 @@ test("300 Oregon care households keep all existing totals and resolve only open 
     }
     assert.ok(blanks.length, `missing Oregon question, family ${i}`);
     open++;
+    // Find a pair of completed returns differing only in the answer under test.
+    // Any number of the other missing children may need to be included first.
+    for (const target of blanks) {
+      asked++;
+      const others = blanks.filter(f => f !== target);
+      for (const f of others) f.set?.("false");
+      let witnessed = false;
+      for (let n = 0; n <= others.length; n++) {
+        if (n) others[n - 1].set?.("true");
+        target.set?.("false");
+        const no = price();
+        target.set?.("true");
+        const yes = price();
+        assert.notEqual(no, null);
+        assert.notEqual(yes, null);
+        if (no !== yes) {
+          witnessed = true;
+          break;
+        }
+      }
+      assert.ok(witnessed, `unnecessary question ${target.id}, family ${i}`);
+    }
     for (const [j, f] of blanks.entries()) f.set?.(String((i + j) % 2 === 0));
-    const after = (await page(s)).result.netTax;
+    const after = page(s).result.netTax;
     assert.notEqual(after, null);
     assert.equal(after, price());
     for (const [n, d] of original.filingUnit.dependents.entries())
       if (d[key] !== undefined) assert.equal(u.dependents[n][key], d[key]);
   }
-  assert.equal(open, 122);
+  assert.deepEqual({ open, asked }, { open: 105, asked: 131 });
 });
 
-test("a saved answer can still override later custody information without losing a previous total", async () => {
+test("a saved answer can still override later custody information without losing a previous total", () => {
   const s = family();
   const child = s.filingUnit.dependents[1];
   s.filingUnit.maForm1 = { people: { [child.id]: { dependency: "signed-release" } } };
-  assert.equal((await page(s)).result.netTax, -8478.34);
-  assert.deepEqual((await page(s)).fields, []);
+  assert.equal(page(s).result.netTax, -8478.34);
+  assert.deepEqual(page(s).fields, []);
   child.orWfhdcHouseholdMember = true;
-  const { result, fields } = await page(s);
+  const { result, fields } = page(s);
   assert.equal(result.netTax, -8378.34);
   assert.equal(fields[0]?.entered, true);
   assert.equal(fields[0]?.choices, undefined);
+  assert.equal(fields[0]?.resetOnly, true);
+  assert.equal(fields[0]?.effective, "Yes");
   fields[0]?.set?.("");
-  assert.equal((await page(s)).result.netTax, -8478.34);
+  assert.equal(page(s).result.netTax, -8478.34);
 });
 
-test("membership follows the engine through changes to residence, credits and care", async () => {
+test("membership follows the engine through changes to residence, credits and care", () => {
   const s = family();
   const unit = s.filingUnit;
   const child = unit.dependents[1];
-  const questions = async () => (await page(s)).fields.filter(f => f.choices).map(f => f.id);
+  const questions = () =>
+    page(s)
+      .fields.filter(f => f.choices)
+      .map(f => f.id);
   child.monthsInHome = 6;
-  assert.deepEqual(await questions(), [id(2)]);
+  assert.deepEqual(questions(), [id(2)]);
   assert.ok(unit.dependentCare);
   const row = { personId: child.id, netExpenses: 0, ageAtCare: 14, residenceTestMet: false };
   unit.dependentCare.persons.push(row);
-  assert.deepEqual(await questions(), []);
+  assert.deepEqual(questions(), []);
   row.residenceTestMet = true;
-  assert.deepEqual(await questions(), [id(2)]);
+  assert.deepEqual(questions(), [id(2)]);
   unit.maForm1 = { people: { [child.id]: { dependency: "released-to-other-parent" } } };
-  assert.deepEqual(await questions(), []);
+  assert.deepEqual(questions(), []);
   delete unit.maForm1;
-  await answer(s, 2, false);
+  answer(s, 2, false);
   child.childTaxCreditQualifyingChild = true;
-  assert.deepEqual(await questions(), []);
+  assert.deepEqual(questions(), []);
   child.childTaxCreditQualifyingChild = false;
   unit.dependentCare.persons[0].netExpenses = 0;
-  assert.deepEqual((await page(s)).fields, []);
+  assert.deepEqual(page(s).fields, []);
   unit.dependentCare.persons[0].netExpenses = 1000;
-  const { fields } = await page(s);
+  const { fields } = page(s);
   assert.deepEqual(
     fields.map(f => [f.id, f.entry]),
     [[id(2), "false"]],
   );
+});
+
+test("Oregon publishes the same zero-credit return at home and away without a custody choice", () => {
+  for (const away of [false, true]) {
+    const s = family(away);
+    s.filingUnit.adults[0].grossAnnualWages = 120000;
+    for (const value of [undefined, true, false]) {
+      s.filingUnit.dependents[1][key] = value;
+      const { result, fields } = page(s);
+      assert.equal(result.netTax?.toFixed(2), golden.aboveTable.toFixed(2));
+      assert.deepEqual(fields, []);
+    }
+  }
+});
+
+test("both saved No answers remain visible when only resetting both changes the credit", () => {
+  const s = family();
+  const u = s.filingUnit;
+  u.adults[0].grossAnnualWages = 90000;
+  assert.ok(u.dependentCare);
+  u.dependentCare.persons[0].netExpenses = 10000;
+  u.dependents.push({ ...u.dependents[1], age: 15, id: "teen" });
+  assert.deepEqual(
+    page(s).fields.map(f => f.id),
+    [id(2), id(3)],
+  );
+  // One No already puts the other child out of range. A link can contain both.
+  answer(s, 2, false);
+  assert.equal(
+    page(s).fields.some(f => f.id === id(3)),
+    false,
+  );
+  u.dependents[2][key] = false;
+  for (const d of u.dependents.slice(1)) d.childTaxCreditQualifyingChild = true;
+  const { hash } = acceptDraft({ scenario: s, defaults: [] });
+  const reopened = readUsDraft(new URLSearchParams(hash.slice(1)));
+  assert.ok(reopened);
+  const { fields, result } = page(reopened);
+  assert.equal(Math.round(result.netTax ?? NaN), golden.overrides.both);
+  assert.deepEqual(
+    fields.map(f => [f.id, f.effective, f.resetOnly, f.choices]),
+    [2, 3].map(n => [id(n), "No", true, undefined]),
+  );
+  answer(reopened, 2);
+  assert.equal(Math.round(page(reopened).result.netTax ?? NaN), golden.overrides.one);
+  answer(reopened, 3);
+  assert.equal(Math.round(page(reopened).result.netTax ?? NaN), golden.overrides.neither);
+  assert.deepEqual(page(reopened).fields, []);
+});
+
+test("cohabiting parents count the teen only on the claiming return", () => {
+  const s = family();
+  const teens = s.filingUnit.dependents;
+  teens.push({ ...teens[1], id: "cohabiting", age: 15, eitcQualifyingChild: false });
+  const { fields } = page(s);
+  assert.match(fields[1].hint ?? "", /If both parents live together, only the parent claiming the child counts them\./);
+  answer(s, 2, true);
+  answer(s, 3, false);
+  assert.equal(page(s).result.netTax, golden.released.yes);
+});
+
+test("joint filers with a resident stepchild use the combined earnings and the correct household size", () => {
+  const s = family();
+  const u = s.filingUnit;
+  u.filingStatus = "married-filing-jointly";
+  u.adults[0].grossAnnualWages = 16500;
+  u.adults.push({ ...u.adults[0], id: "spouse" });
+  u.dependents[1].relationship = "stepchild";
+  assert.ok(u.dependentCare);
+  u.dependentCare.persons[0].netExpenses = 2000;
+  const data = { ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === s.home) };
+  assert.equal(page(s).result.netTax, null);
+  for (const yes of [true, false]) {
+    answer(s, 2, yes);
+    const { incomeTax } = calculateHousehold(s, data, { typicalSeniorHomes: [s.home] }).results[0];
+    assert.equal(incomeTax.status, "complete");
+    assert.equal(
+      incomeTax.value.stateTaxes[0].returnLines["credit:or-working-family-dependent-care:applied"],
+      yes ? golden.jointCredit.yes : golden.jointCredit.no,
+    );
+  }
+});
+
+function filed(income: number, expenses: number, teens = 1) {
+  const input = stage(
+    {
+      id: "membership",
+      jurisdiction: "US-OR",
+      income,
+      status: "head-of-household",
+      tax: 0,
+      childAges: [7, 14, 15].slice(0, 1 + teens),
+      programs: ["or-working-family-dependent-care-v1"],
+      expected: {},
+      net: 0,
+    },
+    year,
+  );
+  input.federalCareSource = "filed";
+  for (const d of input.filingUnit.dependents.slice(1)) d.childTaxCreditQualifyingChild = false;
+  input.filingUnit.dependentCare = { persons: [{ personId: "child-0", ageAtCare: 7, netExpenses: expenses }] };
+  assert.equal(input.federal.pass, "final");
+  const lines = input.federal.lines;
+  lines.additionalLines = {
+    careNetExpenses: expenses,
+    careQualifyingPersons: 1,
+    careExcludedBenefits: 0,
+    careExpenseBasis: expenses,
+  };
+  const calculate = createStateCreditCalculator({ federalData: year.federal });
+  function check(expected: number | null) {
+    for (const federal of [input.federal, { pass: "preliminary" as const, linesBeforeIncomeTaxSalt: lines }]) {
+      const result = calculate({ ...input, federal });
+      if (expected === null) {
+        assert.equal(result.status, "incomplete");
+        assert.ok(result.gaps.some(g => g.path === key));
+      } else {
+        assert.equal(result.status, "complete");
+        assert.equal(result.value.returnLines["credit:or-working-family-dependent-care:applied"], expected);
+      }
+    }
+  }
+  return { teens: input.filingUnit.dependents.slice(1), check };
+}
+
+test("filed credit compares rounded dollars at the poverty ceiling and on either side", () => {
+  for (const { income, expenses, no, yes } of golden.filed) {
+    const { teens, check } = filed(income, expenses);
+    check(no === yes ? no : null);
+    teens[0][key] = false;
+    check(no);
+    teens[0][key] = true;
+    check(yes);
+  }
+});
+
+test("equal endpoint credits can hide a different credit at size three", () => {
+  const { teens, check } = filed(24600, 5, 2);
+  check(null);
+  for (const [n, credit] of golden.interior.entries()) {
+    for (const [i, d] of teens.entries()) d[key] = i < n;
+    check(credit);
+  }
 });

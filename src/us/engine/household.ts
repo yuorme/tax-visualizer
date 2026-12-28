@@ -72,6 +72,7 @@ export interface HouseholdResult extends UsComparisonResult {
 
 function estimateDetails(j: JurisdictionInputs) {
   return {
+    orCareMembers: j.orCareMembers,
     annualOwnerTax: j.annualOwnerTax,
     propertyReliefAlreadyIncluded: j.propertyReliefAlreadyIncluded,
     seniorLaunchParcel: j.seniorLaunchParcel,
@@ -263,6 +264,7 @@ function calculateBar(
           filingUnit.adults.some(a => a.age >= number(seniorProgram.params, "transfer-age", "years")))
       : filingUnit.adults.some(a => a.age > freezeAge);
   const raw = resolveJurisdictionInputs({ scenario, quantities, data });
+  if (jurisdiction === "US-OR" && filingUnit.dependents.length) raw.orCareMembers = new Map();
   const defaults = (scenario as VisitorScenario)[visitor];
   if (defaults) {
     Object.assign(raw, defaults.inputs, { visitorDefaults: defaults.paths });

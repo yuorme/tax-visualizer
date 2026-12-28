@@ -529,43 +529,6 @@ function showsComparisonBill(s: UsScenario, view: TopicView, state: UsScenario["
 
 export type OregonMembership = ReadonlyMap<string, "ask" | "saved">;
 
-const oregonResult = (e: TopicEstimate) => e.states.find(r => r.jurisdiction === "US-OR");
-const membershipGap = (r: ReturnType<typeof oregonResult>) =>
-  r?.status === "blank" && r.questions.some(q => q.path === "orWfhdcHouseholdMember");
-
-/** The state reports one path for the whole family. Leave just one membership unknown per check.
- * The temporary answers only isolate the question. Never publish or save a check's result. */
-export async function oregonCareQuestions(
-  s: UsScenario,
-  destination: UsScenario["home"] | undefined,
-  estimate: TopicEstimate,
-  check: (scenario: UsScenario) => Promise<TopicEstimate | undefined>,
-) {
-  const found = new Map<string, "ask" | "saved">();
-  if (s.home !== "US-OR" && destination !== "US-OR") return found;
-  const original = oregonResult(estimate);
-  const missing = membershipGap(original);
-  const unit = s.filingUnit;
-  for (const child of unit.dependents) {
-    if (!missing && child.orWfhdcHouseholdMember === undefined) continue;
-    const dependents = unit.dependents.map(d => {
-      if (d.id === child.id) {
-        const copy = { ...d };
-        delete copy.orWfhdcHouseholdMember;
-        return copy;
-      }
-      return missing && d.orWfhdcHouseholdMember === undefined ? { ...d, orWfhdcHouseholdMember: true } : d;
-    });
-    const reply = await check({ ...s, filingUnit: { ...unit, dependents } });
-    if (!reply) return;
-    const without = oregonResult(reply);
-    if (membershipGap(without)) found.set(child.id, "ask");
-    // An explicit override in an older link can still change an otherwise settled total.
-    else if (!missing && original?.netTax !== without?.netTax) found.set(child.id, "saved");
-  }
-  return found;
-}
-
 export function fieldsFor(
   topic: Topic,
   s: UsScenario,
@@ -575,7 +538,7 @@ export function fieldsFor(
   okRelief = estimate?.okRelief,
   meCare = estimate?.meCare,
   nhDp8 = estimate?.nhDp8,
-  membership?: OregonMembership,
+  membership: OregonMembership | undefined = estimate?.orCareMembers,
 ) {
   const fields: TopicField[] = [];
   const q = estimate?.quantities;
@@ -751,7 +714,7 @@ export function fieldsFor(
               ],
           resetOnly: saved,
           hint: saved
-            ? "Your saved answer still changes Oregon’s care credit. Reset it to use the household details you entered."
+            ? "Your saved answer can affect Oregon’s care credit, alone or together with other answers. Reset it to use the household details you entered."
             : "Usually count a child who lived with you for more than half the year and whom you can claim as a dependent. If both parents live together, only the parent claiming the child counts them. If divorced, legally separated or permanently living apart, count a child in your primary custody even if you let the other parent claim them. Choose No if the other parent had primary custody and let you claim them. Usually the child spent more nights with the custodial parent. Equal nights go to the parent with higher adjusted gross income.",
           set: raw => setOptional(child, "orWfhdcHouseholdMember", raw === "" ? undefined : raw === "true"),
         });

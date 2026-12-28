@@ -9,6 +9,7 @@
   "tests/us/p1177/random-lock.mjs": 152.6,
   "tests/us/p1177/recover.mjs": 374.8,
   "tests/us/p1218/load-us.mjs": 124.1,
+  "tests/us/p1266/oregon.mjs": 49,
   "tests/us/p2/legacy-link.mjs": 1.2,
   "tests/us/p826/editor.mjs": 367.9,
   "tests/us/p838/editor.mjs": 38.8,

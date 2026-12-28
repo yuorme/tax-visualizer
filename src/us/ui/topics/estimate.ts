@@ -249,6 +249,7 @@ export function topicEstimate(
   }
   const home = results.find(r => r.jurisdiction === scenario.home);
   const away = results.find(r => r.jurisdiction === destination);
+  const oregon = [home, away].find(r => r?.jurisdiction === "US-OR");
   const nm = results.find(r => r.jurisdiction === "US-NM");
   const nmHousing = nm && jurisdictions.find(j => j.jurisdiction === "US-NM")?.housingCredits;
   // Ask for the next unresolved fact. Keep a granted claim editable, including
@@ -386,6 +387,7 @@ export function topicEstimate(
         nmHousing,
       ),
     okRelief,
+    orCareMembers: (oregon?.display ?? oregon?.inputs)?.orCareMembers,
     meCare: me?.limits,
     clearStaleMeCare: !!me?.replacement,
     nhDp8: nh?.state,

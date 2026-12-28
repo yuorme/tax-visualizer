@@ -1,5 +1,3 @@
-import workerSource from "virtual:us/worker";
-import { CalculationClient } from "../../../ui/calculation-client.ts";
 import { jurisdictionNames } from "../../../ui/country/jurisdiction-names.ts";
 import { $ } from "../../../ui/dom.ts";
 import { pruneDcDisabilityClaimants, type UsScenario } from "../../contracts/household.ts";
@@ -7,7 +5,6 @@ import { jurisdictionSchema } from "../../contracts/values.ts";
 import type { TextBoxes } from "../boxes.ts";
 import { personGroup } from "../people.ts";
 import { seniorHome } from "../wages/result.ts";
-import type { WageRequest } from "../wages/worker.ts";
 import {
   baseOf,
   billElsewhere,
@@ -41,7 +38,6 @@ import {
   FieldError,
   fieldsFor,
   type OregonMembership,
-  oregonCareQuestions,
   pitCgEdits,
   pitCgFieldId,
   pitCgMovedId,
@@ -208,47 +204,19 @@ export function topicEditor(
   const rareFields = $("us-rare-fields");
   const careRoot = $("us-care");
 
-  // The result names a single gap for the whole return. Keep the link usable even if the visitor
-  // follows it before the individual checks finish. It always leads to the first unanswered child.
+  // The old result stays clickable during an edit. Hold focus here until the
+  // current estimate identifies the children who still need an answer.
   const orPath = "orWfhdcHouseholdMember";
   const careTarget = node("span");
   careTarget.id = `us-topic-${orPath}`;
   careTarget.tabIndex = -1;
   const focusMember = () => {
-    if (document.activeElement !== careTarget) return;
+    if (!lastEstimate || document.activeElement !== careTarget) return;
     const first = container.querySelector<HTMLSelectElement>(`.us-needed select[id^="us-topic-${orPath}-"]`);
     first?.focus();
   };
   careTarget.onfocus = focusMember;
   let membership: OregonMembership = new Map();
-  let checking: TopicEstimate | undefined;
-  let checker: CalculationClient<WageRequest, TopicEstimate> | undefined;
-
-  // Only open a calculator for returns with an Oregon question or a saved override. Keep these
-  // checks separate from the page's live calculation so neither can cancel the other.
-  async function checkMembership(s: UsScenario, estimate: TopicEstimate) {
-    checking = estimate;
-    careTarget.textContent = "";
-    const found = await oregonCareQuestions(s, view.destination, estimate, async scenario => {
-      if (checking !== estimate) return;
-      checker ??= new CalculationClient<WageRequest, TopicEstimate>(workerSource);
-      return checker.calculate({ scenario, destination: "US-OR", assumedChild: false });
-    }).catch(() => {
-      if (checking === estimate)
-        careTarget.textContent = "Reload the page to check which children Oregon needs to ask about.";
-      return new Map();
-    });
-    if (!found || (!found.size && !membership.size)) return;
-    await boxes.landed();
-    if (estimate !== lastEstimate || estimate !== checking) return;
-    membership = found;
-    needed = neededBoxes(estimate);
-    if (card === "children") {
-      renderCard(lastScenario, estimate);
-      drawn();
-      focusMember();
-    }
-  }
 
   function incapableTip() {
     const cutoff = federalLimits?.careQualifyingChildAgeExclusive;
@@ -753,13 +721,14 @@ export function topicEditor(
     lastEstimate = estimate;
     destination.value = view.destination ?? "";
     if (estimate) {
-      if (checking !== estimate) void checkMembership(s, estimate);
+      membership = estimate.orCareMembers ?? new Map();
       needed = neededBoxes(estimate);
-    } else checking = undefined;
+    }
     careRoot.hidden = card !== "children";
     if (card === "children") renderCare(s);
     renderCard(s, estimate);
     drawn();
+    focusMember();
   }
 
   /** What one topic asks about the home and the compared state. */
@@ -1018,8 +987,6 @@ export function topicEditor(
       rare.open = view.advanced.includes(view.topic);
       needed = new Set();
       membership = new Map();
-      checking = undefined;
-      checker?.cancel();
       tenureDefault = seededTenure;
       discard();
       clearDcCareForms();

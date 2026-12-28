@@ -1,0 +1,14 @@
+{
+  "released": { "yes": -8378.34, "no": -8478.34 },
+  "aboveTable": 29822.22,
+  "overrides": { "both": 13462, "one": 13462, "neither": 13062 },
+  "jointCredit": { "yes": 1400, "no": 1220 },
+  "filed": [
+    { "income": 21640, "expenses": 1000, "no": 700, "yes": 600 },
+    { "income": 21640, "expenses": 1, "no": 1, "yes": 1 },
+    { "income": 81960, "expenses": 1000, "no": 0, "yes": 40 },
+    { "income": 81961, "expenses": 1000, "no": 0, "yes": 0 },
+    { "income": 120000, "expenses": 1000, "no": 0, "yes": 0 }
+  ],
+  "interior": [3, 4, 3]
+}
