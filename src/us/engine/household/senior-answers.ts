@@ -7,9 +7,10 @@ import {
 } from "../../contracts/household.ts";
 import type { SharedHouseholdQuantities } from "../../contracts/stages.ts";
 import type { Jurisdiction } from "../../contracts/values.ts";
-import type { JurisdictionData } from "../../data/schema.ts";
+import type { FederalData, JurisdictionData } from "../../data/schema.ts";
 import { seniorResidenceExample } from "../../data/senior-residences.ts";
-import { number } from "../federal/parameters.ts";
+import { amount, covered, number } from "../federal/parameters.ts";
+import { calculateWageBases } from "../federal/wages.ts";
 import type { HouseholdJurisdictionResult } from "../household.ts";
 import { netBenefits } from "../state/base/regions/ne/retirement.ts";
 import { nyPropertyIncome } from "../state/credits/ny.ts";
@@ -21,7 +22,7 @@ import { oregonEligiblePension } from "../state/credits/regions/w/oregon.ts";
 import { section24Dependent } from "../state/credits/shared.ts";
 import { roundProduct } from "../state/federal-deduction/rounding.ts";
 import { ctRelief } from "../state/northeast.ts";
-import { paCityCanMatter } from "./answer-limits.ts";
+import { decimalSum } from "../wage-arithmetic.ts";
 import type { NamedBlank } from "./blank-answers.ts";
 
 export interface AssumedAnswer {
@@ -94,8 +95,7 @@ export function seniorAnswers(
   data: JurisdictionData,
   result: Result,
   quantities: SharedHouseholdQuantities,
-  omitPropertyReceipts: boolean,
-  submitted: UsScenario,
+  federal?: FederalData,
 ): AssumedAnswer[] {
   const { inputs: j, jurisdiction: state, incomeTax } = result;
   const u = s.filingUnit;
@@ -181,12 +181,8 @@ export function seniorAnswers(
     if (lines.youngerStudents)
       unavailable("Early college attendance", `No college exemption under age ${lines.collegeStart}`);
   }
-  if (owner && state === "US-PA" && payment) {
-    if (j.pa1000?.qualifyingPropertyTaxPaid === undefined)
-      add("qualifyingPropertyTaxPaid", "PA-1000 eligible tax, line 14 (USD)", `${payment} from the home bill`);
-    if (j.pa1000?.supplementalCityResident === undefined && paCityCanMatter(submitted, data))
-      add("supplementalCityResident", "PA supplemental rebate city", "No");
-  }
+  if (owner && state === "US-PA" && payment && j.pa1000?.qualifyingPropertyTaxPaid === undefined)
+    add("qualifyingPropertyTaxPaid", "PA-1000 eligible tax, line 14 (USD)", `${payment} from the home bill`);
   if (
     owner &&
     state === "US-MI" &&
@@ -255,12 +251,6 @@ export function seniorAnswers(
           : ""),
     );
   }
-  // An entered bill can replace the example parcel without settling receipts.
-  if (!omitPropertyReceipts) {
-    if (state === "US-MO") unavailable("Missouri property credit income adjustments", "No additional receipts");
-    if (state === "US-MT" && !j.visitorDefaults?.has("mtRefundsReceived"))
-      unavailable("Montana Schedule 2EC refund history", "No prior refundable credits received");
-  }
   if (!s.seniorResidence && !j.seniorLaunchParcel && !["US-ID", "US-RI", "US-AZ", "US-OR", "US-CA"].includes(state))
     return answers;
   if (!owner) {
@@ -280,6 +270,42 @@ export function seniorAnswers(
   const params = (id: string) =>
     (credits.status === "available" ? credits.programs.find(p => p.id === id)?.params : undefined) ??
     (housing.status === "available" ? housing.programs.find(p => p.id === id)?.params : undefined);
+  function receiptsOverLimit() {
+    const mo = state === "US-MO";
+    const p = params(mo ? "mo-property-relief-deferred" : "mt-elderly-homeowner-renter-credit");
+    if (!p || !federal) return false;
+    // Count wages only. Payroll caps each blank request at the earner's maximum.
+    const floor = adults.map(() => Infinity);
+    for (const treatment of ["section125", "after-tax"] as const) {
+      const workers = adults.map(a => ({
+        ...a,
+        annualHealthPremium: a.annualHealthPremium ?? a.grossAnnualWages,
+        healthPremiumTreatment: a.healthPremiumTreatment ?? treatment,
+        traditional401kAnnual: a.traditional401kAnnual ?? a.grossAnnualWages,
+      }));
+      const wages = calculateWageBases({ ...s, filingUnit: { ...u, adults: workers } }, federal);
+      if (wages.status !== "complete") return false;
+      wages.value.forEach((w, i) => {
+        // Missouri can also subtract after-tax premiums on Form 5695.
+        const premium = mo && w.healthPremiumTreatment === "after-tax" ? amount(w.healthPremium, "healthPremium") : 0;
+        floor[i] = Math.min(floor[i], w.federalIncomeWages - Math.round(premium));
+      });
+      if (!mo) break;
+    }
+    const income = Math.round(decimalSum(...floor));
+    const usd = (key: string) => number(p, key, "USD/year");
+    const limit = covered(() =>
+      mo
+        ? Math.max(
+            usd("single-owner-income-ceiling"),
+            usd("single-other-income-ceiling"),
+            usd("joint-owner-income-ceiling") + usd("joint-full-year-owner-income-exemption"),
+            usd("joint-other-income-ceiling") + usd("joint-other-income-exemption"),
+          )
+        : usd("gross-household-income-limit-exclusive") - 1,
+    );
+    return limit.status === "complete" && income > limit.value;
+  }
   switch (state) {
     case "US-ID": {
       const p = params("id-food-credit");
@@ -406,6 +432,8 @@ export function seniorAnswers(
           "PA-1000 household income, line 13 (USD)",
           "Wages, pensions and half of net benefits",
         );
+        if (owner && j.pa1000?.supplementalCityResident === undefined)
+          add("supplementalCityResident", "PA supplemental rebate city", "No");
       }
       break;
     case "US-CT":
@@ -644,6 +672,9 @@ export function seniorAnswers(
       if (!owner && j.iaPriorRentIncome !== undefined && !j.iaRentReceipts)
         unavailable("Iowa rental reimbursement history", `${dollars(j.iaPriorRentIncome)} prior income`);
       break;
+    case "US-MO":
+      if (!receiptsOverLimit()) unavailable("Missouri property credit income adjustments", "No additional receipts");
+      break;
     case "US-AK":
       unavailable("Alaska municipal senior sales relief", "No sales card or hardship rebate");
       break;
@@ -652,6 +683,10 @@ export function seniorAnswers(
         "Colorado property, rent, heat and disability claims",
         "Prior income above the rebate limit and no qualifying disability benefits",
       );
+      break;
+    case "US-MT":
+      if (!receiptsOverLimit())
+        unavailable("Montana Schedule 2EC refund history", "No prior refundable credits received");
       break;
     case "US-SD":
       unavailable("South Dakota sales and property refunds", "Prior income above both refund limits");

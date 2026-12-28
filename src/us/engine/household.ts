@@ -17,7 +17,6 @@ import { prepareCare } from "./federal/care.ts";
 import { calculateFederalPayroll, calculateWageBases } from "./federal/index.ts";
 import { CoverageError, covered, number } from "./federal/parameters.ts";
 import { missingDisabilityWages } from "./federal/seniors.ts";
-import { propertyReceiptsMoot } from "./household/answer-limits.ts";
 import { type ScoredElection, selectElection } from "./household/elections.ts";
 import { pricePensionBounds } from "./household/indiana.ts";
 import { iowaResidentProgram } from "./household/iowa-surtax.ts";
@@ -812,7 +811,7 @@ export function calculateHousehold(
             published ? quantities : undefined,
             payments ? [...sharedAnswers, ...payments.answers] : sharedAnswers,
             median,
-            published && propertyReceiptsMoot(raw, column, data.federal),
+            data.federal,
           );
       if (!published || options.requireExplicitAnswers) return { ...result, healthCost };
       // A filed replay must start before visitorColumn, billDefaults and property trials.
