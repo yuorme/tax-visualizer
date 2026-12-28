@@ -1326,7 +1326,8 @@ export const comparisonBills = [
 export const savedComparisonBills = comparisonBills;
 
 type ComparisonBillKey = (typeof savedComparisonBills)[number]["key"];
-const optionalBill = moneyInCents.optional();
+// Comparison bills accept the same precise estimates as the home bill.
+const optionalBill = nonnegativeSchema.optional();
 const comparisonBillFields = Object.fromEntries(savedComparisonBills.map(({ key }) => [key, optionalBill])) as Record<
   ComparisonBillKey,
   typeof optionalBill

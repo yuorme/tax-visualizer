@@ -176,8 +176,12 @@ async function homeEstimates(page, fits) {
     await page.goto("about:blank");
     await page.goto(link({ ...draft, home, filingUnit, household: { homeValue: 2496895 }, homeOverrides: undefined }));
     await settled();
-    assert.equal(await bill.inputValue(), "40,015");
+    // $2,496,895 × 0.016025740126847505, before rounding for the NJ deduction.
+    assert.equal(await bill.inputValue(), "40014.590394024905");
     assert.match(await page.textContent("#us-assumed-list"), /\$0 of last year’s payment is taxed/);
+    assert.equal(await page.textContent("#us-home-total"), "$44,997");
+    await enter(await bill.inputValue());
+    assert.equal(overrides().annualPropertyBill, 40014.590394024905);
     assert.equal(await page.textContent("#us-home-total"), "$44,997");
     await enter("40015");
     assert.equal(await page.textContent("#us-home-total"), "$44,998");

@@ -252,7 +252,7 @@ function propertyBill(column: WageEstimate, { tenure }: UsScenario, id: string |
     {
       id: id ?? "",
       label: "Property tax bill",
-      value: `${usd(bill.value)} a year`,
+      value: `${answerDollars(bill.value)} a year`,
       ...(assumed?.billKind === "scaled" && { note: assumed.effective }),
       ...(assumed?.billKind === "ordinary" && { note: "A typical bill, without a senior discount." }),
       ...(!id && { where: "home" }),

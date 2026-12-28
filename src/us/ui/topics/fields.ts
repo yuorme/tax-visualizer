@@ -668,14 +668,15 @@ export function fieldsFor(
     return numeric(
       key,
       label,
-      key === "annualPropertyBill" ||
-        key === "ksRefundAdvance" ||
-        key === "dcIncomeTaxPaid" ||
-        key === "wiPropertyTaxPaid" ||
-        key === "dcPropertyTaxPaid" ||
-        key === "nePtcQualifiedPaid"
-        ? "money"
-        : "percent",
+      key === "annualPropertyBill"
+        ? "amount"
+        : key === "ksRefundAdvance" ||
+            key === "dcIncomeTaxPaid" ||
+            key === "wiPropertyTaxPaid" ||
+            key === "dcPropertyTaxPaid" ||
+            key === "nePtcQualifiedPaid"
+          ? "money"
+          : "percent",
       s.homeOverrides?.[key],
       resolved,
       n => {
@@ -1125,7 +1126,7 @@ export function fieldsFor(
         `premium-${i + 1}`,
         `Earner ${i + 1} annual health premium (USD)`,
         // Hawaii's wage cap can leave a fraction of a cent.
-        s.home === "US-HI" ? "amount" : "money",
+        s.home === "US-HI" || !Number.isInteger(adult.annualHealthPremium ?? 0) ? "amount" : "money",
         adult.annualHealthPremium,
         worker?.healthPremium,
         n => {
@@ -1532,18 +1533,16 @@ export function fieldsFor(
       const { state, key: id, hint } = bill;
       if (!showsComparisonBill(s, view, state)) continue;
       const label = "label" in bill ? bill.label : `${state.slice(3)} final annual property tax bill (USD)`;
-      fields.push({
+      const field = numeric(
         id,
         label,
-        alwaysEditable: true,
-        entered: s[id] !== undefined,
-        entry: s[id]?.toString() ?? "",
-        effective: "",
+        "amount",
+        s[id],
+        view.destination === state ? away?.inputs.annualOwnerTax : undefined,
+        value => setComparisonBill(s, bill, value),
         hint,
-        set(v) {
-          setComparisonBill(s, bill, v ? parseCents(v, label, id) : undefined);
-        },
-      });
+      );
+      field.alwaysEditable = true;
       askPayment(state);
     }
     if (showsState(s.home, view, "US-PA")) {

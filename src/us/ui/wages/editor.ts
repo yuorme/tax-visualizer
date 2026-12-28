@@ -1265,7 +1265,7 @@ export function wageEditor(
     unfinished = false;
     guard.release();
     // Undo already has the accepted draft. Parsing it again can reorder the fields in its link.
-    base = acceptedHash ? draft.scenario : openedScenario(draft.scenario);
+    base = acceptedHash ? draft.scenario : openedScenario(draft.scenario, draft.exact);
     saved = savedEntries(base);
     roster = rosterOf(base.filingUnit, draft.view?.retiredThrough ?? draft.retired);
     statusAlone =

@@ -7,7 +7,6 @@ import { personGroup } from "../people.ts";
 import { seniorHome } from "../wages/result.ts";
 import {
   baseOf,
-  billElsewhere,
   boxesFor,
   type Card,
   cardOfTopic,
@@ -755,12 +754,6 @@ export function topicEditor(
       return { ...f, entered: !!half.text, entry: half.text ?? "", effective: half.text ?? "", hideClear: !half.text };
     const away = estimate?.destination.status === "available" ? estimate.destination : undefined;
     if (f.entered || !estimate) return f;
-    const there = billElsewhere(f.id);
-    if (there && there === view.destination?.slice(3)) {
-      const bill = away?.inputs.annualOwnerTax;
-      const text = bill?.status === "available" ? String(Math.round(bill.value)) : "";
-      return { ...f, entry: text, effective: text };
-    }
     if (f.id.startsWith("nmCoveredQuarters-")) {
       const used = [estimate.home, away]
         .flatMap(column => (column?.status === "available" ? column.assumptions : []))

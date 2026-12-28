@@ -76,13 +76,13 @@ test("Texas owner: distinct sales, county, city and bill entries affect only the
     ?.set?.("2999.50");
   const changed = topicEstimate(request, data);
   const tax = complete(changed.home);
-  assert.equal(tax.netYearlyTax, 27326);
+  assert.equal(tax.netYearlyTax, 27325.5);
   for (const [id, value] of Object.entries({
     "federal-income": 13176,
     "county-income": 1000,
     "city-income": 2000,
     sales: 500,
-    property: 3000,
+    property: 2999.5,
   }))
     assert.equal(tax.lines.find(l => l.id === id)?.amount, value, id);
   assert.deepEqual(changed.destination, baseline.destination);

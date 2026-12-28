@@ -769,7 +769,7 @@ async function exercise(page) {
   await field("annualPropertyBill").pressSequentially("2999.50");
   await field("annualPropertyBill").blur();
   await settled();
-  assert.equal(draft().homeOverrides.annualPropertyBill, 3000);
+  assert.equal(draft().homeOverrides.annualPropertyBill, 2999.5);
   await select("relief", "false");
   assert.equal(await total(), "$27,326");
   assert.deepEqual(await lines("estimate"), [
@@ -789,7 +789,7 @@ async function exercise(page) {
     combinedSalesPercent: 5,
     countyEffectivePercentOfGross: 1,
     cityEffectivePercentOfGross: 2,
-    annualPropertyBill: 3000,
+    annualPropertyBill: 2999.5,
     propertyReliefAlreadyIncluded: false,
   });
   assert.equal(await total(), "$27,326");
