@@ -6,7 +6,7 @@ import { loadYear } from "../../../src/us/data/load.ts";
 import { clearedAnswers, undoableChange } from "../../../src/us/ui/cleared.ts";
 import { rememberClaimant, removePeople } from "../../../src/us/ui/people.ts";
 import { topicEstimate } from "../../../src/us/ui/topics/estimate.ts";
-import { applyTopicPending } from "../../../src/us/ui/topics/fields.ts";
+import { applyTopicPending, fieldsFor } from "../../../src/us/ui/topics/fields.ts";
 import { viewSchema } from "../../../src/us/ui/topics/view.ts";
 
 const data = loadYear(2026);
@@ -179,7 +179,7 @@ test("MI rental history offers Undo only when it drops a previous payment", () =
   }
 });
 
-test("hidden MA share, a different state's bill, and a new adjustment entered before its bill", () => {
+test("saved MA share after an age change, a different state's bill, and a new adjustment entered before its bill", () => {
   const s = owner("US-NV");
   const destination = "US-MA";
   s.maComparisonPropertyBill = 3300;
@@ -187,7 +187,12 @@ test("hidden MA share, a different state's bill, and a new adjustment entered be
   Object.assign(s.filingUnit, { maAdditionalIncome: 10700, maEligiblePropertyTax: 0, riEligibleTax: 750 });
   assert.equal(total(s, destination), 3300);
   s.filingUnit.adults[0].age = 35;
+  const amount = () =>
+    fieldsFor("Home", s, viewSchema.parse({ destination })).find(f => f.id === "maEligiblePropertyTax");
+  assert.equal(amount()?.entry, "0");
+  assert.ok(amount()?.set);
   edit(s, "maComparisonPropertyBill", "4000", destination);
+  assert.equal(amount(), undefined);
   s.filingUnit.adults[0].age = 70;
   assert.equal(total(s, destination), 1110);
   assert.equal(s.filingUnit.riEligibleTax, 750);

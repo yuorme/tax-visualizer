@@ -45,6 +45,7 @@ import {
   pitCgPerson,
   type TopicField,
 } from "./fields.ts";
+import { isBillOrAdjustment } from "./qualifying-payment.ts";
 import css from "./topics.css" with { type: "text" };
 import { type Topic, type TopicView, topicNames, viewSchema } from "./view.ts";
 
@@ -817,7 +818,8 @@ export function topicEditor(
         const place = placeOf(topic, f.id, s.tenure === "renter", s.home);
         if (place.card !== name || seen.has(f.id)) return [];
         seen.add(f.id);
-        return [{ f, topic, order: needed.has(f.id) && place.order < 0 ? 99 : place.order }];
+        const show = needed.has(f.id) || (f.entered && isBillOrAdjustment(f.id));
+        return [{ f, topic, order: show && place.order < 0 ? 99 : place.order }];
       }),
     );
     return {

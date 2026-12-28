@@ -25,6 +25,7 @@ import { careAgeProblem, careDraftFromScenario } from "../topics/care.ts";
 import { topicEditor } from "../topics/editor.ts";
 import type { TopicEstimate } from "../topics/estimate.ts";
 import { continueBillSwitch } from "../topics/fields.ts";
+import { isBillOrAdjustment } from "../topics/qualifying-payment.ts";
 import type { TopicView } from "../topics/view.ts";
 import { acceptDraft, openedScenario, sameLink, startingDraft, type WageDraft, wageHash } from "./draft.ts";
 import {
@@ -341,8 +342,7 @@ export function wageEditor(
 
   /** Care statements, benefits and premiums count with the answers that go with them, even after a pause. */
   const follows = (box: HTMLInputElement) => {
-    // Pausing partway through retyping the same bill must not retire the answers for it.
-    if (box.id.endsWith("PropertyBill")) return false;
+    if (isBillOrAdjustment(box.id.replace(/^us-topic-/, ""))) return false;
     return (
       /^us-wages-/.test(box.id) ||
       (!!box.closest(".us-topic-row") && !/socialSecurity|care-|nmDays-|nmFee-|premium-/.test(box.id))

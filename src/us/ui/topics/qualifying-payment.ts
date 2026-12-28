@@ -15,3 +15,12 @@ export function qualifyingPayment(state: UsScenario["home"]) {
     hint: `Enter the amount you paid that qualifies. Leave blank for the full bill. Enter 0 if none qualifies. We count up to the full bill for the credit. Your expenses still include the full bill. ${instructions}`,
   };
 }
+
+/** Keep finished payments visible on Home. A pause must never replace the last finished payment. */
+export function isBillOrAdjustment(id: string) {
+  return (
+    id.endsWith("PropertyBill") ||
+    qualifyingPayments.some(p => p.key === id) ||
+    ["maEligiblePropertyTax", "riEligibleTax", "meDeferredTax"].includes(id)
+  );
+}

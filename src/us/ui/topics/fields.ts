@@ -2388,7 +2388,20 @@ export function fieldsFor(
         "Either spouse must have a 100% permanent and total VA disability rating. This can double the fairness credit up to property tax or qualifying rent equivalent.",
       );
     }
-    if (showsState(s.home, view, "US-MA") && adults.some(a => outsideWorkingAgeCoverage({ age: a.age }))) {
+    const massachusetts = showsState(s.home, view, "US-MA");
+    const senior = adults.some(a => outsideWorkingAgeCoverage({ age: a.age }));
+    // A saved amount can still be reset after an age change hides the rest of Schedule CB.
+    if (massachusetts && s.tenure === "owner" && (senior || unit.maEligiblePropertyTax !== undefined))
+      numeric(
+        "maEligiblePropertyTax",
+        "Massachusetts Schedule CB eligible tax (USD)",
+        "money",
+        unit.maEligiblePropertyTax,
+        undefined,
+        v => setOptional(unit, "maEligiblePropertyTax", v),
+        "Enter line 12 after the one-acre, mixed-use, occupancy and other adjustments. Blank uses the full net bill for a single-family primary home on up to one acre.",
+      );
+    if (massachusetts && senior) {
       numeric(
         "maAdditionalIncome",
         "Other Massachusetts Schedule CB income (USD)",
@@ -2399,15 +2412,6 @@ export function fieldsFor(
         "Include untaxed pension receipts beyond entered pensions and other Schedule CB income, including cash assistance. Enter zero if none.",
       );
       if (s.tenure === "owner") {
-        numeric(
-          "maEligiblePropertyTax",
-          "Massachusetts Schedule CB eligible tax (USD)",
-          "money",
-          unit.maEligiblePropertyTax,
-          undefined,
-          v => setOptional(unit, "maEligiblePropertyTax", v),
-          "Enter line 12 after the one-acre, mixed-use, occupancy and other adjustments. Blank uses the full net bill for a single-family primary home on up to one acre.",
-        );
         numeric(
           "maAssessedValue",
           "Massachusetts qualifying assessed value (USD)",
