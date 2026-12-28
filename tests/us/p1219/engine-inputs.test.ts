@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { registerHooks } from "node:module";
-import test from "node:test";
+import test, { beforeEach } from "node:test";
 import { z } from "zod";
 import { productionYear } from "../../../scripts/us/test-fixtures/production-year.ts";
 import { jurisdictionNames } from "../../../src/ui/country/jurisdiction-names.ts";
@@ -637,8 +637,13 @@ function saver() {
   s.filingUnit.adults[0].roth401kAnnual = 2000;
   return s;
 }
-const data = productionYear(2026);
-const states = data.jurisdictions.map(j => j.jurisdiction).filter(s => s !== "US-DC");
+let data: ReturnType<typeof productionYear>;
+beforeEach(() => {
+  data = productionYear(2026);
+});
+const states = productionYear(2026)
+  .jurisdictions.map(j => j.jurisdiction)
+  .filter(s => s !== "US-DC");
 // An excuse must independently match both the field (or filed form) and its scope.
 // A new input cannot borrow a DC excuse just by declaring its state to be DC.
 const excuses = new Map<string, { scope: string; roots: string[] }>();
@@ -913,17 +918,8 @@ if (process.env.US_INPUT_REPORT)
       pension,
       owners,
     ];
-    const prices = new Map<string, Map<string, number | null>>();
     function price(scenario: UsScenario, chartMembers: UsScenario["home"][]) {
-      const key = JSON.stringify([scenario, chartMembers]);
-      let result = prices.get(key);
-      if (!result) {
-        result = new Map(
-          wageComparison({ scenario, chartMembers }, data, []).states.map(r => [r.jurisdiction, r.netTax]),
-        );
-        prices.set(key, result);
-      }
-      return result;
+      return new Map(wageComparison({ scenario, chartMembers }, data, []).states.map(r => [r.jurisdiction, r.netTax]));
     }
     for (const [path, fact] of facts) {
       const observed = new Set<string>();
