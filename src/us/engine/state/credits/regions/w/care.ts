@@ -20,7 +20,7 @@ import { arrayNumber, datumArray, federalAgi, payrollEvidence } from "./common.t
 // One collection per Oregon calculation. A visitor retry gets a new collection.
 declare module "../../../../../contracts/stages.ts" {
   interface JurisdictionInputs {
-    orCareMembers?: Map<string, "ask" | "saved">;
+    orCareMembers?: Set<string>;
   }
 }
 
@@ -82,9 +82,7 @@ function januaryAges(unit: FilingUnit, person: CarePerson) {
   return [age ?? lower, age ?? upper];
 }
 
-type Trial = { missing: Set<string>; members?: Set<string> };
-
-function oregon({ input, federalData }: CreditEnvironment, params: Fields, trial?: Trial) {
+function oregon({ input, federalData }: CreditEnvironment, params: Fields, missing?: Set<string>) {
   const unit = input.filingUnit;
   let care = unit.dependentCare;
   const filed = input.federalCareSource !== "household" ? federalLines(input).additionalLines : undefined;
@@ -127,7 +125,6 @@ function oregon({ input, federalData }: CreditEnvironment, params: Fields, trial
   const halfYear = number(rule.params, "ordinary-half-year-months", "months");
   // Lines 11–15 test household membership separately, including custody and foster placements.
   const members = new Set(unit.adults.map(a => a.id));
-  if (trial) trial.members = members;
   for (const p of persons) {
     if (p.incapableOfSelfCare || !unit.dependents.some(d => d.id === p.personId)) members.add(p.personId);
   }
@@ -167,8 +164,8 @@ function oregon({ input, federalData }: CreditEnvironment, params: Fields, trial
       continue;
     }
     if (record?.residenceTestMet === undefined && dependent.age > 0 && dependent.monthsInHome === halfYear) {
-      if (trial) {
-        trial.missing.add(dependent.id);
+      if (missing) {
+        missing.add(dependent.id);
         continue;
       }
       careGap("orWfhdcHouseholdMember", "Confirm Oregon household membership for a dependent present for six months.");
@@ -179,8 +176,8 @@ function oregon({ input, federalData }: CreditEnvironment, params: Fields, trial
       dependent.relationship === "other" ||
       dependent.relationship === "foster-child"
     ) {
-      if (trial) {
-        trial.missing.add(dependent.id);
+      if (missing) {
+        missing.add(dependent.id);
         continue;
       }
       careGap(
@@ -251,78 +248,43 @@ function oregon({ input, federalData }: CreditEnvironment, params: Fields, trial
 
 const membership = "orWfhdcHouseholdMember";
 
-function membershipTrials(env: CreditEnvironment, params: Fields, reset: boolean) {
-  const { input } = env;
-  const { filingUnit, jurisdictionInputs } = input;
-  const dependents = filingUnit.dependents.map(d => (reset ? { ...d, [membership]: undefined } : { ...d }));
-  const visitor = jurisdictionInputs.visitorDefaults;
-  // A hypothetical Reset uses the same usual answers as the visitor retry.
-  const trialEnv = {
-    ...env,
-    input: {
-      ...input,
-      filingUnit: { ...filingUnit, dependents },
-      jurisdictionInputs:
-        reset && visitor
-          ? { ...jurisdictionInputs, visitorDefaults: new Set(visitor).add(membership) }
-          : jurisdictionInputs,
-    },
-  };
-  function price(collect?: Trial) {
-    try {
-      return oregon(trialEnv, params, collect);
-    } catch (error) {
-      // A different missing fact can stop a hypothetical Reset after membership is known.
-      // Keep those controls unless we can prove that every size pays the same credit.
-      if (!reset || !(error instanceof CoverageError)) throw error;
-      return undefined;
-    }
-  }
-  // At either membership stop, collect the child and continue as No.
-  const trial: Trial = { missing: new Set() };
-  const first = price(trial);
-  const movable = [];
-  const questions = new Map<string, "ask" | "saved">();
-  for (const [i, child] of dependents.entries()) {
-    const saved = filingUnit.dependents[i][membership];
-    const open = trial.missing.has(child.id);
-    const conflict = reset && saved !== undefined && trial.members && trial.members.has(child.id) !== saved;
-    if (!open && !conflict) continue;
-    movable.push(child);
-    if (reset === (saved !== undefined)) questions.set(child.id, open ? "ask" : "saved");
-  }
-
-  // Only the count matters. The first run already priced one of the n + 1
-  // sizes, including any children restored by resetting a saved No.
-  const priced = movable.filter(d => trial.members?.has(d.id)).length;
-  for (const child of movable) child[membership] = false;
-  const awards = new Set([first]);
-  for (let yes = 0; yes <= movable.length; yes++) {
-    if (awards.has(undefined)) break;
-    if (yes) movable[yes - 1][membership] = true;
-    if (yes !== priced) awards.add(price());
-  }
-  if (awards.size === 1 && first !== undefined) return first;
-  for (const [id, mode] of questions) jurisdictionInputs.orCareMembers?.set(id, mode);
-}
-
 function oregonCredit(env: CreditEnvironment, params: Fields) {
-  const { jurisdictionInputs, filingUnit } = env.input;
-  let result: number | CoverageError;
+  const { input } = env;
   try {
-    result = oregon(env, params);
+    return oregon(env, params);
   } catch (error) {
     if (!(error instanceof CoverageError) || error.path !== membership) throw error;
-    // Let the ordinary visitor retry disclose and apply the relative and foster defaults first.
-    const visitor = jurisdictionInputs.visitorDefaults;
+    // Let the visitor retry apply its relative and foster defaults first.
+    const visitor = input.jurisdictionInputs.visitorDefaults;
     if (visitor && !visitor.has(membership)) throw error;
-    result = membershipTrials(env, params, false) ?? error;
-  }
 
-  if (jurisdictionInputs.orCareMembers && filingUnit.dependents.some(d => d[membership] !== undefined))
-    membershipTrials(env, params, true);
-  if (result instanceof CoverageError) throw result;
-  return result;
+    const dependents = input.filingUnit.dependents.map(d => ({ ...d }));
+    const trial = { ...env, input: { ...input, filingUnit: { ...input.filingUnit, dependents } } };
+    function price(missing?: Set<string>) {
+      try {
+        return oregon(trial, params, missing);
+      } catch (gap) {
+        if (!(gap instanceof CoverageError)) throw gap;
+        return gap;
+      }
+    }
+
+    // Collect undecided children as No. Each Yes adds one to household size,
+    // so the first change in award or availability is a witness for every child.
+    const missing = new Set<string>();
+    const first = price(missing);
+    const open = dependents.filter(d => missing.has(d.id));
+    for (const child of open) child[membership] = false;
+    for (const child of open) {
+      child[membership] = true;
+      const next = price();
+      if (next === first || (next instanceof CoverageError && first instanceof CoverageError)) continue;
+      for (const id of missing) input.jurisdictionInputs.orCareMembers?.add(id);
+      throw error;
+    }
+    if (first instanceof CoverageError) throw first;
+    return first;
+  }
 }
 
 export const careCredits: CreditRegistry = {

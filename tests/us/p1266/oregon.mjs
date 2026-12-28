@@ -39,7 +39,13 @@ async function run() {
     };
   });
   page.setDefaultTimeout(15000);
-  const reset = n => box(n).locator("..").getByRole("button", { name: /Reset/ }).click();
+  const resetButton = n => box(n).locator("..").getByRole("button", { name: /Reset/ });
+  const reset = n => resetButton(n).click();
+  const savedAnswer = async (n, value) => {
+    assert.equal(await box(n).inputValue(), String(value));
+    assert.ok(await resetButton(n).isVisible());
+    assert.equal(draft().filingUnit.dependents[n - 1][key], value);
+  };
   const calculator = async () => assert.equal(await page.evaluate(() => window.peakCalculators), 1);
   finishEdits(page);
   const box = n => page.locator(root + n);
@@ -131,6 +137,7 @@ async function run() {
           await removeChild(page, 2).click();
           await settled(page);
           assert.equal(draft().filingUnit.dependents.length, 1);
+          assert.equal(await box(2).count(), 0);
           await page.click("#us-undo-cleared");
           await total(expected);
           await card(page, "children", false);
@@ -201,11 +208,16 @@ async function run() {
     await settled(page);
     assert.equal(draft().filingUnit.dependents[2][key], false);
     assert.equal(await box(3).inputValue(), "false");
+    await page.fill("#us-dependent-age-2", "10");
+    await savedAnswer(2, false);
+    await page.fill("#us-dependent-age-2", "15");
     await page.fill("#us-topic-care-expenses-1", "0");
-    assert.equal(await box(2).count(), 0);
+    for (const n of [2, 3]) await savedAnswer(n, false);
     await choose("#us-destination", "US-FL");
+    for (const n of [2, 3]) assert.equal(await box(n).count(), 0);
     await calculator();
     await choose("#us-destination", "US-OR");
+    for (const n of [2, 3]) await savedAnswer(n, false);
     await page.fill("#us-topic-care-expenses-1", "10000");
     for (const n of [2, 3]) {
       await childDetails(page, n);
@@ -220,10 +232,7 @@ async function run() {
     await page.reload();
     await total("$13,462");
     await card(page, "children", false);
-    for (const n of [2, 3]) {
-      assert.equal(await box(n).textContent(), "No");
-      assert.equal(draft().filingUnit.dependents[n - 1][key], false);
-    }
+    for (const n of [2, 3]) await savedAnswer(n, false);
     const twoNo = page.url();
     await reset(2);
     await total("$13,462");
@@ -246,7 +255,7 @@ async function run() {
     await total("$12,798");
     await card(page, "children", false);
     for (const n of [2, 3]) {
-      assert.equal(await box(n).textContent(), "No");
+      await savedAnswer(n, false);
       await reset(n);
       await total(n === 2 ? "$12,798" : "$12,398");
     }
@@ -264,7 +273,7 @@ async function run() {
       await page.reload();
       await total(expected);
       await card(page, "children", false);
-      assert.equal(await box(2).inputValue(), value);
+      await savedAnswer(2, value === "true");
     }
     await childDetails(page, 2);
     await page.check("#us-childTaxCreditQualifyingChild-2");
@@ -272,7 +281,7 @@ async function run() {
     await page.reload();
     await total("$7,590");
     await card(page, "children", false);
-    assert.equal(await box(2).textContent(), "No");
+    await savedAnswer(2, false);
     await reset(2);
     await total("$5,090");
     assert.equal(await box(2).count(), 0);
@@ -296,9 +305,56 @@ async function run() {
     assert.equal(unit.dependents[0].age, 8);
     assert.equal(unit.dependents[1][key], true);
     assert.equal(unit.dependentCare.persons[0].ageAtCare, 7);
+    await card(page, "children", false);
+    await savedAnswer(2, true);
+
+    // A No still gives a number. All Yes reaches the inconsistent January age.
+    for (away of [false, true]) {
+      await display(430, away ? "dark" : "light");
+      const ids = away ? [2, 3] : [2];
+      const expected = away ? "$18,003" : "$10,767";
+      saved.filingUnit.adults[0].grossAnnualWages = away ? 90000 : 65000;
+      saved.filingUnit.dependentCare.persons[0].netExpenses = 10000;
+      const teen = saved.filingUnit.dependents[1];
+      teen[key] = false;
+      if (away) saved.filingUnit.dependents.push({ ...teen, id: "dependent-3", age: 15 });
+      params.set("draft", JSON.stringify(saved));
+      savedLink.hash = params.toString();
+      await page.goto("about:blank");
+      await page.goto(savedLink.href);
+      await settled(page);
+      if (away) {
+        await choose("#us-home", "US-TX");
+        await choose("#us-destination", "US-OR");
+      }
+      await card(page, "children", false);
+      await page.fill("#us-dependent-age-1", "8");
+      await total(expected);
+      for (const n of ids) {
+        await savedAnswer(n, false);
+        await choose(root + n, "true");
+      }
+      await total("No total yet");
+      await page.reload();
+      await total("No total yet");
+      await card(page, "children", false);
+      for (const n of ids) {
+        await savedAnswer(n, true);
+        await choose(root + n, "false");
+      }
+      await total(expected);
+      for (const n of ids) await reset(n);
+      await total("No total yet");
+      await focus(2);
+      for (const n of ids) assert.equal(await box(n).inputValue(), "");
+      await choose(root + 2, "false");
+      await total(expected);
+      await savedAnswer(2, false);
+      assert.equal(draft().filingUnit.dependentCare.persons[0].orAgeOnJanuary1, 6);
+    }
     assert.deepEqual(blocked, []);
     assert.deepEqual(errors, []);
-    console.log("PASS Oregon home and comparison, 375 and 1280, light and dark");
+    console.log("PASS Oregon home and comparison, 375, 430 and 1280, light and dark");
   } finally {
     await context.close();
   }

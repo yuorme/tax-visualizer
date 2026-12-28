@@ -216,7 +216,7 @@ export function topicEditor(
     first?.focus();
   };
   careTarget.onfocus = focusMember;
-  let membership: OregonMembership = new Map();
+  let membership: OregonMembership = new Set();
 
   function incapableTip() {
     const cutoff = federalLimits?.careQualifyingChildAgeExclusive;
@@ -721,7 +721,7 @@ export function topicEditor(
     lastEstimate = estimate;
     destination.value = view.destination ?? "";
     if (estimate) {
-      membership = estimate.orCareMembers ?? new Map();
+      membership = estimate.orCareMembers ?? new Set();
       needed = neededBoxes(estimate);
     }
     careRoot.hidden = card !== "children";
@@ -836,8 +836,7 @@ export function topicEditor(
       for (const { path } of state.questions) {
         if (path === orPath) {
           for (const [i, child] of lastScenario.filingUnit.dependents.entries())
-            if (membership.get(child.id) === "ask" && child.orWfhdcHouseholdMember === undefined)
-              found.add(`${orPath}-${i + 1}`);
+            if (membership.has(child.id) && child.orWfhdcHouseholdMember === undefined) found.add(`${orPath}-${i + 1}`);
           continue;
         }
         const box = locate(path, state.jurisdiction, estimate);
@@ -884,7 +883,7 @@ export function topicEditor(
     }
     const bindings = fields.map(placed => {
       const { f } = placed;
-      const editable = !!f.set && !f.resetOnly;
+      const editable = !!f.set;
       const old = spare.get(f.id);
       const parts = old && rowOf.get(old);
       const fits =
@@ -986,7 +985,7 @@ export function topicEditor(
       card = view.card ?? cardOfTopic[view.topic];
       rare.open = view.advanced.includes(view.topic);
       needed = new Set();
-      membership = new Map();
+      membership = new Set();
       tenureDefault = seededTenure;
       discard();
       clearDcCareForms();

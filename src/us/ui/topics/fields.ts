@@ -141,7 +141,6 @@ export interface TopicField {
   clearGroup?: readonly string[];
   clearLabel?: string;
   hideClear?: boolean;
-  resetOnly?: boolean;
   set?: (text: string) => void;
 }
 
@@ -527,7 +526,7 @@ function showsComparisonBill(s: UsScenario, view: TopicView, state: UsScenario["
   return s.tenure === "owner" && s.home !== state && showsState(s.home, view, state);
 }
 
-export type OregonMembership = ReadonlyMap<string, "ask" | "saved">;
+export type OregonMembership = ReadonlySet<string>;
 
 export function fieldsFor(
   topic: Topic,
@@ -692,30 +691,21 @@ export function fieldsFor(
   const adults = s.filingUnit.adults;
   if (topic === "Dependent care") {
     const unit = s.filingUnit;
-    if (membership && (s.home === "US-OR" || view.destination === "US-OR")) {
+    if (s.home === "US-OR" || view.destination === "US-OR") {
       for (const [i, child] of unit.dependents.entries()) {
-        const mode = membership.get(child.id);
-        if (!mode) continue;
         const entry = child.orWfhdcHouseholdMember?.toString();
-        const saved = mode === "saved";
+        if (entry === undefined && !membership?.has(child.id)) continue;
         fields.push({
           id: `orWfhdcHouseholdMember-${i + 1}`,
-          label: saved
-            ? `Dependent ${i + 1} · Oregon care credit household member (saved answer)`
-            : `Dependent ${i + 1} · Does this child count in your household for Oregon’s care credit?`,
+          label: `Dependent ${i + 1} · Does this child count in your household for Oregon’s care credit?`,
           entered: entry !== undefined,
           entry: entry ?? "",
-          effective: saved ? (child.orWfhdcHouseholdMember ? "Yes" : "No") : "",
-          choices: saved
-            ? undefined
-            : [
-                ["true", "Yes"],
-                ["false", "No"],
-              ],
-          resetOnly: saved,
-          hint: saved
-            ? "Your saved answer can affect Oregon’s care credit, alone or together with other answers. Reset it to use the household details you entered."
-            : "Usually count a child who lived with you for more than half the year and whom you can claim as a dependent. If both parents live together, only the parent claiming the child counts them. If divorced, legally separated or permanently living apart, count a child in your primary custody even if you let the other parent claim them. Choose No if the other parent had primary custody and let you claim them. Usually the child spent more nights with the custodial parent. Equal nights go to the parent with higher adjusted gross income.",
+          effective: "",
+          choices: [
+            ["true", "Yes"],
+            ["false", "No"],
+          ],
+          hint: "Usually count a child who lived with you for more than half the year and whom you can claim as a dependent. If both parents live together, only the parent claiming the child counts them. If divorced, legally separated or permanently living apart, count a child in your primary custody even if you let the other parent claim them. Choose No if the other parent had primary custody and let you claim them. Usually the child spent more nights with the custodial parent. Equal nights go to the parent with higher adjusted gross income.",
           set: raw => setOptional(child, "orWfhdcHouseholdMember", raw === "" ? undefined : raw === "true"),
         });
       }

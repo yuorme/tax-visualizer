@@ -55,6 +55,20 @@ function page(s: UsScenario, destination: UsScenario["home"] = s.home === "US-OR
   return { view, result, fields, membership };
 }
 
+function saved(fields: ReturnType<typeof page>["fields"], ...answers: [number, boolean][]) {
+  assert.deepEqual(
+    fields.map(f => [f.id, f.entry]),
+    answers.map(([n, value]) => [id(n), String(value)]),
+  );
+  for (const field of fields) {
+    assert.ok(field.entered && field.set && !field.hideClear);
+    assert.deepEqual(field.choices, [
+      ["true", "Yes"],
+      ["false", "No"],
+    ]);
+  }
+}
+
 function answer(s: UsScenario, n: number, value?: boolean) {
   const { view, fields, membership } = page(s);
   const field = fields.find(f => f.id === id(n));
@@ -159,7 +173,7 @@ test("no question where Oregon already resolves the child", () => {
   const s = family();
   answer(s, 2, true);
   delete s.filingUnit.dependentCare;
-  assert.deepEqual(page(s).fields, []);
+  saved(page(s).fields, [2, true]);
   assert.equal(page(s).result.netTax, -7778.34);
 });
 
@@ -212,6 +226,10 @@ test("300 Oregon care households keep all existing totals and resolve only open 
     const { fields, result } = page(s);
     assert.deepEqual(s, original);
     assert.equal(result.netTax, before);
+    saved(
+      fields.filter(f => f.entered),
+      ...u.dependents.flatMap((d, n): [number, boolean][] => (d[key] === undefined ? [] : [[n + 1, d[key]]])),
+    );
     const blanks = fields.filter(f => !f.entered);
     if (before !== null) {
       assert.equal(blanks.length, 0);
@@ -261,10 +279,7 @@ test("a saved answer can still override later custody information without losing
   child.orWfhdcHouseholdMember = true;
   const { result, fields } = page(s);
   assert.equal(result.netTax, -8378.34);
-  assert.equal(fields[0]?.entered, true);
-  assert.equal(fields[0]?.choices, undefined);
-  assert.equal(fields[0]?.resetOnly, true);
-  assert.equal(fields[0]?.effective, "Yes");
+  saved(fields, [2, true]);
   fields[0]?.set?.("");
   assert.equal(page(s).result.netTax, -8478.34);
 });
@@ -275,7 +290,7 @@ test("membership follows the engine through changes to residence, credits and ca
   const child = unit.dependents[1];
   const questions = () =>
     page(s)
-      .fields.filter(f => f.choices)
+      .fields.filter(f => !f.entered)
       .map(f => f.id);
   child.monthsInHome = 6;
   assert.deepEqual(questions(), [id(2)]);
@@ -290,10 +305,10 @@ test("membership follows the engine through changes to residence, credits and ca
   delete unit.maForm1;
   answer(s, 2, false);
   child.childTaxCreditQualifyingChild = true;
-  assert.deepEqual(questions(), []);
+  saved(page(s).fields, [2, false]);
   child.childTaxCreditQualifyingChild = false;
   unit.dependentCare.persons[0].netExpenses = 0;
-  assert.deepEqual(page(s).fields, []);
+  saved(page(s).fields, [2, false]);
   unit.dependentCare.persons[0].netExpenses = 1000;
   const { fields } = page(s);
   assert.deepEqual(
@@ -302,7 +317,7 @@ test("membership follows the engine through changes to residence, credits and ca
   );
 });
 
-test("Oregon publishes the same zero-credit return at home and away without a custody choice", () => {
+test("above the income ceiling Oregon shows saved choices but never asks for a blank", () => {
   for (const away of [false, true]) {
     const s = family(away);
     s.filingUnit.adults[0].grossAnnualWages = 120000;
@@ -310,7 +325,8 @@ test("Oregon publishes the same zero-credit return at home and away without a cu
       s.filingUnit.dependents[1][key] = value;
       const { result, fields } = page(s);
       assert.equal(result.netTax?.toFixed(2), golden.aboveTable.toFixed(2));
-      assert.deepEqual(fields, []);
+      if (value === undefined) assert.deepEqual(fields, []);
+      else saved(fields, [2, value]);
     }
   }
 });
@@ -339,10 +355,7 @@ test("both saved No answers remain visible when only resetting both changes the 
   assert.ok(reopened);
   const { fields, result } = page(reopened);
   assert.equal(Math.round(result.netTax ?? NaN), golden.overrides.both);
-  assert.deepEqual(
-    fields.map(f => [f.id, f.effective, f.resetOnly, f.choices]),
-    [2, 3].map(n => [id(n), "No", true, undefined]),
-  );
+  saved(fields, [2, false], [3, false]);
   answer(reopened, 2);
   assert.equal(Math.round(page(reopened).result.netTax ?? NaN), golden.overrides.one);
   answer(reopened, 3);
@@ -375,10 +388,7 @@ test("medical overlap cannot hide a saved answer across the two-member poverty c
         answer(s, 2, value);
         const reopened = reload(s);
         const { fields, result } = page(reopened);
-        assert.deepEqual(
-          fields.map(f => [f.id, f.entry, !!f.choices]),
-          [[id(2), String(value), true]],
-        );
+        saved(fields, [2, value]);
         assert.ok(result.netTax !== null);
         totals.push(result.netTax);
         if (wages !== 65000) continue;
@@ -387,10 +397,7 @@ test("medical overlap cannot hide a saved answer across the two-member poverty c
         const claimed = reload(reopened);
         const after = page(claimed);
         assert.equal(after.result.netTax?.toFixed(2), value ? "5089.60" : "7589.60");
-        assert.deepEqual(
-          after.fields.map(f => [f.id, f.effective, f.resetOnly, f.choices]),
-          value ? [] : [[id(2), "No", true, undefined]],
-        );
+        saved(after.fields, [2, value]);
         if (!value) {
           answer(claimed, 2);
           assert.equal(page(claimed).result.netTax?.toFixed(2), "5089.60");
@@ -412,10 +419,7 @@ test("medical overlap after a combined Reset leaves both saved No answers access
     for (const [i, expected] of [12798, 12798, 12398].entries()) {
       const { fields, result } = page(reopened);
       assert.equal(Math.round(result.netTax ?? NaN), expected);
-      assert.deepEqual(
-        fields.map(f => [f.id, f.effective, f.resetOnly, f.choices]),
-        [2, 3].slice(i).map(n => [id(n), "No", true, undefined]),
-      );
+      saved(fields, ...[2, 3].slice(i).map((n): [number, boolean] => [n, false]));
       if (i < 2) answer(reopened, 2 + i);
     }
   }
@@ -547,7 +551,9 @@ for (const { income, joint, expenses, credit, total } of golden.january) {
       const missing = personal(f.s);
       assert.equal(missing.incomeTax.status, "incomplete");
       assert.ok(missing.incomeTax.gaps.some(g => g.path === "orAgeOnJanuary1"));
-      assert.equal(page(f.s).result.netTax?.toFixed(2), total.toFixed(2));
+      const visitor = page(f.s);
+      assert.equal(visitor.result.netTax?.toFixed(2), total.toFixed(2));
+      if (member !== undefined) saved(visitor.fields, [2, member]);
       for (const age of [5, 6]) {
         f.row.orAgeOnJanuary1 = row.orAgeOnJanuary1 = age;
         check(credit);
@@ -574,7 +580,7 @@ test("January age changes the filed credit and personal return with the same two
   }
 });
 
-test("an unclaimed sibling cannot make the saved custody answer relevant after reload", () => {
+test("an unclaimed sibling leaves the same tax and the saved answer after reload", () => {
   const { teens, check } = filed(90000, 10000, 2);
   Object.assign(teens[1], { relationship: "sibling", eitcQualifyingChild: false });
   // A filed return has no visitor default for the sibling. Four members can qualify.
@@ -603,28 +609,26 @@ test("an unclaimed sibling cannot make the saved custody answer relevant after r
       reopened.filingUnit.dependents[1][key] = value;
       const { fields, result } = page(reopened);
       assert.equal(result.netTax?.toFixed(2), golden.sibling.toFixed(2));
-      assert.deepEqual(fields, []);
+      if (value === undefined) assert.deepEqual(fields, []);
+      else saved(fields, [2, value]);
     }
   }
 });
 
-test("changing the answered teen to an unclaimed sibling hides No and offers only Reset for Yes", () => {
+test("changing the answered teen to an unclaimed sibling keeps both No and Yes resettable", () => {
   for (const value of [false, true]) {
     const s = family();
     const teen = s.filingUnit.dependents[1];
     teen.eitcQualifyingChild = false;
     answer(s, 2, value);
     teen.relationship = "sibling";
-    const { fields, result } = page(s);
+    const reopened = reload(s);
+    const { fields, result } = page(reopened);
     assert.equal(result.netTax?.toFixed(2), value ? "-5085.34" : "-5185.34");
-    assert.deepEqual(
-      fields.map(f => [f.id, f.effective, f.resetOnly, f.choices]),
-      value ? [[id(2), "Yes", true, undefined]] : [],
-    );
-    if (value) {
-      answer(s, 2);
-      assert.equal(page(s).result.netTax?.toFixed(2), "-5185.34");
-    }
+    saved(fields, [2, value]);
+    answer(reopened, 2);
+    assert.equal(page(reopened).result.netTax?.toFixed(2), "-5185.34");
+    assert.deepEqual(page(reopened).fields, []);
   }
 });
 
@@ -647,10 +651,7 @@ test("both saved Yes answers have Reset even when only resetting both changes ta
   for (const [i, total] of golden.savedYes.entries()) {
     const { fields, result } = page(s);
     assert.equal(Math.round(result.netTax ?? NaN), total);
-    assert.deepEqual(
-      fields.map(f => [f.id, f.effective, f.resetOnly, f.choices]),
-      [2, 3].slice(i).map(n => [id(n), "Yes", true, undefined]),
-    );
+    saved(fields, ...[2, 3].slice(i).map((n): [number, boolean] => [n, true]));
     if (fields.length) answer(s, 2 + i);
   }
 });
@@ -704,6 +705,131 @@ test("500 partial Oregon returns agree with every Yes/No completion at a fixed J
   }
 });
 
+test("saved answers follow the draft without an estimate, including after age and state changes", () => {
+  for (const away of [false, true]) {
+    const s = family(away);
+    const view = viewSchema.parse({ topic, destination: away ? "US-OR" : "US-TX" });
+    const fields = () => fieldsFor(topic, s, view).filter(f => f.id.startsWith(key));
+    const teen = s.filingUnit.dependents[1];
+    teen[key] = false;
+    for (const age of [14, 10, 15]) {
+      teen.age = age;
+      saved(fields(), [2, false]);
+    }
+    if (away) view.destination = "US-FL";
+    else s.home = "US-FL";
+    assert.deepEqual(fields(), []);
+    if (away) view.destination = "US-OR";
+    else s.home = "US-OR";
+    saved(fields(), [2, false]);
+    removePeople(s, [teen.id]);
+    assert.deepEqual(fields(), []);
+  }
+});
+
+test("saved answers survive the third review’s thirteenth birthday and Someone else cases", () => {
+  for (const away of [false, true]) {
+    const s = family(away);
+    const u = s.filingUnit;
+    u.adults[0].grossAnnualWages = 30000;
+    u.dependents.push({ ...u.dependents[1], age: 15, id: "third", [key]: false });
+    Object.assign(u.dependents[1], { age: 13, childTaxCreditQualifyingChild: true });
+    assert.ok(u.dependentCare);
+    u.dependentCare.excludedDependentCareBenefits = 7000;
+    saved(page(reload(s)).fields, [3, false]);
+
+    const disabled = structuredClone(s);
+    const unit = disabled.filingUnit;
+    unit.adults[0].grossAnnualWages = 4000;
+    Object.assign(unit.dependents[0], {
+      age: 18,
+      permanentlyDisabled: true,
+      childTaxCreditQualifyingChild: false,
+      otherDependentCreditEligible: true,
+    });
+    unit.dependentCare = {
+      persons: [
+        {
+          personId: unit.dependents[0].id,
+          ageAtCare: 18,
+          orAgeOnJanuary1: 18,
+          incapableOfSelfCare: true,
+          netExpenses: 1000,
+        },
+      ],
+    };
+    saved(page(reload(disabled)).fields, [3, false]);
+
+    u.filingStatus = "married-filing-jointly";
+    u.adults.push({ ...u.adults[0], id: "spouse" });
+    u.dependentCare = { persons: [{ personId: "outside", ageAtCare: 6, netExpenses: 10000 }] };
+    u.nmPitRc = { custodialYearEndAges: { outside: 7 } };
+    for (const wage of [58000, 74000]) {
+      for (const adult of u.adults) adult.grossAnnualWages = wage;
+      u.dependents = (wage === 58000 ? [14, 15, 16] : [14, 15, 16, 14, 15]).map((age, i) => ({
+        ...u.dependents[0],
+        id: `teen-${i}`,
+        age,
+        childTaxCreditQualifyingChild: i > 0,
+        [key]: undefined,
+      }));
+      for (const value of [true, false]) {
+        u.dependents[0][key] = value;
+        saved(page(reload(s)).fields, [1, value]);
+      }
+    }
+  }
+});
+
+for (const { income, teens, no } of golden.staleJanuary) {
+  test(`a stale January age at $${income} keeps Yes editable and Reset asks again`, () => {
+    for (const away of [false, true]) {
+      let s = family(away);
+      const u = s.filingUnit;
+      u.adults[0].grossAnnualWages = income;
+      assert.ok(u.dependentCare);
+      Object.assign(u.dependentCare.persons[0], { netExpenses: 10000, orAgeOnJanuary1: 6 });
+      if (teens === 2) u.dependents.push({ ...u.dependents[1], id: "third", age: 15 });
+      const ids = teens === 1 ? [2] : [2, 3];
+      for (const n of ids) u.dependents[n - 1][key] = false;
+      s = reload(s);
+      s.filingUnit.dependents[0].age = 8;
+      const check = (value: boolean) => {
+        const { fields, result } = page(s);
+        saved(fields, ...ids.map((n): [number, boolean] => [n, value]));
+        if (value) {
+          assert.equal(result.status, "blank");
+          assert.ok(result.questions.some(q => q.path === "orAgeOnJanuary1"));
+        } else assert.equal(result.netTax?.toFixed(2), no.toFixed(2));
+      };
+      check(false);
+      for (const n of ids) answer(s, n, true);
+      check(true);
+      s = reload(s);
+      check(true);
+      for (const n of ids) answer(s, n, false);
+      check(false);
+      for (const n of ids) answer(s, n);
+      const blank = page(reload(s));
+      assert.equal(blank.result.status, "blank");
+      assert.ok(blank.result.questions.some(q => q.path === key));
+      assert.deepEqual(
+        blank.fields.map(f => [f.id, f.entry]),
+        ids.map(n => [id(n), ""]),
+      );
+      answer(s, 2, false);
+      assert.equal(page(s).result.netTax?.toFixed(2), no.toFixed(2));
+    }
+    const { row, check, teens: people } = filed(income, 10000, teens);
+    row.orAgeOnJanuary1 = 5; // Below the possible range for age seven.
+    check(null);
+    for (const person of people) person[key] = true;
+    check(null, "orAgeOnJanuary1");
+    people[0][key] = false;
+    check(0);
+  });
+}
+
 test("the poverty ceiling still settles a saved January age that became stale", () => {
   const { s, children, row } = careFamily(120000, 1000, 7);
   children[1][key] = true;
@@ -713,11 +839,11 @@ test("the poverty ceiling still settles a saved January age that became stale", 
     assert.equal(personal(s).tax.netYearlyTax?.toFixed(2), golden.aboveTable.toFixed(2));
     const { result, fields } = page(s);
     assert.equal(result.netTax?.toFixed(2), golden.aboveTable.toFixed(2));
-    assert.deepEqual(fields, []);
+    saved(fields, [2, true]);
   }
 });
 
-test("a January age gap alone never opens a custody menu, even for a saved answer", () => {
+test("when every size needs January age, the engine asks only for that age", () => {
   // $41,000 falls in row J for both five and six members.
   const { s, children, row } = careFamily(41000, 1000, 6);
   for (let i = 0; i < 3; i++)

@@ -18,7 +18,7 @@ import { readFilingUnit, savedEntries } from "../../../src/us/ui/wages/fields.ts
 // including hidden answers. The oracle has no dependency on the notice builder.
 const view = viewSchema.parse({});
 const care = { total: 1000, possibleQuality: 1000 };
-const membership = new Map([["dependent-2", "ask"]] as const);
+const membership = new Set(["dependent-2"]);
 const parcel = {
   incomplete: false,
   towns: [{ id: "town", label: "Town", equalizationRatio: 1, stateEducationTaxPerThousand: 2 }],

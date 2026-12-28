@@ -4,6 +4,7 @@
     { "income": 33000, "joint": true, "expenses": 2000, "credit": 0, "total": -5860.71 }
   ],
   "ageStep": [{ "age": 5, "credit": 730, "total": -8508.34 }, { "age": 6, "credit": 700, "total": -8478.34 }],
+  "staleJanuary": [{ "income": 65000, "teens": 1, "no": 10766.6 }, { "income": 90000, "teens": 2, "no": 18002.7 }],
   "sibling": 18002.7,
   "savedYesCredit": [550, 600, 700],
   "savedYes": [-4735, -4735, -4835],
