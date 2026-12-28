@@ -93,6 +93,7 @@ export function seniorAnswers(
   data: JurisdictionData,
   result: Result,
   quantities: SharedHouseholdQuantities,
+  hidden?: ReadonlySet<string>,
 ): AssumedAnswer[] {
   const { inputs: j, jurisdiction: state, incomeTax } = result;
   const u = s.filingUnit;
@@ -109,6 +110,7 @@ export function seniorAnswers(
   }
   // Some payments belong only to the selected home, occasionally behind its bill.
   function local(id: string, label: string, value: string, afterBill = false) {
+    if (hidden?.has(id)) return;
     if (!home) return unavailable(`${label} in a comparison`, value);
     const answer = disclosure(id, label, value, "Home");
     if (afterBill && s.homeOverrides?.annualPropertyBill === undefined) answer.note += " Enter your annual bill first.";
@@ -634,7 +636,9 @@ export function seniorAnswers(
         unavailable("Iowa rental reimbursement history", `${dollars(j.iaPriorRentIncome)} prior income`);
       break;
     case "US-MO":
-      unavailable("Missouri property credit income adjustments", "No additional receipts");
+      // Additional receipts cannot revive a zero MO-PTS or 2EC award.
+      if (!hidden?.has("moPtcHouseholdIncome"))
+        unavailable("Missouri property credit income adjustments", "No additional receipts");
       break;
     case "US-AK":
       unavailable("Alaska municipal senior sales relief", "No sales card or hardship rebate");
@@ -646,7 +650,8 @@ export function seniorAnswers(
       );
       break;
     case "US-MT":
-      unavailable("Montana Schedule 2EC refund history", "No prior refundable credits received");
+      if (!hidden?.has("mtRefundsReceived"))
+        unavailable("Montana Schedule 2EC refund history", "No prior refundable credits received");
       break;
     case "US-SD":
       unavailable("South Dakota sales and property refunds", "Prior income above both refund limits");
