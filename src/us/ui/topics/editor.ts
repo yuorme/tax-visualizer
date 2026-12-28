@@ -929,6 +929,7 @@ export function topicEditor(
               : known && !/\bEnter\b/.test(f.effective)
                 ? "Assumed"
                 : "";
+      if (f.beside) origin.textContent = f.beside;
       origin.classList.toggle("sr-only", origin.textContent === "User-entered");
       if (estimate && f.id === "homeValue" && !f.entered) {
         const states = [

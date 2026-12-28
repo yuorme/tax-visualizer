@@ -1100,7 +1100,7 @@ async function exercise(page) {
   const cityLine = page.locator('#us-local-home [data-line="city-income"]');
   const cityTip = page.locator("#us-local-home").getByRole("button", { name: "Source for city income tax" });
   await open(link(michiganEitc));
-  assert.equal(await cityLine.textContent(), "$36 at 0.15% · City returns · Default");
+  assert.equal(await cityLine.textContent(), "$36 · City returns · Default");
   const miTipText = await cityTip.getAttribute("data-tip");
   assert.match(miTipText, /resident schedules/i);
   assert.doesNotMatch(miTipText, /75000|p812-mi-city/);

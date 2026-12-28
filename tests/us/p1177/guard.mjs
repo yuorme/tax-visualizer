@@ -405,8 +405,11 @@ const cases = {
       assert.equal(await total(), "$1,544"); // #1274, $1,543.61 before display rounding
       assert.equal(await rate.inputValue(), "");
       await checkRate(t, "city", "$22.58");
-      assert.match(await page.locator('#us-local-home [data-line="city-income"]').textContent(), /^\$23 at 0\.12%/);
-      assert.equal(await box(`${key}-origin`).textContent(), "Assumed");
+      assert.equal(
+        await page.locator('#us-local-home [data-line="city-income"]').textContent(),
+        "$23 · City returns · Default",
+      );
+      assert.equal(await box(`${key}-origin`).textContent(), "Estimated annual tax $22.58");
       assert.equal((await draft()).homeOverrides?.[key], undefined);
       assert.equal((await saved()).homeOverrides?.[key], undefined);
     }
