@@ -997,17 +997,22 @@ export function fieldsFor(
     );
     if (s.home !== "US-DC") {
       const benchmark = estimate?.benchmark;
-      const localHelp = [
-        "Divide annual local tax by household gross wages and multiply by 100. For a levy on state tax or taxable income, first calculate its dollar amount.",
-        estimate?.basicLocalRate?.status === "available" &&
-          `Basic county and city rates total ${estimate.basicLocalRate.value}% of gross wages.`,
-        benchmark?.status === "available" &&
-          `The Basic benchmark uses a single worker earning ${usd(benchmark.value)} with no dependents, living and working in the same locality.`,
-        estimate?.aboveBenchmark.length &&
-          `The following levies apply only above that benchmark — ${estimate.aboveBenchmark.join(", ")}.`,
-      ]
-        .filter(Boolean)
-        .join(" ");
+      function localHelp(rate?: ResolvedInput) {
+        const instructions =
+          "Divide annual local tax by household gross wages and multiply by 100. For a levy on state tax or taxable income, first calculate its dollar amount.";
+        if (rate?.status === "inapplicable") return instructions;
+        return [
+          instructions,
+          estimate?.basicLocalRate?.status === "available" &&
+            `Basic county and city rates total ${estimate.basicLocalRate.value}% of gross wages.`,
+          benchmark?.status === "available" &&
+            `The Basic benchmark uses a single worker earning ${usd(benchmark.value)} with no dependents, living and working in the same locality.`,
+          estimate?.aboveBenchmark.length &&
+            `The following levies apply only above that benchmark — ${estimate.aboveBenchmark.join(", ")}.`,
+        ]
+          .filter(Boolean)
+          .join(" ");
+      }
       const wv = s.home === "US-WV";
       scoped(
         "countyEffectivePercentOfGross",
@@ -1015,7 +1020,7 @@ export function fieldsFor(
         inputs?.countyEffectivePercentOfGross,
         wv
           ? "Enter only county income tax as a percentage of household gross wages. The city charges a separate municipal service fee per worker for each covered week. It does not depend on wages."
-          : localHelp,
+          : localHelp(inputs?.countyEffectivePercentOfGross),
       );
       const useFee = wv && s.homeOverrides?.cityEffectivePercentOfGross === undefined;
       scoped(
@@ -1024,7 +1029,7 @@ export function fieldsFor(
         useFee ? undefined : inputs?.cityEffectivePercentOfGross,
         wv
           ? "Leave blank to use the municipal service fee based on covered worker-weeks. Enter a percentage of household gross wages to replace the fee."
-          : localHelp,
+          : localHelp(inputs?.cityEffectivePercentOfGross),
       );
       for (const kind of ["county", "city"]) {
         const bill = home?.tax.lines.find(line => line.id === `${kind}-income` && line.householdLocal);
