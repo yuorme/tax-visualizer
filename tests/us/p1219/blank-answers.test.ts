@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import test from "node:test";
+import test, { beforeEach } from "node:test";
 import { productionYear } from "../../../scripts/us/test-fixtures/production-year.ts";
 import { usScenarioHash } from "../../../src/ui/country/us-scenario.ts";
 import type { UsScenario } from "../../../src/us/contracts/household.ts";
@@ -16,7 +16,10 @@ const noText: NamedBlank = { control: "mdRtcIncome", value: 0 };
 const noLink: NamedBlank = { text: "Last year's income", value: 0 };
 void [noText, noLink];
 
-const data = productionYear(2026);
+let data: ReturnType<typeof productionYear>;
+beforeEach(() => {
+  data = productionYear(2026);
+});
 const view = viewSchema.parse({ advanced: [...topicNames] });
 
 function household(state: string, age = 30, pay = 25000, bill: number | "rent" = 2000, joint = false) {
