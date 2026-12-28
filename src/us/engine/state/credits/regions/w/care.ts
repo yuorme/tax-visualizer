@@ -17,6 +17,13 @@ import {
 import type { CreditEnvironment, CreditRegistry } from "../../types.ts";
 import { arrayNumber, datumArray, federalAgi, payrollEvidence } from "./common.ts";
 
+// One collection per Oregon calculation. A visitor retry gets a new collection.
+declare module "../../../../../contracts/stages.ts" {
+  interface JurisdictionInputs {
+    orCareMembers?: Set<string>;
+  }
+}
+
 function careGap(path: string, reason: string): never {
   throw new CoverageError(path, `${reason} See https://github.com/yuorme/tax-visualizer/issues/669.`);
 }
@@ -75,7 +82,7 @@ function januaryAges(unit: FilingUnit, person: CarePerson) {
   return [age ?? lower, age ?? upper];
 }
 
-function oregon({ input, federalData }: CreditEnvironment, params: Fields) {
+function oregon({ input, federalData }: CreditEnvironment, params: Fields, missing?: Set<string>) {
   const unit = input.filingUnit;
   let care = unit.dependentCare;
   const filed = input.federalCareSource !== "household" ? federalLines(input).additionalLines : undefined;
@@ -156,18 +163,28 @@ function oregon({ input, federalData }: CreditEnvironment, params: Fields) {
         members.add(dependent.id);
       continue;
     }
-    if (record?.residenceTestMet === undefined && dependent.age > 0 && dependent.monthsInHome === halfYear)
+    if (record?.residenceTestMet === undefined && dependent.age > 0 && dependent.monthsInHome === halfYear) {
+      if (missing) {
+        missing.add(dependent.id);
+        continue;
+      }
       careGap("orWfhdcHouseholdMember", "Confirm Oregon household membership for a dependent present for six months.");
+    }
     if (!(record?.residenceTestMet ?? (dependent.age === 0 || dependent.monthsInHome > halfYear))) continue;
     if (
       !section24Dependent(dependent) ||
       dependent.relationship === "other" ||
       dependent.relationship === "foster-child"
-    )
+    ) {
+      if (missing) {
+        missing.add(dependent.id);
+        continue;
+      }
       careGap(
         "orWfhdcHouseholdMember",
         "Confirm household membership under the Oregon custody and relationship rules.",
       );
+    }
     members.add(dependent.id);
   }
   const size = Math.min(members.size, number(params, "maximum-household-size", "count"));
@@ -229,6 +246,47 @@ function oregon({ input, federalData }: CreditEnvironment, params: Fields) {
   return roundProduct(basis, rate);
 }
 
+const membership = "orWfhdcHouseholdMember";
+
+function oregonCredit(env: CreditEnvironment, params: Fields) {
+  const { input } = env;
+  try {
+    return oregon(env, params);
+  } catch (error) {
+    if (!(error instanceof CoverageError) || error.path !== membership) throw error;
+    // Let the visitor retry apply its relative and foster defaults first.
+    const visitor = input.jurisdictionInputs.visitorDefaults;
+    if (visitor && !visitor.has(membership)) throw error;
+
+    const dependents = input.filingUnit.dependents.map(d => ({ ...d }));
+    const trial = { ...env, input: { ...input, filingUnit: { ...input.filingUnit, dependents } } };
+    function price(missing?: Set<string>) {
+      try {
+        return oregon(trial, params, missing);
+      } catch (gap) {
+        if (!(gap instanceof CoverageError)) throw gap;
+        return gap;
+      }
+    }
+
+    // Collect undecided children as No. Each Yes adds one to household size,
+    // so the first change in award or availability is a witness for every child.
+    const missing = new Set<string>();
+    const first = price(missing);
+    const open = dependents.filter(d => missing.has(d.id));
+    for (const child of open) child[membership] = false;
+    for (const child of open) {
+      child[membership] = true;
+      const next = price();
+      if (next === first || (next instanceof CoverageError && first instanceof CoverageError)) continue;
+      for (const id of missing) input.jurisdictionInputs.orCareMembers?.add(id);
+      throw error;
+    }
+    if (first instanceof CoverageError) throw first;
+    return first;
+  }
+}
+
 export const careCredits: CreditRegistry = {
   "ca-dependent-care-v1": {
     order: 15,
@@ -259,7 +317,7 @@ export const careCredits: CreditRegistry = {
     order: 120,
     scope: "filing-unit",
     calculate: (environment, { params }) => ({
-      amount: oregon(environment, params),
+      amount: oregonCredit(environment, params),
       evidence: payrollEvidence(environment.input),
     }),
   },

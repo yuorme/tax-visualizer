@@ -18,13 +18,14 @@ import { readFilingUnit, savedEntries } from "../../../src/us/ui/wages/fields.ts
 // including hidden answers. The oracle has no dependency on the notice builder.
 const view = viewSchema.parse({});
 const care = { total: 1000, possibleQuality: 1000 };
+const membership = new Set(["dependent-2"]);
 const parcel = {
   incomplete: false,
   towns: [{ id: "town", label: "Town", equalizationRatio: 1, stateEducationTaxPerThousand: 2 }],
 };
 function questions(s: UsScenario) {
   return topicNames.flatMap(topic =>
-    fieldsFor(topic, s, view, undefined, false, undefined, care, parcel)
+    fieldsFor(topic, s, view, undefined, false, undefined, care, parcel, membership)
       .filter(f => f.set)
       .map(field => ({ topic, field })),
   );
@@ -45,6 +46,7 @@ const examples = new Map(
     orPension: "federal",
     ksPension: "",
     nePension: "",
+    orWfhdcHouseholdMember: "true",
     orWbfMethod: "",
     ndPensionExclusions: "",
     orWbfHours: "0",
@@ -236,7 +238,7 @@ function definedControls() {
       s.tenure = tenure;
       s.filingUnit.adults[0].annualQualifyingPension = 10000;
       for (const topic of topicNames)
-        for (const field of fieldsFor(topic, s, view, undefined, false, undefined, care, parcel))
+        for (const field of fieldsFor(topic, s, view, undefined, false, undefined, care, parcel, membership))
           if (field.set) ids.add(controlName(field.id));
     }
   return ids;
@@ -295,7 +297,17 @@ test("every parent choice names all discarded answers and Undo restores the save
           let next = structuredClone(before);
           try {
             const reset = !value && f.clearGroup && !f.hideClear ? f.clearGroup : [f.id];
-            applyTopicPending(topic, next, view, new Map(reset.map(id => [id, value])), false, undefined, care, parcel);
+            applyTopicPending(
+              topic,
+              next,
+              view,
+              new Map(reset.map(id => [id, value])),
+              false,
+              undefined,
+              care,
+              parcel,
+              membership,
+            );
             next = parseScenario(next);
           } catch (error) {
             // A refused combination never reaches a save. Every list must still have a successful edit.
@@ -305,6 +317,29 @@ test("every parent choice names all discarded answers and Undo restores the save
           if (JSON.stringify(next) === saved) continue;
           if (f.choices) choicesChanged.add(f.id);
           check(f.id, next);
+        }
+      }
+      if (home === "US-OR") {
+        const id = "orWfhdcHouseholdMember-2";
+        const next = structuredClone(before);
+        for (const value of ["false", "", "true"]) {
+          applyTopicPending(
+            "Dependent care",
+            next,
+            view,
+            new Map([[id, value]]),
+            false,
+            undefined,
+            care,
+            parcel,
+            membership,
+          );
+          assert.equal(next.filingUnit.dependents[1].orWfhdcHouseholdMember, value ? value === "true" : undefined);
+          const removed = structuredClone(next);
+          removePeople(removed, ["dependent-2"]);
+          const change = undoableChange({ draft: { scenario: next, defaults: [] } }, removed);
+          assert.ok(change);
+          assert.deepEqual(acceptDraft(change.snapshot.draft).draft.scenario, next);
         }
       }
       const entries = savedEntries(before);

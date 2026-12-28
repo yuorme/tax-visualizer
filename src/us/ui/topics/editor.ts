@@ -37,6 +37,7 @@ import {
   clearStaleAnswers,
   FieldError,
   fieldsFor,
+  type OregonMembership,
   pitCgEdits,
   pitCgFieldId,
   pitCgMovedId,
@@ -202,6 +203,20 @@ export function topicEditor(
   const rare = $<HTMLDetailsElement>("us-rare");
   const rareFields = $("us-rare-fields");
   const careRoot = $("us-care");
+
+  // The old result stays clickable during an edit. Hold focus here until the
+  // current estimate identifies the children who still need an answer.
+  const orPath = "orWfhdcHouseholdMember";
+  const careTarget = node("span");
+  careTarget.id = `us-topic-${orPath}`;
+  careTarget.tabIndex = -1;
+  const focusMember = () => {
+    if (!lastEstimate || document.activeElement !== careTarget) return;
+    const first = container.querySelector<HTMLSelectElement>(`.us-needed select[id^="us-topic-${orPath}-"]`);
+    first?.focus();
+  };
+  careTarget.onfocus = focusMember;
+  let membership: OregonMembership = new Set();
 
   function incapableTip() {
     const cutoff = federalLimits?.careQualifyingChildAgeExclusive;
@@ -633,7 +648,7 @@ export function topicEditor(
       const dcForms = node("div");
       dcForms.id = "us-dc-care-forms";
       wrapper.append(header, legacyRow, list, excludedRow, actions, dcForms);
-      careRoot.append(wrapper);
+      careRoot.append(wrapper, careTarget);
     }
 
     const cutoff = federalLimits?.careQualifyingChildAgeExclusive;
@@ -705,17 +720,21 @@ export function topicEditor(
     lastUnit = s.filingUnit;
     lastEstimate = estimate;
     destination.value = view.destination ?? "";
-    if (estimate) needed = neededBoxes(estimate);
+    if (estimate) {
+      membership = estimate.orCareMembers ?? new Set();
+      needed = neededBoxes(estimate);
+    }
     careRoot.hidden = card !== "children";
     if (card === "children") renderCare(s);
     renderCard(s, estimate);
     drawn();
+    focusMember();
   }
 
   /** What one topic asks about the home and the compared state. */
   function askedBy(topic: Topic, s: UsScenario, estimate?: TopicEstimate) {
     const ask = (region: TopicView["region"]) =>
-      fieldsFor(topic, s, { ...view, topic, region }, estimate, tenureDefault, okRelief, meCare, nhDp8);
+      fieldsFor(topic, s, { ...view, topic, region }, estimate, tenureDefault, okRelief, meCare, nhDp8, membership);
     // The calculator also asks about the other states of a chart's region. Those come and go with the region.
     const elsewhere = new Set(ask("midwest").map(f => f.id));
     return ask("west")
@@ -815,6 +834,11 @@ export function topicEditor(
     for (const state of estimate.states) {
       if (state.status !== "blank" || ![lastScenario.home, view.destination].includes(state.jurisdiction)) continue;
       for (const { path } of state.questions) {
+        if (path === orPath) {
+          for (const [i, child] of lastScenario.filingUnit.dependents.entries())
+            if (membership.has(child.id) && child.orWfhdcHouseholdMember === undefined) found.add(`${orPath}-${i + 1}`);
+          continue;
+        }
         const box = locate(path, state.jurisdiction, estimate);
         if (box) found.add(box);
       }
@@ -822,6 +846,7 @@ export function topicEditor(
     return found;
   }
   function locate(path: string, state: UsScenario["home"], estimate = lastEstimate) {
+    if (path === orPath) return orPath;
     const names = boxesFor(path, state, lastScenario.home);
     const ids = topicNames.flatMap(topic => askedBy(topic, lastScenario, estimate).flatMap(f => (f.set ? [f.id] : [])));
     return names.map(name => ids.find(id => id === name || baseOf(id) === name)).find(Boolean);
@@ -960,6 +985,7 @@ export function topicEditor(
       card = view.card ?? cardOfTopic[view.topic];
       rare.open = view.advanced.includes(view.topic);
       needed = new Set();
+      membership = new Set();
       tenureDefault = seededTenure;
       discard();
       clearDcCareForms();
@@ -1008,7 +1034,7 @@ export function topicEditor(
           const touched = new Set([...edits.keys()].map(id => topicOf.get(id) ?? view.topic));
           for (const topic of topicNames)
             if (touched.has(topic))
-              applyTopicPending(topic, s, view, edits, tenureDefault, federalLimits, meCare, nhDp8);
+              applyTopicPending(topic, s, view, edits, tenureDefault, federalLimits, meCare, nhDp8, membership);
           const benefits = [...edits.keys()].findLast(id => id.startsWith("socialSecurity"));
           if (benefits && !federalLimits && calculated)
             throw new FieldError(benefits, "Checking the federal limit on taxable Social Security benefits.");
@@ -1114,7 +1140,7 @@ export function topicEditor(
     locate,
     /** The card that a box is on. */
     cardOf(id: string): Card | undefined {
-      if (id.startsWith("care-") || id === "dc-care") return "children";
+      if (id === orPath || id.startsWith("care-") || id === "dc-care") return "children";
       for (const topic of topicNames)
         if (askedBy(topic, lastScenario, lastEstimate).some(f => f.id === id))
           return placeOf(topic, id, lastScenario.tenure === "renter").card;
