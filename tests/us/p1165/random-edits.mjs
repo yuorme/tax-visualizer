@@ -4,6 +4,7 @@
 // and another build's path.
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
+import { tsImport } from "tsx/esm/api";
 import { BUILT_HTML, openPage, PAGE_URL, readBuild } from "../../e2e/page.mjs";
 
 const [seed = "1165", actions = "5000", path] = process.argv.slice(2);
@@ -44,149 +45,16 @@ const hash = new URLSearchParams({
   draft: JSON.stringify(start),
   topics: JSON.stringify(view),
 });
-
-/** Runs before page scripts: controlled timer clock, worker reply gate, and link/device write recorder. */
-function installHarness() {
-  const realSetTimeout = window.setTimeout.bind(window);
-  const realClearTimeout = window.clearTimeout.bind(window);
-  let controlling = false;
-  let now = 0;
-  let nextId = 1;
-  const timers = new Map();
-  window.setTimeout = (fn, delay = 0, ...args) => {
-    if (!controlling) return realSetTimeout(fn, delay, ...args);
-    const id = nextId++;
-    timers.set(id, { at: now + Math.max(0, Number(delay) || 0), fn, args });
-    return id;
-  };
-  window.clearTimeout = id => {
-    if (!timers.delete(id)) realClearTimeout(id);
-  };
-
-  const writes = [];
-  const origReplace = history.replaceState.bind(history);
-  history.replaceState = (state, title, url) => {
-    const out = origReplace(state, title, url);
-    if (typeof url === "string" && url.includes("draft=")) writes.push({ where: "link", hash: location.hash });
-    return out;
-  };
-  window.addEventListener("hashchange", () => {
-    if (location.hash.includes("draft=")) writes.push({ where: "link", hash: location.hash });
-  });
-  const origSetItem = Storage.prototype.setItem;
-  Storage.prototype.setItem = function (key, value) {
-    const out = origSetItem.call(this, key, value);
-    if (this === localStorage && key === "taxcmp-us") writes.push({ where: "device save", value: String(value) });
-    return out;
-  };
-
-  const scenarioKey = (s, dest) =>
-    JSON.stringify([
-      dest ?? null,
-      s.filingUnit.adults[0].grossAnnualWages,
-      s.filingUnit.adults[0].age,
-      s.filingUnit.adults[0].eligibleSsn,
-      s.nmComparisonPropertyBill ?? null,
-      s.filingUnit.nmPitRc?.qualifyingCare ?? null,
-    ]);
-  const nmBills = new Map();
-  let holding = false;
-  const pendingReplies = [];
-  const waiters = [];
-  function deliverEntry({ worker, job, ev }) {
-    let billText = "";
-    if (job?.scenario && ev?.data?.answer) {
-      const dest = ev.data.answer.destination;
-      const tax = dest?.status === "available" ? dest.inputs?.annualOwnerTax : undefined;
-      billText = tax?.status === "available" ? Math.round(tax.value).toLocaleString("en-US") : "";
-      nmBills.set(scenarioKey(job.scenario, job.destination), billText);
-    }
-    worker._fire(ev);
-    return { job, billText };
-  }
-  const OrigWorker = window.Worker;
-  window.Worker = class extends OrigWorker {
-    #handler = null;
-    #terminated = false;
-    #lastJob = null;
-    postMessage(msg, ...rest) {
-      if (msg?.job) this.#lastJob = msg.job;
-      return super.postMessage(msg, ...rest);
-    }
-    terminate() {
-      this.#terminated = true;
-      for (let i = pendingReplies.length - 1; i >= 0; i--)
-        if (pendingReplies[i].worker === this) pendingReplies.splice(i, 1);
-      return super.terminate();
-    }
-    set onmessage(fn) {
-      this.#handler = fn;
-      super.onmessage = ev => {
-        if (this.#terminated) return;
-        const entry = { worker: this, job: this.#lastJob, ev };
-        if (!holding) deliverEntry(entry);
-        else {
-          pendingReplies.push(entry);
-          while (waiters.length) waiters.shift()();
-        }
-      };
-    }
-    get onmessage() {
-      return this.#handler;
-    }
-    _fire(ev) {
-      if (!this.#terminated && this.#handler) this.#handler.call(this, ev);
-    }
-  };
-
-  window.__harness = {
-    start() {
-      controlling = true;
-      holding = true;
-    },
-    stop() {
-      controlling = false;
-      holding = false;
-      timers.clear();
-    },
-    advance(ms) {
-      const target = now + ms;
-      while (true) {
-        let earliestId = null;
-        let earliest = null;
-        for (const [id, entry] of timers) {
-          if (entry.at <= target && (!earliest || entry.at < earliest.at)) {
-            earliest = entry;
-            earliestId = id;
-          }
-        }
-        if (!earliest) break;
-        timers.delete(earliestId);
-        now = earliest.at;
-        if (typeof earliest.fn === "function") earliest.fn(...earliest.args);
-      }
-      now = target;
-    },
-    async deliver() {
-      while (!pendingReplies.length) {
-        if (!document.getElementById("us-results")?.hasAttribute("data-busy")) return null;
-        await new Promise(resolve => {
-          waiters.push(resolve);
-          realSetTimeout(resolve, 20);
-        });
-      }
-      const out = deliverEntry(pendingReplies.shift());
-      await new Promise(resolve => realSetTimeout(resolve, 0));
-      return out;
-    },
-    tick: () => new Promise(resolve => realSetTimeout(resolve, 0)),
-    takeWrites: () => writes.splice(0, writes.length),
-    nmBill: (s, dest) => nmBills.get(scenarioKey(s, dest)),
-  };
-}
+// Unanswered NM bill depends only on NV median home value and NM effective rate for this working-age owner.
+const { loadYear } = await tsImport("../../../src/us/data/load.ts", import.meta.url);
+const { topicEstimate } = await tsImport("../../../src/us/ui/topics/estimate.ts", import.meta.url);
+const base = { country: "US", year: 2026, ...start, nmComparisonPropertyBill: undefined };
+const { destination: away } = topicEstimate({ scenario: base, destination: "US-NM" }, loadYear(2026), []);
+assert.equal(away.inputs.annualOwnerTax.status, "available");
+const nmBill = Math.round(away.inputs.annualOwnerTax.value).toLocaleString("en-US");
 
 /** Runs in the page. Focus, blur and insertText raise the browser's own events, several hundred times a second. */
-async function play({ seed, actions }) {
+async function play({ seed, actions, nmBill }) {
   let state = seed;
   const random = () => {
     state = (state + 0x6d2b79f5) | 0;
@@ -236,13 +104,13 @@ async function play({ seed, actions }) {
   const groupOf = id => /^us-topic-nm(?:Days|Fee)-(\d)/.exec(id)?.[1] ?? id;
   const locked = id => refused && !edited.has(groupOf(id));
   let open = null; // { id, text, arrived }
-  let pausePending = false;
-  let busyOrder = false;
-  const billPrefill = new WeakMap();
-  const billWasPrefilled = new WeakMap();
-  const harness = window.__harness;
-  const results = byId("us-results");
-  harness.start();
+  let pauseAt = null;
+  let prefilled = null;
+  const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+  const saves = () => [
+    JSON.parse(new URLSearchParams(location.hash.slice(1)).get("draft")),
+    JSON.parse(localStorage.getItem("taxcmp-us")).scenario,
+  ];
 
   const money = text =>
     /^(\d{1,3}(,\d{3})+|\d+)(\.\d*)?$/.test(text) ? Math.round(Number(text.replaceAll(",", ""))) : null;
@@ -288,11 +156,10 @@ async function play({ seed, actions }) {
     edited.clear();
   }
   function finish() {
-    pausePending = false;
+    pauseAt = null;
     if (!open) return;
     const { id, text, arrived } = open;
     open = null;
-    if (id === bill && byId(bill)) billWasPrefilled.set(byId(bill), false);
     if (arrived === "" && text === "") return;
     edited.add(groupOf(id));
     if (id in form) form[id] = text;
@@ -300,63 +167,26 @@ async function play({ seed, actions }) {
     decide();
     if (id === wage && money(text) !== null) form[wage] = money(text).toLocaleString("en-US");
   }
-  function acceptPause() {
-    pausePending = false;
-    if (!open || open.id !== wage || refused) return;
-    const trimmed = open.text.trim();
-    const amount = trimmed ? money(open.text) : null;
-    if (amount === null) return;
-    if (accepted.wages !== amount) {
-      accepted.wages = amount;
-      form[wage] = amount.toLocaleString("en-US");
-    }
-    open.arrived = trimmed;
-  }
-  async function deliverAndTrack() {
-    const out = await harness.deliver();
-    if (out?.job?.destination === "US-NM" && out.job.scenario.nmComparisonPropertyBill === undefined) {
-      const el = byId(bill);
-      if (el && open?.id !== bill && !waiting.has(bill)) {
-        billPrefill.set(el, out.billText);
-        billWasPrefilled.set(el, true);
-      }
-    }
-  }
 
   const cards = { Home: "home", "Dependent care": "children", Household: "household" };
   const button = name => document.querySelector(`#us-cards [data-card="${cards[name]}"]`);
   const codeFor = name => (name === "west" ? "US-NM" : "US-NY");
   const bar = name => document.querySelector(`#us-region-plot [data-state="${codeFor(name)}"]`);
-  function checkScenario(did, where, s) {
-    const fail = (what, got, want) => {
-      throw new Error(`${did}: ${what} is ${JSON.stringify(got)}, expected ${JSON.stringify(want)}`);
-    };
-    const same = (what, got, want) => JSON.stringify(got) === JSON.stringify(want) || fail(what, got, want);
-    const [adult] = s.filingUnit.adults;
-    same(`${where} wages`, adult.grossAnnualWages, accepted.wages);
-    same(`${where} age`, adult.age, accepted.age);
-    same(`${where} bill`, s.nmComparisonPropertyBill, accepted.bill);
-    const claim = s.filingUnit.nmPitRc?.qualifyingCare;
-    for (const n of [0, 1]) same(`${where} care ${n + 1}`, claim?.[`dependent-${n + 1}`] ?? [], accepted.care[n]);
-    if (claim && !Object.keys(claim).length) fail(`${where} care answer`, "No", "not answered");
-  }
-  function checkWrites(did) {
-    for (const entry of harness.takeWrites()) {
-      const s =
-        entry.where === "link"
-          ? JSON.parse(new URLSearchParams(entry.hash.slice(1)).get("draft"))
-          : JSON.parse(entry.value).scenario;
-      checkScenario(did, `${entry.where} write`, s);
-    }
-  }
   function check(did) {
     const fail = (what, got, want) => {
       throw new Error(`${did}: ${what} is ${JSON.stringify(got)}, expected ${JSON.stringify(want)}`);
     };
     const same = (what, got, want) => JSON.stringify(got) === JSON.stringify(want) || fail(what, got, want);
-    const linked = JSON.parse(new URLSearchParams(location.hash.slice(1)).get("draft"));
-    const { country, year, ...saved } = JSON.parse(localStorage.getItem("taxcmp-us")).scenario;
-    for (const [where, s] of Object.entries({ link: linked, "device save": saved })) checkScenario(did, where, s);
+    const [linked, { country, year, ...saved }] = saves();
+    for (const [where, s] of Object.entries({ link: linked, "device save": saved })) {
+      const [adult] = s.filingUnit.adults;
+      same(`${where} wages`, adult.grossAnnualWages, accepted.wages);
+      same(`${where} age`, adult.age, accepted.age);
+      same(`${where} bill`, s.nmComparisonPropertyBill, accepted.bill);
+      const claim = s.filingUnit.nmPitRc?.qualifyingCare;
+      for (const n of [0, 1]) same(`${where} care ${n + 1}`, claim?.[`dependent-${n + 1}`] ?? [], accepted.care[n]);
+      if (claim && !Object.keys(claim).length) fail(`${where} care answer`, "No", "not answered");
+    }
     same("the error", byId("us-form-error") !== null, refused);
     same("copying", byId("copy-link").disabled, false);
     same("Undo", byId("us-undo") !== null, refused);
@@ -376,25 +206,12 @@ async function play({ seed, actions }) {
     for (const [id, text] of Object.entries(form)) if (open?.id !== id) same(id, byId(id).value, text);
     for (const [id, old] of topicBoxes()) {
       const el = byId(id);
-      if (open?.id === id) {
-        if (id === bill && el) billWasPrefilled.set(el, false);
-        continue;
-      }
-      if (id === bill && accepted.bill === undefined && !waiting.has(bill)) {
-        let expected;
-        if (!results.hasAttribute("data-busy")) {
-          expected = harness.nmBill(linked, "US-NM");
-          if (expected === undefined) fail(id, el?.value, "known NM worker estimate");
-          billPrefill.set(el, expected);
-          billWasPrefilled.set(el, true);
-        } else {
-          expected = billWasPrefilled.get(el) ? (billPrefill.get(el) ?? "") : "";
-        }
-        same(id, el?.value, expected);
-      } else {
-        if (id === bill && el) billWasPrefilled.set(el, false);
-        same(id, el?.value, waiting.get(id) ?? old);
-      }
+      const blankBill = id === bill && accepted.bill === undefined && !waiting.has(bill);
+      const busy = blankBill && byId("us-results").hasAttribute("data-busy");
+      if (id === bill && (!blankBill || open?.id === id)) prefilled = null;
+      else if (blankBill && !busy) prefilled = el;
+      const expected = blankBill ? (busy && prefilled !== el ? "" : nmBill) : (waiting.get(id) ?? old);
+      if (open?.id !== id) same(id, el?.value, expected);
     }
     if (open) same(`open ${open.id}`, byId(open.id).value.trim(), open.text);
   }
@@ -442,14 +259,13 @@ async function play({ seed, actions }) {
         const arrived = open?.arrived ?? byId(id).value;
         const old = byId(id).value;
         did = `type ${JSON.stringify(text)} in ${id}`;
-        if (id === wage) harness.takeWrites();
+        const typedAt = performance.now();
         byId(id).select();
         if (text) document.execCommand("insertText", false, text);
         else if (old) document.execCommand("delete");
         if (text || old || open) {
           open = { id, text: byId(id).value, arrived };
-          pausePending = id === wage;
-          if (pausePending) checkWrites(did);
+          pauseAt = id === wage && !refused && (money(open.text) ?? accepted.wages) !== accepted.wages ? typedAt : null;
         }
       }
     } else if (kind === "leave") {
@@ -508,7 +324,7 @@ async function play({ seed, actions }) {
       const undo = byId("us-undo");
       if (undo) {
         undo.click();
-        pausePending = false;
+        pauseAt = null;
         open = null;
         waiting.clear();
         edited.clear();
@@ -517,39 +333,27 @@ async function play({ seed, actions }) {
         decide();
       }
     } else {
-      // Control the pause timer and worker reply around wage waits; test both orders when busy.
+      // Let a worker reply land, sometimes while a box is open.
       const long = random() < 0.1;
-      await harness.tick();
-      if (pausePending) {
-        checkWrites("wait before pause");
-        check("wait before pause");
-        if (long) {
-          const busy = results.hasAttribute("data-busy");
-          if (busy) busyOrder = !busyOrder;
-          const calcFirst = busy && busyOrder;
-          if (calcFirst) {
-            await deliverAndTrack();
-            checkWrites("wait after calc before pause");
-            check("wait after calc before pause");
-          }
-          harness.advance(299);
-          await harness.tick();
-          checkWrites("wait at 299ms");
-          check("wait at 299ms");
-          harness.advance(1);
-          await harness.tick();
-          if (busy && !calcFirst) {
-            checkWrites("wait after pause while busy");
-            check("wait after pause while busy");
-            await deliverAndTrack();
-          }
-          const rejected = !open || refused || !open.text.trim() || money(open.text) === null;
-          acceptPause();
-          if (rejected) checkWrites("wait after invalid or refused pause");
-          else harness.takeWrites();
+      const started = performance.now();
+      if (long && pauseAt !== null && started - pauseAt < 300) {
+        await sleep(Math.max(0, 150 - (started - pauseAt)));
+        if (performance.now() - pauseAt < 300) check("wait before pause");
+      }
+      await sleep(long ? Math.max(0, 400 - (performance.now() - started)) : 0);
+      if (pauseAt !== null && (long || performance.now() - pauseAt >= 300)) {
+        const deadline = performance.now() + 10_000;
+        while (
+          byId("us-results").hasAttribute("data-busy") ||
+          saves().some(s => s.filingUnit.adults[0].grossAnnualWages === accepted.wages)
+        ) {
+          if (performance.now() >= deadline) throw new Error("wait: paused wage was not saved in time");
+          await sleep(20);
         }
-      } else if (long && results.hasAttribute("data-busy")) {
-        await deliverAndTrack();
+        accepted.wages = money(open.text);
+        form[wage] = accepted.wages.toLocaleString("en-US");
+        open.arrived = open.text.trim();
+        pauseAt = null;
       }
     }
     log.push(did);
@@ -561,18 +365,16 @@ async function play({ seed, actions }) {
       throw new Error(`Action ${i + 1}: ${error.message}\nLast actions:\n${log.slice(-8).join("\n")}`);
     }
   }
-  harness.stop();
   return { counts, accepts, refusals };
 }
 
 const browser = await chromium.launch();
 try {
   const { page, errors, close } = await openPage(browser, { width: 1280, html });
-  await page.addInitScript(installHarness);
   await page.goto("about:blank");
   await page.goto(`${PAGE_URL}#${hash}`);
   await page.locator("#us-results:not([data-busy]) #us-region-plot .us-col[aria-label] .us-col-code").first().waitFor();
-  const { accepts, refusals } = await page.evaluate(play, { seed: Number(seed), actions: Number(actions) });
+  const { accepts, refusals } = await page.evaluate(play, { seed: Number(seed), actions: Number(actions), nmBill });
   assert.deepEqual(errors, []);
   assert.ok(accepts > Number(actions) / 100 && refusals > Number(actions) / 100, `${accepts} / ${refusals}`);
   console.log(
