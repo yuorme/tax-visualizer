@@ -5,6 +5,6 @@ SHA-256 of the original: 3f2ee8904a79c4e044464cadf7053ffcdfcc3a75ec4d007095adf34
 Reading of the scanned document using local OCR.
 ================================================================================
 
-Annual reconciliation p. 3 removes documented out-of-town pay from gross wages before applying the fee.
+The refund form on p. 3 removes documented out-of-town pay from gross wages before applying the fee.
 Rate: 1%. Period: undated.
 No annual wage or fee ceiling or minimum wage exclusion shown.
