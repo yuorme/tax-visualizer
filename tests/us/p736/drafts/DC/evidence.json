@@ -1,0 +1,1109 @@
+{
+  "state": "DC",
+  "year": 2026,
+  "model": "policyengine-us@2.162.1/core@3.39.0",
+  "oracle": "supplement.csv",
+  "hand": "hand.csv",
+  "coverage": [
+    {
+      "file": "p4-sa-dc-notice.txt",
+      "line": "Head of Household: $22,500",
+      "fields": [
+        "dc-deduction",
+        "dc-taxable",
+        "dc-f-limit",
+        "dc-before",
+        "payment",
+        "state-income",
+        "review-net",
+        "pe-net"
+      ]
+    },
+    {
+      "file": "p4-sa-dc-return.txt",
+      "line": "j Enter $200,000 ($100,000 if married filing separately)",
+      "fields": [
+        "dc-deduction",
+        "dc-taxable",
+        "dc-f-limit",
+        "dc-before",
+        "payment",
+        "state-income",
+        "review-net",
+        "pe-net"
+      ]
+    },
+    {
+      "file": "p4-sa-fix-dc-care.txt",
+      "line": "32% of the credit allowed",
+      "fields": ["form-2441", "dc-dependent-care", "review-net", "pe-net"]
+    },
+    {
+      "file": "p4-sa-fix-dc-care-dates.txt",
+      "line": "age of 4 years by September 30",
+      "fields": ["dc-keeping-child-care-affordable-credit", "state-refund", "pe-refund", "review-refund"]
+    },
+    {
+      "file": "p4-sa-dc-notice.txt",
+      "line": "District enhanced senior deduction",
+      "fields": [
+        "part-v",
+        "dc-deduction",
+        "dc-taxable",
+        "dc-f-limit",
+        "dc-before",
+        "payment",
+        "state-income",
+        "review-net",
+        "pe-net"
+      ]
+    },
+    {
+      "file": "p4-mw-irs-2025.txt",
+      "line": "Income | District of Columbia | 4 | 6.00%",
+      "fields": ["sales"],
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "Carry forward IRS spending by income and size"
+      }
+    },
+    {
+      "file": "p4-mw-irs-2025.txt",
+      "line": "Connecticut | 4 | 6.35%",
+      "fields": ["sales"]
+    },
+    {
+      "file": "p4-mw-sales-2026.txt",
+      "line": "District of Columbia | 6.00%",
+      "fields": ["sales"]
+    },
+    {
+      "file": "p4-sa-dc-notice.txt",
+      "line": "will remain 6.0%",
+      "fields": ["sales"]
+    },
+    {
+      "file": "p4-fed-kff.txt",
+      "line": "$7,471",
+      "fields": ["federal-social-security", "federal-medicare", "federal-additional-medicare", "agi", "sales"],
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "KFF mean worker contribution by family size"
+      }
+    },
+    {
+      "file": "p4-fed-irs-fringe.txt",
+      "line": "Accident and Health Benefits",
+      "fields": ["federal-social-security", "federal-medicare", "federal-additional-medicare", "agi"]
+    },
+    {
+      "file": "p4-fed-irs-401k-treatment.txt",
+      "line": "deferred compensation",
+      "fields": ["federal-social-security", "federal-medicare", "federal-additional-medicare", "agi"]
+    },
+    {
+      "file": "p4-fed-irs-p15.txt",
+      "line": "base limit is $184,500",
+      "fields": ["federal-social-security", "federal-medicare", "federal-additional-medicare", "agi"]
+    },
+    {
+      "file": "p4-fed-irs-medicare.txt",
+      "line": "Married filing jointly | $250,000",
+      "fields": ["federal-social-security", "federal-medicare", "federal-additional-medicare", "agi"]
+    },
+    {
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US11|715500|",
+      "fields": ["property"],
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "Median value times DC aggregate tax/value"
+      }
+    },
+    {
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US11|713609000|",
+      "fields": ["property"],
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "Median value times DC aggregate tax/value"
+      }
+    },
+    {
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US11|113340836600|",
+      "fields": ["property"],
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "Median value times DC aggregate tax/value"
+      }
+    },
+    {
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US09|423900|",
+      "fields": ["property"],
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "Median value times DC aggregate tax/value"
+      }
+    },
+    {
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US11|2075|",
+      "fields": ["h-basis", "h-maximum", "dc-schedule-h", "state-refund", "pe-refund", "review-refund"],
+      "estimate": {
+        "estimated": true,
+        "issue": 928,
+        "derivation": "Upper scenario using ACS rent, eligibility unknown"
+      }
+    },
+    {
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US09|1679|",
+      "fields": ["h-basis", "h-maximum", "dc-schedule-h", "state-refund", "pe-refund", "review-refund"],
+      "estimate": {
+        "estimated": true,
+        "issue": 928,
+        "derivation": "Upper scenario using ACS rent, eligibility unknown"
+      }
+    },
+    {
+      "file": "p702-dc-property-rates.txt",
+      "line": "Class 1A tax rate",
+      "fields": ["property"],
+      "estimate": {
+        "estimated": true,
+        "issue": 794,
+        "derivation": "Assume a $600,000 net assessment"
+      }
+    },
+    {
+      "file": "p702-dc-47-863.txt",
+      "line": "eligible for a 50% deduction",
+      "fields": ["property"]
+    },
+    {
+      "file": "p4-mw-fhwa-vm2-2024.txt",
+      "line": "District of Columbia | -",
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "Passenger miles per licensed driver per adult"
+      }
+    },
+    {
+      "file": "p4-mw-fhwa-vm2-2024.txt",
+      "line": "Connecticut | 519",
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "Passenger miles per licensed driver per adult"
+      }
+    },
+    {
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "District of Columbia | 0.24",
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "Passenger miles per licensed driver per adult"
+      }
+    },
+    {
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "Connecticut | 0.13",
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "Passenger miles per licensed driver per adult"
+      }
+    },
+    {
+      "file": "p4-mw-fhwa-drivers-2024.txt",
+      "line": "Dist. of Col. | 303,370",
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "Passenger miles per licensed driver per adult"
+      }
+    },
+    {
+      "file": "p4-mw-fhwa-drivers-2024.txt",
+      "line": "Connecticut | 794,554",
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "Passenger miles per licensed driver per adult"
+      }
+    },
+    {
+      "file": "nrcan-passenger-transportation-variables.txt",
+      "line": "Motor Gasoline 2 | 9.1",
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "Cars and light trucks weighted by mileage"
+      }
+    },
+    {
+      "file": "p4-fed-nist-units.txt",
+      "line": "1.609 344 kilometers",
+      "fields": ["federal_gasoline", "state_gasoline"]
+    },
+    {
+      "file": "p4-fed-nist-units.txt",
+      "line": "3.785 411 784",
+      "fields": ["federal_gasoline", "state_gasoline"]
+    },
+    {
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "E4=0.184",
+      "fields": ["federal_gasoline"]
+    },
+    {
+      "file": "p414-dc-motor-fuel.txt",
+      "line": "2026 Amount: $0.357",
+      "fields": ["state_gasoline"]
+    },
+    {
+      "file": "p4-sa-dc-notice.txt",
+      "line": "$0.124 per gallon",
+      "fields": ["state_gasoline"]
+    },
+    {
+      "file": "p4-sa-dc-income-law.txt",
+      "line": "taxable income of every resident",
+      "fields": ["county-income", "city-income"]
+    },
+    {
+      "file": "p4-sa-dc-leave-law.txt",
+      "line": "covered employer shall contribute",
+      "fields": ["dc-employer-only-paid-leave"]
+    },
+    {
+      "file": "p4-mw-ui-financing.txt",
+      "line": "Only Alaska, New Jersey, and Pennsylvania",
+      "fields": ["dc-employer-only-paid-leave"]
+    },
+    {
+      "file": "p791-irs-915.txt",
+      "line": "Worksheet 1",
+      "fields": ["benefits", "agi"]
+    },
+    {
+      "file": "p669-dc-gross-income.txt",
+      "line": "Social security and tier 1",
+      "fields": [
+        "benefits",
+        "dc-deduction",
+        "dc-taxable",
+        "dc-f-limit",
+        "dc-before",
+        "payment",
+        "state-income",
+        "review-net",
+        "pe-net"
+      ]
+    },
+    {
+      "file": "p672-schedule-1a.txt",
+      "line": "Enhanced Deduction for Seniors",
+      "fields": ["part-v", "fed-taxable", "regular", "ctc", "actc", "amt", "saver", "used", "federal-income"]
+    },
+    {
+      "file": "p683-dc-standard.txt",
+      "line": "additional standard deduction as prescribed",
+      "fields": [
+        "dc-deduction",
+        "dc-taxable",
+        "dc-f-limit",
+        "dc-before",
+        "payment",
+        "state-income",
+        "review-net",
+        "pe-net"
+      ]
+    },
+    {
+      "file": "p683-dc-deductions.txt",
+      "line": "$100,000, married filing separately",
+      "fields": [
+        "dc-deduction",
+        "dc-taxable",
+        "dc-f-limit",
+        "dc-before",
+        "payment",
+        "state-income",
+        "review-net",
+        "pe-net"
+      ]
+    },
+    {
+      "file": "p4-sa-fix-dc-schedule-s.txt",
+      "line": "You may allocate this amount as you wish.",
+      "fields": [
+        "dc-deduction",
+        "dc-taxable",
+        "dc-f-limit",
+        "dc-before",
+        "payment",
+        "state-income",
+        "review-net",
+        "pe-net"
+      ],
+      "estimate": {
+        "estimated": true,
+        "issue": 686,
+        "derivation": "Carry forward Calculation J"
+      }
+    },
+    {
+      "file": "p4-sa-dc-tax-table.txt",
+      "line": "43,300 - 43,349 2,416",
+      "fields": [
+        "dc-deduction",
+        "dc-taxable",
+        "dc-f-limit",
+        "dc-before",
+        "payment",
+        "state-income",
+        "review-net",
+        "pe-net"
+      ],
+      "estimate": {
+        "estimated": true,
+        "issue": 686,
+        "derivation": "Carry forward D-40 bands through $100,000"
+      }
+    },
+    {
+      "file": "p4-sa-dc-income-law.txt",
+      "line": "$19,650, plus 9.25%",
+      "fields": [
+        "dc-deduction",
+        "dc-taxable",
+        "dc-f-limit",
+        "dc-before",
+        "payment",
+        "state-income",
+        "review-net",
+        "pe-net"
+      ]
+    },
+    {
+      "file": "p4-sa-dc-housing-law.txt",
+      "line": "20% of the rent paid",
+      "fields": ["h-basis", "h-maximum", "dc-schedule-h", "state-refund", "pe-refund", "review-refund"]
+    },
+    {
+      "file": "p414-dc-schedule-h.txt",
+      "line": "5 of Schedule H",
+      "fields": ["h-basis", "h-maximum", "dc-schedule-h", "state-refund", "pe-refund", "review-refund"],
+      "estimate": {
+        "estimated": true,
+        "issue": 686,
+        "derivation": "Use A1 or B5 and net bill"
+      }
+    },
+    {
+      "file": "p683-dc-schedule-h-faq.txt",
+      "line": "Ms. Smith lived in a rental apartment",
+      "fields": ["h-basis", "h-maximum", "dc-schedule-h", "state-refund", "pe-refund", "review-refund"]
+    },
+    {
+      "file": "p4-sa-dc-notice.txt",
+      "line": "$67,600 for taxpayers",
+      "fields": ["h-basis", "h-maximum", "dc-schedule-h", "state-refund", "pe-refund", "review-refund"]
+    },
+    {
+      "file": "p622-dc-schedule-elc.txt",
+      "line": "4 years by September",
+      "fields": ["dc-keeping-child-care-affordable-credit", "state-refund", "pe-refund", "review-refund"],
+      "estimate": {
+        "estimated": true,
+        "issue": 686,
+        "derivation": "Carry forward eligibility and facility lines"
+      }
+    },
+    {
+      "file": "p4-sa-dc-notice.txt",
+      "line": "$1,225 per eligible child",
+      "fields": ["dc-keeping-child-care-affordable-credit", "state-refund", "pe-refund", "review-refund"]
+    },
+    {
+      "file": "p4-sa-dc-return.txt",
+      "line": "Line 9c by .32",
+      "fields": ["form-2441", "dc-dependent-care", "review-net", "pe-net"]
+    },
+    {
+      "file": "p4-sa-fix-dc-temporary.txt",
+      "line": "24.25% of the credit",
+      "fields": ["form-2441", "dc-dependent-care", "review-net", "pe-net"]
+    },
+    {
+      "file": "p733-dc-ag-expiry.txt",
+      "line": "expire on September 25, 2026",
+      "fields": ["form-2441", "dc-dependent-care", "review-net", "pe-net"]
+    },
+    {
+      "file": "p4-fed-usc-21.txt",
+      "line": "$3,000 if there is 1 qualifying individual",
+      "fields": ["form-2441", "dc-dependent-care", "review-net", "pe-net"]
+    },
+    {
+      "file": "p736-md-returns.txt",
+      "line": "Married filing jointly     43,000    150,000     .35",
+      "fields": ["form-2441", "dc-dependent-care", "review-net", "pe-net"]
+    },
+    {
+      "file": "p736-nm-eic.txt",
+      "line": "$35,000 gives 0.40",
+      "fields": ["form-2441", "dc-dependent-care", "review-net", "pe-net"]
+    },
+    {
+      "file": "p736-nm-eic.txt",
+      "line": "34,500 34,550 0 2,728",
+      "fields": [
+        "eitc",
+        "dc-eitc-with-children",
+        "dc-eitc-without-children",
+        "state-refund",
+        "pe-refund",
+        "review-refund"
+      ]
+    },
+    {
+      "file": "p4-fed-usc-32.txt",
+      "line": "1 qualifying child | 34 | 15.98",
+      "fields": [
+        "eitc",
+        "dc-eitc-with-children",
+        "dc-eitc-without-children",
+        "state-refund",
+        "pe-refund",
+        "review-refund"
+      ]
+    },
+    {
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "$23,890 $23,890",
+      "fields": [
+        "eitc",
+        "dc-eitc-with-children",
+        "dc-eitc-without-children",
+        "state-refund",
+        "pe-refund",
+        "review-refund"
+      ]
+    },
+    {
+      "file": "p4-sa-dc-notice.txt",
+      "line": "85% of the federal",
+      "fields": [
+        "eitc",
+        "dc-eitc-with-children",
+        "dc-eitc-without-children",
+        "state-refund",
+        "pe-refund",
+        "review-refund"
+      ]
+    },
+    {
+      "file": "p4-sa-dc-credit-law.txt",
+      "line": "credit percentage, earned income, earned income amount",
+      "fields": ["dc-eitc-without-children"]
+    },
+    {
+      "file": "p736-dc-irs-eic.txt",
+      "line": "Earned Income Amount | $8,680",
+      "fields": ["dc-eitc-without-children"]
+    },
+    {
+      "file": "p736-dc-irs-eic.txt",
+      "line": "Maximum Amount of Credit | $664",
+      "fields": ["dc-eitc-without-children"]
+    },
+    {
+      "file": "p4-sa-dc-return.txt",
+      "line": "$23,288",
+      "fields": [
+        "eitc",
+        "dc-eitc-with-children",
+        "dc-eitc-without-children",
+        "state-refund",
+        "pe-refund",
+        "review-refund"
+      ],
+      "estimate": {
+        "estimated": true,
+        "issue": 686,
+        "derivation": "Childless credit on plateau, well below phaseout"
+      }
+    },
+    {
+      "file": "p4-sa-dc-credit-law.txt",
+      "line": "parent of a minor child",
+      "fields": ["dc-noncustodial-parent-eitc"]
+    },
+    {
+      "file": "p4-sa-fix-dc-repeal.txt",
+      "line": "Section 47-1806.17",
+      "fields": ["dc-child-tax-credit-conservative-default"]
+    },
+    {
+      "file": "p4-fed-usc-55.txt",
+      "line": "26 percent of so much",
+      "fields": ["fed-taxable", "regular", "ctc", "actc", "amt", "saver", "used", "federal-income"]
+    },
+    {
+      "file": "p4-fed-usc-56.txt",
+      "line": "section 164(a)",
+      "fields": ["fed-taxable", "regular", "ctc", "actc", "amt", "saver", "used", "federal-income"]
+    },
+    {
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "All Other Taxpayers $244,500",
+      "fields": ["fed-taxable", "regular", "ctc", "actc", "amt", "saver", "used", "federal-income"]
+    },
+    {
+      "file": "p672-tax-table.txt",
+      "line": "42,200 42,250 4,819",
+      "fields": ["fed-taxable", "regular", "ctc", "actc", "amt", "saver", "used", "federal-income"]
+    },
+    {
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "$35,932 plus 24%",
+      "fields": ["fed-taxable", "regular", "ctc", "actc", "amt", "saver", "used", "federal-income"]
+    },
+    {
+      "file": "p4-fed-irs-ctc.txt",
+      "line": "Multiply line 4 by $2,200",
+      "fields": ["fed-taxable", "regular", "ctc", "actc", "amt", "saver", "used", "federal-income"]
+    },
+    {
+      "file": "p4-fed-irs-savers.txt",
+      "line": "$60,375 $80,500",
+      "fields": ["fed-taxable", "regular", "ctc", "actc", "amt", "saver", "used", "federal-income"]
+    },
+    {
+      "file": "p4-fed-usc-170.txt",
+      "line": "0.5-percent floor",
+      "fields": ["fed-taxable", "regular", "ctc", "actc", "amt", "saver", "used", "federal-income"]
+    },
+    {
+      "file": "p4-fed-usc-213.txt",
+      "line": "7.5 percent of adjusted gross income",
+      "fields": ["fed-taxable", "regular", "ctc", "actc", "amt", "saver", "used", "federal-income"]
+    },
+    {
+      "file": "p4-fed-usc-163.txt",
+      "line": "any qualified residence interest",
+      "fields": ["fed-taxable", "regular", "ctc", "actc", "amt", "saver", "used", "federal-income"]
+    },
+    {
+      "file": "p4-fed-irs-salt-correction.txt",
+      "line": "$40,400",
+      "fields": ["fed-taxable", "regular", "ctc", "actc", "amt", "saver", "used", "federal-income"]
+    },
+    {
+      "file": "p4-sa-dc-return.txt",
+      "line": "non-refundable",
+      "fields": ["signed"],
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "Sum net liabilities and independent charges once"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "profile": "single",
+      "claim": {
+        "jurisdiction": "US-DC",
+        "tenure": "renter",
+        "edit": "rent",
+        "homeOverrides": {
+          "home": "US-DC",
+          "year": 2026,
+          "dcScheduleH": {
+            "finalDcRentalMonths": 10,
+            "priorDcRentalMonths": 2,
+            "taxablePrivateRental": true,
+            "annualRentalSupplement": 0
+          }
+        }
+      },
+      "source": {
+        "file": "p4-sa-dc-housing-law.txt",
+        "line": "20% of the rent paid"
+      },
+      "estimate": {
+        "estimated": true,
+        "issue": 928,
+        "derivation": "The rent edit changes ten months of an existing private DC lease."
+      }
+    },
+    {
+      "profile": "single",
+      "claim": {
+        "jurisdiction": "US-DC",
+        "tenure": "renter",
+        "filingUnit": {
+          "dcRental": {
+            "housing": "taxable-unassisted"
+          }
+        }
+      },
+      "source": {
+        "file": "p4-sc-acs-housing.txt",
+        "line": "0400000US11|2075|"
+      },
+      "estimate": {
+        "estimated": true,
+        "issue": 928,
+        "derivation": "One adult pays the ACS median gross rent on a private taxable home for all of 2026 with no assistance."
+      }
+    },
+    {
+      "profile": "single-eitc",
+      "claim": {
+        "jurisdiction": "US-DC",
+        "tenure": "renter",
+        "filingUnit": {
+          "dcRental": {
+            "housing": "taxable-unassisted"
+          }
+        }
+      },
+      "source": {
+        "file": "p4-sc-acs-housing.txt",
+        "line": "0400000US11|2075|"
+      },
+      "estimate": {
+        "estimated": true,
+        "issue": 928,
+        "derivation": "One adult pays the ACS median gross rent on a private taxable home for all of 2026 with no assistance."
+      }
+    },
+    {
+      "profile": "hoh-one-child",
+      "claim": {
+        "jurisdiction": "US-DC",
+        "tenure": "renter",
+        "filingUnit": {
+          "dcRental": {
+            "housing": "taxable-unassisted"
+          }
+        }
+      },
+      "source": {
+        "file": "p4-sc-acs-housing.txt",
+        "line": "0400000US11|2075|"
+      },
+      "estimate": {
+        "estimated": true,
+        "issue": 928,
+        "derivation": "One adult pays the ACS median gross rent on a private taxable home for all of 2026 with no assistance."
+      }
+    },
+    {
+      "profile": "hoh-eitc-two-children",
+      "claim": {
+        "jurisdiction": "US-DC",
+        "tenure": "renter",
+        "filingUnit": {
+          "dcRental": {
+            "housing": "taxable-unassisted"
+          }
+        }
+      },
+      "source": {
+        "file": "p4-sc-acs-housing.txt",
+        "line": "0400000US11|2075|"
+      },
+      "estimate": {
+        "estimated": true,
+        "issue": 928,
+        "derivation": "One adult pays the ACS median gross rent on a private taxable home for all of 2026 with no assistance."
+      }
+    },
+    {
+      "profile": "hoh-child-care",
+      "claim": {
+        "jurisdiction": "US-DC",
+        "tenure": "renter",
+        "filingUnit": {
+          "dcRental": {
+            "housing": "taxable-unassisted"
+          }
+        }
+      },
+      "source": {
+        "file": "p4-sc-acs-housing.txt",
+        "line": "0400000US11|2075|"
+      },
+      "estimate": {
+        "estimated": true,
+        "issue": 928,
+        "derivation": "One adult pays the ACS median gross rent on a private taxable home for all of 2026 with no assistance."
+      }
+    },
+    {
+      "profile": "mfj-eitc-two-children",
+      "claim": {
+        "jurisdiction": "US-DC",
+        "tenure": "renter",
+        "filingUnit": {
+          "dcRental": {
+            "housing": "taxable-unassisted",
+            "eligibleClaimantIds": ["adult-1"]
+          }
+        }
+      },
+      "source": {
+        "file": "p4-sc-acs-housing.txt",
+        "line": "0400000US11|2075|"
+      },
+      "estimate": {
+        "estimated": true,
+        "issue": 928,
+        "derivation": "One adult pays the ACS median gross rent on a private taxable home for all of 2026 with no assistance."
+      }
+    }
+  ],
+  "probes": [
+    {
+      "id": "DC/single/owner",
+      "source": {
+        "file": "p4-sa-dc-notice.txt",
+        "line": "Filing Separately: $15,000"
+      },
+      "calculation": "4819.3599 + 941 + 3616.3359 + 845.7560 + 655 + 4504.8833 + 57.0167 + 110.7809",
+      "signedUSD": 15550.1327
+    }
+  ],
+  "findings": [
+    {
+      "id": "DC/single/owner",
+      "view": "aligned",
+      "finding": "dc-standard",
+      "line": "state_income_tax",
+      "formula": "policyengine-us@2.162.1/variables/gov/states/dc/tax/income/deductions/dc_standard_deduction.py#L33",
+      "publisher": {
+        "file": "p4-sa-dc-notice.txt",
+        "line": "Filing Separately: $15,000"
+      },
+      "calculation": "58328 - 15000 = 43328. D-40 table 2416 less the modeled refund of 1475 = 941",
+      "modeled": 921.8201,
+      "replacement": "review-net"
+    },
+    {
+      "id": "DC/single/renter",
+      "view": "aligned",
+      "finding": "dc-standard",
+      "line": "state_income_tax",
+      "formula": "policyengine-us@2.162.1/variables/gov/states/dc/tax/income/deductions/dc_standard_deduction.py#L33",
+      "publisher": {
+        "file": "p4-sa-dc-notice.txt",
+        "line": "Filing Separately: $15,000"
+      },
+      "calculation": "58328 - 15000 = 43328. D-40 table 2416 less the modeled refund of 1475 = 941",
+      "modeled": 921.8201,
+      "replacement": "review-net"
+    },
+    {
+      "id": "DC/hoh-one-child/owner",
+      "view": "aligned",
+      "finding": "dc-standard",
+      "line": "state_income_tax",
+      "formula": "policyengine-us@2.162.1/variables/gov/states/dc/tax/income/deductions/dc_standard_deduction.py#L33",
+      "publisher": {
+        "file": "p4-sa-dc-notice.txt",
+        "line": "Head of Household: $22,500"
+      },
+      "calculation": "47529 - 22500 = 25029. D-40 table 1302 less the modeled refund of 1475 + 85% x 649.4878 = -725.0646",
+      "modeled": -755.3247,
+      "replacement": "review-net"
+    },
+    {
+      "id": "DC/hoh-one-child/renter",
+      "view": "aligned",
+      "finding": "dc-standard",
+      "line": "state_income_tax",
+      "formula": "policyengine-us@2.162.1/variables/gov/states/dc/tax/income/deductions/dc_standard_deduction.py#L33",
+      "publisher": {
+        "file": "p4-sa-dc-notice.txt",
+        "line": "Head of Household: $22,500"
+      },
+      "calculation": "47529 - 22500 = 25029. D-40 table 1302 less the modeled refund of 1475 + 85% x 649.4878 = -725.0646",
+      "modeled": -755.3247,
+      "replacement": "review-net"
+    },
+    {
+      "id": "DC/hoh-child-care/owner",
+      "view": "aligned",
+      "finding": "dc-elc-september",
+      "line": "state_income_tax",
+      "formula": "policyengine-us@2.162.1/variables/gov/states/dc/tax/income/credits/dc_cdcc_potential.py#L20",
+      "publisher": {
+        "file": "p4-sa-fix-dc-care.txt",
+        "line": "an amount equal to 32% of the credit allowed"
+      },
+      "calculation": "34529 - 22500 = 12029, table 522. Line 21 is 32% x 1200 = 384. 138 less the modeled refund of 1475 + 85% x 2726.8878 = -3654.8546",
+      "modeled": -3592.1147,
+      "replacement": "review-net"
+    },
+    {
+      "id": "DC/hoh-child-care/owner",
+      "view": "aligned",
+      "finding": "dc-elc-september",
+      "line": "state_refundable_credits",
+      "formula": "policyengine-us@2.162.1/variables/gov/states/dc/tax/income/credits/dc_kccatc.py#L36",
+      "publisher": {
+        "file": "p4-sa-fix-dc-care-dates.txt",
+        "line": "age of 4 years by September 30"
+      },
+      "calculation": "Child turns 4 in October. ELC min(2000 August care, 1225) + Schedule H 1475 + 85% x 2726.8878 = 5017.8546",
+      "modeled": 3792.8547,
+      "replacement": "review-refund"
+    },
+    {
+      "id": "DC/hoh-child-care/renter",
+      "view": "aligned",
+      "finding": "dc-elc-september",
+      "line": "state_income_tax",
+      "formula": "policyengine-us@2.162.1/variables/gov/states/dc/tax/income/credits/dc_cdcc_potential.py#L20",
+      "publisher": {
+        "file": "p4-sa-fix-dc-care.txt",
+        "line": "an amount equal to 32% of the credit allowed"
+      },
+      "calculation": "34529 - 22500 = 12029, table 522. Line 21 is 32% x 1200 = 384. 138 less the modeled refund of 1475 + 85% x 2726.8878 = -3654.8546",
+      "modeled": -3592.1147,
+      "replacement": "review-net"
+    },
+    {
+      "id": "DC/hoh-child-care/renter",
+      "view": "aligned",
+      "finding": "dc-elc-september",
+      "line": "state_refundable_credits",
+      "formula": "policyengine-us@2.162.1/variables/gov/states/dc/tax/income/credits/dc_kccatc.py#L36",
+      "publisher": {
+        "file": "p4-sa-fix-dc-care-dates.txt",
+        "line": "age of 4 years by September 30"
+      },
+      "calculation": "Child turns 4 in October. ELC min(2000 August care, 1225) + Schedule H 1475 + 85% x 2726.8878 = 5017.8546",
+      "modeled": 3792.8547,
+      "replacement": "review-refund"
+    },
+    {
+      "id": "DC/mfj-no-children/owner",
+      "view": "aligned",
+      "finding": "dc-standard",
+      "line": "state_income_tax",
+      "formula": "policyengine-us@2.162.1/variables/gov/states/dc/tax/income/deductions/dc_standard_deduction.py#L33",
+      "publisher": {
+        "file": "p4-sa-dc-notice.txt",
+        "line": "Surviving Spouse: $30,000"
+      },
+      "calculation": "D-40 separate returns with 30000 split under Calculation J f = 4562",
+      "modeled": 4522.1348,
+      "replacement": "review-net"
+    },
+    {
+      "id": "DC/mfj-no-children/renter",
+      "view": "aligned",
+      "finding": "dc-standard",
+      "line": "state_income_tax",
+      "formula": "policyengine-us@2.162.1/variables/gov/states/dc/tax/income/deductions/dc_standard_deduction.py#L33",
+      "publisher": {
+        "file": "p4-sa-dc-notice.txt",
+        "line": "Surviving Spouse: $30,000"
+      },
+      "calculation": "D-40 separate returns with 30000 split under Calculation J f = 4562",
+      "modeled": 4522.1348,
+      "replacement": "review-net"
+    },
+    {
+      "id": "DC/mfj-two-children/owner",
+      "view": "aligned",
+      "finding": "dc-standard",
+      "line": "state_income_tax",
+      "formula": "policyengine-us@2.162.1/variables/gov/states/dc/tax/income/deductions/dc_standard_deduction.py#L33",
+      "publisher": {
+        "file": "p4-sa-dc-notice.txt",
+        "line": "Surviving Spouse: $30,000"
+      },
+      "calculation": "D-40 separate returns with 30000 split under Calculation J f = 3351",
+      "modeled": 3312.74,
+      "replacement": "review-net"
+    },
+    {
+      "id": "DC/mfj-two-children/renter",
+      "view": "aligned",
+      "finding": "dc-standard",
+      "line": "state_income_tax",
+      "formula": "policyengine-us@2.162.1/variables/gov/states/dc/tax/income/deductions/dc_standard_deduction.py#L33",
+      "publisher": {
+        "file": "p4-sa-dc-notice.txt",
+        "line": "Surviving Spouse: $30,000"
+      },
+      "calculation": "D-40 separate returns with 30000 split under Calculation J f = 3351",
+      "modeled": 3312.74,
+      "replacement": "review-net"
+    },
+    {
+      "id": "DC/mfj-child-care/owner",
+      "view": "aligned",
+      "finding": "dc-line21-rate",
+      "line": "state_income_tax",
+      "formula": "policyengine-us@2.162.1/variables/gov/states/dc/tax/income/credits/dc_cdcc_potential.py#L20",
+      "publisher": {
+        "file": "p4-sa-fix-dc-care.txt",
+        "line": "an amount equal to 32% of the credit allowed"
+      },
+      "calculation": "102529 - 30000 = 72529, split tax 3951. Line 21 is 32% x 2100 = 672. 3279 less 1225 ELC = 2054",
+      "modeled": 2178.49,
+      "replacement": "review-net"
+    },
+    {
+      "id": "DC/mfj-child-care/renter",
+      "view": "aligned",
+      "finding": "dc-line21-rate",
+      "line": "state_income_tax",
+      "formula": "policyengine-us@2.162.1/variables/gov/states/dc/tax/income/credits/dc_cdcc_potential.py#L20",
+      "publisher": {
+        "file": "p4-sa-fix-dc-care.txt",
+        "line": "an amount equal to 32% of the credit allowed"
+      },
+      "calculation": "102529 - 30000 = 72529, split tax 3951. Line 21 is 32% x 2100 = 672. 3279 less 1225 ELC = 2054",
+      "modeled": 2178.49,
+      "replacement": "review-net"
+    },
+    {
+      "id": "DC/mfj-high-itemizing/owner",
+      "view": "aligned",
+      "finding": "dc-itemized",
+      "line": "state_income_tax",
+      "formula": "policyengine-us@2.162.1/variables/gov/states/dc/tax/income/deductions/dc_itemized_deductions.py#L37",
+      "publisher": {
+        "file": "p4-sa-dc-return.txt",
+        "line": "j Enter $200,000 ($100,000 if married filing separately)"
+      },
+      "calculation": "F f 68292 less F l 5% x (442529 - 100000) = 17126 gives 51166. Separate tax on 391363 = 30065",
+      "modeled": 29640.873,
+      "replacement": "review-net"
+    },
+    {
+      "id": "DC/mfj-high-itemizing/renter",
+      "view": "aligned",
+      "finding": "dc-itemized",
+      "line": "state_income_tax",
+      "formula": "policyengine-us@2.162.1/variables/gov/states/dc/tax/income/deductions/dc_itemized_deductions.py#L37",
+      "publisher": {
+        "file": "p4-sa-dc-return.txt",
+        "line": "j Enter $200,000 ($100,000 if married filing separately)"
+      },
+      "calculation": "F f 27787 less F l 5% x (442529 - 100000) = 17126 gives 10661. Separate tax on 431868 = 33597",
+      "modeled": 33135.2969,
+      "replacement": "review-net"
+    },
+    {
+      "id": "DC/single-senior-retired/owner",
+      "view": "aligned",
+      "finding": "dc-senior-deduction",
+      "line": "state_income_tax",
+      "formula": "policyengine-us@2.162.1/variables/gov/states/dc/tax/income/deductions/dc_standard_deduction.py#L33",
+      "publisher": {
+        "file": "p4-sa-dc-notice.txt",
+        "line": "District enhanced senior deduction"
+      },
+      "calculation": "20000 - 15000 - 2050 - 6000 is below zero. Tax 0 less Schedule H 1475 = -1475",
+      "modeled": -1369,
+      "replacement": "review-net"
+    },
+    {
+      "id": "DC/single-senior-retired/renter",
+      "view": "aligned",
+      "finding": "dc-senior-deduction",
+      "line": "state_income_tax",
+      "formula": "policyengine-us@2.162.1/variables/gov/states/dc/tax/income/deductions/dc_standard_deduction.py#L33",
+      "publisher": {
+        "file": "p4-sa-dc-notice.txt",
+        "line": "District enhanced senior deduction"
+      },
+      "calculation": "20000 - 15000 - 2050 - 6000 is below zero. Tax 0 less Schedule H 1475 = -1475",
+      "modeled": -1369,
+      "replacement": "review-net"
+    },
+    {
+      "id": "DC/single-senior-working-pension/owner",
+      "view": "aligned",
+      "finding": "dc-senior-deduction",
+      "line": "state_income_tax",
+      "formula": "policyengine-us@2.162.1/variables/gov/states/dc/tax/income/deductions/dc_standard_deduction.py#L33",
+      "publisher": {
+        "file": "p4-sa-dc-notice.txt",
+        "line": "District enhanced senior deduction"
+      },
+      "calculation": "120000 - 15000 - 2050 - 2076 = 100874. 3500 + 8.5% x 40874 = 6974",
+      "modeled": 7125.25,
+      "replacement": "review-net"
+    },
+    {
+      "id": "DC/single-senior-working-pension/renter",
+      "view": "aligned",
+      "finding": "dc-senior-deduction",
+      "line": "state_income_tax",
+      "formula": "policyengine-us@2.162.1/variables/gov/states/dc/tax/income/deductions/dc_standard_deduction.py#L33",
+      "publisher": {
+        "file": "p4-sa-dc-notice.txt",
+        "line": "District enhanced senior deduction"
+      },
+      "calculation": "120000 - 15000 - 2050 - 2076 = 100874. 3500 + 8.5% x 40874 = 6974",
+      "modeled": 7125.25,
+      "replacement": "review-net"
+    },
+    {
+      "id": "DC/mfj-senior-working/owner",
+      "view": "aligned",
+      "finding": "dc-senior-deduction",
+      "line": "state_income_tax",
+      "formula": "policyengine-us@2.162.1/variables/gov/states/dc/tax/income/deductions/dc_standard_deduction.py#L33",
+      "publisher": {
+        "file": "p4-sa-dc-notice.txt",
+        "line": "District enhanced senior deduction"
+      },
+      "calculation": "55000 - 30000 - 1650 - 6000 = 17350. D-40 table 843",
+      "modeled": 1162,
+      "replacement": "review-net"
+    },
+    {
+      "id": "DC/mfj-senior-working/renter",
+      "view": "aligned",
+      "finding": "dc-senior-deduction",
+      "line": "state_income_tax",
+      "formula": "policyengine-us@2.162.1/variables/gov/states/dc/tax/income/deductions/dc_standard_deduction.py#L33",
+      "publisher": {
+        "file": "p4-sa-dc-notice.txt",
+        "line": "District enhanced senior deduction"
+      },
+      "calculation": "55000 - 30000 - 1650 - 6000 = 17350. D-40 table 843",
+      "modeled": 1162,
+      "replacement": "review-net"
+    }
+  ]
+}
