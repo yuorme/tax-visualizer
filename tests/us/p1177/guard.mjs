@@ -387,6 +387,38 @@ const cases = {
       assert.equal(await t.total(), total);
     }
   },
+  async "Indiana linked county survives a rate, reload, zero and clearing"(t) {
+    const home = "US-IN";
+    const homeOverrides = { home, year: 2026, inCountyFips: "057" };
+    await t.open(
+      household(home, single, [adult(1, 35, 70000)], [], {
+        tenure: "renter",
+        household: { annualTaxableSpending: 0, annualMiles: 0, monthlyQualifyingRent: 3000, qualifyingRentMonths: 1 },
+        homeOverrides,
+      }),
+      on("Home"),
+    );
+    const key = "countyEffectivePercentOfGross";
+    const box = t.box(key);
+    const before = Number((await t.total()).replace(/[$,]/g, ""));
+    await checkRate(t, "county", "$726.00");
+    for (const [text, change] of [
+      ["1.25", 149],
+      ["0", -726],
+      ["", 0],
+    ]) {
+      await t.enter(box, text);
+      await t.settled();
+      const expected = text ? { ...homeOverrides, [key]: Number(text) } : homeOverrides;
+      assert.deepEqual((await t.draft()).homeOverrides, expected);
+      assert.deepEqual((await t.saved()).homeOverrides, expected);
+      await t.reload();
+      await t.topic("Home");
+      assert.equal(await box.inputValue(), text);
+      assert.equal(await t.total(), `$${(before + change).toLocaleString("en-US")}`);
+    }
+    await checkRate(t, "county", "$726.00");
+  },
   async "Michigan city tax stays an estimate through focus, Undo, sharing and reload"(t) {
     const { page, box, draft, saved, total, undo, enter } = t;
     const parent = adult(1, 73, 18409, { annualHealthPremium: undefined });

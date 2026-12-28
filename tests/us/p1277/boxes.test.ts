@@ -73,3 +73,28 @@ test("Hawaii preserves a fractional premium for either payer", () => {
     assert.equal(box.enter("0").filingUnit.adults.at(-1)?.annualHealthPremium, 0);
   }
 });
+
+test("the Indiana rate supersedes a saved county until cleared", () => {
+  const s = household([70000], [35], []);
+  s.home = "US-IN";
+  s.tenure = "renter";
+  s.filingUnit.adults[0].annualHealthPremium = 0;
+  s.household = { annualTaxableSpending: 0, annualMiles: 0, monthlyQualifyingRent: 3000, qualifyingRentMonths: 1 };
+  s.homeOverrides = { home: s.home, year: 2026, inCountyFips: "057" };
+  const linked = result(reopen(s));
+  // CT-40 Hamilton: ($70,000 - $3,000 rent - $1,000 exemption) × 1.1%.
+  assert.equal(linked.amount("county-income"), 726);
+  let current = linked;
+  for (const [text, charge] of [
+    ["1.25", 875],
+    ["0", 0],
+    ["", 726],
+  ] as const) {
+    const saved = current.box("Household", "countyEffectivePercentOfGross").enter(text);
+    assert.equal(saved.homeOverrides?.inCountyFips, "057");
+    assert.equal(saved.homeOverrides?.countyEffectivePercentOfGross, text ? Number(text) : undefined);
+    current = result(saved);
+    assert.equal(current.amount("county-income"), charge);
+    assert.equal(current.total, linked.total - 726 + charge);
+  }
+});

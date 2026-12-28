@@ -1078,6 +1078,7 @@ export const homeOverridesSchema = z
       })
       .optional(),
     // Three-digit Census FIPS for the January 1 county of residence (both spouses on a joint return).
+    // Keep the linked county while a gross-pay override replaces CT-40. Clearing the rate restores it.
     inCountyFips: z
       .string()
       .regex(/^\d{3}$/)
@@ -1136,8 +1137,6 @@ export const homeOverridesSchema = z
       });
     if ((o.inCountyFips || o.inLakeResidentialCreditClaimed !== undefined) && o.home !== "US-IN")
       ctx.addIssue({ code: "custom", message: "Indiana county inputs require an Indiana home" });
-    if (o.inCountyFips && o.countyEffectivePercentOfGross !== undefined)
-      ctx.addIssue({ code: "custom", message: "Choose an Indiana county or enter an effective county rate" });
     if (o.home !== "US-VT" && (o.vtHomestead !== undefined || o.vtAnnualUnitNetRent !== undefined))
       ctx.addIssue({ code: "custom", message: "Vermont housing credit inputs require a Vermont home" });
     if (
