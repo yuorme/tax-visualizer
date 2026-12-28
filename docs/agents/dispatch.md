@@ -15,10 +15,11 @@ the benchmark version changes or our results disagree with it.
 
 Run `quota-router plan --role <role> [--exclude <id>]... --json` with exact IDs from the active table.
 Outside the repo pass `--project ~/.quota-router.toml`. Let the table’s tiers decide fallback order.
-Until tiers exist, on the first pass exclude every candidate whose provider the active table marks as last resort.
-Pass `--exclude` once per distinct model ID, exactly as listed. If in doubt, pause and ask the owner.
-Retry without exclusions only if the first pass returns no `run` and the work cannot wait. Keep role, review and usage
-restrictions on both passes. Dispatch only on an eligible `run`. Wait for approval before substituting a model.
+Until tiers exist, on the first pass exclude every candidate for this role whose provider the active table marks
+as last resort. Pass `--exclude` once per distinct model ID, exactly as listed. If in doubt, pause and ask the owner.
+Retry without those exclusions only if
+the first pass returns no `run` and the work cannot wait. Keep role, review and usage restrictions on both
+passes. Dispatch only on an eligible `run`. Wait for approval before substituting a model and replan.
 
 Before accepting a plan or adding candidates, check pairing and availability. Wait for a usage-paused review
 slot or when no reviewer qualifies. If a reset is only a few hours away and nothing depends on the work, wait.
@@ -32,9 +33,10 @@ slot). On Codex use a one-shot scheduler. On Claude Code reuse a matching `CronL
 For a concurrency wait with null `wait_until`, replan when a running job ends. Use whichever trigger comes first.
 At check-ins run `quota-router advise` and replan suggested reroutes under the same restrictions.
 
-Run `quota-router log-job start --provider P --model M --role R`. Record the ID, cumulative usage and cache reads in
-the dispatch log. Close completed, failed and cancelled jobs with `quota-router log-job end <id>`, adding `--tokens N`
-only for this job’s known increment.
+Run `quota-router log-job start --provider P --model M --role R`. Record the ID, cumulative usage and cache
+reads in the dispatch log.
+Close completed, failed and cancelled jobs with `quota-router log-job end <id>`. Add `--tokens N` only for
+this job’s known increment.
 
 ## Coder briefs
 
@@ -46,9 +48,9 @@ only for this job’s known increment.
 
 ## Launching Claude Code from Codex
 
-In the agent’s assigned worktree, run `claude -p --agent <role> --model <cli-id> --effort <level>` with the brief on
-stdin, using the active table’s CLI model ID and planned effort. If the harness cannot honor the plan, treat that route
-as unavailable and follow [Planning and waits](#planning-and-waits).
+In the agent’s assigned worktree, run `claude -p --agent <role> --model <cli-id> --effort <level>` with the brief
+on stdin. Use the active table’s CLI model ID and the planned effort. If the harness cannot honor the plan,
+treat that route as unavailable and follow [Planning and waits](#planning-and-waits).
 
 ## Launching Codex
 
@@ -64,20 +66,23 @@ Assign it the git, pull request and verdict steps. Read only `<name>.out`;
 `grep -m1 'session id'` and `grep -A1 'tokens used'` on `<name>.log` give the rest. That total runs across resumes:
 close each resumed job with `--tokens` set to the new total minus that same session's total at its last close. If
 either reading is missing, close without `--tokens` ([M12](../retros/milestone-12-part-2.md)).
-For fix rounds, follow [orchestrator.md](orchestrator.md). When reusing a Codex author session, run
-`codex exec resume <id>` inside its worktree with the planned `-m`, `-c` and `-o` flags plus
-`-c approval_policy='"on-request"' -c approvals_reviewer='"auto_review"'` (omit `--approve-for-me` and `-C`).
-Codex reviews start fresh with `docs/agents/reviewer.md` in `.claude/worktrees/rev-codex` (this session only, one at a
-time); other Codex reviews use a temporary detached worktree; Claude reviews use the harness's. A UI review runs the
-browser steps itself. Don't use the plugin's `task` command; `/codex:rescue` is for ad-hoc second opinions here.
+For fix rounds, follow [orchestrator.md](orchestrator.md). When reusing a Codex author session,
+run `codex exec resume <id>` inside its worktree with the planned `-m`, `-c`
+and `-o` flags plus `-c approval_policy='"on-request"' -c approvals_reviewer='"auto_review"'` (omit `--approve-for-me`
+and `-C`). Codex reviews start a fresh session with `docs/agents/reviewer.md` in the persistent detached worktree
+`.claude/worktrees/rev-codex` (this session only, one at a time); any other Codex review uses a temporary detached
+worktree; Claude reviews use the harness's. A UI review runs the browser steps itself. Don't use the plugin's `task`
+command for issue work or reviews; `/codex:rescue` is for an ad-hoc second opinion in the current checkout.
+
 When PRs await merge, start `npm run watch:prs` in the background.
 
 ## Naming background jobs
 
-Name each background job (Bash or subagent description) `<task> <ref> <model>-<effort> — <brief>`, e.g.
+Name each background job (Bash `description`, subagent description) `<task> <ref> <model>-<effort> — <brief>`, e.g.
 `watch PR#1011 - — merge queue`. Choose `code`, `fix`, `data`, `review`, `exp`, `report`, `research`, `watch` or `test`.
-Use `PR#N` once a PR exists, else `I#N`, else `-`. Use the short planned model name and `lo`, `md`, `hi`, `xh` or `mx`
-(watchers and scripts without a model use `-`). Keep the brief to five words or fewer.
+Use `PR#N` once a pull request exists, else `I#N`, else `-`. Use the short name of the planned model.
+Effort is `lo`, `md`, `hi`, `xh` or `mx`. Watchers and scripts without a model use `-` for `<model>-<effort>`.
+Keep the brief to five words or fewer.
 
 ## Local validation
 
@@ -100,10 +105,11 @@ foreground and allow for slot contention. Resume (fix rounds or after a limit) w
 `--conversation <id>`.
 
 The sandbox blocks git writes, `gh`, the network and sometimes `rg` (use `grep`) even though
-`~/.gemini/antigravity-cli/settings.json` allows git writes, `gh` and the network; that list is the real boundary.
-Tell the agent to run each alone outside the sandbox (`BypassSandbox`), or finished work stays uncommitted.
-A command sent inside the sandbox by mistake is no denial: send it once more outside. Give a focused diff or file list;
-`/private/tmp` and the worktree are writable. Inspect denials when output is empty and keep evidence accessible.
+`~/.gemini/antigravity-cli/settings.json` allows git writes, `gh` and the network; that owner-managed list is the real
+boundary. Tell the agent in the brief to run each alone outside the sandbox (`BypassSandbox`), or finished work stays
+uncommitted. A command sent inside the sandbox by mistake is no denial: send it once more outside. Give a focused diff
+or file list; `/private/tmp` and the worktree are writable. Inspect denials when output is empty and keep original
+evidence accessible.
 
 Agy shares a small five-hour pool and a weekly one (one high-effort engine job used ~40% of the five-hour pool on
 24 December 2026). Check `quota-router status` first, stay within the configured concurrency and have the agent commit

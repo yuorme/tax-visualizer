@@ -68,11 +68,12 @@ order tests, every run except #1289 (7m10s queue wait) finished in 9m46s to 11m2
   replace a county charge, and New Jersey's note is clearer (#1275, #1291).
 - Oregon families can answer who counts in the care-credit household, and a missing child birthday no longer
   blanks out the total (#1281, #1289).
-- Maine and Illinois homeowners can enter the qualifying share of a property tax bill (#1288).
+- Maine and Illinois homeowners can enter the qualifying part of a property tax bill (#1288).
 - Missouri, Montana and Pennsylvania assumed-answer notes show whenever entered facts leave a credit open,
   and dependents with omitted credits show one combined note (#1282, #1287, #1292).
-- Kentucky local wage taxes were checked against current official sources (26 confirmed, Flemingsburg raised
-  to 1.25%), and deduplicating US source notes cut load work (#1290, #1283).
+- Kentucky local wage taxes were checked against current official sources: 26 schedules agreed, one changed
+  (Flemingsburg rose from 1% to 1.5%), and 38 could not be confirmed (#1290).
+- Deduplicating repeated US source and evidence notes made the US file smaller without changing totals (#1283).
 
 ## What we learned
 
