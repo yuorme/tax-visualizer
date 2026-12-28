@@ -10,104 +10,56 @@ const other = "otherDependentCreditEligible";
 const child = "childTaxCreditQualifyingChild";
 const earned = "eitcQualifyingChild";
 
-test("the note uses the accepted credit links for this person and disappears after an explicit No", async t => {
-  const unit = household([47000], [40], [6, 70]).filingUnit;
-  Object.assign(unit.dependents[1], { relationship: "other", monthsInHome: 0, [child]: false, [earned]: false });
-  const selected: string[] = [];
-  const answers = new Map(
-    [child, other, earned].map(key => [`button[data-control="us-${key}-2"]`, { click: () => selected.push(key) }]),
-  );
-  class Element {
-    children: Element[] = [];
-    dataset: Record<string, string> = {};
-    hidden = false;
-    textContent = "";
-    onclick?: () => void;
-    append(...nodes: (Element | string)[]) {
-      this.children.push(...nodes.filter(node => typeof node !== "string"));
-    }
-    setAttribute() {}
-    remove() {
-      list.children = list.children.filter(node => node !== this);
-    }
-    querySelectorAll() {
-      return this.children;
-    }
-    querySelector(id: string) {
-      return answers.get(id);
-    }
-  }
-  const list = new Element();
-  const needs = new Element();
-  const roots = new Map([
-    ["us-assumed-list", list],
-    ["us-needs", needs],
-  ]);
-  const original = Object.getOwnPropertyDescriptor(globalThis, "document");
-  t.after(() => {
-    if (original) Object.defineProperty(globalThis, "document", original);
-    else Reflect.deleteProperty(globalThis, "document");
-  });
-  Object.defineProperty(globalThis, "document", {
-    configurable: true,
-    value: { getElementById: (id: string) => roots.get(id), createElement: () => new Element() },
-  });
-  async function draw() {
-    needs.children = [];
-    const explanation = new Element();
-    explanation.textContent = creditAssumption(unit, 1)?.description ?? "";
-    list.children = [explanation];
-    await Promise.resolve();
-    assert.ok(list.children.every(row => row.hidden));
-  }
-  await draw();
-  assert.equal(needs.children.length, 1);
-  const [link, info] = needs.children[0].children;
-  assert.equal(link.textContent, "Dependent 2 · Credits left off");
-  assert.match(info.dataset.tip, /separate home.*short stay.*disability/);
-  link.onclick?.();
-  assert.deepEqual(selected, [other]);
-  answers.delete(`button[data-control="us-${earned}-2"]`);
-  await draw();
-  assert.equal(needs.children.length, 0);
+type Dependent = ReturnType<typeof household>["filingUnit"]["dependents"][number];
+
+function family(facts: Partial<Dependent>) {
+  const unit = household([47000], [40], [16]).filingUnit;
+  Object.assign(unit.dependents[0], { monthsInHome: 6, [child]: false, [earned]: false }, facts);
+  return unit;
+}
+
+test("a manual assumption gives the credit target and explanation only while the claim is assumed", () => {
+  const unit = family({ age: 70, relationship: "other", monthsInHome: 0 });
+  const note = creditAssumption(unit, 0);
+  assert.equal(note?.credit, other);
+  assert.match(note.tip, /separate home.*short stay.*disability.*Unanswered credits count as No/);
+  assert.equal(creditAssumption(unit, 0, false), undefined);
 });
 
-test("only untouched claims with a possible manual credit need a note", () => {
-  const unit = household([600000], [38], [70, 16, 40, 22, 7, 0]).filingUnit;
-  for (const d of unit.dependents) {
-    d[child] = false;
-    d[earned] = false;
-  }
-  const [parent, teen, sibling, student, answered, baby] = unit.dependents;
-  Object.assign(parent, { relationship: "other", monthsInHome: 0, grossIncome: 5299 });
-  assert.equal(manualCredit(unit, 0), other);
-  assert.equal(creditAssumption(unit, 0, false), undefined);
-  parent.grossIncome = 5300;
-  assert.equal(manualCredit(unit, 0), undefined);
-  parent.grossIncome = 0;
-  parent.providedOverHalfOwnSupport = true;
-  assert.equal(manualCredit(unit, 0), undefined);
-  Object.assign(teen, { monthsInHome: 6, grossIncome: 9000 });
-  assert.equal(manualCredit(unit, 1), child);
-  teen.eligibleSsn = false;
-  assert.equal(manualCredit(unit, 1), other);
-  Object.assign(sibling, { relationship: "sibling", permanentlyDisabled: true, grossIncome: 20000 });
-  assert.equal(manualCredit(unit, 2), other);
-  sibling.providedOverHalfOwnSupport = true;
-  assert.equal(manualCredit(unit, 2), earned);
-  Object.assign(student, { monthsInHome: 4, grossIncome: 7500, fullTimeStudent: true });
-  assert.equal(manualCredit(unit, 3), other);
-  student.fullTimeStudent = false;
-  assert.equal(manualCredit(unit, 3), undefined);
-  answered.monthsInHome = 2;
-  for (const key of [child, other, earned] as const) {
-    answered[key] = true;
-    assert.equal(manualCredit(unit, 4), undefined);
-    answered[key] = false;
-  }
-  baby.monthsInHome = 0;
-  assert.equal(manualCredit(unit, 5), undefined);
-});
+const cases: [string, Partial<Dependent>, string | undefined][] = [
+  ["six months, age 16", {}, child],
+  ["seven months is automatic", { monthsInHome: 7 }, undefined],
+  ["newborn is automatic even at zero months", { age: 0, monthsInHome: 0 }, undefined],
+  ["older child at zero months", { age: 1, monthsInHome: 0 }, child],
+  ["no eligible SSN", { eligibleSsn: false }, other],
+  ["age 17", { age: 17 }, other],
+  ["child provides most support", { providedOverHalfOwnSupport: true }, earned],
+  ["relative with no income entry", { relationship: "other" }, other],
+  ["relative provides most support", { relationship: "other", providedOverHalfOwnSupport: true }, undefined],
+  ["relative below the limit", { relationship: "other", grossIncome: 5299 }, other],
+  ["relative at the limit", { relationship: "other", grossIncome: 5300 }, undefined],
+  ["child at the same income", { grossIncome: 5300 }, child],
+  ["age 18 qualifies", { age: 18, grossIncome: 5300 }, other],
+  ["age 19 without study", { age: 19, grossIncome: 5300 }, undefined],
+  ["student under 24", { age: 23, fullTimeStudent: true, grossIncome: 5300 }, other],
+  ["student at 24", { age: 24, fullTimeStudent: true, grossIncome: 5300 }, undefined],
+  ["older sibling", { age: 45, relationship: "sibling", grossIncome: 5300 }, undefined],
+  ["disabled sibling", { age: 45, relationship: "sibling", permanentlyDisabled: true, grossIncome: 5300 }, other],
+  [
+    "disability does not change kinship",
+    { relationship: "other", permanentlyDisabled: true, grossIncome: 5300 },
+    undefined,
+  ],
+  ["disability prevents automatic credits", { monthsInHome: 7, permanentlyDisabled: true }, child],
+  ["child credit already on", { [child]: true }, undefined],
+  ["other credit already on", { [other]: true }, undefined],
+  ["earned income credit already on", { [earned]: true }, undefined],
+];
+
+for (const [name, facts, expected] of cases)
+  test(`manual credit · ${name}`, () => {
+    assert.equal(manualCredit(family(facts), 0), expected);
+  });
 
 test("Mississippi head supporting a parent elsewhere can claim the credit without changing residence", () => {
   const s = household([47000], [40], [70]);

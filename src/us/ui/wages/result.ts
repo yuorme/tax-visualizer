@@ -563,30 +563,31 @@ export function showAssumed(
       common.filter(([key]) => defaults.has(`${key}-${n}`)).map(([key, text]) => [`us-${key}-${n}`, text]),
     );
     const assumption = creditAssumption(scenario.filingUnit, i, defaults.has(`otherDependentCreditEligible-${n}`));
-    if (!assumption) return [];
     const answers: Assumed[] = [];
-    for (const [key, credit] of [
+    const credits = [
       ["childTaxCreditQualifyingChild", "child tax credit"],
       ["otherDependentCreditEligible", "other dependent credit"],
       [
         "eitcQualifyingChild",
         child.eligibleSsn ? "earned income credit" : "earned income credit in states accepting ITINs",
       ],
-    ] as const) {
-      const name = `${key}-${i + 1}`;
+    ] as const;
+    for (const [key, credit] of credits) {
+      const name = `${key}-${n}`;
       if (defaults.has(name))
-        answers.push({ id: `us-${name}`, label: `Child ${i + 1} · ${credit}`, value: child[key] ? "Yes" : "No" });
+        answers.push({ id: `us-${name}`, label: `Child ${n} · ${credit}`, value: child[key] ? "Yes" : "No" });
     }
-    if (answers.length) {
+    if (assumption?.credit && answers.length === credits.length) {
+      answers.unshift({
+        id: `us-${assumption.credit}-${n}`,
+        label: `Dependent ${n}`,
+        value: "Credits left off",
+        tip: assumption.tip,
+      });
+    } else if (assumption?.description && answers.length) {
       const id = `us-dependent-income-${n}`;
       const income = assumption.relative && onPage(id);
-      list.append(
-        element(
-          "p",
-          (assumption.withoutSupport ?? assumption.description) + (income ? "" : assumption.relative),
-          "us-note",
-        ),
-      );
+      list.append(element("p", assumption.withoutSupport + (income ? "" : assumption.relative), "us-note"));
       if (income) answers.push({ id, label: `Dependent ${n} · gross income`, value: `Below ${incomeLimit}` });
     }
     return answers;
