@@ -1,0 +1,8 @@
+Title: Guthrie, Kentucky occupational tax
+URL: https://cityofguthrie.org/wp-content/uploads/2022/06/2-percent-payroll-tax.pdf#page=1
+Fetched: 2026-12-27
+Manual reading of the public document, ordinary employee wages.
+================================================================================
+
+Payroll form has no maximum. It does not resolve the scope of the $2,500 ceiling discussed in the inventory.
+Modeled rate: 2%. Period: unknown.

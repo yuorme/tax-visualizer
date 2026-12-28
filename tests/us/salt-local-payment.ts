@@ -83,6 +83,8 @@ function kentuckySingleTax(
       return wages >= 184500 ? 1290.95 : wages * 0.006997;
     case "ky-county-037":
       return Math.min(wages, 184500) * 0.009 + Math.min(wages, 184500) * 0.001 + Math.min(wages, 50000) * 0.0005;
+    case "ky-city-27856":
+      return wages * 0.015; // Flemingsburg withholding, p1195-ky-flemingsburg.txt
     case "ky-city-17848":
       return Math.min(wages, 184500) * 0.0245;
     case "ky-city-80490":

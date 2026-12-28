@@ -35,6 +35,7 @@ COUNTY = {
     "ky-county-209": (.01, None, 10000),
 }
 CITY = {
+    "ky-city-27856": (.015, None, 0),  # Flemingsburg, June 2024 increase
     "ky-city-11098": (.02, 750, 0), "ky-city-10000": (.0175, 900, 0),
     "ky-city-81624": (.015, 50000, 0), "ky-city-15742": (.01, 400, 0),
     "ky-city-80706": (.0175, None, 0), "ky-city-02674": (.013, None, 0),

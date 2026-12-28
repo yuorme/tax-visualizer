@@ -1,0 +1,9 @@
+Title: Caldwell County, Kentucky occupational tax
+URL: https://caldwellcounty.ky.gov/departments/Pages/occupational-license-and-transient-room-tax.aspx
+Fetched: 2026-12-27
+Manual reading of the public document, ordinary employee wages.
+================================================================================
+
+County office specifies gross wages for every employee. Its annual reconciliation agrees. The 2025 first-quarter PDF instead prints 1%.
+Rate: 1.5%. Period: 2014-07-01.
+No annual wage or fee ceiling or minimum wage exclusion shown.

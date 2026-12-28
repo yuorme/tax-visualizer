@@ -1,0 +1,8 @@
+Title: Fountain Run, Kentucky occupational tax
+URL: https://www.fountainrunkentucky.com/taxes.html
+Fetched: 2026-12-27
+Manual reading of the public document, ordinary employee wages.
+================================================================================
+
+City tax page confirms the rate but gives no wage computation.
+Modeled rate: 1%. Period: current.

@@ -1,0 +1,8 @@
+Title: Fulton, Kentucky occupational tax
+URL: https://www.fulton-ky.com/assets/files/uploads/_20240311163158444_8a5f222b177b4162939bc795d9d3d74a.pdf#page=1
+Fetched: 2026-12-27
+Manual reading of the public document, ordinary employee wages.
+================================================================================
+
+City withholding record shows amounts withheld without a full wage calculation.
+Modeled rate: 2%. Period: unknown.

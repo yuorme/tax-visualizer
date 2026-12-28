@@ -1,0 +1,8 @@
+Title: Stanton, Kentucky occupational tax
+URL: https://www.stantonky.gov/forms-and-documents
+Fetched: 2026-12-27
+Manual reading of the public document, ordinary employee wages.
+================================================================================
+
+City lists 1%. Linked payroll PDF inaccessible.
+Modeled rate: 1%. Period: current.

@@ -1,0 +1,8 @@
+Title: Whitesburg, Kentucky occupational tax
+URL: https://www.auditor.ky.gov/Auditreports/Letcher/2017LetcherFC-audit.pdf#page=50
+Fetched: 2026-12-27
+Manual reading of the public document, ordinary employee wages.
+================================================================================
+
+State audit quotes §3(1) on all wages for both residence classes. No current city version found.
+Modeled rate: 1.5%. Period: 2017 audit.

@@ -2,6 +2,7 @@ Title: Kentucky · Pike occupational tax
 URL: https://www.pikecountyky.gov/wp-content/uploads/2019/12/Tax-Payer-Letter.pdf#page=1
 Fetched: 2026-12-24
 Capture: official text checked in indexed web results. Direct download failed (DNS failure). No binary hash available.
+SHA-256 of cached text (all bytes after separator line): f7f2f3192473cb74d107a039997219d0b2b7b436ae7c17a6215684ab5c466bd5
 ================================================================================
 
 Paragraphs c–d credit city occupational payments against the 1% county levy. A municipal rate of at least 1% satisfies it in full.
