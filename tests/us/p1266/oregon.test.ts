@@ -241,3 +241,33 @@ test("a saved answer can still override later custody information without losing
   fields[0]?.set?.("");
   assert.equal((await page(s)).result.netTax, -8478.34);
 });
+
+test("membership follows the engine through changes to residence, credits and care", async () => {
+  const s = family();
+  const unit = s.filingUnit;
+  const child = unit.dependents[1];
+  const questions = async () => (await page(s)).fields.filter(f => f.choices).map(f => f.id);
+  child.monthsInHome = 6;
+  assert.deepEqual(await questions(), [id(2)]);
+  assert.ok(unit.dependentCare);
+  const row = { personId: child.id, netExpenses: 0, ageAtCare: 14, residenceTestMet: false };
+  unit.dependentCare.persons.push(row);
+  assert.deepEqual(await questions(), []);
+  row.residenceTestMet = true;
+  assert.deepEqual(await questions(), [id(2)]);
+  unit.maForm1 = { people: { [child.id]: { dependency: "released-to-other-parent" } } };
+  assert.deepEqual(await questions(), []);
+  delete unit.maForm1;
+  await answer(s, 2, false);
+  child.childTaxCreditQualifyingChild = true;
+  assert.deepEqual(await questions(), []);
+  child.childTaxCreditQualifyingChild = false;
+  unit.dependentCare.persons[0].netExpenses = 0;
+  assert.deepEqual((await page(s)).fields, []);
+  unit.dependentCare.persons[0].netExpenses = 1000;
+  const { fields } = await page(s);
+  assert.deepEqual(
+    fields.map(f => [f.id, f.entry]),
+    [[id(2), "false"]],
+  );
+});

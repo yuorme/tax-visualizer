@@ -141,6 +141,7 @@ export interface TopicField {
   clearGroup?: readonly string[];
   clearLabel?: string;
   hideClear?: boolean;
+  resetOnly?: boolean;
   set?: (text: string) => void;
 }
 
@@ -430,7 +431,7 @@ export function pitCgPerson(id: string, unit: UsScenario["filingUnit"]) {
 
 /** The same person's field after the roster changes. Undefined once that person has left. */
 export function pitCgFieldId(id: string, from: UsScenario["filingUnit"], to: UsScenario["filingUnit"]) {
-  const [, kind, n, row] = /^(nm(?:Days|Fee|Age)-)(\d+)(.*)$/.exec(id) ?? [];
+  const [, kind, n, row] = /^(orWfhdcHouseholdMember-|nm(?:Days|Fee|Age)-)(\d+)(.*)$/.exec(id) ?? [];
   if (!kind) return id;
   const person = pitCgRecipients(from).find(p => p.n === Number(n));
   const now = person && pitCgRecipients(to).find(p => p.id === person.id);
@@ -526,6 +527,45 @@ function showsComparisonBill(s: UsScenario, view: TopicView, state: UsScenario["
   return s.tenure === "owner" && s.home !== state && showsState(s.home, view, state);
 }
 
+export type OregonMembership = ReadonlyMap<string, "ask" | "saved">;
+
+const oregonResult = (e: TopicEstimate) => e.states.find(r => r.jurisdiction === "US-OR");
+const membershipGap = (r: ReturnType<typeof oregonResult>) =>
+  r?.status === "blank" && r.questions.some(q => q.path === "orWfhdcHouseholdMember");
+
+/** The state reports one path for the whole family. Leave just one membership unknown per check.
+ * The temporary answers only isolate the question. Never publish or save a check's result. */
+export async function oregonCareQuestions(
+  s: UsScenario,
+  destination: UsScenario["home"] | undefined,
+  estimate: TopicEstimate,
+  check: (scenario: UsScenario) => Promise<TopicEstimate | undefined>,
+) {
+  const found = new Map<string, "ask" | "saved">();
+  if (s.home !== "US-OR" && destination !== "US-OR") return found;
+  const original = oregonResult(estimate);
+  const missing = membershipGap(original);
+  const unit = s.filingUnit;
+  for (const child of unit.dependents) {
+    if (!missing && child.orWfhdcHouseholdMember === undefined) continue;
+    const dependents = unit.dependents.map(d => {
+      if (d.id === child.id) {
+        const copy = { ...d };
+        delete copy.orWfhdcHouseholdMember;
+        return copy;
+      }
+      return missing && d.orWfhdcHouseholdMember === undefined ? { ...d, orWfhdcHouseholdMember: true } : d;
+    });
+    const reply = await check({ ...s, filingUnit: { ...unit, dependents } });
+    if (!reply) return;
+    const without = oregonResult(reply);
+    if (membershipGap(without)) found.set(child.id, "ask");
+    // An explicit override in an older link can still change an otherwise settled total.
+    else if (!missing && original?.netTax !== without?.netTax) found.set(child.id, "saved");
+  }
+  return found;
+}
+
 export function fieldsFor(
   topic: Topic,
   s: UsScenario,
@@ -535,6 +575,7 @@ export function fieldsFor(
   okRelief = estimate?.okRelief,
   meCare = estimate?.meCare,
   nhDp8 = estimate?.nhDp8,
+  membership?: OregonMembership,
 ) {
   const fields: TopicField[] = [];
   const q = estimate?.quantities;
@@ -688,6 +729,34 @@ export function fieldsFor(
   const adults = s.filingUnit.adults;
   if (topic === "Dependent care") {
     const unit = s.filingUnit;
+    if (membership && (s.home === "US-OR" || view.destination === "US-OR")) {
+      for (const [i, child] of unit.dependents.entries()) {
+        const mode = membership.get(child.id);
+        if (!mode) continue;
+        const entry = child.orWfhdcHouseholdMember?.toString();
+        const saved = mode === "saved";
+        fields.push({
+          id: `orWfhdcHouseholdMember-${i + 1}`,
+          label: saved
+            ? `Dependent ${i + 1} · Oregon care credit household member (saved answer)`
+            : `Dependent ${i + 1} · Does this child count in your household for Oregon’s care credit?`,
+          entered: entry !== undefined,
+          entry: entry ?? "",
+          effective: saved ? (child.orWfhdcHouseholdMember ? "Yes" : "No") : "",
+          choices: saved
+            ? undefined
+            : [
+                ["true", "Yes"],
+                ["false", "No"],
+              ],
+          resetOnly: saved,
+          hint: saved
+            ? "Your saved answer still changes Oregon’s care credit. Reset it to use the household details you entered."
+            : "Usually count a child who lived with you for more than half the year and whom you can claim as a dependent. If both parents live together, only the parent claiming the child counts them. If divorced, legally separated or permanently living apart, count a child in your primary custody even if you let the other parent claim them. Choose No if the other parent had primary custody and let you claim them. Usually the child spent more nights with the custodial parent. Equal nights go to the parent with higher adjusted gross income.",
+          set: raw => setOptional(child, "orWfhdcHouseholdMember", raw === "" ? undefined : raw === "true"),
+        });
+      }
+    }
     if (meCare && (s.home === "US-ME" || view.destination === "US-ME")) {
       const { total, possibleQuality } = meCare;
       const statement = unit.meCareProviderExpenses;
@@ -3862,9 +3931,10 @@ export function applyTopicPending(
   limits?: FederalTopicLimits,
   meCare?: TopicEstimate["meCare"],
   nhDp8?: TopicEstimate["nhDp8"],
+  membership?: OregonMembership,
 ) {
   if (s.homeOverrides && !pending.has("annualPropertyBill")) convertedBill.delete(s.homeOverrides);
-  const questions = () => fieldsFor(topic, s, view, undefined, defaultTenure, undefined, meCare, nhDp8);
+  const questions = () => fieldsFor(topic, s, view, undefined, defaultTenure, undefined, meCare, nhDp8, membership);
   const fields = questions();
   // Finish the bill before applying fresh adjustments in the same edit, regardless of their display order.
   if (topic === "Home" && pending.size > 1) {

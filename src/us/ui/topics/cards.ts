@@ -278,6 +278,7 @@ export const billElsewhere = (id: string) => /^([a-z]{2})ComparisonPropertyBill$
 /** The card, and whether the question is an ordinary one. Everything else is folded away. */
 export function placeOf(topic: Topic, id: string, renter: boolean): { card: Card; order: number } {
   const base = baseOf(id);
+  if (base === "orWfhdcHouseholdMember") return { card: "children", order: 0 };
   if (billElsewhere(id)) return { card: "home", order: Object.keys(ordinary).indexOf("annualPropertyBill") + 0.5 };
   const order = Object.keys(ordinary).indexOf(base);
   // An owner is only asked for the rent of the land under a mobile home.
@@ -479,6 +480,7 @@ export function assumedAnswer(
 
 /** What a state still needs, for the ones that visitors meet most. */
 const needs: Record<string, string> = {
+  orWfhdcHouseholdMember: "to know which children count in your household for the care credit",
   annualPropertyBill: "your property tax bill there, after any discount for homeowners or seniors",
   iaRentReceipts: "details of an earlier rent refund, which this page can’t ask about yet",
   utRenterRefund: "details of an earlier renter refund, which this page can’t ask about yet",
