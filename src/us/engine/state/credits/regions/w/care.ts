@@ -66,18 +66,30 @@ function california(env: CreditEnvironment, params: Fields) {
 
 type CarePerson = NonNullable<FilingUnit["dependentCare"]>["persons"][number];
 
-// A birthday on January 1 is the exception to December age minus one. Age at service can narrow the range.
-function januaryAges(unit: FilingUnit, person: CarePerson) {
-  const member = [...unit.adults, ...unit.dependents].find(member => member.id === person.personId);
-  const lower = Math.max(0, (member?.age ?? person.ageAtCare) - 1);
+// A birthday between service and December fixes January age at the service age.
+// For Someone else, use a compatible year-end entry before assuming a birthday.
+export function oregonJanuaryRange(unit: FilingUnit, person: CarePerson) {
+  const id = person.personId;
+  const adult = unit.adults.find(a => a.id === id);
+  const member = adult ?? unit.dependents.find(d => d.id === id);
   const upper = person.ageAtCare;
-  const adult = unit.adults.find(a => a.id === person.personId);
+  let lower = Math.max(0, (member?.age ?? upper) - 1);
+  if (!member && person.orAgeOnJanuary1 === undefined) {
+    const december =
+      unit.nmPitRc?.custodialYearEndAges?.[id] ?? person.nyAgeAtYearEnd ?? unit.maForm1?.people?.[id]?.ageAtYearEnd;
+    if (december === upper + 1) lower = upper;
+  }
   const knownAge =
-    adult?.januaryFirstBirthday === undefined
+    member?.januaryFirstBirthday === undefined
       ? undefined
-      : Math.max(0, adult.age - (adult.januaryFirstBirthday ? 0 : 1));
+      : Math.max(0, member.age - Number(!member.januaryFirstBirthday));
+  return { lower, upper, knownAge, adult };
+}
+
+function januaryAges(unit: FilingUnit, person: CarePerson) {
+  const { lower, upper, knownAge, adult } = oregonJanuaryRange(unit, person);
   const age = person.orAgeOnJanuary1 ?? knownAge;
-  if (age !== undefined && (age < lower || age > upper || (knownAge !== undefined && knownAge !== age)))
+  if (age !== undefined && (age < lower || age > upper || (adult && knownAge !== undefined && knownAge !== age)))
     careGap("orAgeOnJanuary1", "January age must agree with age at service and year end.");
   return [age ?? lower, age ?? upper];
 }
