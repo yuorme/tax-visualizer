@@ -1,7 +1,7 @@
 # Milestone 12 retro, part 10 · December 27, 2026
 
 **Eleven counted merges.** The last launch fixes are live and every test audit is done. Three PRs took
-15 of the 31 review rounds. Two of them guessed a fact that the page doesn't know.
+14 of the 30 review rounds. Two of them guessed a fact that the page doesn't know.
 
 Session end triggered this retro. It covers merges after [part 9](milestone-12-part-9.md) up to #1265 at
 23:39 UTC on December 27. Markdown-only #1256 is excluded.
@@ -14,17 +14,20 @@ job logs for coding, fixes and reviews.
 
 | Issue / PR | Class | Rounds and outcome | Known tokens | What changed during review |
 | --- | --- | --- | ---: | --- |
-| #1258 / #1260 | Normal | 6 · RC ×6, OK | 2,747,396 | Counted every qualifying child. An assumed Oregon custody release failed three times and was removed. |
-| #1259 / #1261 | Normal | 5 · RC ×5, OK | 2,940,004 | Made a blank equal the displayed bill. The New Jersey taxable share failed three times and was removed. |
-| #1219 / #1264 | Normal | 4 · RC ×3, OK M | 2,514,214 | Named facts without a control, then paid leave, heating and per-child answers. |
-| #1184 / #1265 | Normal | 4 · RC ×3, OK M | 1,607,574 | Limited the county grant to federal eligibility, named it beside the total, restored an evidence digest. |
-| #1062, #1063, #1066 / #1263 | Normal | 2 · RC, OK | 436,355 | Corrected Manitoba's cutoff for fractional cents. Kept Nunavut's paid $300 on the owner's ruling. |
-| #946 / #1262 | Normal | 2 · RC, OK | 399,409 | Restored two browser waits that had become weaker. |
-| #946 / #1267 | Normal | 3 · RC ×2, OK M | 529,137 | Gave every case its own data after changes leaked between cases in Hawaii, then Kansas. |
-| #946 / #1269 | Normal | 2 · RC, OK M | 353,097 | The same leak in nine files. |
+| #1258 / #1260 | Normal | 5 · RC ×5, OK | 2,747,396 | Removed the inferred Oregon custody release. |
+| #1259 / #1261 | Normal | 5 · RC ×5, OK | 2,940,004 | Dropped the New Jersey taxable share estimate. |
+| #1219 / #1264 | Normal | 4 · RC ×3, OK M | 2,514,214 | Named assumptions without a control. |
+| #1184 / #1265 | Normal | 4 · RC ×3, OK M | 1,607,574 | Limited the county grant to federal eligibility. |
+| #1062, #1063, #1066 / #1263 | Normal | 2 · RC, OK | 436,355 | Fixed Manitoba's fractional-cent cutoff. |
+| #946 / #1262 | Normal | 2 · RC, OK M | 399,409 | Restored two browser waits. |
+| #946 / #1267 | Normal | 3 · RC, RC M, OK M | 529,137 | Isolated Hawaii and Kansas test data. |
+| #946 / #1269 | Normal | 2 · RC, OK M | 353,097 | Fixed the same leak in nine files. |
 | #946 / #1270 | Normal | 1 · OK | 261,609 | None. Skipped 150,280 exact repeats with the owner's approval. |
 | #946 / #1271 | Normal | 1 · OK | 241,836 | None. |
 | #946 / #1272 | Simple, M | 1 · OK | 103,484 | None. |
+
+Medium effort also applied to coding and fixes on #1263, both fixes on #1267 and the final fixes on #1264
+and #1265.
 
 The 72 jobs used 12,134,115 known tokens. The four test audits used 715,243 more.
 
@@ -52,8 +55,9 @@ F means `e2e-features-`. Times use the final green head, first job start through
 | Longest job per run | 12m32s | 10m45s | −1m47s |
 | From scope finishing to the last parallel job starting | 9m33s | 2m47s | −6m46s |
 
-Runner time fell from 168 minutes on #1260 to 111 on #1261. Then #1264's new completeness tests added one
-Node job of 14 to 17 minutes (#1278). No review compared it with the ten-minute cap.
+F4 was the slowest recurring job by median at 9m33s across all 11 runs. Retired F7 took 13m03s in its only run.
+Runner time fell from 168.07 minutes on #1260 to 111.62 on #1261. On #1264, no review flagged the 16m35s
+Node job that ran the new completeness tests (#1278).
 
 ## Test audits
 
@@ -65,13 +69,14 @@ version, before each case got its own copy. The only checks removed were exact r
 
 - A family with children aged 4 and 9 and $10,000 of care for one of them now sees $26,239 in California, down $1,050.
   Checked on the live page.
-- A senior's blank property tax bill gives the same total as typing the amount shown, within $0.50.
-- Every total lists the answers it assumed. The longest tested list has 60 entries.
+- In #1261's sample, typing the displayed property bill changed totals by at most $0.50. In #1277, the same
+  edit moved tax by $5.59 for a North Carolina homeowner aged 39.
+- In #1264's sample, each total listed its assumed answers. The longest list had 60 entries.
 
 ## What we learned
 
-- An inferred fact that fails once fails again. Oregon and New Jersey each cost three more rounds of fixes before
-  the estimate was taken out. The replacement, the usual answer with a note, passed at once.
+- Both PRs dropped a faulty inference. New Jersey disclosed a $0 taxable share (#1273). For the affected
+  Oregon households, the page showed no total and had no question to resolve it (#1266).
 - Sweeps test cases, not the property. 32,657 matching home values missed two New Jersey mismatches.
 - A completeness proof that edits only the boxes on the page can't find a fact without a box. #1264's first
   round missed facts worth $133 to $1,536.
@@ -88,15 +93,14 @@ version, before each case got its own copy. The only checks removed were exact r
 
 ## Proposed process changes
 
-1. **Resolve assumed answers once, and drop a guess that fails.** #1260 and #1261 took 11 rounds and 5.7 million
-   tokens. Write each assumed answer into the household as if typed, before any calculation. After the first
-   ordinary household that an inferred fact gets wrong, use the disclosed usual answer. In the
-   [coder guide](../agents/coder.md). Count rounds spent on inferred facts at the next retro.
-2. **No exact repeats, no shared test data.** The owner calls repeats "the exact type of issue we should avoid".
-   Leaks between cases caused all three RC rounds on #1267 and #1269. In the [coder guide](../agents/coder.md).
-   Count repeats and leaks found in review.
-3. **Reviewers report the slowest CI job.** #1264 merged with a 16m35s job after four reviews. In the
-   [reviewer guide](../agents/reviewer.md). Count merges with an unreported job above the cap.
+1. **Resolve US assumptions once.** #1260 and #1261 took 10 rounds and 5.7 million tokens. The
+   [coder guide](../agents/coder.md) keeps raw entries separate and drops an inference after one ordinary
+   counterexample. Count rounds spent on inferred facts at the next retro.
+2. **Avoid accidental repeats and isolate mutable data.** #1270 removed 150,280 repeats. Leaks caused all
+   three RC rounds on #1267 and #1269. Track both in review under the [coder guide](../agents/coder.md).
+3. **Report the slowest CI job.** Four reviews missed #1264's 16m35s job. The
+   [reviewer guide](../agents/reviewer.md) requires comparable runs before blaming a PR's tests.
+   Count merges with unreported jobs over eight minutes.
 
 ## Open at the end
 
