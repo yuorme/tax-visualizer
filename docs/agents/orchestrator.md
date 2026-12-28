@@ -87,17 +87,17 @@ Keep tool output out of context to limit cost.
   Keep the PR's validation path. Defer or drop unrelated Markdown nits. In the first fix brief require a separate
   merge of `origin/<base>` first if behind. In round two check conflict resolutions and intervening base changes to
   relied-on files, inputs or outputs, then diff from that merge or, without one, the last reviewed head.
-- For [US-only PRs](us-engine.md#us-only-prs), check reachable inputs, missing facts and combined annual error
-  before closing or downgrading findings. File minor errors above $2 by PR in "19 · Minor Errors (backlog)"
-  with `backlog`.
+- For [US-only PRs](us-engine.md#us-only-prs), check reachable inputs, missing facts and combined annual error before
+  closing or downgrading findings. File minor errors above $2 by PR in "19 · Minor Errors (backlog)" with `backlog`.
 - Stop fixing if a fix adds a blocking wrong result absent on `main` or a second fix fails on the same field.
   Rebuild the sound part as a smaller PR on `main` or get a [written design](../retros/milestone-12-part-5.md) first.
+  When a show-or-hide rule on the page fails two reviews, the next version shows the item whenever entered facts don't
+  rule it out ([M12](../retros/milestone-12-part-11.md)).
 - Decide approval under the [final fix rule](merge.md#merge-queue). Tax logic changes always need fresh review.
 - Batch approved research PRs that conflict only in `sources/INDEX.md`. Once the batch includes each reviewed head
   with its own files unchanged and every added index row, follow the [merge procedure](merge.md#merge-queue).
 
-Follow the [worktree lifecycle and startup checks](dispatch.md#worktree-lifecycle). Report each issue's outcome,
-PR, blockers and user actions briefly. Use I#N and PR#N in reports and plain #N on GitHub for links.
+Report each issue's outcome, PR, blockers and user actions briefly. Use I#N and PR#N in reports and plain #N on GitHub.
 
 ## Running agents
 
