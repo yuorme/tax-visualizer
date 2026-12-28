@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { MAX_SCENARIO_HASH_LENGTH } from "../../../src/ui/country/fragment.ts";
 import {
   defaultUsScenario,
   readUsDraft,
@@ -14,7 +15,7 @@ import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
 import { profileScenario } from "../../../src/us/publication/check.ts";
 import { loadProfiles } from "../../../src/us/publication/load.ts";
-import { fieldsFor } from "../../../src/us/ui/topics/fields.ts";
+import { applyTopicPending, fieldsFor } from "../../../src/us/ui/topics/fields.ts";
 import { viewSchema } from "../../../src/us/ui/topics/view.ts";
 import { child } from "../p5/helpers.ts";
 import { input as midwestInput } from "../p6c-mw/helpers.ts";
@@ -63,7 +64,7 @@ for (const [state, bill, share, region] of [
   ["US-ME", "meComparisonPropertyBill", "meEligiblePropertyTax", "northeast"],
   ["US-IL", "ilComparisonPropertyBill", "ilEligiblePropertyTax", "midwest"],
 ] as const) {
-  test(`${state} keeps new facts in the engine and rejects them at page load (#1113)`, () => {
+  test(`${state} restores qualifying payments only with their own bill (#1113)`, () => {
     const s = changeHome(defaultUsScenario(), "US-NV");
     s.homeOverrides = { home: s.home, year: s.year, annualPropertyBill: 3300 };
     s.filingUnit[share] = 2300;
@@ -81,27 +82,36 @@ for (const [state, bill, share, region] of [
     const orphan = changeHome(defaultUsScenario(), state);
     orphan.filingUnit[share] = 0;
     const billOnly = { ...changeHome(defaultUsScenario(), "US-NV"), [bill]: 0 };
-    for (const input of [home, s, orphan, billOnly]) {
-      assert.throws(() => restoreUsScenario(input));
+    const bothZero = { ...billOnly, filingUnit: { ...billOnly.filingUnit, [share]: 0 } };
+    for (const input of [home, s, orphan, billOnly, bothZero]) {
+      const saved = input === orphan ? changeHome(defaultUsScenario(), state) : input;
+      assert.deepEqual(restoreUsScenario(input), saved);
       const hash = usScenarioHash(input);
-      assert.equal(readUsDraft(new URLSearchParams(hash.slice(1))), null);
-      // Like any unknown key on main, route to clean defaults, never a device draft.
+      assert.deepEqual(readUsDraft(new URLSearchParams(hash.slice(1))), saved);
       assert.deepEqual(
-        readCountryScenario(
-          hash,
-          fragment => {
-            assert.equal(fragment, "#s=1");
-            return {};
-          },
-          readUsDraft,
-        ),
+        readCountryScenario(hash, () => null, readUsDraft),
+        { country: "US", state: saved },
+      );
+    }
+    for (const bad of [
+      { ...s, [bill]: -1 },
+      { ...s, [bill]: "0" },
+      { ...s, filingUnit: { ...s.filingUnit, [share]: -1 } },
+      { ...home, [bill]: 1 },
+    ]) {
+      assert.throws(() => restoreUsScenario(bad));
+      const hash = usScenarioHash(bad);
+      assert.equal(readUsDraft(new URLSearchParams(hash.slice(1))), null);
+      assert.deepEqual(
+        readCountryScenario(hash, () => ({}), readUsDraft),
         { country: "CA", state: {} },
       );
     }
     for (const scenario of [home, s]) {
       for (const view of [{ region }, { destination: state }]) {
         const ids = fieldsFor("Home", scenario, viewSchema.parse(view)).map(field => field.id);
-        assert.ok(!ids.includes(share) && !ids.includes(bill));
+        assert.ok(ids.includes(share));
+        assert.equal(ids.includes(bill), scenario === s);
       }
     }
     assert.throws(() => parseScenario({ ...s, [bill]: -1 }));
@@ -110,6 +120,19 @@ for (const [state, bill, share, region] of [
     assert.throws(() => parseScenario({ ...s, filingUnit: { ...s.filingUnit, [share]: -1 } }));
   });
 }
+
+test("the link size limit still includes both payments", () => {
+  const s = defaultUsScenario();
+  s.meComparisonPropertyBill = 3300.25;
+  s.ilComparisonPropertyBill = 1200.75;
+  s.filingUnit.meEligiblePropertyTax = 2300;
+  s.filingUnit.ilEligiblePropertyTax = 0;
+  const adult = s.filingUnit.adults[0];
+  adult.id += "x".repeat(MAX_SCENARIO_HASH_LENGTH - usScenarioHash(s).length);
+  assert.deepEqual(restoreUsScenario(s), s);
+  adult.id += "x";
+  assert.throws(() => restoreUsScenario(s), RangeError);
+});
 
 test("only a personal Maine comparison bill replaces the launch veteran default", () => {
   const s = changeHome(defaultUsScenario(), "US-NV");
@@ -534,11 +557,33 @@ for (const c of cases) {
       const params = new URLSearchParams(usScenarioHash(s).slice(1));
       const draft = JSON.parse(params.get("draft") ?? "null");
       assert.deepEqual(parseScenario({ ...draft, country: s.country, year: s.year }), s);
-      assert.deepEqual(readUsDraft(params), home === c.state && c.qualifying === null ? s : null);
+      assert.deepEqual(readUsDraft(params), s);
+
+      // Reproduce the same return with the two payment boxes on Home.
+      const entered = structuredClone(s);
+      delete entered.homeOverrides;
+      delete entered.meComparisonPropertyBill;
+      delete entered.ilComparisonPropertyBill;
+      delete entered.filingUnit[key];
+      const bill =
+        home === c.state ? "annualPropertyBill" : me ? "meComparisonPropertyBill" : "ilComparisonPropertyBill";
+      const view = viewSchema.parse({ destination: home === c.state ? undefined : c.state });
+      applyTopicPending(
+        "Home",
+        entered,
+        view,
+        new Map([
+          [bill, String(c.bill)],
+          [key, c.qualifying?.toString() ?? ""],
+        ]),
+      );
+      assert.deepEqual(entered, s);
 
       const jurisdictions = data.jurisdictions.filter(j => j.jurisdiction === home || j.jurisdiction === c.state);
       const row = calculateHousehold(s, { ...data, jurisdictions }).results.find(r => r.jurisdiction === c.state);
       assert.ok(row);
+      assert.equal(row.tax.lines.find(l => l.id === "property")?.amount, c.bill);
+      if (c.id.includes("itemized")) assert.equal(complete(row.incomeTax).federal.allowedSalt, me ? 17672 : 19705);
       const tax = complete(row.incomeTax).stateTaxes[0];
       assert.equal(tax.taxBeforeCredits, c.stateTax);
       assert.equal(tax.returnLines[line], c.credit);

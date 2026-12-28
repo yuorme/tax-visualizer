@@ -6,7 +6,7 @@ import { loadYear } from "../../../src/us/data/load.ts";
 import { clearedAnswers, undoableChange } from "../../../src/us/ui/cleared.ts";
 import { rememberClaimant, removePeople } from "../../../src/us/ui/people.ts";
 import { topicEstimate } from "../../../src/us/ui/topics/estimate.ts";
-import { applyTopicPending } from "../../../src/us/ui/topics/fields.ts";
+import { applyTopicPending, fieldsFor } from "../../../src/us/ui/topics/fields.ts";
 import { viewSchema } from "../../../src/us/ui/topics/view.ts";
 
 const data = loadYear(2026);
@@ -30,7 +30,7 @@ function total(s: UsScenario, state = s.home) {
   return Number(chart[0].total?.toFixed(2));
 }
 
-// Signed annual totals and credit arithmetic in docs/verification/2026/us/p1201.md.
+// Signed annual totals and credit arithmetic in docs/verification/2026/us/p1201.md and p1113.md.
 for (const [state, wages, bill, details, personal, start, wrong, right, fallback] of [
   [
     "US-MA",
@@ -54,6 +54,8 @@ for (const [state, wages, bill, details, personal, start, wrong, right, fallback
     485,
     3055.8,
   ],
+  ["US-ME", 40000, 4600, { meEligiblePropertyTax: 2300 }, { meDisabledVeteran: false }, 8500, 9800, 8500, 7500],
+  ["US-IL", 40000, 5000, { ilEligiblePropertyTax: 1000 }, {}, 9753, 11453, 11253, 9353],
   ["US-ME", 40000, 1600, { meDeferredTax: 2000 }, { meDisabledVeteran: false }, 7200, 5500, 7500, 7500],
   [
     "US-PA",
@@ -177,7 +179,7 @@ test("MI rental history offers Undo only when it drops a previous payment", () =
   }
 });
 
-test("hidden MA share, a different state's bill, and a new adjustment entered before its bill", () => {
+test("saved MA share after an age change, a different state's bill, and a new adjustment entered before its bill", () => {
   const s = owner("US-NV");
   const destination = "US-MA";
   s.maComparisonPropertyBill = 3300;
@@ -185,7 +187,12 @@ test("hidden MA share, a different state's bill, and a new adjustment entered be
   Object.assign(s.filingUnit, { maAdditionalIncome: 10700, maEligiblePropertyTax: 0, riEligibleTax: 750 });
   assert.equal(total(s, destination), 3300);
   s.filingUnit.adults[0].age = 35;
+  const amount = () =>
+    fieldsFor("Home", s, viewSchema.parse({ destination })).find(f => f.id === "maEligiblePropertyTax");
+  assert.equal(amount()?.entry, "0");
+  assert.ok(amount()?.set);
   edit(s, "maComparisonPropertyBill", "4000", destination);
+  assert.equal(amount(), undefined);
   s.filingUnit.adults[0].age = 70;
   assert.equal(total(s, destination), 1110);
   assert.equal(s.filingUnit.riEligibleTax, 750);

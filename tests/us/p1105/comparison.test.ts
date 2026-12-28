@@ -385,19 +385,22 @@ test("West chart offers California renter eligibility and both Idaho railroad am
 
 test("return-credit states complete every regional case with a personal bill for each owner", () => {
   let count = 0;
-  for (const code of ["MA", "RI"] as const) {
+  for (const code of ["MA", "RI", "ME", "IL"] as const) {
     const state = `US-${code}` as const;
-    const view = viewSchema.parse({ region: "northeast" });
     for (const profile of profiles)
       for (const tenure of profile.tenures) {
+        // Maine's Star 5 question requires a selected destination.
+        const destination = code === "ME" && profile.filingUnit.dependentCare ? state : undefined;
+        const view = viewSchema.parse({ region: code === "IL" ? "midwest" : "northeast", destination });
         const s = household(profile, tenure, "US-NV");
         const key = `${code.toLowerCase()}ComparisonPropertyBill`;
         const answers = { ...answersFor(s, state), [key]: "1600" };
-        const estimate = () => topicEstimate({ scenario: s, chartMembers: [state] }, data);
+        const estimate = () => topicEstimate({ scenario: s, destination, chartMembers: [state] }, data);
         answer(s, view, answers, estimate());
         if (tenure === "owner") {
           const fields = fieldsFor("Home", s, view);
           assert.ok(fields.find(f => f.id === key)?.entered, key);
+          if (code === "ME") assert.equal(s.filingUnit.meDisabledVeteran, false);
           if (code === "RI") assert.equal(s.filingUnit.riPropertyClaim, "eligible");
           if (code === "MA" && seniors.includes(profile.id)) assert.equal(s.filingUnit.maWaterSewer, 0);
         }
@@ -405,7 +408,7 @@ test("return-credit states complete every regional case with a personal bill for
         count++;
       }
   }
-  assert.equal(count, 60);
+  assert.equal(count, 120);
 });
 
 const withheld = [
@@ -453,9 +456,7 @@ const publishedKnownGaps = [
       "US-CO",
       "US-CT",
       "US-HI",
-      "US-IL",
       "US-LA",
-      "US-ME",
       "US-MI",
       "US-MN",
       "US-MO",

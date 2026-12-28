@@ -7,6 +7,7 @@ import {
   nmCounties,
   outsideWorkingAgeCoverage,
   propertyBill,
+  qualifyingPayments,
   retainKansasReceipt,
   savedComparisonBills,
   type UsScenario,
@@ -18,8 +19,10 @@ import { assumedSeniorResidence, ownerDescription, seniorResidenceExample } from
 import { resolveNhHomesteadRelief, usesNortheastLaunchClaims } from "../../engine/defaults/resolve.ts";
 import { section24Dependent } from "../../engine/state/credits/shared.ts";
 import { decimalSum } from "../../engine/wage-arithmetic.ts";
+import { paymentBill } from "./cards.ts";
 import type { FederalTopicLimits, TopicEstimate } from "./estimate.ts";
 import { evidenceText } from "./evidence.ts";
+import { qualifyingPayment } from "./qualifying-payment.ts";
 import type { Topic, TopicView } from "./view.ts";
 
 // A relief switch and its corresponding bill can arrive in two successive edits. Keep the one
@@ -557,7 +560,10 @@ export function fieldsFor(
           field.hint = `${answer.note} ${field.hint}`;
         continue;
       }
-      field.effective = `${answer.effective} assumed`;
+      if (typeof answer.blank?.value === "number" && qualifyingPayments.some(p => p.key === field.id)) {
+        field.effective = answer.blank.value.toLocaleString("en-US");
+        field.resolved = String(answer.blank.value);
+      } else field.effective = `${answer.effective} assumed`;
       field.hint = [answer.note, field.hint].filter(Boolean).join(" ");
     }
     return fields;
@@ -1494,6 +1500,24 @@ export function fieldsFor(
       s.home === "US-MT"
         ? ` When the possible yearly totals are within $${materiality.annualTaxUsd}, assume zero refundable credit receipts on Schedule 2EC.`
         : "";
+    function askPayment(state: UsScenario["home"]) {
+      const payment = qualifyingPayment(state);
+      if (!payment) return;
+      const { key, label, hint } = payment;
+      numeric(
+        key,
+        label,
+        "money",
+        s.filingUnit[key],
+        undefined,
+        value => {
+          if (value !== undefined && propertyBill(s, state) === undefined)
+            throw new FieldError(key, "Enter the property tax bill for this state or clear the qualifying amount.");
+          setOptional(s.filingUnit, key, value);
+        },
+        hint,
+      );
+    }
     for (const bill of comparisonBills) {
       const { state, key: id, hint } = bill;
       if (!showsComparisonBill(s, view, state)) continue;
@@ -1510,6 +1534,7 @@ export function fieldsFor(
           setComparisonBill(s, bill, v ? parseCents(v, label, id) : undefined);
         },
       });
+      askPayment(state);
     }
     if (showsState(s.home, view, "US-PA")) {
       const raw = s.pa1000 ?? (s.home === "US-PA" ? s.homeOverrides?.pa1000 : undefined);
@@ -1855,6 +1880,7 @@ export function fieldsFor(
           workingAgeHint +
           mtReceiptHint,
       );
+      askPayment(s.home);
       if (s.home === "US-MI")
         numeric(
           "miHomesteadTaxableValueExcludingFarmland",
@@ -2341,7 +2367,7 @@ export function fieldsFor(
           : "Enter only your household’s share after public assistance. Exclude furnishings and utilities. Blank with an eligible claim confirms the full entered payment.",
       );
     }
-    if (includes("US-ME")) {
+    if (showsState(s.home, view, "US-ME")) {
       if (s.tenure === "owner")
         numeric(
           "meDeferredTax",
@@ -2362,7 +2388,20 @@ export function fieldsFor(
         "Either spouse must have a 100% permanent and total VA disability rating. This can double the fairness credit up to property tax or qualifying rent equivalent.",
       );
     }
-    if (showsState(s.home, view, "US-MA") && adults.some(a => outsideWorkingAgeCoverage({ age: a.age }))) {
+    const massachusetts = showsState(s.home, view, "US-MA");
+    const senior = adults.some(a => outsideWorkingAgeCoverage({ age: a.age }));
+    // A saved amount can still be reset after an age change hides the rest of Schedule CB.
+    if (massachusetts && s.tenure === "owner" && (senior || unit.maEligiblePropertyTax !== undefined))
+      numeric(
+        "maEligiblePropertyTax",
+        "Massachusetts Schedule CB eligible tax (USD)",
+        "money",
+        unit.maEligiblePropertyTax,
+        undefined,
+        v => setOptional(unit, "maEligiblePropertyTax", v),
+        "Enter line 12 after the one-acre, mixed-use, occupancy and other adjustments. Blank uses the full net bill for a single-family primary home on up to one acre.",
+      );
+    if (massachusetts && senior) {
       numeric(
         "maAdditionalIncome",
         "Other Massachusetts Schedule CB income (USD)",
@@ -2373,15 +2412,6 @@ export function fieldsFor(
         "Include untaxed pension receipts beyond entered pensions and other Schedule CB income, including cash assistance. Enter zero if none.",
       );
       if (s.tenure === "owner") {
-        numeric(
-          "maEligiblePropertyTax",
-          "Massachusetts Schedule CB eligible tax (USD)",
-          "money",
-          unit.maEligiblePropertyTax,
-          undefined,
-          v => setOptional(unit, "maEligiblePropertyTax", v),
-          "Enter line 12 after the one-acre, mixed-use, occupancy and other adjustments. Blank uses the full net bill for a single-family primary home on up to one acre.",
-        );
         numeric(
           "maAssessedValue",
           "Massachusetts qualifying assessed value (USD)",
@@ -3888,9 +3918,17 @@ export function applyTopicPending(
 ) {
   if (s.homeOverrides && !pending.has("annualPropertyBill")) convertedBill.delete(s.homeOverrides);
   const questions = () => fieldsFor(topic, s, view, undefined, defaultTenure, undefined, meCare, nhDp8, membership);
-  const fields = questions();
+  let fields = questions();
   // Finish the bill before applying fresh adjustments in the same edit, regardless of their display order.
   if (topic === "Home" && pending.size > 1) {
+    // Removing an existing bill also discards earlier unfinished text for that bill, even if invalid.
+    const ids = [...pending.keys()];
+    for (const { state, key } of qualifyingPayments) {
+      if (!pending.has(key) || propertyBill(s, state) === undefined) continue;
+      const bill = paymentBill(key, s.home);
+      if (bill && pending.get(bill) === "" && ids.indexOf(bill) > ids.indexOf(key))
+        fields = fields.filter(f => f.id !== key);
+    }
     const order = ({ id }: TopicField) => {
       if (id === "tenure") return 0;
       // A Kansas net/gross correction may include both the presentation and the corresponding bill.
