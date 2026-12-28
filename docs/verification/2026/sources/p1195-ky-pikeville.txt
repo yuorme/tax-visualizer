@@ -1,0 +1,9 @@
+Title: Pikeville, Kentucky occupational tax
+URL: https://pikevilleky.gov/business/
+Fetched: 2026-12-27
+Manual reading of the public document, ordinary employee wages.
+================================================================================
+
+Business page directs every employer to withhold on gross earnings quarterly. The FTE business charge is separate.
+Rate: 2%. Period: current.
+No annual wage or fee ceiling or minimum wage exclusion shown.

@@ -512,6 +512,39 @@ localIncome:
         - p4-sc-ky-nfc-cities
         - p4-sc-ky-campbell
         - p4-sc-ky-kenton
+        - p1195-ky-marshall-county
+        - p1195-ky-shepherdsville
+        - p1195-ky-graves-county
+        - p1195-ky-carter-county
+        - p1195-ky-breathitt-county
+        - p1195-ky-logan-county
+        - p1195-ky-mount-washington
+        - p1195-ky-caldwell-county
+        - p1195-ky-russell-county
+        - p1195-ky-wayne-county
+        - p1195-ky-mason-county
+        - p1195-ky-marshall-schools
+        - p1195-ky-somerset
+        - p1195-ky-mount-sterling
+        - p1195-ky-pikeville
+        - p1195-ky-morehead
+        - p1195-ky-russell
+        - p1195-ky-fulton
+        - p1195-ky-stanford
+        - p1195-ky-jeffersonville
+        - p1195-ky-hodgenville
+        - p1195-ky-stanton
+        - p1195-ky-olive-hill
+        - p1195-ky-flemingsburg
+        - p1195-ky-guthrie
+        - p1195-ky-catlettsburg
+        - p1195-ky-whitesburg
+        - p1195-ky-horse-cave
+        - p1195-ky-salyersville
+        - p1195-ky-munfordville
+        - p1195-ky-greenup
+        - p1195-ky-crab-orchard
+        - p1195-ky-fountain-run
         - p1182-ky-warren-payroll
         - p1182-ky-daviess-payroll
         - p1182-ky-franklin-payroll
@@ -968,6 +1001,15 @@ localIncome:
         tiers:
           - rateFraction: 0.01
             maxAnnualTax: 400
+      ky-city-27856:
+        evidence:
+          sources: [p1195-ky-flemingsburg]
+          vintage: "2024"
+          basis: carry-forward
+          estimated: true
+          derivation: Use the city's current employee withholding instructions after its June 2024 increase.
+        tiers:
+          - rateFraction: 0.015
       ky-city-80706:
         evidence:
           sources: [p1182-ky-warsaw]

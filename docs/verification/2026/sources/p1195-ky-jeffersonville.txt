@@ -1,0 +1,8 @@
+Title: Jeffersonville, Kentucky occupational tax
+URL: https://montgomerycounty.ky.gov/Dept/Documents/FAQs.pdf#page=1
+Fetched: 2026-12-27
+Manual reading of the public document, ordinary employee wages.
+================================================================================
+
+County FAQ directs 2% to the city but does not specify the city's employee exemptions.
+Modeled rate: 2%. Period: current.

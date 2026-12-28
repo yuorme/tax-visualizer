@@ -2,6 +2,7 @@ Title: Kentucky · Daviess county occupational tax
 URL: https://codelibrary.amlegal.com/codes/daviesscountyky/latest/daviesscounty_ky/0-0-0-2044
 Fetched: 2026-12-24
 Capture: reading of the official page via the web index. Direct download failed (HTTP 403). No original file hash.
+SHA-256 of cached text (all bytes after separator line): 96fd128c1886e68a7e71f4d95c22214ee921ad0e43ac72d8d816645579babe6e
 ================================================================================
 
 §110.17(A), (B). The Fiscal Court imposed the fee by KOC 220.17 in 2006. It covers all county wages at 1% from January 2022, subject to state-law exemptions.

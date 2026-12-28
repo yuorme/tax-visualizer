@@ -1,0 +1,8 @@
+Title: Mount Sterling, Kentucky occupational tax
+URL: https://mtsterling.ky.gov/PublishingImages/Pages/mtsterling.ky.gov/City%20of%20Mount%20Sterling%20Business%20License.pdf#page=1
+Fetched: 2026-12-27
+Manual reading of the public document, ordinary employee wages.
+================================================================================
+
+City application gives 2%. The county FAQ covers county collections and cannot establish the separate city exemptions.
+Modeled rate: 2%. Period: 2023-13.

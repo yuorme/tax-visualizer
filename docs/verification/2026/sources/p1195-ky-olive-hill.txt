@@ -1,0 +1,8 @@
+Title: Olive Hill, Kentucky occupational tax
+URL: https://media-olivehill.ky.gov/uploads/Occupational-Tax-Quarterly-Return-Form-2022-10-01.pdf
+Fetched: 2026-12-27
+Manual reading of the public document, ordinary employee wages.
+================================================================================
+
+City return lines 15–16 use 2% on gross city pay. Indexed §5.20.030 says 1.5%. No reconciling amendment found.
+Modeled rate: 2%. Period: 2022 return.

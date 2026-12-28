@@ -1,0 +1,9 @@
+Title: Stanford, Kentucky occupational tax
+URL: https://stanford.ky.gov/Forms/541payrolltaxreturntemplate.pdf#page=1
+Fetched: 2026-12-27
+Manual reading of the public document, ordinary employee wages.
+================================================================================
+
+Payroll return requires gross city pay. Clerk confirms the payroll and net profit rates differ.
+Rate: 1.15%. Period: current.
+No annual wage or fee ceiling or minimum wage exclusion shown.

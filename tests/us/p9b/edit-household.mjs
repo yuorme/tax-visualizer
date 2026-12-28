@@ -450,7 +450,7 @@ async function householdLocalRows(page, open, fits) {
   for (const [scenario, county, city, estimates, notes] of [
     [single, 648, 68, { county: "$648.41", city: "$68.14" }, mdNotes],
     [head, 0, 0, { county: "$0.00", city: "$0.00" }, mdNotes],
-    [kentucky, 3235, 1389, { county: "$3,234.51", city: "$1,388.86" }, kyNotes],
+    [kentucky, 3235, 1390, { county: "$3,234.51", city: "$1,389.84" }, kyNotes],
     [
       { ...kentucky, filingUnit: { ...single.filingUnit, adults: [{ ...worker, grossAnnualWages: 0 }] } },
       0,
@@ -502,7 +502,7 @@ async function householdLocalRows(page, open, fits) {
   assert.equal(await page.locator("#us-local-home dt", { hasText: "City income tax" }).count(), 1);
   const kyOverrides = { home: kentucky.home, year: kentucky.year };
   await open({ ...kentucky, homeOverrides: { ...kyOverrides, countyEffectivePercentOfGross: 0 } });
-  await check("#us-local-home", "$0 at 0% · User-entered", 1389, kyNotes);
+  await check("#us-local-home", "$0 at 0% · User-entered", 1390, kyNotes);
   await open({ ...kentucky, homeOverrides: { ...kyOverrides, cityEffectivePercentOfGross: 1 } });
   await check("#us-local-home", 3235, "$3,000 at 1% · User-entered", kyNotes);
   const overrides = { home: single.home, year: single.year };
