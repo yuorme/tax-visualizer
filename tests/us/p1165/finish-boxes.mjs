@@ -171,21 +171,78 @@ const cases = {
     await page.fill("#us-dependent-age-1", "17");
     await childDetails(page);
     await page.selectOption("#us-relationship-1", "sibling");
-    const change = async id => {
+    const change = async (id, selector = "button") => {
       await assumptions(page);
-      await page.locator(`#us-assumed-list button[data-control="${id}"]`).click();
+      await page.locator(`#us-assumed-list ${selector}[data-control="${id}"]`).click();
       assert.equal(await page.evaluate(() => document.activeElement.id), id);
     };
     await change("us-dependent-income-1");
     await page.fill("#us-months-1", "6");
     await page.locator("#us-months-1").blur();
-    await change("us-otherDependentCreditEligible-1");
-    assert.match(await page.textContent("#us-assumed-list"), /lives with you all year and has no permanent disability/);
+    const label = "Dependent 1 · Credits left off";
+    const family = page.locator('#us-assumed-list section[data-state="Every state"]');
+    const note = family.getByText(label, { exact: true });
+    const info = family.locator("li", { hasText: label }).locator(".info");
+    await assumptions(page);
+    assert.doesNotMatch(await page.textContent("#us-needs"), /Credits left off/);
+    assert.doesNotMatch(await page.textContent("#us-assumed-list"), /Unanswered credits count as No/);
+    await info.hover();
+    assert.match(await page.textContent("#tip"), /lives with you all year and has no permanent disability/);
+    await note.click();
+    assert.equal(await page.evaluate(() => document.activeElement.id), "us-otherDependentCreditEligible-1");
+    await change("us-otherDependentCreditEligible-1", ".us-zero button");
     await page.fill("#us-months-1", "12");
     await page.locator("#us-months-1").blur();
+    await settled(page);
+    assert.equal(await note.count(), 0);
     await page.check("#us-permanentlyDisabled-1");
     await change("us-eitcQualifyingChild-1");
-    assert.match(await page.textContent("#us-assumed-list"), /Unanswered credits count as No/);
+    await assumptions(page);
+    await note.focus();
+    await page.keyboard.press("Tab");
+    assert.ok(await info.evaluate(el => el === document.activeElement));
+    assert.match(
+      await page.textContent("#tip"),
+      /separate home.*short stay.*disability.*Unanswered credits count as No/,
+    );
+    await page.keyboard.press("Shift+Tab");
+    await page.keyboard.press("Enter");
+    assert.equal(await page.evaluate(() => document.activeElement.id), "us-otherDependentCreditEligible-1");
+    await page.fill("#us-months-1", "13");
+    await page.locator("#us-months-1").blur();
+    await page.click("#us-undo");
+    await settled(page);
+    assert.equal(await note.count(), 1);
+    await page.reload();
+    await assumptions(page);
+    await note.click();
+    await page.check("#us-otherDependentCreditEligible-1");
+    await settled(page);
+    assert.equal(await note.count(), 0);
+    await page.uncheck("#us-otherDependentCreditEligible-1");
+    await settled(page);
+    assert.equal(await note.count(), 0, "an explicit No is an answer");
+    await page.reload();
+    await settled(page);
+    assert.equal(await note.count(), 0);
+    await addChild(page).click();
+    await page.fill("#us-dependent-age-2", "8");
+    await childDetails(page, 2);
+    await page.fill("#us-months-2", "4");
+    await page.locator("#us-months-2").blur();
+    await assumptions(page);
+    const notes = family.getByText(/Credits left off/);
+    assert.deepEqual(await notes.allTextContents(), ["Dependent 2 · Credits left off"]);
+    await notes.click();
+    assert.equal(await page.evaluate(() => document.activeElement.id), "us-childTaxCreditQualifyingChild-2");
+    await removeChild(page, 1).click();
+    await assumptions(page);
+    assert.deepEqual(await notes.allTextContents(), [label]);
+    await notes.click();
+    assert.equal(await page.evaluate(() => document.activeElement.id), "us-childTaxCreditQualifyingChild-1");
+    await removeChild(page, 1).click();
+    await settled(page);
+    assert.equal(await notes.count(), 0);
   },
   async "untouched entries keep their defaults after adding people and a bill"({ page, open, box }) {
     await open({ ...nevada, nmComparisonPropertyBill: undefined }, west("Home"));

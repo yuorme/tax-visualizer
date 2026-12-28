@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { isDeepStrictEqual } from "node:util";
 import { z } from "zod";
 import { household } from "../../../scripts/us/test-fixtures/ordinary-households.ts";
+import { productionYear } from "../../../scripts/us/test-fixtures/production-year.ts";
 import { changeHome, filingUnitSchema, parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
 import { jurisdictionSchema } from "../../../src/us/contracts/values.ts";
-import { loadYear } from "../../../src/us/data/load.ts";
 import { undoableChange } from "../../../src/us/ui/cleared.ts";
 import { removePeople, rosterOf } from "../../../src/us/ui/people.ts";
 import { topicEstimate } from "../../../src/us/ui/topics/estimate.ts";
@@ -196,7 +197,7 @@ function disappeared(before: unknown, after: unknown, question = "", key = ""): 
   // The gross and split share one reset. A switch to worksheet mode also replaces this record.
   if (key === "socialSecurityBenefits" && after === undefined) return [key];
   if (["nmCoveredQuarters", "orWbfHours", "qualifyingCare"].includes(key))
-    return JSON.stringify(before) === JSON.stringify(after) ? [] : [key];
+    return isDeepStrictEqual(before, after) ? [] : [key];
   if (
     after === undefined &&
     (descriptions.has(key) ||
@@ -246,6 +247,30 @@ function definedControls() {
   return ids;
 }
 
+const data = productionYear(2026);
+
+test("calculator cleanup of a stale Maine provider split identifies the lost answers for Undo", () => {
+  const before = household([52000, 41000], [42, 39], [3, 6]);
+  before.home = "US-ME";
+  const unit = before.filingUnit;
+  unit.dependents[0].monthsInHome = 4;
+  unit.dependentCare = {
+    persons: [
+      { personId: "child-1", ageAtCare: 3, netExpenses: 2400 },
+      { personId: "child-2", ageAtCare: 6, netExpenses: 600 },
+    ],
+  };
+  unit.meCareProviderExpenses = { regular: 1800, star5: 1200 };
+  const next = structuredClone(before);
+  const estimate = topicEstimate({ scenario: next }, data, []);
+  assert.ok(clearStaleAnswers(next, estimate));
+  assert.equal(next.filingUnit.meCareProviderExpenses, undefined);
+  const change = undoableChange({ draft: { scenario: before, defaults: [] } }, next);
+  assert.ok(change);
+  assert.match(change.message, /ME regular and Star 5 care expenses/);
+  assert.deepEqual(acceptDraft(change.snapshot.draft).draft.scenario, before);
+});
+
 test("every parent choice names all discarded answers and Undo restores the saved JSON", { timeout: 30000 }, () => {
   const failures = new Set<string>();
   const covered = new Set<string>();
@@ -253,11 +278,13 @@ test("every parent choice names all discarded answers and Undo restores the save
   const choicesSeen = new Set<string>();
   const choicesChanged = new Set<string>();
   const exercised = new Set<string>();
-  const data = loadYear(2026);
+  const required = definedControls();
+  for (const id of ["hiGestationPresence", "wvSurvivor", "dependent-income", "nmDays", "nmFee"])
+    assert.ok(required.has(id), `Missing page control: ${id}`);
   for (const home of jurisdictionSchema.options)
     for (const tenure of ["owner", "renter"] as const) {
       const { before, own } = answered(home, tenure);
-      const saved = JSON.stringify(before);
+      const saved = structuredClone(before);
       function check(id: string, next: UsScenario) {
         edits++;
         const question = controlName(id);
@@ -289,12 +316,12 @@ test("every parent choice names all discarded answers and Undo restores the save
           if (!message.includes(expected.toLowerCase())) failures.add(`${home} ${id} lost ${key} in ${message}`);
           covered.add(`${question} ${key}`);
         }
-        if (change) assert.equal(JSON.stringify(acceptDraft(change.snapshot.draft).draft.scenario), saved, id);
+        if (change) assert.deepEqual(acceptDraft(change.snapshot.draft).draft.scenario, saved, id);
       }
       for (const { topic, field: f } of questions(before)) {
         if (f.choices) choicesSeen.add(f.id);
         const choices = f.choices?.map(([v]) => v) ?? ["0", "2100"];
-        for (const value of [...choices, ""]) {
+        for (const value of new Set([...choices, ""])) {
           if (value === f.entry) continue;
           let next = structuredClone(before);
           try {
@@ -316,7 +343,19 @@ test("every parent choice names all discarded answers and Undo restores the save
             if (error instanceof FieldError || error instanceof z.ZodError) continue;
             throw error;
           }
-          if (JSON.stringify(next) === saved) continue;
+          if (f.id === "hiGestationPresence-2")
+            assert.equal(
+              next.filingUnit.dependents[1].hiGestationPresence,
+              value === "" ? undefined : value === "true",
+            );
+          if (f.id === "wvSurvivor-1") assert.equal(next.filingUnit.adults[0].wvSurvivor, value || undefined);
+          if (!value && (f.id === "nmDays-1-1" || f.id === "nmFee-1-1")) {
+            const rows = next.filingUnit.nmPitRc?.qualifyingCare;
+            assert.equal(rows?.["dependent-1"], undefined);
+            assert.deepEqual(rows?.["care-1"], [{ days: 10, dailyFee: 0 }]);
+            covered.add(`reset ${f.id}`);
+          }
+          if (isDeepStrictEqual(next, before)) continue;
           if (f.choices) choicesChanged.add(f.id);
           check(f.id, next);
         }
@@ -369,7 +408,9 @@ test("every parent choice names all discarded answers and Undo restores the save
             k => (k === name ? value : entries[k]),
             rosterOf(next.filingUnit),
           );
-          check(name, next);
+          if (name.startsWith("dependent-income-"))
+            assert.equal(next.filingUnit.dependents[Number(name.split("-").at(-1)) - 1].grossIncome, value);
+          if (!isDeepStrictEqual(next, before)) check(name, next);
         }
       }
     }
@@ -391,6 +432,8 @@ test("every parent choice names all discarded answers and Undo restores the save
     "months meCareProviderExpenses",
     "nmDays qualifyingCare",
     "nmFee qualifyingCare",
+    "reset nmDays-1-1",
+    "reset nmFee-1-1",
     "wages inactive parcel",
     "filing caRenterEligible",
     "njPropertyPayments njTaxableRecovery",
@@ -398,7 +441,7 @@ test("every parent choice names all discarded answers and Undo restores the save
     assert.ok(covered.has(pair), pair);
   assert.ok(edits > 10000);
   assert.deepEqual(
-    [...definedControls()].filter(id => !exercised.has(id)),
+    [...required].filter(id => !exercised.has(id)),
     [],
   );
   assert.deepEqual([...failures], []);
