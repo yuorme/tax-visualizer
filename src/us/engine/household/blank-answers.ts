@@ -84,6 +84,8 @@ const labels = {
   deductiblePropertyTaxPaid: "Deductible real estate tax paid (USD)",
   eligibleGeneralPropertyTax: "Kansas general property tax (USD)",
   wiPropertyTaxPaid: "Wisconsin property tax paid during the year (USD)",
+  meEligiblePropertyTax: "Amount that qualifies for the credit (Maine) (USD)",
+  ilEligiblePropertyTax: "Amount that qualifies for the credit (Illinois) (USD)",
   meDeferredTax: "Maine property tax paid by the state (USD)",
   njPropertyPayments: "New Jersey prior property payments (USD)",
   njDisabled: "New Jersey permanent disability",
@@ -108,13 +110,12 @@ const labels = {
   wvSctcTax: "West Virginia SCTC-A tax (USD)",
 };
 type Person = Extract<keyof typeof labels, keyof FilingUnit["adults"][number]>;
-type Share = "meEligiblePropertyTax" | "ilEligiblePropertyTax" | "montgomerySupplement";
 type Control = Exclude<keyof typeof labels, Person> | `${Person}-${1 | 2}`;
 
 /** The value is the answer used, before display formatting. A weighted average isn't a selectable county. */
 export type NamedBlank = { text: string; value: number | boolean | "eligible" | "unsubsidized"; average?: boolean } & (
   | { control: Control; homeOnly?: true; person?: 1 | 2; disability?: string }
-  | { share: Share; limitation: string }
+  | { share: "montgomerySupplement"; limitation: string }
 );
 
 // A zero credit doesn't tell us whether the return got as far as the payment.
@@ -285,19 +286,17 @@ export function nameBlanks(
         add({ control: "meDeferredTax", text: "Property tax paid by Maine", value: 0 });
       if (bill && u.meEligiblePropertyTax === undefined)
         add({
-          share: "meEligiblePropertyTax",
+          control: "meEligiblePropertyTax",
           text: "Your payment toward the property tax credit",
           value: bill,
-          limitation: "You can’t enter a smaller qualifying share here.",
         });
       break;
     case "US-IL":
       if (bill && u.ilEligiblePropertyTax === undefined && usedPayment.has(stateTaxes[0]))
         add({
-          share: "ilEligiblePropertyTax",
+          control: "ilEligiblePropertyTax",
           text: "Property tax toward the credit",
           value: bill,
-          limitation: "You can’t enter a smaller qualifying share here.",
         });
       break;
     case "US-NJ": {

@@ -5,6 +5,7 @@ import { chromium } from "playwright";
 import { tsImport } from "tsx/esm/api";
 import { topicContextsFor } from "../../../scripts/e2e-shards.ts";
 import {
+  assumptions,
   awayTotal,
   breakdown,
   card,
@@ -14,6 +15,7 @@ import {
   homeTotal,
   more,
   observeDc,
+  settled,
 } from "../../e2e/helpers/finish-edits.mjs";
 
 const { exerciseDcCare } = await tsImport("../../e2e/helpers/edit-dc-care.mjs", import.meta.url);
@@ -1530,6 +1532,537 @@ async function exercise(page) {
   await fits();
 }
 
+// #1113. Keep the credit basis, the cash bill and the visitor's device draft separate.
+function billOwner(code, wages = 40000, bill, answers = {}) {
+  const s = defaultUsScenario();
+  s.home = `US-${code}`;
+  s.household = { annualTaxableSpending: 0, annualMiles: 0 };
+  Object.assign(s.filingUnit.adults[0], { age: 70, grossAnnualWages: wages, annualHealthPremium: 0 });
+  Object.assign(s.filingUnit, answers);
+  if (bill !== undefined) s.homeOverrides = { home: s.home, year: s.year, annualPropertyBill: bill };
+  return s;
+}
+
+async function openBills(page, s, destination, html = file) {
+  const topics = { topic: "Home", advanced: ["Home"], units: "us", destination: `US-${destination}` };
+  await page.goto("about:blank");
+  await page.goto(`${html}${new URL(link(s)).hash}&topics=${encodeURIComponent(JSON.stringify(topics))}`);
+  await settled(page);
+}
+
+async function readPage(page) {
+  await settled(page);
+  const { draft, device, ...seen } = await page.evaluate(() => {
+    const input = id => document.getElementById(id);
+    return {
+      draft: JSON.parse(new URLSearchParams(location.hash.slice(1)).get("draft")),
+      device: JSON.parse(localStorage.getItem("taxcmp-us"))?.scenario,
+      totals: [input("us-home-total").textContent, input("us-away-total").textContent],
+      locked: input("us-home").disabled,
+      unfinished: input("us-unfinished")?.textContent,
+      cleared: input("us-cleared")?.textContent,
+      fields: Object.fromEntries(
+        Array.from(document.querySelectorAll("#us-topics input"), el => [el.id.slice(9), el.value]),
+      ),
+    };
+  });
+  const { country, year, ...stored } = device;
+  assert.deepEqual(draft, stored);
+  return { saved: draft, ...seen };
+}
+
+async function qualifyingBills(page) {
+  const field = id => page.locator(`#us-topic-${id}`);
+  const reset = id => page.locator(".us-topic-row", { has: field(id) }).locator("button.linkbtn");
+  const keys = ["meEligiblePropertyTax", "ilEligiblePropertyTax"];
+  const bills = ["annualPropertyBill", "ilComparisonPropertyBill"];
+  await openBills(page, billOwner("ME"), "IL");
+  for (const [i, key] of keys.entries()) {
+    await card(page, "deductions");
+    await assumptions(page);
+    const button = page.locator(`#us-assumed-list button[data-control="us-topic-${key}"]`);
+    assert.equal(await button.count(), 1);
+    await button.press("Enter");
+    const box = field(key);
+    assert.equal(await box.evaluate(el => el === document.activeElement), true);
+    assert.equal(await box.inputValue(), "");
+    assert.equal(await box.getAttribute("placeholder"), "3,000");
+    assert.equal(await field(`${key}-origin`).textContent(), "Assumed");
+    assert.equal(await reset(key).isVisible(), false);
+    const row = page.locator(".us-topic-row", { has: box });
+    assert.equal(await row.evaluate(el => el.previousElementSibling.querySelector("input").id), `us-topic-${bills[i]}`);
+    assert.match(await row.locator(".info").getAttribute("data-tip"), i ? /seller reimbursements/ : /10 acres/);
+    assert.match(await row.locator("label").textContent(), /Amount that qualifies for the credit \((Maine|Illinois)\)/);
+    const before = await readPage(page);
+    await box.fill("2300");
+    const pending = await readPage(page);
+    assert.equal(pending.locked, true);
+    assert.match(pending.unfinished, /\$3,000/);
+    assert.match(await page.textContent("#us-form-error"), /property tax bill/);
+    assert.deepEqual(pending.saved, before.saved);
+    assert.deepEqual(pending.totals, before.totals);
+    assert.equal(await field(bills[i]).isEnabled(), true);
+    assert.equal(await field(bills[1 - i]).isDisabled(), true);
+    assert.equal(await field(keys[1 - i]).isDisabled(), true);
+    await page.click("#us-undo");
+    assert.equal(await box.inputValue(), "");
+    if (i) await box.fill("2300");
+    await field(bills[i]).fill("3300");
+    if (!i) await box.fill("2300");
+    const partial = await readPage(page);
+    assert.equal(partial.saved.filingUnit[key], 2300);
+    assert.equal(partial.totals[i], i ? "$9,688" : "$8,500");
+    assert.equal(await button.count(), 0);
+    await reset(key).click();
+    const blank = await readPage(page);
+    assert.equal(blank.saved.filingUnit[key], undefined);
+    assert.equal(blank.totals[i], i ? "$9,638" : "$7,500");
+    assert.equal(await box.getAttribute("placeholder"), "3,300");
+    await box.fill("0");
+    assert.equal((await readPage(page)).totals[i], i ? "$9,803" : "$9,200");
+    await box.fill("4000");
+    const capped = await readPage(page);
+    assert.equal(capped.totals[i], blank.totals[i]);
+    assert.equal(capped.saved.filingUnit[key], 4000);
+    await box.fill("2300");
+    await box.fill("-1");
+    await reset(bills[i]).click();
+    const removed = await readPage(page);
+    assert.equal(removed.locked, false);
+    assert.match(removed.cleared, /eligible tax/);
+    assert.equal(removed.saved.filingUnit[key], undefined);
+    await page.click("#us-undo-cleared");
+    assert.deepEqual((await readPage(page)).saved, partial.saved);
+    await field(bills[i]).fill("oops");
+    await box.fill("500");
+    await field(bills[i]).fill("5000");
+    const replaced = await readPage(page);
+    assert.equal(replaced.saved.filingUnit[key], 500);
+    assert.equal(replaced.totals[i], i ? "$11,478" : "$10,900");
+  }
+  await page.reload();
+  assert.deepEqual((await readPage(page)).totals, ["$10,900", "$11,478"]);
+  for (const [i, key] of keys.entries()) {
+    const box = field(key);
+    for (const bill of [3300, 0]) {
+      await field(bills[i]).fill(String(bill));
+      await box.typeOnly("8000");
+      await box.press("Enter");
+      const accepted = await readPage(page);
+      assert.equal(accepted.totals[i], (bill ? ["$7,500", "$9,638"] : ["$5,900", "$6,503"])[i]);
+      assert.equal(accepted.saved.filingUnit[key], 8000);
+      assert.equal(accepted.fields[key], "8,000");
+      await box.typeOnly("12x");
+      await box.press("Enter");
+      const refused = await readPage(page);
+      assert.equal(refused.locked, true);
+      assert.match(refused.unfinished, /The last amount you entered was \$8,000\./);
+      assert.doesNotMatch(refused.unfinished, /totals still use/i);
+      assert.deepEqual(refused.saved, accepted.saved);
+      assert.deepEqual(refused.totals, accepted.totals);
+      await page.click("#us-undo");
+      assert.equal(await box.inputValue(), "8,000");
+    }
+  }
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+}
+
+// Each viewport/theme takes one row so the long pauses run just once per box.
+const billEdits = [
+  [
+    "MA",
+    "maEligiblePropertyTax",
+    0,
+    3300,
+    "$2,000",
+    { maAdditionalIncome: 10700, maAssessedValue: 300000, maWaterSewer: 0 },
+  ],
+  [
+    "RI",
+    "riEligibleTax",
+    0,
+    3300,
+    "$2,585",
+    { riPropertyClaim: "eligible", riAdditionalIncome: 10000, riAdditionalMember: false },
+  ],
+  ["ME", "meDeferredTax", 40000, 1600, "$5,500"],
+  ["ME", "meEligiblePropertyTax", 40000, 3300, "$8,500"],
+  ["IL", "ilEligiblePropertyTax", 40000, 3300, "$9,688"],
+];
+
+async function typeKeys(page, box, prefix, suffix) {
+  await box.focus();
+  await box.evaluate((el, caret) => el.setSelectionRange(0, caret ? 3 : el.value.length), prefix === "1");
+  await page.keyboard.type(prefix);
+  await page.waitForTimeout(450);
+  if (suffix) await page.keyboard.type(suffix);
+}
+
+async function reviewedBillEdits(page, [code, key, pay, bill, total, answers]) {
+  const box = page.locator(`#us-topic-${key}`);
+  const row = page.locator(".us-topic-row", { has: box });
+  for (const away of [false, true]) {
+    const owner = away
+      ? { ...billOwner("NV", pay, undefined, answers), [comparison(code)]: bill }
+      : billOwner(code, pay, bill, answers);
+    await openBills(page, owner, away ? code : "NV");
+    await box.typeOnly("2300");
+    await box.press("Enter");
+    assert.equal((await readPage(page)).saved.filingUnit[key], 2300);
+    await box.typeOnly("12x");
+    await box.press("Enter");
+    assert.equal((await readPage(page)).locked, true);
+    await more(page, false);
+    await more(page);
+    assert.equal(await box.inputValue(), "12x");
+    assert.equal(await box.getAttribute("aria-invalid"), "true");
+    assert.equal(await box.getAttribute("aria-describedby"), "us-form-error");
+    await row.locator("#us-form-error").waitFor({ state: "visible" });
+    await box.press("Tab");
+    assert.equal(await page.evaluate(() => document.activeElement.id), "us-undo");
+    await page.keyboard.press("Enter");
+    assert.equal(await box.inputValue(), "2,300");
+    await row.locator("button.linkbtn").click();
+    assert.equal((await readPage(page)).saved.filingUnit[key], undefined);
+  }
+  if (["meDeferredTax", "maEligiblePropertyTax", "riEligibleTax"].includes(key)) {
+    await openBills(page, billOwner(code, pay, bill, answers), "NV");
+    await box.typeOnly("2300");
+    await box.press("Enter");
+    assert.equal((await readPage(page)).totals[0], total);
+    await more(page, false);
+    await box.waitFor({ state: "visible" });
+    assert.equal(await box.inputValue(), "2,300");
+    await page.locator(".us-topic-row", { has: box }).locator("button.linkbtn").click();
+    assert.equal((await readPage(page)).saved.filingUnit[key], undefined);
+  }
+  const s = billOwner(code, pay, bill, { ...answers, [key]: 2300 });
+  await openBills(page, s, "NV");
+  const before = await readPage(page);
+  assert.equal(before.totals[0], total);
+  for (const [prefix, suffix] of [
+    ["1", ",x"],
+    ["2", "x"],
+  ]) {
+    await typeKeys(page, box, prefix, suffix);
+    assert.deepEqual((await readPage(page)).saved, before.saved, key);
+    await box.press("Tab");
+    const refused = await readPage(page);
+    assert.equal(refused.locked, true);
+    assert.match(refused.unfinished, /The totals still use \$2,300\./);
+    assert.deepEqual(refused.totals, before.totals);
+    assert.deepEqual(refused.saved, before.saved);
+    assert.equal(await page.locator("#us-region-plot [data-state=US-NM]").isDisabled(), true);
+    if (prefix === "1") {
+      await page.evaluate(() =>
+        Object.defineProperty(navigator, "clipboard", {
+          configurable: true,
+          value: {
+            writeText: async url => {
+              window.copied = url;
+            },
+          },
+        }),
+      );
+      await page.click("#copy-link");
+      assert.match(await page.textContent("#share-status"), /without the unfinished entry/i);
+      const fresh = await page.context().newPage();
+      try {
+        await fresh.goto(await page.evaluate(() => window.copied));
+        const shared = await readPage(fresh);
+        assert.equal(shared.locked, false);
+        assert.deepEqual(shared.saved, before.saved);
+        assert.deepEqual(shared.totals, before.totals);
+      } finally {
+        await fresh.close();
+      }
+      await page.reload();
+      const resumed = await readPage(page);
+      assert.equal(resumed.locked, true);
+      assert.equal(resumed.fields[key], refused.fields[key]);
+    }
+    await page.click("#us-undo");
+    const undone = await readPage(page);
+    assert.equal(undone.fields[key], "2,300");
+    assert.deepEqual(undone.saved, before.saved);
+    assert.deepEqual(undone.totals, before.totals);
+  }
+  if (code === "IL") {
+    await page.goto("about:blank");
+    await page.goBack();
+    assert.deepEqual((await readPage(page)).saved, before.saved);
+    await page.click("#switch-country");
+    await page.click("#switch-country");
+    assert.deepEqual((await readPage(page)).saved, before.saved);
+    await card(page, "home");
+  }
+  await box.typeOnly("1,500");
+  await box.press("Enter");
+  assert.equal((await readPage(page)).saved.filingUnit[key], 1500);
+  await box.fill("2,500");
+  await card(page, "household");
+  await page.fill("#us-age-1", "35");
+  await card(page, "home", false);
+  await more(page, false);
+  assert.ok(await box.isVisible(), key);
+  assert.equal(await box.inputValue(), "2,500");
+  await page.locator(".us-topic-row", { has: box }).locator("button.linkbtn").click();
+  assert.equal((await readPage(page)).saved.filingUnit[key], undefined);
+  await card(page, "household");
+  await page.fill("#us-age-1", "70");
+  await card(page, "home");
+  const parent = page.locator("#us-topic-annualPropertyBill");
+  await parent.fill("");
+  await box.fill("500");
+  const first = await readPage(page);
+  const needsBill = key === "meEligiblePropertyTax" || key === "ilEligiblePropertyTax";
+  assert.equal(first.locked, needsBill);
+  assert.equal(first.saved.filingUnit[key], needsBill ? undefined : 500);
+  await parent.fill("5000");
+  assert.equal((await readPage(page)).saved.filingUnit[key], 500);
+  await parent.fill("3300");
+  await box.fill("1,5x0");
+  await page.click("#us-undo");
+  await page.reload();
+  assert.equal((await readPage(page)).saved.filingUnit[key], undefined);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+}
+
+// Port of the #1115 / #1120 sequences. The model knows only the rules in p1113 and p1201.
+// Set BILL_BASE to a separate checkout's file:///.../dist/index.html for all 60 runs.
+const adjustments = {
+  ME: ["meEligiblePropertyTax", "meDeferredTax"],
+  IL: ["ilEligiblePropertyTax"],
+  RI: ["riEligibleTax"],
+  MA: ["maEligiblePropertyTax"],
+};
+const paymentKeys = Object.values(adjustments).flat();
+const comparison = code => `${code.toLowerCase()}ComparisonPropertyBill`;
+const billField = (s, code) => (s.home === `US-${code}` ? "annualPropertyBill" : comparison(code));
+const taxBill = (s, code) => (s.home === `US-${code}` ? s.homeOverrides?.annualPropertyBill : s[comparison(code)]);
+
+function otherAnswers(s) {
+  const rest = structuredClone(s);
+  delete rest.homeOverrides;
+  for (const code of Object.keys(adjustments)) delete rest[comparison(code)];
+  for (const key of paymentKeys) delete rest.filingUnit[key];
+  return rest;
+}
+
+function retireBill(s, code) {
+  if (s.home === `US-${code}`) delete s.homeOverrides;
+  delete s[comparison(code)];
+  for (const key of adjustments[code]) delete s.filingUnit[key];
+}
+
+function picker() {
+  let seed = 1113;
+  return values => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return values[Math.floor((seed / 2 ** 32) * values.length)];
+  };
+}
+
+// Drive the two builds serially. Include changes attempted during a refusal and check the saved
+// household before returning to a comparison. The chart's wording changes, its amounts must agree.
+async function compareUnrelatedEdits(page, base) {
+  const pick = picker();
+  const steps = Array.from({ length: 20 }, (_, i) =>
+    i === 4 || i === 8
+      ? ["pay", i === 4 ? "" : "55000"]
+      : pick([
+          ["pay", "40000"],
+          ["pay", "0"],
+          ["chart", pick(["IL", "MA", "RI", "NM", "ID", "TX"])],
+          ["bill", pick(["3300", "2300", ""])],
+          ["interest", pick(["0", "500", "oops"])],
+        ]),
+  );
+  async function replay(html) {
+    await openBills(page, billOwner("ME"), "IL", html);
+    const seen = [];
+    for (const [kind, value] of steps) {
+      if (await page.isDisabled("#us-home")) {
+        await page.locator("#us-region-plot [data-state=US-TX]").evaluate(el => el.click());
+        await page.click("#us-undo");
+      }
+      if (kind === "pay") await page.fill("#us-wages-1", value);
+      if (kind === "chart") await page.locator(`#us-region-plot [data-state=US-${value}]`).evaluate(el => el.click());
+      if (kind === "bill" || kind === "interest") {
+        await card(page, kind === "bill" ? "home" : "deductions");
+        await page.fill(kind === "bill" ? "#us-topic-annualPropertyBill" : "#us-topic-annualMortgageInterest", value);
+      }
+      const { saved, locked, totals, unfinished } = await readPage(page);
+      const chart = await page.locator("#us-amounts button b").allTextContents();
+      assert.equal(chart.length, 51);
+      seen.push({ saved: otherAnswers(saved), locked, totals, unfinished, chart });
+    }
+    return seen;
+  }
+  const reference = await replay(base);
+  assert.deepEqual(await replay(file), reference, JSON.stringify({ seed: 1113, steps }));
+}
+
+async function randomBillEdits(page, base) {
+  const pick = picker();
+  // Price the independent accepted household, never the draft read back from the page.
+  const source = base ? new URL("../src/us/", base) : new URL("../../../src/us/", import.meta.url);
+  const { topicEstimate } = await tsImport(new URL("ui/topics/estimate.ts", source).href, import.meta.url);
+  const { loadYear } = await tsImport(new URL("data/load.ts", source).href, import.meta.url);
+  const data = loadYear(2026);
+  const usd = n =>
+    new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 })
+      .format(n)
+      .replace("-", "−");
+  const codes = Object.keys(adjustments);
+  const different = code => pick(codes.filter(c => c !== code));
+  const box = id => page.locator(`#us-topic-${id}`);
+  const runs = base ? 60 : 2;
+  for (let run = 0; run < runs; run++) {
+    if (base && run % 10 === 0) console.log("Seed 1113, run", run);
+    const home = pick(codes);
+    let model = billOwner(home, pick([0, 40000]), 3300);
+    let away = different(home);
+    let undo, pending;
+    const steps = [home, away, model.filingUnit.adults[0].grossAnnualWages];
+    await openBills(page, model, away);
+    for (let step = 0; step < 20; step++) {
+      try {
+        const local = model.home.slice(3);
+        const code = pick([local, away]);
+        const bill = billField(model, code);
+        const action = pending
+          ? pick(["locked", "undo", "correct", "correct"])
+          : pick([
+              "bill",
+              "bill",
+              "amount",
+              "amount",
+              "amount",
+              "move",
+              "chart",
+              "tenure",
+              "undo",
+              "reload",
+              "amount",
+              "bill",
+            ]);
+        steps.push([action, code]);
+        if (action === "locked") {
+          const chart = page.locator(`#us-region-plot [data-state=US-${different(local)}]`);
+          assert.equal(await chart.isDisabled(), true);
+          await chart.evaluate(el => el.click());
+          assert.equal(await page.isDisabled("#us-destination"), true);
+        } else if (action === "undo" && pending) {
+          await page.click("#us-undo");
+          pending = undefined;
+        } else if (action === "undo" && undo) {
+          await page.click("#us-undo-cleared");
+          ({ model, away } = undo);
+          undo = undefined;
+        } else if (action === "reload") {
+          await page.reload();
+          undo = undefined;
+        } else if (action === "chart" || action === "undo") {
+          const next = pick(codes.filter(c => c !== local && c !== away));
+          await page.locator(`#us-region-plot [data-state=US-${next}]`).evaluate(el => el.click());
+          away = next;
+          undo = undefined;
+        } else if (action === "move") {
+          const next = different(local);
+          undo = { model: structuredClone(model), away };
+          retireBill(model, local);
+          retireBill(model, next);
+          model.home = `US-${next}`;
+          if (next === away) away = local;
+          await page.selectOption("#us-home", model.home);
+          await page.locator("#us-home").blur();
+        } else if (action === "tenure" || model.tenure === "renter") {
+          undo = { model: structuredClone(model), away };
+          model.tenure = model.tenure === "owner" ? "renter" : "owner";
+          if (model.tenure === "renter") for (const c of codes) retireBill(model, c);
+          await box("tenure").selectOption(model.tenure);
+          await box("tenure").blur();
+        } else {
+          const id = pending?.id ?? (action === "bill" ? bill : pick(adjustments[code]));
+          const state = pending?.code ?? code;
+          const value = pending
+            ? pending.needsBill
+              ? ""
+              : "500"
+            : pick(["0", "500", "2,500", "3300", "4600", "18x", "1,50", "-4", (await box(id).inputValue()) ? "" : "0"]);
+          steps.at(-1).push(id, value);
+          const amount = value === "" ? undefined : Number(value === "2,500" ? "2500" : value);
+          const parent = id === billField(model, state);
+          const old = taxBill(model, state);
+          const needsBill = id === adjustments[state][0] && ["ME", "IL"].includes(state) && old === undefined;
+          undo = undefined;
+          await box(id).typeOnly(value);
+          await box(id).press(pick(["Enter", "Tab"]));
+          if (value !== "" && (!Number.isFinite(amount) || amount < 0 || needsBill)) {
+            pending = { id, code: state, value: amount >= 0 ? amount.toLocaleString("en-US") : value, needsBill };
+          } else {
+            pending = undefined;
+            if (parent) {
+              if (old !== undefined && amount !== old) {
+                undo = { model: structuredClone(model), away };
+                retireBill(model, state);
+              }
+              if (amount !== undefined) {
+                if (state === local)
+                  model.homeOverrides = { home: model.home, year: model.year, annualPropertyBill: amount };
+                else model[comparison(state)] = amount;
+              }
+            } else if (amount === undefined) delete model.filingUnit[id];
+            else model.filingUnit[id] = amount;
+          }
+        }
+        const seen = await readPage(page);
+        const { country, year, ...expected } = model;
+        assert.deepEqual(seen.saved, expected);
+        assert.equal(seen.locked, !!pending);
+        assert.equal(!!seen.unfinished, !!pending);
+        assert.equal(!!seen.cleared, !!undo);
+        const destination = `US-${away}`;
+        const result = topicEstimate({ scenario: model, destination }, data, ["US-DC"]);
+        const columns = [result.home, result.destination];
+        assert.deepEqual(
+          seen.totals,
+          columns.map((c, i) => {
+            if (c.tax.netYearlyTax !== null) return usd(c.tax.netYearlyTax);
+            // Rhode Island requires the entered line 2 to fit the cash bill plus eligible land rent.
+            assert.equal(i ? destination : model.home, "US-RI");
+            assert.ok(model.filingUnit.riEligibleTax > taxBill(model, "RI"));
+            assert.match(JSON.stringify(c.tax.gaps), /riEligibleTax/);
+            return "No total yet";
+          }),
+        );
+        for (const [i, state] of [model.home.slice(3), away].entries()) {
+          const parent = billField(model, state);
+          for (const key of [parent, ...adjustments[state]]) {
+            if (model.tenure === "renter") assert.ok(!(key in seen.fields), key);
+            else {
+              const n =
+                key === parent
+                  ? (taxBill(model, state) ?? Math.round(columns[i].inputs.annualOwnerTax.value))
+                  : model.filingUnit[key];
+              assert.equal(
+                seen.fields[key],
+                pending?.id === key ? pending.value : (n?.toLocaleString("en-US") ?? ""),
+                key,
+              );
+            }
+          }
+        }
+      } catch (error) {
+        console.error(JSON.stringify({ seed: 1113, run, steps }));
+        throw error;
+      }
+    }
+  }
+  console.log(`Checked ${runs * 20} bill edits (seed 1113).`);
+}
+
 const contexts = topicContextsFor(process.argv.slice(2));
 const browser = await chromium.launch();
 try {
@@ -1541,6 +2074,14 @@ try {
     finishEdits(page);
     const errors = [];
     page.on("pageerror", e => errors.push(e.message));
+    if (width === 375 && colorScheme === "light") await qualifyingBills(page);
+    const index = topicContextsFor([]).findIndex(c => c.width === width && c.colorScheme === colorScheme);
+    if (index < billEdits.length) await reviewedBillEdits(page, billEdits[index]);
+    if (width === 1280 && colorScheme === "dark") {
+      const base = process.env.BILL_BASE;
+      if (base) await compareUnrelatedEdits(page, base);
+      await randomBillEdits(page, base);
+    }
     await exercise(page);
     await exerciseDcCare(page);
     assert.deepEqual(errors, []);

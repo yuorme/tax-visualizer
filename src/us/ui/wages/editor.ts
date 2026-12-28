@@ -3,7 +3,7 @@ import { ZodError } from "zod";
 import { CalculationClient } from "../../../ui/calculation-client.ts";
 import { jurisdictionNames } from "../../../ui/country/jurisdiction-names.ts";
 import { $, qs } from "../../../ui/dom.ts";
-import { changeHome, type UsScenario } from "../../contracts/household.ts";
+import { changeHome, propertyBill, qualifyingPayments, type UsScenario } from "../../contracts/household.ts";
 import { jurisdictionSchema } from "../../contracts/values.ts";
 import { textBoxes } from "../boxes.ts";
 import { undoableChange } from "../cleared.ts";
@@ -25,6 +25,7 @@ import { careAgeProblem, careDraftFromScenario } from "../topics/care.ts";
 import { topicEditor } from "../topics/editor.ts";
 import type { TopicEstimate } from "../topics/estimate.ts";
 import { continueBillSwitch } from "../topics/fields.ts";
+import { isBillOrAdjustment } from "../topics/qualifying-payment.ts";
 import type { TopicView } from "../topics/view.ts";
 import { acceptDraft, openedScenario, sameLink, startingDraft, type WageDraft, wageHash } from "./draft.ts";
 import {
@@ -341,8 +342,7 @@ export function wageEditor(
 
   /** Care statements, benefits and premiums count with the answers that go with them, even after a pause. */
   const follows = (box: HTMLInputElement) => {
-    // Pausing partway through retyping the same bill must not retire the answers for it.
-    if (box.id.endsWith("PropertyBill")) return false;
+    if (isBillOrAdjustment(box.id.replace(/^us-topic-/, ""))) return false;
     return (
       /^us-wages-/.test(box.id) ||
       (!!box.closest(".us-topic-row") && !/socialSecurity|care-|nmDays-|nmFee-|premium-/.test(box.id))
@@ -794,8 +794,8 @@ export function wageEditor(
       if (!part.open) closed = part;
     return closed;
   }
-  /** Name a control, and the value that the totals on the page use for it. */
-  function describe(control: HTMLElement | null | undefined): { name: string; value?: string } {
+  /** Name a control and distinguish an entry above the bill from the amount used. */
+  function describe(control: HTMLElement | null | undefined): { name: string; value?: string; lastEntry?: string } {
     if (waiting) return { name: "Your last entry" };
     if (!control) return { name: "This change" };
     // A new person is unfinished as a whole.
@@ -806,6 +806,12 @@ export function wageEditor(
     const label = root.querySelector(`label[for="${CSS.escape(control.id)}"]`) ?? control.closest("label");
     const text = label?.textContent?.trim();
     const name = [legend, text].filter(Boolean).join(" · ") || "This change";
+    const payment = qualifyingPayments.find(p => control.id === `us-topic-${p.key}`);
+    if (payment) {
+      const entered = base.filingUnit[payment.key];
+      const bill = propertyBill(base, payment.state);
+      if (entered !== undefined && bill !== undefined && entered > bill) return { name, lastEntry: usd(entered) };
+    }
     return { name, ...(shown && { value: valueInUse(control) }) };
   }
 
