@@ -941,12 +941,8 @@ export function topicEditor(
             ? ""
             : f.effective;
         const raw = pending.get(f.id) ?? f.entry;
-        const text =
-          isMoney(f) || f.id === "annualMiles"
-            ? grouped(raw)
-            : f.id === "litresPer100Km" && /^\d+\.\d{3,}$/.test(raw)
-              ? String(Math.round(Number(raw) * 10) / 10)
-              : raw;
+        const text = isMoney(f) || f.id === "annualMiles" ? grouped(raw) : raw;
+        row.classList.toggle("us-long", text.length > 12);
         if (estimate && !f.entered && !pending.has(f.id)) prefills.set(el, text);
         // The worker's reply brings the default back. Blanking it until then would drop the visitor's selection.
         if (estimate || text || !el.value || el.value !== prefills.get(el)) boxes.show(el, text);

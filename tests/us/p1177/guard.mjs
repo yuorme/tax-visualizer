@@ -387,6 +387,35 @@ const cases = {
       assert.equal(await t.total(), total);
     }
   },
+  async "North Carolina bill, spending and driving match the linked assumptions"(t) {
+    await t.open(
+      household("US-NC", single, [adult(1, 39, 62819)], [], {
+        household: { homeValue: 487321, annualMortgageInterest: 24377, annualCharitableGifts: 15512 },
+      }),
+      on("Home"),
+    );
+    for (const [id, text] of [
+      ["annualPropertyBill", "3092.409948631115"],
+      ["annualTaxableSpending", "13642.105263157895"],
+      ["annualMiles", "14771.595151296551"],
+      ["litresPer100Km", "26.1349537037037"],
+    ]) {
+      const note = t.page.locator(`#us-assumed-list button[data-control="us-topic-${id}"]`);
+      assert.equal(await note.count(), 1);
+      assert.ok((await note.textContent()).includes(text));
+      await t.page.locator("#us-assumed").evaluate(el => (el.open = true));
+      await note.click();
+      const box = t.box(id);
+      assert.equal(await box.inputValue(), text);
+      assert.ok(await box.evaluate(el => el.scrollWidth <= el.clientWidth), id);
+      await t.enter(box, text);
+      assert.equal(await t.total(), "$12,294");
+      assert.equal(await note.count(), 0);
+      await t.reload();
+      assert.equal(await box.inputValue(), text);
+      assert.equal(await t.total(), "$12,294");
+    }
+  },
   async "Indiana linked county survives a rate, reload, zero and clearing"(t) {
     const home = "US-IN";
     const homeOverrides = { home, year: 2026, inCountyFips: "057" };

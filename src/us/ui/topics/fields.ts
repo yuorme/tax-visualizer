@@ -581,8 +581,8 @@ export function fieldsFor(
     help = "",
   ) {
     function display(n: number) {
-      if (kind === "efficiency") return n === 0 && !metric ? "∞" : round(displayEfficiency(n, view.units), 6);
-      if (kind === "distance") return round(metric ? metricDistance(n, "us") : n, 0);
+      if (kind === "efficiency") return n === 0 && !metric ? "∞" : String(displayEfficiency(n, view.units));
+      if (kind === "distance") return String(metric ? metricDistance(n, "us") : n);
       if (kind === "money") return String(Math.round(n));
       return String(n);
     }
@@ -1017,7 +1017,7 @@ export function fieldsFor(
     shared(
       "annualTaxableSpending",
       "Annual taxable spending (USD)",
-      "money",
+      "amount",
       "Enter household spending before sales tax to override the table estimate, including when railroad benefit repayments affect the income row.",
     );
     const salesExample = s.filingUnit.adults.some(outsideWorkingAgeCoverage) && seniorResidenceExample(s.home)?.sales;

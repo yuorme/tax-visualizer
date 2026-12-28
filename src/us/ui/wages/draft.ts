@@ -69,6 +69,7 @@ export function wholeDollarScenario(raw: UsScenario, exact = false): UsScenario 
     "annualCharitableGifts",
     "annualUnreimbursedMedical",
   ] as const) {
+    if (exact && key === "annualTaxableSpending") continue;
     if (scenario.household[key] !== undefined) scenario.household[key] = Math.round(scenario.household[key]);
   }
   if (!exact && scenario.homeOverrides?.annualPropertyBill !== undefined)
@@ -144,6 +145,7 @@ export function acceptDraft(edited: WageDraft, previous: UsScenario = edited.sce
     // Only extend a link when the old reader would lose precision.
     const amounts = [
       opened.homeOverrides?.annualPropertyBill,
+      opened.household.annualTaxableSpending,
       ...opened.filingUnit.adults.map(a => a.annualHealthPremium),
     ];
     if (amounts.some(n => n !== undefined && !Number.isInteger(n))) draft.exact = true;

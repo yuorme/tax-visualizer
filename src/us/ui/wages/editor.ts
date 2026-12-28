@@ -45,6 +45,7 @@ import {
 import { paySliders, placeSlider } from "./pay-slider.ts";
 import { type Chip, peopleChips } from "./people-chips.ts";
 import {
+  answerDollars,
   type Results,
   seniorHome,
   showAssumed,
@@ -533,7 +534,7 @@ export function wageEditor(
     const { adults, dependents, dependentCare } = scenario.filingUnit;
     const q = estimate.quantities;
     const amount = (input: { status: string; value?: number }) =>
-      input.status === "available" && input.value !== undefined ? usd(input.value) : "";
+      input.status === "available" && input.value !== undefined ? answerDollars(input.value) : "";
     const total = (key: "annualQualifyingPension") => adults.reduce((sum, adult) => sum + (adult[key] ?? 0), 0);
     const benefits = adults.reduce(
       (sum, adult) => sum + (adult.socialSecurityBenefits?.gross ?? adult.unfiledSocialSecurity?.gross ?? 0),
@@ -562,7 +563,7 @@ export function wageEditor(
           .filter(Boolean)
           .join(", ") || "None",
       spending: amount(q.annualTaxableSpending),
-      deductions: premium ? `${usd(premium)} health premiums` : "None",
+      deductions: premium ? `${answerDollars(premium)} health premiums` : "None",
     };
     for (const name of cardNames) qs(root, `#us-cards [data-card="${name}"] small`).textContent = text[name];
   }

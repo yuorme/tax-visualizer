@@ -370,6 +370,9 @@
 #us-editor #us-cards button {
   grid-column: span 2;
 }
+#us-cards small {
+  overflow-wrap: anywhere;
+}
 #us-cards b {
   font-size: 13.5px;
   line-height: 1.25;
@@ -539,6 +542,7 @@
   text-decoration: none;
 }
 #us-assumed li b {
+  overflow-wrap: anywhere;
   flex: none;
   max-width: 55%;
   font-weight: 400;
@@ -701,6 +705,7 @@ table.us-breakdown .sum :is(th, td) {
   font-weight: 600;
 }
 .us-sources dd {
+  overflow-wrap: anywhere;
   margin: 0;
 }
 

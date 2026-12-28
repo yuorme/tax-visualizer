@@ -15,7 +15,8 @@ import { creditAssumption, incomeLimit } from "./credits.ts";
 import type { WageEstimate } from "./estimate.ts";
 
 // A displayed answer must survive being read back as a number.
-const answerDollars = (value: number) => (Number.isInteger(value) ? usd(value) : `$${value}`);
+export const answerDollars = (value: number) => (Number.isInteger(value) ? usd(value) : `$${value}`);
+const miles = (value: number) => (Number.isInteger(value) ? value.toLocaleString("en-US") : String(value));
 const quantity = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
 type Column = Extract<WageEstimate, { status: "available" }>;
 
@@ -198,9 +199,9 @@ function typicalAmounts(results: Results, name: (id: string) => string) {
     if (input?.status !== "available" || input.origin !== "Default") return;
     const value =
       input.unit === "L/100km"
-        ? `${Math.round(displayEfficiency(input.value, "us"))} mpg`
+        ? `${displayEfficiency(input.value, "us")} mpg`
         : input.unit === "miles/year"
-          ? `${Math.round(input.value).toLocaleString("en-US")} miles a year`
+          ? `${miles(input.value)} miles a year`
           : `${answerDollars(input.value)}${unit}`;
     (input.value ? list : zero).push({ id: `us-topic-${id}`, label: name(id), value });
   }
@@ -780,8 +781,8 @@ export function showBreakdown(root: HTMLElement, results: Results) {
 const cents = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 
 function assumptionValue(input: Extract<ResolvedInput, { status: "available" }>) {
-  if (input.unit === "L/100km") return `${quantity.format(displayEfficiency(input.value, "us"))} US mpg`;
-  if (input.unit === "miles/year") return `${Math.round(input.value).toLocaleString("en-US")} miles/year`;
+  if (input.unit === "L/100km") return `${displayEfficiency(input.value, "us")} US mpg`;
+  if (input.unit === "miles/year") return `${miles(input.value)} miles/year`;
   if (input.unit.startsWith("USD")) return answerDollars(input.value) + input.unit.slice(3);
   return `${quantity.format(input.value)} ${input.unit}`;
 }

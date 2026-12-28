@@ -101,3 +101,7 @@
   gap: 6px 18px;
   margin-top: 10px;
 }
+/* A derived amount can need more digits than a half-width input fits. */
+.us-topic-row.us-long {
+  grid-column: 1 / -1;
+}

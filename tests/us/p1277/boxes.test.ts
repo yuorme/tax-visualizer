@@ -154,3 +154,24 @@ test("a comparison bill accepts the same precision without changing the home", (
     before.states.map(r => r.netTax),
   );
 });
+
+test("the shared spending, miles and fuel answers reopen at the precision used for both totals", () => {
+  const s = carolina();
+  const totals = (scenario: UsScenario) =>
+    topicEstimate({ scenario, destination: "US-TX" }, data, ["US-DC"]).states.map(state => state.netTax);
+  const before = totals(s);
+  const blank = result(s);
+  for (const [topic, key, shown, stored] of [
+    ["Household", "annualTaxableSpending", 648 / 0.0475, 648 / 0.0475],
+    ["Driving", "annualMiles", 120403936800 / 8151045, 120403936800 / 8151045],
+    ["Driving", "litresPer100Km", 26.1349537037037, 9],
+  ] as const) {
+    const box = blank.box(topic, key);
+    assert.equal(box.entry, String(shown));
+    const typed = box.enter();
+    assert.equal(typed.household[key], stored);
+    assert.deepEqual(totals(typed), before);
+    assert.equal(box.enter("0").household[key], 0);
+    assert.deepEqual(result(typed).box(topic, key).enter(""), s);
+  }
+});

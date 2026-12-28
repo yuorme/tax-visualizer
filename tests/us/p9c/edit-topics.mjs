@@ -642,14 +642,18 @@ async function exercise(page) {
       /Jackson County.*\$2,000 base-year.*code 001 at 85\.679 mills.*\$4,283\.95.*\$2,283\.95 county credit/,
       /unsubsidized.*MO-PTS.*private pensions/i,
     ],
-    ["US-CO", "1502", /ten-year.*40 school mills.*35 local mills.*\$1,502.25/, /\$44,000 prior.*PTC/],
+    // $21,150 × 40 mills + $18,750 × 35 mills.
+    ["US-CO", "1502.25", /ten-year.*40 school mills.*35 local mills.*\$1,502.25/, /\$44,000 prior.*PTC/],
     ["US-MT", "270", /2024 federal AGI \$12,000.*80% PTAP/, /unsubsidized.*no bundled services/i],
     ["US-UT", "565", /\$30,000.*\$835 homeowner credit/, /\$12,000.*5.5%.*\$660/],
   ]) {
     await open(link({ ...senior, home }));
     await topic("Home");
     await level("Advanced");
-    assert.equal(await field("annualPropertyBill").inputValue(), Number(bill).toLocaleString("en-US"));
+    assert.equal(
+      await field("annualPropertyBill").inputValue(),
+      bill.includes(".") ? bill : Number(bill).toLocaleString("en-US"),
+    );
     await billTip.focus();
     assert.match(await page.locator("#tip").textContent(), ownerFacts);
     if (home === "US-MT")
@@ -721,7 +725,7 @@ async function exercise(page) {
   delete fromHome.filingUnit.adults[0].annualHealthPremium;
   await open(link(fromHome));
   const ownerDefaults = await amounts("estimate");
-  assert.ok(ownerDefaults.some(value => /^[\d,]+ miles\/year · Default$/.test(value)));
+  assert.ok(ownerDefaults.includes("13834.578588102595 miles/year · Default"));
   assert.ok(ownerDefaults.includes("$1,672/year · Default"));
   await away("US-CA");
   assert.deepEqual(await amounts("comparison"), ownerDefaults);
@@ -968,7 +972,7 @@ async function exercise(page) {
   assert.deepEqual(await amounts("comparison"), common);
   const saved = await share();
   assert.deepEqual(saved.household, {
-    annualTaxableSpending: 20000,
+    annualTaxableSpending: 19999.5,
     monthlyQualifyingRent: 1400,
     qualifyingRentMonths: 10,
     annualCharitableGifts: 1500,
@@ -2044,11 +2048,17 @@ async function randomBillEdits(page, base) {
             else {
               const n =
                 key === parent
-                  ? (taxBill(model, state) ?? Math.round(columns[i].inputs.annualOwnerTax.value))
+                  ? (taxBill(model, state) ?? columns[i].inputs.annualOwnerTax.value)
                   : model.filingUnit[key];
               assert.equal(
                 seen.fields[key],
-                pending?.id === key ? pending.value : (n?.toLocaleString("en-US") ?? ""),
+                pending?.id === key
+                  ? pending.value
+                  : n === undefined
+                    ? ""
+                    : Number.isInteger(n)
+                      ? n.toLocaleString("en-US")
+                      : String(n),
                 key,
               );
             }
