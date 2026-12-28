@@ -2246,7 +2246,6 @@ export function fieldsFor(
           v => {
             if (unit.njPropertyPayments === payments) setOptional(unit, "njTaxableRecovery", v);
           },
-          "Enter the part taxable on Schedule 1 line 8z under IRS Publication 525, even if you moved. A blank means $0. Change it if you itemized last year and deducting the property tax reduced your federal tax.",
         );
       if (s.tenure === "renter")
         choice(
