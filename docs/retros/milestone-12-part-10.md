@@ -56,8 +56,9 @@ F means `e2e-features-`. Times use the final green head, first job start through
 | From scope finishing to the last parallel job starting | 9m33s | 2m47s | −6m46s |
 
 F4 was the slowest recurring job by median at 9m33s across all 11 runs. Retired F7 took 13m03s in its only run.
-Runner time fell from 168.07 minutes on #1260 to 111.62 on #1261. On #1264, no review flagged the 16m35s
-Node job that ran the new completeness tests (#1278).
+Runner time fell from 168.07 minutes on #1260 to 111.62 on #1261. On #1264, no review flagged the
+16m35s Node job. An older New Jersey test there tries assumed answers in every order, and #1264 gave it more
+answers (#1278).
 
 ## Test audits
 
@@ -105,7 +106,7 @@ version, before each case got its own copy. The only checks removed were exact r
 ## Open at the end
 
 - The launch decision (#640, #1257) is with the owner.
-- #1275 and #1278 are in progress.
-- Known gaps are #1113, #1266, #1273, #1276 and #1277.
+- #1276, #1278 and #1266 are in progress.
+- Known gaps are #1113, #1273 and #1277.
 
 Written by Claude Code (`claude-opus-5-6`, Simple).
